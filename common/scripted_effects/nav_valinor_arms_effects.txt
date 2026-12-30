@@ -1,14 +1,10 @@
-﻿# Noldor: Arms of Valinor (generated; see README.md)
-# Every Noldo who crossed out of Valinor carries arms made there: at least a weapon and
-# armour. The princes get a set suited to them; everyone else a plainer one by aptitude.
-# Heirlooms other mods already give (Ringil, the swords of Maedhros and Maglor, the
-# hammer of the house of Fëanor, Finrod's ring, Maglor's harp) are left alone:
-# nav_ensure_weapon only adds a blade to someone who has no weapon at all.
+﻿# Noldor: Arms of Valinor
+# Preserve named weapons, armour and heirlooms already in use.
+# Personal sets are independent of the household muster.
 
 # Makes one artifact for the character in scope unless they already own it, and equips
 # it if the slot has room. Each artifact is tagged with the variable nav_<TAG>.
-# BASE is this mod's own modifier; E1-E3 are enchantments from the crafting system's
-# modifier families.
+# BASE is this mod's own modifier. E1-E3 are enchantments from the crafting system.
 nav_forge = {
 	if = {
 		limit = { NOT = { any_character_artifact = { has_variable = nav_$TAG$ } } }
@@ -53,23 +49,14 @@ nav_ensure_weapon = {
 	}
 }
 
-# The light of the Trees, and the fire of Fëanor. Additive modifiers on top of the
-# twotreeslight trait, so the trait itself (owned by another mod) is not overridden.
+# Personal bonuses only.
 nav_bless = {
-	every_living_character = {
-		limit = {
-			has_trait = twotreeslight
-			NOT = { has_character_modifier = nav_light_of_the_trees_modifier }
-		}
-		add_character_modifier = { modifier = nav_light_of_the_trees_modifier }
-	}
 	character:lineoffinwe3 ?= {
 		if = {
 			limit = { is_alive = yes NOT = { has_character_modifier = nav_spirit_of_fire_modifier } }
 			add_character_modifier = { modifier = nav_spirit_of_fire_modifier }
 		}
 	}
-	# Sauron is written as a schemer (martial 12 all told); as a captain he is the peer of the Noldorin kings.
 	character:lineofsauron ?= {
 		if = {
 			limit = { is_alive = yes NOT = { has_character_modifier = nav_lieutenant_of_melkor_modifier } }
@@ -272,9 +259,7 @@ nav_arm_princes = {
 	}
 }
 
-# The plain kit of the host: a weapon by aptitude, mail, and a helm for the bold.
-# Scope: character. Someone whose slot is already filled (a prince with his own arms)
-# still receives the piece, unequipped, as a spare.
+# Ordinary kit for a Noldorin ruler and the adult Elves at court.
 nav_issue_host_kit = {
 	if = {
 		limit = { NOT = { has_character_flag = nav_host_kit_done } }
@@ -301,17 +286,18 @@ nav_issue_host_kit = {
 	}
 }
 
-# A ruler arms themselves and every adult Elf of their court.
+# The ruler must still hold a title when the event resolves.
 nav_arm_household = {
-	nav_issue_host_kit = yes
-	every_courtier = {
-		limit = { is_adult = yes is_elf = yes }
+	if = {
+		limit = { is_ruler = yes culture = culture:noldor }
 		nav_issue_host_kit = yes
+		every_courtier = {
+			limit = { is_adult = yes is_elf = yes }
+			nav_issue_host_kit = yes
+		}
 	}
 }
 
-# Game start: the princes have their own arms already; each Noldorin ruler then gets
-# the event that opens the armouries to their household.
 nav_game_start = {
 	nav_bless = yes
 	nav_arm_princes = yes
@@ -321,7 +307,7 @@ nav_game_start = {
 	}
 }
 
-# Yearly: catches princes who have since come of age and new bearers of the Light.
+# Catch princes who have come of age. Refresh the existing fëa mechanics.
 nav_yearly = {
 	nav_bless = yes
 	nav_arm_princes = yes
@@ -330,9 +316,17 @@ nav_yearly = {
 			OR = {
 				has_variable = more_children_willingness
 				has_character_flag = nav_fea_marked
+				has_character_modifier = nav_light_of_the_trees_modifier
 			}
 		}
-		nav_fea_refresh = yes
+		if = {
+			limit = { has_character_modifier = nav_light_of_the_trees_modifier }
+			remove_character_modifier = nav_light_of_the_trees_modifier
+		}
+		if = {
+			limit = { OR = { has_variable = more_children_willingness has_character_flag = nav_fea_marked } }
+			nav_fea_refresh = yes
+		}
 	}
 }
 

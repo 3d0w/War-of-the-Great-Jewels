@@ -78,9 +78,9 @@ nav_arms_trinket_high_modifier = {
 	monthly_prestige = 0.2
 }
 
+# Compatibility with existing saves. Removed on the next yearly refresh.
 nav_light_of_the_trees_modifier = {
-	icon = prowess_positive
-	prowess_no_portrait = 5
+	prowess_no_portrait = 0
 }
 
 nav_fea_bright_modifier = {
@@ -112,7 +112,7 @@ nav_fea_spent_modifier = {
 
 nav_lieutenant_of_melkor_modifier = {
 	icon = martial_positive
-	martial = 14
+	martial = 5
 }
 
 nav_spirit_of_fire_modifier = {
