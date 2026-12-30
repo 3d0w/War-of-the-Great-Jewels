@@ -62,7 +62,7 @@ belalpha38_finish_merge = {
   }
   every_maa_regiment = { destroy_maa_regiment = yes }
   every_army = { every_army_maa_regiment = { destroy_maa_regiment = yes } }
-  if = { limit = { is_ai = no } switch_player_character = scope:belalpha38_merge_lord }
+  if = { limit = { is_ai = no } set_player_character = scope:belalpha38_merge_lord }
   if = { limit = { has_title = title:k_belalpha33_fingolfin } destroy_title = title:k_belalpha33_fingolfin }
   create_title_and_vassal_change = { type = granted save_scope_as = belalpha38_merge_titles add_claim_on_loss = no }
   every_held_title = {
