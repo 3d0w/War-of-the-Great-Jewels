@@ -1,0 +1,23 @@
+bel115_restore_mistrand_tribute = {
+ title:c_mistrand.holder ?= {
+  if = {
+   limit = { title:c_mistrand = { has_variable = bel115_morgoth_tribute } is_alive = yes is_independent_ruler = yes faith = faith:dark_worship character:bel26_melkor ?= { is_alive = yes is_landed = yes } NOT = { is_tributary_of = character:bel26_melkor } }
+   if = { limit = { is_tributary = yes } end_tributary = yes }
+   start_tributary = { contract_group = tributary_subjugated suzerain = character:bel26_melkor }
+  }
+ }
+}
+
+bel115_call_morgoth_tributaries = {
+ scope:defender = {
+  if = { limit = { this = character:bel26_melkor }
+   every_tributary = {
+    limit = { is_alive = yes is_ruler = yes NOT = { this = scope:attacker } }
+    save_temporary_scope_as = bel115_tributary
+    scope:war = {
+     if = { limit = { NOT = { any_war_attacker = { this = scope:bel115_tributary } } NOT = { any_war_defender = { this = scope:bel115_tributary } } } add_defender = scope:bel115_tributary }
+    }
+   }
+  }
+ }
+}

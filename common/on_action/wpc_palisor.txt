@@ -1,0 +1,214 @@
+﻿on_travel_plan_complete = { on_actions = { wpc_check_return } }
+on_travel_plan_abort = { on_actions = { wpc_check_return } }
+on_travel_plan_cancel = { on_actions = { wpc_check_return } }
+wpc_check_return = {
+ trigger = { has_character_flag = wpc_journey has_global_variable = wpc_active }
+ effect = { trigger_event = { id = wpc.3 days = 1 } }
+}
+# Keep the actual transmitting office through the partition. In particular
+# this includes pledged children, settled adventurers and dynamic camps.
+on_death = { on_actions = { wpc_leave_oath } }
+wpc_leave_oath = {
+ trigger = {
+  wpc_succession_open = yes
+  OR = { has_character_flag = wpc_light_member has_character_flag = wpc_dark_member }
+ }
+ effect = {
+  save_scope_as = wpc_signatory
+  # RiE may kill the defender before resolving the usurpation.
+  if = {
+   limit = {
+    has_global_variable = wpc_kn_founded
+    has_title = title:d_wpc_kn_01
+    has_character_flag = wpc_dark_member
+    has_variable = sc_finished
+    exists = scope:killer
+    is_target_in_variable_list = { name = final_orc_challengers target = scope:killer }
+   }
+   title:d_wpc_kn_01 = {
+    set_variable = { name = wpc_kn_duel_winner value = scope:killer days = 4 }
+   }
+  }
+  if = {
+   limit = { has_character_flag = wpc_light_member }
+   wpc_mark_oath = { SIDE = light }
+  }
+  else = { wpc_mark_oath = { SIDE = dark } }
+ }
+}
+
+# CK3 supplies the new holder as root. The general hook also handles
+# death elections, adventurer successions and Kheled-Nala succession duels.
+# Neither an ordinary grant nor a conquest transmits the oath.
+on_title_gain_inheritance = { on_actions = { wpc_inherit_pact } }
+wpc_inherit_pact = {
+ trigger = { wpc_can_inherit_oath = yes }
+ effect = { wpc_receive_oath = yes }
+}
+on_title_gain = { on_actions = { wpc_inherit_other_transfer } }
+wpc_inherit_other_transfer = {
+ trigger = {
+  has_global_variable = wpc_active
+  exists = scope:previous_holder
+  OR = {
+   scope:transfer_type = flag:inheritance
+   # Only a succession duel in the pledged Vaults. RiE transfers the
+   # titles as usurped, sometimes while the defender is still alive.
+   AND = {
+    scope:transfer_type = flag:usurped
+    scope:title ?= title:d_wpc_kn_01
+    has_global_variable = wpc_kn_founded
+    is_orc = yes
+    NOT = { wpc_is_light_leader = yes }
+    scope:title = {
+     has_variable = wpc_sworn_dark
+     wpc_inherited_oath = { SIDE = dark }
+    }
+    OR = {
+     scope:title = { var:wpc_kn_duel_winner ?= root }
+     scope:previous_holder = {
+      has_variable = sc_finished
+      is_target_in_variable_list = { name = final_orc_challengers target = root }
+     }
+    }
+   }
+   AND = {
+    scope:transfer_type = flag:election
+    scope:title ?= {
+     OR = {
+      var:wpc_bequest_light ?= scope:previous_holder
+      var:wpc_bequest_dark ?= scope:previous_holder
+     }
+    }
+   }
+   AND = {
+    scope:previous_holder = { is_alive = no }
+    # A generic death mark alone does not identify a duel winner.
+    NOT = {
+     AND = {
+      scope:transfer_type = flag:usurped
+      scope:title ?= title:d_wpc_kn_01
+      has_global_variable = wpc_kn_founded
+     }
+    }
+    scope:title ?= {
+     OR = {
+      var:wpc_bequest_light ?= scope:previous_holder
+      var:wpc_bequest_dark ?= scope:previous_holder
+      scope:transfer_type = flag:election
+     }
+    }
+   }
+  }
+  wpc_can_inherit_oath = yes
+ }
+ effect = {
+  wpc_receive_oath = yes
+  if = {
+   limit = {
+    scope:transfer_type = flag:usurped
+    scope:title = title:d_wpc_kn_01
+    has_character_flag = wpc_dark_member
+    has_global_variable = wpc_kn_founded
+   }
+   scope:title = {
+    if = { limit = { has_variable = wpc_kn_duel_winner } remove_variable = wpc_kn_duel_winner }
+   }
+   # The common inheritance effect already replaced the roster entry.
+   # Retire a deposed signatory if the engine has not yet processed death.
+   scope:previous_holder = {
+    if = {
+     limit = {
+      is_alive = yes
+      has_character_flag = wpc_dark_member
+      NOT = { any_held_title = { wpc_oath_seat = yes NOT = { this = title:d_wpc_kn_01 } } }
+     }
+     remove_character_flag = wpc_dark_member
+     confederation ?= {
+      if = {
+       limit = { has_variable = wpc_confederation_dark }
+       remove_confederation_member = scope:previous_holder
+      }
+     }
+    }
+   }
+  }
+ }
+}
+
+# Reconcile diplomacy only after all vassals, titles and camps have moved.
+wpc_after_partition = {
+ trigger = { wpc_succession_open = yes is_alive = yes }
+ effect = {
+  if = { limit = { has_character_flag = wpc_partition_pending } remove_character_flag = wpc_partition_pending }
+  if = {
+   limit = {
+    has_character_flag = wpc_dark_member
+    is_dwarf = yes
+    any_held_title = { OR = { has_variable = wpc_sworn_dark has_variable = wpc_claimed_kingdom } }
+   }
+   wpc_dwarf_shadow_faith = yes
+  }
+  if = {
+   limit = {
+    has_global_variable = wpc_kn_founded
+    OR = { has_title = title:c_bel166_echo_01 has_title = title:d_wpc_kn_01 }
+   }
+   title:d_wpc_kn_01.holder ?= { wpc_kn_ally_fankil = yes }
+  }
+  if = { limit = { wpc_is_duke = yes } wpc_convert_sworn_court = yes }
+  if = {
+   limit = { wpc_confederations_running = yes }
+   wpc_confederations_light = yes
+   wpc_confederations_dark = yes
+  }
+ }
+}
+# Only the two households. Never distribute cultures, create the reserved
+# camps, or replace a birth father with a new duke on succession.
+on_birthday = { on_actions = { wpc_maturity } }
+wpc_maturity = {
+ trigger = { has_global_variable = wpc_active age = 16 wpc_child_uncommitted = yes }
+ effect = { trigger_event = wpc.11 }
+}
+yearly_global_pulse = { on_actions = { wpc_check_pact wpc_retry_visit } }
+# An unreachable destination is checked once per year, never by polling rulers.
+wpc_retry_visit = {
+ trigger = {
+  has_global_variable = wpc_visit_deferred
+  character:bel_awake_fankil ?= { is_alive = yes wpc_can_visit = yes bel133_available_at_camp = yes }
+ }
+ effect = {
+  remove_global_variable = wpc_visit_deferred
+  character:bel_awake_fankil = { wpc_schedule_visit = yes }
+ }
+}
+wpc_check_pact = {
+ trigger = { has_global_variable = wpc_active global_var:wpc_tension < 500 }
+ effect = {
+  # Once the oath has been sworn, loss of a travelling chieftain must not
+  # hold the other courts hostage. His own works still require the Halls.
+  if = {
+   limit = {
+    NOT = { has_global_variable = wpc_returned }
+    NOT = { character:bel_awake_fankil ?= { is_alive = yes has_title = title:c_bel166_echo_01 } }
+   }
+   set_global_variable = wpc_returned
+  }
+  if = {
+   limit = {
+    OR = {
+     NOT = { title:k_pal_avari.holder ?= { is_alive = yes has_character_flag = wpc_light_member } }
+     NOT = { title:d_bel_hildorien.holder ?= { is_alive = yes has_character_flag = wpc_dark_member } }
+     title:k_pal_avari.holder ?= { this = title:d_bel_hildorien.holder }
+     NOT = {
+      title:d_bel_hildorien.holder ?= {
+       OR = { faith = faith:dark_worship has_character_flag = wpc_ducal_answer_pending }
+      }
+     }
+    }
+   }
+   wpc_close_peace = yes
+  }
+ }
+}

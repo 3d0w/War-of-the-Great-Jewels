@@ -1,0 +1,23 @@
+﻿bel18_setup_camps = {
+ if = {
+  limit = { bel1497_early_start_trigger = yes has_dlc_feature = roads_to_power }
+  character:lineofthulin0e ?= {
+   if = {
+    limit = { is_alive = yes has_title = title:d_laamp_bel18_thulin }
+    if = {
+     limit = { NOT = { has_government = landless_adventurer_government } }
+     change_government = landless_adventurer_government
+    }
+    domicile ?= { move_domicile = title:c_gundabad.title_province }
+    if = {
+     limit = { character:lineofthulin0c2 ?= { is_alive = yes is_ruler = no NOT = { is_courtier_of = prev } } }
+     add_courtier = character:lineofthulin0c2
+    }
+   }
+  }
+ }
+
+ belalpha28_setup_camps = yes
+
+ belalpha29_cuind_camp = yes
+}

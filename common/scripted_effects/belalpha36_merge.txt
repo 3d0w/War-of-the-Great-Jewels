@@ -1,0 +1,36 @@
+belalpha36_force = {
+ save_scope_as = belalpha36_force_owner
+ belalpha35_census = { LIST = $LIST$ }
+ set_variable = { name = belalpha36_force_size value = current_military_strength }
+ set_variable = { name = belalpha36_raised_size value = 0 }
+ every_army = { limit = { army_owner = scope:belalpha36_force_owner }
+  save_scope_value_as = { name = belalpha36_army_men value = army_size }
+  scope:belalpha36_force_owner = { change_variable = { name = belalpha36_raised_size add = scope:belalpha36_army_men } }
+ }
+ if = { limit = { var:belalpha36_raised_size > var:belalpha36_force_size } set_variable = { name = belalpha36_force_size value = var:belalpha36_raised_size } }
+ set_variable = { name = belalpha36_known_size value = { value = var:belalpha33_swords add = var:belalpha33_cavalry } }
+ if = { limit = { var:belalpha36_known_size > var:belalpha36_force_size } set_variable = { name = belalpha36_force_size value = var:belalpha36_known_size } }
+}
+belalpha36_finish_merge = {
+ save_scope_as = belalpha36_merge_lord
+ character:lineoffinwe5 = {
+  save_scope_as = belalpha36_old_lord
+  every_courtier_or_guest = { add_to_list = belalpha36_merge_followers }
+  every_maa_regiment = { destroy_maa_regiment = yes }
+  every_army = { every_army_maa_regiment = { destroy_maa_regiment = yes } }
+  if = { limit = { is_ai = no } switch_player_character = scope:belalpha36_merge_lord }
+  destroy_title = title:k_belalpha33_fingolfin
+  destroy_laamp_effect = { ADVENTURER = scope:belalpha36_old_lord }
+  if = { limit = { has_title = title:d_laamp_bel1497_fingolfin } destroy_title = title:d_laamp_bel1497_fingolfin }
+  set_variable = { name = belalpha18_exile_host value = scope:belalpha36_merge_lord }
+ }
+ every_in_list = { list = belalpha36_merge_followers if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+  set_variable = { name = belalpha18_exile_host value = scope:belalpha36_merge_lord }
+  scope:belalpha36_merge_lord = { add_courtier = prev }
+ } }
+ add_courtier = character:lineoffinwe5
+ set_global_variable = { name = belalpha33_camps_merged value = yes }
+ set_global_variable = { name = belalpha34_meeting_resolved value = yes }
+ remove_global_variable = belalpha36_merge_pending
+ trigger_event = belalpha36.84
+}

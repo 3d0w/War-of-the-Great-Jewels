@@ -1,0 +1,15 @@
+﻿# Only pending houses are revisited. No iteration over all characters.
+on_game_start_after_lobby = { on_actions = { wpc_pa_departure } }
+yearly_global_pulse = { on_actions = { wpc_pa_departure wpc_pa_retry_families } }
+wpc_pa_departure = {
+ trigger = { wpc_pa_awaiting_departure = yes NOT = { has_global_variable = wpc_pa_peace_grace } }
+ effect = { wpc_pa_depart = yes }
+}
+wpc_pa_retry_families = {
+ trigger = {
+  has_global_variable = wotgj_pa_disbanded
+  wpc_pa_house_pending = yes
+  wpc_pa_after_victory = yes
+ }
+ effect = { wotgj_pa_release_sons = yes }
+}

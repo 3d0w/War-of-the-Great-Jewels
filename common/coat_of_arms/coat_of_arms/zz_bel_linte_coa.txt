@@ -1,0 +1,83 @@
+﻿# Blason de Nessa (dynastie Lintë) : valide
+dynasty_bel_linte = {
+	pattern="pattern_solid.dds"
+	color1=rgb { 60 120 60 }
+	color2=rgb { 30 70 40 }
+	color3=yellow
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_cc_edain_border_31.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=white
+		texture="ce_deer_01.dds"
+		instance={
+			position={ 0.500000 0.520000 }
+			scale={ 0.700000 0.700000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_elven_leaf1.dds"
+		instance={
+			position={ 0.150000 0.850000 }
+			scale={ 0.160000 0.160000 }
+			depth=3.010000
+			rotation=20
+		}
+		instance={
+			position={ 0.850000 0.850000 }
+			scale={ -0.160000 0.160000 }
+			depth=4.010000
+			rotation=340
+		}
+	}
+}
+house_bel_linte = {
+	pattern="pattern_solid.dds"
+	color1=rgb { 60 120 60 }
+	color2=rgb { 30 70 40 }
+	color3=yellow
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_cc_edain_border_31.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=white
+		texture="ce_deer_01.dds"
+		instance={
+			position={ 0.500000 0.520000 }
+			scale={ 0.700000 0.700000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_elven_leaf1.dds"
+		instance={
+			position={ 0.150000 0.850000 }
+			scale={ 0.160000 0.160000 }
+			depth=3.010000
+			rotation=20
+		}
+		instance={
+			position={ 0.850000 0.850000 }
+			scale={ -0.160000 0.160000 }
+			depth=4.010000
+			rotation=340
+		}
+	}
+}

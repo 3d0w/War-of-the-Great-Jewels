@@ -1,0 +1,24 @@
+﻿# The coastal awakening site is a natural landmark, even during the wilderness starts.
+on_game_start_after_lobby = { on_actions = { bel155_check_awakening_site } }
+on_title_gain = { on_actions = { bel155_romenfalas_transfer } }
+
+bel155_romenfalas_transfer = {
+ trigger = { scope:title = title:c_bel_romenfalas }
+ effect = { trigger_event = { on_action = bel155_check_awakening_site days = 1 } }
+}
+
+bel155_check_awakening_site = {
+ trigger = {
+  province:10846 = {
+   has_holding = yes
+   has_special_building = no
+   NOT = { has_building = bel_palisor_human_awakening }
+  }
+ }
+ effect = {
+  province:10846 = {
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = bel_palisor_human_awakening }
+   add_special_building = bel_palisor_human_awakening
+  }
+ }
+}

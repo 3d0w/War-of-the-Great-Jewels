@@ -1,0 +1,82 @@
+﻿# Same grant, station, court and host logic as the native reconciliation branch.
+# Only the settlement changes. Mithrim is still the meeting point.
+wotgj_va_bind_barad = {
+ if = {
+  limit = { this = character:lineoffinwe5 is_alive = yes has_title = title:c_bel_barad_eithel }
+  if = { limit = { has_title = title:e_bel40_fingolfin } title:e_bel40_fingolfin = { set_capital_county = title:c_bel_barad_eithel } }
+  bel134_commit_realm_seat = { COUNTY = title:c_bel_barad_eithel }
+ }
+}
+wotgj_va_fingolfin_capital = {
+ if = {
+  limit = { wotgj_va_brothers_pov = yes has_title = title:c_bel_barad_eithel }
+  wotgj_va_bind_barad = yes
+ }
+ else = { set_realm_capital = title:c_bel_0017 }
+}
+wotgj_va_settle_fingolfin_free = {
+ if = { limit = { wotgj_va_barad_free = yes }
+  belalpha33_settle = { ACTOR = lineoffinwe5 DUCHY = d_bel_barad_eithel COUNTY = c_bel_barad_eithel PROVINCE = 9682 COUNTIES = "title:c_bel_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:9682 = { set_holding_type = elven_holding } " LIEGE = "" }
+ }
+ else = {
+  belalpha33_settle = { ACTOR = lineoffinwe5 DUCHY = d_bel_hithlum COUNTY = c_bel_0017 PROVINCE = 7999 COUNTIES = "title:c_bel_0017 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0070 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:7999 = { set_holding_type = elven_holding } " LIEGE = "" }
+ }
+}
+wotgj_va_settle_fingolfin_maedhros = {
+ if = { limit = { wotgj_va_barad_free = yes }
+  belalpha33_settle = { ACTOR = lineoffinwe5 DUCHY = d_bel_barad_eithel COUNTY = c_bel_barad_eithel PROVINCE = 9682 COUNTIES = "title:c_bel_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:9682 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffeanor1 }" }
+ }
+ else = {
+  belalpha33_settle = { ACTOR = lineoffinwe5 DUCHY = d_bel_hithlum COUNTY = c_bel_0017 PROVINCE = 7999 COUNTIES = "title:c_bel_0017 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0070 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:7999 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffeanor1 }" }
+ }
+}
+wotgj_va_settle_fingolfin_feanor = {
+ if = { limit = { wotgj_va_barad_free = yes }
+  belalpha33_settle = { ACTOR = lineoffinwe5 DUCHY = d_bel_barad_eithel COUNTY = c_bel_barad_eithel PROVINCE = 9682 COUNTIES = "title:c_bel_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:9682 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+ }
+ else = {
+  belalpha33_settle = { ACTOR = lineoffinwe5 DUCHY = d_bel_hithlum COUNTY = c_bel_0017 PROVINCE = 7999 COUNTIES = "title:c_bel_0017 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0070 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:7999 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+ }
+}
+wotgj_va_fingolfin_preview = {
+ if = { limit = { wotgj_va_barad_free = yes }
+  get_title = title:d_bel_barad_eithel get_title = title:c_bel_barad_eithel
+ }
+ else = { get_title = title:d_bel_hithlum get_title = title:c_bel_0017 }
+}
+# Only the earlier interrupted parley can leave Maedhros holding Barad Eithel.
+# Wait for the confirmed Himring grant. Never remove the heir's last county,
+# demote Fingolfin, or destroy the original Hithlum demesne of a live campaign.
+wotgj_va_recover_barad = {
+ if = {
+  limit = {
+   this = character:lineoffinwe5 is_alive = yes is_landed = yes
+   wotgj_va_brothers_pov = yes has_title = title:c_bel_0017
+   NOT = { has_government = landless_adventurer_government }
+   character:lineoffeanor1 ?= {
+    is_alive = yes is_ai = yes has_character_flag = wotgj_fin_recalled
+    has_title = title:c_himring has_title = title:c_bel_barad_eithel
+   }
+   title:d_bel_barad_eithel = { OR = { NOT = { exists = holder } holder ?= character:lineoffinwe5 holder ?= character:lineoffeanor1 holder ?= { is_wastelands = yes } } }
+   title:b_barad_eithel = { OR = { NOT = { exists = holder } holder ?= character:lineoffinwe5 holder ?= character:lineoffeanor1 holder ?= { is_wastelands = yes } } }
+  }
+  save_scope_as = wotgj_va_barad_king
+  create_title_and_vassal_change = { type = granted save_scope_as = wotgj_va_barad_return add_claim_on_loss = no }
+  if = {
+   limit = { NOT = { has_title = title:d_bel_barad_eithel } }
+   title:d_bel_barad_eithel = { change_title_holder = { holder = scope:wotgj_va_barad_king change = scope:wotgj_va_barad_return } }
+  }
+  title:c_bel_barad_eithel = { change_title_holder = { holder = scope:wotgj_va_barad_king change = scope:wotgj_va_barad_return take_baronies = no } }
+  if = {
+   limit = { NOT = { has_title = title:b_barad_eithel } }
+   title:b_barad_eithel = { change_title_holder = { holder = scope:wotgj_va_barad_king change = scope:wotgj_va_barad_return } }
+  }
+  resolve_title_and_vassal_change = scope:wotgj_va_barad_return
+  if = {
+   limit = { has_title = title:c_bel_barad_eithel has_title = title:b_barad_eithel }
+   if = { limit = { has_variable = belalpha33_station } set_variable = { name = belalpha33_station value = province:9682 } }
+   if = { limit = { has_title = title:e_bel40_fingolfin } title:e_bel40_fingolfin = { set_capital_county = title:c_bel_barad_eithel } }
+   bel134_finish_settlement = { COUNTY = title:c_bel_barad_eithel }
+  }
+ }
+}

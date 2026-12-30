@@ -1,0 +1,50 @@
+﻿# Normal arrivals (including wandering Sindar) have a history; CK3 does not
+# dispatch on_join_court for a character generated directly for this employer.
+on_join_court = { on_actions = { bel126_existing_sinda_arrives } }
+on_guest_arrived_from_pool = { on_actions = { bel126_existing_sinda_arrives } }
+bel126_existing_sinda_arrives = {
+ trigger = {
+  culture = culture:sindar
+  OR = {
+   scope:new_employer.culture ?= culture:bel138_fallen_eldar
+   scope:host.culture ?= culture:bel138_fallen_eldar
+   employer.culture ?= culture:bel138_fallen_eldar
+  }
+ }
+ effect = { add_character_flag = bel126_existing_sinda }
+}
+
+# A corrupted courtier may receive a county long after joining Morgoth.
+on_title_gain = { on_actions = { bel126_start_fallen_court } }
+on_character_culture_change = { on_actions = { bel126_start_fallen_court } }
+on_character_faith_change = { on_actions = { bel126_start_fallen_court } }
+bel126_start_fallen_court = {
+ trigger = { culture = culture:bel138_fallen_eldar is_alive = yes }
+ effect = {
+  if = { limit = { is_ruler = yes } bel126_watch_fallen_court = yes }
+  else = { trigger_event = { on_action = bel126_check_fallen_court days = 1 } }
+ }
+}
+quarterly_playable_pulse = { on_actions = { bel126_check_fallen_court } }
+bel126_check_fallen_court = {
+ trigger = {
+  bel126_is_fallen_court = yes
+  NOT = { any_owned_story = { story_type = bel126_fallen_court_patrol } }
+ }
+ effect = { bel126_watch_fallen_court = yes }
+}
+
+# Existing saves do not have a new-game setup pass. On the first monthly faith
+# tick run one global pass, then let each affected ruler look after their court.
+on_game_start_after_lobby = { on_actions = { bel126_repair_fallen_courts_once } }
+on_faith_monthly = { on_actions = { bel126_repair_fallen_courts_once } }
+bel126_repair_fallen_courts_once = {
+ trigger = { NOT = { has_global_variable = bel126_fallen_courts_checked } }
+ effect = {
+  set_global_variable = { name = bel126_fallen_courts_checked value = yes }
+  every_ruler = {
+   limit = { bel126_is_fallen_court = yes }
+   bel126_watch_fallen_court = yes
+  }
+ }
+}

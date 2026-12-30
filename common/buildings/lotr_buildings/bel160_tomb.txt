@@ -1,0 +1,16 @@
+﻿bel160_tuvo_tomb = {
+ type = special
+ type_icon = "icon_barrow_downs.dds"
+ construction_time = very_slow_construction_time
+ can_construct_potential = {
+  this = province:10734
+  character:lineofnurwe2 = { is_alive = no }
+  title:c_tz_15 = { has_variable = bel160_tomb_site }
+ }
+ can_construct = { always = no }
+ is_enabled = { scope:holder = { is_elf = yes } }
+ character_modifier = { monthly_piety = 0.25 learning = 1 }
+ flag = travel_point_of_interest_learning
+ flag = travel_point_of_interest_religious
+ ai_value = { base = 0 }
+}

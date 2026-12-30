@@ -1,0 +1,159 @@
+﻿# Record a house only if it still has living members when peace is made.
+# A later birth cannot revive an extinct migration. No founder is fabricated.
+wpc_pa_snapshot = {
+ if = {
+  limit = {
+   wpc_pa_awaiting_departure = yes
+   NOT = { has_global_variable = wpc_pa_houses_checked }
+  }
+  set_global_variable = wpc_pa_houses_checked
+  if = {
+   limit = { house:house_dynasty_beor ?= { any_house_member = { is_alive = yes } } }
+   set_global_variable = wpc_pa_waiting_beor
+  }
+  if = {
+   limit = { house:house_dynasty_haleth ?= { any_house_member = { is_alive = yes } } }
+   set_global_variable = wpc_pa_waiting_haleth
+  }
+  if = {
+   limit = { house:house_hador ?= { any_house_member = { is_alive = yes } } }
+   set_global_variable = wpc_pa_waiting_hador
+  }
+  if = {
+   limit = { house:house_bel_awake_house_talathrim ?= { any_house_member = { is_alive = yes } } }
+   set_global_variable = wpc_pa_waiting_talathrim
+  }
+  if = {
+   limit = { house:house_bel_awake_house_ulfang ?= { any_house_member = { is_alive = yes } } }
+   set_global_variable = wpc_pa_waiting_ulfang
+  }
+  if = {
+   limit = { house:house_bel_awake_house_lorgan ?= { any_house_member = { is_alive = yes } } }
+   set_global_variable = wpc_pa_waiting_lorgan
+  }
+ }
+}
+
+# Leave time for succession, army demobilisation and the world announcement.
+# Both recipients share a single global lock. A global fallback covers a
+# lost recipient and games where the previous build already resolved the war.
+wpc_pa_queue_migrations = {
+ if = {
+  limit = { wpc_pa_awaiting_departure = yes }
+  wpc_pa_snapshot = yes
+  set_global_variable = { name = wpc_pa_peace_grace value = yes days = 6 }
+  title:d_bel_hildorien.holder ?= {
+   trigger_event = { on_action = wpc_pa_departure days = 7 }
+  }
+  title:k_pal_avari.holder ?= {
+   trigger_event = { on_action = wpc_pa_departure days = 7 }
+  }
+ }
+}
+
+# Reuse the old post-war dispatch, never the old war or its rewards.
+wpc_pa_depart = {
+ if = {
+  limit = { wpc_pa_awaiting_departure = yes NOT = { has_global_variable = wpc_pa_peace_grace } }
+  wpc_pa_snapshot = yes
+  if = {
+   limit = { has_global_variable = bel_palisor_battle_finished }
+   wotgj_pa_dispersal = yes
+  }
+  else = { bel_palisor_offer_aftermath = yes }
+ }
+}
+
+# The title belongs to a house, not a particular child of Ermon or Elmir.
+# Prefer the original scion. If unavailable, choose the oldest free adult
+# of that exact house, including women. A minor can leave at majority.
+wpc_pa_choose_leader = {
+ if = {
+  limit = { has_global_variable = wpc_pa_waiting_$KEY$ }
+  if = {
+   limit = {
+    global_var:wotgj_pa_scion_$KEY$ ?= {
+     house = house:$HOUSE$
+     wotgj_pa_can_lead = yes
+    }
+   }
+   global_var:wotgj_pa_scion_$KEY$ = { save_temporary_scope_as = wpc_pa_leader_$KEY$ }
+  }
+  else_if = {
+   limit = { house:$HOUSE$ ?= { any_house_member = { wotgj_pa_can_lead = yes } } }
+   house:$HOUSE$ = {
+    ordered_house_member = {
+     limit = { wotgj_pa_can_lead = yes }
+     order_by = age
+     max = 1
+     save_temporary_scope_as = wpc_pa_leader_$KEY$
+    }
+   }
+  }
+  else_if = {
+   limit = { NOT = { house:$HOUSE$ ?= { any_house_member = { is_alive = yes } } } }
+   remove_global_variable = wpc_pa_waiting_$KEY$
+  }
+ }
+}
+
+# Keep the camp's original religion irrespective of pre-war allegiances.
+# Apply it after the family and second-in-command join, before raising troops.
+wpc_pa_camp_faith = {
+ var:bel_palisor_native_faith = { save_temporary_scope_as = wpc_pa_faith }
+ set_character_faith = scope:wpc_pa_faith
+ every_courtier = {
+  limit = { is_alive = yes is_ruler = no is_imprisoned = no is_hostage = no }
+  set_character_faith = scope:wpc_pa_faith
+ }
+}
+
+wpc_pa_join_family = {
+ if = {
+  limit = { wpc_pa_free_companion = yes NOT = { this = scope:wotgj_pa_kin_host } }
+  if = {
+   limit = {
+    # Two houses can be linked by marriage. Do not recruit the same
+    # follower twice or convert an earlier camp's family a second time.
+    NOR = {
+     is_courtier_of = scope:wotgj_pa_kin_host
+     employer ?= { has_variable = bel_palisor_camp }
+    }
+   }
+   scope:wotgj_pa_kin_host = { add_courtier = prev }
+  }
+ }
+}
+
+wotgj_pa_bring_family = {
+ save_scope_as = wotgj_pa_kin_host
+ every_spouse = { wpc_pa_join_family = yes }
+ every_child = { wpc_pa_join_family = yes }
+ house ?= {
+  every_house_member = {
+   limit = { wpc_pa_free_companion = yes NOT = { this = scope:wotgj_pa_kin_host } }
+   wpc_pa_join_family = yes
+   every_spouse = { wpc_pa_join_family = yes }
+   every_child = { wpc_pa_join_family = yes }
+  }
+ }
+}
+
+# Brodar and his surviving family travel in the House of Lorgan's camp.
+# There is no separate title or second host for the House of Brodda.
+wpc_pa_bring_brodda = {
+ save_scope_as = wotgj_pa_kin_host
+ house:house_bel_awake_house_brodda ?= {
+  every_house_member = {
+   limit = { wpc_pa_free_companion = yes }
+   wpc_pa_join_family = yes
+   if = {
+    limit = { this ?= global_var:wotgj_pa_scion_brodda is_courtier_of = scope:wotgj_pa_kin_host }
+    add_character_flag = wotgj_pa_released
+    set_global_variable = { name = bel_awake_brodda value = this }
+   }
+   every_spouse = { wpc_pa_join_family = yes }
+   every_child = { wpc_pa_join_family = yes }
+  }
+ }
+}

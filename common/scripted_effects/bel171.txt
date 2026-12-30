@@ -1,0 +1,73 @@
+﻿bel171_resolve_formenos = {
+ if = { limit = { bel110_feanor_refused = yes }
+  if = { limit = { character:bel26_melkor = { bel110_formenos_arrived = yes } } bel_formenos_begin_duel = yes }
+  else = {
+   character:bel26_melkor = {
+    if = { limit = { NOT = { has_character_flag = bel171_march } } bel171_begin_route = yes }
+    else_if = {
+     limit = { var:bel_return_stage ?= flag:challenge_accepted }
+     set_variable = { name = bel_return_stage value = flag:to_formenos }
+     remove_variable = bel110_formenos_idle
+     bel172_depart_formenos = yes
+    }
+   }
+  }
+ }
+ else = { bel_formenos_morgoth_wins = yes }
+}
+bel171_begin_route = {
+ if = { limit = { is_alive = yes NOT = { has_character_flag = bel171_march } NOT = { has_global_variable = bel_formenos_done } }
+  bel109_apply_morgoth_travel = yes
+  bel136_new_leg = yes
+  add_character_flag = bel171_march
+  add_character_flag = bel_dark_left_helcaraxe
+  current_travel_plan ?= { abort_travel_plan = yes }
+  set_variable = { name = bel_return_stage value = flag:to_formenos }
+  bel109_apply_morgoth_travel = yes
+  if = { limit = { exists = domicile } bel_return_land_at = { DEST = province:10398 } }
+  else = { set_location = province:10398 }
+  bel172_depart_formenos = yes
+ }
+}
+# Only fire the confrontation once both the traveller and his camp have
+# arrived. A delayed character update must not lose the only callback.
+bel136_check_formenos_arrival = {
+ if = {
+  limit = { bel110_formenos_arrived = yes is_travelling = no }
+  bel136_new_leg = yes
+  trigger_event = bel171.1
+ }
+ else = { trigger_event = { on_action = bel172_check_formenos days = 1 } }
+}
+
+# Arm the retry before asking the engine to start a camp relocation.
+bel172_depart_formenos = {
+ bel109_apply_morgoth_travel = yes
+ add_character_flag = bel172_formenos_driver
+ trigger_event = { on_action = bel172_check_formenos days = 3 }
+ if = {
+  limit = { exists = domicile is_travelling = no NOT = { exists = current_travel_plan } NOT = { domicile.domicile_location = province:10397 } }
+  commanding_army ?= { remove_commander = yes }
+  bel133_sync_home = yes
+  bel136_watched_move = { DEST = province:10397 }
+ }
+}
+
+# The Balrogs handle the last move to Angband via bel116_escort_morgoth.
+bel110_try_ice = {
+ if = { limit = { exists = domicile is_travelling = no NOT = { exists = current_travel_plan } NOT = { domicile.domicile_location = province:1086 } }
+  commanding_army ?= { remove_commander = yes }
+  bel133_sync_home = yes
+  bel136_watched_move = { DEST = province:1086 }
+ }
+}
+bel110_start_ice = {
+ set_variable = { name = bel_return_stage value = flag:to_ice }
+ if = {
+  limit = { NOT = { has_character_flag = bel110_ice_active } }
+  bel136_new_leg = yes
+  add_character_flag = bel110_ice_active
+  trigger_event = { on_action = bel110_ice_tick days = 1 }
+  bel110_try_ice = yes
+ }
+}

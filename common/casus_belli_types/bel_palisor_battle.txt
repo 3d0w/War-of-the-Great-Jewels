@@ -1,0 +1,63 @@
+bel_palisor_battle_cb = {
+ icon = county_conquest_cb group = event ai = no allow_hostages = no truce_days = 0
+ should_invalidate = { bel_palisor_battle_enabled = no }
+ allowed_for_character = { bel_palisor_battle_enabled = yes this = character:bel_awake_fankil has_title = title:d_bel_hildorien }
+ allowed_against_character = { has_title = title:k_pal_avari }
+ cost = { prestige = { value = 0 } }
+ landless_attacker_needs_armies = no
+ on_primary_attacker_death = inherit
+ on_primary_defender_death = inherit
+ war_name = bel_palisor_battle_name
+ cb_name = bel_palisor_battle_name
+ cb_name_no_target = bel_palisor_battle_name
+ white_peace_possible = no
+ max_attacker_score_from_battles = 100
+ max_defender_score_from_battles = 100
+
+ on_victory_desc = {
+  first_valid = {
+   triggered_desc = { trigger = { scope:attacker = { is_local_player = yes } } desc = bel120_palisor_victory_as_fankil }
+   triggered_desc = { trigger = { scope:defender = { is_local_player = yes } } desc = bel120_palisor_victory_as_avari }
+   desc = bel120_palisor_victory_third_party
+  }
+ }
+ on_victory = {
+  hidden_effect = {
+   set_global_variable = { name = bel_palisor_resolving value = yes }
+   bel_palisor_mark_veterans = yes
+  }
+  # Like native conquest CBs, actual titled actors, title changes and contracts
+  # below are used by both the peace preview and the settlement.
+  bel_palisor_fankil_wins = yes
+  scope:attacker = { custom_tooltip = bel118_hope_evil }
+  bel120_palisor_after_war_display = yes
+  hidden_effect = { bel_palisor_offer_aftermath = yes }
+ }
+ on_defeat_desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { scope:attacker = { is_local_player = yes } global_var:bel_awake_ermon ?= { is_alive = yes } }
+    desc = bel120_palisor_defeat_as_fankil
+   }
+   triggered_desc = {
+    trigger = { scope:defender = { is_local_player = yes } global_var:bel_awake_ermon ?= { is_alive = yes } }
+    desc = bel120_palisor_defeat_as_avari
+   }
+   triggered_desc = { trigger = { global_var:bel_awake_ermon ?= { is_alive = yes } } desc = bel120_palisor_defeat_third_party }
+   desc = bel120_palisor_defeat_ermon_absent
+  }
+ }
+ on_defeat = {
+  hidden_effect = {
+   set_global_variable = { name = bel_palisor_resolving value = yes }
+   bel_palisor_mark_veterans = yes
+  }
+  bel_palisor_fankil_loses = yes
+  scope:defender = { custom_tooltip = bel118_hope_good }
+  bel120_palisor_after_war_display = yes
+  hidden_effect = { bel_palisor_offer_aftermath = yes }
+ }
+ on_white_peace_desc = { desc = bel118_cb_white_peace }
+ on_white_peace = { hidden_effect = { bel_palisor_mark_veterans = yes bel_palisor_offer_aftermath = yes } }
+ on_invalidated = { hidden_effect = { remove_global_variable = bel_palisor_war } }
+}

@@ -1,0 +1,63 @@
+﻿# Called by bel_awake_fire after all families have been created.
+# The original camp variables can later point to successors. Keep the two founders.
+wotgj_fa_initialize_opinion = {
+    if = {
+        limit = {
+            bel1497_early_start_trigger = yes
+            NOT = { has_global_variable = wotgj_fa_initialized }
+            OR = {
+                global_var:bel_awake_ermon ?= { is_alive = yes has_trait = wotgj_first_awakened }
+                global_var:bel_awake_elmir ?= { is_alive = yes has_trait = wotgj_first_awakened }
+            }
+        }
+        set_global_variable = wotgj_fa_initialized
+        global_var:bel_awake_ermon ?= {
+            if = {
+                limit = { is_alive = yes has_trait = wotgj_first_awakened }
+                set_global_variable = { name = wotgj_fa_ermon value = this }
+            }
+        }
+        global_var:bel_awake_elmir ?= {
+            if = {
+                limit = { is_alive = yes has_trait = wotgj_first_awakened }
+                set_global_variable = { name = wotgj_fa_elmir value = this }
+            }
+        }
+        every_living_character = {
+            limit = { is_human = yes }
+            wotgj_fa_sync_opinion = yes
+        }
+    }
+}
+
+# Character scope is the observer. No modifier stacks or applies to oneself.
+wotgj_fa_sync_opinion = {
+    if = {
+        limit = { exists = global_var:wotgj_fa_ermon }
+        wotgj_fa_sync_one = { TARGET = global_var:wotgj_fa_ermon }
+    }
+    if = {
+        limit = { exists = global_var:wotgj_fa_elmir }
+        wotgj_fa_sync_one = { TARGET = global_var:wotgj_fa_elmir }
+    }
+}
+
+wotgj_fa_sync_one = {
+    if = {
+        limit = { NOT = { this = $TARGET$ } }
+        if = {
+            limit = {
+                is_human = yes
+                $TARGET$ = { is_alive = yes has_trait = wotgj_first_awakened }
+            }
+            if = {
+                limit = { NOT = { has_opinion_modifier = { target = $TARGET$ modifier = wotgj_fa_first_awakened_opinion } } }
+                add_opinion = { target = $TARGET$ modifier = wotgj_fa_first_awakened_opinion }
+            }
+        }
+        else_if = {
+            limit = { has_opinion_modifier = { target = $TARGET$ modifier = wotgj_fa_first_awakened_opinion } }
+            remove_opinion = { target = $TARGET$ modifier = wotgj_fa_first_awakened_opinion }
+        }
+    }
+}

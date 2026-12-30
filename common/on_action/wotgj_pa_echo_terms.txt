@@ -1,0 +1,11 @@
+﻿# One unresolved settlement transaction, before the journey to Hildorien.
+# Never reapply independence during the struggle, at war or on a pulse.
+wotgj_pa_echo_terms_check = {
+ trigger = {
+  this = character:bel_awake_fankil wotgj_pa_bookmarks = yes
+  has_character_flag = wotgj_pa_echo_settled
+  is_alive = yes has_title = title:c_bel166_echo_01
+  NOR = { has_global_variable = wpc_oath has_character_flag = wpc_free_echo_founder }
+ }
+ effect = { wotgj_pa_echo_terms = yes }
+}

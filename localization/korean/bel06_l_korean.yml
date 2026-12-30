@@ -1,0 +1,11 @@
+﻿l_korean:
+ DISPLAY_CURRENT_BELERIAND_HOPE_VALUE: "$elven_hope_situation_sub_region_beleriand$ (#high [Situation.GetSubRegionByKey( 'beleriand' ).MakeScope.Var('beleriand_hope_value').GetValue]#! [hope|E])"
+ elven_subregion_beleriand: "#V #L Beleriand#!#!"
+ angband_orcs: "앙그반드 오르크"
+ angband_orcs_collective_noun: "앙그반드 오르크"
+ angband_orcs_prefix: "Angband"
+ angband_orcs_desc: "#size:15 [utumno|E]의 몰락 이후 앙그반드의 오르크들은 [sauroncharacter|E]의 지휘 아래 [angband|E] 깊숙한 곳에서 번성하며 주인 [morgothcharacter|E]의 귀환을 기다렸다.#!"
+ angband_orcs_history_loc: "[yearofthetreesage|E]에 [utumno|E]의 몰락 이후 살아남은 [CULTURE.GetName]의 자손에게서 유래했다."
+ bel_first_age_beleriand: "Beleriand"
+ elven_hope_situation_sub_region_beleriand: "Beleriand"
+ elven_hope_situation_sub_region_beleriand_desc: "별 아래 자리한 벨레리안드의 왕국들은 빛이 돌아오리라는 희망으로 가득하다."

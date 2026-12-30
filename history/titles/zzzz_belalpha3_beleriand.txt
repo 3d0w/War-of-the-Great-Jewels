@@ -1,0 +1,153 @@
+# Consolidated histories preserve the 1490 setup and later native successions.
+k_bel_brethil = {
+
+	5367.9.12 = {
+		holder = lineofhaleth3
+	}
+	5422.9.21 = {
+		holder = lineofhaleth4
+	}
+	5453.12.2 = {
+		holder = lineofhaleth5
+	}
+	5471.9.12 = {
+		holder = lineofhaleth6
+	}
+	5474.3.3 = {
+		holder = lineofhaleth10
+	}
+	5497.4.24 = {
+		holder = lineofhaleth11
+	}
+	5501.12.21 = {
+		holder = lineofhaleth14
+	}
+	5503.10.2 = {
+		holder = 0
+	}
+	4906.1.1 = {
+		holder = lineofelwe1
+		government = elven_government
+		liege = e_bel_doriath
+	}
+
+ 4972.1.1 = { holder = 0 liege = 0 } 
+}
+d_brethil = {
+
+	5367.9.12 = {
+		holder = lineofhaleth3
+	}
+	5422.9.21 = {
+		holder = lineofhaleth4
+	}
+	5453.12.2 = {
+		holder = lineofhaleth5
+	}
+	5471.9.12 = {
+		holder = lineofhaleth6
+	}
+	5474.3.3 = {
+		holder = lineofhaleth10
+	}
+	5497.4.24 = {
+		holder = lineofhaleth11
+	}
+	5501.12.21 = {
+		holder = lineofhaleth14
+	}
+	5503.10.2 = {
+		holder = 0
+	}
+	4906.1.1 = {
+		holder = lineofelwe1
+		government = elven_government
+		liege = k_bel_brethil
+	}
+
+ 4972.1.1 = { holder = 0 liege = 0 } 
+}
+c_bel_9002 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofelwe1
+		government = elven_government
+		liege = d_brethil
+	}
+	5367.9.12 = {
+		holder = lineofhaleth3
+	}
+	5422.9.21 = {
+		holder = lineofhaleth4
+	}
+	5453.12.2 = {
+		holder = lineofhaleth5
+	}
+	5471.9.12 = {
+		holder = lineofhaleth6
+	}
+	5474.3.3 = {
+		holder = lineofhaleth10
+	}
+	5497.4.24 = {
+		holder = lineofhaleth11
+	}
+	5501.12.21 = {
+		holder = lineofhaleth14
+	}
+	5503.10.2 = {
+		holder = 0
+	}
+
+ 4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government } 
+}
+c_bel_0097 = {
+	4906.1.1 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands change_development_level = -100 }
+}
+c_bel_0363 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofelwe1
+		government = elven_government
+		liege = d_brethil
+	}
+
+ 4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government } 
+}
+d_bel_nan_elmoth = {
+ 4972.1.1 = { holder = 0 liege = 0 } 
+
+	5118.3.20 = {
+		holder = lineofeol
+		liege = 0
+		government = elven_government
+	}
+}
+c_bel_0001 = {
+
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+ 4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government } 
+
+	5118.3.20 = {
+		holder = lineofeol
+		liege = d_bel_nan_elmoth
+		government = elven_government
+	}
+}
+b_bel_0700 = {
+ 4972.1.1 = { holder = k_wastelands_holder liege = c_bel_0001 government = wastelands_government } 
+
+	5118.3.20 = {
+		holder = lineofeol
+		liege = c_bel_0001
+		government = elven_government
+	}
+}

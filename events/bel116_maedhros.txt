@@ -1,0 +1,50 @@
+﻿
+namespace = bel116_maedhros
+bel116_maedhros.1 = {
+ type = character_event theme = elven title = bel116_maedhros.1.t
+ desc = { desc = bel116_maedhros.1.d desc = bel116_maedhros.1.elenwe }
+ left_portrait = { character = root animation = sadness }
+ right_portrait = { character = character:lineofmalantur11 animation = dead }
+ trigger = { this = character:lineoffeanor1 has_global_variable = bel113_ice_route has_global_variable = bel23_met_crossing }
+ immediate = { bel116_ice_character_losses = yes }
+ option = { name = bel116_maedhros.1.a trigger_event = { id = bel116_maedhros.2 days = 1 } }
+}
+bel116_maedhros.2 = {
+ type = character_event theme = war title = bel116_maedhros.2.t desc = bel116_maedhros.2.d
+ left_portrait = root right_portrait = character:bel26_melkor
+ trigger = { this = character:lineoffeanor1 OR = { has_global_variable = bel113_ice_route has_global_variable = bel121_maedhros_sea_route } NOT = { has_global_variable = bel116_lammoth_resolved } }
+ option = { name = bel116_maedhros.2.a hidden_effect = { bel116_lammoth_begin = yes } }
+}
+bel116_maedhros.3 = { type = character_event hidden = yes trigger = { this = character:lineoffeanor1 is_alive = yes NOT = { has_global_variable = bel116_lammoth_resolved } } immediate = { bel116_lammoth_begin = yes } }
+bel116_maedhros.4 = { type = character_event hidden = yes trigger = { this = character:lineoffeanor1 is_alive = yes has_global_variable = bel116_lammoth_pending } immediate = { bel116_lammoth_muster = yes } }
+bel116_maedhros.5 = { type = character_event hidden = yes trigger = { this = character:lineoffeanor1 is_alive = yes has_global_variable = bel116_lammoth_pending } immediate = { bel116_spawn_lammoth_raiders = yes } }
+bel116_maedhros.6 = { type = character_event theme = war title = bel116_maedhros.6.t desc = bel116_maedhros.6.d left_portrait = root option = { name = bel116_maedhros.6.a hidden_effect = { bel116_to_mithrim = yes } } }
+bel116_maedhros.7 = { type = character_event theme = war title = bel116_maedhros.7.t desc = bel116_maedhros.7.d left_portrait = { character = root animation = sadness } option = { name = bel116_maedhros.7.a } }
+bel116_maedhros.8 = { type = character_event theme = elven title = bel116_maedhros.8.t desc = bel116_maedhros.8.d left_portrait = root option = { name = bel116_maedhros.6.a hidden_effect = { bel116_to_mithrim = yes } } }
+bel116_maedhros.9 = {
+ type = character_event hidden = yes
+ trigger = { var:bel23_leg ?= flag:mithrim has_variable = bel23_destination location = var:bel23_destination domicile.domicile_location ?= var:bel23_destination is_travelling = no NOT = { exists = current_travel_plan } }
+ immediate = { bel116_mithrim_arrival = yes }
+}
+bel116_maedhros.10 = { type = character_event hidden = yes trigger = { this = character:lineoffeanor1 is_alive = yes has_global_variable = bel116_mithrim_started NOT = { has_global_variable = bel116_mithrim_complete } } immediate = { bel116_mithrim_check = yes } }
+
+bel116_maedhros.12 = {
+ type = character_event theme = elven title = bel116_maedhros.1.t
+ desc = { desc = bel116_maedhros.1.d desc = bel116_maedhros.1.none }
+ left_portrait = { character = root animation = sadness }
+ trigger = { this = character:lineoffeanor1 has_global_variable = bel113_ice_route }
+ option = { name = bel116_maedhros.1.a trigger_event = { id = bel116_maedhros.2 days = 1 } }
+}
+bel116_maedhros.13 = {
+ type = character_event theme = war title = bel116_maedhros.6.t
+ desc = { desc = bel116_maedhros.6.d desc = bel117_lammoth_argon_d }
+ left_portrait = { character = root animation = sadness }
+ right_portrait = { character = character:lineoffingolfin4 animation = dead }
+ option = { name = bel116_maedhros.6.a hidden_effect = { bel116_to_mithrim = yes } }
+}
+bel116_maedhros.14 = {
+ type = character_event theme = war title = bel117_lammoth_death_t desc = bel117_lammoth_death_d
+ left_portrait = { character = root animation = sadness }
+ right_portrait = character:bel26_melkor
+ option = { name = bel117_lammoth_death_a hidden_effect = { bel117_lammoth_massacre = yes } }
+}

@@ -1,0 +1,23 @@
+on_title_gain = { on_actions = { bel119_fingolfin_primary } }
+on_primary_title_change = { on_actions = { bel119_fingolfin_primary } }
+quarterly_playable_pulse = { on_actions = { bel119_fingolfin_primary bel119_angband_heir bel119_existing_korlan bel119_resume_edain_story } }
+bel119_fingolfin_primary = {
+ trigger = { this = character:lineoffinwe5 has_title = title:k_belalpha33_fingolfin primary_title.tier = tier_kingdom NOT = { primary_title = title:k_belalpha33_fingolfin } }
+ effect = { set_primary_title_to = title:k_belalpha33_fingolfin }
+}
+bel119_angband_heir = {
+ trigger = { this = character:bel26_melkor has_title = title:k_bel_angband character:lineofsauron = { is_alive = yes } NOT = { designated_heir = character:lineofsauron } }
+ effect = { bel119_designate_sauron = yes }
+}
+bel119_existing_korlan = {
+ trigger = { bel1497_early_start_trigger = yes culture = culture:koronandi has_title = title:c_korlan has_government = administrative_government }
+ effect = { bel119_korlan_republic = yes }
+}
+
+bel119_resume_edain_story = {
+ trigger = { has_global_variable = bel_palisor_battle_finished OR = { this = character:lineoffinarfin1 this = character:lineoffinwe5 } }
+ effect = {
+  if = { limit = { this = character:lineoffinarfin1 } global_var:bel_awake_beor ?= { bel119_prepare_edain_offer = yes } }
+  else = { global_var:bel_awake_hador ?= { bel119_prepare_edain_offer = yes } }
+ }
+}

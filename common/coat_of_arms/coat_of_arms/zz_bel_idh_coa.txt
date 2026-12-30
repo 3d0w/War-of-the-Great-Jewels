@@ -1,0 +1,69 @@
+﻿# Blason d'Estë (dynastie Îdh) : valide
+dynasty_bel_idh = {
+	pattern="pattern_solid.dds"
+	color1=rgb { 150 130 175 }
+	color2=rgb { 235 225 215 }
+	color3=white
+	colored_emblem={
+		color1=white
+		color2=white
+		texture="ce_cc_edain_border_31.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 70 130 90 }
+		color2=rgb { 70 130 90 }
+		texture="ce_elven_leaf2.dds"
+		instance={
+			position={ 0.500000 0.500000 }
+			scale={ 0.750000 0.750000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=yellow
+		texture="ce_waterlily.dds"
+		instance={
+			position={ 0.500000 0.500000 }
+			scale={ 0.300000 0.300000 }
+			depth=3.010000
+		}
+	}
+}
+house_bel_idh = {
+	pattern="pattern_solid.dds"
+	color1=rgb { 150 130 175 }
+	color2=rgb { 235 225 215 }
+	color3=white
+	colored_emblem={
+		color1=white
+		color2=white
+		texture="ce_cc_edain_border_31.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 70 130 90 }
+		color2=rgb { 70 130 90 }
+		texture="ce_elven_leaf2.dds"
+		instance={
+			position={ 0.500000 0.500000 }
+			scale={ 0.750000 0.750000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=yellow
+		texture="ce_waterlily.dds"
+		instance={
+			position={ 0.500000 0.500000 }
+			scale={ 0.300000 0.300000 }
+			depth=3.010000
+		}
+	}
+}

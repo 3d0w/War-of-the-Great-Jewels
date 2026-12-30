@@ -1,0 +1,119 @@
+﻿wpc_claimwars_k_nargubraz_decision = {
+ title = wpc_claimwars_k_nargubraz_decision
+ desc = wpc_claimwars_k_nargubraz_decision_desc
+ selection_tooltip = wpc_claimwars_k_nargubraz_decision_tooltip
+ confirm_text = wpc_claimwars_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_04.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 91
+ is_shown = { wpc_claimwars_shown = { CROWN = k_nargubraz } }
+ is_valid = {
+  custom_tooltip = { text = wpc_claimwars_ready_tt wpc_claimwars_ready = { CROWN = k_nargubraz } }
+ }
+ cost = { prestige = 500 }
+ effect = {
+  custom_tooltip = wpc_claimwars_action_tt
+  if = {
+   limit = { has_global_variable = wpc_defender_won }
+   custom_tooltip = wpc_claimwars_dark_result
+  }
+  else = { custom_tooltip = wpc_claimwars_light_result }
+  hidden_effect = { wpc_claimwars_launch = { CROWN = k_nargubraz } }
+ }
+ ai_check_interval = 3
+ ai_potential = { wpc_claimwars_shown = { CROWN = k_nargubraz } }
+ ai_will_do = {
+  base = 80
+  modifier = { factor = 0 OR = { prestige < 500 is_at_war = yes } }
+ }
+}
+
+wpc_claimwars_k_baraz_lagil_decision = {
+ title = wpc_claimwars_k_baraz_lagil_decision
+ desc = wpc_claimwars_k_baraz_lagil_decision_desc
+ selection_tooltip = wpc_claimwars_k_baraz_lagil_decision_tooltip
+ confirm_text = wpc_claimwars_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_04.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 91
+ is_shown = { wpc_claimwars_shown = { CROWN = k_baraz_lagil } }
+ is_valid = {
+  custom_tooltip = { text = wpc_claimwars_ready_tt wpc_claimwars_ready = { CROWN = k_baraz_lagil } }
+ }
+ cost = { prestige = 500 }
+ effect = {
+  custom_tooltip = wpc_claimwars_action_tt
+  if = {
+   limit = { has_global_variable = wpc_defender_won }
+   custom_tooltip = wpc_claimwars_dark_result
+  }
+  else = { custom_tooltip = wpc_claimwars_light_result }
+  hidden_effect = { wpc_claimwars_launch = { CROWN = k_baraz_lagil } }
+ }
+ ai_check_interval = 3
+ ai_potential = { wpc_claimwars_shown = { CROWN = k_baraz_lagil } }
+ ai_will_do = {
+  base = 80
+  modifier = { factor = 0 OR = { prestige < 500 is_at_war = yes } }
+ }
+}
+
+wpc_claimwars_k_gamil_nala_decision = {
+ title = wpc_claimwars_k_gamil_nala_decision
+ desc = wpc_claimwars_k_gamil_nala_decision_desc
+ selection_tooltip = wpc_claimwars_k_gamil_nala_decision_tooltip
+ confirm_text = wpc_claimwars_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_04.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 91
+ is_shown = { wpc_claimwars_shown = { CROWN = k_gamil_nala } }
+ is_valid = {
+  custom_tooltip = { text = wpc_claimwars_ready_tt wpc_claimwars_ready = { CROWN = k_gamil_nala } }
+ }
+ cost = { prestige = 500 }
+ effect = {
+  custom_tooltip = wpc_claimwars_action_tt
+  if = {
+   limit = { has_global_variable = wpc_defender_won }
+   custom_tooltip = wpc_claimwars_dark_result
+  }
+  else = { custom_tooltip = wpc_claimwars_light_result }
+  hidden_effect = { wpc_claimwars_launch = { CROWN = k_gamil_nala } }
+ }
+ ai_check_interval = 3
+ ai_potential = { wpc_claimwars_shown = { CROWN = k_gamil_nala } }
+ ai_will_do = {
+  base = 80
+  modifier = { factor = 0 OR = { prestige < 500 is_at_war = yes } }
+ }
+}
+
+wpc_claimwars_k_kibilzahar_decision = {
+ title = wpc_claimwars_k_kibilzahar_decision
+ desc = wpc_claimwars_k_kibilzahar_decision_desc
+ selection_tooltip = wpc_claimwars_k_kibilzahar_decision_tooltip
+ confirm_text = wpc_claimwars_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_04.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 91
+ is_shown = { wpc_claimwars_shown = { CROWN = k_kibilzahar } }
+ is_valid = {
+  custom_tooltip = { text = wpc_claimwars_ready_tt wpc_claimwars_ready = { CROWN = k_kibilzahar } }
+ }
+ cost = { prestige = 500 }
+ effect = {
+  custom_tooltip = wpc_claimwars_action_tt
+  if = {
+   limit = { has_global_variable = wpc_defender_won }
+   custom_tooltip = wpc_claimwars_dark_result
+  }
+  else = { custom_tooltip = wpc_claimwars_light_result }
+  hidden_effect = { wpc_claimwars_launch = { CROWN = k_kibilzahar } }
+ }
+ ai_check_interval = 3
+ ai_potential = { wpc_claimwars_shown = { CROWN = k_kibilzahar } }
+ ai_will_do = {
+  base = 80
+  modifier = { factor = 0 OR = { prestige < 500 is_at_war = yes } }
+ }
+}

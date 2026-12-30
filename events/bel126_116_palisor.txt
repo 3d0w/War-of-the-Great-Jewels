@@ -1,0 +1,62 @@
+﻿namespace = bel126
+
+bel126.1 = {
+ type = character_event
+ theme = elven
+ title = bel126.1.t
+ desc = bel126.1.desc
+ override_background = { reference = wilderness_forest_deep }
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = character:lineoflanthir1 animation = personality_honorable }
+ trigger = { bel126_tareg_journey_available = yes }
+ option = {
+  name = bel126.1.west
+  trigger = { is_travelling = no is_imprisoned = no }
+  ai_chance = { base = 100 }
+  custom_tooltip = bel126_tareg_west_tt
+  hidden_effect = { bel126_116_tareg_travel = yes }
+ }
+ option = {
+  name = bel126.1.stay
+  ai_chance = {
+   base = 1
+   modifier = { factor = 0 is_travelling = no is_imprisoned = no }
+  }
+ }
+}
+
+bel126.2 = {
+ type = character_event hidden = yes
+ trigger = {
+  game_start_date = 5118.3.20 is_alive = yes has_title = title:d_laamp_belalpha28_tareg
+  title:d_laamp_belalpha28_tareg.var:bel115_route ?= { this = flag:bel126_tareg_west }
+ }
+ immediate = {
+  if = { limit = { OR = { is_travelling = yes exists = current_travel_plan } } trigger_event = { id = bel126.2 days = 1 } }
+  else_if = {
+   limit = { bel136_at_destination = { DEST = province:9682 } }
+   bel126_116_tareg_arrive = yes
+  }
+  else = { bel126_116_tareg_travel = yes }
+ }
+}
+
+bel126.3 = {
+ type = character_event
+ theme = elven
+ title = bel126.3.t
+ desc = bel126.3.desc
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = scope:bel126_tareg_patron animation = personality_honorable }
+ option = { name = bel126.3.a }
+}
+
+bel126.4 = {
+ type = character_event
+ theme = elven
+ title = bel126.4.t
+ desc = bel126.4.desc
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = scope:bel126_tareg_captain animation = personality_honorable }
+ option = { name = bel126.4.a }
+}

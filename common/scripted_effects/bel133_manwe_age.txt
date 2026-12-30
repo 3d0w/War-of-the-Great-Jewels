@@ -1,0 +1,12 @@
+﻿bel133_align_manwe_age = {
+  character:lineofmanwe ?= {
+    if = {
+      limit = {
+        is_alive = yes
+        character:lineofeonwe ?= { is_alive = yes }
+        NOT = { age = character:lineofeonwe.age }
+      }
+      set_age = character:lineofeonwe.age
+    }
+  }
+}

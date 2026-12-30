@@ -1,0 +1,35 @@
+﻿d_laamp_bel18_thulin = {
+ color = { 85 100 130 }
+ capital = c_gundabad
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+
+d_laamp_bel18_bavor = {
+ color = { 185 170 151 }
+ capital = c_gundabad
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+
+d_laamp_bel18_sindri = {
+ color = { 210 136 27 }
+ capital = c_gundabad
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}

@@ -1,0 +1,40 @@
+﻿bel11_eldar_menegroth = {
+	county = c_bel_0358
+	barony = b_bel_0674
+	character_modifier = {
+		controlled_province_advantage = 10
+		monthly_piety = 1
+	}
+}
+bel11_eldar_hithlum = {
+	county = c_bel_0017
+	barony = b_bel_0070
+	character_modifier = {
+		knight_limit = 2
+		knight_effectiveness_mult = 0.2
+	}
+}
+bel11_eldar_nargothrond = {
+	county = c_bel_0548
+	barony = b_bel_0812
+	character_modifier = {
+		martial = 1
+		stewardship = 1
+	}
+}
+bel11_eldar_gondolin = {
+	county = c_bel_0544
+	barony = b_bel_0495
+	character_modifier = {
+		monthly_learning_lifestyle_xp_gain_mult = 0.1
+		stress_gain_mult = -0.1
+	}
+}
+bel11_eldar_tol_galen = {
+	county = c_bel_0240
+	barony = b_bel_1310
+	character_modifier = {
+		opinion_of_same_faith = 5
+		monthly_piety = 0.3
+	}
+}

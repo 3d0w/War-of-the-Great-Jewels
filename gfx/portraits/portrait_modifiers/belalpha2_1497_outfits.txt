@@ -1,0 +1,52 @@
+belalpha2_morgoth_outfit = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ dressed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = belalpha2_mesohair_northern_01b accessory = mesohair_northern_01b }
+   accessory = { mode = add gene = clothes template = belalpha2_male_clothes_hedge_knight_war_01 accessory = male_clothes_hedge_knight_war_01 }
+   accessory = { mode = add gene = headgear template = belalpha2_male_headgear_sauron_crown accessory = male_headgear_sauron_crown }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+   accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:bel26_melkor OR = { bel_pre_exile_bookmark = yes game_start_date = 4972.1.1 game_start_date = 5118.3.20 } }
+  }
+ }
+}
+belalpha2_feanor_outfit = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ dressed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = belalpha2_m_clothes_noldor_war_feanorian accessory = m_clothes_noldor_war_feanorian }
+   accessory = { mode = add gene = headgear template = belalpha2_male_headgear_elven_royalty_01 accessory = male_headgear_elven_royalty_01 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+   accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:lineoffinwe3 game_start_date = 4972.1.1 }
+  }
+ }
+}
+belalpha2_fingolfin_outfit = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ dressed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = belalpha2_m_clothes_noldor_war_02 accessory = m_clothes_noldor_war_02 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+   accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+   accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:lineoffinwe5 game_start_date = 4972.1.1 }
+  }
+ }
+}

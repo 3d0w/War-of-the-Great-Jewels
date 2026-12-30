@@ -1,0 +1,203 @@
+﻿namespace = belalpha31
+belalpha31.10 = {
+ type = character_event theme = orcs title = belalpha31.10.t desc = belalpha31.10.desc
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:lineoffinwe3 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha31_notice_10 } }
+ immediate = { add_character_flag = belalpha31_notice_10 }
+ option = { name = belalpha31.10.a }
+}
+belalpha31.11 = {
+ type = character_event theme = orcs title = belalpha31.11.t desc = belalpha31.11.desc
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:lineoffinwe3 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha31_notice_11 } }
+ immediate = { add_character_flag = belalpha31_notice_11 }
+ option = { name = belalpha31.11.a }
+}
+belalpha31.12 = {
+ type = character_event theme = orcs title = belalpha31.12.t desc = belalpha31.12.desc
+ left_portrait = { character = root animation = laugh }
+ right_portrait = { character = character:lineoffeanor1 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha31_notice_12 } }
+ immediate = { add_character_flag = belalpha31_notice_12 }
+ option = { name = belalpha31.12.a }
+}
+belalpha31.13 = {
+ type = character_event theme = orcs title = belalpha31.13.t desc = belalpha31.13.desc
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:lineoffinwe3 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha31_notice_13 } }
+ immediate = { add_character_flag = belalpha31_notice_13 }
+ option = { name = belalpha31.13.a }
+}
+belalpha31.14 = {
+ type = character_event theme = orcs title = belalpha31.14.t desc = belalpha31.14.desc
+ left_portrait = { character = root animation = personality_callous }
+ right_portrait = { character = character:lineoffinwe3 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha31_notice_14 } }
+ immediate = { add_character_flag = belalpha31_notice_14 }
+ option = { name = belalpha31.14.a }
+}
+belalpha31.15 = {
+ type = character_event theme = orcs title = belalpha31.15.t desc = belalpha31.15.desc
+ left_portrait = { character = root animation = scheme }
+ right_portrait = { character = character:lineoffeanor1 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha31_notice_15 } }
+ immediate = { add_character_flag = belalpha31_notice_15 }
+ option = { name = belalpha31.15.a }
+}
+belalpha31.16 = {
+ type = character_event theme = orcs title = belalpha31.16.t desc = belalpha31.16.desc
+ left_portrait = { character = root animation = personality_callous }
+ right_portrait = { character = character:lineoffeanor1 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha31_notice_16 } }
+ immediate = { add_character_flag = belalpha31_notice_16 }
+ option = { name = belalpha31.16.a }
+}
+belalpha31.17 = {
+ type = character_event theme = orcs title = belalpha31.17.t desc = belalpha31.17.desc
+ left_portrait = { character = root animation = laugh }
+ right_portrait = { character = character:lineoffeanor1 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha31_notice_17 } }
+ immediate = { add_character_flag = belalpha31_notice_17 }
+ option = { name = belalpha31.17.a }
+}
+belalpha31.20 = {
+ type = character_event theme = orcs title = belalpha31.20.t desc = belalpha31.20.desc
+ left_portrait = { character = root animation = scheme }
+ right_portrait = { character = character:lineofsauron }
+ lower_left_portrait = { character = character:lineoffeanor1 }
+ trigger = { this = character:bel26_melkor is_alive = yes character:lineoffeanor1 = { is_alive = yes } NOT = { has_character_flag = belalpha31_envoy_decided } }
+ option = {
+  name = belalpha31.20.a ai_chance = { base = 100 }
+  trigger = { character:lineofsauron = { is_alive = yes is_imprisoned = no } }
+  hidden_effect = { add_character_flag = belalpha31_envoy_decided
+   character:lineoffeanor1 ?= {
+    if = { limit = { wotgj_fin_pending = yes }
+     add_character_flag = wotgj_fin_envoy_watch
+     trigger_event = { id = wotgj_fin.1 days = 30 }
+    }
+   }
+   character:lineofsauron = { set_knight_status = forbid commanding_army ?= { remove_commander = yes } trigger_event = { id = belalpha29.13 days = 1 } } }
+ }
+ option = {
+  name = belalpha31.20.b ai_chance = { base = 0 modifier = { add = 100 character:lineofsauron = { OR = { is_alive = no is_imprisoned = yes } } } }
+  hidden_effect = { add_character_flag = belalpha31_envoy_decided character:lineoffeanor1 = { trigger_event = { id = belalpha31.30 days = 1 } } }
+ }
+}
+belalpha31.30 = {
+ type = character_event theme = elven title = belalpha31.30.t desc = belalpha31.30.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = sadness }
+ right_portrait = { character = character:lineoffeanor2 animation = sadness }
+ trigger = {
+  this = character:lineoffeanor1 is_alive = yes is_imprisoned = no
+  NOT = { has_character_flag = belalpha31_maedhros_settlement_decided }
+  # A missed travel callback is not a refusal of the terms.
+  NOT = { wotgj_fin_parley_committed = yes }
+ }
+ option = { name = belalpha29.21.a ai_chance = { base = 0 } hidden_effect = { add_character_flag = belalpha31_maedhros_settlement_decided add_character_flag = belalpha34_arc_closed character:lineoffinwe5 = { trigger_event = { id = belalpha34.1 days = 1 } } } }
+ option = { name = belalpha29.initial_barad.a ai_chance = { base = 100 } hidden_effect = { add_character_flag = belalpha31_maedhros_settlement_decided } belalpha29_begin_barad = yes }
+}
+# Let the duel's fatal wounds be resolved after combat, so the transmitted host
+# contains survivors of the battle, not the troop count halfway through it.
+belalpha31.50 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe3 is_alive = yes }
+ immediate = {
+  if = { limit = { any_army = { is_army_in_combat = yes } } trigger_event = { id = belalpha31.50 days = 1 } }
+  else = { trigger_event = belalpha22.5 }
+ }
+}
+belalpha31.51 = { type = character_event hidden = yes
+ trigger = { this = character:lineoffeanor1 is_alive = yes NOT = { has_character_flag = belalpha39_inheritance_consolidated } }
+ immediate = {
+  bel47_inherit_exile_camp = yes
+  if = {
+   limit = {
+    has_character_flag = wotgj_fin_mission
+    NOT = { wotgj_fin_pending = yes }
+   }
+   # An actual settlement owns its own muster. Never recycle its regiments.
+   add_character_flag = belalpha39_inheritance_consolidated
+  }
+  else_if = {
+   limit = { wotgj_fin_pending = yes NOT = { exists = domicile } NOT = { any_army = { is_army_in_combat = yes } } }
+   if = {
+    limit = { NOT = { has_character_flag = wotgj_fin_camp_grace } }
+    add_character_flag = wotgj_fin_camp_grace
+    trigger_event = { id = belalpha31.51 days = 3 }
+   }
+   else_if = {
+    limit = { NOT = { has_character_flag = wotgj_fin_camp_rebuilt } }
+    add_character_flag = wotgj_fin_camp_rebuilt
+    if = {
+     limit = { has_title = title:d_laamp_bel1497_feanor any_held_title = { has_variable = bel40_camp_title } }
+     bel40_close_camp = yes
+    }
+    bel47_inherit_exile_camp = yes
+    trigger_event = { id = belalpha31.51 days = 3 }
+   }
+   else = {
+    add_character_flag = belalpha39_inheritance_consolidated
+    if = {
+     limit = { has_title = title:d_laamp_bel1497_feanor }
+     add_character_flag = wotgj_fin_shore
+     trigger_event = belalpha29.10
+    }
+    else = { wotgj_fin_no_parley = yes }
+   }
+  }
+  else_if = { limit = { OR = { any_army = { is_army_in_combat = yes } AND = { bel170_feanorian_succession = yes NOT = { exists = domicile } } } } trigger_event = { id = belalpha31.51 days = 1 } }
+  else = {
+   add_character_flag = belalpha39_inheritance_consolidated
+   set_variable = { name = belalpha39_inherited_swords value = var:belalpha38_host_swords }
+   set_variable = { name = belalpha39_inherited_cavalry value = var:belalpha38_host_cavalry }
+   save_scope_as = belalpha39_inheritor
+   if = { limit = { has_variable_list = belalpha38_host_regiments }
+    every_in_list = { variable = belalpha38_host_regiments limit = { regiment_owner = scope:belalpha39_inheritor } destroy_maa_regiment = yes }
+   }
+   every_maa_regiment = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } } destroy_maa_regiment = yes }
+   every_army = { every_army_maa_regiment = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } } destroy_maa_regiment = yes } }
+   clear_variable_list = belalpha38_host_regiments
+   if = { limit = { OR = { var:belalpha39_inherited_swords > 0 var:belalpha39_inherited_cavalry > 0 } }
+    spawn_army = { name = bel1497_feanor_host location = domicile.domicile_location origin = domicile.domicile_location inheritable = yes uses_supply = no save_scope_as = belalpha39_inherited_army
+     men_at_arms = { type = noldor_swordsmen men = var:belalpha39_inherited_swords }
+     men_at_arms = { type = noldor_cavalry men = var:belalpha39_inherited_cavalry }
+    }
+    save_scope_as = belalpha38_host_owner
+    scope:belalpha39_inherited_army ?= { every_army_maa_regiment = { belalpha38_register_regiment = yes } }
+   }
+   remove_variable = belalpha31_inherit_swords remove_variable = belalpha31_inherit_cavalry
+  }
+ }
+}
+belalpha31.61 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe5 is_alive = yes }
+ immediate = {
+  if = { limit = { OR = { is_travelling = yes exists = current_travel_plan } } trigger_event = { id = belalpha31.61 days = 1 } }
+  else_if = {
+   limit = { domicile.domicile_location.county ?= title:c_bel_0049 NOT = { has_character_flag = belalpha31_fingolfin_arrived } }
+   bel1112_remove_crossing_guard = yes
+   bel135_mithrim_landing = yes
+   add_character_flag = belalpha31_fingolfin_arrived
+   if = { limit = { has_global_variable = bel41_ice } character:lineoffinwe8 = { trigger_event = { id = bel41.12 days = 1 } } }
+   else = { trigger_event = { id = belalpha34.1 days = 1 } } }
+ }
+}
+belalpha31.70 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineofmeglasul1 is_alive = yes has_title = title:d_laamp_belalpha29_cuind bel1497_early_start_trigger = yes }
+ immediate = { belalpha31_collect_cuind = yes trigger_event = { id = belalpha31.70 days = 30 } }
+}
+
+belalpha31.71 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffeanor1 is_alive = yes has_title = title:d_laamp_bel1497_feanor }
+ immediate = {
+  belalpha32_roaming_crown = yes
+  every_courtier_or_guest = { if = { limit = { has_character_flag = belalpha18_noldor_exile } set_variable = { name = belalpha18_exile_host value = root } } }
+ }
+}

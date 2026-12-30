@@ -1,0 +1,90 @@
+﻿quarterly_playable_pulse = { on_actions = { bel23_recover bel29_recover_succession } }
+bel23_recover = {
+ trigger = { is_ai = no bel_pre_exile_bookmark = yes has_global_variable = bel_exile21_departed
+ OR = { NOT = { has_global_variable = bel23_arms_done } AND = { NOT = { has_global_variable = bel23_started } OR = { has_global_variable = bel_formenos_feanor_fell has_global_variable = bel_formenos_feanor_victory } } } }
+ effect = { bel23_arms = yes set_global_variable = bel23_arms_done
+  if = { limit = { has_global_variable = bel_formenos_feanor_fell } trigger_event = { on_action = bel26_after_succession } }
+  else = { bel23_begin = yes }
+ }
+}
+on_army_enter_province = { on_actions = { bel23_pay_losses } }
+on_combat_unit_join_side = { on_actions = { bel23_pay_losses } }
+bel23_pay_losses = {
+ trigger = { scope:army.army_owner ?= { var:bel23_owed > 0 } }
+ effect = { scope:army = { every_army_maa_regiment = { bel23_debit = yes } } }
+}
+
+bel23_watch_tirion = {
+ trigger = { is_alive = yes var:bel23_leg ?= flag:tirion has_variable = bel23_destination }
+ effect = { bel111_camp_leg_tick = { DEST = province:3900 EVENT = bel23.3 LEG = tirion WATCH = bel23_watch_tirion } }
+}
+
+bel23_watch_harbour = {
+ trigger = { is_alive = yes var:bel23_leg ?= flag:harbour has_variable = bel23_destination }
+ effect = { bel111_camp_leg_tick = { DEST = province:3902 EVENT = bel23.4 LEG = harbour WATCH = bel23_watch_harbour } }
+}
+
+bel23_watch_ice_lammoth = {
+ trigger = {
+  is_alive = yes has_character_flag = bel113_ice_party_member
+  var:bel23_leg ?= flag:ice_lammoth has_variable = bel23_destination
+  NOT = { has_character_flag = bel113_ice_arrived }
+ }
+ effect = {
+  bel113_keep_ice_food = yes
+  bel111_camp_leg_tick = { DEST = province:8173 EVENT = bel23.21 LEG = ice_lammoth WATCH = bel23_watch_ice_lammoth }
+ }
+}
+
+bel23_watch_crossing = {
+ trigger = { is_alive = yes var:bel23_leg ?= flag:crossing }
+ effect = { trigger_event = bel23.6 }
+}
+
+on_army_monthly = { on_actions = { bel23_pay_stationary } }
+bel23_pay_stationary = {
+ trigger = { var:bel23_owed > 0 }
+ effect = { every_army = { every_army_maa_regiment = { bel23_debit = yes } } }
+}
+
+# Also handles calls already queued under 1.2.1.28.
+bel26_after_succession = {
+ trigger = {
+  bel_pre_exile_bookmark = yes has_global_variable = bel_formenos_feanor_fell
+  NOT = { has_global_variable = bel23_started }
+  has_dlc_feature = roads_to_power character:lineoffeanor1 ?= { is_alive = yes }
+ }
+ effect = {
+  character:lineoffeanor1 = { bel28_exchange_formenos = yes }
+  bel_exile21_departure = yes
+  bel23_begin = yes
+ }
+}
+
+bel29_recover_succession = {
+ trigger = {
+  this = character:lineoffeanor1
+  bel_pre_exile_bookmark = yes has_global_variable = bel_formenos_feanor_fell
+  NOT = { has_global_variable = bel23_started } has_dlc_feature = roads_to_power
+ }
+ effect = { trigger_event = { on_action = bel26_after_succession } }
+}
+
+bel31_check_sons = {
+ trigger = { this = character:lineoffeanor1 has_title = title:c_himring has_global_variable = bel_formenos_feanor_fell }
+ effect = {
+  if = { limit = { has_global_variable = bel27_finarfin_joined }
+   character:lineoffinwe8 ?= { bel32_crown_nargothrond = yes bel30_tribute_to_maedhros = yes }
+  }
+  bel31_bind_sons = yes
+ }
+}
+
+on_combat_end_winner = { on_actions = { bel116_lammoth_battle_result } }
+bel116_lammoth_battle_result = { effect = { bel116_lammoth_combat = yes } }
+on_death = { on_actions = { bel116_ice_elenwe_died } }
+bel116_ice_elenwe_died = { trigger = { this = character:lineofmalantur11 has_character_flag = bel116_ice_traveller NOT = { has_global_variable = bel23_met_crossing } } effect = { add_character_flag = bel116_ice_deceased } }
+bel116_watch_mithrim = {
+ trigger = { is_alive = yes var:bel23_leg ?= flag:mithrim has_variable = bel23_destination }
+ effect = { bel111_camp_leg_tick = { DEST = var:bel23_destination EVENT = bel116_maedhros.9 LEG = mithrim WATCH = bel116_watch_mithrim } }
+}

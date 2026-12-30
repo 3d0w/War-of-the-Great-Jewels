@@ -1,0 +1,974 @@
+﻿pdxmesh = {
+	name = "gondolin_roche_mesh"
+	file = "gondolin_roche.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_roche"
+		index = 0
+		texture_diffuse = "gondolin_roche_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_hill_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+pdxmesh = {
+	name = "gondolin_colonie_mesh"
+	file = "gondolin_colonie.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_colimacon"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+pdxmesh = {
+	name = "gondolin_palais_mesh"
+	file = "gondolin_palais.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_colimacon"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "tt_bark"
+		index = 0
+		texture_diffuse = "bel_two_trees_bark_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_hill_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "tt_leaves"
+		index = 0
+		texture_diffuse = "bel_two_trees_leaves_diffuse.dds"
+		texture_normal = "tree_leaf_01_normal.dds"
+		texture_specular = "tree_leaf_01_properties.dds"
+		shader = "standard_alpha_to_coverage"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_eau"
+		index = 0
+		texture_diffuse = "nodiffuse.dds"
+		texture_normal = "nonormal.dds"
+		texture_specular = "nospec.dds"
+		shader = "lake"
+		shader_file = "gfx/FX/pdxwater.shader"
+		subpass = Water
+	}
+	meshsettings = {
+		name = "gondolin_fond"
+		index = 0
+		texture_diffuse = "gondolin_fond_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+pdxmesh = {
+	name = "gondolin_palais_tour_mesh"
+	file = "gondolin_palais_tour.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_colimacon"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "tt_bark"
+		index = 0
+		texture_diffuse = "bel_two_trees_bark_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_hill_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "tt_leaves"
+		index = 0
+		texture_diffuse = "bel_two_trees_leaves_diffuse.dds"
+		texture_normal = "tree_leaf_01_normal.dds"
+		texture_specular = "tree_leaf_01_properties.dds"
+		shader = "standard_alpha_to_coverage"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_eau"
+		index = 0
+		texture_diffuse = "nodiffuse.dds"
+		texture_normal = "nonormal.dds"
+		texture_specular = "nospec.dds"
+		shader = "lake"
+		shader_file = "gfx/FX/pdxwater.shader"
+		subpass = Water
+	}
+	meshsettings = {
+		name = "gondolin_fond"
+		index = 0
+		texture_diffuse = "gondolin_fond_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_tour_roi"
+		index = 0
+		texture_diffuse = "gondolin_tour_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_muraille"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_cypress"
+		index = 0
+		texture_diffuse = "tree_birch_diffuse.dds"
+		texture_normal = "tree_birch_normal.dds"
+		texture_specular = "tree_birch_properties.dds"
+		texture = { file = "tree_pine_impassable_01_a_tint.dds" index = 3 srgb = yes }
+		shader = "tree"
+		shader_file = "gfx/FX/tree.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+pdxmesh = {
+	name = "gondolin_fontaine_mesh"
+	file = "gondolin_fontaine.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_cypress"
+		index = 0
+		texture_diffuse = "tree_birch_diffuse.dds"
+		texture_normal = "tree_birch_normal.dds"
+		texture_specular = "tree_birch_properties.dds"
+		texture = { file = "tree_pine_impassable_01_a_tint.dds" index = 3 srgb = yes }
+		shader = "tree"
+		shader_file = "gfx/FX/tree.shader"
+	}
+	meshsettings = {
+		name = "gondolin_eau"
+		index = 0
+		texture_diffuse = "nodiffuse.dds"
+		texture_normal = "nonormal.dds"
+		texture_specular = "nospec.dds"
+		shader = "lake"
+		shader_file = "gfx/FX/pdxwater.shader"
+		subpass = Water
+	}
+	meshsettings = {
+		name = "gondolin_fond"
+		index = 0
+		texture_diffuse = "gondolin_fond_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_ecume"
+		index = 0
+		texture_diffuse = "gondolin_eau_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+pdxmesh = {
+	name = "gondolin_portail_mesh"
+	file = "gondolin_portail.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_cypress"
+		index = 0
+		texture_diffuse = "tree_birch_diffuse.dds"
+		texture_normal = "tree_birch_normal.dds"
+		texture_specular = "tree_birch_properties.dds"
+		texture = { file = "tree_pine_impassable_01_a_tint.dds" index = 3 srgb = yes }
+		shader = "tree"
+		shader_file = "gfx/FX/tree.shader"
+	}
+	meshsettings = {
+		name = "gondolin_muraille"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_mur"
+		index = 0
+		texture_diffuse = "gondolin_mur_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_stairs"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_steps"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_tower"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		texture = { file = "elven_tirion_unique.dds" index = 5 }
+		shader = "standard_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_palais_entity"
+	pdxmesh = "gondolin_palais_mesh"
+}
+entity = {
+	name = "gondolin_palais_tour_entity"
+	pdxmesh = "gondolin_palais_tour_mesh"
+}
+entity = {
+	name = "gondolin_colonie_entity"
+	pdxmesh = "gondolin_colonie_mesh"
+}
+entity = {
+	name = "gondolin_roche_entity"
+	pdxmesh = "gondolin_roche_mesh"
+}
+entity = {
+	name = "gondolin_fontaine_entity"
+	pdxmesh = "gondolin_fontaine_mesh"
+}
+entity = {
+	name = "gondolin_portail_entity"
+	pdxmesh = "gondolin_portail_mesh"
+}
+
+pdxmesh = {
+	name = "gondolin_folkwell_mesh"
+	file = "gondolin_folkwell.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_eau"
+		index = 0
+		texture_diffuse = "nodiffuse.dds"
+		texture_normal = "nonormal.dds"
+		texture_specular = "nospec.dds"
+		shader = "lake"
+		shader_file = "gfx/FX/pdxwater.shader"
+		subpass = Water
+	}
+	meshsettings = {
+		name = "gondolin_fond"
+		index = 0
+		texture_diffuse = "gondolin_fond_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_arche"
+		index = 0
+		texture_diffuse = "gondolin_arche_diffuse.dds"
+		texture_normal = "building_special_bridge_of_skulls_normal.dds"
+		texture_specular = "building_special_bridge_of_skulls_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_cypress"
+		index = 0
+		texture_diffuse = "tree_birch_diffuse.dds"
+		texture_normal = "tree_birch_normal.dds"
+		texture_specular = "tree_birch_properties.dds"
+		texture = { file = "tree_pine_impassable_01_a_tint.dds" index = 3 srgb = yes }
+		shader = "tree"
+		shader_file = "gfx/FX/tree.shader"
+	}
+	meshsettings = {
+		name = "tt_bark"
+		index = 0
+		texture_diffuse = "bel_two_trees_bark_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_hill_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "tt_leaves"
+		index = 0
+		texture_diffuse = "bel_two_trees_leaves_diffuse.dds"
+		texture_normal = "tree_leaf_01_normal.dds"
+		texture_specular = "tree_leaf_01_properties.dds"
+		shader = "standard_alpha_to_coverage"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_chene_leaves"
+		index = 0
+		texture_diffuse = "gondolin_chene_feuilles_diffuse.dds"
+		texture_normal = "tree_leaf_01_normal.dds"
+		texture_specular = "tree_leaf_01_properties.dds"
+		shader = "standard_alpha_to_coverage"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_willow"
+		index = 0
+		texture_diffuse = "tree_willow_diffuse.dds"
+		texture_normal = "tree_willow_normal.dds"
+		texture_specular = "tree_willow_properties.dds"
+		texture = { file = "tree_pine_impassable_01_a_tint.dds" index = 3 srgb = yes }
+		shader = "tree"
+		shader_file = "gfx/FX/tree.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+entity = {
+	name = "gondolin_folkwell_entity"
+	pdxmesh = "gondolin_folkwell_mesh"
+}
+
+
+pdxmesh = {
+	name = "gondolin_neige_mesh"
+	file = "gondolin_neige.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_cypress"
+		index = 0
+		texture_diffuse = "tree_birch_diffuse.dds"
+		texture_normal = "tree_birch_normal.dds"
+		texture_specular = "tree_birch_properties.dds"
+		texture = { file = "tree_pine_impassable_01_a_tint.dds" index = 3 srgb = yes }
+		shader = "tree"
+		shader_file = "gfx/FX/tree.shader"
+	}
+	meshsettings = {
+		name = "gondolin_tour_octo"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_muraille"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_mur"
+		index = 0
+		texture_diffuse = "gondolin_mur_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_neige_entity"
+	pdxmesh = "gondolin_neige_mesh"
+}
+
+pdxmesh = {
+	name = "gondolin_hirondelle_mesh"
+	file = "gondolin_hirondelle.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_cypress"
+		index = 0
+		texture_diffuse = "tree_birch_diffuse.dds"
+		texture_normal = "tree_birch_normal.dds"
+		texture_specular = "tree_birch_properties.dds"
+		texture = { file = "tree_pine_impassable_01_a_tint.dds" index = 3 srgb = yes }
+		shader = "tree"
+		shader_file = "gfx/FX/tree.shader"
+	}
+	meshsettings = {
+		name = "gondolin_muraille"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_mur"
+		index = 0
+		texture_diffuse = "gondolin_mur_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_hirondelle_entity"
+	pdxmesh = "gondolin_hirondelle_mesh"
+}
+
+pdxmesh = {
+	name = "gondolin_nord_mesh"
+	file = "gondolin_nord.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_cypress"
+		index = 0
+		texture_diffuse = "tree_birch_diffuse.dds"
+		texture_normal = "tree_birch_normal.dds"
+		texture_specular = "tree_birch_properties.dds"
+		texture = { file = "tree_pine_impassable_01_a_tint.dds" index = 3 srgb = yes }
+		shader = "tree"
+		shader_file = "gfx/FX/tree.shader"
+	}
+	meshsettings = {
+		name = "gondolin_muraille"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_mur"
+		index = 0
+		texture_diffuse = "gondolin_mur_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_stairs"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_steps"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_tower"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		texture = { file = "elven_tirion_unique.dds" index = 5 }
+		shader = "standard_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_nord_entity"
+	pdxmesh = "gondolin_nord_mesh"
+}
+
+pdxmesh = {
+	name = "gondolin_marche_mesh"
+	file = "gondolin_marche.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_buisson"
+		index = 0
+		texture_diffuse = "gondolin_buisson_diffuse.dds"
+		texture_normal = "gondolin_flat_normal.dds"
+		texture_specular = "gondolin_flat_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_marche_entity"
+	pdxmesh = "gondolin_marche_mesh"
+}
+
+pdxmesh = {
+	name = "gondolin_forge_mesh"
+	file = "gondolin_forge.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_muraille"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_mur"
+		index = 0
+		texture_diffuse = "gondolin_mur_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_halle"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		texture = { file = "elven_tirion_unique.dds" index = 5 }
+		shader = "standard_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_forge_entity"
+	pdxmesh = "gondolin_forge_mesh"
+}
+
+pdxmesh = {
+	name = "gondolin_mole_mesh"
+	file = "gondolin_mole.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_muraille"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_mur"
+		index = 0
+		texture_diffuse = "gondolin_mur_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_mole_entity"
+	pdxmesh = "gondolin_mole_mesh"
+}
+
+pdxmesh = {
+	name = "gondolin_garanion_mesh"
+	file = "gondolin_garanion.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_halle"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		texture = { file = "elven_tirion_unique.dds" index = 5 }
+		shader = "standard_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_garanion_entity"
+	pdxmesh = "gondolin_garanion_mesh"
+}
+
+pdxmesh = {
+	name = "gondolin_aile_mesh"
+	file = "gondolin_aile.mesh"
+	scale = 1.3
+
+	meshsettings = {
+		name = "gondolin_centre"
+		index = 0
+		texture_diffuse = "gondolin_centre_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_muraille"
+		index = 0
+		texture_diffuse = "gondolin_atlas_gold_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_mur"
+		index = 0
+		texture_diffuse = "gondolin_mur_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_route"
+		index = 0
+		texture_diffuse = "gondolin_stairs_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_eau"
+		index = 0
+		texture_diffuse = "nodiffuse.dds"
+		texture_normal = "nonormal.dds"
+		texture_specular = "nospec.dds"
+		shader = "lake"
+		shader_file = "gfx/FX/pdxwater.shader"
+		subpass = Water
+	}
+	meshsettings = {
+		name = "gondolin_fond"
+		index = 0
+		texture_diffuse = "gondolin_fond_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "gondolin_ecume"
+		index = 0
+		texture_diffuse = "gondolin_eau_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "gondolin_aile_entity"
+	pdxmesh = "gondolin_aile_mesh"
+}

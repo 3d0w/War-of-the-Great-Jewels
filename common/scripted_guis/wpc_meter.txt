@@ -1,0 +1,38 @@
+﻿wpc_show_meter = {
+ scope = character
+ is_shown = { wpc_participant = yes }
+}
+
+wpc_p9_lead_light = {
+ scope = character
+ is_shown = { has_global_variable = wpc_active wpc_participant = yes wpc_is_light_leader = yes }
+}
+
+wpc_p9_lead_dark = {
+ scope = character
+ is_shown = { has_global_variable = wpc_active wpc_participant = yes wpc_is_dark_leader = yes }
+}
+
+wpc_p9_in_light = {
+ scope = character
+ is_shown = { has_global_variable = wpc_active wpc_participant = yes has_character_flag = wpc_light_member wpc_is_light_leader = no }
+}
+
+wpc_p9_in_dark = {
+ scope = character
+ is_shown = { has_global_variable = wpc_active wpc_participant = yes has_character_flag = wpc_dark_member wpc_is_dark_leader = no }
+}
+
+wpc_p9_pending = {
+ scope = character
+ is_shown = { has_global_variable = wpc_active global_var:wpc_tension >= 500 }
+}
+
+wpc_p11_legacy = {
+ scope = character
+ is_shown = { has_global_variable = wpc_active wpc_unattributed_points > 0 }
+}
+wpc_p11_empty = {
+ scope = character
+ is_shown = { has_global_variable = wpc_active NOT = { has_global_variable = wpc_credited } }
+}

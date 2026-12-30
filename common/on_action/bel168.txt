@@ -1,0 +1,77 @@
+﻿on_birth_child = { on_actions = { bel168_guard } }
+on_character_culture_change = { on_actions = { bel168_guard } }
+on_join_court = { on_actions = { bel168_guard } }
+on_guest_arrived_from_pool = { on_actions = { bel168_guard } }
+on_birthday = { on_actions = { bel168_guard } }
+bel168_guard = {
+ trigger = { culture = culture:bel138_fallen_eldar NOT = { has_character_flag = bel138_corrupted_by_morgoth } }
+ effect = { bel168_restore_culture = yes }
+}
+on_title_gain = { on_actions = { bel168_domain_change bel168_inherited_court } }
+quarterly_playable_pulse = { on_actions = { bel168_inherited_court } }
+bel168_inherited_court = {
+ trigger = { is_ruler = yes has_variable_list = bel168_future_court }
+ effect = { trigger_event = { id = bel168.4 days = 1 } }
+}
+bel168_domain_change = {
+ trigger = { culture = culture:bel138_fallen_eldar is_landed = yes }
+ effect = { bel123_fallen_character = yes }
+}
+on_game_start_after_lobby = { on_actions = { bel168_upgrade bel168_manwe_resume } }
+monthly_playable_pulse = { on_actions = { bel168_upgrade bel168_manwe_resume } }
+yearly_global_pulse = { on_actions = { bel168_culture_review } }
+bel168_culture_review = {
+ effect = {
+  bel168_acceptance = yes
+  every_living_character = {
+   limit = { culture = culture:bel138_fallen_eldar NOT = { has_character_flag = bel138_corrupted_by_morgoth } }
+   bel168_restore_culture = yes
+  }
+  every_living_character = { limit = { culture = culture:bel138_fallen_eldar has_character_flag = bel138_corrupted_by_morgoth } bel123_fallen_character = yes }
+  bel123_fallen_innovations = yes
+  every_county = { limit = { culture = culture:bel138_fallen_eldar } set_county_culture = culture:angband_orcs }
+ }
+}
+bel168_upgrade = {
+ trigger = { NOT = { has_global_variable = bel168_initialized } }
+ effect = {
+  set_global_variable = bel168_initialized
+  if = { limit = { character:lineoffinwe5 ?= { has_character_flag = bel138_corrupted_by_morgoth } } bel167_upgrade = yes }
+  bel168_acceptance = yes
+  every_living_character = {
+   limit = { culture = culture:bel138_fallen_eldar }
+   if = { limit = { NOT = { has_character_flag = bel138_corrupted_by_morgoth } } bel168_restore_culture = yes }
+   else = {
+    if = { limit = { is_ruler = yes NOT = { has_character_flag = bel168_household_transferred } }
+     trigger_event = bel168.1
+    }
+    bel168_domain = yes
+   }
+  }
+  every_county = { limit = { culture = culture:bel138_fallen_eldar } set_county_culture = culture:angband_orcs }
+ }
+}
+bel168_manwe_resume = {
+ trigger = {
+  has_global_variable = bel166_manwe_path has_global_variable = bel166_summoned
+  character:lineofmanwe ?= { is_alive = yes }
+  OR = {
+   AND = { NOT = { has_global_variable = bel166_finished }
+    character:lineofmanwe = { NOT = { exists = domicile } }
+   }
+   AND = { has_global_variable = bel168_settlement_chosen
+    NOT = { has_global_variable = bel168_settlement_verified } }
+  }
+ }
+ effect = {
+  character:lineofmanwe = {
+   if = { limit = { has_global_variable = bel168_settlement_chosen }
+    if = { limit = { NOT = { has_title = title:c_bel_0549 has_title = title:h_eonwe_host } }
+     bel166_new_seat = { PROV = 8842 BARONY = b_bel_1040 COUNTY = c_bel_0549 DUCHY = d_bel_amon_ereb CAMP = d_laamp_bel166_manwe PRIMARY = h_eonwe_host }
+    }
+    if = { limit = { has_title = title:c_bel_0549 has_title = title:h_eonwe_host } set_global_variable = bel168_settlement_verified }
+   }
+   else = { bel167_manwe_camp = yes }
+  }
+ }
+}

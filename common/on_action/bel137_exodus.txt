@@ -1,0 +1,40 @@
+﻿# The employer hook can fire mid-transaction. Recheck a day later and only if
+# the child still belongs to the old household. No unrelated court is touched.
+on_join_court = { on_actions = { bel138_joined_tirion } }
+bel138_joined_tirion = {
+ trigger = {
+  OR = { scope:new_employer ?= character:lineoffinwe8 scope:new_employer ?= character:lineoffinwe4 }
+  bel138_tirion_transition = yes bel138_parting_member = yes
+ }
+ effect = { trigger_event = { on_action = bel138_after_recall days = 1 } }
+}
+bel138_after_recall = {
+ trigger = { bel138_tirion_transition = yes bel138_parting_member = yes bel138_at_old_court = yes }
+ effect = { bel138_recover_departing_kin = yes }
+}
+
+# The quarterly fallback also covers an engine transfer without on_join_court.
+quarterly_playable_pulse = { on_actions = { bel138_check_tirion } }
+bel138_check_tirion = {
+ trigger = { this = character:lineoffinwe8 is_alive = yes bel138_tirion_transition = yes }
+ effect = { bel138_review_tirion = yes }
+}
+
+# Recheck once after the transfer of the capital and the camp.
+bel137_after_parting = {
+ trigger = { has_global_variable = bel137_house_divided bel137_fingolfin_company = yes }
+ effect = { bel137_check_children = yes }
+}
+
+bel137_palisor_war_check = {
+ trigger = {
+  this = character:bel_awake_fankil is_alive = yes has_title = title:d_bel_hildorien
+  bel_palisor_battle_enabled = yes has_global_variable = bel118_fankil_muster_resolved
+  NOR = {
+   has_global_variable = bel_palisor_battle_started
+   has_global_variable = bel_palisor_battle_finished
+   any_character_war = { using_cb = bel_palisor_battle_cb }
+  }
+ }
+ effect = { bel_palisor_start_battle = yes }
+}

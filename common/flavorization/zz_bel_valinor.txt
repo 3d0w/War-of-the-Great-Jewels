@@ -1,0 +1,25 @@
+# Haut Royaume de Valinor (Manwë)
+bel_high_kingdom_valinor = {
+	type = title
+	tier = empire
+	titles = { e_valinor }
+	priority = 2000
+}
+bel_high_king_valinor = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 2000
+	titles = { e_valinor }
+	flavourization_rules = { top_liege = no only_holder = yes }
+}
+bel_high_queen_valinor = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 2000
+	titles = { e_valinor }
+	flavourization_rules = { top_liege = no only_holder = yes }
+}

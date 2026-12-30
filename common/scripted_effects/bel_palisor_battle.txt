@@ -1,0 +1,425 @@
+﻿bel_palisor_new_camp = {
+ bel_palisor_create_named_camp = { NAME = $NAME$ SITE = $SITE$ }
+ set_variable = { name = bel_palisor_home value = title:$HOME$ }
+ set_variable = { name = bel_palisor_native_faith value = faith:$FAITH$ }
+ var:bel_palisor_camp ?= {
+  set_variable = { name = bel_palisor_home value = title:$HOME$ }
+ }
+ domicile ?= { move_domicile = province:$SITE$ }
+}
+bel_palisor_offer_initial_migrations = {
+ global_var:bel_awake_dru ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = druedain_poison_archers BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_daen ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = clan_swordsmen BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_northron ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = woodmen_huntsmen BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_dwergwine ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = vale_nenedain_pikemen BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_hithaeglirim ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = woodmen_widulingas BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_eriadorim ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = bel_palisor_maa_eriadorim BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_khailuza ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = bel_palisor_maa_khailuza BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_sare ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = bel_palisor_maa_sare BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_akanali ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = bel_palisor_maa_akanali BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_ambason ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = bel_palisor_maa_ambason BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_talathrim ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = bel_palisor_maa_talathrim BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_koronandi ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   bel_palisor_cultural_host = { UNIT = koronandi_citizen_guard BASE_MEN = 5000 }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith }
+   var:bel_palisor_camp ?= { set_variable = bel115_migration_offer_pending }
+   trigger_event = { id = bel_palisor.10 days = 30 }
+  }
+ }
+ global_var:bel_awake_beor ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith } bel_awake_spawn_initial_host = { PROVINCE = 10846 SIZE = 50 }
+  }
+ }
+ global_var:bel_awake_haleth ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith } bel_awake_spawn_initial_host = { PROVINCE = 10846 SIZE = 50 }
+  }
+ }
+ global_var:bel_awake_hador ?= {
+  if = { limit = { is_alive = yes has_variable = bel_palisor_camp }
+   var:bel_palisor_native_faith = { save_scope_as = bel_palisor_faith }
+   set_character_faith = scope:bel_palisor_faith
+   every_courtier_or_guest = { set_character_faith = scope:bel_palisor_faith } bel_awake_spawn_initial_host = { PROVINCE = 10846 SIZE = 50 }
+  }
+ }
+}
+bel_palisor_migrate = {
+ commanding_army ?= { remove_commander = yes }
+ var:bel_palisor_camp = {
+  set_variable = { name = bel115_route value = flag:human }
+  save_scope_as = bel115_journey_camp
+ }
+ bel115_prepare_migration_heir = yes
+ var:bel_palisor_home.title_province = { save_scope_as = bel115_destination }
+ var:bel_palisor_camp.var:bel115_home_barony ?= { title_province = { save_scope_as = bel115_destination } }
+ belalpha38_prepare_story_travel = yes
+ bel136_journey = { DEST = scope:bel115_destination ROUTE = palisor }
+}
+bel_palisor_close_camp = {
+ save_scope_as = bel_palisor_former_adventurer
+ destroy_laamp_effect = { ADVENTURER = scope:bel_palisor_former_adventurer }
+ var:bel_palisor_camp ?= { save_scope_as = bel_palisor_old_camp }
+ if = { limit = { exists = scope:bel_palisor_old_camp has_title = scope:bel_palisor_old_camp } destroy_title = scope:bel_palisor_old_camp }
+ remove_variable = bel_palisor_camp
+}
+bel_palisor_land_migrants = {
+ save_scope_as = bel_palisor_migrant
+ every_courtier_or_guest = { add_to_list = bel_palisor_migrant_followers }
+ var:bel_palisor_home = {
+  save_scope_as = bel_palisor_home
+  if = { limit = { NOT = { bel_awake_empty_title = yes } this != title:c_bel_9002 }
+   holder.top_liege ?= { if = { limit = { primary_title.tier > tier_county } save_scope_as = bel_palisor_host_king } }
+  }
+ }
+ create_title_and_vassal_change = { type = returned save_scope_as = bel_palisor_migration_grant add_claim_on_loss = no }
+ var:bel_palisor_camp.var:bel115_home_barony ?= { save_scope_as = bel115_home_barony }
+ scope:bel_palisor_home = {
+  change_title_holder = { holder = scope:bel_palisor_migrant change = scope:bel_palisor_migration_grant take_baronies = yes }
+  set_county_culture = scope:bel_palisor_migrant.culture
+  set_county_faith = scope:bel_palisor_migrant.faith
+  if = {
+   limit = { exists = scope:bel115_home_barony }
+   scope:bel115_home_barony = { set_capital_barony = yes }
+   scope:bel115_home_barony.title_province = { set_holding_type = tribal_holding }
+  }
+  else_if = {
+   limit = { this = title:c_korlan scope:bel_palisor_migrant.culture = culture:koronandi }
+   # The city of Korlan is the seat of the republic.
+   title_province = { set_holding_type = city_holding }
+   title:b_mbios.title_province = { set_holding_type = city_holding }
+  }
+  else = { title_province = { set_holding_type = tribal_holding } }
+ }
+ resolve_title_and_vassal_change = scope:bel_palisor_migration_grant
+ if = {
+  limit = { has_title = scope:bel_palisor_home }
+  bel134_close_at_home = { COUNTY = scope:bel_palisor_home }
+  bel_palisor_close_camp = yes
+  if = {
+   limit = { scope:bel_palisor_home = title:c_korlan culture = culture:koronandi }
+   change_government = republic_government
+  }
+  else = { change_government = tribal_government }
+  set_primary_title_to = scope:bel_palisor_home
+  if = { limit = { is_independent_ruler = no OR = { liege ?= { is_wastelands = yes } scope:bel_palisor_home = title:c_bel_9002 } }
+   create_title_and_vassal_change = { type = independency save_scope_as = bel_palisor_independent add_claim_on_loss = no }
+   becomes_independent = { change = scope:bel_palisor_independent }
+   resolve_title_and_vassal_change = scope:bel_palisor_independent
+  }
+  every_in_list = { list = bel_palisor_migrant_followers limit = { is_alive = yes is_ruler = no is_imprisoned = no } scope:bel_palisor_migrant = { add_courtier = prev } }
+  every_army = { limit = { army_owner = scope:bel_palisor_migrant is_army_in_combat = no } set_army_location = scope:bel_palisor_home.title_province }
+  if = { limit = { exists = scope:bel_palisor_host_king NOT = { liege = scope:bel_palisor_host_king } }
+   create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel_palisor_edain_fealty add_claim_on_loss = no }
+   change_liege = { liege = scope:bel_palisor_host_king change = scope:bel_palisor_edain_fealty }
+   resolve_title_and_vassal_change = scope:bel_palisor_edain_fealty
+  }
+  bel134_finish_settlement = { COUNTY = scope:bel_palisor_home }
+  bel118_finish_baradhrim = yes
+  # Only explicit worship of Morgoth triggers tribute; later corruption under Sauron is not applied retroactively.
+  if = { limit = { faith = faith:dark_worship is_independent_ruler = yes character:bel26_melkor = { is_alive = yes is_landed = yes } }
+   if = { limit = { scope:bel_palisor_home = title:c_mistrand culture = culture:talathrim } trigger_event = { id = bel119.10 days = 1 } }
+   else = { start_tributary = { contract_group = tributary_subjugated suzerain = character:bel26_melkor } }
+  }
+ }
+ else = { trigger_event = bel_palisor.12 }
+}
+bel_palisor_start_battle = {
+ if = { limit = { bel_palisor_battle_enabled = yes has_title = title:d_bel_hildorien NOT = { has_global_variable = bel_palisor_battle_started }
+   title:k_pal_avari.holder ?= { is_alive = yes is_ruler = yes } }
+  save_scope_as = bel_palisor_warlord
+  start_war = { cb = bel_palisor_battle_cb target = title:k_pal_avari.holder target_title = title:k_pal_avari }
+ }
+}
+bel117_palisor_war_dispatch = {
+ if = {
+  limit = { NOT = { has_global_variable = bel_palisor_battle_started } }
+  scope:war = { set_global_variable = { name = bel_palisor_war value = this } }
+  set_global_variable = bel_palisor_battle_started
+  global_var:bel_awake_elmir ?= { trigger_event = bel_palisor.31 }
+  title:d_laamp_belalpha28_tareg.holder ?= { trigger_event = bel_palisor.32 }
+  global_var:bel_awake_ermon ?= { trigger_event = bel_palisor.32 }
+  global_var:bel_awake_beor ?= { trigger_event = bel_palisor.32 }
+  global_var:bel_awake_haleth ?= { trigger_event = bel_palisor.32 }
+  global_var:bel_awake_hador ?= { trigger_event = bel_palisor.32 }
+ }
+}
+bel_palisor_mark_veterans = {
+ if = { limit = { exists = scope:war }
+  scope:war = {
+   every_war_attacker = { bel119_mark_palisor_host = yes }
+   every_war_defender = { bel119_mark_palisor_host = yes }
+  }
+ }
+ if = { limit = { has_global_variable_list = bel118_palisor_captains }
+  every_in_global_list = { variable = bel118_palisor_captains limit = { is_alive = yes } bel119_mark_palisor_host = yes }
+ }
+ scope:attacker ?= { bel119_mark_palisor_host = yes }
+ scope:defender ?= { bel119_mark_palisor_host = yes }
+ if = { limit = { has_global_variable_list = bel_palisor_participants }
+  every_in_global_list = { variable = bel_palisor_participants limit = { is_alive = yes } bel119_mark_palisor_host = yes }
+ }
+}
+bel119_mark_palisor_host = {
+ if = { limit = { is_alive = yes }
+  add_trait = veteran_of_palisor
+  every_knight = { limit = { is_alive = yes } add_trait = veteran_of_palisor }
+ }
+}
+bel_palisor_transfer_realm = {
+ $LOSER$ = {
+  every_held_title = { limit = { tier >= tier_county } add_to_list = bel_palisor_conquest_titles }
+  every_vassal = { add_to_list = bel_palisor_conquest_vassals }
+ }
+ $WINNER$ = {
+  save_scope_as = bel_palisor_winner
+  create_title_and_vassal_change = { type = conquest save_scope_as = bel_palisor_conquest add_claim_on_loss = no }
+  every_in_list = {
+   list = bel_palisor_conquest_titles
+   change_title_holder = { holder = scope:bel_palisor_winner change = scope:bel_palisor_conquest take_baronies = yes }
+  }
+  resolve_title_and_vassal_change = scope:bel_palisor_conquest
+ }
+ every_in_list = {
+  list = bel_palisor_conquest_vassals
+  limit = { is_alive = yes is_landed = yes NOT = { liege = scope:bel_palisor_winner }
+   primary_title.tier < scope:bel_palisor_winner.primary_title.tier }
+  create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel_palisor_vassal_grant add_claim_on_loss = no }
+  change_liege = { liege = scope:bel_palisor_winner change = scope:bel_palisor_vassal_grant }
+  resolve_title_and_vassal_change = scope:bel_palisor_vassal_grant
+ }
+}
+bel_palisor_fankil_wins = {
+ hidden_effect = { scope:attacker = { bel118_palisor_world_result = { VALUE = -30 TOOLTIP = bel118_hope_evil EVENT = bel118.9 } } }
+ bel_palisor_transfer_realm = { LOSER = scope:defender WINNER = scope:attacker }
+ hidden_effect = {
+  title:d_bel_hildorien = { set_variable = bel_awake_pact }
+  scope:attacker = { set_primary_title_to = title:d_bel_hildorien }
+ }
+ scope:attacker = { bel_awake_bind_fankil_to_morgoth = yes }
+}
+bel_palisor_fankil_loses = {
+ hidden_effect = {
+  scope:defender = { bel118_palisor_world_result = { VALUE = 15 TOOLTIP = bel118_hope_good EVENT = bel118.8 } }
+  title:d_bel_hildorien = { remove_variable = bel_awake_pact }
+ }
+ if = {
+  limit = { province:10754 = { has_building = bel_awake_morgoth_temple } }
+  scope:attacker = { custom_tooltip = bel119_palisor_temple_tt }
+  hidden_effect = { province:10754 = { remove_building = bel_awake_morgoth_temple } }
+ }
+ if = { limit = { global_var:bel_awake_ermon ?= { is_alive = yes } }
+  hidden_effect = {
+   global_var:bel_awake_ermon = {
+    primary_title ?= { if = { limit = { is_landless_type_title = yes } save_scope_as = bel_palisor_ermon_camp } }
+    if = { limit = { exists = scope:bel_palisor_ermon_camp } set_variable = { name = bel_palisor_camp value = scope:bel_palisor_ermon_camp } }
+    every_courtier_or_guest = { add_to_list = bel_palisor_ermon_followers }
+   }
+  }
+  bel_palisor_transfer_realm = { LOSER = scope:attacker WINNER = global_var:bel_awake_ermon }
+  hidden_effect = {
+   global_var:bel_awake_ermon = {
+    bel134_close_at_home = { COUNTY = title:c_bel_hildorien }
+    if = { limit = { exists = scope:bel_palisor_ermon_camp } bel_palisor_close_camp = yes }
+    change_government = tribal_government
+    set_primary_title_to = title:d_bel_hildorien
+    save_scope_as = bel_palisor_ermon_king
+    every_in_list = { list = bel_palisor_ermon_followers limit = { is_alive = yes is_ruler = no is_imprisoned = no } scope:bel_palisor_ermon_king = { add_courtier = prev } }
+    bel134_finish_settlement = { COUNTY = title:c_bel_hildorien }
+   }
+  }
+ }
+ else_if = {
+  limit = { scope:defender ?= { is_alive = yes is_landed = yes } }
+  bel_palisor_transfer_realm = { LOSER = scope:attacker WINNER = scope:defender }
+ }
+ if = { limit = { exists = scope:bel_palisor_winner } bel118_exile_elmir = yes }
+ if = { limit = { character:bel26_melkor ?= { is_alive = yes } }
+  scope:attacker = { custom_tooltip = bel120_fankil_exile_tt }
+  hidden_effect = {
+   if = { limit = { character:bel_awake_fankil ?= { is_alive = yes is_ruler = no } }
+    character:bel26_melkor = { add_courtier = character:bel_awake_fankil }
+   }
+  }
+ }
+}
+bel120_palisor_after_war_display = {
+ show_as_tooltip = {
+  scope:attacker = { add_trait = veteran_of_palisor }
+  scope:defender = { add_trait = veteran_of_palisor }
+ }
+ if = { limit = { title:d_laamp_belalpha28_tareg.holder ?= { is_alive = yes } }
+  title:d_laamp_belalpha28_tareg.holder = { custom_tooltip = bel120_palisor_lanthir_leaves_tt }
+ }
+}
+bel_palisor_offer_aftermath = {
+ if = { limit = { NOT = { has_global_variable = bel_palisor_battle_finished } }
+  set_global_variable = { name = bel_palisor_battle_finished value = yes }
+  if = {
+   limit = {
+    OR = {
+     NOT = { has_global_variable = wpc_battle_concluded }
+     AND = {
+      title:c_caras_torn = { bel_awake_empty_title = yes }
+      character:lineoflanthir1 ?= { wpc_pa_free_companion = yes }
+     }
+    }
+   }
+   title:d_laamp_belalpha28_tareg.holder ?= { bel118_split_tareg = yes }
+  }
+  if = { limit = { has_global_variable = wotgj_pa_home }
+   wotgj_pa_dispersal = yes
+  }
+  else = {
+   global_var:bel_awake_beor ?= { bel119_prepare_edain_offer = yes }
+   global_var:bel_awake_haleth ?= { trigger_event = { id = bel_palisor.10 days = 2 } }
+   global_var:bel_awake_hador ?= { bel119_prepare_edain_offer = yes }
+  }
+  remove_global_variable = bel_palisor_war
+ }
+}
+
+bel_palisor_starting_treasury = {
+ if = { limit = { NOT = { has_character_flag = bel_palisor_starting_gold } }
+  add_gold = { value = 500 subtract = gold }
+  add_character_flag = bel_palisor_starting_gold
+ }
+}
+bel_palisor_cultural_host = {
+ if = { limit = { NOT = { has_character_flag = bel_palisor_cultural_host } }
+  save_scope_as = bel_palisor_cultural_leader
+  spawn_army = {
+   name = bel_palisor_cultural_host_name location = domicile.domicile_location origin = domicile.domicile_location
+   uses_supply = no inheritable = yes
+   men_at_arms = { type = $UNIT$ men = { value = $BASE_MEN$ multiply = bel33_human_host_factor round = yes } }
+  }
+  add_character_flag = bel_palisor_cultural_host
+ }
+}
+
+bel_palisor_create_named_camp = {
+ save_scope_as = bel_palisor_named_founder
+ create_adventurer_title = {
+  name = $NAME$ holder = scope:bel_palisor_named_founder
+  article = DEFAULT_TITLE_NAME_ARTICLE save_scope_as = bel_palisor_named_title
+ }
+ if = { limit = { exists = scope:bel_palisor_named_title has_title = scope:bel_palisor_named_title }
+  change_government = landless_adventurer_government
+  set_primary_title_to = scope:bel_palisor_named_title
+  scope:bel_palisor_named_title = {
+   create_landless_adventurer_title_history_effect = yes
+   set_variable = { name = adventurer_creation_reason value = flag:wanderer }
+  }
+  set_variable = { name = bel_palisor_camp value = scope:bel_palisor_named_title }
+  scope:bel_palisor_named_title = { set_variable = bel115_human_camp }
+  domicile ?= { move_domicile = province:$SITE$ change_provisions = max_provisions }
+  bel_palisor_starting_treasury = yes
+  add_to_list = bel116_awakened_camp_leaders
+ }
+}

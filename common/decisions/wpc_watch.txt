@@ -1,0 +1,104 @@
+﻿wpc_watch_teaching_decision = {
+ title = wpc_watch_teaching_decision
+ desc = wpc_watch_teaching_decision_desc
+ selection_tooltip = wpc_watch_teaching_tt
+ confirm_text = wpc_watch_teaching_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_elves_humans_01.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 89
+ is_shown = { wpc_watch_teaching_open = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_watch_teaching_requirements wpc_watch_students_ready = yes }
+ }
+ cost = { gold = 250 prestige = 300 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_watch_teaching_tt
+  hidden_effect = {
+   if = {
+    limit = { wpc_watch_teaching_open = yes wpc_defence_free = yes wpc_watch_students_ready = yes }
+    set_global_variable = wpc_watch_taught
+    global_var:wpc_ermon_seat.holder = {
+     add_character_modifier = { modifier = wpc_watch_bowmasters years = 30 }
+    }
+    wpc_record_move = { KIND = teaching POINTS = 8 }
+   }
+   else = { add_gold = 250 add_prestige = 300 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { wpc_watch_teaching_open = yes }
+ ai_will_do = { base = 100 }
+}
+
+wpc_watch_shelters_decision = {
+ title = wpc_watch_shelters_decision
+ desc = wpc_watch_shelters_decision_desc
+ selection_tooltip = wpc_watch_shelters_tt
+ confirm_text = wpc_watch_shelters_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_elves_03.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 88
+ is_shown = { wpc_watch_shelters_open = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_watch_shelters_requirements wpc_watch_shelter_site = yes }
+ }
+ cost = { gold = 300 piety = 200 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_watch_shelters_tt
+  hidden_effect = {
+   if = {
+    limit = { wpc_watch_shelters_open = yes wpc_defence_free = yes wpc_watch_shelter_site = yes }
+    set_global_variable = wpc_watch_built
+    title:c_pal_012 = { wpc_watch_raise_shelters = yes }
+    title:c_pal_014 = { wpc_watch_raise_shelters = yes }
+    title:c_pal_018 = { wpc_watch_raise_shelters = yes }
+    title:c_pal_019 = { wpc_watch_raise_shelters = yes }
+    wpc_record_move = { KIND = shelters POINTS = 6 }
+   }
+   else = { add_gold = 300 add_piety = 200 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { wpc_watch_shelters_open = yes }
+ ai_will_do = { base = 100 }
+}
+
+wpc_watch_patrol_decision = {
+ title = wpc_watch_patrol_decision
+ desc = wpc_watch_patrol_decision_desc
+ selection_tooltip = wpc_watch_patrol_tt
+ confirm_text = wpc_watch_patrol_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_woodmen.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 87
+ is_shown = { wpc_watch_patrol_open = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_watch_patrol_requirements wpc_watch_patrol_ready = yes }
+ }
+ cost = { gold = 100 prestige = 150 }
+ cooldown = { years = 5 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_watch_patrol_tt
+  hidden_effect = {
+   if = {
+    limit = { wpc_watch_patrol_open = yes wpc_defence_free = yes wpc_watch_patrol_ready = yes }
+    set_global_variable = { name = wpc_watch_patrol_delay value = yes years = 5 }
+    add_character_modifier = { modifier = wpc_watch_scouts years = 5 }
+    wpc_record_move = { KIND = patrol POINTS = 4 }
+   }
+   else = { add_gold = 100 add_prestige = 150 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { wpc_watch_patrol_open = yes }
+ ai_will_do = { base = 100 }
+}

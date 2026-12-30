@@ -1,0 +1,10349 @@
+﻿lineadro1 = {
+	name = Sakun
+	dynasty = dynasty_adro
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 10
+	martial = 6
+	intrigue = 6
+	learning = 10
+	prowess = 3
+	trait = patient
+	trait = diligent
+	trait = greedy
+	trait = education_stewardship_4
+	trait = intellect_good_2
+	trait = administrator
+	trait = avaricious
+	trait = family_first
+	10800.3.20 = {
+		birth = yes
+	}
+	10820.1.1 = {
+		give_nickname = nick_the_great
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10817.5.26 = {
+		add_spouse = lineadro2
+	}
+	10876.11.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro2 = {
+	name = Tukrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurnoth
+	diplomacy = 5
+	stewardship = 5
+	martial = 4
+	intrigue = 3
+	learning = 5
+	prowess = 2
+	trait = lazy
+	trait = calm
+	trait = just
+	trait = intellect_good_1
+	10800.1.4 = {
+		birth = yes
+	}
+	10860.3.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro3 = {
+	name = O_O_thour
+	dynasty = dynasty_adro
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 4
+	intrigue = 5
+	learning = 7
+	prowess = 7
+	father = lineadro1
+	mother = lineadro2
+	trait = zealous
+	trait = generous
+	trait = humble
+	trait = education_stewardship_3
+	trait = intellect_good_2
+	10831.5.5 = {
+		birth = yes
+	}
+	10847.5.24 = {
+		add_spouse = lineadro4
+	}
+	10902.4.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro4 = {
+	name = Mashad
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 3
+	intrigue = 4
+	learning = 5
+	prowess = 9
+	trait = lustful
+	trait = temperate
+	trait = lazy
+	10829.8.16 = {
+		birth = yes
+	}
+	10873.5.24 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineadro5 = {
+	name = Sakun
+	dynasty = dynasty_adro
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 4
+	intrigue = 7
+	learning = 5
+	prowess = 10
+	father = lineadro3
+	mother = lineadro4
+	trait = paranoid
+	trait = greedy
+	trait = sadistic
+	trait = education_stewardship_3
+	trait = intellect_good_1
+	10862.3.24 = {
+		birth = yes
+	}
+	10884.9.5 = {
+		add_spouse = lineadro6
+	}
+	10904.7.12 = {
+		death = {
+			death_reason = death_maimed
+		}
+	}
+}
+lineadro6 = {
+	name = O_O_thour
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 2
+	martial = 3
+	intrigue = 6
+	learning = 3
+	prowess = 2
+	trait = stubborn
+	trait = lazy
+	trait = arbitrary
+	10863.1.12 = {
+		birth = yes
+	}
+	10933.5.9 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+lineadro7 = {
+	name = Sakun
+	dynasty = dynasty_adro
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 4
+	martial = 7
+	intrigue = 6
+	learning = 5
+	prowess = 8
+	father = lineadro5
+	mother = lineadro6
+	trait = ambitious
+	trait = zealous
+	trait = lustful
+	trait = education_diplomacy_3
+	trait = intellect_good_1
+	10884.4.6 = {
+		birth = yes
+	}
+	10900.5.17 = {
+		add_spouse = lineadro8
+	}
+	10987.7.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro8 = {
+	name = Marven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 5
+	intrigue = 6
+	learning = 4
+	prowess = 3
+	trait = deceitful
+	trait = impatient
+	trait = chaste
+	10884.1.23 = {
+		birth = yes
+	}
+	10956.7.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro9 = {
+	name = Akhev
+	dynasty = dynasty_adro
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 4
+	martial = 6
+	intrigue = 5
+	learning = 3
+	prowess = 7
+	father = lineadro7
+	mother = lineadro8
+	trait = compassionate
+	trait = fickle
+	trait = ambitious
+	10903.8.28 = {
+		birth = yes
+	}
+	10955.7.11 = {
+		add_spouse = lineadro10
+	}
+	10970.11.15 = {
+		death = {
+			death_reason = death_beaten
+		}
+	}
+}
+lineadro10 = {
+	name = O_O_thour
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 5
+	martial = 6
+	intrigue = 2
+	learning = 5
+	prowess = 5
+	trait = generous
+	trait = forgiving
+	trait = stubborn
+	10935.3.3 = {
+		birth = yes
+	}
+	10997.12.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro11 = {
+	name = Sakun
+	dynasty = dynasty_adro
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 5
+	intrigue = 2
+	learning = 7
+	prowess = 10
+	father = lineadro9
+	mother = lineadro10
+	trait = honest
+	trait = chaste
+	trait = cynical
+	10964.9.10 = {
+		birth = yes
+	}
+	10994.1.8 = {
+		add_spouse = lineadro12
+	}
+	11034.1.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro12 = {
+	name = Mardral
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 6
+	intrigue = 3
+	learning = 7
+	prowess = 2
+	trait = impatient
+	trait = diligent
+	trait = compassionate
+	10961.7.11 = {
+		birth = yes
+	}
+	11022.1.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro13 = {
+	name = O_O_thour
+	dynasty = dynasty_adro
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 6
+	martial = 6
+	intrigue = 6
+	learning = 4
+	prowess = 1
+	father = lineadro11
+	mother = lineadro12
+	trait = vengeful
+	trait = diligent
+	trait = arrogant
+	11000.5.22 = {
+		birth = yes
+	}
+	11020.4.3 = {
+		add_spouse = lineadro14
+	}
+	11081.8.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro14 = {
+	name = Surakhla
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 5
+	intrigue = 3
+	learning = 5
+	prowess = 7
+	trait = just
+	trait = temperate
+	trait = calm
+	11000.7.4 = {
+		birth = yes
+	}
+	11072.12.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineadro15 = {
+	name = Sakun
+	dynasty = dynasty_adro
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 6
+	intrigue = 9
+	learning = 5
+	prowess = 3
+	father = lineadro13
+	mother = lineadro14
+	trait = deceitful
+	trait = callous
+	trait = ambitious
+	11020.2.13 = {
+		birth = yes
+	}
+	11049.2.11 = {
+		add_spouse = lineadro16
+	}
+	11067.2.22 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineadro16 = {
+	name = Hargrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 6
+	intrigue = 8
+	learning = 5
+	prowess = 5
+	trait = gregarious
+	trait = diligent
+	trait = paranoid
+	11021.8.13 = {
+		birth = yes
+	}
+	11102.10.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad1 = {
+	name = Caior
+	dynasty_house = house_nikalad
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 4
+	stewardship = 5
+	martial = 7
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	father = lineofskakali3
+	trait = brave
+	trait = stubborn
+	trait = patient
+	11026.11.20 = {
+		birth = yes
+	}
+	11054.1.28 = {
+		add_spouse = linenikalad2
+	}
+	11111.5.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad2 = {
+	name = Anzruth
+	female = yes
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 5
+	stewardship = 4
+	martial = 6
+	intrigue = 6
+	learning = 4
+	prowess = 8
+	trait = vengeful
+	trait = deceitful
+	trait = fickle
+	11037.3.14 = {
+		birth = yes
+	}
+	11113.9.18 = {
+		death = {
+			death_reason = death_dungeon
+		}
+	}
+}
+linenikalad3 = {
+	name = Yursal
+	dynasty_house = house_nikalad
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 5
+	stewardship = 2
+	martial = 6
+	intrigue = 4
+	learning = 3
+	prowess = 3
+	father = linenikalad1
+	mother = linenikalad2
+	trait = fickle
+	trait = vengeful
+	trait = generous
+	11070.12.6 = {
+		birth = yes
+	}
+	11102.11.23 = {
+		add_spouse = linenikalad4
+	}
+	11145.11.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad4 = {
+	name = Neiven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 5
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	trait = impatient
+	trait = arbitrary
+	trait = generous
+	11069.3.2 = {
+		birth = yes
+	}
+	11150.5.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad5 = {
+	name = Yursal
+	dynasty_house = house_nikalad
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 3
+	stewardship = 9
+	martial = 5
+	intrigue = 8
+	learning = 6
+	prowess = 8
+	father = linenikalad3
+	mother = linenikalad4
+	trait = impatient
+	trait = ambitious
+	trait = greedy
+	trait = education_stewardship_4
+	trait = torturer
+	trait = intellect_good_1
+	11109.7.27 = {
+		birth = yes
+	}
+	11130.5.13 = {
+		give_nickname = nick_the_slaver
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11137.8.5 = {
+		add_spouse = linenikalad6
+	}
+	11193.11.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad6 = {
+	name = Baltarid
+	female = yes
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 1
+	stewardship = 2
+	martial = 2
+	intrigue = 5
+	learning = 5
+	prowess = 5
+	trait = cynical
+	trait = lazy
+	trait = arbitrary
+	11105.10.6 = {
+		birth = yes
+	}
+	11181.11.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad7 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_nikalad
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 7
+	stewardship = 5
+	martial = 5
+	intrigue = 3
+	learning = 5
+	prowess = 7
+	father = linenikalad5
+	mother = linenikalad6
+	trait = forgiving
+	trait = brave
+	trait = fickle
+	trait = intellect_good_1
+	trait = education_stewardship_3
+	11138.3.11 = {
+		birth = yes
+	}
+	11170.2.19 = {
+		add_spouse = linenikalad8
+	}
+	11218.12.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad8 = {
+	name = Khodal
+	female = yes
+	religion = faith_nurniag
+	culture = asdriag
+	diplomacy = 4
+	stewardship = 2
+	martial = 3
+	intrigue = 5
+	learning = 5
+	prowess = 3
+	trait = humble
+	trait = lazy
+	trait = shy
+	11135.8.11 = {
+		birth = yes
+	}
+	11195.11.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad9 = {
+	name = Caior
+	dynasty_house = house_nikalad
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 5
+	stewardship = 3
+	martial = 6
+	intrigue = 2
+	learning = 3
+	prowess = 1
+	father = linenikalad7
+	mother = linenikalad8
+	trait = wrathful
+	trait = honest
+	trait = generous
+	11175.6.19 = {
+		birth = yes
+	}
+	11205.3.3 = {
+		add_spouse = linenikalad10
+	}
+	11242.1.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad10 = {
+	name = Molluzha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 3
+	intrigue = 7
+	learning = 7
+	prowess = 5
+	trait = patient
+	trait = shy
+	trait = generous
+	11176.9.2 = {
+		birth = yes
+	}
+	11259.4.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad11 = {
+	name = Caior
+	dynasty_house = house_nikalad
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 6
+	stewardship = 3
+	martial = 6
+	intrigue = 2
+	learning = 5
+	prowess = 9
+	father = linenikalad9
+	mother = linenikalad10
+	trait = humble
+	trait = honest
+	trait = wrathful
+	11207.8.10 = {
+		birth = yes
+	}
+	11240.1.26 = {
+		add_spouse = linenikalad12
+	}
+	11292.4.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad12 = {
+	name = Khonenith
+	female = yes
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 8
+	stewardship = 5
+	martial = 10
+	intrigue = 6
+	learning = 5
+	prowess = 2
+	trait = brave
+	trait = lustful
+	trait = ambitious
+	trait = education_martial_4
+	trait = physique_good_2
+	11210.7.18 = {
+		birth = yes
+	}
+	11279.4.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad13 = {
+	name = Yursal
+	dynasty_house = house_nikalad
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 5
+	stewardship = 6
+	martial = 10
+	intrigue = 7
+	learning = 4
+	prowess = 7
+	father = linenikalad11
+	mother = linenikalad12
+	trait = education_martial_3
+	trait = cynical
+	trait = brave
+	trait = ambitious
+	trait = disloyal
+	trait = physique_good_2
+	trait = open_terrain_expert
+	11241.9.18 = {
+		birth = yes
+	}
+	11260.5.13 = {
+		give_nickname = nick_the_traitor
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11270.10.1 = {
+		add_spouse = linenikalad14
+	}
+	11295.1.1 = {
+		death = {
+			death_reason = death_battle
+			killer = nazgul5
+		}
+	}
+}
+linenikalad14 = {
+	name = Arkirai
+	female = yes
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 3
+	stewardship = 5
+	martial = 7
+	intrigue = 3
+	learning = 4
+	prowess = 2
+	trait = arrogant
+	trait = honest
+	trait = stubborn
+	11239.12.5 = {
+		birth = yes
+	}
+	11273.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linenikalad15 = {
+	name = Varid
+	dynasty_house = house_nikalad
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 4
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 6
+	prowess = 6
+	father = linenikalad11
+	trait = humble
+	trait = greedy
+	trait = impatient
+	trait = bastard
+	trait = education_martial_2
+	11243.1.23 = {
+		birth = yes
+	}
+	11264.7.1 = {
+		add_spouse = linenikalad16
+	}
+	11295.1.1 = {
+		death = {
+			death_reason = death_battle
+			killer = nazgul5
+		}
+	}
+}
+linenikalad16 = {
+	name = Solini
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 4
+	intrigue = 4
+	learning = 4
+	prowess = 4
+	trait = temperate
+	trait = callous
+	trait = forgiving
+	11246.11.6 = {
+		birth = yes
+	}
+	11276.6.27 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linenikalad17 = {
+	name = Caior
+	dynasty_house = house_nikalad
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 5
+	stewardship = 4
+	martial = 1
+	intrigue = 7
+	learning = 5
+	prowess = 6
+	father = linenikalad11
+	trait = craven
+	trait = gluttonous
+	trait = gregarious
+	trait = bastard
+	trait = education_intrigue_2
+	11245.5.26 = {
+		birth = yes
+	}
+	11275.12.10 = {
+		add_spouse = linenikalad18
+	}
+	11295.1.1 = {
+		death = {
+			death_reason = death_battle
+			killer = nazgul5
+		}
+	}
+}
+linenikalad18 = {
+	name = Vakhreven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 4
+	prowess = 8
+	trait = cynical
+	trait = callous
+	trait = just
+	11245.3.23 = {
+		birth = yes
+	}
+	11316.11.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad19 = {
+	name = Khalril
+	female = yes
+	dynasty_house = house_nikalad
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 4
+	stewardship = 4
+	martial = 6
+	intrigue = 4
+	learning = 5
+	prowess = 10
+	father = linenikalad11
+	mother = linenikalad12
+	trait = callous
+	trait = brave
+	trait = calm
+	11246.5.14 = {
+		birth = yes
+	}
+	11295.1.1 = {
+		death = {
+			death_reason = death_battle
+			killer = nazgul5
+		}
+	}
+}
+linenikalad20 = {
+	name = Markhezha
+	female = yes
+	dynasty_house = house_nikalad
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 5
+	stewardship = 3
+	martial = 1
+	intrigue = 8
+	learning = 3
+	prowess = 2
+	father = linenikalad11
+	trait = trusting
+	trait = craven
+	trait = deceitful
+	trait = bastard
+	trait = disloyal
+	trait = education_intrigue_2
+	11247.12.2 = {
+		birth = yes
+	}
+	11295.1.1 = {
+		death = {
+			death_reason = death_battle
+			killer = nazgul5
+		}
+	}
+}
+lineibo22 = {
+	name = Olrizha
+	female = yes
+	dynasty_house = house_nikalad
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 6
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 6
+	prowess = 9
+	father = linenikalad11
+	mother = linenikalad12
+	trait = calm
+	trait = arrogant
+	trait = gregarious
+	11251.6.13 = {
+		birth = yes
+	}
+	11318.5.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenikalad21 = {
+	name = Uvaril
+	female = yes
+	dynasty_house = house_nikalad
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 1
+	stewardship = 5
+	martial = 3
+	intrigue = 5
+	learning = 4
+	prowess = 1
+	father = linenikalad9
+	mother = linenikalad10
+	trait = shy
+	trait = impatient
+	trait = greedy
+	11211.9.27 = {
+		birth = yes
+	}
+	11295.1.1 = {
+		death = {
+			death_reason = death_battle
+			killer = nazgul5
+		}
+	}
+}
+linevrakhara1 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 8
+	stewardship = 3
+	martial = 3
+	intrigue = 4
+	learning = 6
+	prowess = 2
+	father = linenikalad7
+	trait = calm
+	trait = generous
+	trait = humble
+	11179.3.13 = {
+		birth = yes
+	}
+	11195.5.21 = {
+		add_spouse = linevrakhara2
+	}
+	11255.11.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara2 = {
+	name = Pavet
+	female = yes
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 7
+	stewardship = 3
+	martial = 5
+	intrigue = 1
+	learning = 3
+	prowess = 6
+	trait = trusting
+	trait = generous
+	trait = honest
+	11178.11.11 = {
+		birth = yes
+	}
+	11255.6.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara3 = {
+	name = Mashak
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 6
+	stewardship = 5
+	martial = 4
+	intrigue = 4
+	learning = 5
+	prowess = 2
+	father = linevrakhara1
+	mother = linevrakhara2
+	trait = patient
+	trait = content
+	trait = gluttonous
+	11212.4.17 = {
+		birth = yes
+	}
+	11232.5.11 = {
+		add_spouse = linevrakhara4
+	}
+	11296.11.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara4 = {
+	name = Aivaizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 7
+	intrigue = 3
+	learning = 5
+	prowess = 8
+	trait = callous
+	trait = trusting
+	trait = ambitious
+	11212.6.25 = {
+		birth = yes
+	}
+	11284.3.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara5 = {
+	name = O_O_rag
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 2
+	martial = 4
+	intrigue = 5
+	learning = 4
+	prowess = 7
+	father = linevrakhara3
+	mother = linevrakhara4
+	trait = lazy
+	trait = impatient
+	trait = arbitrary
+	11236.3.27 = {
+		birth = yes
+	}
+	11270.3.3 = {
+		add_spouse = linevrakhara6
+	}
+	11317.10.13 = {
+		death = {
+			death_reason = death_fall
+		}
+	}
+}
+linevrakhara6 = {
+	name = Othoril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 2
+	martial = 5
+	intrigue = 3
+	learning = 3
+	prowess = 10
+	trait = fickle
+	trait = trusting
+	trait = impatient
+	11232.5.26 = {
+		birth = yes
+	}
+	11312.11.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara7 = {
+	name = Mashak
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 5
+	intrigue = 6
+	learning = 3
+	prowess = 2
+	father = linevrakhara5
+	mother = linevrakhara6
+	trait = deceitful
+	trait = forgiving
+	trait = ambitious
+	11270.3.19 = {
+		birth = yes
+	}
+	11297.9.24 = {
+		add_spouse = linevrakhara8
+	}
+	11342.1.12 = {
+		death = {
+			death_reason = death_ended_on_feast_table
+		}
+	}
+}
+linevrakhara8 = {
+	name = Brodgi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 6
+	martial = 5
+	intrigue = 4
+	learning = 7
+	prowess = 4
+	trait = chaste
+	trait = calm
+	trait = just
+	11270.9.3 = {
+		birth = yes
+	}
+	11333.6.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara9 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 5
+	intrigue = 7
+	learning = 10
+	prowess = 3
+	father = linevrakhara7
+	mother = linevrakhara8
+	trait = sadistic
+	trait = content
+	trait = shy
+	trait = education_learning_4
+	trait = theologian
+	trait = lifestyle_mystic
+	trait = reclusive
+	11302.8.11 = {
+		birth = yes
+	}
+	11303.9.10 = {
+		give_nickname = nick_the_wise
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11331.4.7 = {
+		add_spouse = linevrakhara10
+	}
+	11373.3.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara10 = {
+	name = Akhosha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 4
+	intrigue = 8
+	learning = 4
+	prowess = 5
+	trait = vengeful
+	trait = gregarious
+	trait = deceitful
+	11303.11.19 = {
+		birth = yes
+	}
+	11385.2.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara11 = {
+	name = Yursal
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 5
+	intrigue = 4
+	learning = 7
+	prowess = 3
+	father = linevrakhara9
+	mother = linevrakhara10
+	trait = cynical
+	trait = stubborn
+	trait = chaste
+	11331.12.6 = {
+		birth = yes
+	}
+	11349.1.15 = {
+		add_spouse = linevrakhara12
+	}
+	11359.1.20 = {
+		death = {
+			death_reason = death_siege
+		}
+	}
+}
+linevrakhara12 = {
+	name = Kurit
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 3
+	intrigue = 2
+	learning = 4
+	prowess = 4
+	trait = forgiving
+	trait = generous
+	trait = temperate
+	11328.4.6 = {
+		birth = yes
+	}
+	11395.10.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara13 = {
+	name = Nomi_i_d
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 4
+	martial = 3
+	intrigue = 5
+	learning = 5
+	prowess = 2
+	father = linevrakhara11
+	mother = linevrakhara12
+	trait = shy
+	trait = content
+	trait = lazy
+	11349.8.13 = {
+		birth = yes
+	}
+	11366.4.10 = {
+		add_spouse = linevrakhara14
+	}
+	11417.1.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara14 = {
+	name = Ovathruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 1
+	martial = 5
+	intrigue = 5
+	learning = 1
+	prowess = 3
+	trait = lazy
+	trait = arrogant
+	trait = fickle
+	11348.10.16 = {
+		birth = yes
+	}
+	11415.11.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara15 = {
+	name = O_O_vag
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 2
+	intrigue = 5
+	learning = 2
+	prowess = 9
+	father = linevrakhara13
+	mother = linevrakhara14
+	trait = gluttonous
+	trait = content
+	trait = fickle
+	11371.11.23 = {
+		birth = yes
+	}
+	11392.3.19 = {
+		add_spouse = linevrakhara16
+	}
+	11442.4.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara16 = {
+	name = Surakhla
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 4
+	martial = 1
+	intrigue = 6
+	learning = 5
+	prowess = 2
+	trait = greedy
+	trait = humble
+	trait = craven
+	11368.2.15 = {
+		birth = yes
+	}
+	11430.1.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara17 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 6
+	martial = 6
+	intrigue = 5
+	learning = 6
+	prowess = 10
+	father = linevrakhara15
+	mother = linevrakhara16
+	trait = temperate
+	trait = arrogant
+	trait = callous
+	11394.5.18 = {
+		birth = yes
+	}
+	11415.9.19 = {
+		add_spouse = linevrakhara18
+	}
+	11449.4.9 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linevrakhara18 = {
+	name = Vra_a_ngi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 4
+	martial = 6
+	intrigue = 4
+	learning = 4
+	prowess = 8
+	trait = arrogant
+	trait = content
+	trait = cynical
+	11391.5.24 = {
+		birth = yes
+	}
+	11469.8.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara19 = {
+	name = Caior
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 5
+	intrigue = 5
+	learning = 6
+	prowess = 6
+	father = linevrakhara17
+	mother = linevrakhara18
+	trait = humble
+	trait = temperate
+	trait = impatient
+	11428.4.7 = {
+		birth = yes
+	}
+	11450.3.12 = {
+		add_spouse = linevrakhara20
+	}
+	11494.1.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara20 = {
+	name = Oravet
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 3
+	intrigue = 6
+	learning = 3
+	prowess = 8
+	trait = lazy
+	trait = deceitful
+	trait = shy
+	11431.6.2 = {
+		birth = yes
+	}
+	11499.9.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara21 = {
+	name = Ari_i_g
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 6
+	intrigue = 6
+	learning = 5
+	prowess = 5
+	father = linevrakhara19
+	mother = linevrakhara20
+	trait = generous
+	trait = forgiving
+	trait = sadistic
+	11462.10.23 = {
+		birth = yes
+	}
+	11490.8.5 = {
+		add_spouse = linevrakhara22
+	}
+	11544.9.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara22 = {
+	name = Azzan
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 3
+	intrigue = 7
+	learning = 4
+	prowess = 3
+	trait = gregarious
+	trait = craven
+	trait = vengeful
+	11464.9.20 = {
+		birth = yes
+	}
+	11540.7.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki2 = {
+	name = Nazonith
+	female = yes
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	prowess = 8
+	father = linevrakhara21
+	mother = linevrakhara22
+	trait = forgiving
+	trait = lustful
+	trait = impatient
+	11494.4.17 = {
+		birth = yes
+	}
+	11569.12.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara23 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 5
+	intrigue = 6
+	learning = 3
+	prowess = 10
+	father = linevrakhara21
+	mother = linevrakhara22
+	trait = lustful
+	trait = content
+	trait = vengeful
+	11495.8.1 = {
+		birth = yes
+	}
+	11530.4.6 = {
+		add_spouse = linevrakhara24
+	}
+	11569.4.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara24 = {
+	name = Shakaven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 8
+	martial = 6
+	intrigue = 5
+	learning = 4
+	prowess = 10
+	trait = patient
+	trait = greedy
+	trait = stubborn
+	11498.3.8 = {
+		birth = yes
+	}
+	11562.11.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara25 = {
+	name = Caior
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 1
+	intrigue = 7
+	learning = 5
+	prowess = 4
+	father = linevrakhara23
+	mother = linevrakhara24
+	trait = cynical
+	trait = craven
+	trait = gregarious
+	trait = twin
+	11534.8.12 = {
+		birth = yes
+	}
+	11564.10.4 = {
+		add_spouse = linevrakhara26
+	}
+	11615.11.9 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+linevrakhara26 = {
+	name = Tala
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 5
+	martial = 5
+	intrigue = 3
+	learning = 4
+	prowess = 9
+	trait = trusting
+	trait = ambitious
+	trait = gregarious
+	11535.1.16 = {
+		birth = yes
+	}
+	11619.7.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh2 = {
+	name = O_O_vaizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 4
+	intrigue = 5
+	learning = 5
+	prowess = 1
+	trait = gregarious
+	trait = stubborn
+	trait = impatient
+	trait = twin
+	11534.8.12 = {
+		birth = yes
+	}
+	11600.7.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara27 = {
+	name = O_O_thour
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 10
+	stewardship = 2
+	martial = 4
+	intrigue = 4
+	learning = 4
+	prowess = 5
+	father = linevrakhara25
+	mother = linevrakhara26
+	trait = generous
+	trait = gregarious
+	trait = forgiving
+	11570.12.12 = {
+		birth = yes
+	}
+	11594.6.23 = {
+		add_spouse = linevrakhara28
+	}
+	11635.4.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara28 = {
+	name = Ororil
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 8
+	intrigue = 7
+	learning = 4
+	prowess = 3
+	trait = deceitful
+	trait = arrogant
+	trait = wrathful
+	11571.4.16 = {
+		birth = yes
+	}
+	11655.10.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara29 = {
+	name = Strogush
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 5
+	intrigue = 6
+	learning = 4
+	prowess = 3
+	father = linevrakhara27
+	mother = linevrakhara28
+	trait = calm
+	trait = lazy
+	trait = callous
+	11609.7.14 = {
+		birth = yes
+	}
+	11640.10.12 = {
+		add_spouse = linevrakhara30
+	}
+	11694.6.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara30 = {
+	name = Olrizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 7
+	intrigue = 3
+	learning = 3
+	prowess = 1
+	trait = forgiving
+	trait = stubborn
+	trait = ambitious
+	11609.5.10 = {
+		birth = yes
+	}
+	11674.4.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara31 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 7
+	martial = 7
+	intrigue = 6
+	learning = 7
+	prowess = 5
+	father = linevrakhara29
+	mother = linevrakhara30
+	trait = arrogant
+	trait = diligent
+	trait = patient
+	11648.5.12 = {
+		birth = yes
+	}
+	11683.6.22 = {
+		add_spouse = linevrakhara32
+	}
+	11709.6.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara32 = {
+	name = Yumruzha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 1
+	intrigue = 5
+	learning = 6
+	prowess = 3
+	trait = calm
+	trait = craven
+	trait = lustful
+	11651.6.9 = {
+		birth = yes
+	}
+	11720.9.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara33 = {
+	name = Yursal
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 3
+	martial = 3
+	intrigue = 7
+	learning = 5
+	prowess = 1
+	father = linevrakhara31
+	mother = linevrakhara32
+	trait = humble
+	trait = fickle
+	trait = paranoid
+	11691.12.20 = {
+		birth = yes
+	}
+	11719.7.19 = {
+		add_spouse = linevrakhara34
+	}
+	11771.1.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara34 = {
+	name = Kankha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 8
+	intrigue = 6
+	learning = 4
+	prowess = 8
+	trait = vengeful
+	trait = brave
+	trait = diligent
+	11693.1.17 = {
+		birth = yes
+	}
+	11773.6.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara35 = {
+	name = U_U_thour
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 4
+	martial = 7
+	intrigue = 6
+	learning = 5
+	prowess = 10
+	father = linevrakhara33
+	mother = linevrakhara34
+	trait = sadistic
+	trait = fickle
+	trait = diligent
+	11728.8.15 = {
+		birth = yes
+	}
+	11755.6.4 = {
+		add_spouse = linevrakhara36
+	}
+	11800.2.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara36 = {
+	name = Molluzha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 6
+	martial = 4
+	intrigue = 8
+	learning = 6
+	prowess = 3
+	trait = arrogant
+	trait = patient
+	trait = paranoid
+	11731.11.14 = {
+		birth = yes
+	}
+	11773.2.7 = {
+		death = {
+			death_reason = death_horse_riding_accident
+		}
+	}
+}
+linevrakhara37 = {
+	name = Nomi_i_d
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 2
+	martial = 4
+	intrigue = 3
+	learning = 4
+	prowess = 4
+	father = linevrakhara35
+	mother = linevrakhara36
+	trait = trusting
+	trait = lazy
+	trait = arbitrary
+	11761.9.24 = {
+		birth = yes
+	}
+	11794.3.9 = {
+		add_spouse = linevrakhara38
+	}
+	11824.9.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara38 = {
+	name = Mionan
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 7
+	martial = 6
+	intrigue = 7
+	learning = 4
+	prowess = 1
+	trait = greedy
+	trait = paranoid
+	trait = ambitious
+	11761.10.25 = {
+		birth = yes
+	}
+	11838.11.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara39 = {
+	name = Caior
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 7
+	intrigue = 7
+	learning = 4
+	prowess = 8
+	father = linevrakhara37
+	mother = linevrakhara38
+	trait = ambitious
+	trait = sadistic
+	trait = zealous
+	11798.10.22 = {
+		birth = yes
+	}
+	11816.9.7 = {
+		add_spouse = linevrakhara40
+	}
+	11865.9.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara40 = {
+	name = Uvatruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 4
+	prowess = 1
+	trait = greedy
+	trait = lustful
+	trait = just
+	11799.5.11 = {
+		birth = yes
+	}
+	11862.2.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara41 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 3
+	martial = 1
+	intrigue = 5
+	learning = 6
+	prowess = 2
+	father = linevrakhara39
+	mother = linevrakhara40
+	trait = forgiving
+	trait = craven
+	trait = shy
+	11826.5.9 = {
+		birth = yes
+	}
+	11860.10.13 = {
+		add_spouse = linevrakhara42
+	}
+	11902.11.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara42 = {
+	name = Baluril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 4
+	martial = 4
+	intrigue = 5
+	learning = 2
+	prowess = 8
+	trait = greedy
+	trait = fickle
+	trait = callous
+	11829.5.16 = {
+		birth = yes
+	}
+	11900.6.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara43 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 3
+	martial = 3
+	intrigue = 2
+	learning = 5
+	prowess = 5
+	father = linevrakhara41
+	mother = linevrakhara42
+	trait = arrogant
+	trait = honest
+	trait = craven
+	11861.6.2 = {
+		birth = yes
+	}
+	11883.3.8 = {
+		add_spouse = linevrakhara44
+	}
+	11946.8.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara44 = {
+	name = Khionan
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 6
+	intrigue = 4
+	learning = 3
+	prowess = 2
+	trait = sadistic
+	trait = fickle
+	trait = forgiving
+	11860.12.12 = {
+		birth = yes
+	}
+	11920.10.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara45 = {
+	name = Caior
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 8
+	martial = 6
+	intrigue = 4
+	learning = 6
+	prowess = 5
+	father = linevrakhara43
+	mother = linevrakhara44
+	trait = diligent
+	trait = humble
+	trait = patient
+	11885.4.25 = {
+		birth = yes
+	}
+	11901.8.14 = {
+		add_spouse = linevrakhara46
+	}
+	11957.3.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara46 = {
+	name = Ovathruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 3
+	martial = 6
+	intrigue = 6
+	learning = 6
+	prowess = 9
+	trait = humble
+	trait = sadistic
+	trait = shy
+	11882.1.17 = {
+		birth = yes
+	}
+	11956.11.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara47 = {
+	name = Nomi_i_d
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 3
+	intrigue = 3
+	learning = 6
+	prowess = 7
+	father = linevrakhara45
+	mother = linevrakhara46
+	trait = temperate
+	trait = generous
+	trait = just
+	11922.12.8 = {
+		birth = yes
+	}
+	11943.5.12 = {
+		add_spouse = linevrakhara48
+	}
+	12007.1.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara48 = {
+	name = Shakaven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 4
+	intrigue = 4
+	learning = 6
+	prowess = 9
+	trait = chaste
+	trait = callous
+	trait = content
+	11921.7.26 = {
+		birth = yes
+	}
+	12006.3.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki34 = {
+	name = Shakani
+	female = yes
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	prowess = 3
+	father = linevrakhara47
+	mother = linevrakhara48
+	trait = paranoid
+	trait = callous
+	trait = just
+	11946.6.10 = {
+		birth = yes
+	}
+	12021.1.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara49 = {
+	name = Vro_o_nkhar
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 9
+	stewardship = 4
+	martial = 6
+	intrigue = 8
+	learning = 6
+	prowess = 4
+	father = linevrakhara47
+	mother = linevrakhara48
+	trait = wrathful
+	trait = just
+	trait = impatient
+	trait = education_martial_3
+	trait = lifestyle_reveler
+	11958.3.5 = {
+		birth = yes
+	}
+	11990.8.7 = {
+		add_spouse = linevrakhara50
+	}
+	12043.9.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara50 = {
+	name = Ovarai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 5
+	intrigue = 6
+	learning = 8
+	prowess = 1
+	trait = calm
+	trait = shy
+	trait = humble
+	11961.9.26 = {
+		birth = yes
+	}
+	12030.3.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara51 = {
+	name = Baltab
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 7
+	intrigue = 7
+	learning = 6
+	prowess = 6
+	father = linevrakhara49
+	mother = linevrakhara50
+	trait = chaste
+	trait = stubborn
+	trait = sadistic
+	11990.9.10 = {
+		birth = yes
+	}
+	12019.8.28 = {
+		add_spouse = linevrakhara52
+	}
+	12053.8.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara52 = {
+	name = Ovongi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 3
+	martial = 5
+	intrigue = 4
+	learning = 5
+	prowess = 9
+	trait = generous
+	trait = gregarious
+	trait = calm
+	11993.8.2 = {
+		birth = yes
+	}
+	12058.11.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linevrakhara53 = {
+	name = Yursal
+	dynasty_house = house_vrakhara
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 5
+	intrigue = 4
+	learning = 5
+	prowess = 3
+	trait = patient
+	trait = honest
+	trait = content
+	father = linevrakhara51
+	mother = linevrakhara52
+	12019.4.3 = {
+		birth = yes
+	}
+	12086.9.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo1 = {
+	name = Tulrok
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 4
+	martial = 8
+	intrigue = 8
+	learning = 4
+	prowess = 1
+	father = lineadro7
+	mother = lineadro8
+	trait = paranoid
+	trait = wrathful
+	trait = ambitious
+	10909.8.26 = {
+		birth = yes
+	}
+	10944.10.22 = {
+		add_spouse = lineibo2
+	}
+	10970.3.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo2 = {
+	name = Azdrivet
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 2
+	martial = 6
+	intrigue = 9
+	learning = 2
+	prowess = 7
+	trait = fickle
+	trait = paranoid
+	trait = sadistic
+	10927.4.7 = {
+		birth = yes
+	}
+	11008.4.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo3 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 6
+	intrigue = 1
+	learning = 5
+	prowess = 9
+	father = lineibo1
+	mother = lineibo2
+	trait = trusting
+	trait = arrogant
+	trait = forgiving
+	10948.3.24 = {
+		birth = yes
+	}
+	10981.2.25 = {
+		add_spouse = lineibo4
+	}
+	11032.10.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo4 = {
+	name = Mael
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 4
+	intrigue = 7
+	learning = 6
+	prowess = 2
+	trait = humble
+	trait = calm
+	trait = paranoid
+	10948.7.28 = {
+		birth = yes
+	}
+	11014.7.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo5 = {
+	name = Hargrog
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 2
+	intrigue = 6
+	learning = 5
+	prowess = 1
+	father = lineibo3
+	mother = lineibo4
+	trait = greedy
+	trait = paranoid
+	trait = craven
+	10981.3.15 = {
+		birth = yes
+	}
+	11003.6.15 = {
+		add_spouse = lineibo6
+	}
+	11049.7.20 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+lineibo6 = {
+	name = Nann
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 4
+	martial = 1
+	intrigue = 5
+	learning = 6
+	prowess = 8
+	trait = craven
+	trait = gluttonous
+	trait = chaste
+	10982.12.26 = {
+		birth = yes
+	}
+	11055.6.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo7 = {
+	name = Akhev
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 5
+	intrigue = 9
+	learning = 4
+	prowess = 3
+	father = lineibo5
+	mother = lineibo6
+	trait = paranoid
+	trait = ambitious
+	trait = shy
+	11019.11.24 = {
+		birth = yes
+	}
+	11052.11.27 = {
+		add_spouse = lineibo8
+	}
+	11088.4.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo8 = {
+	name = Havril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 4
+	martial = 9
+	intrigue = 8
+	learning = 4
+	prowess = 9
+	trait = wrathful
+	trait = callous
+	trait = vengeful
+	11015.7.10 = {
+		birth = yes
+	}
+	11080.4.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo9 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 4
+	martial = 5
+	intrigue = 5
+	learning = 6
+	prowess = 1
+	father = lineibo7
+	mother = lineibo8
+	trait = shy
+	trait = generous
+	trait = compassionate
+	11052.1.9 = {
+		birth = yes
+	}
+	11082.6.15 = {
+		add_spouse = lineibo10
+	}
+	11092.2.24 = {
+		death = {
+			death_reason = death_fight
+		}
+	}
+}
+lineibo10 = {
+	name = Itazha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 1
+	intrigue = 4
+	learning = 4
+	prowess = 1
+	trait = craven
+	trait = trusting
+	trait = gregarious
+	11052.10.9 = {
+		birth = yes
+	}
+	11133.8.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo11 = {
+	name = Akhev
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 6
+	intrigue = 7
+	learning = 4
+	prowess = 1
+	father = lineibo9
+	mother = lineibo10
+	trait = lustful
+	trait = impatient
+	trait = ambitious
+	11092.2.15 = {
+		birth = yes
+	}
+	11109.4.23 = {
+		add_spouse = lineibo12
+	}
+	11162.12.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo12 = {
+	name = Ororil
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 2
+	martial = 5
+	intrigue = 3
+	learning = 4
+	prowess = 2
+	trait = generous
+	trait = impatient
+	trait = chaste
+	11092.5.14 = {
+		birth = yes
+	}
+	11166.3.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo13 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 4
+	intrigue = 3
+	learning = 4
+	prowess = 7
+	father = lineibo11
+	mother = lineibo12
+	trait = humble
+	trait = temperate
+	trait = fickle
+	11115.5.3 = {
+		birth = yes
+	}
+	11136.6.1 = {
+		add_spouse = lineibo14
+	}
+	11193.7.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo14 = {
+	name = Valatrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 3
+	intrigue = 6
+	learning = 5
+	prowess = 9
+	trait = shy
+	trait = patient
+	trait = forgiving
+	11114.8.25 = {
+		birth = yes
+	}
+	11189.12.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo15 = {
+	name = U_U_vathar
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 5
+	martial = 3
+	intrigue = 3
+	learning = 5
+	prowess = 8
+	father = lineibo13
+	mother = lineibo14
+	trait = forgiving
+	trait = trusting
+	trait = lustful
+	11137.6.17 = {
+		birth = yes
+	}
+	11161.11.7 = {
+		add_spouse = lineibo16
+	}
+	11200.4.17 = {
+		death = {
+			death_reason = death_gout_ridden
+		}
+	}
+}
+lineibo16 = {
+	name = Uthlizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 3
+	intrigue = 6
+	learning = 2
+	prowess = 8
+	trait = paranoid
+	trait = fickle
+	trait = generous
+	11139.11.6 = {
+		birth = yes
+	}
+	11192.8.25 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+lineibo17 = {
+	name = O_O_thour
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 2
+	martial = 6
+	intrigue = 8
+	learning = 4
+	prowess = 5
+	father = lineibo15
+	mother = lineibo16
+	trait = sadistic
+	trait = wrathful
+	trait = gluttonous
+	11177.10.13 = {
+		birth = yes
+	}
+	11195.7.25 = {
+		add_spouse = lineibo18
+	}
+	11251.6.17 = {
+		death = {
+			death_reason = death_maimed
+		}
+	}
+}
+lineibo18 = {
+	name = Uvatruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 7
+	martial = 5
+	intrigue = 6
+	learning = 6
+	prowess = 10
+	trait = sadistic
+	trait = patient
+	trait = content
+	11178.10.13 = {
+		birth = yes
+	}
+	11248.9.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo19 = {
+	name = Akhev
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 6
+	martial = 4
+	intrigue = 5
+	learning = 8
+	prowess = 9
+	father = lineibo17
+	mother = lineibo18
+	trait = patient
+	trait = zealous
+	trait = chaste
+	11217.12.9 = {
+		birth = yes
+	}
+	11249.7.27 = {
+		add_spouse = linenikalad21
+	}
+	11297.2.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo21 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 8
+	intrigue = 8
+	learning = 6
+	prowess = 6
+	father = lineibo19
+	mother = linenikalad21
+	trait = brave
+	trait = ambitious
+	trait = temperate
+	trait = education_intrigue_4
+	trait = loyal
+	11250.5.21 = {
+		birth = yes
+	}
+	11268.10.4 = {
+		add_spouse = lineibo22
+	}
+	11333.4.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo23 = {
+	name = Yuktir
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 7
+	intrigue = 4
+	learning = 5
+	prowess = 1
+	father = lineibo21
+	mother = lineibo22
+	trait = arrogant
+	trait = diligent
+	trait = fickle
+	11283.9.12 = {
+		birth = yes
+	}
+	11315.3.13 = {
+		add_spouse = lineibo24
+	}
+	11325.7.15 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+lineibo24 = {
+	name = Vastarai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 9
+	stewardship = 4
+	martial = 3
+	intrigue = 6
+	learning = 3
+	prowess = 3
+	trait = impatient
+	trait = generous
+	trait = gregarious
+	11283.4.11 = {
+		birth = yes
+	}
+	11325.12.26 = {
+		death = {
+			death_reason = death_treatment
+		}
+	}
+}
+lineibo25 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 5
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	father = lineibo23
+	mother = lineibo24
+	trait = generous
+	trait = patient
+	trait = vengeful
+	11318.8.27 = {
+		birth = yes
+	}
+	11336.4.10 = {
+		add_spouse = lineibo26
+	}
+	11384.12.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo26 = {
+	name = Usriven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 5
+	martial = 4
+	intrigue = 4
+	learning = 5
+	prowess = 8
+	trait = ambitious
+	trait = calm
+	trait = gluttonous
+	11318.2.17 = {
+		birth = yes
+	}
+	11384.11.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo27 = {
+	name = O_O_thour
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 5
+	intrigue = 7
+	learning = 4
+	prowess = 7
+	father = lineibo25
+	mother = lineibo26
+	trait = generous
+	trait = sadistic
+	trait = patient
+	11339.9.2 = {
+		birth = yes
+	}
+	11373.12.19 = {
+		add_spouse = lineibo28
+	}
+	11410.5.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo28 = {
+	name = Krathven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 4
+	intrigue = 7
+	learning = 4
+	prowess = 10
+	trait = stubborn
+	trait = lustful
+	trait = cynical
+	11340.7.28 = {
+		birth = yes
+	}
+	11424.6.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo29 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 5
+	intrigue = 3
+	learning = 3
+	prowess = 2
+	father = lineibo27
+	mother = lineibo28
+	trait = arrogant
+	trait = forgiving
+	trait = callous
+	11374.7.3 = {
+		birth = yes
+	}
+	11403.7.3 = {
+		add_spouse = lineibo30
+	}
+	11456.6.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo30 = {
+	name = Ororil
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 5
+	intrigue = 7
+	learning = 6
+	prowess = 3
+	trait = ambitious
+	trait = gluttonous
+	trait = cynical
+	11375.12.1 = {
+		birth = yes
+	}
+	11450.7.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo31 = {
+	name = U_U_vathar
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 6
+	intrigue = 6
+	learning = 7
+	prowess = 3
+	father = lineibo29
+	mother = lineibo30
+	trait = arrogant
+	trait = cynical
+	trait = temperate
+	11411.11.16 = {
+		birth = yes
+	}
+	11444.7.6 = {
+		add_spouse = lineibo32
+	}
+	11478.12.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo32 = {
+	name = Ovathruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 2
+	martial = 3
+	intrigue = 2
+	learning = 4
+	prowess = 7
+	trait = trusting
+	trait = lustful
+	trait = gluttonous
+	11413.12.7 = {
+		birth = yes
+	}
+	11497.9.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo33 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 6
+	martial = 10
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	father = lineibo31
+	mother = lineibo32
+	trait = calm
+	trait = brave
+	trait = paranoid
+	trait = education_martial_4
+	trait = strategist
+	trait = loyal
+	trait = cavalry_leader
+	11452.9.7 = {
+		birth = yes
+	}
+	11453.3.6 = {
+		give_nickname = nick_the_tactician
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11477.7.8 = {
+		add_spouse = lineibo34
+	}
+	11537.11.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo34 = {
+	name = Tukrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 3
+	martial = 5
+	intrigue = 6
+	learning = 5
+	prowess = 3
+	trait = callous
+	trait = chaste
+	trait = vengeful
+	11453.3.23 = {
+		birth = yes
+	}
+	11487.1.21 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+lineibo35 = {
+	name = Akhev
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 5
+	martial = 4
+	intrigue = 2
+	learning = 5
+	prowess = 5
+	father = lineibo33
+	mother = lineibo34
+	trait = lustful
+	trait = trusting
+	trait = just
+	11482.2.19 = {
+		birth = yes
+	}
+	11499.7.24 = {
+		add_spouse = lineibo36
+	}
+	11550.11.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo36 = {
+	name = Vi_i_kh
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 3
+	intrigue = 6
+	learning = 5
+	prowess = 3
+	trait = shy
+	trait = arbitrary
+	trait = calm
+	11482.5.10 = {
+		birth = yes
+	}
+	11541.5.15 = {
+		death = {
+			death_reason = death_gout_ridden
+		}
+	}
+}
+lineibo37 = {
+	name = U_U_vatha
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 4
+	intrigue = 5
+	learning = 6
+	prowess = 7
+	father = lineibo35
+	mother = lineibo36
+	trait = ambitious
+	trait = cynical
+	trait = greedy
+	11514.5.16 = {
+		birth = yes
+	}
+	11539.1.28 = {
+		add_spouse = lineibo38
+	}
+	11598.5.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo38 = {
+	name = Arkirai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 6
+	martial = 6
+	intrigue = 5
+	learning = 6
+	prowess = 8
+	trait = temperate
+	trait = paranoid
+	trait = diligent
+	trait = intellect_bad_2
+	11514.6.24 = {
+		birth = yes
+	}
+	11576.3.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo39 = {
+	name = U_U_vatha
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 3
+	martial = 4
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	father = lineibo37
+	mother = lineibo38
+	trait = zealous
+	trait = generous
+	trait = patient
+	trait = education_diplomacy_2
+	trait = intellect_bad_1
+	11542.5.5 = {
+		birth = yes
+	}
+	11563.1.14 = {
+		add_spouse = lineibo40
+	}
+	11604.4.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo40 = {
+	name = Markhezha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 4
+	martial = 6
+	intrigue = 4
+	learning = 3
+	prowess = 4
+	trait = lazy
+	trait = brave
+	trait = stubborn
+	11540.5.2 = {
+		birth = yes
+	}
+	11613.7.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo41 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 3
+	intrigue = 3
+	learning = 5
+	prowess = 7
+	father = lineibo39
+	mother = lineibo40
+	trait = just
+	trait = impatient
+	trait = content
+	trait = education_stewardship_2
+	trait = intellect_bad_1
+	11576.7.23 = {
+		birth = yes
+	}
+	11599.3.25 = {
+		add_spouse = lineibo42
+	}
+	11650.4.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo42 = {
+	name = Gurthrith
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 3
+	prowess = 2
+	trait = content
+	trait = sadistic
+	trait = just
+	11573.3.16 = {
+		birth = yes
+	}
+	11638.12.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki10 = {
+	name = Begulazha
+	female = yes
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	prowess = 7
+	father = lineibo41
+	mother = lineibo42
+	trait = forgiving
+	trait = temperate
+	trait = zealous
+	11607.4.15 = {
+		birth = yes
+	}
+	11672.4.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo43 = {
+	name = O_O_thour
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	prowess = 3
+	father = lineibo41
+	mother = lineibo42
+	trait = diligent
+	trait = temperate
+	trait = vengeful
+	trait = education_stewardship_1
+	trait = intellect_bad_2
+	11611.3.10 = {
+		birth = yes
+	}
+	11631.7.2 = {
+		add_spouse = lineibo44
+	}
+	11681.4.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo44 = {
+	name = Orazha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 2
+	martial = 2
+	intrigue = 5
+	learning = 4
+	prowess = 1
+	trait = chaste
+	trait = lazy
+	trait = paranoid
+	11612.3.20 = {
+		birth = yes
+	}
+	11679.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiboweakling = {
+	name = Akheth
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	prowess = 6
+	father = lineibo43
+	mother = lineibo44
+	trait = gluttonous
+	trait = trusting
+	trait = lazy
+	trait = education_diplomacy_1
+	trait = intellect_bad_3
+	11644.1.26 = {
+		birth = yes
+	}
+	11665.1.1 = {
+		give_nickname = nick_the_brightest_pebble
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11681.4.10 = {
+		death = {
+			death_reason = death_murder_known
+			killer = lineofarki11
+		}
+	}
+}
+lineibo45 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	prowess = 3
+	father = lineibo43
+	mother = lineibo44
+	trait = patient
+	trait = content
+	trait = lazy
+	trait = intellect_bad_1
+	trait = education_stewardship_2
+	11647.1.4 = {
+		birth = yes
+	}
+	11716.6.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo47 = {
+	name = O_O_thour
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 1
+	intrigue = 5
+	learning = 5
+	prowess = 3
+	father = lineibo45
+	trait = cynical
+	trait = craven
+	trait = humble
+	11668.1.23 = {
+		birth = yes
+	}
+	11701.7.1 = {
+		add_spouse = lineibo48
+	}
+	11737.1.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo48 = {
+	name = Sakugi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 3
+	intrigue = 7
+	learning = 5
+	prowess = 8
+	trait = greedy
+	trait = paranoid
+	trait = calm
+	11670.2.28 = {
+		birth = yes
+	}
+	11748.1.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo49 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 4
+	martial = 3
+	intrigue = 6
+	learning = 3
+	prowess = 4
+	father = lineibo47
+	mother = lineibo48
+	trait = gluttonous
+	trait = greedy
+	trait = sadistic
+	11702.3.10 = {
+		birth = yes
+	}
+	11727.1.24 = {
+		add_spouse = lineibo50
+	}
+	11766.4.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo50 = {
+	name = Vra_a_ngi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 4
+	martial = 5
+	intrigue = 7
+	learning = 7
+	prowess = 4
+	trait = patient
+	trait = shy
+	trait = sadistic
+	11705.12.6 = {
+		birth = yes
+	}
+	11790.1.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo51 = {
+	name = O_O_vathar
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 3
+	martial = 5
+	intrigue = 4
+	learning = 3
+	prowess = 3
+	father = lineibo49
+	mother = lineibo50
+	trait = lazy
+	trait = zealous
+	trait = impatient
+	11733.5.9 = {
+		birth = yes
+	}
+	11767.6.13 = {
+		add_spouse = lineibo52
+	}
+	11777.12.28 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+lineibo52 = {
+	name = Ulthuven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 2
+	martial = 7
+	intrigue = 7
+	learning = 3
+	prowess = 10
+	trait = wrathful
+	trait = arbitrary
+	trait = fickle
+	11730.1.26 = {
+		birth = yes
+	}
+	11777.3.24 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+lineibo53 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 5
+	intrigue = 8
+	learning = 6
+	prowess = 9
+	father = lineibo51
+	mother = lineibo52
+	trait = deceitful
+	trait = humble
+	trait = paranoid
+	11767.2.24 = {
+		birth = yes
+	}
+	11792.9.25 = {
+		add_spouse = lineibo54
+	}
+	11829.8.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo54 = {
+	name = Brodgi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 4
+	intrigue = 2
+	learning = 5
+	prowess = 5
+	trait = lustful
+	trait = impatient
+	trait = trusting
+	11765.7.26 = {
+		birth = yes
+	}
+	11833.6.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo55 = {
+	name = O_O_thour
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 3
+	martial = 3
+	intrigue = 4
+	learning = 5
+	prowess = 9
+	father = lineibo53
+	mother = lineibo54
+	trait = gluttonous
+	trait = vengeful
+	trait = humble
+	11794.6.21 = {
+		birth = yes
+	}
+	11820.6.25 = {
+		add_spouse = lineibo56
+	}
+	11860.7.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo56 = {
+	name = Taroven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 4
+	martial = 4
+	intrigue = 6
+	learning = 6
+	prowess = 4
+	trait = gregarious
+	trait = humble
+	trait = gluttonous
+	11792.8.22 = {
+		birth = yes
+	}
+	11872.11.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo57 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 5
+	intrigue = 4
+	learning = 5
+	prowess = 9
+	father = lineibo55
+	mother = lineibo56
+	trait = zealous
+	trait = lazy
+	trait = lustful
+	11826.10.1 = {
+		birth = yes
+	}
+	11845.6.21 = {
+		add_spouse = lineibo58
+	}
+	11904.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo58 = {
+	name = Olrizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 4
+	intrigue = 2
+	learning = 3
+	prowess = 3
+	trait = content
+	trait = honest
+	trait = callous
+	11828.3.2 = {
+		birth = yes
+	}
+	11899.7.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo59 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 5
+	prowess = 7
+	father = lineibo57
+	mother = lineibo58
+	trait = arbitrary
+	trait = diligent
+	trait = patient
+	11854.7.22 = {
+		birth = yes
+	}
+	11870.6.26 = {
+		add_spouse = lineibo60
+	}
+	11917.2.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo60 = {
+	name = D_ama
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 1
+	martial = 3
+	intrigue = 7
+	learning = 4
+	prowess = 5
+	trait = lazy
+	trait = arbitrary
+	trait = sadistic
+	11853.1.23 = {
+		birth = yes
+	}
+	11924.1.4 = {
+		death = {
+			death_reason = death_treatment
+		}
+	}
+}
+lineibo61 = {
+	name = Akhev
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 5
+	intrigue = 6
+	learning = 6
+	prowess = 2
+	father = lineibo59
+	mother = lineibo60
+	trait = gregarious
+	trait = impatient
+	trait = diligent
+	11882.1.10 = {
+		birth = yes
+	}
+	11910.9.1 = {
+		add_spouse = lineibo62
+	}
+	11964.3.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo62 = {
+	name = Ovala
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 3
+	intrigue = 5
+	learning = 4
+	prowess = 5
+	trait = gregarious
+	trait = chaste
+	trait = content
+	11884.8.19 = {
+		birth = yes
+	}
+	11945.5.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo63 = {
+	name = O_O_thour
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 6
+	intrigue = 5
+	learning = 5
+	prowess = 5
+	father = lineibo61
+	mother = lineibo62
+	trait = brave
+	trait = stubborn
+	trait = compassionate
+	11916.1.12 = {
+		birth = yes
+	}
+	11946.1.25 = {
+		add_spouse = lineibo64
+	}
+	11992.2.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo64 = {
+	name = Ovarai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 4
+	martial = 5
+	intrigue = 7
+	learning = 3
+	prowess = 3
+	trait = lustful
+	trait = stubborn
+	trait = gregarious
+	11917.1.15 = {
+		birth = yes
+	}
+	11988.3.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo65 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 6
+	martial = 5
+	intrigue = 5
+	learning = 6
+	prowess = 4
+	father = lineibo63
+	mother = lineibo64
+	trait = calm
+	trait = just
+	trait = patient
+	11951.2.20 = {
+		birth = yes
+	}
+	11977.6.1 = {
+		add_spouse = lineibo66
+	}
+	12001.10.13 = {
+		death = {
+			death_reason = death_beaten
+		}
+	}
+}
+lineibo66 = {
+	name = Omini
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 4
+	intrigue = 3
+	learning = 6
+	prowess = 4
+	trait = temperate
+	trait = content
+	trait = compassionate
+	11952.3.4 = {
+		birth = yes
+	}
+	12024.7.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo67 = {
+	name = Vedat
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 5
+	intrigue = 3
+	learning = 5
+	prowess = 10
+	father = lineibo65
+	mother = lineibo66
+	trait = just
+	trait = lustful
+	trait = zealous
+	11981.3.5 = {
+		birth = yes
+	}
+	11997.3.2 = {
+		add_spouse = lineibo68
+	}
+	12012.6.11 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineibo68 = {
+	name = Vazekha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 6
+	intrigue = 7
+	learning = 4
+	prowess = 10
+	trait = brave
+	trait = gregarious
+	trait = sadistic
+	11979.2.6 = {
+		birth = yes
+	}
+	12062.1.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo69 = {
+	name = Mael
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 6
+	martial = 5
+	intrigue = 6
+	learning = 5
+	prowess = 9
+	father = lineibo67
+	mother = lineibo68
+	trait = patient
+	trait = ambitious
+	trait = lustful
+	11999.10.7 = {
+		birth = yes
+	}
+	12063.3.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo70 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 9
+	martial = 5
+	intrigue = 9
+	learning = 5
+	prowess = 4
+	father = lineibo67
+	mother = lineibo68
+	trait = gluttonous
+	trait = deceitful
+	trait = vengeful
+	trait = education_learning_3
+	trait = lifestyle_mystic
+	trait = disloyal
+	12002.10.3 = {
+		birth = yes
+	}
+	12032.11.6 = {
+		add_spouse = lineibo71
+	}
+	12070.1.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo75 = {
+	name = Odaven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 4
+	intrigue = 5
+	learning = 5
+	prowess = 8
+	father = lineibo67
+	mother = lineibo68
+	trait = gluttonous
+	trait = greedy
+	trait = brave
+	12004.12.26 = {
+		birth = yes
+	}
+	12064.10.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo76 = {
+	name = O_O_thour
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 2
+	martial = 6
+	intrigue = 4
+	learning = 5
+	prowess = 3
+	father = lineibo67
+	mother = lineibo68
+	trait = zealous
+	trait = stubborn
+	trait = lazy
+	12005.1.3 = {
+		birth = yes
+	}
+	12068.8.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo77 = {
+	name = Khundai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 7
+	martial = 4
+	intrigue = 4
+	learning = 5
+	prowess = 6
+	father = lineibo67
+	mother = lineibo68
+	trait = just
+	trait = lustful
+	trait = patient
+	12007.10.19 = {
+		birth = yes
+	}
+	12076.2.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon1 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 4
+	martial = 3
+	intrigue = 6
+	learning = 3
+	prowess = 1
+	father = lineadro15
+	mother = lineadro16
+	trait = gluttonous
+	trait = callous
+	trait = lustful
+	11056.2.15 = {
+		birth = yes
+	}
+	11082.1.3 = {
+		add_spouse = lineovon2
+	}
+	11126.7.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon2 = {
+	name = Ovazha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 7
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	trait = diligent
+	trait = callous
+	trait = paranoid
+	11065.4.22 = {
+		birth = yes
+	}
+	11137.6.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon3 = {
+	name = Gour
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 5
+	intrigue = 4
+	learning = 3
+	prowess = 10
+	father = lineovon1
+	mother = lineovon2
+	trait = wrathful
+	trait = gluttonous
+	trait = impatient
+	11102.12.20 = {
+		birth = yes
+	}
+	11136.7.3 = {
+		add_spouse = lineovon4
+	}
+	11185.11.27 = {
+		death = {
+			death_reason = death_great_pox
+		}
+	}
+}
+lineovon4 = {
+	name = Anzruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 3
+	martial = 5
+	intrigue = 7
+	learning = 5
+	prowess = 10
+	trait = cynical
+	trait = lustful
+	trait = shy
+	11102.4.13 = {
+		birth = yes
+	}
+	11186.7.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon5 = {
+	name = Vastaph
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 3
+	martial = 1
+	intrigue = 4
+	learning = 3
+	prowess = 4
+	father = lineovon3
+	mother = lineovon4
+	trait = craven
+	trait = forgiving
+	trait = impatient
+	11142.2.20 = {
+		birth = yes
+	}
+	11167.8.23 = {
+		add_spouse = lineovon6
+	}
+	11227.12.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon6 = {
+	name = Vazekha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 6
+	intrigue = 7
+	learning = 4
+	prowess = 7
+	trait = calm
+	trait = paranoid
+	trait = ambitious
+	11138.6.6 = {
+		birth = yes
+	}
+	11206.2.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon7 = {
+	name = Krazkham
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 1
+	martial = 4
+	intrigue = 7
+	learning = 5
+	prowess = 10
+	father = lineovon5
+	mother = lineovon6
+	trait = gluttonous
+	trait = gregarious
+	trait = arbitrary
+	11173.2.6 = {
+		birth = yes
+	}
+	11208.10.14 = {
+		add_spouse = lineovon8
+	}
+	11242.1.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon8 = {
+	name = Ovarai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 8
+	martial = 7
+	intrigue = 5
+	learning = 4
+	prowess = 4
+	trait = diligent
+	trait = greedy
+	trait = stubborn
+	11173.1.9 = {
+		birth = yes
+	}
+	11248.10.7 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+lineovon9 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 3
+	intrigue = 7
+	learning = 5
+	prowess = 10
+	father = lineovon7
+	mother = lineovon8
+	trait = paranoid
+	trait = gregarious
+	trait = greedy
+	11208.11.26 = {
+		birth = yes
+	}
+	11241.3.10 = {
+		add_spouse = lineovon10
+	}
+	11272.1.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon10 = {
+	name = Arizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 1
+	intrigue = 8
+	learning = 3
+	prowess = 2
+	trait = sadistic
+	trait = craven
+	trait = deceitful
+	11205.1.12 = {
+		birth = yes
+	}
+	11278.6.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon11 = {
+	name = Harvatha
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 4
+	intrigue = 5
+	learning = 4
+	prowess = 8
+	father = lineovon9
+	mother = lineovon10
+	trait = lustful
+	trait = shy
+	trait = greedy
+	11242.10.13 = {
+		birth = yes
+	}
+	11243.8.9 = {
+		give_nickname = nick_the_tormentor
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11275.5.13 = {
+		add_spouse = lineovon12
+	}
+	11313.4.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon12 = {
+	name = Odaven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 3
+	intrigue = 4
+	learning = 4
+	prowess = 3
+	trait = temperate
+	trait = fickle
+	trait = cynical
+	11238.2.10 = {
+		birth = yes
+	}
+	11307.3.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon13 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 7
+	intrigue = 6
+	learning = 7
+	prowess = 1
+	father = lineovon11
+	mother = lineovon12
+	trait = zealous
+	trait = shy
+	trait = ambitious
+	11278.5.23 = {
+		birth = yes
+	}
+	11310.4.13 = {
+		add_spouse = lineovon14
+	}
+	11355.3.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon14 = {
+	name = Khalril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 1
+	intrigue = 9
+	learning = 4
+	prowess = 8
+	trait = sadistic
+	trait = craven
+	trait = paranoid
+	11276.3.15 = {
+		birth = yes
+	}
+	11358.4.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon15 = {
+	name = Dauthar
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 1
+	martial = 4
+	intrigue = 7
+	learning = 3
+	prowess = 3
+	father = lineovon13
+	mother = lineovon14
+	trait = arbitrary
+	trait = lazy
+	trait = callous
+	11312.4.24 = {
+		birth = yes
+	}
+	11344.8.17 = {
+		add_spouse = lineovon16
+	}
+	11360.11.19 = {
+		death = {
+			death_reason = death_script_cruelty
+		}
+	}
+}
+lineovon16 = {
+	name = Arkirai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 4
+	martial = 1
+	intrigue = 6
+	learning = 6
+	prowess = 3
+	trait = craven
+	trait = zealous
+	trait = shy
+	11310.1.21 = {
+		birth = yes
+	}
+	11380.4.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon17 = {
+	name = Krazkham
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 3
+	intrigue = 4
+	learning = 3
+	prowess = 5
+	father = lineovon15
+	mother = lineovon16
+	trait = forgiving
+	trait = craven
+	trait = callous
+	11344.3.14 = {
+		birth = yes
+	}
+	11345.10.8 = {
+		give_nickname = nick_the_divine
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11367.2.28 = {
+		add_spouse = lineovon18
+	}
+	11426.6.10 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineovon18 = {
+	name = Arkirai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 6
+	martial = 6
+	intrigue = 5
+	learning = 5
+	prowess = 9
+	trait = brave
+	trait = arrogant
+	trait = temperate
+	11342.12.1 = {
+		birth = yes
+	}
+	11404.8.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon19 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 6
+	intrigue = 7
+	learning = 3
+	prowess = 4
+	father = lineovon17
+	mother = lineovon18
+	trait = lustful
+	trait = arbitrary
+	trait = ambitious
+	11379.6.18 = {
+		birth = yes
+	}
+	11412.10.20 = {
+		add_spouse = lineovon20
+	}
+	11442.8.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon20 = {
+	name = Alvrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 4
+	martial = 5
+	intrigue = 7
+	learning = 3
+	prowess = 4
+	trait = deceitful
+	trait = callous
+	trait = vengeful
+	11376.3.13 = {
+		birth = yes
+	}
+	11439.9.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon21 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 5
+	intrigue = 3
+	learning = 6
+	prowess = 4
+	father = lineovon19
+	mother = lineovon20
+	trait = impatient
+	trait = zealous
+	trait = trusting
+	11416.10.2 = {
+		birth = yes
+	}
+	11446.9.1 = {
+		add_spouse = lineovon22
+	}
+	11470.8.9 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+lineovon22 = {
+	name = Uthoril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 7
+	martial = 5
+	intrigue = 3
+	learning = 6
+	prowess = 6
+	trait = greedy
+	trait = humble
+	trait = calm
+	11414.4.12 = {
+		birth = yes
+	}
+	11478.1.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon23 = {
+	name = Hargrog
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 7
+	martial = 7
+	intrigue = 4
+	learning = 6
+	prowess = 7
+	father = lineovon21
+	mother = lineovon22
+	trait = diligent
+	trait = zealous
+	trait = humble
+	11453.3.13 = {
+		birth = yes
+	}
+	11474.12.11 = {
+		add_spouse = lineovon24
+	}
+	11519.1.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon24 = {
+	name = Duranir
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 3
+	intrigue = 7
+	learning = 2
+	prowess = 6
+	trait = ambitious
+	trait = fickle
+	trait = craven
+	11454.11.19 = {
+		birth = yes
+	}
+	11529.7.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon25 = {
+	name = Krazkham
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 5
+	intrigue = 3
+	learning = 4
+	prowess = 3
+	father = lineovon23
+	mother = lineovon24
+	trait = arrogant
+	trait = vengeful
+	trait = compassionate
+	11489.10.13 = {
+		birth = yes
+	}
+	11508.1.7 = {
+		add_spouse = lineovon26
+	}
+	11550.4.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon26 = {
+	name = Othouni
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 6
+	intrigue = 6
+	learning = 5
+	prowess = 6
+	trait = vengeful
+	trait = humble
+	trait = diligent
+	11491.1.26 = {
+		birth = yes
+	}
+	11549.9.22 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+lineovon27 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 2
+	intrigue = 5
+	learning = 4
+	prowess = 4
+	father = lineovon25
+	mother = lineovon26
+	trait = lazy
+	trait = compassionate
+	trait = patient
+	11518.6.18 = {
+		birth = yes
+	}
+	11544.8.21 = {
+		add_spouse = lineovon28
+	}
+	11590.1.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon28 = {
+	name = Maraia
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 6
+	intrigue = 1
+	learning = 5
+	prowess = 2
+	trait = stubborn
+	trait = trusting
+	trait = calm
+	11516.6.26 = {
+		birth = yes
+	}
+	11590.8.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon29 = {
+	name = U_U_rpov
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 6
+	martial = 5
+	intrigue = 4
+	learning = 5
+	prowess = 7
+	father = lineovon27
+	mother = lineovon28
+	trait = ambitious
+	trait = forgiving
+	trait = temperate
+	11544.3.26 = {
+		birth = yes
+	}
+	11571.9.20 = {
+		add_spouse = lineovon30
+	}
+	11626.6.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon30 = {
+	name = Vra_a_ngi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 2
+	martial = 4
+	intrigue = 6
+	learning = 4
+	prowess = 1
+	trait = lazy
+	trait = gregarious
+	trait = callous
+	11543.11.1 = {
+		birth = yes
+	}
+	11606.1.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon31 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 5
+	intrigue = 6
+	learning = 5
+	prowess = 7
+	father = lineovon29
+	mother = lineovon30
+	trait = gregarious
+	trait = stubborn
+	trait = zealous
+	11583.8.15 = {
+		birth = yes
+	}
+	11605.10.16 = {
+		add_spouse = lineovon32
+	}
+	11658.6.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon32 = {
+	name = Arizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 7
+	intrigue = 7
+	learning = 5
+	prowess = 4
+	trait = deceitful
+	trait = brave
+	trait = zealous
+	11586.2.5 = {
+		birth = yes
+	}
+	11667.10.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon33 = {
+	name = Ita_a_na
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 6
+	intrigue = 5
+	learning = 3
+	prowess = 3
+	father = lineovon31
+	mother = lineovon32
+	trait = lustful
+	trait = content
+	trait = arrogant
+	11611.7.11 = {
+		birth = yes
+	}
+	11628.11.10 = {
+		add_spouse = lineovon34
+	}
+	11688.7.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon34 = {
+	name = Solini
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 5
+	intrigue = 6
+	learning = 6
+	prowess = 3
+	trait = compassionate
+	trait = cynical
+	trait = paranoid
+	11611.4.22 = {
+		birth = yes
+	}
+	11675.6.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon35 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 5
+	intrigue = 7
+	learning = 5
+	prowess = 7
+	father = lineovon33
+	mother = lineovon34
+	trait = paranoid
+	trait = vengeful
+	trait = greedy
+	11641.9.8 = {
+		birth = yes
+	}
+	11660.4.6 = {
+		add_spouse = lineovon36
+	}
+	11712.5.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon36 = {
+	name = Urpoven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 5
+	intrigue = 5
+	learning = 4
+	prowess = 8
+	trait = arrogant
+	trait = generous
+	trait = chaste
+	11638.6.8 = {
+		birth = yes
+	}
+	11712.5.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon37 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 5
+	intrigue = 4
+	learning = 5
+	prowess = 3
+	father = lineovon35
+	mother = lineovon36
+	trait = fickle
+	trait = humble
+	trait = forgiving
+	11661.3.19 = {
+		birth = yes
+	}
+	11696.12.11 = {
+		add_spouse = lineovon38
+	}
+	11719.3.14 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineovon38 = {
+	name = Oldahal
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 5
+	intrigue = 5
+	learning = 4
+	prowess = 5
+	trait = fickle
+	trait = ambitious
+	trait = greedy
+	11660.10.24 = {
+		birth = yes
+	}
+	11730.9.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon39 = {
+	name = Khioni_i_d
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 1
+	martial = 10
+	intrigue = 5
+	learning = 3
+	prowess = 10
+	father = lineovon37
+	mother = lineovon38
+	trait = sadistic
+	trait = brave
+	trait = forgiving
+	trait = education_martial_4
+	trait = reckless
+	11697.4.11 = {
+		birth = yes
+	}
+	11698.11.26 = {
+		give_nickname = nick_the_brave
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11729.3.12 = {
+		add_spouse = lineovon40
+	}
+	11763.5.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon40 = {
+	name = Havril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 2
+	martial = 2
+	intrigue = 2
+	learning = 2
+	prowess = 4
+	trait = lazy
+	trait = arbitrary
+	trait = honest
+	11698.11.24 = {
+		birth = yes
+	}
+	11783.4.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon41 = {
+	name = Retvir
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 6
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	father = lineovon39
+	mother = lineovon40
+	trait = humble
+	trait = stubborn
+	trait = content
+	11729.6.7 = {
+		birth = yes
+	}
+	11764.7.27 = {
+		add_spouse = lineovon42
+	}
+	11799.5.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon42 = {
+	name = Raezha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 6
+	martial = 4
+	intrigue = 3
+	learning = 5
+	prowess = 10
+	trait = gregarious
+	trait = greedy
+	trait = forgiving
+	11731.6.15 = {
+		birth = yes
+	}
+	11804.7.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon43 = {
+	name = Krazkham
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 3
+	intrigue = 5
+	learning = 5
+	prowess = 10
+	father = lineovon41
+	mother = lineovon42
+	trait = humble
+	trait = lazy
+	trait = gregarious
+	11764.4.19 = {
+		birth = yes
+	}
+	11797.4.6 = {
+		add_spouse = lineovon44
+	}
+	11827.1.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon44 = {
+	name = Ovongi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 7
+	intrigue = 5
+	learning = 6
+	prowess = 6
+	trait = patient
+	trait = zealous
+	trait = ambitious
+	11767.5.7 = {
+		birth = yes
+	}
+	11842.8.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon45 = {
+	name = Krazkham
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 3
+	martial = 5
+	intrigue = 6
+	learning = 6
+	prowess = 1
+	father = lineovon43
+	mother = lineovon44
+	trait = chaste
+	trait = shy
+	trait = paranoid
+	11805.8.6 = {
+		birth = yes
+	}
+	11838.12.9 = {
+		add_spouse = lineovon46
+	}
+	11865.11.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon46 = {
+	name = Vargaezha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 3
+	intrigue = 5
+	learning = 7
+	prowess = 4
+	trait = craven
+	trait = diligent
+	trait = humble
+	11808.5.3 = {
+		birth = yes
+	}
+	11882.7.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon47 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 4
+	martial = 4
+	intrigue = 5
+	learning = 4
+	prowess = 7
+	father = lineovon45
+	mother = lineovon46
+	trait = content
+	trait = arrogant
+	trait = arbitrary
+	11846.10.23 = {
+		birth = yes
+	}
+	11871.12.7 = {
+		add_spouse = lineovon48
+	}
+	11907.12.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon48 = {
+	name = Khurukhal
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 5
+	intrigue = 4
+	learning = 6
+	prowess = 3
+	trait = honest
+	trait = vengeful
+	trait = shy
+	11842.8.20 = {
+		birth = yes
+	}
+	11920.11.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon49 = {
+	name = Asternakh
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 5
+	intrigue = 5
+	learning = 3
+	prowess = 4
+	father = lineovon47
+	mother = lineovon48
+	trait = arrogant
+	trait = callous
+	trait = lustful
+	11873.12.1 = {
+		birth = yes
+	}
+	11896.5.1 = {
+		add_spouse = lineovon50
+	}
+	11950.7.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon50 = {
+	name = Vastarai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 7
+	intrigue = 8
+	learning = 4
+	prowess = 4
+	trait = vengeful
+	trait = sadistic
+	trait = generous
+	11871.5.6 = {
+		birth = yes
+	}
+	11943.7.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon51 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 4
+	intrigue = 5
+	learning = 6
+	prowess = 6
+	father = lineovon49
+	mother = lineovon50
+	trait = vengeful
+	trait = shy
+	trait = temperate
+	11904.11.6 = {
+		birth = yes
+	}
+	11931.10.12 = {
+		add_spouse = lineovon52
+	}
+	11985.3.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon52 = {
+	name = Tarkhagi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 5
+	intrigue = 4
+	learning = 4
+	prowess = 3
+	trait = brave
+	trait = just
+	trait = cynical
+	11903.7.5 = {
+		birth = yes
+	}
+	11965.9.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon53 = {
+	name = Arpov
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 5
+	martial = 5
+	intrigue = 3
+	learning = 4
+	prowess = 9
+	father = lineovon51
+	mother = lineovon52
+	trait = cynical
+	trait = honest
+	trait = gregarious
+	11938.12.1 = {
+		birth = yes
+	}
+	11957.11.13 = {
+		add_spouse = lineovon54
+	}
+	11998.8.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon54 = {
+	name = D_ar
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 7
+	martial = 5
+	intrigue = 6
+	learning = 7
+	prowess = 2
+	trait = diligent
+	trait = shy
+	trait = temperate
+	11938.7.25 = {
+		birth = yes
+	}
+	12009.1.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon55 = {
+	name = Khioni_i_d
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 10
+	martial = 9
+	intrigue = 9
+	learning = 8
+	prowess = 8
+	father = lineovon53
+	mother = lineovon54
+	trait = greedy
+	trait = brave
+	trait = diligent
+	trait = education_stewardship_1
+	trait = lifestyle_blademaster
+	trait = strong
+	11960.1.6 = {
+		birth = yes
+	}
+	11992.11.12 = {
+		add_spouse = lineovon56
+	}
+	12044.8.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon56 = {
+	name = Uvanan
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 6
+	intrigue = 5
+	learning = 5
+	prowess = 9
+	trait = just
+	trait = paranoid
+	trait = stubborn
+	11956.10.28 = {
+		birth = yes
+	}
+	12024.4.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon57 = {
+	name = Alvrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 6
+	martial = 5
+	intrigue = 3
+	learning = 5
+	prowess = 4
+	father = lineovon55
+	mother = lineovon56
+	trait = forgiving
+	trait = humble
+	trait = diligent
+	11994.4.27 = {
+		birth = yes
+	}
+	12049.5.8 = {
+		death = {
+			death_reason = death_vanished
+		}
+	}
+}
+lineovon58 = {
+	name = Ovongi
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 7
+	martial = 5
+	intrigue = 6
+	learning = 6
+	prowess = 10
+	father = lineovon55
+	mother = lineovon56
+	trait = stubborn
+	trait = ambitious
+	trait = calm
+	11995.9.2 = {
+		birth = yes
+	}
+	12022.2.12 = {
+		add_spouse = lineovon59
+	}
+	12056.10.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon59 = {
+	name = Gorovet
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 1
+	intrigue = 4
+	learning = 6
+	prowess = 2
+	trait = craven
+	trait = compassionate
+	trait = content
+	11998.11.21 = {
+		birth = yes
+	}
+	12072.4.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineibo71 = {
+	name = U_U_lruth
+	female = yes
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	prowess = 3
+	father = lineovon55
+	mother = lineovon56
+	trait = diligent
+	trait = arrogant
+	trait = stubborn
+	12004.5.18 = {
+		birth = yes
+	}
+	12083.9.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon60 = {
+	name = Uvatruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 5
+	intrigue = 3
+	learning = 5
+	prowess = 4
+	trait = generous
+	trait = calm
+	trait = trusting
+	father = lineovon58
+	mother = lineovon59
+	12022.7.18 = {
+		birth = yes
+	}
+	12096.12.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon61 = {
+	name = Omini
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 4
+	martial = 5
+	intrigue = 3
+	learning = 3
+	prowess = 8
+	trait = brave
+	trait = shy
+	trait = stubborn
+	father = lineovon58
+	mother = lineovon59
+	12025.5.20 = {
+		birth = yes
+	}
+	12098.3.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineovon62 = {
+	name = Krazkham
+	dynasty_house = house_ovon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 3
+	intrigue = 5
+	learning = 5
+	prowess = 7
+	trait = patient
+	trait = deceitful
+	trait = cynical
+	father = lineovon58
+	mother = lineovon59
+	12030.3.14 = {
+		birth = yes
+	}
+	12109.8.3 = {
+		death = {
+			death_reason = death_plotting
+		}
+	}
+}
+lineaketh1 = {
+	name = O_O_zad
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 7
+	intrigue = 5
+	learning = 6
+	prowess = 10
+	father = lineibo35
+	mother = lineibo36
+	trait = brave
+	trait = content
+	trait = shy
+	11517.2.17 = {
+		birth = yes
+	}
+	11551.7.4 = {
+		add_spouse = lineaketh2
+	}
+	11572.2.7 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineaketh3 = {
+	name = Gu_u_rtilm
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 2
+	intrigue = 4
+	learning = 3
+	prowess = 9
+	father = lineaketh1
+	mother = lineaketh2
+	trait = content
+	trait = gluttonous
+	trait = lustful
+	11571.3.20 = {
+		birth = yes
+	}
+	11603.6.13 = {
+		add_spouse = lineaketh4
+	}
+	11646.2.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh4 = {
+	name = Uthlizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 3
+	martial = 5
+	intrigue = 7
+	learning = 3
+	prowess = 4
+	trait = paranoid
+	trait = gregarious
+	trait = wrathful
+	11568.6.21 = {
+		birth = yes
+	}
+	11628.10.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh5 = {
+	name = Khaliar
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 5
+	martial = 3
+	intrigue = 4
+	learning = 6
+	prowess = 9
+	father = lineaketh3
+	mother = lineaketh4
+	trait = forgiving
+	trait = lustful
+	trait = patient
+	11606.6.8 = {
+		birth = yes
+	}
+	11631.4.2 = {
+		add_spouse = lineaketh6
+	}
+	11690.3.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh6 = {
+	name = Asterel
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 6
+	martial = 6
+	intrigue = 3
+	learning = 6
+	prowess = 10
+	trait = trusting
+	trait = ambitious
+	trait = cynical
+	11602.11.19 = {
+		birth = yes
+	}
+	11668.6.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh7 = {
+	name = Sakun
+	dynasty_house = house_ibo
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 7
+	intrigue = 5
+	learning = 7
+	prowess = 2
+	father = lineaketh5
+	mother = lineaketh6
+	trait = calm
+	trait = diligent
+	trait = ambitious
+	11637.9.2 = {
+		birth = yes
+	}
+	11659.10.20 = {
+		add_spouse = lineaketh8
+	}
+	11677.5.17 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineaketh8 = {
+	name = Ulthuven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 2
+	martial = 4
+	intrigue = 5
+	learning = 5
+	prowess = 3
+	trait = shy
+	trait = fickle
+	trait = arrogant
+	11636.9.15 = {
+		birth = yes
+	}
+	11710.11.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh9 = {
+	name = Akul
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 10
+	stewardship = 6
+	martial = 4
+	intrigue = 3
+	learning = 8
+	prowess = 1
+	father = lineaketh7
+	mother = lineaketh8
+	trait = calm
+	trait = honest
+	trait = humble
+	trait = education_diplomacy_4
+	trait = intellect_good_2
+	11665.5.26 = {
+		birth = yes
+	}
+	11689.6.27 = {
+		add_spouse = lineaketh10
+	}
+	11725.11.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh10 = {
+	name = Adha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 6
+	intrigue = 6
+	learning = 6
+	prowess = 8
+	trait = diligent
+	trait = sadistic
+	trait = stubborn
+	11666.2.19 = {
+		birth = yes
+	}
+	11739.10.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh11 = {
+	name = Sakun
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 6
+	martial = 4
+	intrigue = 4
+	learning = 6
+	prowess = 8
+	father = lineaketh9
+	mother = lineaketh10
+	trait = greedy
+	trait = temperate
+	trait = chaste
+	trait = intellect_good_1
+	11700.6.27 = {
+		birth = yes
+	}
+	11719.4.23 = {
+		add_spouse = lineaketh12
+	}
+	11763.12.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh12 = {
+	name = Luthrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 1
+	intrigue = 5
+	learning = 6
+	prowess = 3
+	trait = calm
+	trait = ambitious
+	trait = craven
+	11700.11.8 = {
+		birth = yes
+	}
+	11773.5.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh13 = {
+	name = Akul
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 4
+	intrigue = 6
+	learning = 9
+	prowess = 8
+	father = lineaketh11
+	mother = lineaketh12
+	trait = patient
+	trait = humble
+	trait = cynical
+	trait = intellect_good_1
+	11734.6.3 = {
+		birth = yes
+	}
+	11766.5.26 = {
+		add_spouse = lineaketh14
+	}
+	11805.11.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh14 = {
+	name = Krathven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 3
+	martial = 5
+	intrigue = 6
+	learning = 3
+	prowess = 8
+	trait = impatient
+	trait = sadistic
+	trait = lazy
+	11731.1.20 = {
+		birth = yes
+	}
+	11807.7.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh15 = {
+	name = Akul
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 6
+	martial = 7
+	intrigue = 6
+	learning = 6
+	prowess = 3
+	father = lineaketh13
+	mother = lineaketh14
+	trait = callous
+	trait = patient
+	trait = stubborn
+	11770.6.13 = {
+		birth = yes
+	}
+	11805.10.8 = {
+		add_spouse = lineaketh16
+	}
+	11841.8.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh16 = {
+	name = Yarlik
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 8
+	intrigue = 6
+	learning = 2
+	prowess = 4
+	trait = wrathful
+	trait = lazy
+	trait = stubborn
+	trait = rowdy
+	trait = education_intrigue_1
+	11772.10.26 = {
+		birth = yes
+	}
+	11840.4.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh17 = {
+	name = Vedat
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 5
+	martial = 4
+	intrigue = 4
+	learning = 6
+	prowess = 6
+	father = lineaketh15
+	mother = lineaketh16
+	trait = ambitious
+	trait = calm
+	trait = forgiving
+	11812.6.17 = {
+		birth = yes
+	}
+	11831.9.20 = {
+		add_spouse = lineaketh18
+	}
+	11894.3.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh18 = {
+	name = Vaugaril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 3
+	martial = 2
+	intrigue = 3
+	learning = 3
+	prowess = 8
+	trait = just
+	trait = gregarious
+	trait = lazy
+	11810.11.25 = {
+		birth = yes
+	}
+	11870.8.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh19 = {
+	name = O_O_vag
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 7
+	martial = 5
+	intrigue = 5
+	learning = 7
+	prowess = 6
+	father = lineaketh17
+	mother = lineaketh18
+	trait = temperate
+	trait = lustful
+	trait = patient
+	11833.12.7 = {
+		birth = yes
+	}
+	11854.6.12 = {
+		add_spouse = lineaketh20
+	}
+	11895.4.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh20 = {
+	name = Akhosha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 2
+	martial = 4
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = gregarious
+	trait = fickle
+	trait = zealous
+	11835.1.7 = {
+		birth = yes
+	}
+	11901.1.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon2 = {
+	name = Uvaril
+	female = yes
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	prowess = 7
+	father = lineaketh19
+	mother = lineaketh20
+	trait = generous
+	trait = lustful
+	trait = calm
+	trait = lunatic_genetic
+	11865.12.25 = {
+		birth = yes
+	}
+	11943.7.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh21 = {
+	name = Akul
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 3
+	prowess = 9
+	father = lineaketh19
+	mother = lineaketh20
+	trait = paranoid
+	trait = stubborn
+	trait = forgiving
+	11869.10.26 = {
+		birth = yes
+	}
+	11900.2.28 = {
+		add_spouse = lineaketh22
+	}
+	11952.12.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh22 = {
+	name = U_U_lruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 3
+	intrigue = 5
+	learning = 7
+	prowess = 9
+	trait = trusting
+	trait = patient
+	trait = shy
+	11865.4.22 = {
+		birth = yes
+	}
+	11925.11.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh23 = {
+	name = Asternakh
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 7
+	martial = 8
+	intrigue = 6
+	learning = 6
+	prowess = 8
+	father = lineaketh21
+	mother = lineaketh22
+	trait = wrathful
+	trait = diligent
+	trait = temperate
+	11900.11.16 = {
+		birth = yes
+	}
+	11921.10.6 = {
+		add_spouse = lineaketh24
+	}
+	11973.4.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh24 = {
+	name = Sakhal
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 1
+	intrigue = 8
+	learning = 6
+	prowess = 5
+	trait = craven
+	trait = patient
+	trait = gregarious
+	11901.5.6 = {
+		birth = yes
+	}
+	11967.2.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh25 = {
+	name = Sakun
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 3
+	martial = 4
+	intrigue = 4
+	learning = 6
+	prowess = 8
+	father = lineaketh23
+	mother = lineaketh24
+	trait = generous
+	trait = gluttonous
+	trait = humble
+	11931.5.2 = {
+		birth = yes
+	}
+	11958.8.3 = {
+		add_spouse = lineaketh26
+	}
+	12010.4.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh26 = {
+	name = Yumruzha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 4
+	intrigue = 1
+	learning = 3
+	prowess = 8
+	trait = greedy
+	trait = just
+	trait = trusting
+	11931.4.23 = {
+		birth = yes
+	}
+	11996.3.7 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+lineaketh27 = {
+	name = Yotaen
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 8
+	martial = 8
+	intrigue = 6
+	learning = 9
+	prowess = 8
+	father = lineaketh25
+	mother = lineaketh26
+	trait = patient
+	trait = calm
+	trait = fickle
+	trait = education_intrigue_2
+	trait = lifestyle_hunter
+	11964.6.28 = {
+		birth = yes
+	}
+	11987.11.18 = {
+		add_spouse = lineaketh28
+	}
+	12049.5.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh28 = {
+	name = Arpoia
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 4
+	intrigue = 5
+	learning = 4
+	prowess = 10
+	trait = paranoid
+	trait = just
+	trait = calm
+	11964.6.25 = {
+		birth = yes
+	}
+	12031.11.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh29 = {
+	name = Akul
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 6
+	martial = 6
+	intrigue = 10
+	learning = 9
+	prowess = 5
+	father = lineaketh27
+	mother = lineaketh28
+	trait = callous
+	trait = just
+	trait = deceitful
+	trait = education_stewardship_3
+	11996.3.16 = {
+		birth = yes
+	}
+	12021.1.28 = {
+		add_spouse = lineovonid24
+	}
+	12057.8.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh31 = {
+	name = Ovongi
+	female = yes
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 3
+	martial = 5
+	intrigue = 5
+	learning = 4
+	prowess = 9
+	trait = impatient
+	trait = brave
+	trait = ambitious
+	father = lineaketh29
+	mother = lineovonid24
+	12022.4.16 = {
+		birth = yes
+	}
+	12093.4.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh32 = {
+	name = Omini
+	female = yes
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 4
+	intrigue = 5
+	learning = 4
+	prowess = 2
+	trait = calm
+	trait = patient
+	trait = humble
+	father = lineaketh29
+	mother = lineovonid24
+	12024.10.5 = {
+		birth = yes
+	}
+	12093.7.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh33 = {
+	name = Azzan
+	female = yes
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 5
+	intrigue = 5
+	learning = 3
+	prowess = 7
+	trait = impatient
+	trait = brave
+	trait = fickle
+	father = lineaketh29
+	mother = lineovonid24
+	12025.6.24 = {
+		birth = yes
+	}
+	12063.10.22 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+lineaketh34 = {
+	name = Sakun
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 5
+	intrigue = 3
+	learning = 5
+	prowess = 6
+	trait = diligent
+	trait = just
+	trait = trusting
+	father = lineaketh29
+	mother = lineovonid24
+	12028.1.11 = {
+		birth = yes
+	}
+	12088.6.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineaketh35 = {
+	name = Luthruth
+	female = yes
+	dynasty_house = house_akheth
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 3
+	intrigue = 5
+	learning = 4
+	prowess = 7
+	trait = temperate
+	trait = patient
+	trait = shy
+	father = lineaketh29
+	mother = lineovonid24
+	12029.3.16 = {
+		birth = yes
+	}
+	12105.3.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki1 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 4
+	martial = 5
+	intrigue = 9
+	learning = 4
+	prowess = 8
+	trait = deceitful
+	trait = shy
+	trait = paranoid
+	11492.8.25 = {
+		birth = yes
+	}
+	11511.5.21 = {
+		add_spouse = lineofarki2
+	}
+	11576.4.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki3 = {
+	name = Sakun
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 3
+	intrigue = 2
+	learning = 3
+	prowess = 5
+	father = lineofarki1
+	mother = lineofarki2
+	trait = greedy
+	trait = forgiving
+	trait = just
+	11516.3.10 = {
+		birth = yes
+	}
+	11544.11.26 = {
+		add_spouse = lineofarki4
+	}
+	11554.9.21 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+lineofarki4 = {
+	name = Shakani
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 5
+	intrigue = 7
+	learning = 3
+	prowess = 7
+	trait = callous
+	trait = deceitful
+	trait = greedy
+	11516.11.15 = {
+		birth = yes
+	}
+	11577.2.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki5 = {
+	name = O_O_thour
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 6
+	intrigue = 9
+	learning = 5
+	prowess = 3
+	father = lineofarki3
+	mother = lineofarki4
+	trait = paranoid
+	trait = vengeful
+	trait = deceitful
+	11546.5.18 = {
+		birth = yes
+	}
+	11563.7.15 = {
+		add_spouse = lineofarki6
+	}
+	11606.2.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki6 = {
+	name = Uvatruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 2
+	martial = 3
+	intrigue = 2
+	learning = 3
+	prowess = 2
+	trait = trusting
+	trait = gregarious
+	trait = gluttonous
+	11542.12.27 = {
+		birth = yes
+	}
+	11611.9.21 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineofarki7 = {
+	name = O_O_van
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 1
+	intrigue = 6
+	learning = 3
+	prowess = 2
+	father = lineofarki5
+	mother = lineofarki6
+	trait = craven
+	trait = lazy
+	trait = vengeful
+	trait = education_stewardship_3
+	11571.8.16 = {
+		birth = yes
+	}
+	11588.6.10 = {
+		add_spouse = lineofarki8
+	}
+	11625.5.7 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineofarki8 = {
+	name = Luthruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 3
+	intrigue = 6
+	learning = 7
+	prowess = 4
+	trait = calm
+	trait = patient
+	trait = arbitrary
+	11569.2.18 = {
+		birth = yes
+	}
+	11654.11.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki9 = {
+	name = Bondin
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 6
+	martial = 3
+	intrigue = 6
+	learning = 4
+	prowess = 10
+	father = lineofarki7
+	mother = lineofarki8
+	trait = gluttonous
+	trait = paranoid
+	trait = cynical
+	trait = education_stewardship_4
+	11606.5.17 = {
+		birth = yes
+	}
+	11633.7.18 = {
+		add_spouse = lineofarki10
+	}
+	11666.5.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki11 = {
+	name = Yursal
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 8
+	martial = 6
+	intrigue = 10
+	learning = 8
+	prowess = 9
+	father = lineofarki9
+	mother = lineofarki10
+	trait = ambitious
+	trait = calm
+	trait = callous
+	trait = education_intrigue_4
+	trait = intellect_good_2
+	11636.12.5 = {
+		birth = yes
+	}
+	11656.1.1 = {
+		give_nickname = nick_the_joyless
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11652.2.25 = {
+		add_spouse = lineofarki12
+	}
+	11709.11.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki12 = {
+	name = Akhosha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 3
+	intrigue = 4
+	learning = 5
+	prowess = 10
+	trait = honest
+	trait = paranoid
+	trait = compassionate
+	11633.11.9 = {
+		birth = yes
+	}
+	11696.9.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki13 = {
+	name = O_O_thour
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 5
+	intrigue = 5
+	learning = 7
+	prowess = 4
+	father = lineofarki11
+	mother = lineofarki12
+	trait = content
+	trait = lazy
+	trait = zealous
+	trait = education_diplomacy_3
+	trait = intellect_good_2
+	11664.9.1 = {
+		birth = yes
+	}
+	11688.5.12 = {
+		add_spouse = lineofarki14
+	}
+	11736.3.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki14 = {
+	name = Olvu_u_si
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 8
+	martial = 7
+	intrigue = 4
+	learning = 5
+	prowess = 8
+	trait = calm
+	trait = stubborn
+	trait = diligent
+	11665.7.27 = {
+		birth = yes
+	}
+	11748.3.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki15 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 3
+	intrigue = 5
+	learning = 7
+	prowess = 2
+	father = lineofarki13
+	mother = lineofarki14
+	trait = arbitrary
+	trait = cynical
+	trait = chaste
+	trait = education_stewardship_3
+	trait = intellect_good_1
+	11691.1.3 = {
+		birth = yes
+	}
+	11710.11.1 = {
+		add_spouse = lineofarki16
+	}
+	11770.12.19 = {
+		death = {
+			death_reason = death_beaten
+		}
+	}
+}
+lineofarki16 = {
+	name = Hargrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 5
+	intrigue = 4
+	learning = 5
+	prowess = 3
+	trait = gluttonous
+	trait = diligent
+	trait = just
+	11689.6.19 = {
+		birth = yes
+	}
+	11771.5.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki17 = {
+	name = Karm
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 2
+	martial = 2
+	intrigue = 5
+	learning = 5
+	prowess = 8
+	father = lineofarki15
+	mother = lineofarki16
+	trait = gluttonous
+	trait = humble
+	trait = cynical
+	11710.1.4 = {
+		birth = yes
+	}
+	11739.4.12 = {
+		add_spouse = lineofarki18
+	}
+	11784.10.16 = {
+		death = {
+			death_reason = death_wounds
+		}
+	}
+}
+lineofarki18 = {
+	name = Uthoril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 3
+	intrigue = 3
+	learning = 7
+	prowess = 9
+	trait = humble
+	trait = calm
+	trait = chaste
+	11711.7.26 = {
+		birth = yes
+	}
+	11772.2.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki19 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 5
+	martial = 4
+	intrigue = 4
+	learning = 4
+	prowess = 7
+	father = lineofarki17
+	mother = lineofarki18
+	trait = diligent
+	trait = impatient
+	trait = arbitrary
+	11748.6.20 = {
+		birth = yes
+	}
+	11749.2.11 = {
+		give_nickname = nick_the_bloody
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11777.2.1 = {
+		add_spouse = lineofarki20
+	}
+	11815.4.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki20 = {
+	name = Ovazha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 2
+	martial = 4
+	intrigue = 2
+	learning = 4
+	prowess = 9
+	trait = brave
+	trait = trusting
+	trait = gluttonous
+	11749.8.11 = {
+		birth = yes
+	}
+	11813.12.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki21 = {
+	name = Sakun
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 4
+	intrigue = 4
+	learning = 2
+	prowess = 4
+	father = lineofarki19
+	mother = lineofarki20
+	trait = rowdy
+	trait = education_martial_1
+	11781.10.16 = {
+		birth = yes
+	}
+	11797.10.16 = {
+		trait = lazy
+		trait = wrathful
+		trait = arbitrary
+	}
+	11797.6.17 = {
+		add_spouse = lineofarki22
+	}
+	11841.12.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki22 = {
+	name = Neburkha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 4
+	martial = 5
+	intrigue = 4
+	learning = 3
+	prowess = 8
+	trait = charming
+	trait = education_diplomacy_1
+	11780.12.23 = {
+		birth = yes
+	}
+	11796.12.23 = {
+		trait = callous
+		trait = gregarious
+		trait = gluttonous
+	}
+	11821.12.7 = {
+		death = {
+			death_reason = death_leper
+		}
+	}
+}
+lineofarki23 = {
+	name = Askul
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 5
+	intrigue = 3
+	learning = 6
+	prowess = 4
+	father = lineofarki21
+	mother = lineofarki22
+	trait = trusting
+	trait = arrogant
+	trait = shy
+	11804.2.9 = {
+		birth = yes
+	}
+	11825.8.3 = {
+		add_spouse = lineofarki24
+	}
+	11840.1.20 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineofarki24 = {
+	name = Havril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 7
+	martial = 5
+	intrigue = 3
+	learning = 5
+	prowess = 7
+	trait = forgiving
+	trait = stubborn
+	trait = temperate
+	11805.6.18 = {
+		birth = yes
+	}
+	11873.1.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki25 = {
+	name = O_O_thour
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 9
+	intrigue = 10
+	learning = 5
+	prowess = 2
+	father = lineofarki23
+	mother = lineofarki24
+	trait = generous
+	trait = wrathful
+	trait = sadistic
+	trait = education_intrigue_3
+	trait = torturer
+	trait = strong
+	11833.8.26 = {
+		birth = yes
+	}
+	11852.12.7 = {
+		give_nickname = nick_the_impaler
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11850.6.10 = {
+		add_spouse = lineofarki26
+	}
+	11903.9.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki26 = {
+	name = Vazekha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 4
+	martial = 7
+	intrigue = 6
+	learning = 4
+	prowess = 5
+	trait = generous
+	trait = ambitious
+	trait = arrogant
+	11832.12.17 = {
+		birth = yes
+	}
+	11894.12.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki27 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 6
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	father = lineofarki25
+	mother = lineofarki26
+	trait = temperate
+	trait = callous
+	trait = chaste
+	11861.10.18 = {
+		birth = yes
+	}
+	11890.2.21 = {
+		add_spouse = lineofarki28
+	}
+	11930.6.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki28 = {
+	name = Sevrakhara
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 4
+	intrigue = 5
+	learning = 5
+	prowess = 10
+	trait = content
+	trait = gluttonous
+	trait = cynical
+	11862.4.22 = {
+		birth = yes
+	}
+	11946.2.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki29 = {
+	name = Karm
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 4
+	martial = 3
+	intrigue = 1
+	learning = 3
+	prowess = 10
+	father = lineofarki27
+	mother = lineofarki28
+	trait = just
+	trait = honest
+	trait = trusting
+	11890.3.13 = {
+		birth = yes
+	}
+	11907.2.4 = {
+		add_spouse = lineofarki30
+	}
+	11961.7.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki30 = {
+	name = Luthruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 5
+	prowess = 7
+	trait = cynical
+	trait = arrogant
+	trait = patient
+	11890.6.20 = {
+		birth = yes
+	}
+	11969.2.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki31 = {
+	name = U_U_vatha
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 2
+	intrigue = 5
+	learning = 5
+	prowess = 2
+	father = lineofarki29
+	mother = lineofarki30
+	trait = chaste
+	trait = gluttonous
+	trait = calm
+	11918.3.22 = {
+		birth = yes
+	}
+	11943.5.24 = {
+		add_spouse = lineofarki32
+	}
+	11990.6.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki32 = {
+	name = Kashal
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 2
+	martial = 1
+	intrigue = 5
+	learning = 2
+	prowess = 8
+	trait = forgiving
+	trait = lazy
+	trait = craven
+	11915.2.14 = {
+		birth = yes
+	}
+	11953.10.5 = {
+		death = {
+			death_reason = death_plotting
+		}
+	}
+}
+lineofarki33 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 4
+	martial = 10
+	intrigue = 8
+	learning = 6
+	prowess = 5
+	father = lineofarki31
+	mother = lineofarki32
+	trait = sadistic
+	trait = patient
+	trait = vengeful
+	trait = education_martial_3
+	trait = beauty_good_1
+	trait = strategist
+	trait = lifestyle_blademaster
+	trait = overseer
+	11943.1.17 = {
+		birth = yes
+	}
+	11964.1.1 = {
+		give_nickname = nick_the_spearmaster
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11970.5.12 = {
+		add_spouse = lineofarki34
+	}
+	12025.2.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki35 = {
+	name = O_O_thour
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 7
+	martial = 10
+	intrigue = 10
+	learning = 6
+	prowess = 6
+	father = lineofarki33
+	mother = lineofarki34
+	trait = brave
+	trait = just
+	trait = greedy
+	trait = education_stewardship_4
+	trait = beauty_good_1
+	11973.2.12 = {
+		birth = yes
+	}
+	12001.12.25 = {
+		add_spouse = lineofarki36
+	}
+	12030.1.1 = {
+		effect = {
+			vassal_contract_set_obligation_level = {
+				type = religious_rights
+				level = 1
+			}
+		}
+	}
+	12041.3.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki36 = {
+	name = Yarlik
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 4
+	intrigue = 3
+	learning = 6
+	prowess = 8
+	trait = content
+	trait = diligent
+	trait = gluttonous
+	11972.8.12 = {
+		birth = yes
+	}
+	12044.5.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki37 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 10
+	stewardship = 9
+	martial = 7
+	intrigue = 8
+	learning = 7
+	prowess = 7
+	father = lineofarki35
+	mother = lineofarki36
+	trait = ambitious
+	trait = calm
+	trait = gregarious
+	trait = education_stewardship_3
+	trait = beauty_good_2
+	trait = lifestyle_blademaster
+	trait = open_terrain_expert
+	12003.11.17 = {
+		birth = yes
+	}
+	12078.3.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki38 = {
+	name = Nith
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 7
+	intrigue = 5
+	learning = 7
+	prowess = 5
+	father = lineofarki35
+	mother = lineofarki36
+	trait = humble
+	trait = zealous
+	trait = wrathful
+	12004.10.14 = {
+		birth = yes
+	}
+	12074.10.7 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+lineofarki39 = {
+	name = Vronkhali
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 6
+	intrigue = 4
+	learning = 6
+	prowess = 8
+	father = lineofarki35
+	mother = lineofarki36
+	trait = compassionate
+	trait = temperate
+	trait = zealous
+	12005.11.9 = {
+		birth = yes
+	}
+	12087.8.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki40 = {
+	name = Karm
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 2
+	martial = 5
+	intrigue = 3
+	learning = 5
+	prowess = 8
+	father = lineofarki35
+	mother = lineofarki36
+	trait = vengeful
+	trait = trusting
+	trait = arbitrary
+	12007.7.13 = {
+		birth = yes
+	}
+	12078.12.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki41 = {
+	name = Yursal
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 5
+	intrigue = 2
+	learning = 4
+	prowess = 2
+	father = lineofarki35
+	mother = lineofarki36
+	trait = arbitrary
+	trait = trusting
+	trait = diligent
+	12008.6.15 = {
+		birth = yes
+	}
+	12078.1.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki42 = {
+	name = Khurukhal
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 4
+	prowess = 2
+	father = lineofarki33
+	mother = lineofarki34
+	trait = zealous
+	trait = sadistic
+	trait = arrogant
+	11974.10.24 = {
+		birth = yes
+	}
+	12038.12.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki43 = {
+	name = Khurubra
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 4
+	intrigue = 4
+	learning = 6
+	prowess = 8
+	father = lineofarki33
+	mother = lineofarki34
+	trait = temperate
+	trait = callous
+	trait = trusting
+	11977.10.24 = {
+		birth = yes
+	}
+	11998.11.18 = {
+		add_spouse = lineofarki44
+	}
+	12039.4.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki44 = {
+	name = Norget
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 4
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = lustful
+	trait = forgiving
+	trait = callous
+	11980.3.28 = {
+		birth = yes
+	}
+	12060.8.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki45 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 2
+	intrigue = 7
+	learning = 5
+	prowess = 2
+	father = lineofarki43
+	mother = lineofarki44
+	trait = calm
+	trait = paranoid
+	trait = craven
+	12006.7.12 = {
+		birth = yes
+	}
+	12024.3.13 = {
+		add_spouse = lineofarki46
+	}
+	12090.11.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki46 = {
+	name = Kongrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 7
+	intrigue = 6
+	learning = 6
+	prowess = 10
+	trait = wrathful
+	trait = humble
+	trait = sadistic
+	12004.1.4 = {
+		birth = yes
+	}
+	12074.11.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki47 = {
+	name = Khalril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 2
+	martial = 4
+	intrigue = 6
+	learning = 4
+	prowess = 1
+	father = lineofarki43
+	mother = lineofarki44
+	trait = arbitrary
+	trait = trusting
+	trait = deceitful
+	12007.12.9 = {
+		birth = yes
+	}
+	12055.3.22 = {
+		death = {
+			death_reason = death_consumption
+		}
+	}
+}
+lineofarki48 = {
+	name = Yurzavet
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 2
+	martial = 5
+	intrigue = 4
+	learning = 5
+	prowess = 7
+	father = lineofarki43
+	mother = lineofarki44
+	trait = generous
+	trait = callous
+	trait = honest
+	12012.3.21 = {
+		birth = yes
+	}
+	12075.12.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki49 = {
+	name = O_O_thour
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 3
+	martial = 3
+	intrigue = 5
+	learning = 6
+	prowess = 1
+	father = lineofarki33
+	mother = lineofarki34
+	trait = temperate
+	trait = lazy
+	trait = calm
+	11980.7.3 = {
+		birth = yes
+	}
+	12009.2.2 = {
+		add_spouse = lineofarki50
+	}
+	12055.9.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki50 = {
+	name = Khalril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 2
+	intrigue = 5
+	learning = 5
+	prowess = 8
+	trait = gregarious
+	trait = gluttonous
+	trait = content
+	11983.7.21 = {
+		birth = yes
+	}
+	12059.7.27 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineofarki51 = {
+	name = Tormikh
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 4
+	intrigue = 5
+	learning = 3
+	prowess = 1
+	father = lineofarki49
+	mother = lineofarki50
+	trait = deceitful
+	trait = arrogant
+	trait = content
+	12012.5.6 = {
+		birth = yes
+	}
+	12082.8.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki52 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 5
+	intrigue = 3
+	learning = 4
+	prowess = 3
+	father = lineofarki49
+	mother = lineofarki50
+	trait = just
+	trait = chaste
+	trait = ambitious
+	12016.11.18 = {
+		birth = yes
+	}
+	12092.1.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki53 = {
+	name = Sakun
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 4
+	intrigue = 2
+	learning = 6
+	prowess = 2
+	father = lineofarki31
+	mother = lineofarki32
+	trait = trusting
+	trait = forgiving
+	trait = cynical
+	11947.10.24 = {
+		birth = yes
+	}
+	11968.2.5 = {
+		add_spouse = lineofarki54
+	}
+	12025.4.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki54 = {
+	name = Akhaizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 2
+	intrigue = 7
+	learning = 5
+	prowess = 4
+	trait = arbitrary
+	trait = gregarious
+	trait = craven
+	11946.7.8 = {
+		birth = yes
+	}
+	12020.11.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki55 = {
+	name = Shakhal
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 4
+	intrigue = 3
+	learning = 4
+	prowess = 5
+	father = lineofarki53
+	mother = lineofarki54
+	trait = honest
+	trait = just
+	trait = compassionate
+	11970.12.25 = {
+		birth = yes
+	}
+	11997.2.17 = {
+		add_spouse = lineofarki56
+	}
+	12007.2.20 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineofarki56 = {
+	name = Valatrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 6
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = arrogant
+	trait = gregarious
+	trait = impatient
+	11966.11.5 = {
+		birth = yes
+	}
+	12045.5.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki57 = {
+	name = Vastaph
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 7
+	martial = 6
+	intrigue = 4
+	learning = 4
+	prowess = 3
+	father = lineofarki55
+	mother = lineofarki56
+	trait = forgiving
+	trait = diligent
+	trait = lustful
+	11999.7.22 = {
+		birth = yes
+	}
+	12022.2.9 = {
+		add_spouse = lineofarki58
+	}
+	12062.12.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki58 = {
+	name = Keinith
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 1
+	martial = 6
+	intrigue = 5
+	learning = 5
+	prowess = 6
+	trait = generous
+	trait = gluttonous
+	trait = brave
+	11997.3.10 = {
+		birth = yes
+	}
+	12066.3.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki59 = {
+	name = O_O_ldur
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 5
+	intrigue = 7
+	learning = 4
+	prowess = 2
+	father = lineofarki53
+	mother = lineofarki54
+	trait = calm
+	trait = deceitful
+	trait = brave
+	11973.12.10 = {
+		birth = yes
+	}
+	11995.6.15 = {
+		add_spouse = lineofarki60
+	}
+	12044.7.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki60 = {
+	name = Uonruth
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 6
+	martial = 1
+	intrigue = 6
+	learning = 5
+	prowess = 7
+	trait = patient
+	trait = chaste
+	trait = craven
+	11975.5.20 = {
+		birth = yes
+	}
+	12036.9.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki61 = {
+	name = Baluril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 6
+	intrigue = 4
+	learning = 5
+	prowess = 10
+	father = lineofarki59
+	mother = lineofarki60
+	trait = zealous
+	trait = arbitrary
+	trait = forgiving
+	11997.11.3 = {
+		birth = yes
+	}
+	12074.3.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki62 = {
+	name = Baltarid
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 5
+	prowess = 8
+	father = lineofarki59
+	mother = lineofarki60
+	trait = cynical
+	trait = gregarious
+	trait = arrogant
+	12002.2.5 = {
+		birth = yes
+	}
+	12065.4.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki63 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 5
+	intrigue = 3
+	learning = 2
+	prowess = 2
+	father = lineofarki59
+	mother = lineofarki60
+	trait = lazy
+	trait = stubborn
+	trait = shy
+	12007.4.17 = {
+		birth = yes
+	}
+	12069.2.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki64 = {
+	name = Vargaezha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 3
+	intrigue = 4
+	learning = 5
+	prowess = 7
+	father = lineofarki53
+	mother = lineofarki54
+	trait = fickle
+	trait = content
+	trait = calm
+	11976.3.1 = {
+		birth = yes
+	}
+	12041.11.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki65 = {
+	name = Laidan
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 4
+	martial = 6
+	intrigue = 6
+	learning = 4
+	prowess = 7
+	father = lineofarki53
+	mother = lineofarki54
+	trait = arrogant
+	trait = temperate
+	trait = arbitrary
+	11977.6.23 = {
+		birth = yes
+	}
+	12058.2.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki66 = {
+	name = O_O_thour
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 4
+	intrigue = 7
+	learning = 5
+	prowess = 2
+	father = lineofarki53
+	mother = lineofarki54
+	trait = arbitrary
+	trait = diligent
+	trait = gregarious
+	11979.9.10 = {
+		birth = yes
+	}
+	12008.8.15 = {
+		add_spouse = lineofarki67
+	}
+	12046.2.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki67 = {
+	name = Othazha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 3
+	martial = 3
+	intrigue = 6
+	learning = 6
+	prowess = 10
+	trait = chaste
+	trait = zealous
+	trait = craven
+	11979.4.20 = {
+		birth = yes
+	}
+	12039.4.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki68 = {
+	name = Sakun
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 7
+	intrigue = 8
+	learning = 4
+	prowess = 2
+	father = lineofarki66
+	mother = lineofarki67
+	trait = wrathful
+	trait = impatient
+	trait = sadistic
+	12011.12.25 = {
+		birth = yes
+	}
+	12027.3.13 = {
+		add_spouse = lineofarki69
+	}
+	12091.7.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki69 = {
+	name = Vargaezha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 4
+	martial = 5
+	intrigue = 3
+	learning = 2
+	prowess = 1
+	trait = greedy
+	trait = lazy
+	trait = stubborn
+	12007.2.6 = {
+		birth = yes
+	}
+	12083.3.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarki70 = {
+	name = Akvoth
+	dynasty = dynasty_arki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 7
+	intrigue = 4
+	learning = 4
+	prowess = 9
+	father = lineofarki66
+	mother = lineofarki67
+	trait = arrogant
+	trait = lustful
+	trait = diligent
+	12015.5.10 = {
+		birth = yes
+	}
+	12032.11.11 = {
+		add_spouse = lineofarki71
+	}
+	12099.12.3 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+lineofarki71 = {
+	name = Mashad
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 8
+	martial = 5
+	intrigue = 5
+	learning = 3
+	prowess = 6
+	trait = greedy
+	trait = ambitious
+	trait = stubborn
+	12015.12.2 = {
+		birth = yes
+	}
+	12065.12.19 = {
+		death = {
+			death_reason = death_leper
+		}
+	}
+}
+lineofarki72 = {
+	name = Khionan
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 5
+	martial = 6
+	intrigue = 9
+	learning = 6
+	prowess = 7
+	father = lineofarki31
+	mother = lineofarki32
+	trait = shy
+	trait = arrogant
+	trait = sadistic
+	trait = education_intrigue_2
+	11951.3.21 = {
+		birth = yes
+	}
+	12019.9.9 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineikhon1 = {
+	name = Yuktir
+	dynasty_house = house_ikhon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 5
+	martial = 4
+	intrigue = 5
+	learning = 4
+	prowess = 8
+	father = lineofarki25
+	mother = lineofarki26
+	trait = ambitious
+	trait = gregarious
+	trait = just
+	11866.5.13 = {
+		birth = yes
+	}
+	11882.8.27 = {
+		add_spouse = lineikhon2
+	}
+	11925.2.3 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineikhon3 = {
+	name = Yursal
+	dynasty_house = house_ikhon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 2
+	intrigue = 4
+	learning = 5
+	prowess = 1
+	father = lineikhon1
+	mother = lineikhon2
+	trait = honest
+	trait = lustful
+	trait = gluttonous
+	trait = lunatic_genetic
+	11896.3.20 = {
+		birth = yes
+	}
+	11897.12.7 = {
+		give_nickname = nick_the_mad
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11917.5.17 = {
+		add_spouse = lineikhon4
+	}
+	11939.9.10 = {
+		death = {
+			death_reason = death_poison
+		}
+	}
+}
+lineikhon4 = {
+	name = U_U_vathar
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 4
+	intrigue = 7
+	learning = 4
+	prowess = 1
+	trait = paranoid
+	trait = gluttonous
+	trait = stubborn
+	11895.5.17 = {
+		birth = yes
+	}
+	11957.2.8 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineikhon5 = {
+	name = Yuktir
+	dynasty_house = house_ikhon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 6
+	martial = 4
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	father = lineikhon3
+	mother = lineikhon4
+	trait = stubborn
+	trait = calm
+	trait = cynical
+	trait = lunatic_genetic
+	trait = education_diplomacy_2
+	11934.2.5 = {
+		birth = yes
+	}
+	11957.8.21 = {
+		add_spouse = lineikhon6
+	}
+	11987.3.21 = {
+		death = {
+			death_reason = death_bubonic_plague
+		}
+	}
+}
+lineikhon5sister = {
+	name = Norgit
+	female = yes
+	dynasty_house = house_ikhon
+	religion = faith_nurniag
+	culture = nurniag
+	father = lineikhon3
+	mother = lineikhon4
+	diplomacy = 8
+	martial = 5
+	stewardship = 5
+	intrigue = 7
+	learning = 9
+	prowess = 4
+	trait = stubborn
+	trait = gluttonous
+	trait = cynical
+	trait = beauty_bad_1
+	trait = intellect_good_2
+	trait = education_intrigue_3
+	11925.8.26 = {
+		birth = yes
+	}
+	11951.2.1 = {
+		death = {
+			death_reason = death_childbirth
+		}
+	}
+}
+lineikhon6 = {
+	name = Tarkhagi
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 7
+	martial = 7
+	intrigue = 5
+	learning = 5
+	prowess = 6
+	trait = patient
+	trait = callous
+	trait = diligent
+	11930.2.17 = {
+		birth = yes
+	}
+	11996.6.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon7 = {
+	name = Yursal
+	dynasty_house = house_ikhon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 5
+	martial = 8
+	intrigue = 7
+	learning = 9
+	prowess = 5
+	father = lineikhon5
+	mother = lineikhon6
+	trait = paranoid
+	trait = content
+	trait = impatient
+	trait = education_stewardship_3
+	11959.3.10 = {
+		birth = yes
+	}
+	11976.7.13 = {
+		add_spouse = lineikhon8
+	}
+	11983.7.4 = {
+		trait = adulterer
+		trait = infirm
+	}
+	12033.11.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon8 = {
+	name = Irven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 4
+	martial = 7
+	intrigue = 5
+	learning = 5
+	prowess = 4
+	trait = brave
+	trait = callous
+	trait = cynical
+	11959.5.5 = {
+		birth = yes
+	}
+	12030.11.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon7b = {
+	name = O_O_thour
+	religion = faith_nurniag
+	culture = variag
+	diplomacy = 4
+	stewardship = 4
+	martial = 10
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	father = lineikhon7
+	mother = lineovonid6
+	trait = education_martial_4
+	trait = zealous
+	trait = brave
+	trait = ambitious
+	trait = bastard
+	trait = cavalry_leader
+	trait = lifestyle_blademaster
+	11983.7.4 = {
+		birth = yes
+	}
+	12051.8.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon9 = {
+	name = Vi_i_kh
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 1
+	stewardship = 6
+	martial = 7
+	intrigue = 6
+	learning = 5
+	prowess = 2
+	father = lineikhon7
+	mother = lineikhon8
+	trait = zealous
+	trait = greedy
+	trait = sadistic
+	11983.7.4 = {
+		birth = yes
+	}
+	12051.8.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon10 = {
+	name = Zha_a_d
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 6
+	martial = 7
+	intrigue = 3
+	learning = 4
+	prowess = 1
+	father = lineikhon7
+	mother = lineikhon8
+	trait = wrathful
+	trait = forgiving
+	trait = greedy
+	11984.2.15 = {
+		birth = yes
+	}
+	12051.4.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon11 = {
+	name = Yuktir
+	dynasty_house = house_ikhon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 4
+	martial = 7
+	intrigue = 7
+	learning = 6
+	prowess = 2
+	father = lineikhon7
+	mother = lineikhon8
+	trait = cynical
+	trait = lustful
+	trait = arbitrary
+	trait = lunatic_genetic
+	trait = education_martial_3
+	11985.4.9 = {
+		birth = yes
+	}
+	12014.6.24 = {
+		add_spouse = lineikhon12
+	}
+	12061.1.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon12 = {
+	name = Nomizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 7
+	martial = 3
+	intrigue = 2
+	learning = 6
+	prowess = 6
+	trait = honest
+	trait = just
+	trait = patient
+	11984.7.13 = {
+		birth = yes
+	}
+	12045.9.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon13 = {
+	name = U_U_vathar
+	dynasty_house = house_ikhon
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 4
+	intrigue = 5
+	learning = 5
+	prowess = 4
+	trait = patient
+	trait = cynical
+	trait = stubborn
+	father = lineikhon11
+	mother = lineikhon12
+	12020.3.16 = {
+		birth = yes
+	}
+	12101.9.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineikhon14 = {
+	name = Nounith
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 2
+	martial = 4
+	intrigue = 8
+	learning = 3
+	prowess = 8
+	father = lineikhon7
+	mother = lineikhon8
+	trait = arbitrary
+	trait = vengeful
+	trait = gregarious
+	11986.10.7 = {
+		birth = yes
+	}
+	12070.11.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurdrath1 = {
+	name = Urdrath
+	dynasty = dynasty_urdrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 8
+	martial = 5
+	intrigue = 5
+	learning = 5
+	prowess = 7
+	trait = diligent
+	trait = ambitious
+	trait = patient
+	trait = education_stewardship_3
+	10253.3.10 = {
+		birth = yes
+	}
+	10274.6.1 = {
+		add_spouse = lineurdrath2
+	}
+	10311.4.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurdrath2 = {
+	name = Surakhla
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 8
+	martial = 6
+	intrigue = 4
+	learning = 5
+	prowess = 2
+	trait = calm
+	trait = just
+	trait = stubborn
+	10257.9.18 = {
+		birth = yes
+	}
+	10321.2.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurdrath3 = {
+	name = Urdrath
+	dynasty = dynasty_urdrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 9
+	martial = 4
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	father = lineurdrath1
+	mother = lineurdrath2
+	trait = greedy
+	trait = diligent
+	trait = temperate
+	trait = education_stewardship_4
+	trait = administrator
+	10280.6.12 = {
+		birth = yes
+	}
+	10299.8.20 = {
+		add_spouse = lineurdrath4
+	}
+	10338.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurdrath4 = {
+	name = Vargaezha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 7
+	martial = 6
+	intrigue = 6
+	learning = 4
+	prowess = 8
+	trait = ambitious
+	trait = callous
+	trait = temperate
+	10283.2.8 = {
+		birth = yes
+	}
+	10348.10.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurdrath5 = {
+	name = Vro_o_nkhar
+	dynasty = dynasty_urdrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 8
+	intrigue = 4
+	learning = 4
+	prowess = 5
+	father = lineurdrath3
+	mother = lineurdrath4
+	trait = brave
+	trait = loyal
+	trait = stubborn
+	trait = trusting
+	trait = education_martial_3
+	10301.4.2 = {
+		birth = yes
+	}
+	10319.7.17 = {
+		add_spouse = lineurdrath6
+	}
+	10331.9.3 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineurdrath6 = {
+	name = Khalril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 6
+	martial = 6
+	intrigue = 7
+	learning = 5
+	prowess = 6
+	trait = ambitious
+	trait = deceitful
+	trait = greedy
+	10303.11.6 = {
+		birth = yes
+	}
+	10360.5.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurdrath7 = {
+	name = Urdrath
+	dynasty = dynasty_urdrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 2
+	martial = 7
+	intrigue = 4
+	learning = 3
+	prowess = 7
+	father = lineurdrath5
+	mother = lineurdrath6
+	trait = ambitious
+	trait = arrogant
+	trait = reckless
+	trait = greedy
+	trait = education_martial_3
+	trait = open_terrain_expert
+	10321.7.14 = {
+		birth = yes
+	}
+	10340.5.20 = {
+		add_spouse = lineurdrath8
+	}
+	10351.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineurdrath8 = {
+	name = Akhaizha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 2
+	stewardship = 5
+	martial = 5
+	intrigue = 5
+	learning = 6
+	prowess = 2
+	trait = arrogant
+	trait = diligent
+	trait = chaste
+	10322.12.2 = {
+		birth = yes
+	}
+	10373.6.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurdrath9 = {
+	name = Lon
+	dynasty = dynasty_urdrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 3
+	martial = 7
+	intrigue = 3
+	learning = 3
+	prowess = 7
+	father = lineurdrath5
+	mother = lineurdrath6
+	trait = brave
+	trait = wrathful
+	trait = ambitious
+	trait = loyal
+	trait = education_martial_2
+	10323.10.3 = {
+		birth = yes
+	}
+	10351.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineurdrath10 = {
+	name = Len
+	dynasty = dynasty_urdrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 4
+	martial = 6
+	intrigue = 4
+	learning = 3
+	prowess = 6
+	father = lineurdrath5
+	mother = lineurdrath6
+	trait = ambitious
+	trait = fickle
+	trait = brave
+	trait = education_diplomacy_2
+	10326.5.19 = {
+		birth = yes
+	}
+	10351.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineurdrath11 = {
+	name = Sakun
+	dynasty = dynasty_urdrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 9
+	martial = 3
+	intrigue = 6
+	learning = 7
+	prowess = 8
+	father = lineurdrath3
+	mother = lineurdrath4
+	trait = calm
+	trait = patient
+	trait = cynical
+	trait = education_stewardship_3
+	10305.1.16 = {
+		birth = yes
+	}
+	10323.4.4 = {
+		add_spouse = lineurdrath12
+	}
+	10343.3.27 = {
+		death = {
+			death_reason = death_wounds
+		}
+	}
+}
+lineurdrath12 = {
+	name = Othazha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 6
+	martial = 6
+	intrigue = 4
+	learning = 4
+	prowess = 8
+	trait = temperate
+	trait = stubborn
+	trait = just
+	10306.8.11 = {
+		birth = yes
+	}
+	10379.1.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurdrath13 = {
+	name = Karm
+	dynasty = dynasty_urdrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 5
+	martial = 9
+	intrigue = 5
+	learning = 5
+	prowess = 8
+	father = lineurdrath11
+	mother = lineurdrath12
+	trait = brave
+	trait = ambitious
+	trait = compassionate
+	trait = loyal
+	trait = education_martial_2
+	10325.9.22 = {
+		birth = yes
+	}
+	10351.1.1 = {
+		death = {
+			death_reason = death_script_cruelty
+		}
+	}
+}
+linemashak1 = {
+	name = Vastaph
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 10
+	intrigue = 4
+	learning = 6
+	prowess = 7
+	trait = diligent
+	trait = brave
+	trait = calm
+	trait = loyal
+	trait = education_martial_3
+	10278.5.9 = {
+		birth = yes
+	}
+	10297.2.14 = {
+		add_spouse = linemashak2
+	}
+	10330.8.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak2 = {
+	name = Marven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 9
+	martial = 4
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	trait = patient
+	trait = calm
+	trait = diligent
+	10281.11.21 = {
+		birth = yes
+	}
+	10349.4.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak3 = {
+	name = Mashak
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 9
+	intrigue = 5
+	learning = 4
+	prowess = 8
+	father = linemashak1
+	mother = linemashak2
+	trait = brave
+	trait = diligent
+	trait = stubborn
+	trait = loyal
+	trait = education_martial_4
+	trait = strategist
+	10303.3.18 = {
+		birth = yes
+	}
+	10327.6.7 = {
+		add_spouse = linemashak4
+	}
+	10361.11.1 = {
+		death = {
+			death_reason = death_battle
+			killer = linecaran3
+		}
+	}
+}
+linemashak4 = {
+	name = Nazonith
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 7
+	intrigue = 7
+	learning = 4
+	prowess = 9
+	trait = ambitious
+	trait = patient
+	trait = vengeful
+	10307.7.12 = {
+		birth = yes
+	}
+	10370.9.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak5 = {
+	name = O_O_vag
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 5
+	martial = 8
+	intrigue = 6
+	learning = 4
+	prowess = 8
+	father = linemashak3
+	mother = linemashak4
+	trait = vengeful
+	trait = ambitious
+	trait = brave
+	trait = education_martial_3
+	trait = cavalry_leader
+	10330.2.15 = {
+		birth = yes
+	}
+	10351.9.20 = {
+		add_spouse = linemashak10
+	}
+	10381.3.16 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linemashak6 = {
+	name = Ari_i_g
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 4
+	martial = 7
+	intrigue = 10
+	learning = 6
+	prowess = 9
+	father = linemashak3
+	mother = linemashak4
+	trait = vengeful
+	trait = deceitful
+	trait = patient
+	trait = disloyal
+	trait = education_intrigue_4
+	trait = lifestyle_blademaster
+	10333.8.4 = {
+		birth = yes
+	}
+	10358.3.11 = {
+		add_spouse = linemashak12
+	}
+	10396.2.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak7 = {
+	name = Khurubra
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 9
+	martial = 4
+	intrigue = 5
+	learning = 7
+	prowess = 7
+	father = linemashak1
+	mother = linemashak2
+	trait = calm
+	trait = cynical
+	trait = diligent
+	trait = education_stewardship_3
+	10308.10.6 = {
+		birth = yes
+	}
+	10329.5.13 = {
+		add_spouse = linemashak8
+	}
+	10374.12.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak8 = {
+	name = Valatrai
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 3
+	martial = 6
+	intrigue = 7
+	learning = 4
+	prowess = 3
+	trait = gregarious
+	trait = ambitious
+	trait = arbitrary
+	10310.1.24 = {
+		birth = yes
+	}
+	10385.7.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak9 = {
+	name = Yuktir
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 10
+	martial = 7
+	intrigue = 6
+	learning = 4
+	prowess = 7
+	father = linemashak7
+	mother = linemashak8
+	trait = ambitious
+	trait = diligent
+	trait = greedy
+	trait = education_stewardship_3
+	10335.5.16 = {
+		birth = yes
+	}
+	10355.6.23 = {
+		add_spouse = linemashak15
+	}
+	10404.7.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak10 = {
+	name = Vargaezha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 6
+	intrigue = 6
+	learning = 5
+	prowess = 1
+	trait = stubborn
+	trait = calm
+	trait = vengeful
+	10333.6.19 = {
+		birth = yes
+	}
+	10397.10.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak11 = {
+	name = Khalril
+	female = yes
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 5
+	martial = 6
+	intrigue = 5
+	learning = 4
+	prowess = 10
+	father = linemashak5
+	mother = linemashak10
+	trait = brave
+	trait = patient
+	trait = wrathful
+	trait = education_diplomacy_2
+	10353.4.8 = {
+		birth = yes
+	}
+	10425.5.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak12 = {
+	name = Azzan
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 6
+	martial = 4
+	intrigue = 8
+	learning = 6
+	prowess = 9
+	trait = deceitful
+	trait = ambitious
+	trait = paranoid
+	10338.9.2 = {
+		birth = yes
+	}
+	10413.11.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak13 = {
+	name = Mashak
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 4
+	martial = 7
+	intrigue = 5
+	learning = 4
+	prowess = 5
+	father = linemashak6
+	mother = linemashak12
+	trait = brave
+	trait = patient
+	trait = ambitious
+	trait = education_martial_2
+	10360.7.17 = {
+		birth = yes
+	}
+	10428.3.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak14 = {
+	name = Surakhla
+	female = yes
+	dynasty = dynasty_mashaki
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 5
+	intrigue = 6
+	learning = 4
+	prowess = 10
+	father = linemashak6
+	mother = linemashak12
+	trait = diligent
+	trait = stubborn
+	trait = deceitful
+	10364.12.9 = {
+		birth = yes
+	}
+	10437.8.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemashak15 = {
+	name = Tormikh
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 7
+	martial = 3
+	intrigue = 2
+	learning = 4
+	prowess = 5
+	trait = calm
+	trait = just
+	trait = greedy
+	10337.3.21 = {
+		birth = yes
+	}
+	10411.1.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran1 = {
+	name = Vro_o_nkhar
+	dynasty = dynasty_caranaz
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 7
+	martial = 10
+	intrigue = 7
+	learning = 4
+	prowess = 4
+	trait = brave
+	trait = ambitious
+	trait = callous
+	trait = education_martial_3
+	10287.1.13 = {
+		birth = yes
+	}
+	10307.7.2 = {
+		add_spouse = linecaran2
+	}
+	10339.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran2 = {
+	name = Othoril
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 5
+	intrigue = 3
+	learning = 6
+	prowess = 7
+	trait = calm
+	trait = just
+	trait = trusting
+	10290.4.25 = {
+		birth = yes
+	}
+	10358.8.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran3 = {
+	name = Konaz
+	dynasty = dynasty_caranaz
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 6
+	martial = 9
+	intrigue = 8
+	learning = 5
+	prowess = 7
+	father = linecaran1
+	mother = linecaran2
+	trait = ambitious
+	trait = vengeful
+	trait = callous
+	trait = education_martial_4
+	trait = strategist
+	10312.5.7 = {
+		birth = yes
+	}
+	10334.2.18 = {
+		add_spouse = linecaran4
+	}
+	10361.8.1 = {
+		trait = blind
+	}
+	10381.3.15 = {
+		death = {
+			death_reason = death_battle
+			killer = lineoftukrath4
+		}
+	}
+}
+linecaran4 = {
+	name = Irven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 6
+	intrigue = 8
+	learning = 4
+	prowess = 8
+	trait = ambitious
+	trait = patient
+	trait = callous
+	10316.12.14 = {
+		birth = yes
+	}
+	10376.5.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran5 = {
+	name = Kharaz
+	dynasty = dynasty_caranaz
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 5
+	martial = 7
+	intrigue = 6
+	learning = 5
+	prowess = 7
+	father = linecaran1
+	mother = linecaran2
+	trait = ambitious
+	trait = vengeful
+	trait = paranoid
+	trait = education_diplomacy_3
+	trait = cavalry_leader
+	10319.9.6 = {
+		birth = yes
+	}
+	10341.11.12 = {
+		add_spouse = linecaran6
+	}
+	10390.10.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran6 = {
+	name = Khonenith
+	female = yes
+	religion = faith_khandish_sauronic
+	culture = variag
+	diplomacy = 4
+	stewardship = 5
+	martial = 10
+	intrigue = 4
+	learning = 4
+	prowess = 1
+	trait = greedy
+	trait = stubborn
+	trait = impatient
+	trait = education_martial_3
+	10322.3.3 = {
+		birth = yes
+	}
+	10398.4.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran7 = {
+	name = Yursal
+	dynasty = dynasty_caranaz
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 7
+	intrigue = 4
+	learning = 4
+	prowess = 4
+	father = linecaran5
+	mother = linecaran6
+	trait = greedy
+	trait = arrogant
+	trait = diligent
+	trait = education_martial_2
+	10342.7.15 = {
+		birth = yes
+	}
+	10415.6.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran8 = {
+	name = Nounith
+	female = yes
+	dynasty = dynasty_caranaz
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 6
+	martial = 4
+	intrigue = 5
+	learning = 5
+	prowess = 2
+	father = linecaran3
+	mother = linecaran4
+	trait = honest
+	trait = calm
+	trait = craven
+	trait = education_diplomacy_2
+	10336.6.1 = {
+		birth = yes
+	}
+	10409.9.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran9 = {
+	name = Sakun
+	dynasty = dynasty_caranaz
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 7
+	stewardship = 10
+	martial = 5
+	intrigue = 4
+	learning = 6
+	prowess = 7
+	father = linecaran5
+	mother = linecaran6
+	trait = calm
+	trait = forgiving
+	trait = diligent
+	trait = education_stewardship_3
+	10356.3.20 = {
+		birth = yes
+	}
+	10378.8.2 = {
+		add_spouse = linecaran10
+	}
+	10428.4.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran10 = {
+	name = Pavet
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 5
+	martial = 4
+	intrigue = 2
+	learning = 5
+	prowess = 10
+	trait = just
+	trait = trusting
+	trait = generous
+	10358.7.9 = {
+		birth = yes
+	}
+	10430.4.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linecaran11 = {
+	name = Vastaph
+	dynasty = dynasty_caranaz
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 5
+	martial = 9
+	intrigue = 4
+	learning = 5
+	prowess = 10
+	father = linecaran3
+	mother = linecaran4
+	trait = brave
+	trait = vengeful
+	trait = wrathful
+	trait = loyal
+	trait = education_martial_3
+	10340.10.19 = {
+		birth = yes
+	}
+	10381.3.15 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linethaurband1 = {
+	name = Akhev
+	dynasty = dynasty_thaurband_azrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 10
+	martial = 4
+	intrigue = 5
+	learning = 6
+	prowess = 10
+	trait = greedy
+	trait = patient
+	trait = temperate
+	trait = education_stewardship_3
+	10305.6.4 = {
+		birth = yes
+	}
+	10327.8.14 = {
+		add_spouse = linethaurband2
+	}
+	10370.3.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linethaurband2 = {
+	name = Neiven
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 3
+	stewardship = 5
+	martial = 6
+	intrigue = 7
+	learning = 6
+	prowess = 7
+	trait = ambitious
+	trait = arbitrary
+	trait = diligent
+	10308.9.9 = {
+		birth = yes
+	}
+	10377.6.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linethaurband3 = {
+	name = Yursal
+	dynasty = dynasty_thaurband_azrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 9
+	martial = 4
+	intrigue = 8
+	learning = 6
+	prowess = 8
+	father = linethaurband1
+	mother = linethaurband2
+	trait = greedy
+	trait = arbitrary
+	trait = diligent
+	trait = education_stewardship_4
+	trait = administrator
+	trait = avaricious
+	10331.4.22 = {
+		birth = yes
+	}
+	10352.5.10 = {
+		add_spouse = linethaurband4
+	}
+	10400.2.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linethaurband4 = {
+	name = Molluzha
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 4
+	intrigue = 7
+	learning = 5
+	prowess = 1
+	trait = patient
+	trait = greedy
+	trait = ambitious
+	10334.8.16 = {
+		birth = yes
+	}
+	10411.7.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linethaurband5 = {
+	name = Khurubra
+	dynasty = dynasty_thaurband_azrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 5
+	stewardship = 7
+	martial = 5
+	intrigue = 8
+	learning = 5
+	prowess = 6
+	father = linethaurband1
+	mother = linethaurband2
+	trait = ambitious
+	trait = callous
+	trait = diligent
+	trait = education_intrigue_3
+	10337.1.13 = {
+		birth = yes
+	}
+	10401.5.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linethaurband6 = {
+	name = Vro_o_nkhar
+	dynasty = dynasty_thaurband_azrathi
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 7
+	martial = 4
+	intrigue = 6
+	learning = 4
+	prowess = 7
+	father = linethaurband5
+	mother = linethaurband7
+	trait = greedy
+	trait = patient
+	trait = shy
+	trait = education_stewardship_2
+	10361.6.2 = {
+		birth = yes
+	}
+	10432.12.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linethaurband7 = {
+	name = Kurit
+	female = yes
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 8
+	stewardship = 7
+	martial = 6
+	intrigue = 6
+	learning = 6
+	prowess = 9
+	trait = patient
+	trait = greedy
+	trait = ambitious
+	10339.10.7 = {
+		birth = yes
+	}
+	10358.2.19 = {
+		add_spouse = linethaurband5
+	}
+	10416.3.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineamnashplaceholder = {
+	name = Sakun
+	sexuality = homosexual
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 6
+	stewardship = 7
+	martial = 10
+	intrigue = 7
+	learning = 2
+	prowess = 10
+	trait = wrathful
+	trait = lustful
+	trait = brave
+	trait = desert_warrior
+	trait = adventurer
+	trait = education_martial_4
+	trait = physique_good_3
+	trait = disloyal
+	10352.11.13 = {
+		birth = yes
+	}
+	10382.1.1 = {
+		set_primary_title_to = title:c_amnash
+	}
+	10444.8.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefriyarplaceholder = {
+	name = O_O_zad
+	sexuality = homosexual
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 4
+	stewardship = 6
+	martial = 9
+	intrigue = 4
+	learning = 2
+	prowess = 5
+	trait = brave
+	trait = lustful
+	trait = stubborn
+	trait = education_martial_3
+	10352.1.3 = {
+		birth = yes
+	}
+	10439.3.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineuzhaplaceholder = {
+	name = Khaliar
+	religion = faith_nurniag
+	culture = nurniag
+	diplomacy = 9
+	stewardship = 9
+	martial = 4
+	intrigue = 4
+	learning = 5
+	prowess = 8
+	trait = gluttonous
+	trait = greedy
+	trait = stubborn
+	trait = education_stewardship_4
+	trait = intellect_good_1
+	trait = disloyal
+	10348.4.13 = {
+		birth = yes
+	}
+	10424.3.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}

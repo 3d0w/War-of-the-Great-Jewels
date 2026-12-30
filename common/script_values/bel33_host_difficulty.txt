@@ -1,0 +1,28 @@
+﻿bel33_good_host_factor = {
+ value = 1
+ if = { limit = { has_game_rule = weakened_good_strength } value = 0.5 }
+ else_if = { limit = { has_game_rule = strong_good_strength } value = 1.25 }
+ else_if = { limit = { has_game_rule = very_strong_good_strength } value = 1.5 }
+ else_if = { limit = { has_game_rule = apocalyptic_good_strength } value = 2 }
+ else_if = { limit = { has_game_rule = apocalyptic_conqueror_good_strength } value = 2 }
+}
+bel33_evil_host_factor = {
+ value = 1
+ if = { limit = { has_game_rule = weakened_evil_strength } value = 0.5 }
+ else_if = { limit = { has_game_rule = strong_evil_strength } value = 1.25 }
+ else_if = { limit = { has_game_rule = very_strong_evil_strength } value = 1.5 }
+ else_if = { limit = { has_game_rule = apocalyptic_evil_strength } value = 2 }
+ else_if = { limit = { has_game_rule = apocalyptic_conqueror_evil_strength } value = 2 }
+}
+bel33_human_host_factor = {
+ value = bel33_good_host_factor
+ if = { limit = { faith_is_evil = yes } value = bel33_evil_host_factor }
+}
+bel33_tirion_swords = { value = 41650 multiply = bel33_good_host_factor round = yes }
+bel33_issued_tirion_swords = { value = 41650 if = { limit = { has_character_flag = bel33_scaled_tirion } value = bel33_tirion_swords } }
+bel33_tirion_cavalry = { value = 52000 multiply = bel33_good_host_factor subtract = bel33_tirion_swords }
+bel33_issued_tirion_cavalry = { value = 10350 if = { limit = { has_character_flag = bel33_scaled_tirion } value = bel33_tirion_cavalry } }
+bel33_count_noldor_swordsmen = { value = "number_maa_soldiers_of_type(noldor_swordsmen)" }
+bel33_count_noldor_cavalry = { value = "number_maa_soldiers_of_type(noldor_cavalry)" }
+bel33_fankil_25000 = { value = 25000 multiply = bel33_evil_host_factor round = yes }
+bel33_fankil_50000 = { value = 50000 multiply = bel33_evil_host_factor round = yes }

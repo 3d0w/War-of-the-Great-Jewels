@@ -1,0 +1,9 @@
+namespace = belalpha39
+belalpha39.30 = { type = character_event theme = elven title = belalpha39.30.t desc = belalpha39.30.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineofelwe1 }
+ option = { name = belalpha39.30.a }
+}
+belalpha39.31 = { type = character_event theme = elven title = belalpha39.31.t desc = belalpha39.31.desc
+ left_portrait = { character = root animation = personality_honorable }
+ option = { name = belalpha39.31.a }
+}

@@ -1,0 +1,40 @@
+belalpha16_morthur = { usage = game selection_behavior = max priority = 50000
+ fixed = { ignore_outfit_tags = yes dna_modifiers = {
+  accessory = { mode = add gene = clothes template = mordor_orc_clothes accessory = male_clothes_mordor_uruk_01 }
+  accessory = { mode = add gene = hairstyles template = no_hairstyles accessory = bald }
+  accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+  accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha16_morthur } } } }
+belalpha16_gorthul = { usage = game selection_behavior = max priority = 50000
+ fixed = { ignore_outfit_tags = yes dna_modifiers = {
+  accessory = { mode = add gene = clothes template = mordor_orc_clothes accessory = male_clothes_mordor_uruk_01 }
+  accessory = { mode = add gene = hairstyles template = no_hairstyles accessory = bald }
+  accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+  accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha16_gorthul } } } }
+belalpha16_hurath = { usage = game selection_behavior = max priority = 50000
+ fixed = { ignore_outfit_tags = yes dna_modifiers = {
+  accessory = { mode = add gene = clothes template = mordor_orc_clothes accessory = male_clothes_mordor_uruk_01 }
+  accessory = { mode = add gene = hairstyles template = no_hairstyles accessory = bald }
+  accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+  accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha16_hurath } } } }
+belalpha16_durzag = { usage = game selection_behavior = max priority = 50000
+ fixed = { ignore_outfit_tags = yes dna_modifiers = {
+  accessory = { mode = add gene = clothes template = mordor_orc_clothes accessory = male_clothes_mordor_uruk_01 }
+  accessory = { mode = add gene = hairstyles template = no_hairstyles accessory = bald }
+  accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+  accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha16_durzag } } } }
+belalpha16_narthur = { usage = game selection_behavior = max priority = 50000
+ fixed = { ignore_outfit_tags = yes dna_modifiers = {
+  accessory = { mode = add gene = clothes template = mordor_orc_clothes accessory = male_clothes_mordor_uruk_01 }
+  accessory = { mode = add gene = hairstyles template = no_hairstyles accessory = bald }
+  accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+  accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha16_narthur } } } }

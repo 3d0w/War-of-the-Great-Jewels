@@ -1,0 +1,15 @@
+belalpha38_claim_ossiriand = {
+ save_scope_as = belalpha38_ossiriand_king
+ title:k_ossiriand = { every_de_jure_county = { holder.top_liege ?= {
+  if = { limit = { is_alive = yes is_wastelands = no is_independent_ruler = yes NOT = { this = scope:belalpha38_ossiriand_king } NOT = { is_in_list = belalpha38_ossiriand_rulers } } add_to_list = belalpha38_ossiriand_rulers }
+ } } }
+ create_title_and_vassal_change = { type = created save_scope_as = belalpha38_ossiriand_creation add_claim_on_loss = no }
+ title:k_ossiriand = { change_title_holder = { holder = scope:belalpha38_ossiriand_king change = scope:belalpha38_ossiriand_creation } }
+ resolve_title_and_vassal_change = scope:belalpha38_ossiriand_creation
+ every_in_list = { list = belalpha38_ossiriand_rulers
+  create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha38_ossiriand_fealty add_claim_on_loss = no }
+  change_liege = { liege = scope:belalpha38_ossiriand_king change = scope:belalpha38_ossiriand_fealty }
+  resolve_title_and_vassal_change = scope:belalpha38_ossiriand_fealty
+ }
+ trigger_event = belalpha38.31
+}

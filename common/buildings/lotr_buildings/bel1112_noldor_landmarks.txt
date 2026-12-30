@@ -1,0 +1,358 @@
+﻿bel1112_gondolin_colonie = {
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+ asset = {
+  type = pdxmesh
+  name = "gondolin_colonie_mesh"
+ }
+
+ construction_time = slow_construction_time
+ cost_gold = 350
+ can_construct_potential = { this = province:8406 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ next_building = bel1112_gondolin_palace
+ province_modifier = {
+  fort_level = 3
+  monthly_income = 1
+  defender_holding_advantage = 5
+ }
+ county_modifier = {
+  development_growth_factor = 0.15
+  monthly_county_control_growth_add = 0.10
+ }
+ character_modifier = {
+  monthly_prestige = 0.2
+  court_grandeur_baseline_add = 3
+ }
+ max_garrison = 600
+ flag = travel_point_of_interest_diplomatic
+}
+
+bel1112_gondolin_palace = {
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+ asset = {
+  type = pdxmesh
+  name = "gondolin_palais_mesh"
+ }
+
+ construction_time = very_slow_construction_time
+ cost_gold = 1450
+ can_construct_potential = { this = province:8406 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ next_building = bel1112_turgon_tower
+ province_modifier = {
+  fort_level = 8
+  monthly_income = 3
+  defender_holding_advantage = 12
+ }
+ county_modifier = {
+  development_growth_factor = 0.4
+  monthly_county_control_growth_add = 0.25
+  supply_limit_mult = 0.35
+ }
+ character_modifier = {
+  monthly_prestige = 0.8
+  court_grandeur_baseline_add = 10
+  diplomacy = 2
+  monthly_dynasty_prestige = 0.2
+ }
+ max_garrison = 1800
+ flag = travel_point_of_interest_diplomatic
+}
+
+bel1112_turgon_tower = {
+ type = special
+ type_icon = "icon_wonder_numenorean_tower.dds"
+ asset = {
+  type = pdxmesh
+  name = "gondolin_palais_tour_mesh"
+ }
+
+ construction_time = very_slow_construction_time
+ cost_gold = 1250
+ can_construct_potential = { this = province:8406 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ 
+ province_modifier = {
+  fort_level = 12
+  defender_holding_advantage = 22
+  monthly_income = 5
+  stationed_maa_toughness_mult = 0.3
+ }
+ county_modifier = {
+  development_growth_factor = 0.55
+  monthly_county_control_growth_add = 0.40
+  supply_limit_mult = 0.45
+ }
+ character_modifier = {
+  monthly_prestige = 1.25
+  court_grandeur_baseline_add = 14
+  diplomacy = 4
+  monthly_dynasty_prestige = 0.6
+  monthly_prestige_gain_mult = 0.10
+ }
+ max_garrison = 2600
+ flag = travel_point_of_interest_diplomatic
+}
+
+bel1112_orfalch_gates = {
+ type = special
+ type_icon = "icon_building_mountain_pass.dds"
+
+ construction_time = very_slow_construction_time
+ cost_gold = 1350
+ can_construct_potential = { this = province:8403 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } OR = { has_holding_type = kn_elven_halls_holding has_holding_type = elven_holding has_holding_type = castle_holding } }
+ 
+ province_modifier = {
+  fort_level = 12
+  defender_holding_advantage = 35
+  hostile_raid_time = 0.50
+  stationed_maa_toughness_mult = 0.35
+ }
+ county_modifier = { supply_limit_mult = 0.45 monthly_county_control_growth_add = 0.30 }
+ 
+ max_garrison = 3200
+ flag = travel_point_of_interest_martial
+}
+
+ng133_nargothrond_gate = {
+ type = special
+ type_icon = "icon_building_mountain_pass.dds"
+ construction_time = slow_construction_time
+ cost_gold = 850
+ can_construct_potential = { this = province:8659 }
+ can_construct = {
+  has_holding_type = elven_holding
+  scope:holder = { bel124_uses_elven_holdings = yes }
+ }
+ is_enabled = {
+  has_holding_type = elven_holding
+  scope:holder = { bel124_uses_elven_holdings = yes }
+ }
+ province_modifier = {
+  fort_level = 5
+  defender_holding_advantage = 20
+  hostile_raid_time = 0.25
+ }
+ max_garrison = 1100
+ flag = travel_point_of_interest_martial
+}
+
+bel1112_nargothrond_halls = {
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+
+ construction_time = very_slow_construction_time
+ cost_gold = 1500
+ can_construct_potential = { this = province:10513 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = kn_elven_halls_holding }
+ 
+ province_modifier = {
+  fort_level = 10
+  monthly_income = 5
+  defender_holding_advantage = 16
+ }
+ county_modifier = {
+  development_growth_factor = 0.35
+  build_gold_cost = -0.2
+  build_speed = -0.25
+ }
+ character_modifier = {
+  monthly_prestige = 0.5
+  monthly_crafting_lifestyle_xp_gain_mult = 0.4
+  court_grandeur_baseline_add = 8
+ }
+ max_garrison = 2000
+ flag = travel_point_of_interest_learning
+}
+
+bel1113_fountain = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_fontaine_mesh"
+ }
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+
+ construction_time = slow_construction_time
+ cost_gold = 650
+ can_construct_potential = { this = province:8407 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_diplomatic
+ county_modifier = { development_growth_factor = 0.35 monthly_county_control_growth_add = 0.20 }
+ character_modifier = { monthly_prestige = 0.45 court_grandeur_baseline_add = 3 diplomacy = 1 }
+ province_modifier = { monthly_income = 0.75 }
+}
+
+bel1113_hammer_forges = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_forge_mesh"
+ }
+ type = special
+ type_icon = "icon_building_blacksmiths.dds"
+
+ construction_time = slow_construction_time
+ cost_gold = 850
+ can_construct_potential = { this = province:9689 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_learning
+ province_modifier = { stationed_heavy_infantry_damage_mult = 0.40 stationed_heavy_infantry_toughness_mult = 0.30 }
+ county_modifier = { build_gold_cost = -0.20 build_speed = -0.15 }
+ character_modifier = { monthly_crafting_lifestyle_xp_gain_mult = 0.35 }
+}
+
+
+bel1113_snow_tower = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_neige_mesh"
+ }
+ type = special
+ type_icon = "icon_wonder_numenorean_tower.dds"
+
+ construction_time = slow_construction_time
+ cost_gold = 750
+ can_construct_potential = { this = province:9686 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_martial
+ province_modifier = { fort_level = 5 defender_holding_advantage = 18 }
+ county_modifier = { monthly_county_control_growth_add = 0.40 supply_limit_mult = 0.20 }
+ max_garrison = 900
+}
+
+bel1113_swallow_range = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_hirondelle_mesh"
+ }
+ type = special
+ type_icon = "icon_building_barracks.dds"
+ construction_time = slow_construction_time
+ cost_gold = 700
+ can_construct_potential = { this = province:9684 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_martial
+ province_modifier = { stationed_archers_damage_mult = 0.40 stationed_archers_toughness_mult = 0.25 stationed_archers_pursuit_mult = 0.25 }
+ county_modifier = { levy_size = 0.15 }
+}
+
+bel1113_great_market = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_marche_mesh"
+ }
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+ construction_time = slow_construction_time
+ cost_gold = 800
+ can_construct_potential = { this = province:9688 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_economic
+ province_modifier = { monthly_income = 2.5 }
+ county_modifier = { development_growth_factor = 0.30 build_gold_cost = -0.10 }
+ character_modifier = { stewardship = 2 monthly_prestige = 0.25 }
+}
+
+bel1113_folkwell_square = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_folkwell_mesh"
+ }
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+ construction_time = slow_construction_time
+ cost_gold = 650
+ can_construct_potential = { this = province:8405 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_diplomatic
+ province_modifier = { monthly_income = 0.75 }
+ county_modifier = { development_growth_factor = 0.30 monthly_county_control_growth_add = 0.25 }
+ character_modifier = { diplomacy = 2 monthly_prestige = 0.40 court_grandeur_baseline_add = 3 }
+}
+
+bel1113_north_gate = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_nord_mesh"
+ }
+ type = special
+ type_icon = "icon_building_mountain_pass.dds"
+ construction_time = slow_construction_time
+ cost_gold = 800
+ can_construct_potential = { this = province:8404 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_martial
+ province_modifier = { fort_level = 4 defender_holding_advantage = 20 hostile_raid_time = 0.25 }
+ county_modifier = { monthly_county_control_growth_add = 0.25 supply_limit_mult = 0.20 }
+ max_garrison = 1000
+}
+
+bel1113_main_gate = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_portail_mesh"
+ }
+ type = special
+ type_icon = "icon_building_mountain_pass.dds"
+ construction_time = slow_construction_time
+ cost_gold = 850
+ can_construct_potential = { this = province:9687 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_martial
+ province_modifier = { fort_level = 5 defender_holding_advantage = 22 hostile_raid_time = 0.30 }
+ county_modifier = { monthly_county_control_growth_add = 0.30 supply_limit_mult = 0.25 }
+ max_garrison = 1100
+}
+
+bel1113_mole_quarter = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_mole_mesh"
+ }
+ type = special
+ type_icon = "icon_building_blacksmiths.dds"
+ construction_time = standard_construction_time
+ cost_gold = 150
+ can_construct_potential = { this = province:9690 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_economic
+ province_modifier = { monthly_income = 0.30 }
+ county_modifier = { development_growth_factor = 0.08 }
+}
+
+bel1113_gar_anion = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_garanion_mesh"
+ }
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+ construction_time = slow_construction_time
+ cost_gold = 600
+ can_construct_potential = { this = province:9683 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_religious
+ province_modifier = { monthly_income = 0.25 }
+ county_modifier = { development_growth_factor = 0.15 county_opinion_add = 10 }
+ character_modifier = { monthly_piety = 0.60 learning = 1 monthly_prestige = 0.20 }
+}
+
+bel1113_wing_quarter = {
+ asset = {
+  type = pdxmesh
+  name = "gondolin_aile_mesh"
+ }
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+ construction_time = slow_construction_time
+ cost_gold = 400
+ can_construct_potential = { this = province:9685 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ flag = travel_point_of_interest_economic
+ province_modifier = { monthly_income = 1.25 }
+ county_modifier = { development_growth_factor = 0.15 build_gold_cost = -0.05 }
+ character_modifier = { stewardship = 1 monthly_prestige = 0.125 }
+}

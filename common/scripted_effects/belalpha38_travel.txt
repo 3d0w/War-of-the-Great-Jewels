@@ -1,0 +1,10 @@
+belalpha38_prepare_story_travel = {
+ if = { limit = { NOT = { has_character_flag = belalpha38_provision_watch } }
+  add_character_flag = belalpha38_provision_watch
+  trigger_event = { id = belalpha38.60 days = 1 }
+ }
+ add_character_flag = { flag = belalpha38_travel_start_grace days = 3 }
+ if = { limit = { has_character_flag = belalpha38_host_tracked } belalpha38_read_host = yes }
+ add_character_modifier = belalpha38_story_provisions
+ domicile ?= { change_provisions = max_provisions }
+}

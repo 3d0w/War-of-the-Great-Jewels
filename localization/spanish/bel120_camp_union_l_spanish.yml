@@ -1,0 +1,12 @@
+﻿l_spanish:
+ bel120_union_host: "La hueste unida de los Noldor"
+ bel120_union_t: "La hueste unida de los Noldor"
+ bel120_union_d: "Nuestros compañeros se han reunido bajo un mismo estandarte.\n\nMi hueste anterior: [ROOT.Char.MakeScope.Var('bel120_union_before').GetValue|0]\nGuerreros que se nos unen: [ROOT.Char.MakeScope.Var('bel120_union_incoming').GetValue|0]\nHueste reunida: [ROOT.Char.MakeScope.Var('bel120_union_total').GetValue|0]"
+ bel120_union_a: "Marcharemos juntos."
+ bel120_raid_warning_a: "¡A las armas!"
+ bel120_raid_falas_t: "La sombra de Angband — Eglarest"
+ bel120_raid_falas_d: "Morgoth ha regresado a Angband. Nuestros exploradores informan de una hueste de orcos que avanza hacia Eglarest. El Enemigo nos ha declarado la guerra. Debemos reunir a nuestros guerreros."
+ bel120_raid_doriath_t: "La sombra de Angband — Brethil"
+ bel120_raid_doriath_d: "Morgoth ha regresado a Angband. Nuestros exploradores informan de una hueste de orcos que avanza hacia Brethil. El Enemigo nos ha declarado la guerra. Debemos reunir a nuestros guerreros."
+ bel120_raid_ossiriand_t: "La sombra de Angband — Rathlóriel"
+ bel120_raid_ossiriand_d: "Morgoth ha regresado a Angband. Nuestros exploradores informan de una hueste de orcos que avanza hacia Rathlóriel. El Enemigo nos ha declarado la guerra. Debemos reunir a nuestros guerreros."

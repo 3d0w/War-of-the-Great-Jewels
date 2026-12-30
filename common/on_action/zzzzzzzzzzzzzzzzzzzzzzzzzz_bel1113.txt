@@ -1,0 +1,27 @@
+on_game_start_after_lobby = { on_actions = { bel113_release_pass_reset } }
+quarterly_playable_pulse = { on_actions = { bel113_release_pass_reset bel1113_elewen_save_fix bel_elewen_camp_repair } }
+
+# Strip the old prebuilt landmark once on saves from the preceding test build.
+bel113_release_pass_reset = {
+ # The Seven Gates are historical at the 116 start.
+ trigger = { NOR = { game_start_date = 5118.3.20 has_global_variable = bel113_release_pass_reset_done } }
+ effect = {
+  province:8403 = {
+   if = { limit = { has_building = bel1112_orfalch_gates } remove_building = bel1112_orfalch_gates }
+  }
+  set_global_variable = { name = bel113_release_pass_reset_done value = yes }
+ }
+}
+
+bel1113_elewen_save_fix = {
+ trigger = {
+  OR = { this = character:lineoffinwe5 this = character:lineoffinarfin1 }
+  character:elewen_himring ?= { is_alive = yes NOT = { has_sexuality = heterosexual } }
+ }
+ effect = { character:elewen_himring = { set_sexuality = heterosexual } }
+}
+
+bel_elewen_camp_repair = {
+ trigger = { this = character:lineoffinwe5 game_start_date = 4972.1.1 }
+ effect = { bel_elewen_join_fingolfin = yes }
+}

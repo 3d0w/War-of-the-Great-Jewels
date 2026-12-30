@@ -1,0 +1,105 @@
+﻿namespace = bel119
+
+bel119.10 = {
+ type = character_event theme = intrigue
+ title = bel119_talathrim_title desc = bel119_talathrim_desc
+ trigger = { has_title = title:c_mistrand culture = culture:talathrim is_independent_ruler = yes character:bel26_melkor = { is_alive = yes is_landed = yes } }
+ left_portrait = { character = root }
+ right_portrait = { character = character:bel26_melkor }
+ option = { name = bel119_talathrim_submit ai_chance = { base = 100 }
+  custom_tooltip = bel119_talathrim_submit_tt
+  hidden_effect = { bel119_talathrim_tribute = yes }
+ }
+ option = { name = bel119_talathrim_refuse trigger = { is_ai = no }
+  hidden_effect = { title:c_mistrand = { remove_variable = bel115_morgoth_tribute } }
+ }
+}
+bel119.11 = {
+ type = character_event theme = dread
+ title = bel119_talathrim_morgoth_title desc = bel119_talathrim_morgoth_desc
+ trigger = { is_ai = no }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:bel119_talathrim_leader }
+ option = { name = bel_awake.ack }
+}
+
+bel119.20 = {
+ type = character_event
+ theme = elven
+ title = bel_switch_noldor.title
+ desc = bel119_feanor_switch_desc
+ left_portrait = { character = root }
+ trigger = { is_ai = no this = character:lineoffinwe3 has_title = title:c_bel_barad_eithel bel119_feanor_son_available = yes }
+ option = { name = bel119_stay_feanor }
+ option = { name = bel_switch_noldor.lineoffeanor1 trigger = { character:lineoffeanor1 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor1 }
+ option = { name = bel_switch_noldor.lineoffeanor2 trigger = { character:lineoffeanor2 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor2 }
+ option = { name = bel_switch_noldor.lineoffeanor3 trigger = { character:lineoffeanor3 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor3 }
+ option = { name = bel_switch_noldor.lineoffeanor4 trigger = { character:lineoffeanor4 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor4 }
+ option = { name = bel_switch_noldor.lineoffeanor6 trigger = { character:lineoffeanor6 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor6 }
+ option = { name = bel_switch_noldor.lineoffeanor8 trigger = { character:lineoffeanor8 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor8 }
+ option = { name = bel_switch_noldor.lineoffeanor9 trigger = { character:lineoffeanor9 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor9 }
+}
+
+# Compatibility for an older campaign with the split already queued.
+bel119.50 = { type = character_event hidden = yes
+ immediate = { bel120_finish_legacy_lanthir_split = yes }
+}
+bel119.51 = {
+ type = character_event theme = elven title = bel119_lanthir_home_title desc = bel119_lanthir_home_desc
+ trigger = { has_variable = bel118_lanthir_departure bel119_lanthir_can_depart = yes }
+ left_portrait = { character = root }
+ override_background = { reference = wood_elves }
+ option = { name = bel119_lanthir_found_home ai_chance = { base = 100 }
+  if = { limit = { bel119_lanthir_can_depart = yes } bel120_found_caras_torn = yes }
+  else = { trigger_event = { id = bel118.11 days = 7 } }
+ }
+ option = { name = bel_palisor.stay trigger = { is_ai = no } remove_variable = bel118_lanthir_departure }
+}
+# Restoring a scripted portion of Tareg's host is no longer part of this story.
+bel119.52 = { type = character_event hidden = yes immediate = { } }
+
+bel119.30 = { type = character_event hidden = yes
+ trigger = { this = character:lineoffeanor1 is_alive = yes character:bel26_melkor ?= { is_alive = yes } }
+ immediate = {
+  if = { limit = { title:c_bel_0030.holder ?= { bel119_ulfang_head = yes } }
+   if = {
+    limit = { NOT = { has_global_variable = bel118_ulfang_revealed }
+     title:c_bel_0030.holder ?= {
+      OR = { faith = faith:dark_worship any_courtier = { has_character_flag = bel118_ulfang_oath faith = faith:dark_worship } }
+     }
+    }
+    bel118_ulfang_reveal = yes
+   }
+   every_character_war = { limit = { bel118_ulfang_war = yes } bel119_enforce_ulfang_war_side = yes }
+  }
+  trigger_event = { id = bel119.30 days = 7 }
+ }
+}
+
+bel119.40 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes is_landless_adventurer = yes has_variable = bel_palisor_camp
+  OR = { var:bel119_edain_lord ?= { is_alive = yes } wpc_pa_edain_patron_lost = yes }
+ }
+ immediate = {
+  if = { limit = { wpc_pa_edain_patron_lost = yes } wpc_pa_edain_direct_offer = yes }
+  else_if = { limit = { bel119_edain_can_visit = yes } trigger_event = bel118.20 }
+  else = { trigger_event = { id = bel119.40 days = 30 } }
+ }
+}
+bel119.43 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes is_landless_adventurer = yes has_variable = bel119_edain_destination NOT = { has_variable = bel119_edain_at_court } }
+ immediate = {
+  if = { limit = { OR = { is_travelling = yes exists = current_travel_plan has_variable = bel136_goal } } trigger_event = { id = bel119.43 days = 7 } }
+  else_if = {
+   limit = { bel136_at_destination = { DEST = var:bel119_edain_destination } }
+   bel119_edain_arrives = yes
+  }
+  else = {
+   remove_variable = bel119_edain_destination
+   var:bel_palisor_camp ?= { remove_variable = bel115_route }
+   trigger_event = { id = bel119.40 days = 15 }
+  }
+ }
+}

@@ -1,0 +1,33 @@
+bel119_designate_sauron = {
+ if = {
+  limit = { this = character:bel26_melkor has_title = title:k_bel_angband character:lineofsauron = { is_alive = yes } }
+  set_designated_heir_unsafe = character:lineofsauron
+ }
+}
+bel119_korlan_republic = {
+ title:c_korlan.title_province = { set_holding_type = city_holding }
+ change_government = republic_government
+}
+bel119_talathrim_tribute = {
+ if = {
+  limit = { has_title = title:c_mistrand culture = culture:talathrim is_independent_ruler = yes character:bel26_melkor = { is_alive = yes is_landed = yes } }
+  if = { limit = { is_tributary = yes NOT = { is_tributary_of = character:bel26_melkor } } end_tributary = yes }
+  if = { limit = { NOT = { is_tributary_of = character:bel26_melkor } }
+   start_tributary = { contract_group = tributary_subjugated suzerain = character:bel26_melkor }
+  }
+  if = { limit = { is_tributary_of = character:bel26_melkor }
+   title:c_mistrand = { set_variable = bel115_morgoth_tribute }
+   save_scope_as = bel119_talathrim_leader
+   character:bel26_melkor = { trigger_event = bel119.11 }
+  }
+ }
+}
+bel119_offer_feanor_switch = {
+ if = { limit = { this = character:lineoffinwe3 is_alive = yes is_ai = no has_title = title:c_bel_barad_eithel
+   NOT = { has_character_flag = bel_switch_noldor_offered }
+   bel119_feanor_son_available = yes
+  }
+  add_character_flag = bel_switch_noldor_offered
+  trigger_event = bel119.20
+ }
+}

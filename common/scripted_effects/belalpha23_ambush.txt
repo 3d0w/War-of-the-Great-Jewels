@@ -1,0 +1,42 @@
+belalpha23_begin_ambush = {
+ if = { limit = { character:bel26_melkor = { has_character_flag = belalpha30_send_raiders } NOT = { has_character_flag = belalpha27_orcs_deployed } }
+  trigger_event = { id = belalpha27.1 days = 1 }
+ }
+}
+belalpha43_clear_raiders = {
+ character:bel26_melkor = {
+  every_maa_regiment = { limit = { is_maa_type = belalpha23_ambush_rabble } destroy_maa_regiment = yes }
+  every_army = { every_army_maa_regiment = { limit = { is_maa_type = belalpha23_ambush_rabble } destroy_maa_regiment = yes } }
+ }
+}
+belalpha23_clear_ambush = {
+ belalpha43_clear_raiders = yes
+ character:lineoffinwe3 = {
+  remove_character_flag = belalpha23_ambush_pending
+  remove_character_flag = belalpha43_ambush_grace
+ }
+}
+belalpha43_feanor_wins_ambush = {
+ if = { limit = { belalpha43_feanor_ambush_active = yes }
+  add_character_flag = belalpha23_ambush_won
+  every_character_war = { limit = { belalpha43_feanor_ambush_war = yes } end_war = defender }
+ }
+}
+belalpha23_ambush_battle_won = {
+ if = { limit = {
+  side_primary_participant = character:lineoffinwe3
+  enemy_side.side_primary_participant = character:bel26_melkor
+  character:lineoffinwe3 = { has_character_flag = belalpha23_ambush_pending }
+ }
+  character:lineoffinwe3 = { belalpha43_feanor_wins_ambush = yes }
+ }
+ else_if = { limit = {
+  side_primary_participant = character:bel26_melkor
+  enemy_side.side_primary_participant = character:lineoffinwe3
+  character:lineoffinwe3 = { is_ai = yes has_character_flag = belalpha23_ambush_pending }
+ }
+  character:lineoffinwe3 = {
+   every_character_war = { limit = { belalpha43_feanor_ambush_war = yes } end_war = attacker }
+  }
+ }
+}

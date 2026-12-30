@@ -1,0 +1,31 @@
+﻿bel10_angband_west = {
+	county = c_bel_0464
+	barony = b_bel_0139
+	character_modifier = {
+		naval_movement_speed_mult = 0.25
+		embarkation_cost_mult = -0.25
+	}
+}
+bel10_angband_central = {
+	county = c_bel_0471
+	barony = b_bel_0150
+	character_modifier = {
+		monthly_piety_gain_mult = 0.05
+	}
+}
+bel10_angband_east = {
+	county = c_bel_0479
+	barony = b_bel_0164
+	character_modifier = {
+		development_growth_factor = 0.2
+		stewardship_per_piety_level = 1
+	}
+}
+bel10_angband_throne = {
+	county = c_bel_0470
+	barony = b_bel_0148
+	character_modifier = {
+		monthly_prestige = 0.2
+		martial_per_prestige_level = 1
+	}
+}

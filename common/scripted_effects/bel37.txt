@@ -1,0 +1,7 @@
+﻿bel37_deliver_to_manwe = {
+ if = { limit = { character:lineofmanwe ?= { is_alive = yes } NOT = { imprisoner ?= character:lineofmanwe } }
+  save_scope_as = bel37_prisoner
+  if = { limit = { is_imprisoned = yes } release_from_prison = yes }
+  character:lineofmanwe = { imprison = { target = scope:bel37_prisoner type = dungeon } }
+ }
+}

@@ -1,0 +1,60 @@
+belalpha3_girdle_active = {
+ game_start_date = 5118.3.20
+ NOT = { has_global_variable = bel133_girdle_lifted }
+ character:lineofelwe1 ?= { is_alive = yes }
+ character:lineofmelian ?= {
+  is_alive = yes
+  NOT = { has_trait = sailed_west }
+ }
+ exists = title:e_bel_doriath.holder
+}
+
+belalpha3_inside_girdle = {
+ location ?= { geographical_region = belalpha3_girdle_region }
+}
+
+belalpha3_girdle_contact_allowed = {
+ bel160_contact_allowed = { ACTOR = $ACTOR$ TARGET = $TARGET$ }
+ bel123_116_gondolin_contact_allowed = { ACTOR = $ACTOR$ TARGET = $TARGET$ }
+ bel159_wards_contact_allowed = { ACTOR = $ACTOR$ TARGET = $TARGET$ }
+ trigger_if = {
+  limit = { belalpha3_girdle_active = yes exists = $ACTOR$ exists = $TARGET$ }
+  custom_tooltip = {
+   text = belalpha3_girdle_contact_tt
+   OR = {
+    NOT = { $TARGET$ = { belalpha3_inside_girdle = yes } }
+    $ACTOR$ = { belalpha3_inside_girdle = yes }
+   }
+  }
+ }
+}
+
+belalpha3_girdle_target_title = {
+ OR = {
+  AND = { tier = tier_county title_province = { geographical_region = belalpha3_girdle_region } }
+  any_de_jure_county = { title_province = { geographical_region = belalpha3_girdle_region } }
+ }
+}
+
+belalpha3_girdle_war_allowed = {
+ bel160_contact_allowed = { ACTOR = scope:attacker TARGET = scope:defender }
+ bel123_116_gondolin_war_allowed = yes
+ bel159_wards_war_allowed = yes
+ trigger_if = {
+  limit = { belalpha3_girdle_active = yes exists = scope:attacker exists = scope:defender }
+  custom_tooltip = {
+   text = belalpha3_girdle_contact_tt
+   OR = {
+    scope:attacker = { belalpha3_inside_girdle = yes }
+    AND = {
+     exists = scope:target
+     NOT = { scope:target = { belalpha3_girdle_target_title = yes } }
+    }
+    AND = {
+     NOT = { exists = scope:target }
+     NOT = { scope:defender = { belalpha3_inside_girdle = yes } }
+    }
+   }
+  }
+ }
+}

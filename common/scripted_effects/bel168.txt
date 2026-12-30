@@ -1,0 +1,161 @@
+﻿# Snapshot the old ruler, successor and household before any change of allegiance.
+# Never infer the successor from the titles *after* partition.
+bel168_capture_household = {
+ add_character_flag = bel168_household_recorded
+ save_scope_as = bel168_lord
+ clear_saved_scope = bel168_heir
+ clear_variable_list = bel126_old_court
+ remove_variable = bel126_heir_at_capture
+ every_ally = { add_to_list = bel168_allies }
+ if = {
+  limit = { this = character:lineoffinwe5 character:lineoffingolfin1 ?= { is_alive = yes } }
+  character:lineoffingolfin1 = { save_scope_as = bel168_heir }
+ }
+ else_if = {
+  limit = { exists = primary_heir primary_heir = { is_alive = yes NOT = { this = scope:bel168_lord } } }
+  primary_heir = { save_scope_as = bel168_heir }
+ }
+ if = { limit = { exists = scope:bel168_heir }
+  set_variable = { name = bel126_heir_at_capture value = scope:bel168_heir }
+ }
+ # With no heir we still need the old courtiers, otherwise they stay with the defector.
+ every_courtier = {
+  limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+  add_character_flag = bel126_pre_corruption_courtier
+  save_scope_as = bel126_original_follower
+  scope:bel168_lord = { add_to_variable_list = { name = bel126_old_court target = scope:bel126_original_follower } }
+ }
+}
+
+# Character scope = former employer. Only the pre-partition list can move.
+bel126_place_old_court = {
+ save_scope_as = bel126_previous_lord
+ clear_saved_scope = bel126_court_heir
+ if = { limit = { exists = var:bel126_heir_at_capture var:bel126_heir_at_capture = { is_alive = yes } }
+  var:bel126_heir_at_capture = { save_scope_as = bel126_court_heir }
+ }
+ if = { limit = { has_variable_list = bel126_old_court }
+  every_in_list = {
+   variable = bel126_old_court
+   limit = {
+    is_alive = yes is_ruler = no is_imprisoned = no
+    # After the first distribution, only recover a courtier returned by a title reset
+    # or still waiting in the pool. Do not recall new hires of unrelated rulers.
+    OR = {
+     scope:bel126_previous_lord = { has_character_flag = bel168_household_recorded }
+     is_courtier_of = scope:bel126_previous_lord
+     is_pool_character = yes
+    }
+   }
+   save_scope_as = bel126_old_follower
+   if = {
+    limit = { exists = scope:bel126_court_heir NOT = { this = scope:bel126_court_heir } }
+    if = { limit = { scope:bel126_court_heir = { is_ruler = yes } }
+     if = { limit = { NOT = { is_courtier_of = scope:bel126_court_heir } }
+      set_employer = scope:bel126_court_heir
+      if = { limit = { NOT = { is_courtier_of = scope:bel126_court_heir } }
+       scope:bel126_court_heir = { add_courtier = scope:bel126_old_follower }
+      }
+     }
+    }
+    else = {
+     # An unlanded heir cannot host a court yet. Detach followers immediately.
+     if = { limit = { is_pool_character = no } move_to_pool = yes }
+     scope:bel126_court_heir = {
+      if = { limit = { NOT = { is_target_in_variable_list = { name = bel168_future_court target = scope:bel126_old_follower } } }
+       add_to_variable_list = { name = bel168_future_court target = scope:bel126_old_follower }
+      }
+     }
+    }
+   }
+   else_if = {
+    # Never make the heir their own courtier. Free an unlanded heir from the defector too.
+    limit = { is_pool_character = no OR = { NOT = { exists = scope:bel126_court_heir } is_courtier_of = scope:bel126_previous_lord } }
+    move_to_pool = yes
+   }
+  }
+ }
+}
+bel168_transfer_household = {
+ every_in_list = { list = bel168_allies limit = { is_allied_to = scope:bel168_lord } break_alliance = scope:bel168_lord }
+ bel126_place_old_court = yes
+ # The mod restores personal holdings on days one and four. Recheck after each pass.
+ if = { limit = { has_variable_list = bel126_old_court }
+  trigger_event = { id = bel168.2 days = 2 }
+  trigger_event = { id = bel168.3 days = 5 }
+ }
+ else = { remove_variable = bel126_heir_at_capture }
+ remove_character_flag = bel168_household_recorded
+ add_character_flag = bel168_household_transferred
+}
+bel126_receive_future_court = {
+ if = { limit = { is_ruler = yes has_variable_list = bel168_future_court }
+  save_scope_as = bel126_new_employer
+  every_in_list = {
+   variable = bel168_future_court
+   limit = { is_alive = yes is_ruler = no is_imprisoned = no NOT = { this = scope:bel126_new_employer } }
+   if = { limit = { NOT = { is_courtier_of = scope:bel126_new_employer } }
+    set_employer = scope:bel126_new_employer
+   }
+  }
+  clear_variable_list = bel168_future_court
+ }
+}
+bel168_domain = {
+ if = { limit = { is_landed = yes culture = culture:bel138_fallen_eldar }
+  save_scope_as = bel168_owner
+  if = { limit = { bel138_has_county_trigger = yes NOT = { has_government = feudal_government } }
+   change_government = feudal_government
+  }
+  every_held_county = {
+   if = { limit = { has_county_modifier = elves_are_leaving_modifier } remove_county_modifier = elves_are_leaving_modifier }
+   title_province = {
+    # Corrupted holders keep the county, with an orc-compatible delving instead of an Elven refuge.
+    if = { limit = { terrain = halls has_holding_type = kn_elven_halls_holding } set_holding_type = dwarven_holding }
+    else_if = { limit = { has_holding_type = elven_holding } set_holding_type = castle_holding }
+   }
+   if = { limit = { NOT = { culture = culture:angband_orcs } } set_county_culture = culture:angband_orcs }
+   if = { limit = { exists = character:bel26_melkor.faith NOT = { faith = character:bel26_melkor.faith } }
+    set_county_faith = character:bel26_melkor.faith
+   }
+  }
+  every_held_title = { limit = { tier = tier_barony title_province = { has_holding_type = elven_holding } }
+   title_province = { set_holding_type = castle_holding }
+  }
+ }
+}
+# Native ethnicity change regenerates the portrait and name, in addition to culture.
+bel125_fix_orc_recruit = {
+ full_character_ethnicity_change = { CULTURE = culture:angband_orcs }
+ # Keep a direct correction for courts produced outside the normal template pipeline.
+ if = {
+  limit = { NOT = { culture = culture:angband_orcs } }
+  set_culture = culture:angband_orcs
+  set_ethnicity = utumno_orc_ethnicity
+ }
+ if = { limit = { age >= old_age } set_age = { young_age middle_age } }
+ if = { limit = { has_character_modifier = evil_racial_hatred } remove_character_modifier = evil_racial_hatred }
+ if = { limit = { NOT = { has_character_modifier = good_racial_hatred } } add_character_modifier = good_racial_hatred }
+ if = { limit = { employer.culture ?= culture:bel138_fallen_eldar } set_character_faith = employer.faith }
+ else_if = { limit = { faith_is_evil = no } set_character_faith = faith:dark_worship }
+}
+bel168_restore_culture = {
+ if = { limit = { bel125_unlisted_fallen_recruit = yes } bel125_fix_orc_recruit = yes }
+ else_if = { limit = { mother.culture ?= { NOT = { this = culture:bel138_fallen_eldar } } } set_culture = mother.culture }
+ else_if = { limit = { father.culture ?= { NOT = { this = culture:bel138_fallen_eldar } } } set_culture = father.culture }
+ else_if = { limit = { exists = mother.var:bel138_original_culture } set_culture = mother.var:bel138_original_culture }
+ else_if = { limit = { exists = father.var:bel138_original_culture } set_culture = father.var:bel138_original_culture }
+ else_if = { limit = { has_variable = bel138_original_culture } set_culture = var:bel138_original_culture }
+ # Preserve the old fallback for actual families and protected characters.
+ else = { set_culture = culture:sindar }
+}
+bel168_acceptance = {
+ every_culture_global = {
+  limit = {
+   OR = { is_orc_culture = yes this = culture:valar_fallen this = culture:maiar_fallen }
+   cultural_acceptance = { target = culture:bel138_fallen_eldar value < 80 }
+  }
+  change_cultural_acceptance = { target = culture:bel138_fallen_eldar value = -100 }
+  change_cultural_acceptance = { target = culture:bel138_fallen_eldar value = 80 }
+ }
+}

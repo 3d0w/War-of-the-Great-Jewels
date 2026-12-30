@@ -1,0 +1,255 @@
+﻿namespace = wotgj_fin
+# One local watch per active journey. Leave player decisions entirely alone.
+wotgj_fin.1 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  wotgj_fin_pending = yes has_character_flag = wotgj_fin_envoy_watch
+  NOT = { has_character_flag = belalpha29_parley_decided }
+ }
+ immediate = {
+  if = {
+   limit = { OR = {
+    NOT = { character:bel26_melkor ?= { is_alive = yes } }
+    NOT = { character:lineofsauron ?= { is_alive = yes is_imprisoned = no } }
+   } }
+   wotgj_fin_no_parley = yes
+  }
+  else_if = {
+   limit = { character:lineofsauron = { OR = { is_travelling = yes exists = current_travel_plan is_in_army = yes } } }
+   trigger_event = { id = wotgj_fin.1 days = 30 }
+  }
+  else_if = {
+   limit = { OR = {
+    character:lineofsauron.location ?= domicile.domicile_location
+    AND = { has_character_flag = wotgj_fin_shore NOT = { exists = domicile } character:lineofsauron.location ?= province:8207 }
+   } }
+   character:lineofsauron = { trigger_event = belalpha29.11 }
+  }
+  else_if = {
+   limit = { NOT = { has_character_flag = wotgj_fin_envoy_retry } }
+   add_character_flag = wotgj_fin_envoy_retry
+   bel47_inherit_exile_camp = yes
+   character:lineofsauron = { trigger_event = belalpha29.13 }
+   trigger_event = { id = wotgj_fin.1 days = 30 }
+  }
+  else = {
+   character:lineofsauron = { set_knight_status = allow }
+   wotgj_fin_no_parley = yes
+  }
+ }
+}
+# One watcher per accepted journey. Check the moving party before the
+# travel plan disappears. An interruption can only retry the same parley.
+wotgj_fin.2 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  wotgj_fin_on_mission = yes
+  NOT = { has_character_flag = wotgj_fin_reached_serech }
+ }
+ immediate = {
+  if = {
+   limit = { NOT = { character:bel26_melkor ?= { is_alive = yes } } }
+   wotgj_fin_no_parley = yes
+  }
+  else_if = { limit = { wotgj_fin_at_serech = yes } wotgj_fin_record_arrival = yes }
+  else_if = {
+   limit = { OR = { is_travelling = yes exists = current_travel_plan } }
+   if = {
+    limit = { current_travel_plan.final_destination_province ?= province:8228 NOT = { has_character_flag = wotgj_fin_serech_route } }
+    add_character_flag = wotgj_fin_serech_route
+   }
+   trigger_event = { id = wotgj_fin.2 days = 3 }
+  }
+  else_if = {
+   limit = { is_ai = yes is_imprisoned = no }
+   remove_character_flag = wotgj_fin_serech_route
+   wotgj_fin_serech_travel = yes
+   if = { limit = { exists = current_travel_plan } trigger_event = { id = wotgj_fin.2 days = 3 } }
+   else = { trigger_event = { id = wotgj_fin.2 days = 30 } }
+  }
+ }
+}
+wotgj_fin.3 = {
+ type = character_event
+ hidden = yes
+ trigger = { this = character:lineoffeanor1 has_character_flag = wotgj_fin_taken_at_serech }
+ immediate = { wotgj_fin_rendezvous = yes }
+}
+
+# Verify the gaoler after CK3 has committed the prison transfer. Do not
+# announce a failed arrest, release a third party's captive or replay the scene.
+wotgj_fin.4 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  wotgj_fin_on_mission = yes
+  has_character_flag = wotgj_fin_ambush_shown
+  has_character_flag = wotgj_fin_reached_serech
+  NOT = { has_character_flag = wotgj_fin_taken_at_serech }
+ }
+ immediate = {
+  if = {
+   limit = { is_imprisoned_by = character:bel26_melkor }
+   add_character_flag = belalpha29_serech_ambush
+   add_character_flag = wotgj_fin_taken_at_serech
+   character:lineoffinwe8 ?= {
+    if = { limit = { is_alive = yes is_ai = no } trigger_event = wotgj_fin.10 }
+   }
+   character:bel26_melkor = { trigger_event = { id = belalpha31.17 days = 1 } }
+   character:lineofsauron ?= {
+    if = { limit = { is_alive = yes is_imprisoned = no }
+     trigger_event = { id = belalpha29.19 days = 1 }
+    }
+   }
+   wotgj_fin_rendezvous = yes
+  }
+  else_if = {
+   limit = {
+    is_imprisoned = no
+    character:bel26_melkor ?= { is_alive = yes }
+    NOT = { has_character_flag = wotgj_fin_arrest_last_try }
+   }
+   if = { limit = { has_character_flag = wotgj_fin_arrest_retried }
+    add_character_flag = wotgj_fin_arrest_last_try
+    trigger_event = { id = wotgj_fin.9 days = 7 }
+   }
+   else = {
+    add_character_flag = wotgj_fin_arrest_retried
+    wotgj_fin_imprison = yes
+   }
+  }
+  else = { add_character_flag = wotgj_fin_arrest_blocked }
+ }
+}
+
+wotgj_fin.5 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  this = character:lineoffeanor1 is_alive = yes
+  has_character_flag = wotgj_fin_handover
+  has_character_flag = belalpha33_rescued
+  NOT = { has_character_flag = wotgj_fin_reconciled }
+ }
+ immediate = {
+  if = {
+   limit = {
+    character:lineoffinwe5 ?= { is_alive = yes has_title = title:e_noldor }
+    has_title = title:k_belalpha33_feanorians
+   }
+   wotgj_fin_acknowledge_crowns = yes
+  }
+  else_if = {
+   limit = {
+    NOT = { has_character_flag = wotgj_fin_crown_retry }
+    character:lineoffinwe5 ?= { is_alive = yes is_ruler = yes }
+    title:e_noldor = { OR = { NOT = { exists = holder } holder ?= character:lineoffinwe5 holder ?= character:lineoffeanor1 } }
+    title:k_belalpha33_feanorians = { OR = { NOT = { exists = holder } holder ?= character:lineoffeanor1 } }
+   }
+   add_character_flag = wotgj_fin_crown_retry
+   if = {
+    limit = { NOT = { exists = title:k_belalpha33_feanorians.holder } }
+    bel23_grant = { TITLE = k_belalpha33_feanorians WHO = character:lineoffeanor1 }
+   }
+   if = {
+    limit = { NOT = { character:lineoffinwe5 = { has_title = title:e_noldor } } }
+    bel23_grant = { TITLE = e_noldor WHO = character:lineoffinwe5 }
+   }
+   trigger_event = { id = wotgj_fin.5 days = 1 }
+  }
+ }
+}
+
+wotgj_fin.6 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  this = character:lineoffeanor1 is_alive = yes
+  has_character_flag = wotgj_fin_distribution
+  NOT = { has_character_flag = wotgj_fin_duchies_given }
+ }
+ immediate = {
+  if = { limit = { wotgj_fin_holds_march = yes } wotgj_fin_give_duchies = yes }
+  else_if = {
+   limit = {
+    OR = {
+     is_travelling = yes exists = current_travel_plan
+     any_army = { is_army_in_combat = yes }
+    }
+   }
+   trigger_event = { id = wotgj_fin.6 days = 5 }
+  }
+  else_if = { limit = { wotgj_fin_march_available = yes } wotgj_fin_grant_march = yes }
+  else = { wotgj_fin_finish = yes }
+ }
+}
+
+wotgj_fin.7 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  this = character:lineoffeanor1 is_alive = yes
+  has_character_flag = wotgj_fin_distribution
+  NOT = { has_character_flag = wotgj_fin_duchies_given }
+ }
+ immediate = {
+  if = {
+   limit = { has_title = title:c_himring has_title = title:d_bel_himring }
+   wotgj_va_secure_feanorian_rank = yes
+   if = { limit = { wotgj_fin_holds_march = yes } wotgj_fin_give_duchies = yes }
+   else = { wotgj_fin_finish = yes }
+  }
+  else_if = {
+   limit = { NOT = { has_character_flag = wotgj_fin_grant_retry } wotgj_fin_march_available = yes }
+   add_character_flag = wotgj_fin_grant_retry
+   trigger_event = { id = wotgj_fin.6 days = 2 }
+  }
+  else = { wotgj_fin_finish = yes }
+ }
+}
+
+# Pending callbacks from the former distribution also use the verified grants.
+wotgj_fin.8 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffeanor1 is_alive = yes has_character_flag = wotgj_fin_distribution }
+ immediate = {
+  if = { limit = { wotgj_fin_holds_march = yes } wotgj_himring_dispatch = yes }
+  else = { wotgj_fin_finish = yes }
+ }
+}
+
+wotgj_fin.10 = {
+ type = character_event
+ theme = elven
+ title = wotgj_fin.10.t
+ desc = wotgj_fin.10.desc
+ left_portrait = { character = character:lineoffeanor1 }
+ right_portrait = { character = character:bel26_melkor }
+ trigger = { this = character:lineoffinwe8 is_alive = yes is_ai = no }
+ option = { name = wotgj_fin.10.a }
+}
+
+wotgj_fin.11 = {
+ type = character_event
+ theme = elven
+ title = wotgj_fin.11.t
+ desc = wotgj_fin.11.desc
+ left_portrait = { character = character:lineoffeanor1 }
+ right_portrait = { character = character:lineoffinwe5 }
+ trigger = { this = character:lineoffinwe8 is_alive = yes is_ai = no }
+ option = { name = wotgj_fin.11.a }
+}
+
+wotgj_fin.9 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  wotgj_fin_on_mission = yes
+  has_character_flag = wotgj_fin_arrest_last_try
+  has_character_flag = wotgj_fin_reached_serech
+  has_character_flag = wotgj_fin_ambush_shown
+ }
+ immediate = { wotgj_fin_imprison = yes }
+}

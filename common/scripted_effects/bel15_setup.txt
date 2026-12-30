@@ -1,0 +1,52 @@
+﻿bel15_apply_thangorodrim = {
+ title:d_bel_angband = {
+  every_de_jure_county = {
+   every_county_province = {
+    if = {
+     limit = { NOT = { has_province_modifier = bel15_thangorodrim_defences } }
+     add_province_modifier = bel15_thangorodrim_defences
+    }
+   }
+  }
+ }
+ title:d_bel_thangorodrim_annun = {
+  every_de_jure_county = {
+   every_county_province = {
+    if = {
+     limit = { NOT = { has_province_modifier = bel15_thangorodrim_defences } }
+     add_province_modifier = bel15_thangorodrim_defences
+    }
+   }
+  }
+ }
+ title:d_bel_thangorodrim = {
+  every_de_jure_county = {
+   every_county_province = {
+    if = {
+     limit = { NOT = { has_province_modifier = bel15_thangorodrim_defences } }
+     add_province_modifier = bel15_thangorodrim_defences
+    }
+   }
+  }
+ }
+ title:d_bel_thangorodrim_rhun = {
+  every_de_jure_county = {
+   every_county_province = {
+    if = {
+     limit = { NOT = { has_province_modifier = bel15_thangorodrim_defences } }
+     add_province_modifier = bel15_thangorodrim_defences
+    }
+   }
+  }
+ }
+ title:d_bel_gate_angband = {
+  every_de_jure_county = {
+   every_county_province = {
+    if = {
+     limit = { NOT = { has_province_modifier = bel15_thangorodrim_defences } }
+     add_province_modifier = bel15_thangorodrim_defences
+    }
+   }
+  }
+ }
+}

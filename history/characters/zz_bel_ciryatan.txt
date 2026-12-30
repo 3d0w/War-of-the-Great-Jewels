@@ -1,0 +1,44 @@
+# Ciryatan, d'après le personnage du sous-mod Elewen (identifiants propres à War of the Great Jewels)
+bel_ciryatan = {
+	name = bel_ciryatan_name
+	dynasty = dynasty_bel_ciryatan
+	culture = teleri
+	religion = faith_eldar
+	dna = bel_ciryatan_dna
+	trait = calm
+	trait = honest
+	trait = loyal
+	trait = diligent
+	trait = education_martial_3
+	trait = lifestyle_mariner
+	trait = lifestyle_traveler
+	trait = lifestyle_hunter
+	trait = twotreeslight
+	diplomacy = 12
+	martial = 16
+	stewardship = 13
+	intrigue = 6
+	learning = 12
+	prowess = 16
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_hair = male_hair_mena_02
+			custom_beards = male_empty
+		}
+	}
+	# 350 ans de moins qu'Olwë (né en 1095.1.1)
+	1445.1.1 = {
+		birth = yes
+		effect = { add_character_flag = do_not_generate_starting_family }
+	}
+	1445.1.2 = {
+		learn_language = language_quenya
+		learn_language = language_sindarin
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+}

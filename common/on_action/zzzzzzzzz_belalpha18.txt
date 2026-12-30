@@ -1,0 +1,15 @@
+on_character_culture_change = { on_actions = { belalpha18_culture_guard } }
+on_join_court = { on_actions = { belalpha18_join_guard } }
+on_birth_mother = { on_actions = { belalpha18_birth_guard } }
+yearly_global_pulse = { on_actions = { belalpha18_yearly_guard } }
+on_game_start_after_lobby = { on_actions = { belalpha18_after_lobby } }
+belalpha18_culture_guard = { trigger = { bel1497_early_start_trigger = yes } effect = { belalpha18_unique_vala_character = yes } }
+belalpha18_join_guard = { trigger = { bel1497_early_start_trigger = yes } effect = { belalpha18_unique_vala_character = yes belalpha18_exile_court_guard = yes } }
+belalpha18_birth_guard = { trigger = { bel1497_early_start_trigger = yes } effect = { scope:child = { belalpha18_unique_vala_character = yes } } }
+belalpha18_yearly_guard = { trigger = { bel1497_early_start_trigger = yes } effect = { belalpha18_unique_vala_global = yes } }
+belalpha18_after_lobby = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = {
+  belalpha18_unique_vala_global = yes
+ }
+}

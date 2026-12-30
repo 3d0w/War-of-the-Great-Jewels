@@ -1,0 +1,196 @@
+﻿namespace = bel42
+bel42.1 = {
+ type = character_event
+ trigger = { bel_harvest_olwe_story_enabled = yes is_ai = no NOT = { has_character_flag = bel42_answered } }
+ theme = elven title = bel42.harbour desc = bel42.request
+ left_portrait = root right_portrait = character:lineoffinwe3
+ option = { name = bel42.give
+  add_character_flag = bel42_answered
+  bel42_olwe_camp = yes
+  character:lineoffinwe3 = {
+   bel41_witness = { EVENT = bel41.7 }
+   bel34_company = { DO = "bel121_sea = { DEST = province:8173 }" }
+   # Olwe decides whether the expedition settles at Balar.
+  }
+  bel121_sea = { DEST = province:8173 }
+  trigger_event = { id = bel121_exodus.18 days = 2 }
+ }
+ option = { name = bel42.refuse
+  add_character_flag = bel42_answered
+  set_global_variable = bel42_refused
+  remove_global_variable = bel40_canon
+  character:lineoffinwe3 = {
+   if = { limit = { has_global_variable = bel34_united } bel41_witness = { EVENT = bel41.3 } }
+   bel41_begin_massacre = yes
+  }
+ }
+
+}
+bel42.2 = {
+ type = character_event
+ theme = elven title = bel42.balar desc = { first_valid = { triggered_desc = { trigger = { has_global_variable = bel42_refused } desc = bel42.balar_loss } desc = bel42.balar_peace } }
+ left_portrait = root right_portrait = character:bel_ciryatan
+ option = { name = bel42.found
+  set_global_variable = bel_aman_arc_ended
+  belalpha36_announce_return = yes
+  show_as_tooltip = { get_title = title:d_bel_balar }
+  bel42_balar = yes
+  set_global_variable = bel43_olwe_settled
+  remove_global_variable = bel43_balar_pending
+  if = { limit = { NOT = { has_global_variable = bel42_refused } }
+   character:lineoffinwe3 = { bel43_settle_company = yes }
+  }
+ }
+ option = { name = bel42.camp
+  set_global_variable = bel_aman_arc_ended
+  belalpha36_announce_return = yes
+  remove_global_variable = bel43_balar_pending
+  if = { limit = { NOT = { has_global_variable = bel42_refused } }
+   add_character_flag = bel121_group_member
+   character:lineoffinwe3 = { bel121_mark_united = yes }
+   bel121_choose_adventure = yes
+  }
+ }
+
+}
+bel42.3 = {
+ type = character_event
+ theme = elven title = bel42.daughter desc = bel42.reckoning
+ left_portrait = root right_portrait = character:bel_ciryatan
+ option = { name = bel42.avenge
+  set_global_variable = bel43_balar_pending
+  remove_global_variable = bel42_family_pending
+  bel42_olwe_camp = yes
+  bel121_sea = { DEST = province:9071 }
+  trigger_event = { id = bel121_exodus.18 days = 2 }
+ }
+ option = { name = bel42.letgo
+  remove_global_variable = bel42_family_pending
+  bel163_last_audience = yes
+ }
+
+}
+bel42.4 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_global_variable = bel42_sailing_ice }
+ immediate = {
+  if = { limit = { exists = current_travel_plan } trigger_event = { id = bel42.4 days = 3 } }
+  else = {
+   bel36_disembark = { DEST = province:1086 }
+   set_global_variable = bel42_waiting remove_global_variable = bel42_sailing_ice
+   trigger_event = bel42.5
+  }
+ }
+}
+bel42.5 = {
+ type = character_event
+ theme = elven title = bel42.ice desc = bel42.wait
+ left_portrait = root right_portrait = character:bel_ciryatan
+ option = { name = bel42.watch
+  trigger_event = { id = bel42.14 days = 7 }
+ }
+
+}
+bel42.6 = {
+ type = character_event
+ theme = elven title = bel42.meeting desc = bel42.confront
+ left_portrait = root right_portrait = character:lineoffinwe5
+ option = { name = bel42.pact
+  add_character_flag = bel44_ice_pact
+  bel42_ally = { WHO = character:lineoffinwe5 }
+  bel121_ice_route = yes
+  character:lineoffinwe5 = { belalpha31_fingolfin_travel = yes }
+ }
+
+}
+bel42.7 = {
+ type = character_event
+ theme = elven title = belalpha36.2.t desc = bel42.battle
+ left_portrait = root right_portrait = character:lineoffinwe5
+ option = { name = bel42.fight
+  
+ }
+
+}
+bel42.8 = {
+ type = character_event
+ theme = elven title = bel42.break desc = bel42.fury
+ left_portrait = root right_portrait = character:lineoffinwe5
+ option = { name = bel42.leave
+  bel42_depart_doriath = yes
+ }
+
+}
+bel42.9 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel42.9 days = 2 } }
+  else_if = { limit = { character:lineofelwe1 ?= { is_alive = yes } }
+   bel36_disembark = { DEST = var:bel42_destination }
+   if = { limit = { NOT = { has_relation_friend = character:lineofelwe1 } } set_relation_friend = character:lineofelwe1 }
+   if = { limit = { character:lineofmelian ?= { is_alive = yes } NOT = { has_relation_friend = character:lineofmelian } } set_relation_friend = character:lineofmelian }
+   trigger_event = bel42.10
+  }
+  else = { trigger_event = bel42.12 }
+ }
+}
+bel42.10 = {
+ type = character_event
+ theme = elven title = bel42.welcome desc = bel42.halls
+ left_portrait = character:lineofelwe1 right_portrait = character:lineofmelian
+ option = { name = bel42.thanks
+  bel42_find_county = yes
+  if = { limit = { has_variable = bel42_offer } trigger_event = bel42.11 }
+  else = { trigger_event = bel42.12 }
+ }
+}
+bel42.11 = {
+ type = character_event
+ theme = elven title = bel42.offer desc = bel42.gift left_portrait = root right_portrait = character:lineofelwe1
+ immediate = { var:bel42_offer = { save_scope_as = bel42_promised } }
+ option = { name = bel42.accept
+  trigger = { var:bel42_offer.holder ?= character:lineofelwe1 character:lineofelwe1 = { is_alive = yes NOT = { capital_county = root.var:bel42_offer } } }
+  show_as_tooltip = { get_title = scope:bel42_promised }
+  create_title_and_vassal_change = { type = granted save_scope_as = bel42_grant add_claim_on_loss = no }
+  var:bel42_offer = { change_title_holder = { holder = character:elewen_himring change = scope:bel42_grant take_baronies = yes } }
+  resolve_title_and_vassal_change = scope:bel42_grant
+  bel42_close = { CAMP = d_laamp_bel42_elewen }
+  set_realm_capital = var:bel42_offer
+  bel118_sworn_to = { LIEGE = character:lineofelwe1 }
+  set_location = var:bel42_offer.title_province
+  every_army = { limit = { is_army_in_combat = no } set_army_location = character:elewen_himring.var:bel42_offer.title_province }
+  remove_variable = bel42_offer
+ }
+ option = { name = bel42.camp remove_variable = bel42_offer }
+
+}
+bel42.12 = {
+ type = character_event
+ theme = elven title = bel42.camp desc = bel42.free
+ left_portrait = root right_portrait = character:bel_ciryatan
+ option = { name = bel42.camp
+  
+ }
+
+}
+bel42.14 = {
+ type = character_event
+ hidden = yes
+ trigger = { OR = { has_global_variable = bel42_waiting has_global_variable = bel42_with_fingolfin } }
+ immediate = {
+  if = { limit = { NOT = { has_character_flag = bel42_break_seen } }
+   trigger_event = { on_action = bel42_follow_up }
+   if = { limit = { OR = { has_global_variable = bel42_waiting has_global_variable = bel42_with_fingolfin } } trigger_event = { id = bel42.14 days = 7 } }
+  }
+ }
+}
+bel42.13 = {
+ type = character_event theme = elven title = bel42.leave desc = bel42.alone left_portrait = root right_portrait = character:bel_ciryatan
+ option = { name = bel42.leave bel42_depart_doriath = yes }
+}
+bel42.15 = {
+ type = character_event theme = elven title = belalpha33.1.t desc = bel42.mithrim left_portrait = root right_portrait = character:bel08_annael
+ option = { name = bel41.ok }
+}

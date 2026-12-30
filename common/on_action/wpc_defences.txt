@@ -1,0 +1,83 @@
+﻿wpc_deliver_ford = {
+ trigger = { exists = global_var:wpc_ford_site }
+ effect = {
+  if = {
+   limit = { has_global_variable = wpc_ford_delay }
+   trigger_event = { on_action = wpc_retry_ford days = 1 }
+  }
+  else = { wpc_ford_resolve = yes }
+ }
+}
+wpc_retry_ford = {
+ trigger = { exists = global_var:wpc_ford_site NOT = { has_global_variable = wpc_ford_delay } }
+ effect = { wpc_ford_resolve = yes }
+}
+wpc_deliver_talan = {
+ trigger = { exists = global_var:wpc_talan_site }
+ effect = {
+  if = {
+   limit = { has_global_variable = wpc_talan_delay }
+   trigger_event = { on_action = wpc_retry_talan days = 1 }
+  }
+  else = { wpc_talan_resolve = yes }
+ }
+}
+wpc_retry_talan = {
+ trigger = { exists = global_var:wpc_talan_site NOT = { has_global_variable = wpc_talan_delay } }
+ effect = { wpc_talan_resolve = yes }
+}
+
+on_title_gain_inheritance = { on_actions = { wpc_inherit_defences } }
+wpc_inherit_defences = {
+ trigger = {
+  OR = {
+   has_global_variable = wpc_ford_aid
+   has_global_variable = wpc_ford_site
+   has_global_variable = wpc_talan_site
+  }
+  exists = scope:previous_holder
+  OR = { scope:title ?= title:k_pal_avari scope:title ?= global_var:wpc_ermon_seat }
+ }
+ effect = {
+  if = {
+   limit = { scope:title = title:k_pal_avari }
+   if = {
+    limit = { global_var:wpc_ford_sponsor ?= scope:previous_holder }
+    set_global_variable = { name = wpc_ford_sponsor value = root }
+   }
+   if = {
+    limit = { global_var:wpc_talan_builder ?= scope:previous_holder }
+    set_global_variable = { name = wpc_talan_builder value = root }
+   }
+  }
+  else_if = {
+   limit = { global_var:wpc_ford_builder ?= scope:previous_holder }
+   set_global_variable = { name = wpc_ford_builder value = root }
+  }
+ }
+}
+# This only matters if both delayed event recipients died, or the seat was lost.
+yearly_global_pulse = { on_actions = { wpc_rescue_defences } }
+wpc_rescue_defences = {
+ trigger = {
+  OR = {
+   has_global_variable = wpc_ford_aid
+   has_global_variable = wpc_ford_site
+   has_global_variable = wpc_talan_site
+  }
+ }
+ effect = {
+  wpc_ford_resolve = yes
+  wpc_talan_resolve = yes
+  if = {
+   limit = {
+    OR = {
+     NOT = { has_global_variable = wpc_active }
+     NOT = { global_var:wpc_ermon_seat.holder ?= { wpc_is_faithful = yes wpc_ford_human = yes } }
+     NOT = { global_var:wpc_ford_sponsor ?= title:k_pal_avari.holder }
+    }
+   }
+   wpc_cancel_unused_aid = yes
+  }
+ }
+}

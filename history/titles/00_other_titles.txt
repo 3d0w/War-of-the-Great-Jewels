@@ -1,0 +1,1918 @@
+﻿e_noldor = {
+
+ 4972.1.1 = {
+  holder = lineoffinwe3
+  liege = 0
+  government = landless_adventurer_government
+ }
+
+	4973.1.1 = { # Succession of the High Kings
+		holder = lineoffeanor1
+		government = elven_government
+		liege = 0
+	}
+	5009.1.1 = { # Succession of the High Kings
+		holder = lineoffinwe5
+		government = elven_government
+		liege = 0
+	}
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = 0
+		government = elven_government
+	}
+}
+k_wastelands = {
+	500.1.2 = {
+		change_development_level = -100
+		holder = k_wastelands_holder
+		government = wastelands_government
+	}
+}
+c_wastelands = {
+	500.1.2 = {
+		change_development_level = -100
+		holder = k_wastelands_holder
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_northern_dunedain = {
+	11008.1.1 = {
+		holder = lineisildur27
+		de_jure_liege = k_rhudaur
+	}
+	11139.1.1 = {
+		holder = lineisildur28
+	}
+	11210.1.1 = {
+		holder = lineisildur29
+	}
+	11280.1.1 = {
+		holder = lineisildur30
+	}
+	11352.1.1 = {
+		holder = lineisildur31
+	}
+	11360.1.1 = {
+		holder = lineisildur32
+	}
+	11488.1.1 = {
+		holder = lineisildur33
+	}
+	11556.1.1 = {
+		holder = lineisildur34
+	}
+	11621.1.1 = {
+		holder = lineisildur35
+	}
+	11687.1.1 = {
+		holder = lineisildur36
+	}
+	11752.1.1 = {
+		holder = lineisildur37
+	}
+	11817.1.1 = {
+		holder = lineisildur38
+	}
+	11881.1.1 = {
+		holder = lineisildur39
+	}
+	11945.1.1 = {
+		holder = lineisildur40
+	}
+	11963.1.1 = {
+		holder = lineisildur41
+	}
+	11966.1.1 = {
+		holder = lineisildur42
+	}
+}
+d_watch_on_mordor = {
+	9032.4.17 = {
+		holder = lineisildur0
+		liege = e_gondor
+		de_jure_liege = k_ithilien
+		government = administrative_government
+		succession_laws = {
+			appointment_succession_law
+		}
+		effect = {
+			administrative_government_dlc_check = {
+				REPLACEMENT = feudal_government
+			}
+			set_administrative_themes_type = {
+				LEVEL = 3
+			}
+		}
+	}
+	9035.10.5 = {
+		holder = lineofanarion5
+		liege = e_gondor
+	}
+	9036.3.7 = {
+		holder = predolamroth5brother
+		liege = e_gondor
+	}
+	9212.2.12 = {
+		holder = lineostomir811
+	}
+	9428.12.12 = {
+		holder = lineofatanatar771
+	}
+	9599.9.9 = {
+		holder = lineofdrinbar1
+	}
+	9636.3.26 = {
+		holder = lineofmanwedur11brother
+	}
+	9725.5.18 = {
+		holder = lineofbregor17brother
+	}
+	9844.4.1 = {
+		holder = lineofneithan17brother
+	}
+	10003.3.3 = {
+		holder = lineofulmondur21brother
+	}
+	10144.4.4 = {
+		holder = lineofegalmoth27brother
+	}
+	10288.8.18 = {
+		holder = linepinnathgelin404
+	}
+	10391.1.1 = {
+		holder = lineofsaeros27brother
+	}
+	10499.9.9 = {
+		holder = lineimloth21brother
+	}
+	10677.7.7 = {
+		holder = predolamroth24brother
+	}
+	10769.6.9 = {
+		holder = linelamedon3brother
+	}
+	10888.8.8 = {
+		holder = lineofhardang33brother
+	}
+	10944.4.27 = {
+		holder = dynasty_dor_giril47brother
+	}
+	10973.9.5 = {
+		holder = dorhunen15
+	}
+	11044.6.2 = {
+		holder = 0
+	}
+}
+d_numenorean_fleet_tumag = {
+	8911.1.1 = {
+		holder = lineezirkhon6
+		de_jure_liege = k_tumag
+	}
+	8917.12.5 = {
+		holder = 0
+	}
+}
+e_kinnlai = {
+	4300.1.1 = {
+		holder = lineoftainalann1
+	}
+	5259.4.10 = {
+		holder = 0
+	}
+}
+k_doriath = {
+	2500.1.2 = {
+		holder = lineofelwe1
+	}
+	4906.1.1 = {
+		holder = lineofelwe1
+		government = elven_government
+		liege = e_bel_doriath
+	}
+	5504.5.4 = {
+		holder = lineofelwe3
+	}
+	5508.2.6 = {
+		holder = 0
+	}
+}
+k_gondolin = {
+	5118.3.20 = {
+		holder = lineoffingolfin2
+	
+		liege = 0
+		government = elven_government
+	}
+	5512.8.25 = {
+		holder = 0
+	}
+}
+k_nargothrond = {
+	5102.4.7 = {
+		holder = lineoffinarfin1
+	}
+	5467.1.1 = {
+		holder = lineoforodreth1
+	}
+	5497.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = 0
+		government = elven_government
+	}
+}
+k_ossiriand = {
+	4700.1.1 = {
+		holder = lineoflenwe3
+	}
+	4906.1.1 = {
+		liege = 0
+		holder = lineoflenwe3
+		government = elven_government
+	}
+	4970.1.1 = {
+		holder = 0
+	}
+}
+k_nevrast = {
+	5003.1.1 = {
+		holder = lineoffingolfin2
+	}
+	5118.3.20 = {
+		holder = 0
+	}
+}
+k_hithlum = {
+	5005.1.1 = {
+		holder = lineoffinwe5
+	}
+	5458.1.1 = {
+		holder = lineoffingolfin1
+	}
+	5474.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = e_noldor
+		government = elven_government
+	}
+}
+d_feanorians = {
+	5005.2.1 = {
+		holder = lineoffeanor1
+	}
+	5589.12.31 = {
+		holder = 0
+	}
+}
+d_middle_army_mercenaries = {
+	10183.1.1 = {
+		holder = khandwarlord2
+		de_jure_liege = k_upper_khand
+	}
+	10221.5.2 = {
+		holder = 0
+	}
+}
+d_vinyamar = {
+	5003.1.1 = {
+		holder = lineoffingolfin2
+	}
+	5118.3.20 = {
+		holder = 0
+	
+		liege = 0
+	}
+}
+d_menegroth = {
+	2500.1.2 = {
+		holder = lineofelwe1
+	}
+	4906.1.1 = {
+		holder = lineofelwe1
+		government = elven_government
+		liege = k_doriath
+	}
+	5504.5.4 = {
+		holder = lineofelwe3
+	}
+	5508.2.6 = {
+		holder = 0
+	}
+}
+d_dor_lomin = {
+	5005.1.1 = {
+		holder = lineoffingolfin1
+	}
+	5418.6.11 = {
+		holder = lineofhador1
+	}
+	5457.5.29 = {
+		holder = lineofhador3
+	}
+	5464.8.18 = {
+		holder = lineofhador5
+	}
+	5472.3.9 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin1
+		liege = k_hithlum
+		government = elven_government
+	}
+}
+d_dorthonion = {
+	5005.1.1 = {
+		holder = lineoffinarfin2
+	}
+	5457.1.1 = {
+		holder = lineoffinarfin4
+	}
+	5457.1.2 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin2
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+
+d_ladros = {
+	5410.5.12 = {
+		holder = lineofbeor4
+	}
+	5434.2.16 = {
+		holder = lineofbeor5
+	}
+	5450.4.5 = {
+		holder = lineofbeor21
+	}
+	5457.1.19 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin4
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+d_dor_cuarthol = {
+	5489.3.26 = {
+		holder = lineofhador7
+	}
+	5491.5.7 = {
+		holder = 0
+	}
+}
+k_dragon_knights = {
+	12028.3.21 = {
+		holder = lineofamdur1
+		liege = e_golden_realm_rhun
+		de_jure_liege = e_rhovanion
+	}
+	12052.3.14 = {
+		holder = lineofmashakian21
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+d_scarlet_triad = {
+	12028.3.21 = {
+		holder = lineofszoranh1
+		de_jure_liege = k_drel
+	}
+}
+d_bukumagen = {
+	12028.3.21 = {
+		holder = lineofbukumagen1
+		de_jure_liege = k_pel
+	}
+}
+d_balan_lai_leader = {
+	9707.1.1 = {
+		holder = linealsariastwo1
+		succession_laws = {
+			balan_lai_leader_elective_succession_law
+		}
+	}
+	9709.7.4 = {
+		holder = 0
+	}
+	10380.1.1 = {
+		holder = lineazariroth22
+	}
+	11618.1.1 = {
+		holder = lineofinzilloni35
+	}
+	11736.1.1 = {
+		holder = linehammerdelgeneral42
+	}
+	11974.1.1 = {
+		holder = lineofgimilthani48
+	}
+}
+d_minovuld = {
+	10200.1.1 = {
+		de_jure_liege = k_dorwinion
+	}
+	10222.6.21 = {
+		holder = lineminoreik1
+	}
+	10256.2.17 = {
+		holder = lineminoreik3
+	}
+	10303.2.14 = {
+		holder = lineminoreik5
+	}
+	10347.2.25 = {
+		holder = lineminoreik7
+	}
+	10382.1.25 = {
+		holder = lineminoreik9
+	}
+	10427.10.16 = {
+		holder = lineminoreik11
+	}
+	10455.3.6 = {
+		holder = 0
+	}
+	11550.5.2 = {
+		holder = linelogian01
+		liege = k_dorwinion
+	}
+	11624.7.26 = {
+		holder = linelogian03
+	}
+	11652.5.5 = {
+		holder = linelogian05
+	}
+	11700.6.19 = {
+		holder = linelogian07
+	}
+	11738.9.3 = {
+		holder = linelogian09
+	}
+	11756.4.18 = {
+		holder = linelogian011
+	}
+	11775.10.9 = {
+		holder = linelogian013
+	}
+	11825.11.24 = {
+		holder = linelogian015
+	}
+	11845.9.24 = {
+		holder = 0
+		liege = 0
+	}
+}
+c_tol_eressea = {
+	500.1.12 = {
+		holder = bel_ciryatan
+		change_development_level = 30
+	}
+	4906.1.1 = {
+		holder = bel_ciryatan
+		government = elven_government
+		liege = k_alqualonde
+	}
+}
+k_alqualonde = {
+	500.1.12 = {
+		holder = lineofolwe1
+	}
+	4906.1.1 = {
+		holder = lineofolwe1
+		government = elven_government
+		liege = e_valinor
+	}
+}
+c_valinor_3 = {
+	500.1.12 = {
+		holder = lineofolwe1
+		change_development_level = 30
+	}
+	4906.1.1 = {
+		holder = lineofolwe1
+		government = elven_government
+		liege = k_alqualonde
+	}
+}
+k_valimar = {
+	500.1.12 = {
+		holder = lineofingwe2
+	}
+	4906.1.1 = {
+		holder = lineofingwe2
+		government = elven_government
+		liege = e_valinor
+	}
+}
+c_valinor_2 = {
+	500.1.12 = {
+		holder = lineofingwe2
+		change_development_level = 30
+	}
+	4906.1.1 = {
+		holder = lineofingwe2
+		government = elven_government
+		liege = k_valimar
+	}
+}
+k_tirion = {
+	1217.1.1 = {
+		holder = lineoffinwe1
+	}
+	4956.1.1 = {
+		holder = lineoffinwe3
+	}
+	4957.1.2 = {
+		holder = lineoffinwe8
+		effect = {
+			lotr_set_court_language_effect = {
+				LANGUAGE = language_quenya
+			}
+		}
+	}
+	4906.1.1 = {
+		holder = lineoffinwe5
+		government = elven_government
+		liege = e_valinor
+	}
+
+ 4972.1.1 = {
+  liege = e_valinor
+ }
+}
+c_valinor_1 = {
+	1217.1.1 = {
+		holder = lineoffinwe1
+		change_development_level = 30
+	}
+	4956.1.1 = {
+		holder = lineoffinwe3
+	}
+	4957.1.2 = {
+		holder = lineoffinwe8
+	}
+	4906.1.1 = {
+		holder = lineoffinwe5
+		government = elven_government
+		liege = k_tirion
+	}
+}
+d_serpent_temple = {
+	11550.1.1 = {
+		holder = lineofafalku60
+		liege = k_haruzan
+	}
+	11577.12.7 = {
+		holder = 0
+	}
+	11780.7.4 = {
+		holder = lineofyahyaka15a
+		liege = k_haruzan
+	}
+	11813.4.7 = {
+		holder = 0
+	}
+	12015.1.1 = {
+		holder = serpentcult1
+		liege = k_haruzan
+	}
+	12062.1.1 = {
+		holder = 0
+	}
+}
+d_rasayn_priesthood = {
+	10370.3.7 = {
+		holder = rasaynhof1
+	}
+	10407.7.1 = {
+		holder = rasaynhof2
+	}
+	10430.6.15 = {
+		holder = rasaynhof3
+	}
+	10445.7.1 = {
+		holder = rasaynhof4
+	}
+	10469.7.1 = {
+		holder = 0
+	}
+}
+d_hidar_chantry = {
+	10318.8.5 = {
+		holder = hidarpriest1
+		government = theocracy_government
+	}
+	10339.3.22 = {
+		holder = hidarpriest2
+	}
+	10365.6.17 = {
+		holder = hidarpriest3
+	}
+	10390.4.4 = {
+		holder = 0
+	}
+}
+d_concordant_circle = {
+	10236.5.19 = {
+		liege = k_pel
+	}
+	12024.12.6 = {
+		holder = lineofjinibi31
+	}
+}
+d_high_vracarath = {
+	10321.1.23 = {
+		holder = havrilofkhand
+		government = theocracy_government
+	}
+	10355.8.12 = {
+		holder = usrivenofkhand
+		liege = 0
+	}
+	11771.2.1 = {
+		holder = hargraiofkhand
+	}
+	12028.6.12 = {
+		holder = vronkhaliofkhand
+		liege = k_lower_khand
+	}
+}
+d_sanctum_of_the_maimaki = {
+	10067.7.14 = {
+		holder = lineofmajaraveovim1
+		government = theocracy_government
+	}
+	10150.10.9 = {
+		holder = lineofmajaraveovim3
+	}
+	10174.9.5 = {
+		holder = lineofmajaraveovim5
+	}
+	10220.2.17 = {
+		holder = lineofmajaraveovim7
+	}
+	10257.6.27 = {
+		holder = lineofmajaraveovim9
+	}
+	10286.1.1 = {
+		holder = lineofmajaraveovim11
+	}
+	10317.2.26 = {
+		holder = lineofmajaraveovim13
+	}
+	10371.9.12 = {
+		liege = k_gan
+	}
+	10378.2.10 = {
+		holder = lineofmajaraveovim15
+	}
+	10384.7.1 = {
+		holder = lineofmajaraveovim17
+	}
+	10393.7.27 = {
+		holder = lineofmajaraveovim19
+	}
+	10448.7.21 = {
+		holder = lineofmajaraveovim21
+	}
+	10462.8.20 = {
+		liege = 0
+	}
+	10494.6.26 = {
+		holder = 0
+	}
+	11650.10.18 = {
+		holder = lineofmyroveim1
+	}
+	11714.6.12 = {
+		holder = lineofmyroveim3
+	}
+	11743.4.3 = {
+		holder = lineofmyroveim5
+	}
+	11758.10.21 = {
+		holder = lineofmyroveim12
+	}
+	11776.11.17 = {
+		holder = lineofmyroveim16
+	}
+	11785.1.1 = {
+		tributary_of = {
+			suzerain = e_mumakan
+			contract_group = tributary_subjugated
+		}
+	}
+	11788.3.28 = {
+		holder = lineofmyroveim17
+	}
+	11800.7.26 = {
+		holder = lineofmyroveim19
+	}
+	11800.9.3 = {
+		holder = lineofmyroveim27
+	}
+	11880.10.8 = {
+		holder = lineofndalynim1
+	}
+	11939.2.21 = {
+		holder = lineofndalynim3
+	}
+	11974.7.21 = {
+		holder = lineofndalynim8
+	}
+	12001.1.5 = {
+		holder = lineofndalynim14
+	}
+	12038.8.14 = {
+		holder = lineofndalynim23
+	}
+	12052.7.10 = {
+		holder = lineofndalynim27
+	}
+	12069.6.9 = {
+		holder = lineofndalynim34
+	}
+	12080.8.16 = {
+		holder = lineofndalynim39
+	}
+}
+k_gamil_nala = {
+	500.1.15 = {
+		holder = lineofsindriI
+	}
+	3500.1.18 = {
+		holder = lineofsindri0a
+	}
+	4000.1.21 = {
+		holder = lineofsindri0c
+	}
+	4700.1.9 = {
+		holder = lineofsindri0csister
+	}
+	4800.1.21 = {
+		holder = lineofdhrim1
+	}
+	4906.1.1 = { holder = lineofsindri0e liege = 0 government = feudal_government }
+	5233.1.8 = {
+		holder = lineofdhrim3
+	}
+	5331.12.13 = {
+		holder = lineofdhrim5
+	}
+	5578.7.1 = {
+		holder = lineofdhrim7
+	}
+	5711.2.20 = {
+		holder = lineofdhrim9
+	}
+	5712.5.16 = {
+		holder = lineofdhrim11
+	}
+	5954.12.13 = {
+		holder = lineofdhrim13
+	}
+	6113.9.23 = {
+		holder = lineofdhrim15
+	}
+	6217.12.22 = {
+		holder = lineofdhrim17
+	}
+	6293.1.25 = {
+		holder = lineofdhrim19
+	}
+	6434.1.28 = {
+		holder = lineofdhrim21
+	}
+	6513.1.27 = {
+		holder = lineofdhrim23
+	}
+	6578.10.7 = {
+		holder = lineofdhrim24
+	}
+	6583.11.24 = {
+		holder = 0
+	}
+}
+k_kheled_nala = {
+	# Still unsettled at the WotGJ starts. No ancestral grant or dispossession.
+	5276.8.12 = {
+		holder = lineofsindri1
+	}
+	5345.7.19 = {
+		holder = lineofsindri3
+	}
+	5524.7.13 = {
+		holder = lineofsindri5
+	}
+	5740.4.8 = {
+		holder = lineofsindri7
+	}
+	5854.3.13 = {
+		holder = lineofsindri9
+	}
+	6036.9.9 = {
+		holder = lineofsindri11
+	}
+	6163.12.11 = {
+		holder = lineofsindriII
+	}
+	6377.1.23 = {
+		holder = lineofsindri15
+	}
+	6529.9.5 = {
+		holder = lineofsindri17
+	}
+	6550.12.27 = {
+		holder = lineofsindri19
+	}
+	6736.3.24 = {
+		holder = lineofsindri21
+	}
+	6877.4.3 = {
+		holder = lineofsindri23
+	}
+	7102.8.24 = {
+		holder = lineofsindri25
+	}
+	7157.8.26 = {
+		holder = lineofsindri27
+	}
+	7319.2.17 = {
+		holder = lineofsindri29
+	}
+	7498.3.17 = {
+		holder = lineofsindri31
+	}
+	7662.1.10 = {
+		holder = lineofsindriIII
+	}
+	7771.9.26 = {
+		holder = lineofsindri35
+	}
+	8046.9.25 = {
+		holder = lineofsindri37
+	}
+	8203.7.28 = {
+		holder = lineofsindri40
+	}
+	8220.1.8 = {
+		holder = lineofsindri94
+	}
+	8457.7.6 = {
+		holder = lineofsindri96
+	}
+	8575.11.28 = {
+		holder = lineofsindri98
+	}
+	8773.10.24 = {
+		holder = lineofsindri100
+	}
+	8945.6.2 = {
+		holder = lineofsindri102
+	}
+	9034.5.12 = {
+		holder = 0
+	}
+}
+k_namagaluz = {
+	9035.1.1 = {
+		holder = lineofsindri52
+	}
+	9207.5.28 = {
+		holder = lineofsindri54
+	}
+	9305.6.5 = {
+		holder = lineofsindri56
+	}
+	9349.3.15 = {
+		holder = lineofsindri58
+	}
+	9633.10.4 = {
+		holder = lineofsindriIV
+	}
+	9735.10.13 = {
+		holder = lineofsindri62
+	}
+	9873.4.2 = {
+		holder = lineofsindri64
+	}
+	9994.12.20 = {
+		holder = lineofsindri66
+	}
+	10150.4.14 = {
+		holder = lineofsindri68
+	}
+	10338.12.18 = {
+		holder = lineofsindri70
+	}
+	10353.3.3 = {
+		holder = lineofsindri72
+	}
+	10448.7.24 = {
+		holder = lineofsindri74
+	}
+	10642.5.20 = {
+		holder = lineofsindriV
+	}
+	10865.9.21 = {
+		holder = lineofsindri78
+	}
+	10924.11.13 = {
+		holder = lineofsindri80
+	}
+	11025.7.8 = {
+		holder = lineofsindri82
+	}
+	11256.8.4 = {
+		holder = lineofsindri84
+	}
+	11329.10.27 = {
+		holder = lineofsindri86
+	}
+	11484.2.6 = {
+		holder = lineofsindri88
+	}
+	11781.12.19 = {
+		holder = lineofsindriVI
+	}
+	11785.1.1 = {
+		holder = 0
+	}
+}
+k_kibilzahar = {
+	500.1.15 = {
+		holder = lineofthulinI
+	}
+	3500.1.18 = {
+		holder = lineofthulin0abrother
+	}
+	4000.1.21 = {
+		holder = lineofthulin0c
+	}
+	4700.1.9 = {
+		holder = lineofthulin0e
+	}
+	4906.1.1 = {
+		holder = lineofthulin0e
+		liege = 0
+		government = feudal_government
+	}
+	5279.7.4 = {
+		holder = lineofthulin1
+	}
+	5343.10.7 = {
+		holder = lineofthulin3
+	}
+	5544.1.1 = {
+		holder = lineofthulinII
+	}
+	5766.5.4 = {
+		holder = lineofthulin7
+	}
+	5807.11.26 = {
+		holder = lineofthulin9
+	}
+	5896.5.14 = {
+		holder = lineofthulin37
+	}
+	6059.3.5 = {
+		holder = lineofthulin39
+	}
+	6180.8.7 = {
+		holder = lineofthulin41
+	}
+	6386.5.24 = {
+		holder = lineofthulin43
+	}
+	6583.5.17 = {
+		holder = lineofthulinIII
+	}
+	6674.3.11 = {
+		holder = lineofthulin47
+	}
+	6821.11.3 = {
+		holder = lineofthulin49
+	}
+	6887.1.20 = {
+		holder = lineofthulin51
+	}
+	7186.11.11 = {
+		holder = lineofthulin53
+	}
+	7310.2.12 = {
+		holder = lineofthulin56
+	}
+	7410.6.5 = {
+		holder = lineofthulin59
+	}
+	7562.11.22 = {
+		holder = lineofthulin61
+	}
+	7666.6.16 = {
+		holder = lineofthulin63
+	}
+	7826.2.20 = {
+		holder = lineofthulin65
+	}
+	7946.6.27 = {
+		holder = lineofthulin67
+	}
+	8089.10.15 = {
+		holder = lineofthulin69
+	}
+	8174.6.24 = {
+		holder = lineofthulinIV
+	}
+	8353.5.19 = {
+		holder = lineofthulin73
+	}
+	8501.7.1 = {
+		holder = lineofthulin75
+	}
+	8505.10.27 = {
+		holder = lineofthulin77
+	}
+	8730.7.14 = {
+		holder = lineofthulin79
+	}
+	8851.3.10 = {
+		holder = lineofthulin81
+	}
+	8878.11.12 = {
+		holder = lineofthulin83
+	}
+	9026.11.7 = {
+		holder = lineofthulin85
+	}
+	9177.11.9 = {
+		holder = lineofthulin87
+	}
+	9365.8.27 = {
+		holder = lineofthulin89
+	}
+	9545.4.3 = {
+		holder = lineofthulin91
+	}
+	9606.1.10 = {
+		holder = lineofthulinV
+	}
+	9896.1.19 = {
+		holder = lineofthulin95
+	}
+	9937.6.19 = {
+		holder = lineofthulin97
+	}
+	10115.6.4 = {
+		holder = lineofthulin99
+	}
+	10123.1.10 = {
+		holder = lineofthulin101
+	}
+	10295.10.5 = {
+		holder = lineofthulin103
+	}
+	10478.7.11 = {
+		holder = lineofthulin105
+	}
+	10706.12.27 = {
+		holder = 0
+	}
+}
+d_kheled_dum = {
+	4300.1.18 = {
+		holder = lineofthulin0cbrother
+	}
+	4500.1.21 = {
+		holder = lineofsindri0cbrother1
+	}
+	4501.1.24 = {
+		holder = lineofsindri0cbrother2
+	}
+	4700.1.1 = {
+		holder = lineofthulin0c2
+	}
+	4906.1.1 = {
+		holder = lineofthulin0c2
+		liege = k_thulins_folk
+		government = feudal_government
+	}
+	5267.8.13 = {
+		holder = lineofdharam3
+	}
+	5428.2.12 = {
+		holder = lineofdharam5
+	}
+	5587.10.28 = {
+		holder = lineofdharam7
+	}
+	5696.6.3 = {
+		holder = lineofdharam9
+	}
+	5770.9.12 = {
+		holder = lineofdharam11
+	}
+	5970.9.3 = {
+		holder = lineofdharam13
+	}
+	6148.7.13 = {
+		holder = lineofdharam15
+	}
+	6237.3.12 = {
+		holder = lineofdharam17
+	}
+	6354.8.26 = {
+		holder = lineofdharam19
+	}
+	6500.6.13 = {
+		holder = lineofdharam21
+	}
+	6506.12.13 = {
+		holder = 0
+	}
+}
+d_murthunin = {
+	5701.7.17 = {
+		holder = secondlineofthulin1
+	}
+	5898.4.21 = {
+		holder = secondlineofthulin3
+	}
+	6017.5.18 = {
+		holder = secondlineofthulin6
+	}
+	6191.11.16 = {
+		holder = secondlineofthulin8
+	}
+	6438.10.28 = {
+		holder = secondlineofthulin10
+	}
+	6542.10.25 = {
+		holder = 0
+	}
+}
+k_buzan = {
+	10709.8.15 = {
+		holder = lineofthulin107
+	}
+	10817.1.15 = {
+		holder = lineofthulin109
+	}
+	11067.6.12 = {
+		holder = lineofthulinVI
+	}
+	11270.4.7 = {
+		holder = lineofthulin113
+	}
+	11422.5.3 = {
+		holder = lineofthulin115
+	}
+	11505.8.13 = {
+		holder = lineofthulin117
+	}
+	11708.11.12 = {
+		holder = 0
+	}
+}
+k_nargubraz = {
+	500.1.15 = {
+		holder = lineofthrarI
+	}
+	3500.1.18 = {
+		holder = lineofthrar0a
+	}
+	4000.1.21 = {
+		holder = lineofthrar0c
+	}
+	4700.1.9 = {
+		holder = lineofthrar0e
+	}
+	4906.1.1 = { holder = lineofthrar0e liege = 0 government = feudal_government }
+	5267.9.15 = {
+		holder = lineofthrar3
+	}
+	5408.5.14 = {
+		holder = lineofthrar5
+	}
+	5535.6.23 = {
+		holder = lineofthrar7
+	}
+	5677.4.1 = {
+		holder = lineofthrar9
+	}
+	5782.6.2 = {
+		holder = lineofthrar10b
+	}
+	5888.7.29 = {
+		holder = lineofthrar11
+	}
+	5997.12.9 = {
+		holder = lineofthrar13
+	}
+	6092.11.13 = {
+		holder = lineofthrar15
+	}
+	6182.6.27 = {
+		holder = lineofthrar17
+	}
+	6182.6.27 = {
+		holder = lineofthrar17
+	}
+	6227.11.16 = {
+		holder = secondlineofthrar1
+	}
+	6369.2.19 = {
+		holder = secondlineofthrar2
+	}
+	6501.10.4 = {
+		holder = secondlineofthrar3
+	}
+	6607.12.12 = {
+		holder = secondlineofthrar5
+	}
+	6712.11.7 = {
+		holder = secondlineofthrar7
+	}
+	6827.11.7 = {
+		holder = secondlineofthrar9
+	}
+	6958.11.20 = {
+		holder = secondlineofthrar11
+	}
+	7093.1.18 = {
+		holder = secondlineofthrar13
+	}
+	7249.1.17 = {
+		holder = secondlineofthrar15
+	}
+	7381.1.25 = {
+		holder = secondlineofthrar17
+	}
+	7394.11.2 = {
+		holder = secondlineofthrar17bro
+	}
+	7511.8.19 = {
+		holder = secondlineofthrar19
+	}
+	7642.7.28 = {
+		holder = secondlineofthrar21
+	}
+	7777.11.8 = {
+		holder = secondlineofthrar23
+	}
+	7911.8.27 = {
+		holder = secondlineofthrar25
+	}
+	8073.12.18 = {
+		holder = secondlineofthrar27
+	}
+	8196.2.24 = {
+		holder = secondlineofthrar29
+	}
+	8348.4.18 = {
+		holder = secondlineofthrar31
+	}
+	8463.12.19 = {
+		holder = secondlineofthrar33
+	}
+	8565.4.25 = {
+		holder = secondlineofthrar35
+	}
+	8676.10.14 = {
+		holder = secondlineofthrar37
+	}
+	8798.12.3 = {
+		holder = secondlineofthrar39
+	}
+	8876.2.2 = {
+		holder = secondlineofthrar41
+	}
+	9033.12.1 = {
+		holder = secondlineofthrar43
+	}
+	9209.1.10 = {
+		holder = secondlineofthrar45
+	}
+	9337.6.20 = {
+		holder = secondlineofthrar47
+	}
+	9473.12.19 = {
+		holder = secondlineofthrar48
+	}
+	9589.5.27 = {
+		holder = secondlineofthrar49
+	}
+	9735.6.13 = {
+		holder = secondlineofthrar51
+	}
+	9970.9.12 = {
+		holder = secondlineofthrar53
+	}
+	10048.12.10 = {
+		holder = secondlineofthrar55
+	}
+	10194.3.12 = {
+		holder = secondlineofthrar57
+	}
+	10333.7.11 = {
+		holder = secondlineofthrar59
+	}
+	10449.7.8 = {
+		holder = secondlineofthrar61
+	}
+	10535.12.5 = {
+		holder = secondlineofthrar63
+	}
+	10687.8.27 = {
+		holder = secondlineofthrar64
+	}
+	10781.8.27 = {
+		holder = secondlineofthrar65
+	}
+	10882.7.9 = {
+		holder = secondlineofthrar67
+	}
+	11015.3.13 = {
+		holder = secondlineofthrar68
+	}
+	11123.10.10 = {
+		holder = secondlineofthrar69
+	}
+	11252.1.23 = {
+		holder = secondlineofthrar71
+	}
+	11346.4.2 = {
+		holder = secondlineofthrar73
+	}
+	11464.5.22 = {
+		holder = secondlineofthrar75
+	}
+	11473.5.29 = {
+		holder = secondlineofthrar78
+	}
+	11487.6.17 = {
+		holder = secondlineofthrar79
+	}
+	11492.8.19 = {
+		holder = 0
+	}
+}
+k_baraz_lagil = {
+	500.1.15 = {
+		holder = lineofbavorI
+	}
+	3500.1.18 = {
+		holder = lineofbavor0a
+	}
+	4000.1.21 = {
+		holder = lineofbavor0c
+	}
+	4700.1.9 = {
+		holder = lineofbavor0e
+	}
+	5231.9.10 = {
+		holder = lineofbavor1
+	}
+	5405.10.16 = {
+		holder = lineofbavor3
+	}
+	5516.10.8 = {
+		holder = lineofbavor5
+	}
+	5706.6.6 = {
+		holder = lineofbavor7
+	}
+	5824.4.14 = {
+		holder = lineofbavor9
+	}
+	6049.5.16 = {
+		holder = lineofbavorII
+	}
+	6218.7.10 = {
+		holder = 0
+	}
+}
+e_bizaruldum = {
+	6217.11.16 = {
+		holder = lineofthrarII
+	}
+	6480.2.13 = {
+		holder = lineofthrar21
+	}
+	6514.3.24 = {
+		holder = lineofthrar23
+	}
+	6589.1.4 = {
+		holder = lineofthrarIII
+	}
+	6716.9.3 = {
+		holder = lineofthrar27b
+	}
+	6735.8.27 = {
+		holder = lineofthrar27c
+	}
+	6912.1.2 = {
+		holder = lineofthrar29
+	}
+	7024.6.19 = {
+		holder = lineofthrar31
+	}
+	7127.6.23 = {
+		holder = lineofthrar33
+	}
+	7249.12.1 = {
+		holder = lineofthrar35
+	}
+	7395.3.9 = {
+		holder = lineofthrar37
+	}
+	7533.1.26 = {
+		holder = lineofthrar39
+	}
+	7658.11.17 = {
+		holder = lineofthrar41
+	}
+	7793.12.18 = {
+		holder = lineofthrar43
+	}
+	7943.5.17 = {
+		holder = lineofthrar45
+	}
+	8049.1.21 = {
+		holder = lineofthrar47
+	}
+	8180.12.18 = {
+		holder = lineofthrar49
+	}
+	8294.1.22 = {
+		holder = lineofthrar49son
+	}
+	8360.2.5 = {
+		holder = lineofthrar51
+	}
+	8479.6.18 = {
+		holder = lineofthrarIV
+	}
+	8479.6.21 = {
+		holder = lineofbavor42
+	}
+	8580.6.11 = {
+		holder = lineofbavor44
+	}
+	8606.4.5 = {
+		holder = lineofbavor46
+	}
+	8674.12.13 = {
+		holder = lineofbavorIV
+	}
+	8928.3.6 = {
+		holder = lineofbavor50
+	}
+	8944.1.25 = {
+		holder = lineofbavor52
+	}
+	9098.7.24 = {
+		holder = lineofbavor54
+	}
+	9282.3.7 = {
+		holder = lineofbavor56
+	}
+	9423.6.23 = {
+		holder = lineofbavor58
+	}
+	9593.3.23 = {
+		holder = lineofbavor60
+	}
+	9638.12.27 = {
+		holder = lineofbavor62
+	}
+	9839.11.23 = {
+		holder = lineofbavor64
+	}
+	9998.2.14 = {
+		holder = lineofbavorV
+	}
+	10167.12.19 = {
+		holder = lineofbavor68
+	}
+	10342.4.22 = {
+		holder = lineofbavor70
+	}
+	10439.2.23 = {
+		holder = lineofbavor72
+	}
+	10561.12.24 = {
+		holder = lineofbavor74
+	}
+	10710.7.6 = {
+		holder = lineofbavor76
+	}
+	10965.3.2 = {
+		holder = lineofbavor78
+	}
+	11105.8.16 = {
+		holder = lineofbavor80
+	}
+	11116.7.16 = {
+		holder = lineofbavor82
+	}
+	11322.12.26 = {
+		holder = lineofbavor84
+	}
+	11498.6.26 = {
+		holder = lineofbavorVI
+	}
+	11684.12.21 = {
+		holder = lineofbavor88
+	}
+	11743.4.10 = {
+		holder = 0
+	}
+}
+k_tumunamahal = {
+	6217.11.16 = {
+		holder = lineofthrarII
+	}
+	6480.2.13 = {
+		holder = lineofthrar21
+	}
+	6514.3.24 = {
+		holder = lineofthrar23
+	}
+	6589.1.4 = {
+		holder = lineofthrarIII
+	}
+	6716.9.3 = {
+		holder = lineofthrar27b
+	}
+	6735.8.27 = {
+		holder = lineofthrar27c
+	}
+	6912.1.2 = {
+		holder = lineofthrar29
+	}
+	7024.6.19 = {
+		holder = lineofthrar31
+	}
+	7127.6.23 = {
+		holder = lineofthrar33
+	}
+	7249.12.1 = {
+		holder = lineofthrar35
+	}
+	7395.3.9 = {
+		holder = lineofthrar37
+	}
+	7533.1.26 = {
+		holder = lineofthrar39
+	}
+	7658.11.17 = {
+		holder = lineofthrar41
+	}
+	7793.12.18 = {
+		holder = lineofthrar43
+	}
+	7943.5.17 = {
+		holder = lineofthrar45
+	}
+	8049.1.21 = {
+		holder = lineofthrar47
+	}
+	8180.12.18 = {
+		holder = lineofthrar49
+	}
+	8294.1.22 = {
+		holder = lineofthrar49son
+	}
+	8360.2.5 = {
+		holder = lineofthrar51
+	}
+	8479.6.18 = {
+		holder = lineofthrarIV
+	}
+	8479.6.21 = {
+		holder = lineofbavor42
+	}
+	8580.6.11 = {
+		holder = lineofbavor44
+	}
+	8606.4.5 = {
+		holder = lineofbavor46
+	}
+	8674.12.13 = {
+		holder = lineofbavorIV
+	}
+	8928.3.6 = {
+		holder = lineofbavor50
+	}
+	8944.1.25 = {
+		holder = lineofbavor52
+	}
+	9098.7.24 = {
+		holder = lineofbavor54
+	}
+	9282.3.7 = {
+		holder = lineofbavor56
+	}
+	9423.6.23 = {
+		holder = lineofbavor58
+	}
+	9593.3.23 = {
+		holder = lineofbavor60
+	}
+	9638.12.27 = {
+		holder = lineofbavor62
+	}
+	9839.11.23 = {
+		holder = lineofbavor64
+	}
+	9998.2.14 = {
+		holder = lineofbavorV
+	}
+	10167.12.19 = {
+		holder = lineofbavor68
+	}
+	10342.4.22 = {
+		holder = lineofbavor70
+	}
+	10439.2.23 = {
+		holder = lineofbavor72
+	}
+	10561.12.24 = {
+		holder = lineofbavor74
+	}
+	10710.7.6 = {
+		holder = lineofbavor76
+	}
+	10965.3.2 = {
+		holder = lineofbavor78
+	}
+	11105.8.16 = {
+		holder = lineofbavor80
+	}
+	11116.7.16 = {
+		holder = lineofbavor82
+	}
+	11322.12.26 = {
+		holder = lineofbavor84
+	}
+	11498.6.26 = {
+		holder = lineofbavorVI
+	}
+	11684.12.21 = {
+		holder = lineofbavor88
+	}
+	11743.4.10 = {
+		holder = 0
+	}
+}
+k_khazad_madur = {
+	6218.7.10 = {
+		holder = lineofbavorII
+	}
+	6267.4.20 = {
+		holder = lineofbavor13
+	}
+	6467.8.12 = {
+		holder = lineofbavor16
+	}
+	6609.7.2 = {
+		holder = lineofbavorIII
+	}
+	6828.3.21 = {
+		holder = lineofbavor20
+	}
+	6889.1.6 = {
+		holder = lineofbavor22
+	}
+	7095.10.11 = {
+		holder = lineofbavor24
+	}
+	7217.4.14 = {
+		holder = lineofbavor26
+	}
+	7357.8.12 = {
+		holder = lineofbavor28
+	}
+	7508.11.22 = {
+		holder = lineofbavor30
+	}
+	7749.9.12 = {
+		holder = lineofbavor32
+	}
+	7932.11.4 = {
+		holder = lineofbavor34
+	}
+	8009.9.6 = {
+		holder = lineofbavor36
+	}
+	8267.1.16 = {
+		holder = lineofbavor38
+	}
+	8320.2.27 = {
+		holder = lineofbavor40
+	}
+	8433.2.25 = {
+		holder = lineofbavor42
+	}
+	8580.6.11 = {
+		holder = lineofbavor44
+	}
+	8606.4.5 = {
+		holder = lineofbavor46
+	}
+	8674.12.13 = {
+		holder = lineofbavorIV
+	}
+	8928.3.6 = {
+		holder = lineofbavor50
+	}
+	8944.1.25 = {
+		holder = lineofbavor52
+	}
+	9098.7.24 = {
+		holder = lineofbavor54
+	}
+	9282.3.7 = {
+		holder = lineofbavor56
+	}
+	9423.6.23 = {
+		holder = lineofbavor58
+	}
+	9593.3.23 = {
+		holder = lineofbavor60
+	}
+	9638.12.27 = {
+		holder = lineofbavor62
+	}
+	9839.11.23 = {
+		holder = lineofbavor64
+	}
+	9998.2.14 = {
+		holder = lineofbavorV
+	}
+	10167.12.19 = {
+		holder = lineofbavor68
+	}
+	10342.4.22 = {
+		holder = lineofbavor70
+	}
+	10439.2.23 = {
+		holder = lineofbavor72
+	}
+	10561.12.24 = {
+		holder = lineofbavor74
+	}
+	10710.7.6 = {
+		holder = lineofbavor76
+	}
+	10965.3.2 = {
+		holder = lineofbavor78
+	}
+	11105.8.16 = {
+		holder = lineofbavor80
+	}
+	11116.7.16 = {
+		holder = lineofbavor82
+	}
+	11322.12.26 = {
+		holder = lineofbavor84
+	}
+	11498.6.26 = {
+		holder = lineofbavorVI
+	}
+	11684.12.21 = {
+		holder = lineofbavor88
+	}
+	11743.4.10 = {
+		holder = 0
+	}
+}
+d_nhazadh = {
+	10148.10.6 = {
+		holder = lineof27thdynasty1
+	}
+	10167.11.11 = {
+		holder = lineof27thdynasty3
+	}
+	10195.6.17 = {
+		holder = lineof27thdynasty5
+	}
+	10221.5.28 = {
+		holder = lineof27thdynasty7
+	}
+	10225.9.15 = {
+		holder = lineof27thdynasty7brother
+	}
+	10253.6.24 = {
+		holder = lineof27thdynasty9
+	}
+	10291.1.26 = {
+		holder = lineof27thdynasty9brother
+	}
+	10300.5.12 = {
+		holder = lineof27thdynasty11
+	}
+	10311.12.25 = {
+		holder = lineof27thdynasty13
+	}
+	10356.12.1 = {
+		holder = lineof27thdynasty15
+	}
+	10384.10.28 = {
+		holder = lineof27thdynasty17
+	}
+	10403.11.27 = {
+		holder = lineof27thdynasty26
+	}
+	10409.6.6 = {
+		holder = lineof28thdynasty9
+	}
+	10430.3.15 = {
+		holder = lineof28thdynasty11
+	}
+	10438.8.28 = {
+		holder = lineof28thdynasty13
+	}
+	10505.6.3 = {
+		holder = lineof28thdynasty23
+	}
+	10509.4.7 = {
+		holder = lineof28thdynasty17
+	}
+	10550.3.19 = {
+		holder = lineof28thdynasty19
+	}
+	10567.1.1 = {
+		holder = 0
+	}
+}
+c_formenos = {
+	1217.1.1 = {
+		holder = lineoffinwe3
+		change_development_level = 20
+	}
+	4906.1.1 = { # 1490 : Fëanor banni, seigneur indépendant de Formenos
+		holder = lineoffinwe3
+		government = elven_government
+		liege = 0
+	}
+	4957.1.2 = {
+		holder = lineoffinwe8
+	}
+}
+c_ezellohar = {
+	500.1.12 = {
+		holder = lineofmanwe
+		change_development_level = 30
+	}
+	4906.1.1 = {
+		holder = lineofmanwe
+		government = elven_government
+		liege = 0
+	}
+}
+c_eldamar = {
+	500.1.12 = {
+		holder = lineofmanwe
+		change_development_level = 30
+	}
+	4906.1.1 = {
+		holder = lineofmanwe
+		government = elven_government
+	}
+}
+
+e_valinor = {
+	500.1.12 = {
+		holder = lineofmanwe
+		government = elven_government
+	}
+	4906.1.1 = {
+		holder = lineofmanwe
+		government = elven_government
+		liege = 0
+	}
+}

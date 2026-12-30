@@ -1,0 +1,128 @@
+﻿bel42_remove_marks = {
+ if = { limit = { has_character_modifier = bel38_doom } remove_character_modifier = bel38_doom }
+ if = { limit = { has_character_modifier = valar_ban_modifier } remove_character_modifier = valar_ban_modifier }
+}
+bel42_ally = {
+ if = { limit = { $WHO$ ?= { is_alive = yes } NOT = { is_allied_to = $WHO$ } }
+  save_scope_as = bel42_ally_leader
+  create_alliance = $WHO$
+ }
+}
+bel42_feud = {
+ save_scope_as = bel42_avenger
+ if = { limit = { character:lineoffinwe3 ?= { is_alive = yes } NOT = { has_relation_nemesis = character:lineoffinwe3 } }
+  set_relation_nemesis = character:lineoffinwe3
+ }
+ character:lineoffinwe3 = { every_child = {
+  limit = { is_alive = yes is_male = yes NOT = { has_relation_rival = scope:bel42_avenger } }
+  set_relation_rival = scope:bel42_avenger
+ } }
+}
+bel42_olwe_camp = {
+ if = { limit = { NOT = { has_title = title:d_laamp_bel42_olwe } }
+  create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+  bel_exile21_camp_grant = { CAMP = d_laamp_bel42_olwe }
+  title:k_alqualonde = { change_title_holder_include_vassals = { holder = character:bel_ciryatan change = scope:bel_exile21_titles } }
+  title:c_valinor_3 = { change_title_holder = { holder = character:bel_ciryatan change = scope:bel_exile21_titles take_baronies = yes } }
+  resolve_title_and_vassal_change = scope:bel_exile21_titles
+  character:bel_ciryatan = { set_primary_title_to = title:k_alqualonde set_realm_capital = title:c_valinor_3 if = { limit = { has_global_variable = bel166_manwe_path } bel118_sworn_to = { LIEGE = character:lineofgandalf } } else = { bel118_sworn_to = { LIEGE = character:lineofmanwe } } }
+  add_character_flag = bel_harvest_playable
+  bel_exile21_open_camp = { CAMP = d_laamp_bel42_olwe COUNTY = c_valinor_3 }
+  title:d_laamp_bel42_olwe = { set_coa = character:lineofolwe1.house }
+  if = { limit = { has_trait = sailed_west } remove_trait = sailed_west }
+  add_character_flag = bel42_olwe_abroad
+  # Eärwen remains at Tirion, including when Olwë joins Manwë.
+  every_child = { limit = { NOT = { wotgj_va_tirion_resident = yes } } bel_exile21_join = { LEADER = character:lineofolwe1 } }
+  every_spouse = { bel_exile21_join = { LEADER = character:lineofolwe1 } }
+  wotgj_va_restore_tirion = yes
+ }
+}
+bel42_elewen_camp = {
+ create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+ bel_exile21_camp_grant = { CAMP = d_laamp_bel42_elewen }
+ title:c_tol_eressea = { if = { limit = { holder ?= character:bel_ciryatan }
+  change_title_holder = { holder = character:lineofolwe1 change = scope:bel_exile21_titles take_baronies = yes }
+ } }
+ resolve_title_and_vassal_change = scope:bel_exile21_titles
+ add_character_flag = bel_harvest_playable
+ bel_exile21_open_camp = { CAMP = d_laamp_bel42_elewen COUNTY = c_valinor_3 }
+ title:d_laamp_bel42_elewen = { set_coa = character:elewen_himring.house }
+ character:bel_ciryatan = { bel_exile21_join = { LEADER = character:elewen_himring } }
+ add_character_flag = bel126_issued_host
+ set_variable = { name = bel126_issue_teleri_light_infantry value = 50 }
+ spawn_army = { save_scope_as = bel34_new_host name = bel42.sailors location = title:c_valinor_3.title_province uses_supply = no inheritable = yes men_at_arms = { type = teleri_light_infantry men = var:bel126_issue_teleri_light_infantry } }
+ bel34_remember_host = yes
+ bel42_feud = yes
+}
+bel42_close = {
+ save_scope_as = bel42_settler
+ every_courtier_or_guest = { add_to_list = bel42_followers_$CAMP$ }
+ if = { limit = { exists = domicile } destroy_laamp_effect = { ADVENTURER = scope:bel42_settler } }
+ bel40_close_camp = yes
+ if = { limit = { has_title = title:$CAMP$ } destroy_title = title:$CAMP$ }
+ change_government = elven_government
+ every_in_list = { list = bel42_followers_$CAMP$ limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+  scope:bel42_settler = { add_courtier = prev }
+ }
+}
+bel42_balar = {
+ province:9071 = { set_holding_type = elven_holding }
+ create_title_and_vassal_change = { type = granted save_scope_as = bel42_balar_grant add_claim_on_loss = no }
+ title:d_bel_balar = { change_title_holder = { holder = character:lineofolwe1 change = scope:bel42_balar_grant } }
+ title:c_bel_0250 = { change_title_holder = { holder = character:lineofolwe1 change = scope:bel42_balar_grant take_baronies = yes }
+  set_county_culture = character:lineofolwe1.culture set_county_faith = character:lineofolwe1.faith }
+ resolve_title_and_vassal_change = scope:bel42_balar_grant
+ bel134_close_at_home = { COUNTY = title:c_bel_0250 }
+ bel42_close = { CAMP = d_laamp_bel42_olwe }
+ set_primary_title_to = title:d_bel_balar
+ if = { limit = { exists = liege }
+  create_title_and_vassal_change = { type = independency save_scope_as = bel42_ind }
+  becomes_independent = { change = scope:bel42_ind } resolve_title_and_vassal_change = scope:bel42_ind
+ }
+ bel134_finish_settlement = { COUNTY = title:c_bel_0250 }
+ set_location = province:9071 every_army = { limit = { is_army_in_combat = no } set_army_location = province:9071 }
+ if = { limit = { has_global_variable = bel42_refused } bel42_feud = yes }
+}
+bel42_depart_doriath = {
+ if = { limit = { NOT = { has_character_flag = bel42_to_doriath } }
+  add_character_flag = bel42_to_doriath
+  remove_global_variable = bel42_with_fingolfin remove_global_variable = bel42_waiting
+  if = { limit = { is_allied_to = character:lineoffinwe5 } break_alliance = character:lineoffinwe5 }
+  if = { limit = { character:lineofelwe1 ?= { is_alive = yes exists = capital_province } }
+   current_travel_plan ?= { abort_travel_plan = yes }
+   set_variable = { name = bel42_destination value = character:lineofelwe1.capital_province }
+   bel34_sail = { DEST = var:bel42_destination } trigger_event = { id = bel42.9 days = 2 }
+  }
+  else = { trigger_event = bel42.12 }
+ }
+}
+bel42_find_county = {
+ remove_variable = bel42_offer
+ character:lineofelwe1 = { random_held_title = {
+  limit = { tier = tier_county kingdom = title:k_doriath NOT = { this = character:lineofelwe1.capital_county } }
+  save_scope_as = bel42_gift
+  character:elewen_himring = { set_variable = { name = bel42_offer value = scope:bel42_gift } }
+ } }
+ if = { limit = { NOT = { has_variable = bel42_offer } }
+  character:lineofelwe1 = { random_held_title = {
+   limit = { tier = tier_county NOT = { this = character:lineofelwe1.capital_county } }
+   save_scope_as = bel42_gift
+   character:elewen_himring = { set_variable = { name = bel42_offer value = scope:bel42_gift } }
+  } }
+ }
+}
+bel42_other_departure = {
+ if = { limit = { NOT = { has_character_flag = bel42_break_seen } }
+  add_character_flag = bel42_break_seen
+  trigger_event = bel42.13
+ }
+}
+
+bel43_settle_company = {
+ if = { limit = { is_alive = yes is_landless_adventurer = yes }
+  remove_character_flag = bel36_choice_pending
+  add_character_flag = bel36_decided
+  bel36_settle = yes
+  bel39_settle_allies = yes
+ }
+}

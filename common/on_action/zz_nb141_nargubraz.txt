@@ -1,0 +1,59 @@
+﻿# Rhanzî holds a territorial kingdom together with the traditional folk title.
+on_game_start = { on_actions = { nb141_crown } }
+on_game_start_after_lobby = { on_actions = { nb141_vassals } }
+nb141_crown = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = {
+  character:lineofthrar0e ?= {
+   if = {
+    limit = { is_alive = yes has_title = title:c_nb_15 }
+    if = { limit = { NOT = { exists = title:k_nargubraz.holder } } get_title = title:k_nargubraz }
+    if = { limit = { NOT = { exists = title:k_thrars_folk.holder } } get_title = title:k_thrars_folk }
+    if = { limit = { NOT = { has_government = feudal_government } } change_government = feudal_government }
+    if = { limit = { has_title = title:k_thrars_folk primary_title.tier = tier_kingdom } set_primary_title_to = title:k_thrars_folk }
+    if = { limit = { NOT = { capital_county = title:c_nb_15 } } set_realm_capital = title:c_nb_15 }
+   }
+  }
+  if = {
+   limit = { exists = dynasty:dynasty_thrar.dynasty_founder.house }
+   title:k_thrars_folk = { set_coa = dynasty:dynasty_thrar.dynasty_founder.house }
+   title:k_nargubraz = { set_coa = dynasty:dynasty_thrar.dynasty_founder.house }
+   title:d_nb_03 = { set_coa = dynasty:dynasty_thrar.dynasty_founder.house }
+  }
+ }
+}
+nb141_vassals = {
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  title:k_nargubraz.holder ?= { has_title = title:c_nb_15 has_title = title:k_thrars_folk }
+ }
+ effect = {
+  title:k_nargubraz.holder = {
+   if = { limit = { primary_title.tier = tier_kingdom } set_primary_title_to = title:k_thrars_folk }
+   if = { limit = { NOT = { capital_county = title:c_nb_15 } } set_realm_capital = title:c_nb_15 }
+   if = {
+    limit = { OR = { game_start_date = 5118.3.20 game_start_date = 4972.1.1 } is_ai = no this = character:lineofthrar0e }
+    trigger_event = { id = bel27_intro.11 days = 1 }
+   }
+  }
+  title:d_nb_01.holder ?= { if = { limit = { NOT = { this = title:k_thrars_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thrars_folk.holder } } }
+  title:c_nb_01.holder ?= { if = { limit = { NOT = { this = title:d_nb_01.holder } } bel118_sworn_to = { LIEGE = title:d_nb_01.holder } } }
+  title:c_nb_06.holder ?= { if = { limit = { NOT = { this = title:d_nb_01.holder } } bel118_sworn_to = { LIEGE = title:d_nb_01.holder } } }
+  title:d_nb_02.holder ?= { if = { limit = { NOT = { this = title:k_thrars_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thrars_folk.holder } } }
+  title:c_nb_07.holder ?= { if = { limit = { NOT = { this = title:d_nb_02.holder } } bel118_sworn_to = { LIEGE = title:d_nb_02.holder } } }
+  title:c_nb_11.holder ?= { if = { limit = { NOT = { this = title:d_nb_02.holder } } bel118_sworn_to = { LIEGE = title:d_nb_02.holder } } }
+  title:c_nb_12.holder ?= { if = { limit = { NOT = { this = title:k_thrars_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thrars_folk.holder } } }
+  title:c_nb_16.holder ?= { if = { limit = { NOT = { this = title:k_thrars_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thrars_folk.holder } } }
+  title:d_nb_04.holder ?= { if = { limit = { NOT = { this = title:k_thrars_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thrars_folk.holder } } }
+  title:c_nb_18.holder ?= { if = { limit = { NOT = { this = title:d_nb_04.holder } } bel118_sworn_to = { LIEGE = title:d_nb_04.holder } } }
+  title:d_nb_05.holder ?= { if = { limit = { NOT = { this = title:k_thrars_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thrars_folk.holder } } }
+  title:c_nb_23.holder ?= { if = { limit = { NOT = { this = title:d_nb_05.holder } } bel118_sworn_to = { LIEGE = title:d_nb_05.holder } } }
+  title:c_nb_26.holder ?= { if = { limit = { NOT = { this = title:d_nb_05.holder } } bel118_sworn_to = { LIEGE = title:d_nb_05.holder } } }
+  title:d_nb_06.holder ?= { if = { limit = { NOT = { this = title:k_thrars_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thrars_folk.holder } } }
+  title:c_nb_30.holder ?= { if = { limit = { NOT = { this = title:d_nb_06.holder } } bel118_sworn_to = { LIEGE = title:d_nb_06.holder } } }
+  title:c_nb_32.holder ?= { if = { limit = { NOT = { this = title:d_nb_06.holder } } bel118_sworn_to = { LIEGE = title:d_nb_06.holder } } }
+  title:d_nb_07.holder ?= { if = { limit = { NOT = { this = title:k_thrars_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thrars_folk.holder } } }
+  title:c_nb_35.holder ?= { if = { limit = { NOT = { this = title:d_nb_07.holder } } bel118_sworn_to = { LIEGE = title:d_nb_07.holder } } }
+  title:c_nb_38.holder ?= { if = { limit = { NOT = { this = title:d_nb_07.holder } } bel118_sworn_to = { LIEGE = title:d_nb_07.holder } } }
+ }
+}

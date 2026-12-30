@@ -1,0 +1,575 @@
+belalpha17_1_wife = {
+ name = belalpha17_1_wife_name
+ female = yes
+ culture = longbeards
+ religion = faith_khazad
+ dynasty = dynasty_delingur
+ dna = belalpha17_1_wife_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = diligent
+ trait = patient
+ trait = just
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 8
+ stewardship = 11
+ intrigue = 6
+ learning = 8
+ prowess = 6
+ 4570.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofdurinI }
+ 5000.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_1_son = {
+ name = belalpha17_1_son_name
+ culture = longbeards
+ religion = faith_khazad
+ dynasty = dynasty_durin
+ dna = belalpha17_1_son_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = lineofdurinI
+ mother = belalpha17_1_wife
+ trait = patient
+ trait = temperate
+ trait = gregarious
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 13
+ stewardship = 11
+ intrigue = 6
+ learning = 9
+ prowess = 13
+ 4700.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4835.1.1 = { add_spouse = belalpha17_1_daughter_in_law }
+ 4906.1.1 = { employer = lineofdurinI }
+ 5030.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_1_daughter_in_law = {
+ name = belalpha17_1_daughter_in_law_name
+ female = yes
+ culture = longbeards
+ religion = faith_khazad
+ dynasty = dynasty_braveheart
+ dna = belalpha17_1_daughter_in_law_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = calm
+ trait = generous
+ trait = stubborn
+ trait = education_stewardship_3
+ diplomacy = 13
+ martial = 10
+ stewardship = 13
+ intrigue = 9
+ learning = 11
+ prowess = 7
+ 4740.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofdurinI }
+ 5070.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_1_grandson = {
+ name = belalpha17_1_grandson_name
+ culture = longbeards
+ religion = faith_khazad
+ dynasty = dynasty_durin
+ dna = belalpha17_1_grandson_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = belalpha17_1_son
+ mother = belalpha17_1_daughter_in_law
+ trait = patient
+ trait = temperate
+ trait = gregarious
+ trait = education_stewardship_3
+ diplomacy = 13
+ martial = 15
+ stewardship = 13
+ intrigue = 9
+ learning = 11
+ prowess = 13
+ 4860.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofdurinI }
+ 5180.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_2_son = {
+ name = belalpha17_2_son_name
+ culture = firebeards
+ religion = faith_khazad
+ dynasty = dynasty_uri
+ dna = belalpha17_2_son_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = lineofuri0e
+ mother = lineofuri0f
+ trait = stubborn
+ trait = honest
+ trait = diligent
+ trait = education_diplomacy_3
+ diplomacy = 11
+ martial = 14
+ stewardship = 12
+ intrigue = 7
+ learning = 10
+ prowess = 14
+ 4700.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4835.1.1 = { add_spouse = belalpha17_2_daughter_in_law }
+ 4906.1.1 = { employer = lineofuri0e }
+ 5030.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_2_daughter_in_law = {
+ name = belalpha17_2_daughter_in_law_name
+ female = yes
+ culture = firebeards
+ religion = faith_khazad
+ dynasty = dynasty_borri
+ dna = belalpha17_2_daughter_in_law_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = diligent
+ trait = patient
+ trait = just
+ trait = education_stewardship_3
+ diplomacy = 14
+ martial = 11
+ stewardship = 14
+ intrigue = 10
+ learning = 12
+ prowess = 8
+ 4740.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofuri0e }
+ 5070.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_2_grandson = {
+ name = belalpha17_2_grandson_name
+ culture = firebeards
+ religion = faith_khazad
+ dynasty = dynasty_uri
+ dna = belalpha17_2_grandson_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = belalpha17_2_son
+ mother = belalpha17_2_daughter_in_law
+ trait = stubborn
+ trait = honest
+ trait = diligent
+ trait = education_diplomacy_3
+ diplomacy = 9
+ martial = 16
+ stewardship = 14
+ intrigue = 5
+ learning = 12
+ prowess = 14
+ 4860.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofuri0e }
+ 5180.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_3_son = {
+ name = belalpha17_3_son_name
+ culture = broadbeams
+ religion = faith_khazad
+ dynasty = dynasty_dwalin
+ dna = belalpha17_3_son_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = lineofdwalin1
+ mother = lineofdwalin2
+ trait = calm
+ trait = just
+ trait = generous
+ trait = education_martial_4
+ diplomacy = 12
+ martial = 15
+ stewardship = 13
+ intrigue = 8
+ learning = 11
+ prowess = 15
+ 4700.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4835.1.1 = { add_spouse = belalpha17_3_daughter_in_law }
+ 4906.1.1 = { employer = lineofdwalin1 }
+ 5030.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_3_daughter_in_law = {
+ name = belalpha17_3_daughter_in_law_name
+ female = yes
+ culture = broadbeams
+ religion = faith_khazad
+ dynasty = dynasty_dourhand
+ dna = belalpha17_3_daughter_in_law_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = temperate
+ trait = honest
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 12
+ stewardship = 15
+ intrigue = 6
+ learning = 8
+ prowess = 9
+ 4740.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofdwalin1 }
+ 5070.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_3_grandson = {
+ name = belalpha17_3_grandson_name
+ culture = broadbeams
+ religion = faith_khazad
+ dynasty = dynasty_dwalin
+ dna = belalpha17_3_grandson_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = belalpha17_3_son
+ mother = belalpha17_3_daughter_in_law
+ trait = calm
+ trait = just
+ trait = generous
+ trait = education_martial_4
+ diplomacy = 10
+ martial = 17
+ stewardship = 15
+ intrigue = 6
+ learning = 13
+ prowess = 15
+ 4860.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofdwalin1 }
+ 5180.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_4_son = {
+ name = belalpha17_4_son_name
+ culture = ironfists
+ religion = faith_eastern_khazad
+ dynasty = dynasty_sindri
+ dna = belalpha17_4_son_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = lineofsindri0e
+ mother = lineofsindri0f
+ trait = brave
+ trait = diligent
+ trait = just
+ trait = education_martial_3
+ diplomacy = 13
+ martial = 16
+ stewardship = 14
+ intrigue = 9
+ learning = 12
+ prowess = 16
+ 4700.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4835.1.1 = { add_spouse = belalpha17_4_daughter_in_law }
+ 4906.1.1 = { employer = lineofsindri0e }
+ 5030.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_4_daughter_in_law = {
+ name = belalpha17_4_daughter_in_law_name
+ female = yes
+ culture = ironfists
+ religion = faith_eastern_khazad
+ dynasty = dynasty_mazun
+ dna = belalpha17_4_daughter_in_law_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = calm
+ trait = generous
+ trait = stubborn
+ trait = education_stewardship_3
+ diplomacy = 11
+ martial = 13
+ stewardship = 16
+ intrigue = 7
+ learning = 9
+ prowess = 10
+ 4740.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofsindri0e }
+ 5070.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_4_grandson = {
+ name = belalpha17_4_grandson_name
+ culture = ironfists
+ religion = faith_eastern_khazad
+ dynasty = dynasty_sindri
+ dna = belalpha17_4_grandson_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = belalpha17_4_son
+ mother = belalpha17_4_daughter_in_law
+ trait = brave
+ trait = diligent
+ trait = just
+ trait = education_martial_3
+ diplomacy = 11
+ martial = 12
+ stewardship = 10
+ intrigue = 7
+ learning = 8
+ prowess = 16
+ 4860.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofsindri0e }
+ 5180.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_5_son = {
+ name = belalpha17_5_son_name
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ dynasty = dynasty_thulin
+ dna = belalpha17_5_son_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = lineofthulin0e
+ mother = lineofthulin0f
+ trait = patient
+ trait = temperate
+ trait = gregarious
+ trait = education_stewardship_3
+ diplomacy = 9
+ martial = 17
+ stewardship = 15
+ intrigue = 5
+ learning = 13
+ prowess = 17
+ 4700.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4835.1.1 = { add_spouse = belalpha17_5_daughter_in_law }
+ 4906.1.1 = { employer = lineofthulin0e }
+ 5030.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_5_daughter_in_law = {
+ name = belalpha17_5_daughter_in_law_name
+ female = yes
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ dynasty = dynasty_hevdrok
+ dna = belalpha17_5_daughter_in_law_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = diligent
+ trait = patient
+ trait = just
+ trait = education_stewardship_3
+ diplomacy = 12
+ martial = 8
+ stewardship = 11
+ intrigue = 8
+ learning = 10
+ prowess = 11
+ 4740.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofthulin0e }
+ 5070.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_5_grandson = {
+ name = belalpha17_5_grandson_name
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ dynasty = dynasty_thulin
+ dna = belalpha17_5_grandson_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = belalpha17_5_son
+ mother = belalpha17_5_daughter_in_law
+ trait = patient
+ trait = temperate
+ trait = gregarious
+ trait = education_stewardship_3
+ diplomacy = 12
+ martial = 13
+ stewardship = 11
+ intrigue = 8
+ learning = 9
+ prowess = 17
+ 4860.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofthulin0e }
+ 4965.6.18 = { add_spouse = oro_nurad_wife }
+ 5180.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_6_son = {
+ name = belalpha17_6_son_name
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ dynasty = dynasty_thrar
+ dna = belalpha17_6_son_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = lineofthrar0e
+ mother = lineofthrar0f
+ trait = stubborn
+ trait = honest
+ trait = diligent
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 12
+ stewardship = 10
+ intrigue = 6
+ learning = 8
+ prowess = 18
+ 4700.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4835.1.1 = { add_spouse = belalpha17_6_daughter_in_law }
+ 4906.1.1 = { employer = lineofthrar0e }
+ 5030.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_6_daughter_in_law = {
+ name = belalpha17_6_daughter_in_law_name
+ female = yes
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ dynasty = dynasty_ramdin
+ dna = belalpha17_6_daughter_in_law_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = temperate
+ trait = honest
+ trait = education_stewardship_3
+ diplomacy = 13
+ martial = 9
+ stewardship = 12
+ intrigue = 9
+ learning = 11
+ prowess = 12
+ 4740.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofthrar0e }
+ 5070.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_6_grandson = {
+ name = belalpha17_6_grandson_name
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ dynasty = dynasty_thrar
+ dna = belalpha17_6_grandson_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = belalpha17_6_son
+ mother = belalpha17_6_daughter_in_law
+ trait = stubborn
+ trait = honest
+ trait = diligent
+ trait = education_diplomacy_3
+ diplomacy = 13
+ martial = 14
+ stewardship = 12
+ intrigue = 9
+ learning = 10
+ prowess = 18
+ 4860.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofthrar0e }
+ 5180.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_7_son = {
+ name = belalpha17_7_son_name
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ dynasty = dynasty_bavor
+ dna = belalpha17_7_son_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = lineofbavor0e
+ mother = lineofbavor0f
+ trait = calm
+ trait = just
+ trait = generous
+ trait = education_martial_4
+ diplomacy = 11
+ martial = 13
+ stewardship = 11
+ intrigue = 7
+ learning = 9
+ prowess = 19
+ 4700.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4835.1.1 = { add_spouse = belalpha17_7_daughter_in_law }
+ 4906.1.1 = { employer = lineofbavor0e }
+ 5030.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_7_daughter_in_law = {
+ name = belalpha17_7_daughter_in_law_name
+ female = yes
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ dynasty = dynasty_uthour
+ dna = belalpha17_7_daughter_in_law_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = calm
+ trait = generous
+ trait = stubborn
+ trait = education_stewardship_3
+ diplomacy = 14
+ martial = 10
+ stewardship = 13
+ intrigue = 10
+ learning = 12
+ prowess = 6
+ 4740.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofbavor0e }
+ 5070.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_7_grandson = {
+ name = belalpha17_7_grandson_name
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ dynasty = dynasty_bavor
+ dna = belalpha17_7_grandson_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = belalpha17_7_son
+ mother = belalpha17_7_daughter_in_law
+ trait = calm
+ trait = just
+ trait = generous
+ trait = education_martial_4
+ diplomacy = 9
+ martial = 15
+ stewardship = 13
+ intrigue = 5
+ learning = 11
+ prowess = 19
+ 4860.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = lineofbavor0e }
+ 5180.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_8_wife = {
+ name = belalpha17_8_wife_name
+ female = yes
+ culture = broadbeams
+ religion = faith_khazad
+ dynasty = dynasty_hargrim
+ dna = belalpha17_8_wife_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = temperate
+ trait = honest
+ trait = education_stewardship_3
+ diplomacy = 12
+ martial = 9
+ stewardship = 12
+ intrigue = 8
+ learning = 10
+ prowess = 6
+ 4820.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = belalpha11_eldran }
+ 5140.1.1 = { death = { death_reason = death_natural_causes } }
+}
+belalpha17_8_son = {
+ name = belalpha17_8_son_name
+ culture = broadbeams
+ religion = faith_khazad
+ dynasty = dynasty_eldran
+ dna = belalpha17_8_son_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ father = belalpha11_eldran
+ mother = belalpha17_8_wife
+ trait = brave
+ trait = diligent
+ trait = just
+ trait = education_martial_3
+ diplomacy = 12
+ martial = 14
+ stewardship = 12
+ intrigue = 8
+ learning = 10
+ prowess = 12
+ 4880.1.1 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family add_character_flag = bel1490_historical_character add_character_flag = has_scripted_appearance } }
+ 4906.1.1 = { employer = belalpha11_eldran }
+ 5210.1.1 = { death = { death_reason = death_natural_causes } }
+}

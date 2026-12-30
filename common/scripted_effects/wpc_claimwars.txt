@@ -1,0 +1,196 @@
+﻿# Called before the Battle of Palisor clears the war. A genuine claimant
+# pledged to the winning side passes the right of support on with the
+# company. No reference to the king's separate house title is ever saved.
+wpc_prepare_claimwars = {
+ if = {
+  limit = { scope:war ?= { using_cb = wpc_temple_cb } }
+  scope:war = { save_temporary_scope_as = wpc_cw_battle }
+ }
+ else_if = {
+  limit = { global_var:wpc_war ?= { using_cb = wpc_temple_cb } }
+  global_var:wpc_war = { save_temporary_scope_as = wpc_cw_battle }
+ }
+ wpc_prepare_claimwars_$SIDE$ = yes
+}
+# Adventurer companies have a Palisor pledge even if the native military
+# or diplomatic roster did not admit them. An actual enemy is never eligible.
+wpc_claimwars_sworn = {
+ if = {
+  limit = { has_global_variable_list = wpc_$SIDE$ }
+  every_in_global_list = {
+   variable = wpc_$SIDE$
+   limit = {
+    has_character_flag = wpc_$SIDE$_member
+    NOT = { has_character_flag = wpc_$OTHER$_member }
+    wpc_claimwars_participant = { OTHER = $OTHER$ }
+   }
+   save_temporary_scope_as = wpc_cw_candidate
+   if = {
+    limit = { NOT = { scope:wpc_cw_battle ?= { is_$ENEMY$ = scope:wpc_cw_candidate } } }
+    wpc_claimwars_record = { PATRON = $PATRON$ }
+   }
+  }
+ }
+}
+wpc_prepare_claimwars_light = {
+ if = {
+  limit = {
+   has_global_variable = wpc_attacker_won
+   scope:wpc_victor_tuvo ?= { is_alive = yes }
+  }
+  wpc_claimwars_sworn = { SIDE = light OTHER = dark ENEMY = defender PATRON = wpc_victor_tuvo }
+  scope:wpc_cw_battle ?= {
+   every_war_attacker = {
+    limit = { wpc_claimwars_participant = { OTHER = dark } }
+    wpc_claimwars_record = { PATRON = wpc_victor_tuvo }
+   }
+  }
+ }
+}
+wpc_prepare_claimwars_dark = {
+ if = {
+  limit = {
+   has_global_variable = wpc_defender_won
+   scope:wpc_victor_fankil ?= { is_alive = yes }
+  }
+  wpc_claimwars_sworn = { SIDE = dark OTHER = light ENEMY = attacker PATRON = wpc_victor_fankil }
+  scope:wpc_cw_battle ?= {
+   every_war_defender = {
+    limit = { wpc_claimwars_participant = { OTHER = light } }
+    wpc_claimwars_record = { PATRON = wpc_victor_fankil }
+   }
+  }
+ }
+}
+
+wpc_claimwars_record = {
+ primary_title = {
+  save_temporary_scope_as = wpc_cw_camp
+  var:wpc_claimed_kingdom = {
+   set_variable = { name = wpc_cw_company value = scope:wpc_cw_camp }
+   set_variable = { name = wpc_cw_sponsor value = scope:$PATRON$ }
+  }
+ }
+}
+
+# The patron pays once. The Dwarf declares in person, including after
+# inheriting the adventurer title. A blocked start cannot consume prestige.
+wpc_claimwars_launch = {
+ save_scope_as = wpc_cw_ally
+ if = {
+  limit = {
+   wpc_claimwars_shown = { CROWN = $CROWN$ }
+   wpc_claimwars_ready = { CROWN = $CROWN$ }
+  }
+  title:$CROWN$.holder.top_liege = { save_scope_as = wpc_cw_enemy }
+  title:$CROWN$.var:wpc_cw_company.holder = {
+   save_scope_as = wpc_cw_leader
+   set_variable = { name = wpc_cw_opening value = title:$CROWN$ days = 1 }
+   start_war = {
+    cb = wpc_claimwars_cb
+    target = scope:wpc_cw_enemy
+    claimant = scope:wpc_cw_leader
+    target_title = title:$CROWN$
+   }
+   random_character_war = {
+    limit = {
+     using_cb = wpc_claimwars_cb
+     primary_attacker = scope:wpc_cw_leader
+     primary_defender = scope:wpc_cw_enemy
+     casus_belli = { any_target_title = { this = title:$CROWN$ } }
+    }
+    if = {
+     limit = { NOR = { is_attacker = scope:wpc_cw_ally is_defender = scope:wpc_cw_ally } }
+     add_attacker = scope:wpc_cw_ally
+    }
+    if = {
+     limit = { is_attacker = scope:wpc_cw_ally }
+     save_scope_as = wpc_cw_started
+     set_variable = { name = wpc_cw_backer value = scope:wpc_cw_ally }
+    }
+    else = { end_war = invalidated }
+   }
+   remove_variable = wpc_cw_opening
+  }
+ }
+ if = {
+  limit = { NOT = { exists = scope:wpc_cw_started } }
+  add_prestige_no_experience = 500
+ }
+}
+
+# Resolve exactly the territorial claim via the engine's normal mechanism.
+# A personal union or a titular crown of the deposed king is not a war goal.
+wpc_claimwars_install = {
+ ordered_in_list = {
+  list = target_titles
+  order_by = tier
+  max = 1
+  save_scope_as = wpc_cw_realm
+ }
+ if = {
+  limit = {
+   has_global_variable = wpc_defender_won
+   scope:wpc_cw_realm.var:wpc_cw_sponsor ?= {
+    is_alive = yes
+    is_landed = yes
+    has_title = title:e_palisor
+   }
+   OR = {
+    scope:war ?= { wpc_claimwars_partner = yes }
+    AND = {
+     NOT = { exists = scope:war }
+     scope:attacker = {
+      any_character_war = {
+       using_cb = wpc_claimwars_cb
+       primary_attacker = scope:attacker
+       casus_belli = { any_target_title = { this = scope:wpc_cw_realm } }
+       wpc_claimwars_partner = yes
+      }
+     }
+    }
+   }
+  }
+  scope:wpc_cw_realm.var:wpc_cw_sponsor = { save_scope_as = wpc_cw_emperor }
+ }
+ create_title_and_vassal_change = {
+  type = conquest_claim
+  save_scope_as = wpc_cw_change
+  add_claim_on_loss = yes
+ }
+ setup_claim_cb = {
+  titles = target_titles
+  attacker = scope:attacker
+  defender = scope:defender
+  claimant = scope:attacker
+  change = scope:wpc_cw_change
+ }
+ resolve_title_and_vassal_change = scope:wpc_cw_change
+ if = {
+  limit = { scope:attacker = { has_title = scope:wpc_cw_realm } }
+  scope:wpc_cw_realm = {
+   set_variable = wpc_cw_restored
+   remove_variable = wpc_cw_company
+   remove_variable = wpc_cw_sponsor
+  }
+  # The patron may himself serve a hegemon. He is the new king's direct liege.
+  if = {
+   limit = {
+    exists = scope:wpc_cw_emperor
+    scope:attacker = {
+     highest_held_title_tier < tier_empire
+     NOT = { liege ?= scope:wpc_cw_emperor }
+    }
+   }
+   create_title_and_vassal_change = {
+    type = swear_fealty
+    save_scope_as = wpc_cw_fealty
+    add_claim_on_loss = no
+   }
+   scope:attacker = {
+    change_liege = { liege = scope:wpc_cw_emperor change = scope:wpc_cw_fealty }
+   }
+   resolve_title_and_vassal_change = scope:wpc_cw_fealty
+  }
+ }
+}

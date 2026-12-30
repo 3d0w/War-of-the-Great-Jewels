@@ -1,0 +1,12 @@
+﻿on_game_start = { on_actions = { kn_127_sindri_throne_setup } }
+kn_127_sindri_throne_setup = {
+ effect = {
+  province:10474 = {
+   if = {
+    limit = { has_great_building = no has_holding_type = dwarven_holding }
+    add_great_building = wonder_sindri_throne_t4
+    add_to_global_variable_list = { name = lotr_gp_poi_list target = this }
+   }
+  }
+ }
+}

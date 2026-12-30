@@ -1,0 +1,87 @@
+﻿bel41_witness = {
+ every_player = { limit = { OR = { this = character:lineoffinwe5 this = character:lineoffinwe8 } } trigger_event = $EVENT$ }
+}
+bel41_begin_massacre = {
+ if = { limit = { has_global_variable = bel163_march } character:lineofingwe2 = { trigger_event = bel163.2 } }
+ else = {
+ bel34_company = { DO = "remove_character_flag = bel41_mustered every_army = { limit = { is_army_in_combat = no } set_army_location = title:c_valinor_1.title_province }" }
+ character:lineofolwe1 = { remove_character_flag = bel38_mobilized every_army = { limit = { is_army_in_combat = no } set_army_location = title:c_valinor_3.title_province } }
+ set_global_variable = bel34_port_war
+ start_war = { cb = bel34_harbour target = character:lineofolwe1 }
+ trigger_event = { id = bel34.11 days = 1 }
+ }
+}
+bel41_resume_fleet = {
+ remove_global_variable = bel41_mandos_pending
+ character:lineoffinwe3 = { trigger_event = { id = bel39.1 days = 1 } }
+}
+
+bel41_count_regiment = {
+ if = { limit = { regiment_owner ?= scope:bel41_lord is_event_maa_regiment = yes
+    NOT = { is_in_list = bel41_counted }
+    OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } }
+  add_to_list = bel41_counted
+  save_scope_value_as = { name = bel41_men value = maa_current_troops_count }
+  if = { limit = { is_maa_type = noldor_swordsmen }
+   scope:bel41_lord = { add_character_flag = bel41_swords_seen change_variable = { name = bel41_live_swords add = scope:bel41_men } }
+  }
+  else = { scope:bel41_lord = { add_character_flag = bel41_horses_seen change_variable = { name = bel41_live_horses add = scope:bel41_men } } }
+ }
+}
+bel41_dormant = {
+ if = { limit = { NOT = { has_character_flag = bel41_$KIND$_seen } }
+  set_variable = { name = bel41_native value = "number_maa_soldiers_of_type($UNIT$)" }
+  every_maa_regiment = { limit = { is_personal_maa_regiment = yes is_maa_type = $UNIT$ }
+   save_scope_value_as = { name = bel41_personal value = maa_current_troops_count }
+   scope:bel41_lord = { change_variable = { name = bel41_native subtract = scope:bel41_personal } }
+  }
+  if = { limit = { var:bel41_native > 0 } set_variable = { name = bel41_live_$KIND$ value = var:bel41_native } }
+  else_if = { limit = { has_variable = bel41_$KIND$ } set_variable = { name = bel41_live_$KIND$ value = var:bel41_$KIND$ } }
+ }
+}
+bel41_muster_noldor = {
+ if = { limit = { NOT = { has_character_flag = bel41_mustered } any_character_war = { using_cb = bel34_harbour } }
+  add_character_flag = bel41_mustered
+  save_scope_as = bel41_lord
+  set_variable = { name = bel41_live_swords value = 0 }
+  set_variable = { name = bel41_live_horses value = 0 }
+  remove_character_flag = bel41_swords_seen
+  remove_character_flag = bel41_horses_seen
+  if = { limit = { has_variable_list = bel34_host } every_in_list = { variable = bel34_host bel41_count_regiment = yes } }
+  every_maa_regiment = { bel41_count_regiment = yes }
+  every_army = { every_army_maa_regiment = { bel41_count_regiment = yes } }
+  if = { limit = { NOT = { has_variable = bel41_swords } }
+   if = { limit = { this = character:lineoffinwe3 has_character_flag = bel1203_received_host }
+    set_variable = { name = bel41_swords value = { value = 14000 multiply = bel33_good_host_factor round = yes } }
+    set_variable = { name = bel41_horses value = { value = 3000 multiply = bel33_good_host_factor round = yes } }
+   }
+   else_if = { limit = { has_global_variable = bel34_united }
+    set_variable = { name = bel41_swords value = { value = bel33_tirion_swords multiply = 5 divide = 13 floor = yes } }
+    set_variable = { name = bel41_horses value = { value = bel33_tirion_swords add = bel33_tirion_cavalry multiply = 5 divide = 13 floor = yes subtract = var:bel41_swords } }
+    if = { limit = { this = character:lineoffinwe5 }
+     set_variable = { name = bel41_swords value = { value = bel33_tirion_swords subtract = var:bel41_swords } }
+     set_variable = { name = bel41_horses value = { value = bel33_tirion_cavalry subtract = var:bel41_horses } }
+    }
+   }
+  }
+  bel41_dormant = { KIND = swords UNIT = noldor_swordsmen }
+  bel41_dormant = { KIND = horses UNIT = noldor_cavalry }
+  if = { limit = { OR = { var:bel41_live_swords > 0 var:bel41_live_horses > 0 } }
+   if = { limit = { OR = { NOT = { has_character_flag = bel41_swords_seen } NOT = { has_character_flag = bel41_horses_seen } }
+     NOR = {
+      any_maa_regiment = { is_event_maa_regiment = yes NOR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } }
+      any_army = { any_army_maa_regiment = { is_event_maa_regiment = yes NOR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } } }
+     }
+    } destroy_all_event_troops = yes }
+   else = {
+    every_in_list = { list = bel41_counted limit = { regiment_owner ?= scope:bel41_lord } destroy_maa_regiment = yes }
+    if = { limit = { NOT = { has_character_flag = bel41_swords_seen } } set_variable = { name = bel41_live_swords value = 0 } }
+    if = { limit = { NOT = { has_character_flag = bel41_horses_seen } } set_variable = { name = bel41_live_horses value = 0 } }
+   }
+   if = { limit = { this = character:lineoffinwe3 } bel_exile21_raise_share = { NAME = bel1497_feanor_host SWORDS = var:bel41_live_swords CAVALRY = var:bel41_live_horses } }
+   else_if = { limit = { this = character:lineoffinwe5 } bel_exile21_raise_share = { NAME = bel1497_fingolfin_host SWORDS = var:bel41_live_swords CAVALRY = var:bel41_live_horses } }
+   else = { bel_exile21_raise_share = { NAME = bel_exile21_finarfin_host SWORDS = var:bel41_live_swords CAVALRY = var:bel41_live_horses } }
+  }
+  every_army = { limit = { is_army_in_combat = no } set_army_location = title:c_valinor_1.title_province }
+ }
+}

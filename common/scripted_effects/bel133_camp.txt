@@ -1,0 +1,155 @@
+﻿# Character scope. Settlement has its own guarded call with the granted county.
+bel134_anchor_titles = {
+ every_held_title = {
+  limit = { bel136_itinerant_title = yes NOT = { title_capital_county ?= scope:bel133_here.county } }
+  set_capital_county = scope:bel133_here.county
+ }
+}
+
+# The primary title need not own the domicile. Write the actual camp first,
+# then the other held adventurer titles. Do not rely on the effective capital
+# of a landless title or on a cached province as proof of the saved seat.
+bel136_anchor_camp = {
+ scope:bel133_here.county = { save_scope_as = bel136_home_county }
+ save_scope_as = bel136_camper
+ if = {
+  limit = {
+   has_variable = bel40_native_camp
+   has_title = var:bel40_native_camp
+   var:bel40_native_camp = { tier = tier_duchy has_variable = bel40_camp_title }
+  }
+  var:bel40_native_camp = { set_capital_county = scope:bel136_home_county }
+ }
+ every_held_title = {
+  limit = {
+   bel136_itinerant_title = yes
+   NOT = {
+    AND = {
+     has_variable = bel40_camp_title
+     scope:bel136_camper = { has_variable = bel40_native_camp }
+     this = scope:bel136_camper.var:bel40_native_camp
+    }
+   }
+  }
+  set_capital_county = scope:bel136_home_county
+ }
+ remove_variable = bel135_last_camp
+}
+
+bel133_sync_seat = {
+ if = {
+  limit = { bel134_camp_at_rest = yes }
+  domicile.domicile_location = { save_scope_as = bel133_here }
+  bel136_anchor_camp = yes
+ }
+}
+
+# Use the same native reset as the annual adventurer correction. Do not bind a
+# character permanently to the shore and never recall travellers from other plans.
+bel133_follow_home = {
+ set_location_to_default = yes
+ if = {
+  limit = { NOT = { location ?= scope:bel133_here } }
+  set_location = { location = scope:bel133_here stick_to_location = no }
+ }
+}
+
+bel133_sync_home = {
+ if = {
+  limit = { bel134_camp_at_rest = yes }
+  bel133_sync_seat = yes
+  if = {
+   limit = { bel133_available_at_camp = yes num_taken_task_contracts <= 0 }
+   bel133_follow_home = yes
+  }
+  every_courtier_or_guest = {
+   limit = {
+    is_ruler = no
+    bel133_available_at_camp = yes
+    NOT = { location ?= scope:bel133_here }
+   }
+   bel133_follow_home = yes
+  }
+  if = {
+   limit = { NOT = { var:bel133_camp_site ?= scope:bel133_here } }
+   if = {
+    limit = { has_variable = bel133_camp_site is_ai = no bel121_noldor_leader = yes }
+    add_character_flag = { flag = bel133_camp_arrived days = 30 }
+   }
+   set_variable = { name = bel133_camp_site value = scope:bel133_here }
+   # Index the living reserve while it is visible to the native iterators.
+   # The effect also covers a host first revealed after the crossing.
+   if = { limit = { bel121_noldor_leader = yes }
+    save_scope_as = bel126_tracker
+    every_maa_regiment = { bel126_watch_regiment = yes }
+    every_held_title = { every_owned_title_maa_regiment = { bel126_watch_regiment = yes } }
+   }
+  }
+ }
+}
+
+# Queue one short check per character. The callback reads only the current
+# character state. No previous destination is carried in the event scopes.
+bel134_queue_camp_check = {
+ if = {
+  limit = { NOT = { has_character_flag = bel133_sync_pending } }
+  add_character_flag = { flag = bel133_sync_pending days = 3 }
+  trigger_event = { on_action = bel133_camp_after_arrival days = 1 }
+ }
+}
+
+# Only reconcile from a real, idle camp. A late callback from another leg
+# has no stored destination to replay. The kingdom is retained on the road.
+bel133_camp_arrival = {
+ if = {
+  limit = { bel133_story_camp = yes }
+  if = { limit = { bel134_camp_at_rest = yes } bel133_sync_home = yes }
+  bel134_queue_camp_check = yes
+ }
+}
+
+# Always read the current, stationary domicile again after the engine has
+# finished the plan. A cached arrival province does not validate title seats.
+bel134_confirm_camp = {
+ if = {
+  limit = { bel134_camp_at_rest = yes }
+  bel133_sync_home = yes
+  remove_character_flag = bel135_waiting_for_camp
+  bel135_clear_old_endpoint = yes
+ }
+}
+
+bel135_clear_old_endpoint = {
+ remove_variable = bel134_arrival_site
+ remove_variable = bel134_bound_site
+ remove_character_flag = bel134_rebind
+ remove_character_flag = bel134_rebinding
+ remove_character_flag = bel134_returning
+}
+
+# The engine can still report the penultimate domicile province at the end
+# of a route. Only commit the final county from a completed, unaborted plan
+# if the travelling party has reached it. Never replay a stored destination.
+bel136_complete_camp = {
+ if = {
+  limit = {
+   current_travel_plan.travel_plan_owner ?= this
+   current_travel_plan ?= {
+    is_travel_with_domicile = yes
+    is_aborted = no
+    exists = final_destination_province.county
+    current_location = final_destination_province
+   }
+  }
+  current_travel_plan.final_destination_province = { save_scope_as = bel133_here }
+  bel136_anchor_camp = yes
+ }
+ bel134_camp_endpoint = yes
+}
+
+# Delayed callbacks also service v134 saves. This effect has no target
+# province, so an abort, a new journey or a settlement cannot rewind a camp.
+bel134_camp_endpoint = {
+ add_character_flag = { flag = bel135_waiting_for_camp days = 8 }
+ bel134_queue_camp_check = yes
+}

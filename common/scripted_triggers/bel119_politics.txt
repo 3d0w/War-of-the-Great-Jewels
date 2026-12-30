@@ -1,0 +1,19 @@
+bel119_feanor_son_available = {
+ OR = {
+  character:lineoffeanor1 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled }
+  character:lineoffeanor2 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled }
+  character:lineoffeanor3 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled }
+  character:lineoffeanor4 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled }
+  character:lineoffeanor6 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled }
+  character:lineoffeanor8 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled }
+  character:lineoffeanor9 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled }
+ }
+}
+bel119_lanthir_can_depart = {
+ is_alive = yes
+ is_landless_adventurer = yes
+ is_imprisoned = no
+ is_travelling = no
+ NOT = { exists = involved_activity }
+ title:c_caras_torn = { bel_awake_empty_title = yes }
+}

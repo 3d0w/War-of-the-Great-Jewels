@@ -1,0 +1,175 @@
+﻿# Employer scope. These are the only offices explicitly revoked. Both
+# comparisons refer to the departing person, never another office-holder.
+bel138_release_offices = {
+ if = { limit = { any_councillor = { this = scope:bel138_follower } }
+  always_fire_councillor = scope:bel138_follower
+ }
+ if = { limit = { exists = court_position:seneschal_court_position scope:bel138_follower = court_position:seneschal_court_position }
+  revoke_court_position = { recipient = scope:bel138_follower court_position = seneschal_court_position }
+ }
+}
+
+# Character scope. Release the old council/court before appointing the new
+# employer. A character in an unrelated travel plan keeps that plan.
+bel138_take_to_host = {
+ save_scope_as = bel138_follower
+ $HOST$ = { save_scope_as = bel138_host }
+ set_variable = { name = belalpha18_exile_host value = scope:bel138_host }
+ add_character_flag = belalpha18_noldor_exile
+ if = { limit = { NOT = { is_courtier_of = scope:bel138_host } }
+  if = { limit = { bel138_at_old_court = yes }
+   character:lineoffinwe8 ?= { if = { limit = { is_ruler = yes } bel138_release_offices = yes } }
+   character:lineoffinwe4 ?= { if = { limit = { is_ruler = yes } bel138_release_offices = yes } }
+   if = { limit = { bel138_at_old_court = yes bel133_available_at_camp = yes is_pool_character = no }
+    move_to_pool = yes
+   }
+  }
+  set_employer = scope:bel138_host
+  bel_exile21_join = { LEADER = scope:bel138_host }
+ }
+ if = { limit = { is_courtier_of = scope:bel138_host bel133_available_at_camp = yes }
+  scope:bel138_host = {
+   if = { limit = { bel133_story_camp = yes exists = current_travel_plan }
+    current_travel_plan = { add_companion = scope:bel138_follower }
+   }
+   else_if = { limit = { bel134_camp_at_rest = yes }
+    domicile.domicile_location = { save_scope_as = bel133_here }
+    scope:bel138_follower = { bel133_follow_home = yes }
+   }
+   else_if = { limit = { is_landed = yes exists = capital_province NOT = { exists = domicile } }
+    scope:bel138_follower = { set_location_to_default = yes }
+   }
+  }
+ }
+}
+
+# The first transfer is part of the actual choice. On subsequent checks,
+# only recover the people who set out, never a later hire at another court.
+bel137_follow_fingolfin = {
+ if = {
+  limit = {
+   is_alive = yes is_ruler = no is_imprisoned = no
+   NOR = { has_trait = sailed_west has_trait = doom_sundered }
+   OR = {
+    always = $FIRST$
+    AND = {
+     has_character_flag = bel137_left_with_fingolfin
+     OR = {
+      bel138_at_old_court = yes
+      is_courtier_of = character:lineoffinwe5
+      is_pool_character = yes
+      NOT = { exists = employer }
+     }
+    }
+   }
+  }
+  if = { limit = { always = $FIRST$ } add_character_flag = bel137_left_with_fingolfin }
+  bel138_take_to_host = { HOST = character:lineoffinwe5 }
+ }
+}
+
+# Name Galadriel explicitly even if she has a separate court office at the
+# moment the other children are iterated. The remaining children are dynamic.
+bel137_finarfin_household = {
+ character:lineoffinarfin5 ?= { bel137_follow_fingolfin = { FIRST = $FIRST$ } }
+ character:lineoffinwe8 ?= {
+  every_child = {
+   limit = { NOT = { this = character:lineoffinarfin5 } }
+   bel137_follow_fingolfin = { FIRST = $FIRST$ }
+  }
+ }
+ character:lineoffinarfin3 ?= { bel137_follow_fingolfin = { FIRST = $FIRST$ } }
+ character:lineoforodreth1 ?= { bel137_follow_fingolfin = { FIRST = $FIRST$ } }
+}
+
+# Check the actual court after a change of title. var:belalpha18_exile_host
+# follows previous mergers and the assignments to Finrod and Angrod.
+bel138_recover_departing_kin = {
+ if = { limit = { bel138_parting_member = yes bel138_at_old_court = yes }
+  if = { limit = { character:lineoffinwe5 ?= { bel137_fingolfin_company = yes } }
+   bel138_take_to_host = { HOST = character:lineoffinwe5 }
+  }
+  else_if = { limit = { var:belalpha18_exile_host ?= { bel138_exile_destination = yes } }
+   bel138_take_to_host = { HOST = var:belalpha18_exile_host }
+  }
+  else_if = { limit = { character:lineoffinwe5 ?= { bel138_exile_destination = yes } }
+   bel138_take_to_host = { HOST = character:lineoffinwe5 }
+  }
+  else_if = { limit = { character:lineoffinwe5 ?= { var:belalpha18_exile_host ?= { bel138_exile_destination = yes } } }
+   character:lineoffinwe5 = { var:belalpha18_exile_host = { save_scope_as = bel138_successor } }
+   bel138_take_to_host = { HOST = scope:bel138_successor }
+  }
+ }
+}
+
+bel138_review_tirion = {
+ character:lineoffinarfin5 ?= { bel138_recover_departing_kin = yes }
+ character:lineoffinwe8 ?= {
+  every_child = { limit = { NOT = { this = character:lineoffinarfin5 } } bel138_recover_departing_kin = yes }
+ }
+ character:lineoffinarfin3 ?= { bel138_recover_departing_kin = yes }
+ character:lineoforodreth1 ?= { bel138_recover_departing_kin = yes }
+}
+
+# Finarfin scope. The native title transaction may return children to Tirion
+# several ticks after their leader has changed camps or settled.
+bel138_watch_tirion = {
+ add_character_flag = { flag = bel138_tirion_watch years = 2 }
+ bel138_review_tirion = yes
+ trigger_event = { on_action = bel138_check_tirion days = 1 }
+ trigger_event = { on_action = bel138_check_tirion days = 7 }
+ trigger_event = { on_action = bel138_check_tirion days = 30 }
+}
+
+bel137_divide_household = {
+ character:lineoffinwe5 ?= {
+  if = { limit = { bel137_fingolfin_company = yes }
+   set_global_variable = bel137_house_divided
+   bel137_finarfin_household = { FIRST = yes }
+   trigger_event = { on_action = bel137_after_parting days = 1 }
+   character:lineoffinwe8 ?= { bel138_watch_tirion = yes }
+  }
+ }
+}
+
+bel137_check_children = {
+ if = { limit = { has_global_variable = bel137_house_divided bel137_fingolfin_company = yes }
+  bel137_finarfin_household = { FIRST = no }
+ }
+}
+
+# Anchor the calendar and the three redundant timers only once. The first
+# successful timer wins, even if several of the recipients are still alive.
+bel137_first_sunrise = {
+ if = {
+  limit = {
+   bel1497_early_start_trigger = yes bel137_expeditions_ready = yes
+   NOT = { has_global_variable = bel_first_sunrise_year }
+  }
+  set_global_variable = { name = bel_first_sunrise_year value = current_year }
+  bel115_bring_lanthir = yes
+  if = { limit = { NOT = { has_global_variable = bel_awake_fired } }
+   set_global_variable = { name = bel_awake_due_year value = { value = current_year add = 5 } }
+   character:lineoffinwe8 ?= { if = { limit = { is_alive = yes } trigger_event = { id = bel_awake.1 years = 5 } } }
+   character:bel26_melkor ?= { if = { limit = { is_alive = yes } trigger_event = { id = bel_awake.1 years = 5 } } }
+   character:lineofnurwe2 ?= { if = { limit = { is_alive = yes } trigger_event = { id = bel_awake.1 years = 5 } } }
+  }
+ }
+}
+
+# The western company can be destroyed. No victory popup and no +20 Hope
+# in that case. A surviving eastern branch must still finish its own story.
+bel137_resolve_dawn = {
+ if = { limit = { bel137_expeditions_ready = yes NOT = { has_global_variable = bel_first_sunrise_year } }
+  if = { limit = { bel137_no_noldor_survivors = yes }
+   bel137_first_sunrise = yes
+  }
+  else_if = {
+   limit = {
+    OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed }
+    bel137_return_ready = yes
+   }
+   belalpha36_announce_return = yes
+  }
+ }
+}

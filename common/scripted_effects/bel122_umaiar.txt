@@ -1,0 +1,49 @@
+# Scope: a prospective servant. Only called while Morgoth is present.
+bel122_grant_morgoth_oath = {
+ if = {
+  limit = { bel122_is_bound_umaiar = yes }
+  save_temporary_scope_as = bel122_oath_target
+  character:bel26_melkor ?= {
+   if = {
+    limit = {
+     NOT = { has_hook_of_type = { target = scope:bel122_oath_target type = bel122_morgoth_oath_hook } }
+    }
+    add_hook = { target = scope:bel122_oath_target type = bel122_morgoth_oath_hook }
+   }
+  }
+  if = {
+   limit = { NOT = { has_character_flag = bel122_bound_to_morgoth } }
+   add_character_flag = bel122_bound_to_morgoth
+  }
+ }
+}
+
+bel122_refresh_morgoth_oaths = {
+ character:lineofsauron ?= { bel122_grant_morgoth_oath = yes }
+ character:bel_awake_fankil ?= { bel122_grant_morgoth_oath = yes }
+ character:belalpha16_morthur ?= { bel122_grant_morgoth_oath = yes }
+ character:belalpha16_gorthul ?= { bel122_grant_morgoth_oath = yes }
+ character:belalpha16_hurath ?= { bel122_grant_morgoth_oath = yes }
+ character:belalpha16_durzag ?= { bel122_grant_morgoth_oath = yes }
+ character:belalpha16_narthur ?= { bel122_grant_morgoth_oath = yes }
+ character:bel26_melkor ?= {
+  every_courtier = {
+   limit = { has_trait = maiar is_maiar_fallen = yes }
+   bel122_grant_morgoth_oath = yes
+  }
+  every_vassal_or_below = {
+   if = { limit = { has_trait = maiar is_maiar_fallen = yes } bel122_grant_morgoth_oath = yes }
+   every_courtier = {
+    limit = { has_trait = maiar is_maiar_fallen = yes }
+    bel122_grant_morgoth_oath = yes
+   }
+  }
+  every_tributary = {
+   if = { limit = { has_trait = maiar is_maiar_fallen = yes } bel122_grant_morgoth_oath = yes }
+   every_courtier = {
+    limit = { has_trait = maiar is_maiar_fallen = yes }
+    bel122_grant_morgoth_oath = yes
+   }
+  }
+ }
+}

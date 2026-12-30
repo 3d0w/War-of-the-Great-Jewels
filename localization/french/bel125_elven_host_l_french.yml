@@ -1,0 +1,6 @@
+﻿l_french:
+ bel125_inherited_elven_host: "Ost elfique hérité"
+ bel125_host_succession_desc: "\n\nLes [SCOPE.GetValue('bel125_ost_survivors')|0] survivants de son ost elfique restent fidèles à [SCOPE.sC('bel125_ost_heir').GetFirstName], qui en hérite."
+ bel126_court_follows: "\n\nLes courtisans libres suivent [SCOPE.sC('bel126_successor').GetFirstName]. Si cet héritier ne dispose pas encore d’une cour ou d’un camp, ils restent errants en attendant de le rejoindre."
+ bel126_court_leaves: "\n\nFaute d’héritier vivant, les courtisans libres quittent leur seigneur et deviennent errants."
+ bel126_court_dispersed: "\n\nSans héritier pour les commander, les [SCOPE.GetValue('bel125_ost_survivors')|0] soldats de l’ost se dispersent."

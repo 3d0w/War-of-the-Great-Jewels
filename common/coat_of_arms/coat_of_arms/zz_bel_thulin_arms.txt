@@ -1,0 +1,434 @@
+k_thulins_folk = { # house of Thúlin the Swift - CoA by AresOrion
+	pattern="pattern_solid.dds"
+	color1=rgb { 85 100 130 }
+	color2=rgb { 85 100 130 }
+	color3=umbar_dark_gold
+	color4=mordor_red
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_cc_edain_stars_05.dds"
+		instance={
+			position={ 0.500000 0.100000 }
+			scale={ 0.333000 0.333000 }
+			depth=10.010000
+		}
+
+		instance={
+			position={ 0.135000 0.490000 }
+			scale={ 0.333000 0.333000 }
+			depth=11.010000
+		}
+
+		instance={
+			position={ 0.865000 0.490000 }
+			scale={ 0.333000 0.333000 }
+			depth=12.010000
+		}
+
+		instance={
+			position={ 0.300000 0.925000 }
+			scale={ 0.333000 0.333000 }
+			depth=13.010000
+		}
+
+		instance={
+			position={ 0.700000 0.925000 }
+			scale={ 0.333000 0.333000 }
+			depth=14.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_block_02.dds"
+		instance={
+			position={ 0.500000 0.555000 }
+			scale={ 0.340000 0.280000 }
+			depth=3.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 19 19 35 }
+		color2=rgb { 239 239 245 }
+		texture="ce_african_frame_03.dds"
+		instance={
+			position={ 0.500000 0.580000 }
+			scale={ 0.810000 0.810000 }
+			depth=6.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_circle_mask.dds"
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.490000 0.490000 }
+			depth=7.010000
+		}
+
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.590000 0.590000 }
+			depth=8.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 35 35 54 }
+		texture="ce_dwarf_12.dds"
+		instance={
+			position={ 0.500000 0.570000 }
+			scale={ 0.370000 0.540000 }
+			depth=1.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_blue_mountain_dwarves_02.dds"
+		instance={
+			position={ 0.500000 0.460000 }
+			depth=9.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 35 35 54 }
+		color2=rgb { 51 51 76 }
+		texture="ce_dwarf_01.dds"
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.965000 0.495000 }
+			depth=2.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_triangle_mask.dds"
+		instance={
+			position={ 0.500000 0.695000 }
+			scale={ 0.250000 0.130000 }
+			depth=4.010000
+			rotation=315
+		}
+
+		instance={
+			position={ 0.500000 0.430000 }
+			scale={ 0.265000 0.130000 }
+			depth=5.010000
+			rotation=135
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_khuzdul_t.dds"
+		instance={
+			position={ 0.465000 0.565000 }
+			scale={ -0.525000 0.525000 }
+		}
+
+	}
+
+}
+
+k_kibilzahar = { # house of Thúlin the Swift - CoA by AresOrion
+	pattern="pattern_solid.dds"
+	color1=rgb { 85 100 130 }
+	color2=rgb { 85 100 130 }
+	color3=umbar_dark_gold
+	color4=mordor_red
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_cc_edain_stars_05.dds"
+		instance={
+			position={ 0.500000 0.100000 }
+			scale={ 0.333000 0.333000 }
+			depth=10.010000
+		}
+
+		instance={
+			position={ 0.135000 0.490000 }
+			scale={ 0.333000 0.333000 }
+			depth=11.010000
+		}
+
+		instance={
+			position={ 0.865000 0.490000 }
+			scale={ 0.333000 0.333000 }
+			depth=12.010000
+		}
+
+		instance={
+			position={ 0.300000 0.925000 }
+			scale={ 0.333000 0.333000 }
+			depth=13.010000
+		}
+
+		instance={
+			position={ 0.700000 0.925000 }
+			scale={ 0.333000 0.333000 }
+			depth=14.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_block_02.dds"
+		instance={
+			position={ 0.500000 0.555000 }
+			scale={ 0.340000 0.280000 }
+			depth=3.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 19 19 35 }
+		color2=rgb { 239 239 245 }
+		texture="ce_african_frame_03.dds"
+		instance={
+			position={ 0.500000 0.580000 }
+			scale={ 0.810000 0.810000 }
+			depth=6.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_circle_mask.dds"
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.490000 0.490000 }
+			depth=7.010000
+		}
+
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.590000 0.590000 }
+			depth=8.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 35 35 54 }
+		texture="ce_dwarf_12.dds"
+		instance={
+			position={ 0.500000 0.570000 }
+			scale={ 0.370000 0.540000 }
+			depth=1.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_blue_mountain_dwarves_02.dds"
+		instance={
+			position={ 0.500000 0.460000 }
+			depth=9.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 35 35 54 }
+		color2=rgb { 51 51 76 }
+		texture="ce_dwarf_01.dds"
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.965000 0.495000 }
+			depth=2.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_triangle_mask.dds"
+		instance={
+			position={ 0.500000 0.695000 }
+			scale={ 0.250000 0.130000 }
+			depth=4.010000
+			rotation=315
+		}
+
+		instance={
+			position={ 0.500000 0.430000 }
+			scale={ 0.265000 0.130000 }
+			depth=5.010000
+			rotation=135
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_khuzdul_t.dds"
+		instance={
+			position={ 0.465000 0.565000 }
+			scale={ -0.525000 0.525000 }
+		}
+
+	}
+
+}
+
+d_oro_04 = { # house of Thúlin the Swift - CoA by AresOrion
+	pattern="pattern_solid.dds"
+	color1=rgb { 85 100 130 }
+	color2=rgb { 85 100 130 }
+	color3=umbar_dark_gold
+	color4=mordor_red
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_cc_edain_stars_05.dds"
+		instance={
+			position={ 0.500000 0.100000 }
+			scale={ 0.333000 0.333000 }
+			depth=10.010000
+		}
+
+		instance={
+			position={ 0.135000 0.490000 }
+			scale={ 0.333000 0.333000 }
+			depth=11.010000
+		}
+
+		instance={
+			position={ 0.865000 0.490000 }
+			scale={ 0.333000 0.333000 }
+			depth=12.010000
+		}
+
+		instance={
+			position={ 0.300000 0.925000 }
+			scale={ 0.333000 0.333000 }
+			depth=13.010000
+		}
+
+		instance={
+			position={ 0.700000 0.925000 }
+			scale={ 0.333000 0.333000 }
+			depth=14.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_block_02.dds"
+		instance={
+			position={ 0.500000 0.555000 }
+			scale={ 0.340000 0.280000 }
+			depth=3.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 19 19 35 }
+		color2=rgb { 239 239 245 }
+		texture="ce_african_frame_03.dds"
+		instance={
+			position={ 0.500000 0.580000 }
+			scale={ 0.810000 0.810000 }
+			depth=6.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_circle_mask.dds"
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.490000 0.490000 }
+			depth=7.010000
+		}
+
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.590000 0.590000 }
+			depth=8.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 35 35 54 }
+		texture="ce_dwarf_12.dds"
+		instance={
+			position={ 0.500000 0.570000 }
+			scale={ 0.370000 0.540000 }
+			depth=1.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_blue_mountain_dwarves_02.dds"
+		instance={
+			position={ 0.500000 0.460000 }
+			depth=9.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 35 35 54 }
+		color2=rgb { 51 51 76 }
+		texture="ce_dwarf_01.dds"
+		instance={
+			position={ 0.500000 0.565000 }
+			scale={ 0.965000 0.495000 }
+			depth=2.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 51 51 76 }
+		texture="ce_triangle_mask.dds"
+		instance={
+			position={ 0.500000 0.695000 }
+			scale={ 0.250000 0.130000 }
+			depth=4.010000
+			rotation=315
+		}
+
+		instance={
+			position={ 0.500000 0.430000 }
+			scale={ 0.265000 0.130000 }
+			depth=5.010000
+			rotation=135
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 239 239 245 }
+		texture="ce_khuzdul_t.dds"
+		instance={
+			position={ 0.465000 0.565000 }
+			scale={ -0.525000 0.525000 }
+		}
+
+	}
+
+}

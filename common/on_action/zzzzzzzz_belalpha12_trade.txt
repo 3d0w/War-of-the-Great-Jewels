@@ -1,0 +1,33 @@
+on_death = { on_actions = { belalpha12_trade_death } }
+on_title_lost = { on_actions = { belalpha12_trade_title_lost } }
+on_title_gain = { on_actions = { belalpha12_trade_title_gain } }
+on_vassal_change = { on_actions = { belalpha12_trade_title_gain } }
+on_title_destroyed = { on_actions = { belalpha12_trade_global_check } }
+quarterly_playable_pulse = { on_actions = { belalpha12_trade_quarterly } }
+belalpha12_trade_death = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = {
+  if = { limit = { OR = { AND = { has_global_variable = belalpha12_belegost_elf this = global_var:belalpha12_belegost_elf } AND = { has_global_variable = belalpha12_belegost_dwarf this = global_var:belalpha12_belegost_dwarf } } } belalpha12_belegost_break = yes }
+  if = { limit = { OR = { AND = { has_global_variable = belalpha12_nogrod_elf this = global_var:belalpha12_nogrod_elf } AND = { has_global_variable = belalpha12_nogrod_dwarf this = global_var:belalpha12_nogrod_dwarf } } } belalpha12_nogrod_break = yes }
+ }
+}
+belalpha12_trade_title_lost = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = {
+  if = { limit = { scope:title = title:e_bel_doriath } belalpha12_belegost_break = yes belalpha12_nogrod_break = yes }
+  if = { limit = { scope:title = title:k_belegost } belalpha12_belegost_break = yes }
+  if = { limit = { scope:title = title:k_nogrod } belalpha12_nogrod_break = yes }
+ }
+}
+belalpha12_trade_title_gain = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } OR = { has_title = title:e_bel_doriath has_title = title:k_belegost has_title = title:k_nogrod } }
+ effect = { belalpha12_trade_validate = yes }
+}
+belalpha12_trade_quarterly = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } OR = { has_title = title:e_bel_doriath has_title = title:k_belegost has_title = title:k_nogrod } }
+ effect = { belalpha12_trade_validate = yes }
+}
+belalpha12_trade_global_check = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = { belalpha12_trade_validate = yes }
+}

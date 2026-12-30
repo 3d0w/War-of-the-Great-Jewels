@@ -1,0 +1,272 @@
+﻿# RiE struggle tooltip with the single objective for Palisor. No separate window.
+template wpc_p9_struggle_tooltip {
+	container = {
+		alwaystransparent = no
+		block "datacontext" {}
+
+		object_tooltip_pop_out = {
+			blockoverride "concept_link" {}
+
+			blockoverride "header_additions"
+			{
+				hbox = {
+					margin_right = 10
+					margin_top = 8
+					margin_left = -4
+
+					icon = {
+      visible = "[Not(EqualTo_string(Struggle.GetNameNoTooltip, Localize('wpc_palisor_struggle')))]"
+      size = { 52 52 }
+      texture = "[Struggle.GetCurrentPhase.GetIcon]"
+     }
+     icon = {
+      visible = "[EqualTo_string(Struggle.GetNameNoTooltip, Localize('wpc_palisor_struggle'))]"
+      size = { 52 52 }
+      texture = "gfx/interface/icons/traits/veteran_of_palisor.dds"
+     }
+				}
+			}
+
+			blockoverride "title_text" {
+				margin = { 0 5 }
+				text = "[Struggle.GetNameNoTooltip]"
+				default_format = "#T"
+			}
+
+			blockoverride "main_description" {
+
+				vbox = {
+     visible = "[EqualTo_string(Struggle.GetNameNoTooltip, Localize('wpc_palisor_struggle'))]"
+     layoutpolicy_horizontal = expanding
+     vbox = {
+      visible = "[Not(Or(GetScriptedGui('wpc_p9_pending').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Or(Struggle.IsInTransitionPhase, Struggle.GetCurrentPhase.IsContentVisible(GetDefine( 'NStruggle', 'ENDING_PHASE_WIDGET_CONTENT' )))))]"
+      datamodel = "[Struggle.GetNextPhasesSorted]"
+      layoutpolicy_horizontal = expanding
+      item = {
+       vbox = {
+        layoutpolicy_horizontal = expanding
+        textbox = {
+         layoutpolicy_horizontal = expanding
+         max_width = 400
+         margin = { 0 5 }
+         using = DefaultTooltipText
+         multiline = yes
+         text = "wpc_p13_progress"
+         fonttintcolor = "[TooltipInfo.GetTintColor]"
+         alwaystransparent = no
+        }
+        progressbar_standard = {
+         size = { 380 14 }
+         value = "[CurrentAndMaxToProgressbarValueInt32(Struggle.GetPhaseValue(StrugglePhase.Self), Struggle.GetPhaseDurationValue)]"
+         progresstexture = "gfx/interface/progressbars/progress_orange.dds"
+        }
+       }
+      }
+     }
+     vbox = {
+      visible = "[Or(GetScriptedGui('wpc_p9_pending').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Or(Struggle.IsInTransitionPhase, Struggle.GetCurrentPhase.IsContentVisible(GetDefine( 'NStruggle', 'ENDING_PHASE_WIDGET_CONTENT' ))))]"
+      layoutpolicy_horizontal = expanding
+      textbox = {
+       layoutpolicy_horizontal = expanding
+       max_width = 400
+       margin = { 0 5 }
+       using = DefaultTooltipText
+       multiline = yes
+       text = "wpc_p13_complete"
+       fonttintcolor = "[TooltipInfo.GetTintColor]"
+       alwaystransparent = no
+      }
+      progressbar_standard = {
+       size = { 380 14 }
+       value = 1
+       progresstexture = "gfx/interface/progressbars/progress_orange.dds"
+      }
+     }
+     textbox = {
+      layoutpolicy_horizontal = expanding
+      max_width = 400
+      margin = { 0 5 }
+      using = DefaultTooltipText
+      multiline = yes
+      text = "wpc_p9_status"
+      fonttintcolor = "[TooltipInfo.GetTintColor]"
+      alwaystransparent = no
+     }
+     textbox = {
+      layoutpolicy_horizontal = expanding
+      max_width = 400
+      margin = { 0 5 }
+      using = DefaultTooltipText
+      multiline = yes
+      text = "[SelectLocalization(GetScriptedGui('wpc_p9_pending').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wpc_p9_pending', 'wpc_p9_battle_desc')]"
+      fonttintcolor = "[TooltipInfo.GetTintColor]"
+      alwaystransparent = no
+     }
+    }
+    vbox = {
+     visible = "[Not(EqualTo_string(Struggle.GetNameNoTooltip, Localize('wpc_palisor_struggle')))]"
+
+					name = "current_phase_information"
+					datacontext = "[Struggle.GetCurrentPhase]"
+					layoutpolicy_horizontal = expanding
+
+					textbox = {
+						name = "main_description"
+						layoutpolicy_horizontal = expanding
+						max_width = 400
+						margin = { 0 5 }
+						using = DefaultTooltipText
+						multiline = yes
+						text = "STRUGGLE_TOOLTIP_INVOLVEMENT"
+						fonttintcolor = "[TooltipInfo.GetTintColor]"
+						alwaystransparent = no
+					}
+
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						max_width = 400
+						margin = { 0 5 }
+
+						using = DefaultTooltipText
+						multiline = yes
+						fonttintcolor = "[TooltipInfo.GetTintColor]"
+						alwaystransparent = no
+
+						text = "STRUGGLE_TOOLTIP_CURRENT_PHASE"
+					}
+
+					spacer = {
+						size = { 0 10 }
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						using = phase_effect
+					}
+				}
+
+				spacer = {
+					size = { 0 15 }
+				}
+
+				vbox = { # Next Phases Progress
+					name = "next_phases_progress"
+					visible = "[Not( Struggle.IsInTransitionPhase )]"
+					layoutpolicy_horizontal = expanding
+					spacing = 10
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						using = DefaultTooltipText
+						text = STRUGGLE_NEXT_PHASE_PROGRESS_LABEL
+					}
+
+					vbox = {
+						datamodel = "[Struggle.GetNextPhasesSorted]"
+						layoutpolicy_horizontal = expanding
+						spacing = 10
+
+						item = {
+							hbox = {
+								layoutpolicy_horizontal = expanding
+
+								background = {
+									using = Background_Area
+									margin = { 16 5 }
+								}
+
+								text_single = {
+									margin_right = 20
+									align = top
+									text = "STRUGGLE_TT_PHASE_PROGRESS"
+
+									tooltipwidget = {
+										struggle_phase_tooltip = {}
+									}
+									fonttintcolor = "[TooltipInfo.GetTintColor]"
+								}
+
+								expand = {}
+
+								progressbar_standard = {
+									size = { 120 18 }
+									value = "[CurrentAndMaxToProgressbarValueInt32(Struggle.GetPhaseValue(StrugglePhase.Self), Struggle.GetPhaseDurationValue)]"
+									progresstexture = "gfx/interface/progressbars/progress_orange.dds"
+								}
+							}
+						}
+					}
+				}
+
+				vbox = { # Next Phase Transition
+					name = "next_phase_transition"
+					visible = "[Struggle.IsInTransitionPhase]"
+					datacontext = "[Struggle.GetNextPhase]"
+
+					layoutpolicy_horizontal = expanding
+					spacing = 5
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						using = DefaultTooltipText
+						text = STRUGGLE_NEXT_PHASE_PROGRESS_LABEL
+						fonttintcolor = "[TooltipInfo.GetTintColor]"
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+
+						background = {
+							using = Background_Area
+							margin = { 16 5 }
+						}
+
+						text_single = {
+							margin_right = 20
+							align = top
+							using = DefaultTooltipText
+							text = STRUGGLE_TT_PHASE_TRANSITION
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+
+						expand = {}
+
+						progressbar_standard = {
+							size = { 120 18 }
+							value = "[CurrentAndMaxToProgressbarValueInt32(Struggle.GetPhaseValue(StrugglePhase.Self), Struggle.GetPhaseDurationValue)]"
+							progresstexture = "gfx/interface/progressbars/progress_orange.dds"
+						}
+					}
+
+					spacer = {
+						size = { 0 2 }
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+
+						icon = {
+							size = { 30 30 }
+							texture = "gfx/interface/icons/icon_time.dds"
+						}
+
+						text_single = {
+							align = top
+							using = DefaultTooltipText
+							text = STRUGGLE_TT_PHASE_TRANSITION_TIME_TO
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+
+						expand = {}
+					}
+				}
+
+				spacer = {
+					size = { 0 15 }
+				}
+
+				struggle_catalyst_history = {}
+			}
+		}
+	}
+}

@@ -1,0 +1,71 @@
+﻿# A change of hands in the one-day succession window must never cost a conqueror
+# the Halls. Record only the direct inheritance from Túvo, including Dardariann.
+on_title_gain = { on_actions = { bel160_halls_transfer } }
+bel160_halls_transfer = {
+ trigger = { scope:title = title:c_tz_15 bel130_early_bookmark = yes }
+ effect = {
+  if = {
+   limit = { scope:title = { has_variable = bel160_tomb_site } }
+   trigger_event = { on_action = bel160_check_tomb_site days = 1 }
+  }
+  else_if = {
+   limit = {
+    game_start_date = 5118.3.20
+    OR = {
+     scope:transfer_type = flag:inheritance
+     scope:transfer_type = flag:election
+    }
+    OR = {
+     AND = { exists = scope:previous_holder scope:previous_holder = character:lineofnurwe2 }
+     AND = {
+      NOT = { exists = scope:previous_holder }
+      this = character:lineofnurwe3
+      scope:title = { has_variable = bel160_burial_pending }
+     }
+    }
+   }
+   scope:title = { set_variable = { name = bel160_halls_inheritor value = root days = 3 } }
+  }
+  else_if = {
+   limit = { this != character:k_wastelands_holder }
+   scope:title = {
+    if = { limit = { has_variable = bel160_burial_pending } remove_variable = bel160_burial_pending }
+    if = { limit = { has_variable = bel160_halls_inheritor } remove_variable = bel160_halls_inheritor }
+   }
+  }
+ }
+}
+
+bel160_burial_after_succession = {
+ trigger = {
+  bel130_early_bookmark = yes
+  character:lineofnurwe2 = { is_alive = no }
+ }
+ effect = {
+  title:c_tz_15 = {
+   if = {
+    limit = {
+     game_start_date = 5118.3.20
+     has_variable = bel160_burial_pending
+     NOT = { has_variable = bel160_tomb_site }
+     OR = {
+      holder = character:lineofnurwe2
+      holder = character:lineofnurwe3
+      holder = character:k_wastelands_holder
+      AND = { has_variable = bel160_halls_inheritor var:bel160_halls_inheritor = holder }
+     }
+    }
+    bel160_return_halls_to_wilderness = yes
+   }
+   # Memorial placement is independent of the current owner and of the succession.
+   set_variable = bel160_tomb_site
+  }
+  bel160_preserve_tomb = yes
+  # Holding conversion may finish a day later.
+  trigger_event = { on_action = bel160_check_tomb_site days = 1 }
+ }
+}
+
+bel160_check_tomb_site = {
+ effect = { bel160_preserve_tomb = yes }
+}

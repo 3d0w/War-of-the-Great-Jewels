@@ -1,0 +1,67 @@
+﻿namespace = bel160
+
+bel160.1 = {
+ type = character_event
+ theme = elven
+ title = bel160.1.t
+ desc = bel160.1.desc
+ override_background = { reference = throne_room_dwarf }
+ left_portrait = { character = root animation = severelywounded }
+ trigger = {
+  this = character:lineofnurwe2 is_alive = yes
+  has_title = title:c_tz_15 bel160_secluded = yes
+  NOT = { has_character_flag = bel160_convalescing }
+ }
+ option = {
+  name = bel160.1.die
+  ai_chance = { base = 100 }
+  custom_tooltip = bel160_die_tt
+  hidden_effect = {
+   bel160_abandon_halls_effect = yes
+   death = { death_reason = death_wounded_3 }
+  }
+ }
+ option = {
+  name = bel160.1.heal
+  trigger = { is_ai = no }
+  ai_chance = { base = 0 }
+  custom_tooltip = bel160_heal_tt
+  hidden_effect = {
+   add_character_flag = bel160_convalescing
+   if = {
+    limit = { bel160_has_wounds = yes }
+    trigger_event = { id = bel160.10 months = 6 }
+    trigger_event = { on_action = bel160_check_natural_healing days = 1 }
+   }
+   else = { bel160_finish_healing = yes }
+  }
+ }
+}
+
+bel160.10 = {
+ type = character_event
+ hidden = yes
+ trigger = { this = character:lineofnurwe2 is_alive = yes has_character_flag = bel160_convalescing }
+ immediate = { bel160_next_recovery_stage = yes }
+}
+
+bel160.2 = {
+ type = character_event
+ theme = elven
+ title = bel160.2.t
+ desc = bel160.2.desc
+ override_background = { reference = wilderness_forest_deep }
+ left_portrait = { character = root animation = personality_honorable }
+ option = { name = bel160.2.a custom_tooltip = bel160_free_tt }
+}
+
+bel160.3 = {
+ type = character_event
+ theme = elven
+ title = bel160.3.t
+ desc = bel160.3.desc
+ override_background = { reference = wilderness_forest_deep }
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = character:lineofnurwe3 animation = personality_honorable }
+ option = { name = bel160.3.a }
+}

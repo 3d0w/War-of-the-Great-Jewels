@@ -1,0 +1,113 @@
+﻿# While the Hidden City stands, protection follows a person's actual location.
+bel123_116_inside_gondolin = {
+ location ?= { geographical_region = bel124_hidden_gondolin_region }
+}
+
+bel123_116_gondolin_active = {
+ game_start_date = 5118.3.20
+ NOR = { has_global_variable = bel132_gondolin_fallen has_global_variable = bel128_gondolin_revealed }
+ exists = title:k_gondolin.holder
+}
+
+bel123_116_gondolin_contact_allowed = {
+ trigger_if = {
+  limit = { bel123_116_gondolin_active = yes exists = $ACTOR$ exists = $TARGET$ }
+  custom_tooltip = {
+   text = bel123_gondolin_hidden_tt
+   OR = {
+    AND = { $ACTOR$ = { bel123_116_inside_gondolin = yes } $TARGET$ = { bel123_116_inside_gondolin = yes } }
+    NOR = { $ACTOR$ = { bel123_116_inside_gondolin = yes } $TARGET$ = { bel123_116_inside_gondolin = yes } }
+   }
+  }
+ }
+}
+
+bel123_116_gondolin_war_allowed = {
+ bel123_116_gondolin_contact_allowed = { ACTOR = scope:attacker TARGET = scope:defender }
+ trigger_if = {
+  limit = { bel123_116_gondolin_active = yes exists = scope:attacker exists = scope:target }
+  custom_tooltip = {
+   text = bel123_gondolin_hidden_tt
+   OR = {
+    scope:attacker = { bel123_116_inside_gondolin = yes }
+    scope:target = {
+     NOR = {
+      AND = { tier = tier_county title_province = { geographical_region = bel124_hidden_gondolin_region } }
+      any_de_jure_county = { title_province = { geographical_region = bel124_hidden_gondolin_region } }
+     }
+    }
+   }
+  }
+ }
+}
+
+# Only an uncorrupted Elf can swear or receive the oaths of 116.
+bel150_116_oath_elf = {
+ is_elf = yes
+ bel138_is_fallen_eldar_trigger = no
+ faith_is_evil = no
+}
+
+# These two pledges have separate lines of succession. A ruler who inherits
+# Nargothrond but conquers Himring does not acquire Himring's alliance.
+bel150_116_sworn_himring = {
+ has_title = title:k_bel_himring
+ OR = {
+  this = character:lineoffeanor1
+  title:k_bel_himring = { var:bel150_116_successor ?= prev }
+ }
+}
+
+bel123_116_oath_holder = {
+ game_start_date = 5118.3.20
+ is_alive = yes
+ is_independent_ruler = yes
+ OR = {
+  bel150_116_sworn_himring = yes
+  AND = {
+   has_title = title:k_nargothrond
+   OR = {
+    this = character:lineoffinarfin1
+    title:k_nargothrond = { var:bel150_116_successor ?= prev }
+   }
+  }
+ }
+ bel150_116_oath_elf = yes
+}
+
+bel123_116_alliance_pair = {
+ game_start_date = 5118.3.20
+ title:k_bel_himring.holder ?= {
+  bel123_116_oath_holder = yes
+  bel150_116_sworn_himring = yes
+ }
+ title:e_noldor.holder ?= { bel150_116_oath_elf = yes }
+ OR = {
+  AND = { this = title:e_noldor.holder $OTHER$ = title:k_bel_himring.holder }
+  AND = { this = title:k_bel_himring.holder $OTHER$ = title:e_noldor.holder }
+ }
+}
+
+bel128_may_colonise = {
+ trigger_if = {
+  limit = { bel130_early_bookmark = yes }
+  bel130_bombadil_realm = no
+ }
+ trigger_if = {
+  limit = {
+   bel123_116_gondolin_active = yes
+   NOT = { character:bel26_melkor ?= { has_character_flag = bel132_gondolin_knows_gate } }
+  }
+  custom_tooltip = {
+   text = bel128_gondolin_colonisation_tt
+   NOR = {
+    bel123_116_inside_gondolin = yes
+    this = title:k_gondolin.holder
+    is_vassal_or_below_of = title:k_gondolin.holder
+    court_owner ?= {
+     OR = { this = title:k_gondolin.holder is_vassal_or_below_of = title:k_gondolin.holder }
+    }
+   }
+  }
+ }
+}

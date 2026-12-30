@@ -1,0 +1,151 @@
+﻿bel166_grey_goruk = {
+	name = bel166_grey_goruk_name
+	dynasty = dynasty_bel166_grey_zagrat
+	culture = worauthai_madur
+	religion = way_of_strength
+	dna = linezalum3_dna
+	disallow_random_traits = yes
+	sexuality = heterosexual
+	diplomacy = 5
+	martial = 16
+	stewardship = 13
+	intrigue = 9
+	learning = 5
+	prowess = 20
+	trait = education_martial_3
+	trait = brave
+	trait = wrathful
+	trait = diligent
+	4874.2.13 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+	5063.4.3 = { death = yes }
+}
+
+bel166_grey_murzog = {
+	name = bel166_grey_murzog_name
+	dynasty = dynasty_bel166_grey_gaurzuk
+	culture = worauthai_madur
+	religion = way_of_strength
+	dna = lineyagrash4_dna
+	disallow_random_traits = yes
+	sexuality = heterosexual
+	diplomacy = 6
+	martial = 12
+	stewardship = 10
+	intrigue = 14
+	learning = 4
+	prowess = 15
+	trait = education_intrigue_2
+	trait = ambitious
+	trait = impatient
+	trait = callous
+	4877.7.2 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+	5057.3.26 = { death = yes }
+}
+
+bel166_grey_thrug = {
+	name = bel166_grey_thrug_name
+	dynasty = dynasty_bel166_grey_zagrat
+	father = bel166_grey_goruk
+	culture = worauthai_madur
+	religion = way_of_strength
+	dna = agrolg_dna
+	disallow_random_traits = yes
+	sexuality = heterosexual
+	diplomacy = 7
+	martial = 17
+	stewardship = 12
+	intrigue = 10
+	learning = 5
+	prowess = 21
+	trait = education_martial_3
+	trait = brave
+	trait = stubborn
+	trait = ambitious
+	5059.4.17 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+	5182.9.9 = { death = yes }
+}
+
+bel166_grey_gurthak = {
+	name = bel166_grey_gurthak_name
+	dynasty = dynasty_bel166_grey_gaurzuk
+	father = bel166_grey_murzog
+	culture = worauthai_madur
+	religion = way_of_strength
+	dna = lineofburzat_dna
+	disallow_random_traits = yes
+	sexuality = heterosexual
+	diplomacy = 6
+	martial = 11
+	stewardship = 11
+	intrigue = 14
+	learning = 6
+	prowess = 16
+	trait = education_intrigue_2
+	trait = patient
+	trait = greedy
+	trait = deceitful
+	5045.10.11 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+	5196.12.2 = { death = yes }
+}
+
+bel166_grey_dargash = {
+	name = bel166_grey_dargash_name
+	dynasty = dynasty_bel166_grey_skorg
+	culture = worauthai_madur
+	religion = way_of_strength
+	dna = tharzog_dna
+	disallow_random_traits = yes
+	sexuality = heterosexual
+	diplomacy = 5
+	martial = 15
+	stewardship = 12
+	intrigue = 12
+	learning = 6
+	prowess = 19
+	trait = education_martial_3
+	trait = ambitious
+	trait = sadistic
+	trait = zealous
+	5069.9.14 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+	5189.10.6 = { death = yes }
+}
+
+bel166_grey_shagluk = {
+	name = bel166_grey_shagluk_name
+	dynasty = dynasty_bel166_grey_lugrak
+	culture = worauthai_madur
+	religion = way_of_strength
+	dna = savgak_dna
+	disallow_random_traits = yes
+	sexuality = heterosexual
+	diplomacy = 4
+	martial = 14
+	stewardship = 10
+	intrigue = 8
+	learning = 4
+	prowess = 18
+	trait = education_martial_2
+	trait = wrathful
+	trait = brave
+	trait = arrogant
+	5079.11.26 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+	5201.2.10 = { death = yes }
+}

@@ -1,0 +1,19 @@
+﻿# A history assignment can be invalidated by the native start cleanup. Regrant Estolad if needed.
+bel130_116_reconcile_seats = {
+ character:lineoffeanor8 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:c_bel_0123 NOT = { has_title = title:d_estolad } }
+   create_title_and_vassal_change = { type = granted save_scope_as = bel130_estolad_grant add_claim_on_loss = no }
+   title:d_estolad = { change_title_holder = { holder = character:lineoffeanor8 change = scope:bel130_estolad_grant } }
+   resolve_title_and_vassal_change = scope:bel130_estolad_grant
+  }
+ }
+ if = {
+  limit = { title:c_bel_0065.holder ?= { this = character:lineoffeanor3 } title:b_bel_0353.holder ?= { this = character:lineoffeanor3 } }
+  title:b_bel_0353 = { set_capital_barony = yes }
+ }
+ if = {
+  limit = { title:c_bel_0085.holder ?= { this = character:lineoffeanor4 } }
+  title:k_bel_thargelion = { set_capital_county = title:c_bel_0085 }
+ }
+}

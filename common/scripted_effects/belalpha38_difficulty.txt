@@ -1,0 +1,37 @@
+belalpha38_good_difficulty = {
+ remove_character_modifier = gondor_weakened_modifier
+ remove_character_modifier = gondor_strengthened_1_modifier
+ remove_character_modifier = gondor_strengthened_2_modifier
+ remove_character_modifier = gondor_strengthened_3_modifier
+ remove_character_modifier = gondor_strengthened_4_modifier
+ switch = { trigger = has_game_rule
+ weakened_good_strength = { add_character_modifier = gondor_weakened_modifier }
+ strong_good_strength = { add_character_modifier = gondor_strengthened_1_modifier }
+ very_strong_good_strength = { add_character_modifier = gondor_strengthened_2_modifier }
+ apocalyptic_good_strength = { add_character_modifier = gondor_strengthened_4_modifier }
+ apocalyptic_conqueror_good_strength = { add_character_modifier = gondor_strengthened_4_modifier }
+ }
+}
+belalpha38_evil_difficulty = {
+ remove_character_modifier = sauron_weakened_modifier
+ remove_character_modifier = sauron_strengthened_1_modifier
+ remove_character_modifier = sauron_strengthened_2_modifier
+ remove_character_modifier = sauron_strengthened_3_modifier
+ remove_character_modifier = sauron_strengthened_4_modifier
+ switch = { trigger = has_game_rule
+ weakened_evil_strength = { add_character_modifier = sauron_weakened_modifier }
+ strong_evil_strength = { add_character_modifier = sauron_strengthened_1_modifier }
+ very_strong_evil_strength = { add_character_modifier = sauron_strengthened_2_modifier }
+ apocalyptic_evil_strength = { add_character_modifier = sauron_strengthened_4_modifier }
+ apocalyptic_conqueror_evil_strength = { add_character_modifier = sauron_strengthened_4_modifier }
+ }
+}
+
+# Also applies while the living historical Melkor is in seclusion.
+bel19_morgoth_difficulty = {
+ if = {
+  limit = { this = character:bel26_melkor is_alive = yes bel_pre_exile_bookmark = yes NOT = { has_character_flag = bel19_morgoth_difficulty_applied } }
+  belalpha38_evil_difficulty = yes
+  add_character_flag = bel19_morgoth_difficulty_applied
+ }
+}

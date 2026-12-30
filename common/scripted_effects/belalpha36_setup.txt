@@ -1,0 +1,35 @@
+belalpha36_treasuries = {
+character:lineoffinwe3 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 1000 add_character_flag = belalpha36_treasury_given } }
+character:lineoffinwe5 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 1000 add_character_flag = belalpha36_treasury_given } }
+character:lineoffeanor1 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 800 add_character_flag = belalpha36_treasury_given } }
+character:lineoffeanor2 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 600 add_character_flag = belalpha36_treasury_given } }
+character:lineoffeanor3 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+character:lineoffeanor4 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 600 add_character_flag = belalpha36_treasury_given } }
+character:lineoffeanor6 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 700 add_character_flag = belalpha36_treasury_given } }
+character:lineoffeanor8 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+character:lineoffeanor9 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+character:lineoffingolfin1 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 700 add_character_flag = belalpha36_treasury_given } }
+character:lineoffingolfin2 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 1000 add_character_flag = belalpha36_treasury_given } }
+character:lineoffingolfin3 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+character:lineoffingolfin4 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+character:lineoffinarfin1 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 2000 add_character_flag = belalpha36_treasury_given } }
+character:lineoffinarfin2 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 600 add_character_flag = belalpha36_treasury_given } }
+character:lineoffinarfin4 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+character:lineoffinarfin5 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 800 add_character_flag = belalpha36_treasury_given } }
+character:lineoforodreth1 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+character:lineoffingolfin5 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+character:lineoffeanor10 = { if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_treasury_given } } add_gold = 500 add_character_flag = belalpha36_treasury_given } }
+}
+belalpha36_aredhel = {
+ character:lineoffingolfin2 = { if = { limit = { is_alive = yes is_ruler = yes }
+  character:lineoffingolfin3 = { if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+   set_variable = { name = belalpha18_exile_host value = character:lineoffingolfin2 }
+   character:lineoffingolfin2 = { add_courtier = prev }
+  } }
+ } }
+
+ character:lineoffingolfin5 = { if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffingolfin2 = { is_alive = yes is_ruler = yes } }
+  set_variable = { name = belalpha18_exile_host value = character:lineoffingolfin2 }
+  character:lineoffingolfin2 = { add_courtier = prev }
+ } }
+}

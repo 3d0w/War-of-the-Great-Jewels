@@ -1,0 +1,12 @@
+﻿# Province history is not replayed for campaigns already in progress.
+# Check each campaign once. Never reroll existing deposits or replenish a mine.
+on_game_start_after_lobby = { on_actions = { wpc_kn_check_deposits } }
+yearly_global_pulse = { on_actions = { wpc_kn_check_deposits } }
+
+wpc_kn_check_deposits = {
+ trigger = { NOT = { has_global_variable = wpc_kn_deposits_checked } }
+ effect = {
+  wpc_kn_ensure_deposits = yes
+  set_global_variable = wpc_kn_deposits_checked
+ }
+}

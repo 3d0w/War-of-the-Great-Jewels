@@ -1,0 +1,9 @@
+﻿on_combat_end_winner = { on_actions = { belalpha23_won_battle } }
+on_death = { on_actions = { belalpha23_before_feanor_death } }
+on_war_started = { on_actions = { belalpha23_oath_war_started } }
+belalpha23_won_battle = { effect = { belalpha23_ambush_battle_won = yes } }
+belalpha23_before_feanor_death = { trigger = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } this = character:lineoffinwe3 } effect = { belalpha23_feanor_succession = yes } }
+belalpha23_oath_war_started = { trigger = { scope:war = { OR = { using_cb = belalpha22_recover_silmarils using_cb = bel1112_recover_silmarils_angband } } } effect = {
+ scope:defender = { consume_imprisonment_reasons = scope:attacker }
+ belalpha44_call_oathbound_rulers = yes
+} }

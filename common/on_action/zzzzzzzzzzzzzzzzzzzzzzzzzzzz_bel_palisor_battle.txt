@@ -1,0 +1,20 @@
+on_war_started = { on_actions = { bel_palisor_save_war } }
+bel_palisor_save_war = {
+ trigger = { scope:war ?= { using_cb = bel_palisor_battle_cb } }
+ effect = { scope:war = { set_global_variable = { name = bel_palisor_war value = this } } }
+}
+
+
+on_game_start_after_lobby = { on_actions = { bel_palisor_cancel_fankil_departure } }
+quarterly_playable_pulse = { on_actions = { bel_palisor_cancel_fankil_departure } }
+bel_palisor_cancel_fankil_departure = {
+ trigger = { game_start_date = 4972.1.1 bel_palisor_battle_enabled = no }
+ effect = {
+  character:bel_awake_fankil ?= {
+   if = { limit = { is_alive = yes is_ruler = no is_travelling = yes }
+    current_travel_plan ?= { cancel_travel_plan = yes }
+    character:bel26_melkor ?= { if = { limit = { is_alive = yes } add_courtier = character:bel_awake_fankil } } 
+   }
+  }
+ }
+}

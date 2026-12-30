@@ -1,0 +1,58 @@
+on_death = { on_actions = { bel118_dwarf_inheritance } }
+bel118_dwarf_inheritance = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } has_dlc_feature = roads_to_power
+  OR = { has_title = title:d_laamp_bel18_thulin has_title = title:d_laamp_belalpha28_thrar has_title = title:d_laamp_bel18_sindri has_title = title:d_laamp_bel18_bavor }
+ }
+ effect = {
+  if = { limit = { has_title = title:d_laamp_bel18_thulin } bel118_queue_dwarf_successor = { CAMP = d_laamp_bel18_thulin } }
+  else_if = { limit = { has_title = title:d_laamp_belalpha28_thrar } bel118_queue_dwarf_successor = { CAMP = d_laamp_belalpha28_thrar } }
+  else_if = { limit = { has_title = title:d_laamp_bel18_sindri } bel118_queue_dwarf_successor = { CAMP = d_laamp_bel18_sindri } }
+  else = { bel118_queue_dwarf_successor = { CAMP = d_laamp_bel18_bavor } }
+ }
+}
+on_title_gain = { on_actions = { bel118_barad_eithel_granted } }
+bel118_barad_eithel_granted = {
+ trigger = { this = character:lineoffinwe3 scope:title = title:c_bel_barad_eithel bel1497_early_start_trigger = yes }
+ effect = { trigger_event = { id = bel118.2 days = 1 } }
+}
+quarterly_playable_pulse = { on_actions = { bel118_existing_barad_eithel bel118_ulfang_pulse } }
+bel118_existing_barad_eithel = {
+ trigger = { this = character:lineoffinwe3 bel1497_early_start_trigger = yes has_title = title:c_bel_barad_eithel NOT = { has_character_flag = bel118_barad_grants_attempted } }
+ effect = { trigger_event = bel118.2 }
+}
+on_war_started = { on_actions = { bel118_ulfang_war_started } }
+bel118_ulfang_war_started = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } scope:war ?= { bel118_ulfang_war = yes } }
+ effect = { scope:war = { bel119_enforce_ulfang_war_side = yes } }
+}
+bel118_ulfang_pulse = {
+ trigger = { this = character:lineoffeanor1 OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } title:c_bel_0030.holder ?= { bel119_ulfang_head = yes } }
+ effect = {
+  bel119_start_ulfang_watch = yes
+  every_character_war = { limit = { bel118_ulfang_war = yes } bel119_enforce_ulfang_war_side = yes }
+ }
+}
+
+on_combat_end_winner = { on_actions = { bel118_palisor_captains } }
+bel118_palisor_captains = {
+ trigger = { exists = global_var:bel_palisor_war exists = side_primary_participant exists = enemy_side.side_primary_participant }
+ effect = {
+  side_primary_participant = { save_scope_as = bel118_combat_a }
+  enemy_side.side_primary_participant = { save_scope_as = bel118_combat_b }
+  if = { limit = {
+    global_var:bel_palisor_war = {
+     OR = {
+      AND = { any_war_attacker = { this = scope:bel118_combat_a } any_war_defender = { this = scope:bel118_combat_b } }
+      AND = { any_war_defender = { this = scope:bel118_combat_a } any_war_attacker = { this = scope:bel118_combat_b } }
+     }
+    }
+   }
+   every_side_commander = { bel118_record_captain = yes }
+   every_side_knight = { bel118_record_captain = yes }
+   enemy_side = {
+    every_side_commander = { bel118_record_captain = yes }
+    every_side_knight = { bel118_record_captain = yes }
+   }
+  }
+ }
+}

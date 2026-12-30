@@ -1,0 +1,30 @@
+object={
+	name="gondolin_fountain_splash_1"
+	render_pass=Map
+	clamp_to_water_level=no
+	generated_content=no
+	layer="env_effect_layer"
+	entity="waterfall_bottom"
+	count=1
+	transform="1712.501650 0.320000 4962.570318 0.000000 0.000000 0.000000 1.000000 0.150000 0.150000 0.150000"
+}
+object={
+	name="gondolin_fountain_splash_2"
+	render_pass=Map
+	clamp_to_water_level=no
+	generated_content=no
+	layer="env_effect_layer"
+	entity="waterfall_bottom"
+	count=1
+	transform="1711.580808 0.320000 4963.487951 0.000000 0.000000 0.000000 1.000000 0.150000 0.150000 0.150000"
+}
+object={
+	name="gondolin_fountain_splash_ecthelion"
+	render_pass=Map
+	clamp_to_water_level=no
+	generated_content=no
+	layer="env_effect_layer"
+	entity="waterfall_bottom"
+	count=1
+	transform="1707.453064 0.380000 4958.424926 0.000000 0.000000 0.000000 1.000000 0.170000 0.170000 0.170000"
+}

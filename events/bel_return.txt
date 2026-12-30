@@ -1,0 +1,205 @@
+﻿namespace = bel_return
+
+bel_return.1 = {
+ type = character_event
+ hidden = yes
+ trigger = { this = character:bel26_melkor is_alive = yes var:bel_return_stage ?= flag:to_ice OR = { NOT = { has_character_flag = bel171_march } location = province:1086 } }
+ immediate = { bel_return_ice_arrival = yes }
+}
+
+bel_return.2 = {
+ type = character_event
+ theme = war
+ title = bel_return.2.t
+ desc = bel_return.2.desc
+ left_portrait = { character = root animation = personality_bold }
+ override_background = { reference = bel_dark_ungoliant }
+ trigger = { this = character:bel26_melkor var:bel_return_stage ?= flag:hunger }
+ immediate = {
+  random_character_artifact = { limit = { has_variable = silmaril } save_scope_as = bel_return_jewel }
+ }
+ option = {
+  name = bel_return.2.refuse
+  bel_return_dismiss_spider = yes
+  hidden_effect = { bel_return_end_hunger = yes }
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel_return.2.give
+  trigger = { scope:bel_return_jewel.artifact_owner ?= root }
+  destroy_owned_artifact = scope:bel_return_jewel
+  hidden_effect = {
+   add_character_flag = bel_return_fed_spider
+   bel_return_end_hunger = yes
+  }
+  ai_chance = { base = 0 }
+ }
+}
+bel_return.3 = {
+ type = character_event
+ theme = war
+ title = bel_return.3.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = bel_return_fed_spider } desc = bel_return.3.gift }
+  desc = bel_return.3.refusal
+ } }
+ left_portrait = { character = root animation = personality_bold }
+ override_background = { reference = bel_dark_ungoliant }
+ trigger = { var:bel_return_stage ?= flag:balrogs }
+ option = {
+  name = bel_return.3.go
+  # The preceding choice already spawned these in a 1.2.1.14 save.
+  if = { limit = { has_character_flag = bel_return_balrogs_due } bel_return_join_balrogs = yes }
+  hidden_effect = {
+   remove_character_flag = bel_return_balrogs_due
+   bel109_angband_march = yes
+  }
+ }
+}
+bel_return.4 = {
+ type = character_event hidden = yes
+ trigger = { this = character:bel26_melkor is_alive = yes var:bel_return_stage ?= flag:to_angband }
+ immediate = { bel_return_angband_arrival = yes }
+}
+bel_return.5 = {
+ type = character_event theme = realm
+ title = bel_return.5.t desc = bel_return.5.desc
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:lineofsauron animation = shame }
+ override_background = { reference = throne_room_dwarf }
+ option = { name = bel_return.5.ok }
+}
+bel_return.6 = {
+ type = character_event theme = realm
+ title = bel_return.6.t desc = bel_return.6.desc
+ left_portrait = { character = root }
+ right_portrait = { character = character:bel26_melkor }
+ trigger = { this = character:lineofsauron is_ai = no character:bel26_melkor = { var:bel_return_stage ?= flag:at_gates } }
+ immediate = {
+  if = { limit = { NOT = { has_character_flag = bel_return_host_secured } } bel_return_measure_host = { PASS = preview } }
+  if = { limit = { character:lineoffinwe5 ?= { bel_return_playable_other = yes } } character:lineoffinwe5 = { save_scope_as = bel_return_other } }
+  else = { random_independent_ruler = { limit = { bel_return_playable_other = yes } save_scope_as = bel_return_other } }
+ }
+ option = {
+  name = bel_return.6.morgoth
+  trigger = { character:bel26_melkor = { is_ai = yes } }
+  show_as_tooltip = {
+   if = {
+    limit = { bel_return_sauron_holds_angband = yes }
+    bel_return_surrender_terms = yes
+    character:bel26_melkor = { add_courtier = character:lineofsauron }
+    set_player_character = character:bel26_melkor
+   }
+  }
+  hidden_effect = {
+   if = {
+     limit = { bel_return_sauron_holds_angband = yes }
+    bel_return_secure_host = yes
+     if = {
+      limit = { character:bel26_melkor = { is_playable_character = yes } }
+      set_player_character = character:bel26_melkor
+      character:bel26_melkor = { bel_return_surrender = yes }
+     }
+     else = {
+      character:bel26_melkor = { bel_return_surrender = yes }
+      set_player_character = character:bel26_melkor
+     }
+    }
+    else = { character:bel26_melkor = { bel_return_decide_seat = yes } }
+  }
+ }
+ option = {
+  name = bel_return.6.other
+  trigger = { OR = { has_dlc_feature = roads_to_power exists = scope:bel_return_other } }
+  show_as_tooltip = {
+   if = {
+    limit = { bel_return_sauron_holds_angband = yes }
+    bel_return_surrender_terms = yes
+    if = {
+     limit = { has_dlc_feature = roads_to_power }
+     bel_return_create_sauron_camp = yes
+     change_government = landless_adventurer_government
+    }
+    else = { set_player_character = scope:bel_return_other }
+   }
+  }
+  hidden_effect = {
+   if = {
+     limit = { bel_return_sauron_holds_angband = yes }
+    bel_return_secure_host = yes
+     if = {
+      limit = { has_dlc_feature = roads_to_power }
+      bel_return_create_sauron_camp = yes
+      character:bel26_melkor = { bel_return_surrender = yes }
+      add_character_flag = bel_return_choose_ruler
+      trigger_event = bel_return.9
+     }
+     else = { bel_return_choose_other = yes }
+    }
+    else = { character:bel26_melkor = { bel_return_decide_seat = yes } }
+  }
+ }
+ option = {
+  name = bel_return.6.camp
+  trigger = { has_dlc_feature = roads_to_power }
+  show_as_tooltip = {
+   if = {
+    limit = { bel_return_sauron_holds_angband = yes }
+    bel_return_surrender_terms = yes
+    bel_return_create_sauron_camp = yes
+    change_government = landless_adventurer_government
+   }
+  }
+  hidden_effect = {
+   if = {
+     limit = { bel_return_sauron_holds_angband = yes }
+    bel_return_secure_host = yes
+     bel_return_create_sauron_camp = yes
+     character:bel26_melkor = { bel_return_surrender = yes }
+    }
+    else = { character:bel26_melkor = { bel_return_decide_seat = yes } }
+  }
+ }
+}
+bel_return.7 = {
+ type = character_event theme = realm
+ title = bel_return.7.t desc = bel_return.7.desc
+ left_portrait = { character = root }
+ override_background = { reference = throne_room_dwarf }
+ option = { name = bel_return.7.ok }
+}
+bel_return.8 = {
+ type = character_event theme = realm
+ title = bel_return.8.t desc = bel_return.8.desc
+ left_portrait = { character = root }
+ override_background = { reference = army_camp }
+ trigger = { var:bel_return_stage ?= flag:at_gates }
+ option = {
+  name = bel_return.8.barad trigger = { title:c_barad_dur = { bel_return_free_seat = yes } }
+  if = { limit = { title:c_barad_dur = { bel_return_free_seat = yes } } bel_return_found_seat = { COUNTY = c_barad_dur HOLDING = castle_holding } }
+   else = { hidden_effect = { bel_return_decide_seat = yes } }
+  ai_chance = { base = 80 }
+ }
+ option = {
+  name = bel_return.8.ursul trigger = { title:c_ursulbazari = { bel_return_free_seat = yes } }
+  if = { limit = { title:c_ursulbazari = { bel_return_free_seat = yes } } bel_return_found_seat = { COUNTY = c_ursulbazari HOLDING = dwarven_holding } }
+   else = { hidden_effect = { bel_return_decide_seat = yes } }
+  ai_chance = { base = 20 }
+ }
+ option = { name = bel_return.8.wander hidden_effect = { set_variable = { name = bel_return_stage value = flag:finished } } ai_chance = { base = 5 } }
+}
+bel_return.9 = {
+ type = character_event theme = realm
+ title = bel_return.9.t desc = bel_return.9.desc
+ left_portrait = { character = root }
+ option = { name = bel_return.9.pick }
+ option = { name = bel_return.9.keep hidden_effect = { remove_character_flag = bel_return_choose_ruler } }
+}
+
+
+bel_return.10 = {
+ type = character_event
+ hidden = yes
+ trigger = { this = character:bel26_melkor is_alive = yes has_character_flag = bel_return_host_due }
+ immediate = { bel_return_deliver_host = yes }
+}

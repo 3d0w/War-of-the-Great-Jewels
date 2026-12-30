@@ -1,0 +1,91 @@
+﻿bm_bel1495_valinor = {
+ start_date = 4954.1.1
+ is_playable = yes
+ recommended = no
+ group = bm_group_bel1497
+ weight = { value = 1100 }
+ character = {
+  name = "bel1495_olwe"
+  history_id = lineofolwe1
+  title = k_alqualonde
+  dynasty = dynasty_olwe
+  type = male
+  birth = 1095.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = teleri
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 1035 265 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel1495_feanor"
+  history_id = lineoffinwe3
+  title = c_formenos
+  dynasty_house = house_feanor
+  type = male
+  birth = 1830.1.1
+  government = elven_government
+  religion = faith_arimaite_creed
+  culture = noldor
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 430 331 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel1495_fingolfin"
+  history_id = lineoffinwe5
+  title = k_tirion
+  dynasty_house = house_fingolfin
+  type = male
+  birth = 2032.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = noldor
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 820 465 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel1495_manwe"
+  history_id = lineofmanwe
+  title = e_valinor
+  dynasty_house = house_bel_manwe
+  type = male
+  birth = 1.1.1
+  government = elven_government
+  religion = faith_ainur
+  culture = valar
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 805 725 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel1495_ingwe"
+  history_id = lineofingwe2
+  title = k_valimar
+  dynasty = dynasty_ingwe
+  type = male
+  birth = 993.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = vanyar
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 415 721 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel1495_morgoth"
+  history_id = bel26_melkor
+  title = d_laamp_bel1495_morgoth
+  dynasty_house = house_bel26_bauglir
+  type = male
+  birth = 1.1.2
+  government = landless_adventurer_government
+  religion = dark_worship
+  culture = valar_fallen
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 165 576 }
+  animation = personality_bold
+ }
+}

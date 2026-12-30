@@ -1,0 +1,23 @@
+belalpha38_strongest_dwarf = {
+ trigger_if = { limit = { exists = dynasty:dynasty_durin.dynast dynasty:dynasty_durin.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } } dynasty:dynasty_durin.dynast = { current_military_strength < root.current_military_strength } }
+ trigger_if = { limit = { exists = dynasty:dynasty_uri.dynast dynasty:dynasty_uri.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } } dynasty:dynasty_uri.dynast = { current_military_strength < root.current_military_strength } }
+ trigger_if = { limit = { exists = dynasty:dynasty_dwalin.dynast dynasty:dynasty_dwalin.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } } dynasty:dynasty_dwalin.dynast = { current_military_strength < root.current_military_strength } }
+ trigger_if = { limit = { exists = dynasty:dynasty_sindri.dynast dynasty:dynasty_sindri.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } } dynasty:dynasty_sindri.dynast = { current_military_strength < root.current_military_strength } }
+ trigger_if = { limit = { exists = dynasty:dynasty_thulin.dynast dynasty:dynasty_thulin.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } } dynasty:dynasty_thulin.dynast = { current_military_strength < root.current_military_strength } }
+ trigger_if = { limit = { exists = dynasty:dynasty_bavor.dynast dynasty:dynasty_bavor.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } } dynasty:dynasty_bavor.dynast = { current_military_strength < root.current_military_strength } }
+ trigger_if = { limit = { exists = dynasty:dynasty_thrar.dynast dynasty:dynasty_thrar.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } } dynasty:dynasty_thrar.dynast = { current_military_strength < root.current_military_strength } }
+}
+belalpha38_ossiriand_support = { NOT = { any_independent_ruler = {
+ is_wastelands = no NOT = { this = root }
+ any_realm_county = { kingdom = title:k_ossiriand } # Includes the restored duchies, and the realm holding Tol Galen and Nen Ernil.
+ NOT = { bel115_friend_or_hook_for = { CLAIMANT = root } }
+} } }
+
+# Current scope is the ruler whose allegiance is sought.
+bel115_friend_or_hook_for = {
+ OR = {
+  has_relation_friend = $CLAIMANT$
+  has_relation_best_friend = $CLAIMANT$
+  $CLAIMANT$ = { has_hook = prev }
+ }
+}

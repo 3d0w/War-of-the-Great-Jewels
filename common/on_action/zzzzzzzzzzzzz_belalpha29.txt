@@ -1,0 +1,5 @@
+﻿on_death = { on_actions = { belalpha29_feanor_battle_death } }
+belalpha29_feanor_battle_death = {
+ trigger = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } this = character:lineoffinwe3 has_character_flag = belalpha22_pursuing character:lineoffeanor1 = { is_alive = yes } }
+ effect = { character:lineoffeanor1 = { trigger_event = { id = belalpha29.10 days = 2 } } }
+}

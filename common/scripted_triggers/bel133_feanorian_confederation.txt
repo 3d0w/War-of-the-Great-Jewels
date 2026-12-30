@@ -1,0 +1,44 @@
+# The ruler of Himring can readmit a brother without imposing feudal authority.
+bel133_feanorian_confederation_leader = {
+ game_start_date = 5118.3.20
+ is_alive = yes
+ is_landed = yes
+ is_independent_ruler = yes
+ has_title = title:k_bel_himring
+ confederation ?= { has_variable = bel133_feanorian_confederation }
+}
+
+bel133_feanorian_brother_eligible = {
+ is_alive = yes
+ is_landed = yes
+ is_independent_ruler = yes
+ is_confederation_member = no
+ OR = {
+  this = character:lineoffeanor2
+  this = character:lineoffeanor3
+  this = character:lineoffeanor4
+  this = character:lineoffeanor6
+  this = character:lineoffeanor8
+  this = character:lineoffeanor9
+ }
+}
+
+bel134_has_locked_himring_tribute = {
+ is_tributary = yes
+ has_subject_contract_group = tributary_bel134_himring_oath
+}
+
+# Character vs. character. Only the actual parties to the locked contract
+# are exempt from the normal ban on a suzerain and subject sharing an alliance.
+bel134_himring_tribute_pair = {
+ OR = {
+  AND = {
+   bel134_has_locked_himring_tribute = yes
+   is_tributary_of = $OTHER$
+  }
+  $OTHER$ ?= {
+   bel134_has_locked_himring_tribute = yes
+   is_tributary_of = prev
+  }
+ }
+}

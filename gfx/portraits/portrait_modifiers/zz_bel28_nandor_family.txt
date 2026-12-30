@@ -1,0 +1,26 @@
+﻿bel28_nandor_family_hair = {
+ usage = game
+ selection_behavior = max
+ priority = 10000
+ denethor = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = bel22_male_valyrian_braid_01 accessory = male_valyrian_braid_01 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoflenwe3 } }
+ }
+ lenwe = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoflenwe1 } }
+ }
+ bornmir = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofbornmir1 } }
+ }
+}

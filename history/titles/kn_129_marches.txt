@@ -1,0 +1,9 @@
+﻿# The two new Marches follow their neighbours at each bookmark.
+c_pal_carnando = {
+	4906.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+	4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+}
+c_pal_ondolante = {
+	4906.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+	4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+}

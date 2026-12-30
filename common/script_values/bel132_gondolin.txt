@@ -1,0 +1,8 @@
+﻿# Agent scope. Same odds as the search for the One, contested by the city's king.
+bel132_gondolin_discovery_chance = {
+ value = 8
+ add = { value = intrigue multiply = 0.25 }
+ subtract = { value = title:k_gondolin.holder.intrigue multiply = 0.25 }
+ min = 1
+ max = 15
+}

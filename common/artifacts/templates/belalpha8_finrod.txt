@@ -1,0 +1,29 @@
+belalpha8_finrod_ring_template = {
+	can_equip = {
+		NOR = {
+            this = character:lineoffinarfin1
+			is_orc = yes
+			is_nazgul = yes
+		}
+	}
+	can_benefit = {
+		OR = {
+			dynasty = dynasty:dynasty_elros
+			dynasty = dynasty:dynasty_elendil
+			dynasty = dynasty:dynasty_anarion
+		}
+	}
+	can_reforge = {
+		always = no
+	}
+
+	fallback = {
+		monthly_prestige = 1
+	}
+
+	ai_score = {
+		value = 100
+	}
+
+	unique = yes
+}

@@ -1,0 +1,17 @@
+﻿belalpha36_announce_return = {
+ if = { limit = { NOT = { has_global_variable = belalpha36_return_announced } bel137_expeditions_ready = yes NOT = { bel137_no_noldor_survivors = yes } }
+  set_global_variable = { name = belalpha36_return_announced value = yes }
+  situation:elven_hope_situation = {
+   every_situation_sub_region = { limit = { has_variable = beleriand_hope_value }
+    change_variable = { name = beleriand_hope_value add = 20 }
+    save_scope_as = beleriand_situation
+   }
+   update_beleriand_phase_effect = yes
+  }
+  if = { limit = { exists = scope:beleriand_situation }
+   create_elven_catalyst_for_history = { VALUE = 20 HOPE_EFFECT = effect_belalpha36_return_noldor SITUATION_REGION = beleriand_situation }
+  }
+  bel137_first_sunrise = yes
+  every_player = { trigger_event = belalpha36.91 }
+ }
+}

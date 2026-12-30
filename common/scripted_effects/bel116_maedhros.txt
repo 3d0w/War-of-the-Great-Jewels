@@ -1,0 +1,197 @@
+﻿
+bel116_count_noldor = {
+ bel114_ice_roll_call = yes
+ bel166_count_division = { KIND = foot UNIT = noldor_swordsmen }
+ bel166_count_division = { KIND = horse UNIT = noldor_cavalry }
+ set_variable = { name = bel116_foot value = { value = var:bel166_foot min = 0 } }
+ set_variable = { name = bel116_horse value = { value = var:bel166_horse min = 0 } }
+ clear_variable_list = bel165_march_units
+}
+bel116_record_feanor_host = {
+ bel116_count_noldor = yes
+ # An unraised inheritable host sometimes disappears from both native iterators.
+ # Use its recorded issue only when both types are unreadable and no actual units were seen.
+ if = {
+  limit = { var:bel116_foot = 0 var:bel116_horse = 0 has_character_flag = bel1203_received_host has_variable = bel41_swords has_variable = bel41_horses }
+  set_variable = { name = bel116_foot value = var:bel41_swords }
+  set_variable = { name = bel116_horse value = var:bel41_horses }
+ }
+ save_scope_value_as = { name = bel116_inherit_foot value = var:bel116_foot }
+ save_scope_value_as = { name = bel116_inherit_horse value = var:bel116_horse }
+ character:lineoffeanor1 = {
+  set_variable = { name = bel116_inherit_foot value = scope:bel116_inherit_foot }
+  set_variable = { name = bel116_inherit_horse value = scope:bel116_inherit_horse }
+ }
+}
+bel116_restore_maedhros_host = {
+ if = {
+  limit = { this = character:lineoffeanor1 is_alive = yes has_global_variable = bel_formenos_feanor_fell
+   exists = domicile NOT = { has_character_flag = bel116_inheritance_checked } NOT = { has_character_flag = bel111_ice_loss_applied } }
+  add_character_flag = bel116_inheritance_checked
+  bel116_count_noldor = yes
+  if = { limit = { NOT = { has_variable = bel116_inherit_foot } var:bel116_foot = 0 var:bel116_horse = 0 }
+   character:lineoffinwe3 = {
+    if = { limit = { has_variable = bel41_swords has_variable = bel41_horses }
+     save_scope_value_as = { name = bel116_inherit_foot value = var:bel41_swords }
+     save_scope_value_as = { name = bel116_inherit_horse value = var:bel41_horses }
+    }
+   }
+   if = { limit = { exists = scope:bel116_inherit_foot exists = scope:bel116_inherit_horse }
+    set_variable = { name = bel116_inherit_foot value = scope:bel116_inherit_foot }
+    set_variable = { name = bel116_inherit_horse value = scope:bel116_inherit_horse }
+   }
+  }
+  if = {
+   limit = { has_variable = bel116_inherit_foot has_variable = bel116_inherit_horse }
+   # Only make up the missing part after title/camp succession, never duplicate survivors.
+   set_variable = { name = bel116_missing_foot value = { value = var:bel116_inherit_foot subtract = var:bel116_foot min = 0 } }
+   set_variable = { name = bel116_missing_horse value = { value = var:bel116_inherit_horse subtract = var:bel116_horse min = 0 } }
+   if = { limit = { var:bel116_missing_foot > 0 }
+    spawn_army = { save_scope_as = bel34_new_host location = domicile.domicile_location name = bel1497_feanor_host uses_supply = no inheritable = yes men_at_arms = { type = noldor_swordsmen men = var:bel116_missing_foot } }
+    bel34_remember_host = yes
+   }
+   if = { limit = { var:bel116_missing_horse > 0 }
+    spawn_army = { save_scope_as = bel34_new_host location = domicile.domicile_location name = bel1497_feanor_host uses_supply = no inheritable = yes men_at_arms = { type = noldor_cavalry men = var:bel116_missing_horse } }
+    bel34_remember_host = yes
+   }
+   set_variable = { name = bel41_swords value = { value = var:bel116_foot add = var:bel116_missing_foot } }
+   set_variable = { name = bel41_horses value = { value = var:bel116_horse add = var:bel116_missing_horse } }
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_noldor_swordsmen value = var:bel41_swords }
+   set_variable = { name = bel126_issue_noldor_cavalry value = var:bel41_horses }
+  }
+ }
+}
+# One-time migration for the exact v115 zero/zero report before Lammoth.
+bel116_repair_zero_ice_host = {
+ if = { limit = { this = character:lineoffeanor1 has_character_flag = bel111_ice_loss_applied
+  NOT = { has_character_flag = bel116_inheritance_checked }
+  has_variable = bel165_before has_variable = bel165_after var:bel165_before = 0 var:bel165_after = 0
+  character:lineoffinwe3 ?= { has_character_flag = bel1203_received_host has_variable = bel41_swords has_variable = bel41_horses OR = { var:bel41_swords > 0 var:bel41_horses > 0 } } }
+  remove_character_flag = bel111_ice_loss_applied
+  bel116_restore_maedhros_host = yes
+  bel111_ice_loss = yes
+ }
+}
+# Remember ACTUAL living travelling courtiers before crossing. The historical
+# death of Elenwe is only applied if she belongs to one of these camps.
+bel116_remember_crossing_camp = {
+ if = { limit = { is_alive = yes has_character_flag = bel113_ice_party_member }
+  every_courtier = { limit = { is_alive = yes } add_character_flag = bel116_ice_traveller }
+ }
+}
+bel116_remember_crossing_company = {
+ bel116_remember_crossing_camp = yes
+ character:lineoffinwe5 ?= { bel116_remember_crossing_camp = yes }
+ character:lineoffinwe8 ?= { bel116_remember_crossing_camp = yes }
+}
+bel116_ice_character_losses = {
+ if = {
+  limit = { NOT = { has_global_variable = bel116_crossing_deaths } }
+  set_global_variable = bel116_crossing_deaths
+  character:lineofmalantur11 ?= {
+   if = { limit = { is_alive = yes OR = { has_character_flag = bel116_ice_traveller
+    employer ?= { has_character_flag = bel113_ice_party_member } } }
+    add_character_flag = bel116_ice_deceased
+    death = { death_reason = death_froze }
+   }
+  }
+ }
+}
+# Only the Maedhros campaign uses this CB. The original Fingolfin war stays intact.
+bel116_lammoth_begin = {
+ if = {
+  limit = { this = character:lineoffeanor1 is_alive = yes NOT = { has_global_variable = bel116_lammoth_pending } NOT = { has_global_variable = bel116_lammoth_resolved } }
+  if = { limit = { character:bel26_melkor ?= { is_alive = yes has_title = title:k_bel_angband } }
+   set_global_variable = bel116_lammoth_pending
+   character:bel26_melkor = { start_war = { cb = bel116_lammoth_ambush target = character:lineoffeanor1 } }
+   trigger_event = { id = bel116_maedhros.4 days = 1 }
+  }
+  else_if = { limit = { character:bel26_melkor ?= { is_alive = yes } }
+   trigger_event = { id = bel116_maedhros.3 days = 2 }
+  }
+  else = { set_global_variable = bel116_lammoth_resolved trigger_event = bel116_maedhros.8 }
+ }
+}
+bel116_lammoth_muster = {
+ # FIRST register/muster the live host and move it to the battlefield.
+ random_character_war = { limit = { using_cb = bel116_lammoth_ambush primary_defender = character:lineoffeanor1 } save_scope_as = bel116_raid_war }
+ if = {
+  limit = { exists = scope:bel116_raid_war }
+  scope:bel116_raid_war = {
+   if = { limit = { character:lineoffinwe5 ?= { is_alive = yes OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } } NOT = { is_defender = character:lineoffinwe5 } } add_defender = character:lineoffinwe5 }
+   if = { limit = { character:lineoffinwe8 ?= { is_alive = yes OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } } NOT = { is_defender = character:lineoffinwe8 } } add_defender = character:lineoffinwe8 }
+  }
+  bel117_mark_lammoth_camp = yes
+  character:lineoffinwe5 ?= { bel117_mark_lammoth_camp = yes }
+  character:lineoffinwe8 ?= { bel117_mark_lammoth_camp = yes }
+  bel45_muster = { NAME = bel1497_feanor_host }
+  character:lineoffinwe5 ?= { if = { limit = { is_alive = yes OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } } bel45_muster = { NAME = bel1497_fingolfin_host } } }
+  character:lineoffinwe8 ?= { if = { limit = { is_alive = yes OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } } bel45_muster = { NAME = bel_exile21_finarfin_host } } }
+  # wait another tick so all three are defenders and are positioned before spawning.
+  trigger_event = { id = bel116_maedhros.5 days = 2 }
+ }
+ else = { remove_global_variable = bel116_lammoth_pending trigger_event = { id = bel116_maedhros.3 days = 2 } }
+}
+bel116_spawn_lammoth_raiders = {
+ random_character_war = { limit = { using_cb = bel116_lammoth_ambush primary_defender = character:lineoffeanor1 } save_scope_as = bel116_raid_war }
+ if = {
+  limit = { exists = scope:bel116_raid_war NOT = { has_global_variable = bel116_lammoth_spawned } }
+  bel120_mark_fielded_company = yes
+  scope:bel116_raid_war = {
+   primary_attacker = {
+    spawn_army = { name = belalpha36_raiders location = province:8173 origin = province:8077 war = scope:bel116_raid_war inheritable = no uses_supply = no
+     men_at_arms = { type = belalpha36_lammoth_rabble men = { value = 50000 multiply = bel33_evil_host_factor round = yes } }
+    }
+   }
+  }
+  set_global_variable = bel116_lammoth_spawned
+ }
+}
+bel116_lammoth_combat = {
+ if = { limit = { has_global_variable = bel116_lammoth_spawned has_global_variable = bel116_lammoth_pending
+   OR = { side_primary_participant = character:lineoffeanor1 side_primary_participant = { OR = { OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } has_character_flag = bel117_lammoth_participant } } } enemy_side.side_primary_participant = character:bel26_melkor }
+  bel120_capture_surviving_company = yes
+  character:bel26_melkor = { every_character_war = { limit = { using_cb = bel116_lammoth_ambush } end_war = defender } }
+ }
+ else_if = { limit = { has_global_variable = bel116_lammoth_spawned has_global_variable = bel116_lammoth_pending
+   OR = { enemy_side.side_primary_participant = character:lineoffeanor1 enemy_side.side_primary_participant = { OR = { OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } has_character_flag = bel117_lammoth_participant } } } side_primary_participant = character:bel26_melkor }
+  character:bel26_melkor = { every_character_war = { limit = { using_cb = bel116_lammoth_ambush } end_war = attacker } }
+ }
+}
+bel116_lammoth_finish = {
+ if = { limit = { has_global_variable = bel116_lammoth_pending NOT = { has_global_variable = bel116_lammoth_resolved } }
+  remove_global_variable = bel116_lammoth_pending
+  set_global_variable = bel116_lammoth_resolved
+  belalpha36_clear_lammoth = yes
+  character:lineoffeanor1 ?= { if = { limit = { is_alive = yes } trigger_event = { id = $EVENT$ days = 1 } } }
+ }
+}
+bel116_to_mithrim = {
+ if = { limit = { this = character:lineoffeanor1 is_alive = yes NOT = { has_global_variable = bel116_mithrim_started } }
+  set_global_variable = bel116_mithrim_started
+  bel23_travel = { DEST = title:c_bel_0049.title_province EVENT = bel116_maedhros.9 LEG = mithrim }
+  character:lineoffinwe5 ?= { if = { limit = { is_alive = yes OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } } bel23_travel = { DEST = title:c_bel_0049.title_province EVENT = bel116_maedhros.9 LEG = mithrim } } }
+  character:lineoffinwe8 ?= { if = { limit = { is_alive = yes OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } } bel23_travel = { DEST = title:c_bel_0049.title_province EVENT = bel116_maedhros.9 LEG = mithrim } } }
+  trigger_event = { id = bel116_maedhros.10 days = 3 }
+ }
+}
+bel116_mithrim_arrival = {
+ bel135_mithrim_landing = yes
+ remove_variable = bel23_leg
+ remove_variable = bel23_destination
+ remove_variable = bel111_leg_idle
+ remove_character_flag = bel112_planner_offered
+ remove_character_flag = bel112_route_notice
+ add_character_flag = bel116_mithrim_arrived
+}
+bel116_mithrim_check = {
+ if = { limit = { has_character_flag = bel116_mithrim_arrived
+   OR = { NOT = { character:lineoffinwe5 ?= { is_alive = yes OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } } } character:lineoffinwe5 ?= { has_character_flag = bel116_mithrim_arrived } }
+   OR = { NOT = { character:lineoffinwe8 ?= { is_alive = yes OR = { has_character_flag = bel113_ice_arrived has_character_flag = bel121_ship_arrived } } } character:lineoffinwe8 ?= { has_character_flag = bel116_mithrim_arrived } }
+   NOT = { has_global_variable = bel116_mithrim_complete } }
+  set_global_variable = bel116_mithrim_complete
+  trigger_event = bel23.7
+ }
+ else_if = { limit = { NOT = { has_global_variable = bel116_mithrim_complete } } trigger_event = { id = bel116_maedhros.10 days = 2 } }
+}

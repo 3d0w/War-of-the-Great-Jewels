@@ -1,0 +1,145 @@
+﻿wpc_fankil_excavate = {
+ title = wpc_fankil_excavate
+ desc = wpc_fankil_excavate_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_03.dds" }
+ selection_tooltip = wpc_fankil_excavate_tt
+ confirm_text = wpc_fankil_excavate_confirm
+ decision_group_type = realms_in_exile_major
+ sort_order = 96
+ is_shown = {
+  wpc_fankil_in_halls = yes
+  NOT = { has_global_variable = wpc_works }
+ }
+ is_valid = {
+  wpc_fankil_available = yes
+ }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_fankil_excavate_tt
+  hidden_effect = { trigger_event = wpc_fankil.1 }
+ }
+ ai_check_interval = 6
+ ai_potential = { has_title = title:c_bel166_echo_01 }
+ ai_will_do = { base = 100 }
+}
+
+wpc_fankil_stock = {
+ title = wpc_fankil_stock
+ desc = wpc_fankil_stock_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_orcs_02.dds" }
+ selection_tooltip = wpc_fankil_stock_tt
+ confirm_text = wpc_fankil_stock_confirm
+ decision_group_type = realms_in_exile_major
+ sort_order = 95
+ is_shown = {
+  wpc_fankil_in_halls = yes
+  has_global_variable = wpc_works
+  NOT = { has_global_variable = wpc_goblins }
+ }
+ is_valid = {
+  wpc_fankil_available = yes
+  custom_tooltip = {
+   text = wpc_fankil_excavated_tt
+   NOT = { has_global_variable = wpc_works_underway }
+  }
+ }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_fankil_stock_tt
+  hidden_effect = { wpc_fankil_raise_goblins = yes }
+ }
+ ai_check_interval = 6
+ ai_potential = { has_title = title:c_bel166_echo_01 }
+ ai_will_do = { base = 100 }
+}
+
+wpc_fankil_pits = {
+ title = wpc_fankil_pits
+ desc = wpc_fankil_pits_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_orc_pit_01.dds" }
+ selection_tooltip = wpc_fankil_pits_tt
+ confirm_text = wpc_fankil_pits_confirm
+ decision_group_type = realms_in_exile_major
+ sort_order = 94
+ is_shown = {
+  wpc_fankil_in_halls = yes
+  has_global_variable = wpc_goblins
+  NOT = { has_global_variable = wpc_pits }
+ }
+ is_valid = {
+  wpc_fankil_available = yes
+  custom_tooltip = {
+   text = wpc_fankil_training_tt
+   NOT = { has_global_variable = wpc_goblins_training }
+  }
+  province:10885 = {
+   OR = { has_special_building = no has_building = bel166_pits_of_fankil_01 }
+  }
+ }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_fankil_pits_tt
+  hidden_effect = { wpc_fankil_finish_pits = yes }
+ }
+ ai_check_interval = 6
+ ai_potential = { has_title = title:c_bel166_echo_01 }
+ ai_will_do = { base = 100 }
+}
+
+wpc_fankil_doctrine = {
+ title = wpc_fankil_doctrine
+ desc = wpc_fankil_doctrine_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_orcs_01.dds" }
+ selection_tooltip = wpc_fankil_doctrine_tt
+ confirm_text = wpc_fankil_doctrine_confirm
+ decision_group_type = realms_in_exile_major
+ sort_order = 93
+ is_shown = {
+  wpc_fankil_in_halls = yes
+  has_global_variable = wpc_pits
+  NOR = {
+   has_global_variable = wpc_sappers
+   has_global_variable = wpc_trackers
+   has_global_variable = wpc_wolves
+  }
+ }
+ is_valid = {
+  wpc_fankil_available = yes
+  province:10885 = { has_building = bel166_pits_of_fankil_01 }
+ }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_fankil_doctrine_tt
+  hidden_effect = { trigger_event = wpc_fankil.3 }
+ }
+ ai_check_interval = 6
+ ai_potential = { has_title = title:c_bel166_echo_01 }
+ ai_will_do = { base = 100 }
+}
+
+wpc_fankil_captain = {
+ title = wpc_fankil_captain
+ desc = wpc_fankil_captain_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_orcs_01.dds" }
+ selection_tooltip = wpc_fankil_captain_tt
+ confirm_text = wpc_fankil_captain_confirm
+ decision_group_type = realms_in_exile_minor
+ sort_order = 92
+ is_shown = {
+  wpc_fankil_in_halls = yes
+  has_global_variable = wpc_goblins
+ }
+ is_valid = {
+  wpc_fankil_available = yes
+ }
+ cost = { prestige = 150 }
+ cooldown = { years = 5 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_fankil_captain_tt
+  hidden_effect = { wpc_fankil_new_captain = yes }
+ }
+ ai_check_interval = 12
+ ai_potential = { has_title = title:c_bel166_echo_01 }
+ ai_will_do = { base = 45 modifier = { factor = 0 prestige < 350 } }
+}

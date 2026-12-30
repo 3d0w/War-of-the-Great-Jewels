@@ -1,0 +1,279 @@
+﻿# Gamil-Nâla. No extra ordinary building slots.
+
+# Caravan road
+10467 = { # b_kn_01
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_02 dwarven_pike_barracks_01 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10468 = { # b_kn_02
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_roads_02 dwarven_ale_house_01 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10469 = { # b_kn_03
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = economic_specialization_01
+  buildings = { dwarven_depths_05 dwarven_roads_03 dwarven_crafts_02 dwarven_ale_house_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10470 = { # b_kn_04
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_toolmaker_guild_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10471 = { # b_kn_05
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_crafts_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+
+# Royal district
+10472 = { # b_kn_06
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 silver_mines_01 }
+  effect = { add_province_modifier = mining_silver_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10473 = { # b_kn_07
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_01 dwarven_crafts_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10474 = { # b_kn_08
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = glory_specialization_01
+  # Unworked ore under the throne, for later delving.
+  effect = { add_province_modifier = mining_iron_province_modifier }
+  buildings = { dwarven_depths_06 dwarven_roads_03 dwarven_vaults_03 dwarven_crafts_03 dwarven_armory_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10475 = { # b_kn_09
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_toolmaker_guild_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10476 = { # b_kn_10
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 copper_mines_01 }
+  effect = { add_province_modifier = mining_copper_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+
+# Iron and mercenaries
+10477 = { # b_kn_11
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 iron_mines_01 }
+  effect = { add_province_modifier = mining_iron_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10478 = { # b_kn_12
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 iron_mines_02 }
+  effect = { add_province_modifier = mining_iron_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10479 = { # b_kn_13
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = military_specialization_01
+  buildings = { dwarven_depths_05 dwarven_armory_02 dwarven_hi_barracks_02 dwarven_roads_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10480 = { # b_kn_14
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 iron_mines_01 dwarven_armory_01 }
+  effect = { add_province_modifier = mining_iron_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10481 = { # b_kn_15
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_02 dwarven_hi_barracks_01 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+
+# The passage to Kibik-Tarag and the ironworks
+10485 = { # b_kn_16
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_02 dwarven_roads_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10486 = { # b_kn_17
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 iron_mines_01 }
+  effect = { add_province_modifier = mining_iron_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10487 = { # b_kn_18
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = military_specialization_01
+  buildings = { dwarven_depths_05 dwarven_toolmaker_guild_02 dwarven_armory_02 dwarven_pike_barracks_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10488 = { # b_kn_19
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 iron_mines_02 }
+  effect = { add_province_modifier = mining_iron_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10489 = { # b_kn_20
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_toolmaker_guild_01 dwarven_armory_01 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10490 = { # b_kn_21
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_toolmaker_guild_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+
+# The gem cutters and the jewellers
+10491 = { # b_kn_22
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 quartz_mines_01 }
+  effect = { add_province_modifier = mining_quartz_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10492 = { # b_kn_23
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_crafts_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10493 = { # b_kn_24
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_02 dwarven_roads_01 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10494 = { # b_kn_25
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = economic_specialization_01
+  buildings = { dwarven_depths_05 dwarven_crafts_03 dwarven_vaults_02 dwarven_roads_03 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10495 = { # b_kn_26
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 amethyst_mines_01 }
+  effect = { add_province_modifier = mining_amethyst_province_modifier }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10496 = { # b_kn_27
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_crafts_02 dwarven_toolmaker_guild_01 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}
+10497 = { # b_kn_28
+ culture = ironfists
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_ale_house_01 dwarven_roads_02 }
+ }
+ 5109.3.20 = { religion = faith_ironfists }
+}

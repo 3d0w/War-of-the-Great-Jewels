@@ -1,0 +1,10 @@
+belalpha8_family_appearance = {
+ if = { limit = { bel1497_early_start_trigger = yes }
+ character:lineoflenwe1 = { if = { limit = { is_alive = yes } set_immortal_age = 44 } }
+ character:lineoflenwe2 = { if = { limit = { is_alive = yes } set_immortal_age = 44 } }
+ character:lineofbelweg3 = { if = { limit = { is_alive = yes } set_immortal_age = 45 } }
+ character:lineofbelweg4 = { if = { limit = { is_alive = yes } set_immortal_age = 45 } }
+ character:lineoflenwe3 = { if = { limit = { is_alive = yes } set_immortal_age = 35 } }
+ character:lineofbornmir1 = { if = { limit = { is_alive = yes } set_immortal_age = 30 } }
+ }
+}

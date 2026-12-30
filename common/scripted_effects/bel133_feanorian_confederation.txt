@@ -1,0 +1,113 @@
+bel133_found_feanorian_confederation = {
+ character:lineoffeanor1 ?= {
+  if = {
+   limit = {
+    game_start_date = 5118.3.20
+    is_alive = yes
+    is_landed = yes
+    is_independent_ruler = yes
+    has_title = title:k_bel_himring
+    is_confederation_member = no
+   }
+   save_scope_as = bel134_himring_king
+   add_character_flag = { flag = lotr_new_defensive_alliance days = 7 }
+   create_confederation = {
+    name = CONFEDERATION_NAME_BEL_FEANORIANS
+    type = confederation_type:defensive_alliance
+   }
+   scope:new_confederation ?= {
+    set_coa = k_bel_himring
+    set_variable = bel133_feanorian_confederation
+    set_variable = defensive_alliance
+    set_variable = lotr_permanent_defensive_alliance
+    set_variable = lotr_can_not_elevate_confederation
+    set_variable = lotr_no_confederation_rename
+    set_variable = { name = primary_defender value = character:lineoffeanor1 }
+   }
+   every_sibling = {
+    limit = { bel133_feanorian_brother_eligible = yes }
+    # Register the tribute before adding the member, so the join callback
+    # sees the exact contract allowed in the Fëanorian confederation.
+    bel134_bind_himring_tribute = { SUZERAIN = scope:bel134_himring_king }
+    scope:new_confederation ?= { add_confederation_member = prev }
+   }
+  }
+ }
+}
+
+# Character scope, with the ruler of Himring passed by the founder or the invitation.
+bel134_bind_himring_tribute = {
+ if = {
+  limit = {
+   game_start_date = 5118.3.20
+   is_alive = yes
+   highest_held_title_tier >= tier_county
+   is_independent_ruler = yes
+   this != $SUZERAIN$
+   $SUZERAIN$ ?= {
+    is_alive = yes
+    is_landed = yes
+    is_independent_ruler = yes
+    has_title = title:k_bel_himring
+    NOT = { is_tributary_of_suzerain_or_above = prev }
+   }
+   NAND = {
+    is_tributary_of = $SUZERAIN$
+    bel134_has_locked_himring_tribute = yes
+   }
+  }
+  if = { limit = { is_tributary = yes } end_tributary = yes }
+  start_tributary = {
+   contract_group = tributary_bel134_himring_oath
+   suzerain = $SUZERAIN$
+  }
+ }
+}
+
+# The Green Elves remain independent, united in a defensive confederation.
+bel112_found_ossiriand_confederation = {
+ character:belalpha7_nimriel ?= {
+  if = {
+   limit = {
+    OR = { game_start_date = 5118.3.20 AND = { has_global_variable = bel117_triple_finished global_var:bel117_raid_ossiriand_result ?= flag:won NOT = { exists = title:k_ossiriand.holder } } }
+    is_alive = yes
+    is_landed = yes
+    is_independent_ruler = yes
+    is_confederation_member = no
+   }
+   save_scope_as = bel112_ossiriand_leader
+   add_character_flag = { flag = lotr_new_defensive_alliance days = 7 }
+   create_confederation = {
+    name = CONFEDERATION_NAME_BEL_OSSIRIAND
+    type = confederation_type:defensive_alliance
+   }
+   scope:new_confederation ?= {
+    set_coa = d_bel_tol_galen
+    set_variable = bel112_ossiriand_confederation
+    set_variable = defensive_alliance
+    set_variable = lotr_permanent_defensive_alliance
+    set_variable = lotr_can_not_elevate_confederation
+    set_variable = lotr_no_confederation_rename
+    set_variable = { name = primary_defender value = scope:bel112_ossiriand_leader }
+   }
+   every_living_character = {
+    limit = {
+     is_landed = yes
+     is_independent_ruler = yes
+     is_confederation_member = no
+     OR = {
+      this = character:belalpha7_laerion
+      this = character:bel1111_taurendis
+      this = character:belalpha7_caleneth
+      this = character:bel1111_haldorion
+      this = character:bel1111_lothwen
+      this = character:bel1111_celondir
+      this = character:bel1111_laegorn
+      this = character:bel1111_nimloth
+     }
+    }
+    scope:new_confederation ?= { add_confederation_member = prev }
+   }
+  }
+ }
+}

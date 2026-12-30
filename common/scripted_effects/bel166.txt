@@ -1,0 +1,243 @@
+﻿
+bel166_count_division = {
+ set_variable = { name = bel166_$KIND$ value = "number_maa_soldiers_of_type($UNIT$)" }
+ every_maa_regiment = {
+  limit = { is_personal_maa_regiment = yes is_maa_type = $UNIT$ }
+  save_scope_value_as = { name = bel166_private value = maa_current_troops_count }
+  scope:bel165_lord = { change_variable = { name = bel166_$KIND$ subtract = scope:bel166_private } }
+ }
+ set_variable = { name = bel166_seen_$KIND$ value = 0 }
+ every_in_list = { variable = bel165_march_units limit = { is_maa_type = $UNIT$ }
+  save_scope_value_as = { name = bel166_count value = maa_current_troops_count }
+  scope:bel165_lord = { change_variable = { name = bel166_seen_$KIND$ add = scope:bel166_count } }
+ }
+ set_variable = { name = bel166_$KIND$ value = { value = var:bel166_$KIND$ min = var:bel166_seen_$KIND$ } }
+}
+# Read the current event host without modifying its troops.
+bel166_count_host = {
+ bel166_count_division = { KIND = foot UNIT = $FOOT$ }
+ bel166_count_division = { KIND = horse UNIT = $HORSE$ }
+ # A disbanded story host can be invisible to both regiment iterators and type counters.
+ # Recover its remaining strength only for a camp with a recorded issue and no other visible event regiment.
+ if = {
+  limit = { var:bel166_foot = 0 var:bel166_horse = 0 OR = { is_landless_adventurer = yes has_character_flag = bel167_recover_host }
+   NOT = { has_variable_list = bel165_march_units }
+   OR = { AND = { this = character:lineofingwe2 has_character_flag = bel1203_received_host } AND = { has_variable = bel41_swords has_variable = bel41_horses } }
+  }
+  if = { limit = { this = character:lineofingwe2 }
+   set_variable = { name = bel166_issued_foot value = { value = 22500 multiply = bel33_good_host_factor } }
+   set_variable = { name = bel166_issued_total value = { value = 30000 multiply = bel33_good_host_factor } }
+  }
+  else_if = { limit = { OR = { var:bel41_swords > 0 var:bel41_horses > 0 } }
+   set_variable = { name = bel166_issued_foot value = var:bel41_swords }
+   set_variable = { name = bel166_issued_total value = { value = var:bel41_swords add = var:bel41_horses } }
+  }
+  set_variable = { name = bel166_available value = current_military_strength }
+  every_maa_regiment = { limit = { is_personal_maa_regiment = yes }
+   save_scope_value_as = { name = bel166_private value = maa_current_troops_count }
+   scope:bel165_lord = { change_variable = { name = bel166_available subtract = scope:bel166_private } }
+  }
+  if = { limit = { var:bel166_available > 0 var:bel166_issued_total > 0 }
+   set_variable = { name = bel166_available value = { value = var:bel166_available max = var:bel166_issued_total } }
+   set_variable = { name = bel166_foot value = { value = var:bel166_available multiply = var:bel166_issued_foot divide = var:bel166_issued_total round = yes } }
+   set_variable = { name = bel166_horse value = { value = var:bel166_available subtract = var:bel166_foot } }
+  }
+ }
+}
+bel166_reduce_host = {
+ bel166_count_host = { FOOT = $FOOT$ HORSE = $HORSE$ }
+ if = {
+  limit = {
+   OR = { var:bel166_foot > var:bel166_seen_foot var:bel166_horse > var:bel166_seen_horse }
+   NOT = { any_in_list = { variable = bel165_march_units NOR = { is_maa_type = $FOOT$ is_maa_type = $HORSE$ } } }
+  }
+  destroy_all_event_troops = yes
+ }
+ else = {
+  set_variable = { name = bel166_foot value = var:bel166_seen_foot }
+  set_variable = { name = bel166_horse value = var:bel166_seen_horse }
+  every_in_list = { variable = bel165_march_units limit = { OR = { is_maa_type = $FOOT$ is_maa_type = $HORSE$ } } destroy_maa_regiment = yes }
+ }
+ set_variable = { name = bel165_before value = { value = var:bel166_foot add = var:bel166_horse } }
+ set_variable = { name = bel166_foot value = { value = var:bel166_foot divide = 2 floor = yes } }
+ set_variable = { name = bel166_horse value = { value = var:bel165_before divide = 2 floor = yes subtract = var:bel166_foot } }
+ set_variable = { name = bel165_after value = { value = var:bel166_foot add = var:bel166_horse } }
+ set_variable = { name = bel41_swords value = var:bel166_foot }
+ set_variable = { name = bel41_horses value = var:bel166_horse }
+ if = { limit = { var:bel166_foot > 0 } spawn_army = { save_scope_as = bel34_new_host location = scope:bel167_host_location name = $NAME$ uses_supply = no inheritable = yes men_at_arms = { type = $FOOT$ men = var:bel166_foot } } bel34_remember_host = yes }
+ if = { limit = { var:bel166_horse > 0 } spawn_army = { save_scope_as = bel34_new_host location = scope:bel167_host_location name = $NAME$ uses_supply = no inheritable = yes men_at_arms = { type = $HORSE$ men = var:bel166_horse } } bel34_remember_host = yes }
+}
+bel166_vanyar = {
+ save_scope_as = bel166_ingwe
+ add_character_flag = bel163_company
+ add_character_flag = bel_harvest_playable
+ remove_trait = sailed_west
+ every_courtier = {
+  limit = { NOT = { this = character:lineofingwe6 } is_imprisoned = no
+   OR = { is_child_of = scope:bel166_ingwe is_spouse_of = scope:bel166_ingwe
+    AND = { culture = culture:vanyar is_adult = yes NOT = { has_trait = craven } OR = { has_trait = brave has_trait = gregarious has_trait = ambitious has_relation_friend = scope:bel166_ingwe } } } }
+  add_to_list = bel163_followers
+ }
+ every_child = { limit = { is_alive = yes NOT = { this = character:lineofingwe6 } } add_to_list = bel163_family }
+ every_spouse = { limit = { is_alive = yes } add_to_list = bel163_family }
+ create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+ bel_exile21_camp_grant = { CAMP = d_laamp_bel163_ingwe }
+ title:k_valimar = { change_title_holder_include_vassals = { holder = character:lineofingwe6 change = scope:bel_exile21_titles } }
+ every_held_title = { limit = { tier >= tier_county NOR = { this = title:d_laamp_bel163_ingwe this = title:k_valimar } } change_title_holder = { holder = character:lineofingwe6 change = scope:bel_exile21_titles take_baronies = yes } }
+ resolve_title_and_vassal_change = scope:bel_exile21_titles
+ character:lineofingwe6 = { set_primary_title_to = title:k_valimar set_realm_capital = title:c_valinor_2 bel118_sworn_to = { LIEGE = character:lineofgandalf } }
+ bel_exile21_open_camp = { CAMP = d_laamp_bel163_ingwe COUNTY = c_valinor_2 }
+ title:d_laamp_bel163_ingwe = { set_coa = character:lineofingwe2.house }
+ every_in_list = { list = bel163_followers bel163_join = yes }
+ every_in_list = { list = bel163_family bel163_join = yes }
+ every_courtier = { limit = { NOT = { this = character:lineofingwe6 } has_trait = sailed_west } remove_trait = sailed_west }
+
+}
+bel166_exiles = {
+ character:lineoffinwe3 ?= { if = { limit = { is_alive = yes has_character_flag = bel166_went_east } $DO$ } }
+ character:lineoffinwe5 ?= { if = { limit = { is_alive = yes has_character_flag = bel166_went_east } $DO$ } }
+ character:lineoffinwe8 ?= { if = { limit = { is_alive = yes has_character_flag = bel166_went_east } $DO$ } }
+ character:lineofingwe2 ?= { if = { limit = { is_alive = yes has_character_flag = bel166_went_east } $DO$ } }
+ character:lineofolwe1 ?= { if = { limit = { is_alive = yes has_character_flag = bel166_went_east } $DO$ } }
+ character:lineoffeanor1 ?= { if = { limit = { is_alive = yes has_character_flag = bel166_went_east } $DO$ } }
+}
+
+bel166_depart = {
+ if = { limit = { has_global_variable = bel_formenos_feanor_fell character:lineoffeanor1 ?= { NOT = { is_landless_adventurer = yes } } } character:lineoffeanor1 = { bel28_exchange_formenos = yes } }
+ bel34_open_exile = yes
+ character:lineoffinwe5 ?= { if = { limit = { is_alive = yes } bel27_recruit_fingolfin = yes } }
+ character:lineoffinwe8 ?= { if = { limit = { is_alive = yes } bel27_recruit_finarfin = yes } }
+ if = { limit = { has_global_variable = bel31_host_measured } bel31_divide_host = yes }
+ character:lineofingwe2 = { bel166_vanyar = yes }
+ character:lineofolwe1 = { bel42_olwe_camp = yes }
+ character:bel_vala_varda ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_ulmo ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_aule ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_yavanna ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_nienna ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_orome ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_vana ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_mandos ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_vaire ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_lorien ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_este ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_tulkas ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:bel_vala_nessa ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:lineofeonwe ?= { bel_exile21_join = { LEADER = character:lineofmanwe } }
+ character:lineofsaruman ?= { bel_exile21_join = { LEADER = character:lineofgandalf } }
+ character:lineofradagast ?= { bel_exile21_join = { LEADER = character:lineofgandalf } }
+ character:lineofalatar ?= { bel_exile21_join = { LEADER = character:lineofgandalf } }
+ character:lineofpallando ?= { bel_exile21_join = { LEADER = character:lineofgandalf } }
+ character:lineoffinwe3 ?= { if = { limit = { is_alive = yes is_ruler = yes } add_character_flag = bel_harvest_playable add_character_flag = bel166_went_east } }
+ character:lineoffinwe5 ?= { if = { limit = { is_alive = yes is_ruler = yes } add_character_flag = bel_harvest_playable add_character_flag = bel166_went_east } }
+ character:lineoffinwe8 ?= { if = { limit = { is_alive = yes is_ruler = yes } add_character_flag = bel_harvest_playable add_character_flag = bel166_went_east } }
+ character:lineofingwe2 ?= { if = { limit = { is_alive = yes is_ruler = yes } add_character_flag = bel_harvest_playable add_character_flag = bel166_went_east } }
+ character:lineofolwe1 ?= { if = { limit = { is_alive = yes is_ruler = yes } add_character_flag = bel_harvest_playable add_character_flag = bel166_went_east } }
+
+ if = { limit = { character:lineoffinwe3 = { is_alive = no } } character:lineoffeanor1 ?= { if = { limit = { is_alive = yes is_ruler = yes } add_character_flag = bel_harvest_playable add_character_flag = bel166_went_east } } }
+ bel166_exiles = { DO = "remove_trait = sailed_west every_courtier = { limit = { has_trait = sailed_west } remove_trait = sailed_west } bel34_sail = { DEST = title:c_valinor_3.title_province }" }
+ bel34_sail = { DEST = title:c_valinor_3.title_province }
+}
+bel166_new_seat = {
+ save_scope_as = bel166_settler
+ province:$PROV$ = { set_holding_type = elven_holding }
+ create_title_and_vassal_change = { type = granted save_scope_as = bel166_grant add_claim_on_loss = no }
+ title:$COUNTY$ = { change_title_holder = { holder = scope:bel166_settler change = scope:bel166_grant take_baronies = yes } set_county_culture = scope:bel166_settler.culture set_county_faith = scope:bel166_settler.faith }
+ title:$BARONY$ = { change_title_holder = { holder = scope:bel166_settler change = scope:bel166_grant } set_capital_barony = yes }
+ title:$DUCHY$ = { change_title_holder = { holder = scope:bel166_settler change = scope:bel166_grant } }
+ resolve_title_and_vassal_change = scope:bel166_grant
+ # Do not close the camp or award the crown until the county transfer has resolved.
+ if = { limit = { has_title = title:$COUNTY$ }
+  bel134_close_at_home = { COUNTY = title:$COUNTY$ }
+  if = { limit = { this = character:lineofmanwe } change_government = elven_government }
+  if = { limit = { NOT = { has_title = title:$PRIMARY$ } } bel23_grant = { TITLE = $PRIMARY$ WHO = scope:bel166_settler } }
+  title:$PRIMARY$ = { set_capital_county = title:$COUNTY$ }
+  set_primary_title_to = title:$PRIMARY$
+  if = { limit = { this = character:lineofmanwe }
+   bel40_close_camp = yes
+   if = { limit = { has_title = title:$CAMP$ } destroy_title = title:$CAMP$ }
+  }
+  else = { bel42_close = { CAMP = $CAMP$ } }
+  bel134_finish_settlement = { COUNTY = title:$COUNTY$ }
+  bel34_land = { DEST = province:$PROV$ }
+ }
+}
+bel166_settle = {
+ bel166_new_seat = { PROV = 8842 BARONY = b_bel_1040 COUNTY = c_bel_0549 DUCHY = d_bel_amon_ereb CAMP = d_laamp_bel166_manwe PRIMARY = h_eonwe_host }
+ character:lineofingwe2 = { bel166_new_seat = { PROV = 9007 BARONY = b_bel_1266 COUNTY = c_bel_0389 DUCHY = d_bel_taur_im_duinath CAMP = d_laamp_bel163_ingwe PRIMARY = d_bel_taur_im_duinath } }
+ character:lineofolwe1 = { bel42_balar = yes }
+ if = { limit = { character:lineoffinwe3 ?= { is_alive = yes } } character:lineoffinwe3 = { bel36_settle = yes bel39_settle_allies = yes } }
+ else = { set_global_variable = bel23_allies set_global_variable = bel27_finarfin_joined character:lineoffeanor1 ?= { bel23_settle = yes } }
+}
+bel166_swear = {
+ if = { limit = { NOT = { is_tributary_of = character:lineofmanwe } }
+  if = { limit = { is_tributary = yes } end_tributary = yes }
+  start_tributary = { contract_group = tributary_subjugated suzerain = character:lineofmanwe }
+ }
+}
+bel169_install_pacts = {
+ bel166_exiles = { DO = "bel169_sworn_alliance = yes" }
+ set_global_variable = bel169_pacts_installed
+}
+bel169_sworn_alliance = {
+ if = { limit = { is_ruler = yes NOT = { has_character_flag = bel138_corrupted_by_morgoth } }
+  add_character_flag = bel169_sworn_to_manwe
+  bel42_ally = { WHO = character:lineofmanwe }
+ }
+}
+
+# The native camp is created before surrendering Valinor so the player retains a title.
+bel167_manwe_camp = {
+ if = {
+  limit = {
+   this = character:lineofmanwe is_alive = yes has_dlc_feature = roads_to_power
+   has_global_variable = bel166_manwe_path has_global_variable = bel166_summoned
+   NOT = { has_global_variable = bel115_manwe_stayed }
+  }
+  add_character_flag = bel_harvest_playable
+  add_character_flag = bel166_went_east
+  if = { limit = { NOT = { any_held_title = { has_variable = bel40_camp_title } } }
+   create_adventurer_title = {
+    holder = character:lineofmanwe name = d_laamp_bel166_manwe article = DEFAULT_TITLE_NAME_ARTICLE
+    save_scope_as = bel168_camp
+   }
+   scope:bel168_camp = {
+    create_landless_adventurer_title_history_effect = yes
+    set_variable = bel40_camp_title
+    set_variable = { name = adventurer_creation_reason value = flag:historical }
+    set_coa = character:lineofmanwe.house
+    set_capital_county = title:c_eldamar
+   }
+   set_variable = { name = bel40_native_camp value = scope:bel168_camp }
+  }
+  else = { random_held_title = { limit = { has_variable = bel40_camp_title } save_scope_as = bel168_camp } }
+  if = { limit = { has_title = title:e_valinor scope:bel168_camp ?= { holder = character:lineofmanwe } }
+   create_title_and_vassal_change = { type = granted save_scope_as = bel168_handover add_claim_on_loss = no }
+   title:e_valinor = { change_title_holder_include_vassals = { holder = character:lineofgandalf change = scope:bel168_handover } }
+   every_held_title = {
+    limit = { tier >= tier_county NOR = { this = title:e_valinor this = title:h_eonwe_host this = title:d_laamp_bel166_manwe has_variable = bel40_camp_title } }
+    change_title_holder = { holder = character:lineofgandalf change = scope:bel168_handover take_baronies = yes }
+   }
+   resolve_title_and_vassal_change = scope:bel168_handover
+   character:lineofgandalf = { set_primary_title_to = title:e_valinor set_realm_capital = title:c_eldamar }
+  }
+  if = { limit = { exists = scope:bel168_camp has_title = scope:bel168_camp }
+   if = { limit = { exists = liege }
+    create_title_and_vassal_change = { type = independency save_scope_as = bel168_free add_claim_on_loss = no }
+    becomes_independent = { change = scope:bel168_free }
+    resolve_title_and_vassal_change = scope:bel168_free
+   }
+   set_primary_title_to = scope:bel168_camp
+   if = { limit = { NOT = { has_government = landless_adventurer_government } } change_government = landless_adventurer_government }
+   if = { limit = { has_title = title:d_laamp_bel166_manwe } destroy_title = title:d_laamp_bel166_manwe }
+   # Retire an early crown from older saves only after the native camp is playable.
+   if = { limit = { has_title = title:h_eonwe_host primary_title = scope:bel168_camp exists = domicile NOT = { any_held_title = { tier = tier_county } } }
+    destroy_title = title:h_eonwe_host
+   }
+   bel38_camp = yes
+   if = { limit = { NOT = { has_global_variable = bel166_departed } }
+    domicile ?= { move_domicile = title:c_eldamar.title_province }
+   }
+  }
+ }
+}

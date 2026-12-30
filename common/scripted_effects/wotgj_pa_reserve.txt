@@ -1,0 +1,294 @@
+﻿# The other eleven peoples first enter the story here. The six houses
+# that lived through the Two Oaths use their actual families below.
+wotgj_pa_dispersal = {
+ if = {
+  limit = {
+   wpc_pa_awaiting_departure = yes
+   has_global_variable = bel_palisor_battle_finished
+   has_global_variable = wpc_pa_houses_checked
+  }
+  set_global_variable = wotgj_pa_disbanded
+  bel115_create_bor = { AGE = 16 }
+  scope:bel115_person_bor = {
+   bel_palisor_adult_traits = { PROFILE = bor }
+   bel_palisor_new_camp = { NAME = bel118_camp_bor HOME = c_bel_0034 FAITH = bel_faith_first_light SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_bor value = this }
+    wotgj_pa_young_family = { KEY = bor }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel118_baradhrim_host = yes
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_daen = { AGE = 16 }
+  scope:bel115_person_daen = {
+   bel_palisor_adult_traits = { PROFILE = daen }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_daen HOME = c_lond_daer FAITH = faith_daen_gaoth SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_daen value = this }
+    wotgj_pa_young_family = { KEY = daen }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = clan_swordsmen BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_northron = { AGE = 16 }
+  scope:bel115_person_northron = {
+   bel_palisor_adult_traits = { PROFILE = northron }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_northron HOME = c_thoron FAITH = faith_northmen SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_northron value = this }
+    wotgj_pa_young_family = { KEY = northron }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = woodmen_huntsmen BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_dwergwine = { AGE = 16 }
+  scope:bel115_person_dwergwine = {
+   bel_palisor_adult_traits = { PROFILE = dwergwine }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_dwergwine HOME = c_framsburg FAITH = faith_northmen SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_dwergwine value = this }
+    wotgj_pa_young_family = { KEY = dwergwine }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = vale_nenedain_pikemen BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_hithaeglirim = { AGE = 16 }
+  scope:bel115_person_hithaeglirim = {
+   bel_palisor_adult_traits = { PROFILE = hithaeglirim }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_hithaeglirim HOME = c_central_high_pass FAITH = faith_northmen SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_hithaeglirim value = this }
+    wotgj_pa_young_family = { KEY = hithaeglirim }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = woodmen_widulingas BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_eriadorim = { AGE = 16 }
+  scope:bel115_person_eriadorim = {
+   bel_palisor_adult_traits = { PROFILE = eriadorim }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_eriadorim HOME = c_fornost FAITH = faith_numenorean SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_eriadorim value = this }
+    wotgj_pa_young_family = { KEY = eriadorim }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = bel_palisor_maa_eriadorim BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_khailuza = { AGE = 16 }
+  scope:bel115_person_khailuza = {
+   bel_palisor_adult_traits = { PROFILE = khailuza }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_khailuza HOME = c_pelepelplu FAITH = faith_legends_of_harwan SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_khailuza value = this }
+    wotgj_pa_young_family = { KEY = khailuza }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = bel_palisor_maa_khailuza BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_sare = { AGE = 16 }
+  scope:bel115_person_sare = {
+   bel_palisor_adult_traits = { PROFILE = sare }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_sare HOME = c_urich_asare FAITH = faith_mumakil SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_sare value = this }
+    wotgj_pa_young_family = { KEY = sare }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = bel_palisor_maa_sare BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_akanali = { AGE = 16 }
+  scope:bel115_person_akanali = {
+   bel_palisor_adult_traits = { PROFILE = akanali }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_akanali HOME = c_amaru FAITH = faith_amav SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_akanali value = this }
+    wotgj_pa_young_family = { KEY = akanali }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = bel_palisor_maa_akanali BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_ambason = { AGE = 16 }
+  scope:bel115_person_ambason = {
+   bel_palisor_adult_traits = { PROFILE = ambason }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_ambason HOME = c_ambason FAITH = faith_amba SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_ambason value = this }
+    wotgj_pa_young_family = { KEY = ambason }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = bel_palisor_maa_ambason BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  bel115_create_koronandi = { AGE = 16 }
+  scope:bel115_person_koronandi = {
+   bel_palisor_adult_traits = { PROFILE = koronandi }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_koronandi HOME = c_korlan FAITH = faith_koronande SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_koronandi value = this }
+    wotgj_pa_young_family = { KEY = koronandi }
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = koronandi_citizen_guard BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+
+  wotgj_pa_release_sons = yes
+  every_player = { limit = { is_alive = yes } trigger_event = wotgj_pa.8 }
+ }
+}
+
+# A successful grant consumes the house flag before any family transfers.
+# The same dispatcher handles surviving adult relatives and late majorities.
+wotgj_pa_release_sons = {
+ if = {
+  limit = {
+   has_global_variable = wotgj_pa_disbanded
+   wpc_pa_house_pending = yes
+   wpc_pa_after_victory = yes
+  }
+  wpc_pa_choose_leader = { KEY = beor HOUSE = house_dynasty_beor }
+  scope:wpc_pa_leader_beor ?= {
+   commanding_army ?= { remove_commander = yes }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_beor HOME = c_ladros FAITH = faith_numenorean SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_beor value = this }
+    remove_global_variable = wpc_pa_waiting_beor
+    add_character_flag = wotgj_pa_released
+    wotgj_pa_bring_family = yes
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_awake_spawn_initial_host = { PROVINCE = 10846 SIZE = 50 }
+    bel119_prepare_edain_offer = yes
+   }
+  }
+  wpc_pa_choose_leader = { KEY = haleth HOUSE = house_dynasty_haleth }
+  scope:wpc_pa_leader_haleth ?= {
+   commanding_army ?= { remove_commander = yes }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_haleth HOME = c_bel_9002 FAITH = faith_numenorean SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_haleth value = this }
+    remove_global_variable = wpc_pa_waiting_haleth
+    add_character_flag = wotgj_pa_released
+    wotgj_pa_bring_family = yes
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_awake_spawn_initial_host = { PROVINCE = 10846 SIZE = 50 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 2 }
+   }
+  }
+  wpc_pa_choose_leader = { KEY = hador HOUSE = house_hador }
+  scope:wpc_pa_leader_hador ?= {
+   commanding_army ?= { remove_commander = yes }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_hador HOME = c_bel_0057 FAITH = faith_numenorean SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_hador value = this }
+    remove_global_variable = wpc_pa_waiting_hador
+    add_character_flag = wotgj_pa_released
+    wotgj_pa_bring_family = yes
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_awake_spawn_initial_host = { PROVINCE = 10846 SIZE = 50 }
+    bel119_prepare_edain_offer = yes
+   }
+  }
+  wpc_pa_choose_leader = { KEY = talathrim HOUSE = house_bel_awake_house_talathrim }
+  scope:wpc_pa_leader_talathrim ?= {
+   commanding_army ?= { remove_commander = yes }
+   bel_palisor_new_camp = { NAME = bel_palisor_camp_talathrim HOME = c_mistrand FAITH = dark_worship SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_talathrim value = this }
+    remove_global_variable = wpc_pa_waiting_talathrim
+    add_character_flag = wotgj_pa_released
+    wotgj_pa_bring_family = yes
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel_palisor_cultural_host = { UNIT = bel_palisor_maa_talathrim BASE_MEN = 5000 }
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  wpc_pa_choose_leader = { KEY = ulfang HOUSE = house_bel_awake_house_ulfang }
+  scope:wpc_pa_leader_ulfang ?= {
+   commanding_army ?= { remove_commander = yes }
+   bel_palisor_new_camp = { NAME = bel118_camp_ulfang HOME = c_bel_0030 FAITH = bel_faith_first_light SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_ulfang value = this }
+    remove_global_variable = wpc_pa_waiting_ulfang
+    add_character_flag = wotgj_pa_released
+    wotgj_pa_bring_family = yes
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel118_baradhrim_host = yes
+    bel118_ulfang_initialize = yes
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+  wpc_pa_choose_leader = { KEY = lorgan HOUSE = house_bel_awake_house_lorgan }
+  scope:wpc_pa_leader_lorgan ?= {
+   commanding_army ?= { remove_commander = yes }
+   bel_palisor_new_camp = { NAME = bel118_camp_lorgan HOME = c_talvi_muri FAITH = bel_faith_first_light SITE = 10846 }
+   if = {
+    limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+    set_global_variable = { name = bel_awake_lorgan value = this }
+    remove_global_variable = wpc_pa_waiting_lorgan
+    add_character_flag = wotgj_pa_released
+    wotgj_pa_bring_family = yes
+    wpc_pa_bring_brodda = yes
+    wotgj_pa_register = yes
+    wpc_pa_camp_faith = yes
+    bel118_baradhrim_host = yes
+    var:bel_palisor_camp = { set_variable = bel115_migration_offer_pending }
+    trigger_event = { id = bel_palisor.10 days = 30 }
+   }
+  }
+ }
+}

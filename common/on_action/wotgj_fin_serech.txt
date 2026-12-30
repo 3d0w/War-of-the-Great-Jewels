@@ -1,0 +1,51 @@
+﻿# Only the one-way trip accepted by Maedhros uses this named callback.
+wotgj_fin_serech_destination = {
+ trigger = { wotgj_fin_on_mission = yes }
+ effect = { wotgj_fin_record_arrival = yes }
+}
+on_travel_plan_arrival = { on_actions = { wotgj_fin_visit } }
+wotgj_fin_visit = {
+ trigger = { this = character:lineoffeanor1 wotgj_fin_on_mission = yes wotgj_fin_at_serech = yes }
+ effect = { wotgj_fin_record_arrival = yes }
+}
+on_travel_plan_complete = { on_actions = { wotgj_fin_complete } }
+wotgj_fin_complete = {
+ trigger = {
+  this = character:lineoffeanor1
+  wotgj_fin_on_mission = yes
+  OR = {
+   wotgj_fin_at_serech = yes
+   AND = {
+    has_character_flag = wotgj_fin_serech_route
+    OR = {
+     NOT = { exists = current_travel_plan }
+     current_travel_plan.final_destination_province ?= province:8228
+    }
+   }
+  }
+ }
+ effect = { wotgj_fin_record_arrival = yes }
+}
+on_travel_plan_abort = { on_actions = { wotgj_fin_serech_cancelled } }
+on_travel_plan_cancel = { on_actions = { wotgj_fin_serech_cancelled } }
+wotgj_fin_serech_cancelled = {
+ trigger = { this = character:lineoffeanor1 has_character_flag = wotgj_fin_serech_route }
+ effect = { remove_character_flag = wotgj_fin_serech_route }
+}
+
+# A single resumption for the accepted -> retried -> aborted -> Barad branch.
+# A deliberate refusal, a different ruler or an established realm is never touched.
+quarterly_playable_pulse = { on_actions = { wotgj_fin_unfinished_parley } }
+wotgj_fin_unfinished_parley = {
+ trigger = { wotgj_fin_interrupted = yes }
+ effect = {
+  add_character_flag = wotgj_fin_recalled
+  remove_character_flag = wotgj_fin_abort
+  remove_character_flag = belalpha31_maedhros_settlement_decided
+  remove_character_flag = belalpha29_barad_journey
+  remove_character_flag = belalpha34_home_choice_pending
+  remove_character_flag = belalpha34_arc_closed
+  remove_character_flag = belalpha29_barad_settled
+  wotgj_fin_begin_parley = yes
+ }
+}

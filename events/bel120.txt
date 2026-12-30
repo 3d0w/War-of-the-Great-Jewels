@@ -1,0 +1,27 @@
+namespace = bel120
+
+bel120.10 = { type = character_event hidden = yes
+ immediate = { bel120_nerdanel_stays_in_aman = yes }
+}
+
+bel120.20 = { type = character_event hidden = yes
+ trigger = { is_alive = yes has_title = title:d_laamp_belalpha28_tareg }
+ immediate = {
+  add_character_flag = bel120_tareg_court_checked
+  bel118_tareg_companions = yes
+  bel120_finish_legacy_lanthir_split = yes
+ }
+}
+
+bel120.30 = {
+ type = character_event theme = realm title = bel120_ulfang_settlement_title desc = bel120_ulfang_settlement_desc
+ left_portrait = { character = root }
+ right_portrait = { character = scope:bel118_new_vassal }
+ option = { name = bel120_baradhrim_welcome }
+}
+bel120.31 = {
+ type = character_event theme = realm title = bel120_bor_settlement_title desc = bel120_bor_settlement_desc
+ left_portrait = { character = root }
+ right_portrait = { character = scope:bel118_new_vassal }
+ option = { name = bel120_baradhrim_welcome }
+}

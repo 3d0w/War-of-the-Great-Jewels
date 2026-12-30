@@ -1,0 +1,134 @@
+﻿# The timer only commissions an AI feast. The sole player event is dispatched by
+# bel_harvest_booked, with an actual Eldamar feast in scope.
+on_game_start_after_lobby = { on_actions = { bel_harvest_start_timer } }
+bel_harvest_start_timer = {
+ trigger = { OR = { game_start_date = 4954.1.1 AND = { game_start_date = 4906.1.1 bel_harvest_test_schedule = yes } } }
+ effect = {
+  character:lineofmanwe ?= {
+   if = { limit = { game_start_date = 4954.1.1 }
+    character:bel26_melkor ?= { bel1495_prepare_camp = yes }
+    trigger_event = { on_action = bel_harvest_begin }
+   }
+   else = { trigger_event = { on_action = bel_harvest_begin days = 31 } }
+  }
+ }
+}
+
+# Historical schedule and catch-up when upgrading a running 1490 campaign.
+yearly_global_pulse = { on_actions = { bel_harvest_wake } }
+bel_harvest_wake = {
+ trigger = { bel_harvest_due = yes }
+ effect = { character:lineofmanwe ?= { trigger_event = { on_action = bel_harvest_begin } } }
+}
+quarterly_playable_pulse = { on_actions = { bel_harvest_resume bel_manwe_sword_migration } }
+bel_harvest_resume = {
+ trigger = { this = character:lineofmanwe bel_harvest_due = yes }
+ effect = { trigger_event = { on_action = bel_harvest_begin } }
+}
+
+bel_harvest_begin = {
+ trigger = {
+  this = character:lineofmanwe
+  is_alive = yes
+  bel_harvest_due = yes
+  NOT = { has_character_flag = bel_harvest_poll_pending }
+ }
+ effect = {
+  set_global_variable = { name = bel_harvest_commissioned value = yes }
+  add_character_flag = { flag = bel_harvest_poll_pending days = 4 }
+  trigger_event = { on_action = bel_harvest_plan }
+ }
+}
+
+bel_harvest_plan = {
+ trigger = { is_alive = yes bel_harvest_host = yes }
+ effect = {
+  if = {
+   limit = { any_activity = { bel_harvest_eldamar_feast = yes } }
+   every_activity = { limit = { bel_harvest_eldamar_feast = yes } bel_harvest_booked = yes }
+  }
+  else_if = {
+   limit = {
+    OR = { is_ai = yes game_start_date = 4954.1.1 }
+    has_title = title:c_eldamar
+    is_available_quick = { alive = yes adult = yes imprisoned = no incapable = no in_army = no travel = no }
+    NOT = { exists = involved_activity }
+    NOT = { has_character_flag = bel_harvest_attempt_sent }
+   }
+   # Use the native compulsory-feast override (including the AI cost exemptions).
+   if = {
+    limit = { NOT = { has_character_flag = feast_ai_override } }
+    add_character_flag = { flag = feast_ai_override days = 10 }
+   }
+   add_character_flag = { flag = bel_harvest_attempt_sent days = 7 }
+   ai_attempt_to_host_activity = activity_feast
+   if = {
+    limit = { is_ai = no game_start_date = 4954.1.1 }
+    trigger_event = { on_action = bel1495_player_host_opening days = 1 }
+   }
+  }
+  if = {
+   limit = { NOT = { has_global_variable = bel_harvest_fired } }
+   remove_character_flag = bel_harvest_poll_pending
+   add_character_flag = { flag = bel_harvest_poll_pending days = 4 }
+   trigger_event = { on_action = bel_harvest_plan days = 1 }
+  }
+ }
+}
+
+# The native invitation list is fully initialized after the booking callback.
+bel_harvest_check_booking = {
+ effect = {
+  global_var:bel_harvest_current_feast ?= { bel_harvest_gather_lords = yes }
+  bel_harvest_settle_ai = yes
+ }
+}
+
+# The controller has switched by the next day. In multiplayer each finished
+# selection can be delivered independently, including keeping the original ruler.
+bel_harvest_deliver_intros = {
+ effect = {
+  every_player = {
+   limit = { has_character_flag = bel_harvest_intro_due }
+   remove_character_flag = bel_harvest_intro_due
+   if = { limit = { this = character:lineoffinwe3 } trigger_event = bel_harvest.10 }
+   else = {
+    if = { limit = { this = character:lineoffinwe5 } add_character_flag = bel_dark_intro_open }
+    trigger_event = bel_harvest.11
+   }
+  }
+  bel_harvest_settle_ai = yes
+ }
+}
+
+bel_manwe_sword_migration = {
+ trigger = {
+  this = character:lineofmanwe
+  bel130_early_bookmark = yes
+  NOT = { has_global_variable = bel_manwe_sword_restored }
+  character:lineofeonwe ?= { any_character_artifact = { has_variable = sword_of_manwe } }
+ }
+ effect = { bel_restore_manwe_sword = yes }
+}
+
+bel1495_player_host_opening = {
+ trigger = { game_start_date = 4954.1.1 this = character:lineofmanwe is_ai = no bel_harvest_due = yes }
+ effect = {
+  if = {
+   limit = { any_activity = { bel_harvest_eldamar_feast = yes } }
+   every_activity = { limit = { bel_harvest_eldamar_feast = yes } bel_harvest_booked = yes }
+  }
+  else = {
+   set_global_variable = bel_harvest_fired
+   set_global_variable = bel_dark_meal_begun
+   trigger_event = bel_harvest.11
+   bel1495_invite_feanor = yes
+   trigger_event = { on_action = bel_dark_watch_feast days = 1 }
+  }
+ }
+}
+
+bel1495_set_camp_site = {
+ trigger = { has_title = title:d_laamp_bel1495_morgoth NOT = { has_global_variable = bel_dark_trees_fallen } }
+ effect = { domicile ?= { move_domicile = province:10398 } bel38_camp = yes }
+}

@@ -1,0 +1,30 @@
+﻿bel_return_play_as_interaction = {
+ category = interaction_category_diplomacy
+ icon = courtier_interaction
+ desc = bel_return_play_as_interaction_desc
+ ignores_pending_interaction_block = yes
+ use_diplomatic_range = no
+ auto_accept = yes
+ is_shown = {
+  bel160_contact_allowed = { ACTOR = scope:actor TARGET = scope:recipient }
+
+  scope:actor = { is_ai = no has_character_flag = bel_return_choose_ruler }
+  scope:recipient = { bel_return_playable_other = yes }
+ }
+ on_accept = {
+  scope:actor = {
+   if = {
+    limit = { has_character_flag = bel_return_choose_ruler scope:recipient = { bel_return_playable_other = yes } }
+    remove_character_flag = bel_return_choose_ruler
+    set_player_character = scope:recipient
+    if = { limit = { this = character:lineoffinwe3 has_character_flag = bel23_selecting } bel23_stay = yes }
+    if = {
+     limit = { this = character:lineofsauron is_landless_adventurer = yes }
+     destroy_laamp_effect = { ADVENTURER = character:lineofsauron }
+     if = { limit = { character:bel26_melkor = { is_alive = yes is_landed = yes } } character:bel26_melkor = { add_courtier = character:lineofsauron } }
+    }
+   }
+  }
+ }
+ ai_potential = { always = no }
+}

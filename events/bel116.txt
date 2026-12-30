@@ -1,0 +1,17 @@
+namespace = bel116
+bel116.1 = { type = character_event theme = martial title = bel116.1.t
+ left_portrait = { character = root } right_portrait = { character = scope:bel117_arrow_smith }
+ immediate = { var:bel117_arrow_smith ?= { save_scope_as = bel117_arrow_smith } }
+ desc = { first_valid = { triggered_desc = { trigger = { exists = scope:bel117_arrow_smith } desc = bel116.1.desc } desc = bel117_arrow_delivered } }
+ option = { name = bel116.1.a custom_tooltip = bel117_arrow_received_tt hidden_effect = { remove_variable = bel117_arrow_smith } }
+}
+bel116.2 = { type = character_event theme = dwarven title = bel116.2.t
+ left_portrait = { character = root } right_portrait = { character = scope:bel117_arrow_patron }
+ immediate = { var:bel117_arrow_patron ?= { save_scope_as = bel117_arrow_patron } }
+ desc = { first_valid = { triggered_desc = { trigger = { exists = scope:bel117_arrow_patron } desc = bel116.2.desc } desc = bel117_arrow_paid } }
+ option = { name = bel116.2.a custom_tooltip = bel117_arrow_gold_tt hidden_effect = { remove_variable = bel117_arrow_patron } }
+}
+bel116.4 = { type = character_event hidden = yes
+ trigger = { is_alive = yes has_title = title:c_korlan culture = culture:koronandi }
+ immediate = { bel119_korlan_republic = yes }
+}

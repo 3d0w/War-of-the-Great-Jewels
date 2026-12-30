@@ -1,0 +1,22 @@
+﻿bel1204_unlisted_vala = {
+ OR = { has_trait = valar culture = culture:valar culture = culture:valar_fallen }
+ bel130_early_bookmark = yes
+ NOR = {
+  this = character:bel_vala_varda
+  this = character:bel_vala_ulmo
+  this = character:bel_vala_aule
+  this = character:bel_vala_yavanna
+  this = character:bel_vala_nienna
+  this = character:bel_vala_orome
+  this = character:bel_vala_vana
+  this = character:bel_vala_mandos
+  this = character:bel_vala_vaire
+  this = character:bel_vala_lorien
+  this = character:bel_vala_este
+  this = character:bel_vala_tulkas
+  this = character:bel_vala_nessa
+  this = character:lineofmanwe
+  this = character:bel26_melkor
+  this = character:bel_eru
+ }
+}

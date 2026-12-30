@@ -1,0 +1,10 @@
+bel125_apply_known_kinslaying = {
+ if = {
+  limit = { NOT = { has_global_variable = bel115_alqualonde_exposed } }
+  set_global_variable = { name = bel115_alqualonde_exposed value = yes }
+  culture:sindar = {
+   change_cultural_acceptance = { target = culture:noldor value = -100 desc = effect_bel115_alqualonde }
+  }
+  bel116_apply_alqualonde_relations = yes
+ }
+}

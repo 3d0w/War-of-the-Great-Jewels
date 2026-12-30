@@ -1,0 +1,26 @@
+﻿on_game_start_after_lobby = { on_actions = { bel129_anduin_faith } }
+bel129_anduin_faith = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = {
+  every_county = {
+   limit = {
+    bel129_lenwe_vale_county = yes
+    OR = { culture = culture:avari culture = culture:cuind culture = culture:falathrim culture = culture:galadhrim culture = culture:hisildi culture = culture:hwenti culture = culture:kindi culture = culture:kinnlai culture = culture:laiquendi culture = culture:lasgalendrim culture = culture:nandor culture = culture:noldor culture = culture:penni culture = culture:silvan culture = culture:sindar culture = culture:sirrandrai culture = culture:teleri culture = culture:vanyar culture = culture:windan }
+    NOT = { faith = faith:faith_nandorin }
+   }
+   set_county_faith = faith:faith_nandorin
+  }
+  every_living_character = {
+   limit = {
+    is_elf = yes
+    NOT = { faith = faith:faith_nandorin }
+    OR = {
+     this = character:lineoflenwe1
+     capital_county ?= { bel129_lenwe_vale_county = yes }
+     location.county ?= { bel129_lenwe_vale_county = yes }
+    }
+   }
+   set_character_faith = faith:faith_nandorin
+  }
+ }
+}

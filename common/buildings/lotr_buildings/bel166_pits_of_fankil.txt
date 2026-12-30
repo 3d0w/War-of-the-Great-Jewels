@@ -1,0 +1,68 @@
+﻿# The eastern mustering grounds. The site survives its founder.
+bel166_pits_of_fankil_01 = {
+    type = special
+    type_icon = "icon_building_uruk_pits.dds"
+    construction_time = slow_construction_time
+    cost_gold = 650
+
+    can_construct_potential = { this = province:10885 }
+    can_construct = {
+        # No paid bypass through the county view before the local builders arrive.
+        trigger_if = {
+            limit = { wotgj_pa_bookmarks = yes }
+            custom_tooltip = {
+                text = wpc_fankil_builders_tt
+                has_global_variable = wpc_pits
+            }
+        }
+        has_holding = yes
+        NOT = { has_holding_type = wastelands_holding }
+        scope:holder = {
+            OR = {
+                bel1217_orc_or_boldog = yes
+                AND = {
+                    this = character:bel_awake_fankil
+                    wotgj_pa_bookmarks = yes
+                    has_character_flag = wotgj_pa_echo_settled
+                }
+                AND = {
+                    game_start_date = 5118.3.20
+                    has_game_rule = bel167_fankil_alive
+                    this = character:bel_awake_fankil
+                }
+            }
+        }
+    }
+    is_enabled = {
+        scope:holder = {
+            OR = {
+                bel1217_orc_or_boldog = yes
+                AND = {
+                    this = character:bel_awake_fankil
+                    wotgj_pa_bookmarks = yes
+                    has_character_flag = wotgj_pa_echo_settled
+                }
+                AND = {
+                    game_start_date = 5118.3.20
+                    has_game_rule = bel167_fankil_alive
+                    this = character:bel_awake_fankil
+                }
+            }
+        }
+    }
+
+    levy = 300
+    province_modifier = {
+        monthly_income = 1
+        levy_reinforcement_rate = 0.25
+        stationed_skirmishers_damage_mult = 0.15
+        stationed_skirmishers_toughness_mult = 0.15
+    }
+    character_modifier = {
+        monthly_prestige = 0.5
+        men_at_arms_recruitment_cost = -0.05
+    }
+
+    flag = travel_point_of_interest_martial
+    ai_value = { base = 100 }
+}

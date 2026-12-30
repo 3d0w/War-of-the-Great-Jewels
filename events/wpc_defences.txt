@@ -1,0 +1,78 @@
+﻿namespace = wpc_defence
+
+wpc_defence.1 = {
+ type = character_event
+ theme = diplomacy
+ override_background = { reference = market_elven }
+ title = wpc_defence.1.t
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { has_global_variable = wpc_ford_site }
+    desc = wpc_defence.1.building
+   }
+   desc = wpc_defence.1.proposal
+  }
+ }
+ left_portrait = { character = root }
+ right_portrait = { character = global_var:wpc_ermon_seat.holder }
+ trigger = { wpc_funding_ready = yes gold >= 100 }
+ option = {
+  name = wpc_defence.1.100
+  trigger = { wpc_funding_ready = yes gold >= 100 }
+  custom_tooltip = wpc_defence.1.100_tt
+  hidden_effect = { wpc_ford_fund = { GOLD = 100 } }
+  ai_chance = { base = 55 }
+ }
+ option = {
+  name = wpc_defence.1.200
+  trigger = { wpc_funding_ready = yes gold >= 200 }
+  custom_tooltip = wpc_defence.1.200_tt
+  hidden_effect = { wpc_ford_fund = { GOLD = 200 } }
+  ai_chance = { base = 45 modifier = { factor = 0 gold < 300 } }
+ }
+ option = { name = wpc_defence.defer ai_chance = { base = 0 } }
+}
+
+wpc_defence.2 = {
+ type = character_event
+ theme = elven
+ override_background = { reference = eaves_of_lorien }
+ title = wpc_defence.2.t
+ desc = wpc_defence.2.d
+ left_portrait = { character = root }
+ trigger = { wpc_talan_any = yes }
+ option = {
+  name = wpc_defence.2.noralda
+  trigger = { wpc_talan_offer = { SITE = 9964 } }
+  if = { limit = { province:9964 = { has_building = tree_flet_01 } } custom_tooltip = wpc_defence_upgrade_tt }
+  else = { custom_tooltip = wpc_defence_new_tt }
+  hidden_effect = { wpc_talan_commission = { SITE = 9964 } }
+  ai_chance = { base = 45 modifier = { factor = 2 province:9964 = { has_building = tree_flet_01 } } }
+ }
+ option = {
+  name = wpc_defence.2.nessele
+  trigger = { wpc_talan_offer = { SITE = 9762 } }
+  if = { limit = { province:9762 = { has_building = tree_flet_01 } } custom_tooltip = wpc_defence_upgrade_tt }
+  else = { custom_tooltip = wpc_defence_new_tt }
+  hidden_effect = { wpc_talan_commission = { SITE = 9762 } }
+  ai_chance = { base = 35 modifier = { factor = 2 province:9762 = { has_building = tree_flet_01 } } }
+ }
+ option = {
+  name = wpc_defence.2.sarnore
+  trigger = { wpc_talan_offer = { SITE = 10059 } }
+  if = { limit = { province:10059 = { has_building = tree_flet_01 } } custom_tooltip = wpc_defence_upgrade_tt }
+  else = { custom_tooltip = wpc_defence_new_tt }
+  hidden_effect = { wpc_talan_commission = { SITE = 10059 } }
+  ai_chance = { base = 25 modifier = { factor = 2 province:10059 = { has_building = tree_flet_01 } } }
+ }
+ option = {
+  name = wpc_defence.2.lossore
+  trigger = { wpc_talan_offer = { SITE = 10152 } }
+  if = { limit = { province:10152 = { has_building = tree_flet_01 } } custom_tooltip = wpc_defence_upgrade_tt }
+  else = { custom_tooltip = wpc_defence_new_tt }
+  hidden_effect = { wpc_talan_commission = { SITE = 10152 } }
+  ai_chance = { base = 20 modifier = { factor = 2 province:10152 = { has_building = tree_flet_01 } } }
+ }
+ option = { name = wpc_defence.defer ai_chance = { base = 0 } }
+}

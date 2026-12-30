@@ -1,0 +1,96 @@
+﻿# The peace effect has already resolved the transfers and deaths.
+# Settle regional Hope synchronously, once per war rather than once per player.
+wpc_battle_news = {
+ if = {
+  limit = {
+   has_global_variable = wpc_battle_concluded
+   OR = { has_global_variable = wpc_attacker_won has_global_variable = wpc_defender_won }
+   NOT = { has_global_variable = wpc_battle_news_settled }
+  }
+  set_global_variable = wpc_battle_news_settled
+  if = {
+   limit = { has_global_variable = wpc_defender_won }
+   wpc_palisor_defeat_hope = yes
+  }
+  # The player who lost a ruler can now receive the news as the heir.
+  # A second recipient can deliver it if the first dies during the day.
+  title:d_bel_hildorien.holder ?= {
+   if = { limit = { is_alive = yes } trigger_event = { on_action = wpc_deliver_battle_news days = 1 } }
+  }
+  title:k_pal_avari.holder ?= {
+   if = { limit = { is_alive = yes } trigger_event = { on_action = wpc_deliver_battle_news days = 1 } }
+  }
+  if = {
+   limit = {
+    NOR = {
+     title:d_bel_hildorien.holder ?= { is_alive = yes }
+     title:k_pal_avari.holder ?= { is_alive = yes }
+    }
+   }
+   wpc_publish_battle_news = yes
+  }
+ }
+}
+
+# Restrict the change, zero floor, phase update and catalyst to Palisor.
+# A global Hope award or a realm-based award could also affect other regions.
+wpc_palisor_defeat_hope = {
+ situation:elven_hope_situation ?= {
+  situation_sub_region:palisor ?= {
+   if = {
+    limit = { has_variable = palisor_hope_value }
+    save_scope_as = palisor_situation
+    change_variable = { name = palisor_hope_value add = -50 }
+    set_global_variable = wpc_battle_hope_applied
+   }
+  }
+  if = {
+   limit = { has_global_variable = wpc_battle_hope_applied }
+   cap_hope_at_zero_effect_sub_region_effect = { REGION_HOPE_VAR = palisor_hope_value SUB_REGION = palisor }
+   update_palisor_phase_effect = yes
+  }
+ }
+ if = {
+  limit = { has_global_variable = wpc_battle_hope_applied exists = scope:palisor_situation }
+  if = {
+   limit = { title:k_pal_avari.holder ?= { is_alive = yes } }
+   title:k_pal_avari.holder = {
+    create_elven_catalyst_for_history = {
+     VALUE = -50 HOPE_EFFECT = wpc_palisor_lost_catalyst SITUATION_REGION = palisor_situation
+    }
+   }
+  }
+  else_if = {
+   limit = { title:c_bel166_echo_01.holder ?= { is_alive = yes } }
+   title:c_bel166_echo_01.holder = {
+    create_elven_catalyst_for_history = {
+     VALUE = -50 HOPE_EFFECT = wpc_palisor_lost_catalyst SITUATION_REGION = palisor_situation
+    }
+   }
+  }
+ }
+}
+
+wpc_publish_battle_news = {
+ if = {
+  limit = {
+   has_global_variable = wpc_battle_news_settled
+   NOT = { has_global_variable = wpc_battle_news_sent }
+  }
+  set_global_variable = wpc_battle_news_sent
+  if = {
+   limit = { has_global_variable = wpc_attacker_won }
+   every_player = {
+    limit = { is_alive = yes is_ai = no }
+    trigger_event = wpc_battle_news.1
+   }
+  }
+  else_if = {
+   limit = { has_global_variable = wpc_defender_won }
+   every_player = {
+    limit = { is_alive = yes is_ai = no }
+    trigger_event = wpc_battle_news.2
+   }
+  }
+ }
+}

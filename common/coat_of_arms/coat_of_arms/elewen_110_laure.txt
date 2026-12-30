@@ -1,0 +1,16 @@
+﻿elewen_110_laure = {
+ pattern = "pattern_moria_01.dds"
+ color1 = black
+ color2 = white
+ color3 = blue
+ colored_emblem = {
+  color1 = white
+  color2 = white
+  color3 = blue
+  texture = "ce_elven_generic_3.dds"
+  instance = {
+   position = { 0.500000 0.780000 }
+   scale = { 0.510000 0.510000 }
+  }
+ }
+}

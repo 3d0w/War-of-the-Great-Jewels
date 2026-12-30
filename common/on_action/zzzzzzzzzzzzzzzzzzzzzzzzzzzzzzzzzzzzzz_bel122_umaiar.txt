@@ -1,0 +1,24 @@
+on_game_start_after_lobby = { on_actions = { bel122_start_morgoth_oaths } }
+on_vassal_change = { on_actions = { bel122_new_umaiar_vassal } }
+quarterly_playable_pulse = { on_actions = { bel122_maintain_morgoth_oaths } }
+
+bel122_start_morgoth_oaths = {
+ trigger = { bel122_morgoth_present = yes }
+ effect = { bel122_refresh_morgoth_oaths = yes }
+}
+
+bel122_new_umaiar_vassal = {
+ trigger = { bel122_is_bound_umaiar = yes bel122_morgoth_present = yes }
+ effect = { bel122_grant_morgoth_oath = yes }
+}
+
+bel122_maintain_morgoth_oaths = {
+ trigger = {
+  OR = {
+   this = character:bel26_melkor
+   AND = { this = character:lineofsauron character:bel26_melkor ?= { is_landed = no } }
+  }
+  bel122_morgoth_present = yes
+ }
+ effect = { bel122_refresh_morgoth_oaths = yes }
+}

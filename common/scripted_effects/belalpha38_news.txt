@@ -1,0 +1,7 @@
+belalpha38_announce_balrog_victory = {
+ if = { limit = { NOT = { has_global_variable = belalpha38_balrog_victory_announced } }
+  set_global_variable = { name = belalpha38_balrog_victory_announced value = yes }
+  add_elven_hope_global_effect = { VALUE = 20 HOPE_EFFECT = effect_belalpha38_balrogs_defeated }
+  every_player = { trigger_event = belalpha38.10 }
+ }
+}

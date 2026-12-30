@@ -1,0 +1,121 @@
+﻿# Common regional and allegiance checks for the free peoples.
+bel107_coalition_region = {
+ OR = {
+  geographical_region = bel_first_age_beleriand
+  geographical_region = middleearth_mountains_blue
+ }
+}
+
+# A tributary has no feudal liege; tribute to a free ruler does not disqualify them.
+bel107_coalition_independent_or_tributary = {
+ OR = {
+  is_independent_ruler = yes
+  AND = { is_landless_adventurer = yes NOT = { exists = liege } }
+  AND = { is_tributary = yes NOT = { exists = liege } }
+ }
+}
+
+bel107_coalition_free_ruler = {
+ is_alive = yes
+ is_ruler = yes
+ is_wastelands = no
+ faith_is_good = yes
+ NOT = { has_character_flag = bel138_corrupted_by_morgoth }
+ NOT = { this = title:k_bel_angband.holder }
+ NOR = {
+  is_tributary_of_suzerain_or_above = character:bel26_melkor
+  is_tributary_of_suzerain_or_above = character:lineofsauron
+ }
+ NAND = { is_tributary = yes suzerain ?= { faith_is_evil = yes } }
+}
+
+belalpha40_coalition_caller = {
+ bel130_early_bookmark = yes
+ bel107_coalition_free_ruler = yes
+ bel107_coalition_independent_or_tributary = yes
+ OR = {
+  AND = {
+   is_landed = yes
+   highest_held_title_tier >= tier_kingdom
+   capital_province ?= { bel107_coalition_region = yes }
+  }
+  AND = {
+   is_landless_adventurer = yes
+   domicile ?= { domicile_location = { bel107_coalition_region = yes } }
+  }
+ }
+}
+
+belalpha40_regional_ruler_for = {
+ bel107_coalition_free_ruler = yes
+ NOT = { this = $LEADER$ }
+ NOT = { has_truce = title:k_bel_angband.holder }
+ NOT = { is_at_war_with = title:k_bel_angband.holder }
+ OR = {
+  bel107_coalition_independent_or_tributary = yes
+  liege = $LEADER$
+ }
+ OR = {
+  any_realm_county = { title_province = { bel107_coalition_region = yes } }
+  AND = { exists = domicile domicile.domicile_location = { bel107_coalition_region = yes } }
+ }
+ opinion = { target = $LEADER$ value > 80 }
+}
+
+belalpha40_coalition_support_for = {
+ any_ruler = { belalpha40_regional_ruler_for = { LEADER = $LEADER$ } }
+}
+
+# War scope: the joiner must satisfy the same conditions as an initial participant,
+# and cannot appear on either side already (or bypass a truce or another war).
+bel107_joinable_coalition_war = {
+ using_cb = belalpha39_defy_angband
+ primary_defender = title:k_bel_angband.holder
+ NOR = {
+  any_war_defender = { this = $MEMBER$ }
+  any_war_attacker = { this = $MEMBER$ }
+ }
+ primary_attacker = { $MEMBER$ = { belalpha40_regional_ruler_for = { LEADER = prev } } }
+}
+
+bel107_can_join_coalition = {
+ exists = title:k_bel_angband.holder
+ title:k_bel_angband.holder = {
+  any_character_war = { bel107_joinable_coalition_war = { MEMBER = root } }
+ }
+}
+
+belalpha47_coalition_target = {
+ is_alive = yes
+ has_title = title:k_bel_angband
+ OR = { this = character:lineofsauron this = character:bel26_melkor }
+}
+
+belalpha47_angband_under_coalition_attack = {
+ any_character_war = {
+  using_cb = belalpha39_defy_angband
+  primary_defender = title:k_bel_angband.holder
+ }
+}
+
+bel132_receives_coalition_choice = {
+ OR = {
+  is_ai = no
+  AND = { this = character:lineoffingolfin2 has_title = title:k_gondolin }
+ }
+}
+
+bel115_can_accept_coalition_invitation = {
+ bel132_receives_coalition_choice = yes
+ exists = scope:belalpha39_coalition_leader
+ exists = scope:belalpha39_coalition_war
+ belalpha40_regional_ruler_for = { LEADER = scope:belalpha39_coalition_leader }
+ scope:belalpha39_coalition_war = {
+  using_cb = belalpha39_defy_angband
+  primary_attacker = scope:belalpha39_coalition_leader
+  NOR = {
+   any_war_defender = { this = root }
+   any_war_attacker = { this = root }
+  }
+ }
+}

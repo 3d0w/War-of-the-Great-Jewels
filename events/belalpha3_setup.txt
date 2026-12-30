@@ -1,0 +1,15 @@
+namespace = belalpha3_setup
+belalpha3_setup.1 = {
+ type = character_event
+ hidden = yes
+ trigger = { game_start_date = 4972.1.1 }
+ immediate = {
+  belalpha3_relocate_exiles = yes
+ character:lineofelwe1 = { if = { limit = { character:lineofeol = { is_alive = yes is_ruler = no } } add_courtier = character:lineofeol } }
+
+  belalpha4_exiles_treeslight = yes
+  belalpha4_secular_government = yes
+  belalpha3_assign_artifacts = yes
+  bel31_rebuild_elf_homelands = yes
+ }
+}

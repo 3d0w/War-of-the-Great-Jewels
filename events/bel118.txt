@@ -1,0 +1,187 @@
+﻿namespace = bel118
+bel118.1 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes exists = scope:bel118_dwarf_title }
+ immediate = {
+  scope:bel118_dwarf_title = { save_scope_as = bel115_journey_camp
+   if = { limit = { exists = scope:bel118_dwarf_route NOT = { has_variable = bel115_route } } set_variable = { name = bel115_route value = scope:bel118_dwarf_route } }
+  }
+  if = { limit = { is_ruler = no scope:bel118_dwarf_title = { NOT = { exists = holder } } }
+   change_government = landless_adventurer_government
+   create_title_and_vassal_change = { type = granted save_scope_as = bel118_dwarf_inheritance add_claim_on_loss = no }
+   scope:bel118_dwarf_title = { change_title_holder = { holder = root change = scope:bel118_dwarf_inheritance } }
+   resolve_title_and_vassal_change = scope:bel118_dwarf_inheritance
+   if = { limit = { has_title = scope:bel118_dwarf_title }
+    set_primary_title_to = scope:bel118_dwarf_title
+    if = { limit = { exists = scope:bel118_dwarf_site } domicile ?= { move_domicile = scope:bel118_dwarf_site } }
+    every_in_list = { list = bel118_dwarf_company limit = { is_alive = yes is_ruler = no is_imprisoned = no this != root } root = { add_courtier = prev } }
+    bel116_register_camp = yes
+    bel115_resume_camp = yes
+   }
+  }
+  else = { scope:bel118_dwarf_title.holder ?= { if = { limit = { is_landless_adventurer = yes } bel116_register_camp = yes bel115_resume_camp = yes } } }
+ }
+}
+bel118.2 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe3 is_alive = yes has_title = title:c_bel_barad_eithel }
+ immediate = { add_character_flag = bel118_barad_grants_attempted bel115_feanor_grants = yes bel119_offer_feanor_switch = yes }
+}
+
+# Redirect a Salmi departure still queued in an older save.
+bel118.3 = { type = character_event hidden = yes
+ trigger = { has_variable = bel_palisor_camp }
+ immediate = {
+  set_variable = { name = bel_palisor_home value = title:c_talvi_muri }
+  var:bel_palisor_camp ?= { set_variable = { name = bel_palisor_home value = title:c_talvi_muri } }
+  trigger_event = { id = bel_palisor.10 days = 1 }
+ }
+}
+bel118.4 = { type = character_event hidden = yes immediate = { trigger_event = bel118.3 } }
+bel118.5 = {
+ type = character_event theme = realm title = bel118_new_vassal_title desc = bel118_maedhros_desc
+ left_portrait = { character = root }
+ right_portrait = { character = scope:bel118_new_vassal }
+ option = { name = bel_awake.ack }
+}
+bel118.6 = { type = character_event theme = intrigue title = bel118_new_vassal_title desc = bel118_morgoth_desc
+ right_portrait = { character = scope:bel118_new_vassal }
+ option = { name = bel_awake.ack }
+}
+bel118.7 = { type = character_event theme = martial title = bel118_defection_title desc = bel118_defection_desc
+ left_portrait = { character = scope:bel119_ulfang_head }
+ right_portrait = { character = character:bel26_melkor }
+ option = { name = bel_awake.ack }
+}
+bel118.8 = { type = character_event window = fullscreen_event theme = elven title = bel118_palisor_good_title desc = bel118_palisor_good_desc
+ trigger = { is_ai = no }
+ override_background = { reference = wood_elves }
+ option = { name = bel_awake.ack custom_tooltip = bel118_hope_good }
+}
+bel118.9 = { type = character_event window = fullscreen_event theme = dread title = bel118_palisor_evil_title desc = bel118_palisor_evil_desc
+ trigger = { is_ai = no }
+ override_background = { reference = wilderness_volcanic }
+ option = { name = bel_awake.ack custom_tooltip = bel118_hope_evil }
+}
+bel118.10 = {
+ type = character_event theme = elven
+ title = bel118_lanthir_title desc = bel118_lanthir_desc
+ trigger = { is_ai = no }
+ left_portrait = { character = root }
+ right_portrait = { character = global_var:bel120_lanthir }
+ option = { name = bel119_stay_tareg }
+ option = { name = bel119_play_lanthir
+  trigger = { global_var:bel120_lanthir ?= { is_alive = yes is_ai = yes OR = { is_landless_adventurer = yes is_landed = yes } } }
+  set_player_character = global_var:bel120_lanthir
+ }
+}
+bel118.11 = { type = character_event hidden = yes
+ trigger = { has_variable = bel118_lanthir_departure is_alive = yes is_landless_adventurer = yes }
+ immediate = {
+  if = {
+   limit = { bel119_lanthir_can_depart = yes }
+   if = { limit = { is_ai = yes } bel120_found_caras_torn = yes }
+   else = { trigger_event = bel119.51 }
+  }
+  else = { trigger_event = { id = bel118.11 days = 14 } }
+ }
+}
+bel118.12 = { type = character_event hidden = yes
+ trigger = { NOT = { has_global_variable = bel118_tareg_divided } }
+ immediate = { title:d_laamp_belalpha28_tareg.holder ?= { bel118_split_tareg = yes } }
+}
+
+bel118.22 = {
+ type = character_event theme = realm title = bel118_edain_duchy_title desc = bel118_edain_duchy_desc
+ trigger = { bel119_edain_audience_ready = yes }
+ immediate = { bel119_restore_edain_audience_scopes = yes }
+ right_portrait = { character = scope:bel118_edain }
+ option = { name = d_bel_barad_eithel trigger = { title:d_bel_barad_eithel = { bel118_edain_seat = { COUNTY = c_bel_barad_eithel COUNTY_ONLY = no } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_barad_eithel COUNTY = c_bel_barad_eithel TAKE_DUCHY = yes } }
+ }
+ option = { name = d_bel_hithlum trigger = { title:d_bel_hithlum = { bel118_edain_seat = { COUNTY = c_bel_0017 COUNTY_ONLY = no } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_hithlum COUNTY = c_bel_0017 TAKE_DUCHY = yes } }
+ }
+ option = { name = d_bel_mithrim trigger = { title:d_bel_mithrim = { bel118_edain_seat = { COUNTY = c_bel_0049 COUNTY_ONLY = no } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_mithrim COUNTY = c_bel_0049 TAKE_DUCHY = yes } }
+ }
+ option = { name = d_dor_lomin trigger = { title:d_dor_lomin = { bel118_edain_seat = { COUNTY = c_bel_0057 COUNTY_ONLY = no } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_dor_lomin COUNTY = c_bel_0057 TAKE_DUCHY = yes } }
+ }
+ option = { name = d_bel_ered_lomin trigger = { title:d_bel_ered_lomin = { bel118_edain_seat = { COUNTY = c_bel_0024 COUNTY_ONLY = no } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_ered_lomin COUNTY = c_bel_0024 TAKE_DUCHY = yes } }
+ }
+ option = { name = d_vinyamar trigger = { title:d_vinyamar = { bel118_edain_seat = { COUNTY = c_bel_0094 COUNTY_ONLY = no } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_vinyamar COUNTY = c_bel_0094 TAKE_DUCHY = yes } }
+ }
+ option = { name = d_bel_lammoth trigger = { title:d_bel_lammoth = { bel118_edain_seat = { COUNTY = c_bel_0047 COUNTY_ONLY = no } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_lammoth COUNTY = c_bel_0047 TAKE_DUCHY = yes } }
+ }
+ option = { name = bel118_edain_no_grant ai_chance = { base = 0 } }
+}
+
+bel118.23 = {
+ type = character_event theme = realm title = bel118_edain_duchy_title desc = bel119_beor_seat_desc
+ trigger = { bel119_edain_audience_ready = yes }
+ immediate = { bel119_restore_edain_audience_scopes = yes }
+ right_portrait = { character = scope:bel118_edain }
+ option = { name = c_bel_0349 trigger = { title:d_dorthonion = { bel118_edain_seat = { COUNTY = c_bel_0349 COUNTY_ONLY = yes } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_dorthonion COUNTY = c_bel_0349 TAKE_DUCHY = no } }
+ }
+ option = { name = c_ladros trigger = { title:d_ladros = { bel118_edain_seat = { COUNTY = c_ladros COUNTY_ONLY = yes } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_ladros COUNTY = c_ladros TAKE_DUCHY = no } }
+ }
+ option = { name = c_bel_0077 trigger = { title:d_bel_nan_dungortheb = { bel118_edain_seat = { COUNTY = c_bel_0077 COUNTY_ONLY = yes } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_nan_dungortheb COUNTY = c_bel_0077 TAKE_DUCHY = no } }
+ }
+ option = { name = c_bel_0078 trigger = { title:d_bel_dor_dinen = { bel118_edain_seat = { COUNTY = c_bel_0078 COUNTY_ONLY = yes } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_dor_dinen COUNTY = c_bel_0078 TAKE_DUCHY = no } }
+ }
+ option = { name = c_bel_0036 trigger = { title:d_bel_taur_en_galadh = { bel118_edain_seat = { COUNTY = c_bel_0036 COUNTY_ONLY = yes } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_taur_en_galadh COUNTY = c_bel_0036 TAKE_DUCHY = no } }
+ }
+ option = { name = c_bel_0097 trigger = { title:d_bel_dimbar = { bel118_edain_seat = { COUNTY = c_bel_0097 COUNTY_ONLY = yes } } }
+  ai_chance = { base = 100 } scope:bel118_edain = { bel118_grant_edain = { DUCHY = d_bel_dimbar COUNTY = c_bel_0097 TAKE_DUCHY = no } }
+ }
+ option = { name = bel118_edain_no_grant ai_chance = { base = 0 } }
+}
+
+bel118.20 = {
+ type = character_event theme = realm title = bel118_edain_journey_title desc = bel118_edain_journey_desc
+ trigger = { bel119_edain_can_visit = yes }
+ left_portrait = { character = root }
+ right_portrait = { character = var:bel119_edain_lord }
+ option = { name = bel118_edain_travel ai_chance = { base = 100 } bel118_start_edain_journey = yes }
+ option = { name = bel_palisor.stay trigger = { is_ai = no } }
+}
+bel118.21 = {
+ type = character_event hidden = yes
+ trigger = { is_landless_adventurer = yes has_variable = bel_palisor_camp }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = bel118.21 days = 1 } }
+  else = { bel118_edain_patron = yes bel119_edain_arrives = yes }
+ }
+}
+
+bel118.13 = {
+ type = character_event theme = realm title = bel118_baradhrim_page desc = bel_palisor.choose_desc
+ option = { name = bel_awake.keep }
+ option = { name = bel118_camp_lorgan trigger = { global_var:bel_awake_lorgan ?= { is_landless_adventurer = yes is_ai = yes } } set_player_character = global_var:bel_awake_lorgan }
+ option = { name = bel118_camp_ulfang trigger = { global_var:bel_awake_ulfang ?= { is_landless_adventurer = yes is_ai = yes } } set_player_character = global_var:bel_awake_ulfang }
+ option = { name = bel118_camp_bor trigger = { global_var:bel_awake_bor ?= { is_landless_adventurer = yes is_ai = yes } } set_player_character = global_var:bel_awake_bor }
+ option = { name = bel_palisor.prev trigger_event = bel_palisor.5 }
+}
+
+bel118.14 = {
+ type = character_event hidden = yes
+ trigger = { this = character:bel26_melkor is_alive = yes character:bel_awake_fankil = { has_title = title:d_bel_hildorien } NOT = { has_global_variable = bel118_fankil_muster_resolved } }
+ immediate = {
+  set_global_variable = bel118_fankil_muster_resolved
+  character:bel_awake_fankil = {
+   bel120_raise_fankil_host = yes
+   trigger_event = { id = bel_palisor.30 days = 1 }
+   trigger_event = { on_action = bel137_palisor_war_check days = 30 }
+  }
+  if = { limit = { is_ai = no } trigger_event = bel_awake.14 }
+ }
+}

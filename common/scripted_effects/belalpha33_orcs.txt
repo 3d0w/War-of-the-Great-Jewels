@@ -1,0 +1,161 @@
+belalpha33_orc_realms = {
+create_title_and_vassal_change = { type = granted save_scope_as = belalpha33_orc_grant add_claim_on_loss = no }
+title:d_bel_ostgaer = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+title:c_bel_0539 = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+title:c_bel_0540 = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+title:c_bel_0537 = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+title:c_bel_0538 = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+title:b_bel_0442 = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+title:b_bel_0443 = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+title:b_bel_0440 = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+title:b_bel_0441 = { change_title_holder = { holder = character:belalpha33_gorgash change = scope:belalpha33_orc_grant } }
+resolve_title_and_vassal_change = scope:belalpha33_orc_grant
+ title:c_bel_0539 = { set_county_culture = culture:utumno_orcs set_county_faith = faith:dark_worship } title:b_bel_0442 = { set_capital_barony = yes } province:8353 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_05 } } add_building = dwarven_depths_05 }
+  if = { limit = { NOT = { has_building_or_higher = furnaces_03 } } add_building = furnaces_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_03 } } add_building = slave_mines_03 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_03 } } add_building = uruk_pits_03 }
+  if = { limit = { NOT = { has_building_or_higher = warg_pits_02 } } add_building = warg_pits_02 }
+ }
+ title:c_bel_0540 = { set_county_culture = culture:utumno_orcs set_county_faith = faith:dark_worship } title:b_bel_0443 = { set_capital_barony = yes } province:8354 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_bel_0537 = { set_county_culture = culture:utumno_orcs set_county_faith = faith:dark_worship } title:b_bel_0440 = { set_capital_barony = yes } province:8351 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_bel_0538 = { set_county_culture = culture:utumno_orcs set_county_faith = faith:dark_worship } title:b_bel_0441 = { set_capital_barony = yes } province:8352 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+create_title_and_vassal_change = { type = granted save_scope_as = belalpha33_orc_grant add_claim_on_loss = no }
+title:d_foryagsh = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:c_rogarthuk = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:c_durshigak = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:c_akturag = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:c_kerisak = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:c_makharaz = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:c_mardunazh = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:b_rogarthuk = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:b_durshigak = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:b_akturag = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:b_kerisak = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:b_makharaz = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+title:b_mardunazh = { change_title_holder = { holder = character:belalpha33_uglukh change = scope:belalpha33_orc_grant } }
+resolve_title_and_vassal_change = scope:belalpha33_orc_grant
+ title:c_rogarthuk = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_rogarthuk = { set_capital_barony = yes } province:5135 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_05 } } add_building = dwarven_depths_05 }
+  if = { limit = { NOT = { has_building_or_higher = furnaces_03 } } add_building = furnaces_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_03 } } add_building = slave_mines_03 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_03 } } add_building = uruk_pits_03 }
+  if = { limit = { NOT = { has_building_or_higher = warg_pits_02 } } add_building = warg_pits_02 }
+ }
+ title:c_durshigak = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_durshigak = { set_capital_barony = yes } province:5136 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_akturag = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_akturag = { set_capital_barony = yes } province:5137 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_kerisak = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_kerisak = { set_capital_barony = yes } province:5138 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_makharaz = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_makharaz = { set_capital_barony = yes } province:5139 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_mardunazh = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_mardunazh = { set_capital_barony = yes } province:5140 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+create_title_and_vassal_change = { type = granted save_scope_as = belalpha33_orc_grant add_claim_on_loss = no }
+title:d_haryagsh = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:c_baruk_zigil = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:c_ongbishuk = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:c_gormakh = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:c_zargul = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:c_garzugul = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:b_baruk_zigil = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:b_ongbishuk = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:b_gormakh = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:b_zargul = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+title:b_garzugul = { change_title_holder = { holder = character:belalpha33_burzag change = scope:belalpha33_orc_grant } }
+resolve_title_and_vassal_change = scope:belalpha33_orc_grant
+ title:c_baruk_zigil = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_baruk_zigil = { set_capital_barony = yes } province:5157 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_05 } } add_building = dwarven_depths_05 }
+  if = { limit = { NOT = { has_building_or_higher = furnaces_03 } } add_building = furnaces_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_03 } } add_building = slave_mines_03 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_03 } } add_building = uruk_pits_03 }
+  if = { limit = { NOT = { has_building_or_higher = warg_pits_02 } } add_building = warg_pits_02 }
+ }
+ title:c_ongbishuk = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_ongbishuk = { set_capital_barony = yes } province:5158 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_gormakh = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_gormakh = { set_capital_barony = yes } province:5159 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_zargul = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_zargul = { set_capital_barony = yes } province:5160 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ title:c_garzugul = { set_county_culture = culture:worauthai_madur set_county_faith = faith:way_of_strength } title:b_garzugul = { set_capital_barony = yes } province:5161 = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+  if = { limit = { NOT = { has_building_or_higher = slave_mines_02 } } add_building = slave_mines_02 }
+  if = { limit = { NOT = { has_building_or_higher = uruk_pits_02 } } add_building = uruk_pits_02 }
+ }
+ character:belalpha33_gorgash = {
+  if = {
+   limit = { is_alive = yes has_title = title:d_bel_ostgaer has_title = title:c_bel_0539 }
+   set_capital_county = title:c_bel_0539
+   set_primary_title_to = title:d_bel_ostgaer
+   change_government = orcish_government
+  }
+ }
+ character:belalpha33_uglukh = {
+  if = {
+   limit = { is_alive = yes has_title = title:d_foryagsh has_title = title:c_rogarthuk }
+   set_capital_county = title:c_rogarthuk
+   set_primary_title_to = title:d_foryagsh
+   change_government = orcish_government
+  }
+ }
+ character:belalpha33_burzag = {
+  if = {
+   limit = { is_alive = yes has_title = title:d_haryagsh has_title = title:c_baruk_zigil }
+   set_capital_county = title:c_baruk_zigil
+   set_primary_title_to = title:d_haryagsh
+   change_government = orcish_government
+  }
+ }
+}

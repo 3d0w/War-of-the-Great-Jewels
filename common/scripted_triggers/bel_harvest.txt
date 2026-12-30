@@ -1,0 +1,128 @@
+﻿# Temporary test switch. Set to no to restore the original 1495 Y.T. date.
+bel_harvest_test_schedule = { always = no }
+
+# Both pre-exile starts use the same Telerin story once the feast has opened.
+bel_harvest_olwe_story_enabled = { bel_pre_exile_bookmark = yes }
+
+bel_harvest_due = {
+ bel_pre_exile_bookmark = yes
+ NOT = { has_global_variable = bel_harvest_fired }
+ trigger_if = {
+  limit = { bel_harvest_test_schedule = yes }
+  current_date >= 4906.2.1
+ }
+ trigger_else = { current_date >= 4954.1.1 }
+}
+
+bel_harvest_host = {
+ this = character:lineofmanwe
+ has_global_variable = bel_harvest_commissioned
+ bel_harvest_due = yes
+}
+
+bel_harvest_lord = {
+ NOT = { this = character:bel26_melkor }
+ is_alive = yes
+ NOT = { this = character:lineofmanwe }
+ OR = {
+  this = character:lineoffinwe3
+  AND = {
+   is_landed = yes
+   OR = {
+    top_liege ?= character:lineofmanwe
+    capital_county.duchy ?= title:d_valinor
+    capital_province ?= { geographical_region = middleearth_valinor }
+   }
+  }
+ }
+}
+
+# Activity scope; this also detects a booking as soon as its location is available.
+bel_harvest_eldamar_feast = {
+ has_activity_type = activity_feast
+ activity_host = character:lineofmanwe
+ exists = activity_location
+ activity_location = title:b_eldamar.title_province
+}
+
+# Only for invitations to Manwe's opening feast, including the native planning check.
+bel_harvest_guest_exception = {
+ bel_harvest_lord = yes
+ scope:host ?= {
+  this = character:lineofmanwe
+  OR = {
+   scope:activity ?= { has_variable = bel_harvest_of_eldamar }
+   involved_activity ?= { has_variable = bel_harvest_of_eldamar }
+   AND = {
+    bel_harvest_host = yes
+    OR = {
+     NOT = { exists = involved_activity }
+     involved_activity ?= { has_activity_type = activity_feast activity_host = character:lineofmanwe }
+    }
+   }
+  }
+ }
+}
+
+# The ordinary invitation UI must not decide on behalf of a future player.
+bel_harvest_feanor_reserved = {
+ this = character:lineoffinwe3
+ NOT = { has_character_flag = bel_harvest_feanor_accepted }
+ scope:host ?= {
+  this = character:lineofmanwe
+  OR = {
+   bel_harvest_host = yes
+   scope:activity ?= { has_variable = bel_harvest_of_eldamar }
+   involved_activity ?= { has_variable = bel_harvest_of_eldamar }
+  }
+ }
+}
+
+bel1495_selectable_in_aman = {
+ NOT = { bel_aman_story_closed = yes }
+ game_start_date = 4954.1.1
+ OR = {
+  this = character:lineofolwe1
+  this = character:lineoffinwe3
+  this = character:lineoffinwe5
+  this = character:lineofmanwe
+  this = character:lineofingwe2
+  this = character:bel26_melkor
+ }
+}
+
+bel_aman_story_closed = {
+ NOT = { has_character_flag = bel166_went_east }
+ NOT = { has_character_flag = bel163_last_audience }
+ OR = {
+  has_character_flag = bel23_stays_in_aman
+  has_character_flag = bel41_returned_to_tirion
+  AND = {
+   OR = {
+    game_start_date >= 4972.1.1
+    has_global_variable = bel_aman_arc_ended
+    has_global_variable = bel43_olwe_settled
+    has_global_variable = bel41_decided
+    character:lineoffinwe3 ?= { has_character_flag = bel36_decided location ?= { NOT = { geographical_region = middleearth_valinor } } }
+    has_global_variable = belalpha36_return_announced
+   }
+   OR = {
+    this = character:lineofmanwe
+    top_liege ?= character:lineofmanwe
+    capital_province ?= { geographical_region = middleearth_valinor }
+    capital_county.duchy ?= title:d_valinor
+    primary_title ?= { empire ?= title:e_valinor }
+   }
+   NOT = {
+    is_landless_adventurer = yes
+    OR = {
+    has_title = title:d_laamp_bel_exile21_feanor
+    has_title = title:d_laamp_bel_exile21_fingolfin
+    has_title = title:d_laamp_bel_exile21_finarfin
+    has_title = title:d_laamp_bel163_ingwe
+    has_title = title:d_laamp_bel42_olwe
+    }
+   }
+  }
+ }
+}

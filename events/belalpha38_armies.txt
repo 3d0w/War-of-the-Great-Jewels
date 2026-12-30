@@ -1,0 +1,20 @@
+﻿namespace = belalpha38
+belalpha38.80 = { type = character_event hidden = yes immediate = {
+ if = { limit = { NOT = { has_global_variable = belalpha33_camps_merged } NOT = { has_global_variable = belalpha38_host_created } }
+  if = { limit = { OR = { is_travelling = yes any_army = { is_army_in_combat = yes } var:belalpha38_donor = { OR = { is_travelling = yes any_army = { is_army_in_combat = yes } } } } }
+   trigger_event = { id = belalpha38.80 days = 1 }
+  }
+  else = {
+   bel119_merge_hosts = { DONOR = var:belalpha38_donor }
+   set_global_variable = { name = belalpha38_host_created value = yes }
+   trigger_event = { id = belalpha38.82 days = 1 }
+  }
+ }
+} }
+belalpha38.82 = { type = character_event hidden = yes immediate = {
+ if = { limit = { has_global_variable = belalpha38_host_created NOT = { has_global_variable = belalpha33_camps_merged } } belalpha38_finish_merge = yes }
+} }
+belalpha38.84 = { type = character_event theme = elven title = belalpha38.84.t desc = belalpha38.84.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineoffeanor1 }
+ option = { name = belalpha38.84.a }
+}

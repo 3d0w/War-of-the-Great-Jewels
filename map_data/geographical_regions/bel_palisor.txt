@@ -1,0 +1,421 @@
+﻿bel_first_age_palisor = {
+ counties = {
+  c_pal_001
+  c_bel_hildorien
+  c_bel_taureresse
+  c_bel_orontir
+  c_bel166_ash_01
+  c_bel166_ash_02
+  c_bel166_ash_03
+  c_bel166_echo_01
+  c_bel166_echo_02
+  c_bel166_echo_03
+  c_wpc_kn_01
+  c_wpc_kn_02
+  c_wpc_kn_03
+  c_wpc_kn_04
+  c_wpc_kn_05
+  c_wpc_kn_06
+  c_wpc_kn_07
+  c_wpc_kn_08
+  c_wpc_kn_09
+  c_wpc_kn_10
+  c_wpc_kn_11
+  c_wpc_kn_12
+  c_wpc_kn_13
+  c_wpc_kn_14
+  c_wpc_kn_15
+  c_bel_nandore
+  c_bel_aranelin
+  c_bel_romenfalas
+  c_bel_earonde
+  c_bel_anduramar
+  c_bel_calanande
+  c_bel_nenar
+  c_bel_hyarondo
+  c_bel_talanore
+  c_bel_tarmenel
+  c_bel_taurondo
+  c_bel_carnondo
+  c_bel_lomerya
+  c_bel_lassire
+  c_bel_oronlinde
+  c_bel_hyarnande
+  c_bel_laucelin
+  c_bel_siratar
+  c_bel_tarnande
+  c_pal_002
+  c_pal_003
+  c_pal_004
+  c_pal_005
+  c_pal_006
+  c_pal_007
+  c_pal_008
+  c_pal_009
+  c_pal_010
+  c_pal_011
+  c_pal_012
+  c_pal_013
+  c_pal_014
+  c_pal_015
+  c_pal_016
+  c_pal_017
+  c_pal_018
+  c_pal_019
+  c_pal_020
+  c_pal_021
+  c_pal_022
+  c_pal_023
+  c_pal_024
+  c_pal_carnando
+  c_pal_025
+  c_pal_026
+  c_oro_001
+  c_oro_002
+  c_oro_003
+  c_oro_004
+  c_oro_005
+  c_oro_006
+  c_oro_007
+  c_oro_008
+  c_oro_009
+  c_oro_010
+  c_oro_011
+  c_oro_012
+  c_oro_013
+  c_oro_014
+  c_oro_015
+  c_oro_016
+  c_oro_017
+  c_oro_018
+  c_oro_019
+  c_oro_020
+  c_oro_021
+  c_oro_022
+  c_oro_023
+  c_oro_024
+  c_oro_025
+  c_oro_026
+  c_oro_027
+  c_oro_028
+  c_kd_01
+  c_kd_02
+  c_kd_03
+  c_kd_04
+  c_kd_05
+  c_kn_01
+  c_kn_02
+  c_kn_03
+  c_kn_04
+  c_kn_05
+  c_kn_06
+  c_kn_07
+  c_kn_08
+  c_kn_09
+  c_kn_10
+  c_kn_11
+  c_kn_12
+  c_kn_13
+  c_kn_14
+  c_kn_15
+  c_kn_16
+  c_kn_17
+  c_kn_18
+  c_kn_19
+  c_kn_20
+  c_kn_21
+  c_kn_22
+  c_kn_23
+  c_kn_24
+  c_kn_25
+  c_kn_26
+  c_kn_27
+  c_bz_01
+  c_bz_02
+  c_bz_03
+  c_bz_04
+  c_bz_05
+  c_bz_06
+  c_bz_07
+  c_bz_08
+  c_bz_09
+  c_bz_10
+  c_bz_11
+  c_bz_12
+  c_bz_13
+  c_bz_14
+  c_bz_15
+  c_bz_16
+  c_bz_17
+  c_bz_18
+  c_bz_19
+  c_bz_20
+  c_bz_21
+  c_bz_22
+  c_bz_23
+  c_bz_24
+  c_bz_25
+  c_bz_26
+  c_bz_27
+  c_bz_28
+  c_kn_28
+  c_nb_01
+  c_nb_02
+  c_nb_03
+  c_nb_04
+  c_nb_05
+  c_nb_06
+  c_nb_07
+  c_nb_08
+  c_nb_09
+  c_nb_10
+  c_nb_11
+  c_nb_12
+  c_nb_13
+  c_nb_14
+  c_nb_15
+  c_nb_16
+  c_nb_17
+  c_nb_18
+  c_nb_19
+  c_nb_20
+  c_nb_21
+  c_nb_22
+  c_nb_23
+  c_nb_24
+  c_nb_25
+  c_nb_26
+  c_nb_27
+  c_nb_28
+  c_nb_29
+  c_nb_30
+  c_nb_31
+  c_nb_32
+  c_nb_33
+  c_nb_34
+  c_nb_35
+  c_nb_36
+  c_nb_37
+  c_nb_38
+  c_nb_39
+  c_nb_40
+  c_sf_01
+  c_sf_02
+  c_sf_03
+  c_sf_04
+  c_sf_05
+  c_sf_06
+  c_sf_07
+  c_sf_08
+  c_sf_09
+  c_sf_10
+  c_sf_11
+  c_sf_12
+  c_sf_13
+  c_sf_14
+  c_sf_15
+  c_sf_16
+  c_sf_17
+  c_sf_18
+  c_sf_19
+  c_sf_20
+  c_sf_21
+  c_sf_22
+  c_sf_23
+  c_sf_24
+  c_sf_25
+  c_sf_26
+  c_sf_27
+  c_sf_28
+  c_sf_29
+  c_sf_30
+  c_tz_01
+  c_tz_02
+  c_tz_03
+  c_tz_04
+  c_tz_05
+  c_tz_06
+  c_tz_07
+  c_tz_08
+  c_tz_09
+  c_tz_10
+  c_tz_11
+  c_tz_12
+  c_tz_13
+  c_tz_14
+  c_tz_15
+  c_tz_16
+  c_tz_17
+  c_tz_18
+  c_tz_19
+  c_tz_20
+  c_tz_21
+  c_tz_22
+  c_tz_23
+  c_tz_24
+  c_tz_25
+  c_tz_26
+  c_tz_27
+  c_tz_28
+  c_tz_29
+  c_tz_30
+  c_pal_oro_5
+  c_pal_oro_6
+  c_pal_oro_7
+  c_pal_oro_8
+  c_pal_oro_1
+  c_pal_oro_2
+  c_pal_oro_3
+  c_pal_oro_4
+  c_pal_027
+  c_pal_028
+  c_pal_029
+  c_pal_030
+  c_pal_031
+  c_pal_032
+  c_pal_033
+  c_pal_034
+  c_pal_ondolante
+  c_pal_035
+  c_pal_036
+  c_pal_037
+  
+  
+  
+  
+  c_pal_042
+  c_pal_043
+  c_pal_044
+  c_pal_045
+  c_pal_046
+  c_pal_047
+  c_pal_048
+  c_pal_049
+  c_pal_050
+  c_pal_051
+  c_pal_052
+  c_pal_053
+  c_pal_054
+  c_pal_055
+  c_pal_056
+  c_pal_057
+  c_pal_058
+  c_pal_059
+  c_pal_060
+  c_pal_061
+  c_pal_062
+  c_pal_063
+  c_pal_064
+  c_pal_065
+  c_pal_066
+  c_pal_067
+  c_pal_068
+  c_pal_069
+  c_pal_070
+  c_pal_071
+  c_pal_072
+  c_pal_073
+  c_pal_074
+  c_pal_075
+  c_pal_076
+  c_pal_077
+  c_pal_078
+  c_pal_079
+  c_pal_080
+  c_pal_081
+  c_pal_082
+  c_pal_083
+  c_pal_084
+  c_pal_085
+  c_pal_086
+  c_pal_087
+  c_pal_088
+  c_pal_089
+  c_pal_090
+  c_pal_091
+  c_pal_092
+  c_pal_093
+  c_pal_094
+  c_pal_095
+  c_pal_096
+  c_pal_097
+  c_pal_098
+  c_pal_099
+  c_pal_100
+  c_pal_101
+  c_pal_102
+  c_pal_103
+  c_pal_104
+  c_pal_105
+  c_pal_106
+  c_pal_107
+  
+  
+  
+  c_pal_111
+  
+  
+  
+  c_pal_115
+  
+  c_pal_117
+  c_pal_118
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  c_pal_147
+  c_pal_148
+  
+  
+  
+  
+  c_pal_153
+  
+  
+  
+  
+  c_pal_158
+  c_pal_159
+  
+  c_pal_161
+  c_pal_162
+  
+  
+  
+  
+  
+  c_pal_168
+  
+  c_pal_170
+  
+  
+  
+  
+  
+ }
+}

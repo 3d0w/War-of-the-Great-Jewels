@@ -1,0 +1,524 @@
+﻿e_ered_harmal = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 55 28 59 }
+	color2 = rgb { 55 28 59 }
+	color3 = rgb { 239 182 88 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_04.dds"
+		color1 = rgb { 239 182 88 }
+		color2 = rgb { 161 86 55 }
+		color3 = rgb { 239 217 173 }
+		instance = { position = { 0.5 0.605 } scale = { 0.905 0.905 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 250 240 213 }
+		color2 = rgb { 239 182 88 }
+		color3 = rgb { 239 217 173 }
+		instance = { position = { 0.235 0.285 } scale = { 0.09 0.09 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 250 240 213 }
+		color2 = rgb { 239 182 88 }
+		color3 = rgb { 239 217 173 }
+		instance = { position = { 0.5 0.223 } scale = { 0.24 0.24 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 250 240 213 }
+		color2 = rgb { 239 182 88 }
+		color3 = rgb { 239 217 173 }
+		instance = { position = { 0.765 0.285 } scale = { 0.09 0.09 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 250 240 213 }
+		color2 = rgb { 97 182 179 }
+		color3 = rgb { 239 217 173 }
+		instance = { position = { 0.5 0.735 } scale = { 0.16 0.16 } rotation = 0 }
+	}
+}
+k_kheled_nala = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 20 29 40 }
+	color2 = rgb { 20 29 40 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_04.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 50 114 130 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.602 } scale = { 0.821 0.821 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.216 } scale = { 0.263 0.263 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.249 0.265 } scale = { 0.088 0.088 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.751 0.265 } scale = { 0.088 0.088 } rotation = 0 }
+	}
+}
+d_wpc_kn_01 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 21 67 86 }
+	color2 = rgb { 21 67 86 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_06.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.571 } scale = { 0.74 0.74 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.227 } scale = { 0.221 0.221 } rotation = 0 }
+	}
+}
+d_wpc_kn_02 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 114 38 38 }
+	color2 = rgb { 114 38 38 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_03.dds"
+		color1 = rgb { 20 29 40 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.589 } scale = { 0.77 0.77 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 219 83 49 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.228 } scale = { 0.226 0.226 } rotation = 0 }
+	}
+}
+c_wpc_kn_01 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 29 73 84 }
+	color2 = rgb { 29 73 84 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.321 } scale = { 0.387 0.387 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_cc_mountains_03.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.635 } scale = { 0.673 0.673 } rotation = 0 }
+	}
+}
+c_wpc_kn_02 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 26 58 79 }
+	color2 = rgb { 26 58 79 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_black_gate_garrison_01.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.551 } scale = { 0.553 0.553 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.188 } scale = { 0.161 0.161 } rotation = 0 }
+	}
+}
+c_wpc_kn_03 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 22 56 70 }
+	color2 = rgb { 22 56 70 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.32 0.346 } scale = { 0.252 0.252 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.68 0.346 } scale = { 0.252 0.252 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.617 } scale = { 0.281 0.281 } rotation = 0 }
+	}
+}
+c_wpc_kn_04 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 150 59 45 }
+	color2 = rgb { 150 59 45 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_04.dds"
+		color1 = rgb { 20 29 40 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.59 } scale = { 0.757 0.757 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.215 } scale = { 0.199 0.199 } rotation = 0 }
+	}
+}
+c_wpc_kn_05 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 40 28 41 }
+	color2 = rgb { 40 28 41 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 169 52 44 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.58 } scale = { 0.719 0.719 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 219 83 49 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.219 } scale = { 0.232 0.232 } rotation = 0 }
+	}
+}
+c_wpc_kn_06 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 84 31 44 }
+	color2 = rgb { 84 31 44 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_black_gate_garrison_01.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 20 29 40 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.554 } scale = { 0.556 0.556 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.19 } scale = { 0.152 0.152 } rotation = 0 }
+	}
+}
+d_wpc_kn_03 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 20 69 84 }
+	color2 = rgb { 20 69 84 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_04.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.5 } scale = { 0.78 0.78 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_cc_moon_crescent.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.197 } scale = { 0.219 0.219 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_cc_river_01.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.735 } scale = { 0.61 0.17 } rotation = 0 }
+	}
+}
+d_wpc_kn_04 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 55 50 99 }
+	color2 = rgb { 55 50 99 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_03.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.58 } scale = { 0.77 0.77 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_crown_coronet.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.207 } scale = { 0.34 0.34 } rotation = 0 }
+	}
+}
+d_wpc_kn_05 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 67 38 38 }
+	color2 = rgb { 67 38 38 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 20 29 40 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.597 } scale = { 0.761 0.761 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_fire.dds"
+		color1 = rgb { 219 83 49 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.215 } scale = { 0.255 0.255 } rotation = 0 }
+	}
+}
+c_wpc_kn_07 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 8 77 88 }
+	color2 = rgb { 8 77 88 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.392 } scale = { 0.412 0.412 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_cc_river_01.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.659 } scale = { 0.67 0.24 } rotation = 0 }
+	}
+}
+c_wpc_kn_08 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 31 63 77 }
+	color2 = rgb { 31 63 77 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.42 } scale = { 0.665 0.665 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_cc_river_01.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.642 } scale = { 0.732 0.252 } rotation = 0 }
+	}
+}
+c_wpc_kn_09 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 17 82 77 }
+	color2 = rgb { 17 82 77 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_moon_crescent.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.589 } scale = { 0.532 0.532 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.318 0.288 } scale = { 0.149 0.149 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.197 } scale = { 0.146 0.146 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.682 0.288 } scale = { 0.149 0.149 } rotation = 0 }
+	}
+}
+c_wpc_kn_10 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 55 54 93 }
+	color2 = rgb { 55 54 93 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_crown_coronet.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.515 } scale = { 0.627 0.627 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.212 } scale = { 0.193 0.193 } rotation = 0 }
+	}
+}
+c_wpc_kn_11 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 50 56 85 }
+	color2 = rgb { 50 56 85 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_pillar_liege.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.543 } scale = { 0.502 0.502 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 121 220 222 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.192 } scale = { 0.172 0.172 } rotation = 0 }
+	}
+}
+c_wpc_kn_12 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 65 54 99 }
+	color2 = rgb { 65 54 99 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_cc_mountains_04.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 121 220 222 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.587 } scale = { 0.74 0.74 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.28 0.311 } scale = { 0.117 0.117 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.231 } scale = { 0.135 0.135 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.72 0.151 } scale = { 0.117 0.117 } rotation = 0 }
+	}
+}
+c_wpc_kn_13 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 68 35 32 }
+	color2 = rgb { 68 35 32 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_pillar_liege.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 219 83 49 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.3 0.525 } scale = { 0.335 0.5 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_pillar_liege.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 219 83 49 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.7 0.525 } scale = { 0.335 0.5 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 233 242 226 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.229 } scale = { 0.215 0.215 } rotation = 0 }
+	}
+}
+c_wpc_kn_14 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 104 51 24 }
+	color2 = rgb { 104 51 24 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_black_gate_garrison_01.dds"
+		color1 = rgb { 20 29 40 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.566 } scale = { 0.631 0.631 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_gem_diamond_cut_01.dds"
+		color1 = rgb { 219 83 49 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.197 } scale = { 0.188 0.188 } rotation = 0 }
+	}
+}
+c_wpc_kn_15 = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 47 26 26 }
+	color2 = rgb { 47 26 26 }
+	color3 = rgb { 235 186 102 }
+	colored_emblem = {
+		texture = "ce_fire.dds"
+		color1 = rgb { 219 83 49 }
+		color2 = rgb { 235 186 102 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.544 } scale = { 0.636 0.636 } rotation = 0 }
+	}
+	colored_emblem = {
+		texture = "ce_star_06.dds"
+		color1 = rgb { 235 186 102 }
+		color2 = rgb { 233 242 226 }
+		color3 = rgb { 233 242 226 }
+		instance = { position = { 0.5 0.18 } scale = { 0.145 0.145 } rotation = 0 }
+	}
+}

@@ -1,0 +1,107 @@
+﻿# Called after the two brothers have separated, the Avari protectorate
+# has ended and all five initial pledges have been recorded.
+wpc_confederations_open = {
+ if = {
+  limit = {
+   wotgj_pa_bookmarks = yes
+   has_global_variable = wpc_active
+   NOT = { has_global_variable = wpc_confederations_started }
+  }
+  set_global_variable = wpc_confederations_started
+  wpc_confederations_light = yes
+  wpc_confederations_dark = yes
+  # The title and vassal changes can settle on the following tick.
+  trigger_event = { on_action = wpc_confederations_recheck days = 1 }
+ }
+}
+
+# Called only by wpc_register, after the flag and list entry. No extra
+# oath, score, war, alliance or invitation is issued here.
+wpc_confederations_enrol = {
+ if = {
+  limit = { wpc_confederations_running = yes has_character_flag = wpc_$SIDE$_member }
+  wpc_confederations_$SIDE$ = yes
+ }
+}
+
+wpc_confederations_light = {
+ wpc_confederations_sync = {
+  SIDE = light OTHER = dark SEAT = k_pal_avari NAME = CONFEDERATION_NAME_WPC_LIGHT
+ }
+}
+wpc_confederations_dark = {
+ wpc_confederations_sync = {
+  SIDE = dark OTHER = light SEAT = c_bel166_echo_01 NAME = CONFEDERATION_NAME_WPC_DARK
+ }
+}
+
+# The crown (or the Halls) determines the leader. A different diplomatic
+# contract is never appropriated, renamed or disbanded. If a two-member
+# confederation disappeared on death, the successor can form it anew.
+wpc_confederations_sync = {
+ if = {
+  limit = { NOT = { any_confederation = { has_variable = wpc_confederation_$SIDE$ } } }
+  title:$SEAT$.holder ?= {
+   save_temporary_scope_as = wpc_conf_founder
+   if = {
+    limit = {
+     wpc_confederations_candidate = { SIDE = $SIDE$ OTHER = $OTHER$ }
+     is_landed = yes
+     any_in_global_list = {
+      variable = wpc_$SIDE$
+      wpc_confederations_candidate = { SIDE = $SIDE$ OTHER = $OTHER$ }
+      NOT = { wpc_confederations_incompatible = { CANDIDATE = scope:wpc_conf_founder } }
+     }
+    }
+    add_character_flag = { flag = lotr_new_defensive_alliance days = 7 }
+    create_confederation = {
+     name = $NAME$
+     type = confederation_type:defensive_alliance
+    }
+    # Bind through the founder, never through a previous creation's scope.
+    confederation ?= {
+     set_coa = $SEAT$
+     set_variable = wpc_confederation_$SIDE$
+     set_variable = defensive_alliance
+     set_variable = lotr_permanent_defensive_alliance
+     set_variable = lotr_can_not_elevate_confederation
+     set_variable = lotr_no_confederation_rename
+     set_variable = { name = primary_defender value = scope:wpc_conf_founder }
+    }
+   }
+  }
+ }
+ # Restrict the iteration to the signatories. No geographic or culture scan.
+ every_confederation = {
+  limit = { has_variable = wpc_confederation_$SIDE$ }
+  save_temporary_scope_as = wpc_conf_target
+  every_in_global_list = {
+   variable = wpc_$SIDE$
+   limit = { wpc_confederations_candidate = { SIDE = $SIDE$ OTHER = $OTHER$ } }
+   save_temporary_scope_as = wpc_conf_candidate
+   scope:wpc_conf_target = {
+    if = {
+     limit = {
+      NOT = {
+       any_confederation_member = {
+        wpc_confederations_incompatible = { CANDIDATE = scope:wpc_conf_candidate }
+       }
+      }
+     }
+     add_confederation_member = scope:wpc_conf_candidate
+    }
+   }
+  }
+  if = {
+   limit = {
+    any_confederation_member = {
+     is_alive = yes
+     has_title = title:$SEAT$
+     has_character_flag = wpc_$SIDE$_member
+     NOT = { has_character_flag = wpc_$OTHER$_member }
+    }
+   }
+   set_variable = { name = primary_defender value = title:$SEAT$.holder }
+  }
+ }
+}

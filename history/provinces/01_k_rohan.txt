@@ -1,0 +1,2236 @@
+﻿18 = {
+	culture = coenmor
+	religion = faith_daen_sauron
+	holding = tribal_holding
+	9192.1.1 = {
+		culture = caledhrim
+		religion = faith_edain
+		holding = castle_holding
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			hill_forts_01
+			quarries_02
+		}
+	}
+	11590.3.22 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+		buildings = {
+			castle_01
+			hill_forts_02
+		}
+		special_building = wonder_dunharrow_02
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_dunharrow_01
+	}
+}
+2 = {
+	culture = coenmor
+	religion = faith_daen_sauron
+	holding = none
+	9192.1.1 = {
+		culture = caledhrim
+		religion = faith_edain
+		holding = none
+	}
+	11590.3.22 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = city_holding
+		buildings = {
+			city_01
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+1 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			hill_forts_03
+			farm_estates_04
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		special_building_slot = wonder_edoras_01
+		special_building = wonder_edoras_01
+		buildings = {
+			castle_03
+			mead_hall_04
+			stables_05
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_edoras_01
+	}
+}
+3089 = {
+	culture = gondorian
+	religion = faith_edain
+	holding = none
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = city_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			city_01
+			cereal_fields_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+12 = {
+	culture = danaine
+	religion = faith_donan
+	holding = tribal_holding
+	9192.1.1 = {
+		culture = caledhrim
+		religion = faith_edain
+		holding = city_holding
+	}
+	10300.1.1 = {
+		buildings = {
+			city_01
+			guild_halls_02
+		}
+	}
+	11590.3.22 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = church_holding
+		buildings = {
+			temple_02
+			farm_estates_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+15 = {
+	culture = danaine
+	religion = faith_donan
+	holding = none
+	9192.1.1 = {
+		culture = caledhrim
+		religion = faith_edain
+		holding = none
+	}
+	11590.3.22 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = city_holding
+		buildings = {
+			city_02
+			farm_estates_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+16 = {
+	culture = danaine
+	religion = faith_donan
+	holding = tribal_holding
+	9192.1.1 = {
+		culture = caledhrim
+		religion = faith_edain
+		holding = castle_holding
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_02
+			hill_forts_03
+			farm_estates_03
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_02
+			mead_hall_01
+			stables_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+17 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.1.1 = {
+		holding = church_holding
+		buildings = {
+			temple_01
+			scriptorium_02
+		}
+	}
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_02
+			logging_camps_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+46 = {
+	culture = coenmor
+	religion = faith_daen_coentis
+	holding = tribal_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+		special_building_slot = wonder_aglarond_01
+		special_building = wonder_aglarond_01
+		buildings = {
+			castle_04
+			stables_04
+			hill_forts_06
+		}
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11759.2.15 = {
+		special_building = wonder_aglarond_02_helm
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_aglarond_01
+	}
+}
+45 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			farm_estates_02
+		}
+	}
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_02
+			farm_estates_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+26 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.7.15 = {
+		buildings = {
+			castle_02
+			curtain_walls_04
+			cereal_fields_03
+		}
+	}
+	11252.1.1 = {
+		religion = faith_dunlending_turthalis
+		culture = dunlending
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+		buildings = {
+			castle_02
+			curtain_walls_02
+			stables_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+25 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+28 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.7.15 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			guild_halls_02
+		}
+	}
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			cereal_fields_01
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+14 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+31 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			curtain_walls_04
+			cereal_fields_03
+		}
+	}
+	11452.1.1 = {
+		religion = faith_dunlending_turthalis
+		culture = dunlending
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_02
+			stables_03
+			cereal_fields_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+32 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			guild_halls_02
+		}
+	}
+	11590.3.22 = {
+		holding = church_holding
+		buildings = {
+			temple_01
+			pastures_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+34 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_02
+			farm_estates_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+29 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			hill_forts_04
+			pastures_03
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_02
+			hill_forts_01
+			hill_farms_03
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+13 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			quarries_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+30 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			cereal_fields_02
+		}
+	}
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_02
+			cereal_fields_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+43 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			hill_forts_03
+			garrison_tower_02
+		}
+	}
+	11323.5.1 = {
+		religion = faith_dunlending_turthalis
+		culture = dunlending
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_02
+			hill_forts_03
+			stables_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+41 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+42 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			farm_estates_01
+		}
+	}
+	11590.3.22 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+6 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+		religion = faith_edain
+		holding = castle_holding
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			barracks_04
+		}
+	}
+	11590.3.22 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+		buildings = {
+			castle_02
+			curtain_walls_03
+			peat_quarries_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4 = {
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			cereal_fields_02
+		}
+	}
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_02
+			cereal_fields_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+33 = {
+	culture = danaine
+	religion = faith_donan
+	holding = tribal_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			military_camps_03
+		}
+	}
+	11423.5.1 = {
+		religion = faith_dunlending_turthalis
+		culture = dunlending
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_01
+			mead_hall_01
+			stables_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+37 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			cereal_fields_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+35 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			peat_quarries_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+36 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			farm_estates_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+8 = {
+	culture = danaine
+	religion = faith_donan
+	holding = tribal_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			smiths_03
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_02
+			mead_hall_01
+			stables_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+9 = {
+	culture = danaine
+	religion = faith_donan
+	holding = none
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = none
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			cereal_fields_02
+		}
+	}
+	11590.3.22 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = city_holding
+		buildings = {
+			city_01
+			cereal_fields_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+11 = {
+	culture = danaine
+	religion = faith_donan
+	holding = none
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = none
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	11590.3.22 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = city_holding
+		buildings = {
+			city_01
+			cereal_fields_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+39 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.7.15 = {
+		holding = castle_holding
+		buildings = {
+			castle_02
+			curtain_walls_03
+			peat_quarries_03
+		}
+	}
+	10991.4.20 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+		buildings = {
+			castle_02
+			mead_hall_01
+			cereal_fields_01
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+38 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+40 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.1.1 = {
+		holding = church_holding
+		buildings = {
+			temple_01
+			hospices_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+7 = {
+	culture = dunedain
+	religion = faith_edain
+	holding = castle_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9034.1.1 = {
+		special_building_slot = wonder_calemmanc_01
+		special_building = wonder_calemmanc_01
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_02
+			hill_forts_04
+			hill_farms_04
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11545.3.11 = {
+		special_building_slot = wonder_aldburg_01
+		special_building = wonder_aldburg_02
+		buildings = {
+			castle_02
+			stables_02
+			hill_forts_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_calemmanc_01
+	}
+}
+10 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_02
+			guild_halls_04
+		}
+	}
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_02
+			farm_estates_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = church_holding
+		buildings = {
+			temple_02
+			logging_camps_03
+		}
+	}
+	11590.3.22 = {
+		holding = church_holding
+		buildings = {
+			temple_02
+			logging_camps_03
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+68 = {
+	culture = danaine
+	religion = faith_edain
+	holding = castle_holding
+	9035.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		holding = castle_holding
+		buildings = {
+			castle_02
+			curtain_walls_03
+			courier_stables_02
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+		buildings = {
+			castle_02
+			mead_hall_01
+			stables_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+67 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+49 = {
+	culture = rohirrim
+	religion = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			farm_estates_02
+		}
+	}
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_02
+			farm_estates_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+48 = {
+	culture = coenmor
+	religion = faith_daen_sauron
+	holding = tribal_holding
+	9035.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			cereal_fields_04
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			horse_pastures_04
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+52 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			pastures_02
+		}
+	}
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			hill_farms_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+53 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+51 = {
+	culture = coenmor
+	religion = faith_daen_sauron
+	holding = tribal_holding
+	9035.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	10300.3.22 = {
+		buildings = {
+			castle_02
+			hill_forts_03
+			hunting_grounds_04
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_01
+			hill_forts_02
+			stables_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+64 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	10300.3.22 = {
+		holding = church_holding
+		buildings = {
+			temple_01
+			hospices_02
+		}
+	}
+	11590.3.22 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+50 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	11590.3.22 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			logging_camps_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+58 = {
+	culture = danaine
+	religion = faith_donan
+	holding = tribal_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.3.22 = {
+		duchy_capital_building = jousting_lists_01
+		buildings = {
+			castle_02
+			curtain_walls_03
+			stables_04
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_02
+			curtain_walls_02
+			horse_pastures_03
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+59 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	10300.1.1 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			cereal_fields_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+54 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+60 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			smiths_03
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_01
+			mead_hall_02
+			stables_01
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+63 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+57 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	10300.1.1 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			pastures_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+62 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_02
+			hill_forts_03
+			hillside_grazing_03
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+		buildings = {
+			castle_02
+			curtain_walls_02
+			cereal_fields_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+61 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	10300.1.1 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			guild_halls_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+110 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+111 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	8900.1.1 = {
+		culture = dunedain
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9035.1.1 = {
+		culture = gondorian
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			curtain_walls_02
+			stables_02
+		}
+	}
+	11359.7.26 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+		buildings = {
+			castle_02
+			curtain_walls_02
+			cereal_fields_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+112 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+113 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+105 = {
+	culture = danaine
+	religion = faith_donan
+	holding = tribal_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			curtain_walls_02
+			smiths_02
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = tribal_holding
+		buildings = {
+			tribe_02
+			palisades_02
+		}
+	}
+	12082.4.12 = {
+		holding = castle_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+107 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+108 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+101 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			common_tradeport_04
+		}
+	}
+	10332.5.1 = {
+		special_building_slot = wonder_south_undeep_00_original
+		special_building = wonder_south_undeep_00_original
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohan_orome
+		holding = castle_holding
+		buildings = {
+			castle_01
+			mead_hall_01
+			stables_02
+		}
+		special_building_slot = wonder_south_undeep_01
+		special_building = wonder_south_undeep_01
+	}
+	11821.6.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bandits
+			wolf_den
+		}
+	}
+	12000.8.14 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = tribal_holding
+		buildings = {
+			tribe_02
+			palisades_02
+			horse_pastures_02
+		}
+	}
+	12044.6.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	12057.5.29 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_south_undeep_00_original
+	}
+}
+103 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+104 = {
+	holding = none
+	10300.1.1 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			common_tradeport_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+102 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			hill_forts_02
+			farm_estates_02
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	12044.6.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	12057.5.29 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+109 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+106 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+96 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			pastures_03
+		}
+	}
+	10830.9.4 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11590.3.22 = {
+		buildings = {
+			castle_01
+			mead_hall_01
+			stables_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+55 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	10300.1.1 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			guild_halls_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+56 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+88 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			hill_forts_02
+			hill_farms_02
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+	}
+	11822.12.4 = {
+		buildings = {
+			castle_01
+			horse_pastures_02
+			pastures_01
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+89 = {
+	culture = caledhrim
+	religion = faith_edain
+	holding = none
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = church_holding
+	}
+	11822.12.4 = {
+		holding = church_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+92 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+90 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			hill_forts_02
+			pastures_02
+		}
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11822.12.4 = {
+		buildings = {
+			castle_01
+			horse_pastures_01
+			pastures_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+91 = {
+	culture = rohirrim
+	faith = faith_rohirric
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+100 = {
+	holding = none
+	11543.7.15 = {
+		holding = church_holding
+		special_building_slot = wonder_eorls_hallow_01
+		special_building = wonder_eorls_hallow_01
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+		special_building_slot = wonder_eorls_hallow_01
+	}
+}
+4344 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+93 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			curtain_walls_02
+			cereal_fields_02
+		}
+	}
+	10669.8.7 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+		buildings = {
+			castle_01
+			curtain_walls_01
+			horse_pastures_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+94 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+95 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+97 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_02
+			hill_forts_04
+			garrison_tower_02
+		}
+	}
+	10332.5.1 = {
+		special_building_slot = wonder_north_undeep_00_original
+		special_building = wonder_north_undeep_00_original
+	}
+	10977.1.1 = {
+		special_building_slot = wonder_north_undeep_01
+		special_building = wonder_north_undeep_01
+	}
+	11191.5.14 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11822.12.4 = {
+		culture = leofring
+		religion = faith_midde_court
+		holding = tribal_holding
+		buildings = {
+			tribe_02
+			palisades_02
+			horse_pastures_02
+		}
+	}
+	12044.6.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	12057.5.29 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_north_undeep_00_original
+	}
+}
+98 = {
+	culture = gondorian
+	religion = faith_edain
+	holding = none
+	10300.1.1 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			common_tradeport_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4338 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	9192.1.1 = {
+		culture = caledhrim
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_02
+			curtain_walls_03
+			common_tradeport_03
+		}
+	}
+	11191.5.14 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11543.7.15 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	11822.12.4 = {
+		culture = leofring
+		religion = faith_midde_court
+		holding = tribal_holding
+		buildings = {
+			tribe_02
+			palisades_02
+			horse_pastures_02
+		}
+	}
+	12044.6.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	12057.5.29 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+99 = {
+	holding = none
+	10300.1.1 = {
+		holding = city_holding
+		buildings = {
+			city_01
+			common_tradeport_02
+		}
+	}
+	11590.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4348 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	6000.1.1 = {
+		buildings = {
+			bandits
+		}
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			hill_forts_02
+		}
+	}
+	10332.1.1 = {
+		culture = gondorian
+		faith = faith_edain
+		holding = castle_holding
+		special_building_slot = wonder_amon_hen
+		special_building = wonder_amon_hen
+	}
+	11191.5.14 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wolf_den
+		}
+		effect = {
+			remove_building = wonder_amon_hen
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_amon_hen
+	}
+}
+4342 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	6000.1.1 = {
+		buildings = {
+			bear_den
+		}
+	}
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			hill_forts_02
+		}
+	}
+	10332.1.1 = {
+		culture = gondorian
+		faith = faith_edain
+		holding = castle_holding
+		special_building_slot = wonder_argonath
+		special_building = wonder_argonath
+	}
+	11191.5.14 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			dense_growth
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_argonath
+	}
+}
+4299 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	10300.1.1 = {
+		buildings = {
+			castle_01
+			hill_forts_02
+		}
+	}
+	10332.1.1 = {
+		culture = gondorian
+		faith = faith_edain
+		holding = castle_holding
+		special_building_slot = wonder_amon_lhaw
+		special_building = wonder_amon_lhaw
+	}
+	11191.5.14 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+		}
+		effect = {
+			remove_building = wonder_amon_lhaw
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_amon_lhaw
+	}
+}

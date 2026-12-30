@@ -1,0 +1,338 @@
+﻿# Used only when CK3 has returned an empty list in the ordinary construction selector.
+kn132_build_menu = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = {
+   OR = {
+    kn132_can_add_elven_barracks_01 = yes
+    kn132_can_add_elven_fletchers_01 = yes
+    kn132_can_add_elven_stables_01 = yes
+    kn132_can_add_elven_forges_01 = yes
+    kn132_can_add_elven_markets_01 = yes
+    kn132_can_add_elven_mine_01 = yes
+    kn132_can_add_kn_spring_gardens_01 = yes
+    kn132_can_add_kn_lit_galleries_01 = yes
+    kn132_can_add_elven_library_01 = yes
+    kn132_can_add_elven_guild_01 = yes
+    kn132_can_add_elven_embassy_01 = yes
+    kn132_can_add_elven_sanctuary_01 = yes
+    kn132_can_add_kn_hidden_gates_01 = yes
+    kn132_can_add_hall_of_lords_01 = yes
+   }
+  }
+ }
+}
+
+kn132_build_elven_barracks_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_barracks_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_barracks_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= normal_building_tier_1_cost
+  prestige >= cheap_building_tier_1_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_barracks_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_barracks_01 GOLD = normal_building_tier_1_cost PRESTIGE = cheap_building_tier_1_cost TIME = slow_construction_time HAS_PRESTIGE = yes NO_PRESTIGE = no } }
+ }
+}
+
+kn132_build_elven_fletchers_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_fletchers_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_fletchers_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= normal_building_tier_1_cost
+  prestige >= cheap_building_tier_1_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_fletchers_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_fletchers_01 GOLD = normal_building_tier_1_cost PRESTIGE = cheap_building_tier_1_cost TIME = slow_construction_time HAS_PRESTIGE = yes NO_PRESTIGE = no } }
+ }
+}
+
+kn132_build_elven_stables_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_stables_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_stables_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= normal_building_tier_1_cost
+  prestige >= cheap_building_tier_1_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_stables_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_stables_01 GOLD = normal_building_tier_1_cost PRESTIGE = cheap_building_tier_1_cost TIME = slow_construction_time HAS_PRESTIGE = yes NO_PRESTIGE = no } }
+ }
+}
+
+kn132_build_elven_forges_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_forges_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_forges_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= normal_building_tier_1_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_forges_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_forges_01 GOLD = normal_building_tier_1_cost PRESTIGE = 0 TIME = slow_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_elven_markets_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_markets_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_markets_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= normal_building_tier_1_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_markets_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_markets_01 GOLD = normal_building_tier_1_cost PRESTIGE = 0 TIME = standard_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_elven_mine_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_mine_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_mine_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= normal_building_tier_1_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_mine_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_mine_01 GOLD = normal_building_tier_1_cost PRESTIGE = 0 TIME = standard_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_kn_spring_gardens_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_kn_spring_gardens_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_kn_spring_gardens_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= expensive_building_tier_1_cost
+  prestige >= cheap_building_tier_1_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_kn_spring_gardens_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = kn_spring_gardens_01 GOLD = expensive_building_tier_1_cost PRESTIGE = cheap_building_tier_1_cost TIME = very_slow_construction_time HAS_PRESTIGE = yes NO_PRESTIGE = no } }
+ }
+}
+
+kn132_build_kn_lit_galleries_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_kn_lit_galleries_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_kn_lit_galleries_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= normal_building_tier_1_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_kn_lit_galleries_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = kn_lit_galleries_01 GOLD = normal_building_tier_1_cost PRESTIGE = 0 TIME = standard_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_elven_library_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_library_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_library_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= expensive_building_tier_2_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_library_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_library_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 TIME = very_slow_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_elven_guild_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_guild_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_guild_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= expensive_building_tier_2_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_guild_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_guild_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 TIME = slow_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_elven_embassy_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_embassy_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_embassy_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= expensive_building_tier_2_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_embassy_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_embassy_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 TIME = slow_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_elven_sanctuary_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_elven_sanctuary_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_elven_sanctuary_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= expensive_building_tier_2_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_elven_sanctuary_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = elven_sanctuary_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 TIME = slow_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_kn_hidden_gates_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_kn_hidden_gates_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_kn_hidden_gates_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= expensive_building_tier_2_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_kn_hidden_gates_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = kn_hidden_gates_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 TIME = very_slow_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}
+
+kn132_build_hall_of_lords_01 = {
+ scope = character
+ saved_scopes = { kn_site }
+ is_shown = {
+  kn132_workshop_owner = yes
+  scope:kn_site = { kn132_can_add_hall_of_lords_01 = yes }
+ }
+ is_valid = {
+  custom_description = {
+   text = kn132_gui_title
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_hall_of_lords_01 = yes }
+  }
+  kn132_workshop_within_limit = yes
+  gold >= expensive_building_tier_6_cost
+ }
+ effect = {
+  custom_tooltip = kn132_quote_hall_of_lords_01
+  hidden_effect = { kn132_workshop_commission = { BUILD = hall_of_lords_01 GOLD = expensive_building_tier_6_cost PRESTIGE = 0 TIME = very_slow_construction_time HAS_PRESTIGE = no NO_PRESTIGE = yes } }
+ }
+}

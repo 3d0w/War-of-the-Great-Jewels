@@ -1,0 +1,13 @@
+bel_awake_morgoth_temple = {
+ type = special
+ type_icon = "icon_wonder_thranduil_hall.dds"
+ construction_time = very_slow_construction_time
+ cost_gold = 750
+ can_construct_potential = { this = province:10754 }
+ can_construct = { scope:holder ?= { faith_is_evil = yes } }
+ province_modifier = { fort_level = 3 monthly_income = 1.5 }
+ county_modifier = { monthly_county_control_growth_add = 0.2 }
+ character_modifier = { monthly_piety = 1.0 dread_gain_mult = 0.15 }
+ max_garrison = 750
+ flag = travel_point_of_interest_learning
+}

@@ -1,0 +1,539 @@
+bel1111_haldorion = {
+ name = bel1111_haldorion_name
+ 
+ dynasty = bel1111_haldorion_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_haldorion_dna
+ disallow_random_traits = yes
+ diplomacy = 8
+ martial = 8
+ stewardship = 8
+ intrigue = 5
+ learning = 8
+ prowess = 9
+ trait = brave
+ trait = just
+ trait = diligent
+ trait = education_martial_3
+ 4740.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 29 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_lothwen = {
+ name = bel1111_lothwen_name
+ female = yes
+ dynasty = bel1111_lothwen_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_lothwen_dna
+ disallow_random_traits = yes
+ diplomacy = 11
+ martial = 13
+ stewardship = 11
+ intrigue = 6
+ learning = 12
+ prowess = 14
+ trait = patient
+ trait = honest
+ trait = calm
+ trait = education_diplomacy_3
+ 4747.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 32 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_celondir = {
+ name = bel1111_celondir_name
+ 
+ dynasty = bel1111_celondir_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_celondir_dna
+ disallow_random_traits = yes
+ diplomacy = 14
+ martial = 10
+ stewardship = 14
+ intrigue = 7
+ learning = 9
+ prowess = 10
+ trait = diligent
+ trait = content
+ trait = calm
+ trait = education_stewardship_3
+ 4754.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 35 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_taurendis = {
+ name = bel1111_taurendis_name
+ female = yes
+ dynasty = bel1111_taurendis_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_taurendis_dna
+ disallow_random_traits = yes
+ diplomacy = 10
+ martial = 15
+ stewardship = 9
+ intrigue = 8
+ learning = 13
+ prowess = 15
+ trait = brave
+ trait = stubborn
+ trait = generous
+ trait = education_martial_3
+ 4761.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 38 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_laegorn = {
+ name = bel1111_laegorn_name
+ 
+ dynasty = bel1111_laegorn_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_laegorn_dna
+ disallow_random_traits = yes
+ diplomacy = 13
+ martial = 12
+ stewardship = 12
+ intrigue = 9
+ learning = 10
+ prowess = 11
+ trait = patient
+ trait = humble
+ trait = just
+ trait = education_learning_3
+ 4768.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 30 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_nimloth = {
+ name = bel1111_nimloth_name
+ female = yes
+ dynasty = bel1111_nimloth_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_nimloth_dna
+ disallow_random_traits = yes
+ diplomacy = 9
+ martial = 9
+ stewardship = 15
+ intrigue = 10
+ learning = 14
+ prowess = 16
+ trait = gregarious
+ trait = compassionate
+ trait = just
+ trait = education_diplomacy_3
+ 4775.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 33 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_glindir = {
+ name = bel1111_glindir_name
+ 
+ dynasty = bel1111_glindir_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_glindir_dna
+ disallow_random_traits = yes
+ diplomacy = 12
+ martial = 14
+ stewardship = 10
+ intrigue = 5
+ learning = 11
+ prowess = 12
+ trait = brave
+ trait = honest
+ trait = content
+ trait = education_martial_3
+ 4782.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 36 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_alphwen = {
+ name = bel1111_alphwen_name
+ female = yes
+ dynasty = bel1111_alphwen_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_alphwen_dna
+ disallow_random_traits = yes
+ diplomacy = 8
+ martial = 11
+ stewardship = 13
+ intrigue = 6
+ learning = 8
+ prowess = 17
+ trait = diligent
+ trait = patient
+ trait = temperate
+ trait = education_stewardship_3
+ 4789.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 39 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_uialdir = {
+ name = bel1111_uialdir_name
+ 
+ dynasty = bel1111_uialdir_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_uialdir_dna
+ disallow_random_traits = yes
+ diplomacy = 11
+ martial = 8
+ stewardship = 8
+ intrigue = 7
+ learning = 12
+ prowess = 13
+ trait = calm
+ trait = just
+ trait = diligent
+ trait = education_learning_3
+ 4796.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 31 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_luineth = {
+ name = bel1111_luineth_name
+ female = yes
+ dynasty = bel1111_luineth_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_luineth_dna
+ disallow_random_traits = yes
+ diplomacy = 14
+ martial = 13
+ stewardship = 11
+ intrigue = 8
+ learning = 9
+ prowess = 9
+ trait = compassionate
+ trait = generous
+ trait = calm
+ trait = education_diplomacy_3
+ 4803.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 34 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_lindor = {
+ name = bel1111_lindor_name
+ 
+ dynasty = bel1111_lindor_dynasty
+ culture = laiquendi
+ religion = faith_eldar
+ dna = bel1111_lindor_dna
+ disallow_random_traits = yes
+ diplomacy = 10
+ martial = 10
+ stewardship = 14
+ intrigue = 9
+ learning = 13
+ prowess = 14
+ trait = just
+ trait = diligent
+ trait = temperate
+ trait = education_stewardship_3
+ 4810.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 37 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_sarnor = {
+ name = bel1111_sarnor_name
+ 
+ dynasty = bel1111_sarnor_dynasty
+ culture = sirrandrai
+ religion = faith_eldar
+ dna = bel1111_sarnor_dna
+ disallow_random_traits = yes
+ diplomacy = 13
+ martial = 15
+ stewardship = 9
+ intrigue = 10
+ learning = 10
+ prowess = 10
+ trait = brave
+ trait = just
+ trait = stubborn
+ trait = education_martial_3
+ 4817.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 29 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_eryndis = {
+ name = bel1111_eryndis_name
+ female = yes
+ dynasty = bel1111_eryndis_dynasty
+ culture = sirrandrai
+ religion = faith_eldar
+ dna = bel1111_eryndis_dna
+ disallow_random_traits = yes
+ diplomacy = 9
+ martial = 12
+ stewardship = 12
+ intrigue = 5
+ learning = 14
+ prowess = 15
+ trait = diligent
+ trait = calm
+ trait = honest
+ trait = education_stewardship_3
+ 4824.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 32 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_lothrandir = {
+ name = bel1111_lothrandir_name
+ 
+ dynasty = bel1111_lothrandir_dynasty
+ culture = sirrandrai
+ religion = faith_eldar
+ dna = bel1111_lothrandir_dna
+ disallow_random_traits = yes
+ diplomacy = 12
+ martial = 9
+ stewardship = 15
+ intrigue = 6
+ learning = 11
+ prowess = 11
+ trait = patient
+ trait = compassionate
+ trait = humble
+ trait = education_learning_3
+ 4831.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 35 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}
+
+bel1111_mithrellen = {
+ name = bel1111_mithrellen_name
+ female = yes
+ dynasty = bel1111_mithrellen_dynasty
+ culture = sirrandrai
+ religion = faith_eldar
+ dna = bel1111_mithrellen_dna
+ disallow_random_traits = yes
+ diplomacy = 8
+ martial = 14
+ stewardship = 10
+ intrigue = 7
+ learning = 8
+ prowess = 16
+ trait = honest
+ trait = generous
+ trait = brave
+ trait = education_diplomacy_3
+ 4838.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family add_character_flag = has_scripted_appearance set_immortal_age = 38 } 
+		religion = faith_nandorin
+	}
+
+	4972.1.1 = {
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		religion = faith_eldar
+	}
+}

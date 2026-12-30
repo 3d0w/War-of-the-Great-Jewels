@@ -1,0 +1,100 @@
+﻿elewen_himring = {
+	name = elewen_himring_name
+	female = yes
+ sexuality = heterosexual
+	dynasty_house = bel1112_elewen_house
+	father = lineofolwe1
+	mother = lineofolwe2
+	culture = teleri
+	religion = faith_eldar
+	dna = elewen_himring_dna
+	trait = brave
+	trait = diligent
+	trait = just
+	trait = stubborn
+	trait = education_martial_4
+	trait = twotreeslight
+	trait = lifestyle_mariner
+	trait = lifestyle_artifact_crafting
+	trait = lifestyle_blademaster
+	trait = beauty_good_2
+	trait = physique_good_2
+	diplomacy = 12
+	martial = 18
+	stewardship = 14
+	intrigue = 6
+	learning = 12
+	prowess = 24
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards = female_empty
+			custom_hair = f_hair_sp4_mena_01
+		}
+	}
+	3674.1.1 = {
+		birth = yes
+	}
+	4906.1.1 = {
+		employer = lineofolwe1
+		effect = {
+			add_character_flag = bel1490_historical_character
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+ 4972.1.1 = { employer = lineoffinwe5 }
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		employer = 0 # Ruler of the three western halls.
+	}
+}
+elewen_nyarmo = {
+	name = elewen_110_nyarmo_name
+	dna = elewen_110_nyarmo_dna
+	dynasty = elewen_110_laure
+	culture = maiar
+	religion = faith_ainur
+	disallow_random_traits = yes
+	diplomacy = 10
+	martial = 6
+	stewardship = 10
+	intrigue = 8
+	learning = 20
+	prowess = 12
+	trait = education_learning_5
+	trait = generous
+	trait = just
+	trait = compassionate
+	trait = eccentric
+	trait = maiar
+	trait = physique_good_2
+	trait = scholar
+	trait = shrewd
+	trait = beauty_good_2
+	trait = lifestyle_mystic
+	trait = intellect_good_2
+	trait = lifestyle_archivist
+	trait = loyal
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_trait_xp = {
+				trait = lifestyle_archivist
+				track = historian
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_mystic
+				value = 100
+			}
+			add_character_flag = elewen_110_xp_initialized
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	4906.1.1 = {
+		employer = lineofmanwe
+		effect = {
+			add_character_flag = bel1490_historical_character
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+}

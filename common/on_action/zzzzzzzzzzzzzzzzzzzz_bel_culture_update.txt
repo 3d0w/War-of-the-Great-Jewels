@@ -1,0 +1,35 @@
+on_game_start_after_lobby = { on_actions = { bel_update_acceptance } }
+bel_update_acceptance = {
+ effect = {
+  culture:angband_orcs = { change_cultural_acceptance = { target = culture:maiar_fallen value = -100 } change_cultural_acceptance = { target = culture:maiar_fallen value = 60 } }
+  culture:valar_fallen = { change_cultural_acceptance = { target = culture:maiar_fallen value = -100 } change_cultural_acceptance = { target = culture:maiar_fallen value = 60 } }
+  culture:valar_fallen = { change_cultural_acceptance = { target = culture:angband_orcs value = -100 } change_cultural_acceptance = { target = culture:angband_orcs value = 60 } }
+  culture:utumno_orcs = { change_cultural_acceptance = { target = culture:valar_fallen value = -100 } change_cultural_acceptance = { target = culture:valar_fallen value = 60 } }
+  culture:utumno_orcs = { change_cultural_acceptance = { target = culture:maiar_fallen value = -100 } change_cultural_acceptance = { target = culture:maiar_fallen value = 60 } }
+  if = { limit = { bel1497_early_start_trigger = yes }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:burgulhai value = -100 } change_cultural_acceptance = { target = culture:burgulhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:gazoghai value = -100 } change_cultural_acceptance = { target = culture:gazoghai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:ghashhai value = -100 } change_cultural_acceptance = { target = culture:ghashhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:ghrazim value = -100 } change_cultural_acceptance = { target = culture:ghrazim value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:gurgurhai value = -100 } change_cultural_acceptance = { target = culture:gurgurhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:isengard_urukhai value = -100 } change_cultural_acceptance = { target = culture:isengard_urukhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:kazgumhoth value = -100 } change_cultural_acceptance = { target = culture:kazgumhoth value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:kuhai value = -100 } change_cultural_acceptance = { target = culture:kuhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:luftutaumhai value = -100 } change_cultural_acceptance = { target = culture:luftutaumhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:maraudhai value = -100 } change_cultural_acceptance = { target = culture:maraudhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:morlughai value = -100 } change_cultural_acceptance = { target = culture:morlughai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:murdurhai value = -100 } change_cultural_acceptance = { target = culture:murdurhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:ruhai value = -100 } change_cultural_acceptance = { target = culture:ruhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:rukhashai value = -100 } change_cultural_acceptance = { target = culture:rukhashai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:ungurhai value = -100 } change_cultural_acceptance = { target = culture:ungurhai value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:uruk_ongmair value = -100 } change_cultural_acceptance = { target = culture:uruk_ongmair value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:worauthai_madur value = -100 } change_cultural_acceptance = { target = culture:worauthai_madur value = 30 } }
+  }
+  if = { limit = { game_start_date = 5118.3.20 }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:talathrim value = -100 } change_cultural_acceptance = { target = culture:talathrim value = 30 } }
+   culture:valar_fallen = { change_cultural_acceptance = { target = culture:bel_hildorien value = -100 } change_cultural_acceptance = { target = culture:bel_hildorien value = 30 } }
+   culture:maiar_fallen = { change_cultural_acceptance = { target = culture:talathrim value = -100 } change_cultural_acceptance = { target = culture:talathrim value = 30 } }
+   culture:maiar_fallen = { change_cultural_acceptance = { target = culture:bel_hildorien value = -100 } change_cultural_acceptance = { target = culture:bel_hildorien value = 60 } }
+  }
+ }
+}

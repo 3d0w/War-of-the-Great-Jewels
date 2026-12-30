@@ -1,0 +1,7 @@
+secret_bel118_ulfang = {
+ category = faith
+ is_valid = { scope:secret_owner = { is_alive = yes } NOT = { has_global_variable = bel118_ulfang_revealed } }
+ is_shunned = { always = yes }
+ is_criminal = { always = no }
+ on_expose = { scope:secret_owner = { bel118_ulfang_reveal = yes } }
+}

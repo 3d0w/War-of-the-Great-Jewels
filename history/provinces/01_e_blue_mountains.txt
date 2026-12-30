@@ -1,0 +1,1457 @@
+4841 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		effect = {
+			add_province_modifier = mining_sapphire_province_modifier
+		}
+		buildings = {
+			dwarven_depths_08
+			dwarven_quarry_08
+			sapphire_mines_08
+			dwarven_vaults_08
+			dwarven_roads_08
+			dwarven_fungal_farm_08
+			dwarven_forge_08
+			dwarven_terrace_farm_08
+		}
+	}
+}
+4842 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+		}
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_tunnels
+			stale_air
+		}
+	}
+}
+4843 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+		}
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+}
+4844 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+		}
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_tunnels
+			wild_orcs
+		}
+	}
+}
+4845 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_05
+		}
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+}
+4846 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	buildings = {
+		dwarven_depths_04
+		dwarven_quarry_04
+		dwarven_vaults_04
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+			dwarven_quarry_04
+			dwarven_vaults_04
+			dwarven_toolmaker_guild_03
+			dwarven_fungal_farm_04
+			dwarven_terrace_farm_02
+			dwarven_armory_03
+		}
+	}
+}
+4847 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+	11970.6.18 = {
+		culture = broadbeams
+		religion = faith_broadbeams
+		holding = dwarven_holding
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_01
+		}
+	}
+}
+4848 = {
+	culture = broadbeams
+	religion = faith_broadbeams
+	holding = dwarven_holding
+	buildings = {
+		dwarven_depths_05
+		dwarven_quarry_05
+		sapphire_mines_05
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_05
+			dwarven_quarry_05
+			sapphire_mines_05
+			dwarven_terrace_farm_05
+			dwarven_toolmaker_guild_04
+			dwarven_fungal_farm_05
+			dwarven_crafts_04
+			dwarven_ale_house_05
+		}
+	}
+}
+4849 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+			dwarven_quarry_04
+			dwarven_vaults_03
+			dwarven_toolmaker_guild_03
+			dwarven_fungal_farm_03
+			dwarven_terrace_farm_02
+			dwarven_armory_03
+		}
+	}
+}
+4850 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		special_building_slot = wonder_linars_troves
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_06
+			dwarven_quarry_06
+			lead_mines_06
+			dwarven_terrace_farm_04
+			dwarven_toolmaker_guild_06
+			dwarven_fungal_farm_06
+			dwarven_crafts_05
+			dwarven_ale_house_06
+			dwarven_grand_library_01
+		}
+	}
+	5750.1.1 = {
+		special_building_slot = wonder_linars_troves
+		special_building = wonder_linars_troves
+	}
+}
+4851 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_05
+			dwarven_quarry_05
+			silver_mines_04
+			dwarven_terrace_farm_03
+			dwarven_toolmaker_guild_05
+			dwarven_fungal_farm_05
+			dwarven_crafts_04
+			dwarven_ale_house_05
+		}
+	}
+}
+4852 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+			dwarven_quarry_04
+			copper_mines_04
+			dwarven_terrace_farm_03
+			dwarven_toolmaker_guild_04
+			dwarven_fungal_farm_04
+			dwarven_crafts_04
+			dwarven_ale_house_04
+		}
+	}
+	10699.7.23 = {
+		culture = broadbeams
+		religion = faith_broadbeams
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+			dwarven_quarry_04
+			copper_mines_04
+		}
+	}
+}
+4853 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		special_building_slot = wonder_nains_iron_wall
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+			dwarven_quarry_04
+			dwarven_vaults_04
+			dwarven_toolmaker_guild_04
+			dwarven_fungal_farm_04
+			dwarven_crafts_02
+			dwarven_armory_03
+		}
+	}
+	7033.1.1 = {
+		culture = wastelands
+		holding = wastelands_holding
+		religion = faith_wastelands_pagan
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+	8887.8.17 = {
+		culture = broadbeams
+		religion = faith_broadbeams
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+			dwarven_quarry_04
+			dwarven_vaults_04
+		}
+	}
+	9373.6.1 = {
+		special_building_slot = wonder_nains_iron_wall
+		special_building = wonder_nains_iron_wall
+	}
+}
+4854 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_05
+		}
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels
+		}
+	}
+}
+4855 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+		}
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			stale_air
+		}
+	}
+}
+4856 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+		}
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_tunnels
+			stale_air
+		}
+	}
+}
+4857 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = castle_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_lands
+		}
+	}
+	11073.7.26 = {
+		culture = longbeards
+		religion = faith_khazad
+		holding = castle_holding
+		buildings = {
+			castle_02
+			dwarven_outpost_02
+			dwarven_market_03
+		}
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = castle_holding
+		buildings = { castle_03 dwarven_outpost_03 dwarven_surface_forge_02 dwarven_surface_workshop_02 }
+	}
+}
+4858 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4859 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4860 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = castle_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = castle_holding
+		buildings = { castle_03 dwarven_outpost_02 dwarven_surface_forge_02 dwarven_market_01 }
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bandits
+		}
+	}
+}
+4861 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4862 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4863 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = castle_holding
+	4906.1.1 = {
+		special_building_slot = wonder_tradeport_of_kheledul
+		culture = broadbeams
+		religion = faith_khazad
+		holding = castle_holding
+		buildings = { castle_02 dwarven_market_03 dwarven_outpost_02 dwarven_surface_farm_02 }
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_lands
+		}
+	}
+	11064.6.24 = {
+		culture = longbeards
+		religion = faith_khazad
+		holding = castle_holding
+		special_building_slot = wonder_tradeport_of_kheledul
+		special_building = wonder_tradeport_of_kheledul
+		buildings = {
+			castle_02
+			dwarven_market_03
+			dwarven_outpost_02
+		}
+	}
+}
+4864 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4865 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4866 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = castle_holding
+		buildings = { castle_01 dwarven_outpost_01 dwarven_surface_workshop_01 }
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wolf_den
+			bandits
+		}
+	}
+}
+4867 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4868 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5230 = {
+	culture = broadbeams
+	religion = faith_khazad
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4869 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels_nogrod
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		effect = {
+			add_province_modifier = mining_amethyst_province_modifier
+		}
+		buildings = {
+			dwarven_depths_08
+			dwarven_quarry_08
+			amethyst_mines_08
+			dwarven_terrace_farm_06
+			dwarven_toolmaker_guild_07
+			dwarven_crafts_04
+			dwarven_ale_house_07
+			dwarven_armory_07
+			dwarven_roads_07
+			dwarven_fungal_farm_07
+			dwarven_vaults_07
+		}
+		duchy_capital_building = glory_specialization_02
+	}
+}
+4870 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+	10378.2.26 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+	}
+	10442.8.11 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+	12030.4.11 = {
+		culture = firebeards
+		religion = faith_broadbeams
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_01
+			dwarven_quarry_02
+			dwarven_terrace_farm_02
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_fungal_farm_02
+			dwarven_ale_house_02
+		}
+	}
+}
+4871 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_tunnels_nogrod
+			stale_air
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_crafts_02
+			dwarven_ale_house_02
+		}
+	}
+}
+4872 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_ale_house_02
+			dwarven_quarry_01
+		}
+	}
+}
+4873 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels_nogrod
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_terrace_farm_02
+			dwarven_roads_02
+		}
+	}
+}
+4874 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels_nogrod
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			dwarven_quarry_03
+			dwarven_ale_house_03
+			dwarven_roads_03
+		}
+	}
+}
+4875 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			stale_air
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_quarry_02
+			dwarven_toolmaker_guild_01
+		}
+	}
+}
+4876 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_fungal_farm_02
+			dwarven_ale_house_02
+		}
+	}
+}
+4877 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			strange_creatures
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			dwarven_crafts_03
+			dwarven_ale_house_03
+			dwarven_roads_03
+		}
+	}
+}
+4878 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_ale_house_02
+			dwarven_quarry_01
+		}
+	}
+}
+4879 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			dwarven_terrace_farm_03
+			dwarven_roads_03
+		}
+	}
+}
+4880 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	7033.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		special_building_slot = wonder_zelemabkan
+		special_building = wonder_zelemabkan
+		buildings = {
+			dwarven_depths_03
+			dwarven_quarry_03
+			dwarven_fungal_farm_02
+		}
+		duchy_capital_building = glory_specialization_01
+	}
+	4906.1.1 = {
+		special_building_slot = wonder_zelemabkan
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			dwarven_quarry_03
+			dwarven_ale_house_03
+			dwarven_roads_03
+		}
+	
+ special_building = wonder_zelemabkan
+}
+}
+4881 = {
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels
+		}
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_quarry_02
+			dwarven_toolmaker_guild_01
+		}
+	}
+}
+4882 = {
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_fungal_farm_02
+			dwarven_ale_house_02
+		}
+	}
+}
+4883 = {
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_crafts_02
+			dwarven_ale_house_02
+		}
+	}
+}
+4884 = {
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			flooded_tunnels
+		}
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			dwarven_ale_house_03
+			dwarven_quarry_02
+			dwarven_roads_03
+		}
+	}
+}
+4885 = {
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels
+		}
+	}
+	4906.1.1 = {
+		culture = broadbeams
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_terrace_farm_02
+			dwarven_roads_02
+		}
+	}
+}
+4886 = {
+	culture = firebeards
+	religion = faith_broadbeams
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			frozen_ground
+			bandits
+		}
+	}
+	12040.2.6 = {
+		culture = firebeards
+		religion = faith_broadbeams
+		holding = dwarven_holding
+	}
+	4906.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			dwarven_terrace_farm_03
+			dwarven_ale_house_02
+		}
+	}
+}
+4887 = {
+	culture = broadbeams
+	religion = faith_broadbeams
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4888 = {
+	culture = broadbeams
+	religion = faith_broadbeams
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4889 = {
+	culture = broadbeams
+	religion = faith_broadbeams
+	holding = dwarven_holding
+	5003.1.1 = {
+		special_building_slot = mountain_pass_01
+		special_building = mountain_pass_01
+	}
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			frozen_ground
+		}
+	}
+	12052.2.6 = {
+		culture = firebeards
+		religion = faith_broadbeams
+		holding = dwarven_holding
+	}
+	4906.1.1 = {
+		special_building_slot = mountain_pass_01
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_terrace_farm_02
+		}
+	}
+}
+4890 = {
+	culture = broadbeams
+	religion = faith_broadbeams
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4891 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	5650.1.1 = {
+		special_building_slot = wonder_ursel_zabad
+		special_building = wonder_ursel_zabad
+	}
+	11953.10.3 = {
+		religion = faith_broadbeams
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_ursel_zabad
+	}
+}
+4892 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	11953.10.3 = {
+		religion = faith_broadbeams
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4893 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	11953.10.3 = {
+		religion = faith_broadbeams
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4894 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	11953.10.3 = {
+		religion = faith_broadbeams
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4895 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			ghosts
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4896 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			strange_creatures
+			stale_air
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4897 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	11953.10.3 = {
+		religion = faith_broadbeams
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4898 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	11953.10.3 = {
+		religion = faith_broadbeams
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4899 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = castle_holding
+	10050.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			bandits
+		}
+	}
+	11808.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = castle_holding
+		buildings = {
+			castle_01
+			dwarven_outpost_02
+			dwarven_terrace_farm_02
+		}
+	}
+	11953.10.3 = {
+		religion = faith_broadbeams
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4900 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = castle_holding
+	10050.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+	11808.1.1 = {
+		culture = firebeards
+		religion = faith_khazad
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+4901 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4902 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4903 = {
+	culture = firebeards
+	religion = faith_firebeards
+	holding = dwarven_holding
+	1.1.3 = {
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_sunset_caverns
+	}
+}
+4904 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4905 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels
+		}
+	}
+	9067.12.7 = {
+		culture = firebeards
+		religion = faith_khazad
+		holding = dwarven_holding
+	}
+	10412.6.4 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4906 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			stale_air
+			ghosts
+		}
+	}
+	11833.1.1 = {
+		culture = longbeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_quarry_02
+			lead_mines_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4907 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			collapsed_ceiling
+		}
+	}
+	11833.1.1 = {
+		culture = longbeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			dwarven_quarry_02
+			dwarven_terrace_farm_02
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+4908 = {
+	culture = firebeards
+	religion = faith_khazad
+	holding = dwarven_holding
+	7033.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			stale_air
+			flooded_tunnels
+		}
+	}
+	11833.1.1 = {
+		culture = longbeards
+		religion = faith_khazad
+		holding = dwarven_holding
+		special_building_slot = wonder_thorins_hall
+		special_building = wonder_thorins_hall
+		buildings = {
+			dwarven_depths_03
+			dwarven_quarry_03
+			iron_mines_03
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_thorins_hall
+	}
+}

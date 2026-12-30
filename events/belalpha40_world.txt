@@ -1,0 +1,63 @@
+namespace = belalpha40
+belalpha40.1 = { type = character_event theme = elven title = belalpha40.1.t desc = { first_valid = { triggered_desc = { trigger = { this = scope:belalpha39_coalition_leader } desc = belalpha40.1.leader } desc = belalpha40.1.desc } }
+ trigger = { is_ai = no }
+ left_portrait = { character = root } right_portrait = { character = scope:belalpha40_enemy }
+ option = { name = belalpha40.1.a }
+}
+belalpha40.2 = { type = character_event theme = dread title = belalpha40.2.t desc = belalpha40.2.desc
+ trigger = { is_ai = no }
+ left_portrait = { character = root animation = anger } right_portrait = { character = scope:belalpha39_coalition_leader }
+ option = { name = belalpha40.2.a }
+}
+belalpha40.10 = { type = character_event window = fullscreen_event theme = dread title = belalpha40.10.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { game_start_date = 4972.1.1 NOT = { has_global_variable = belalpha40_thangorodrim_fallen } character:bel26_melkor = { is_alive = yes } } desc = belalpha40.10.morgoth }
+  desc = belalpha40.10.alone
+ } }
+ trigger = { is_ai = no }
+ override_background = { reference = wilderness_volcanic }
+ option = { name = belalpha40.10.a }
+}
+belalpha40.11 = { type = character_event window = fullscreen_event theme = court title = belalpha40.11.t desc = { first_valid = { triggered_desc = { trigger = { has_global_variable = bel115_coalition_felled_morgoth } desc = bel115_coalition_second_age_desc } desc = belalpha40.11.desc } }
+ trigger = { is_ai = no }
+ override_background = { reference = balrog_struggle_start }
+ option = { name = { trigger = { faith_is_evil = yes } text = belalpha40.11.evil } name = belalpha40.11.a custom_tooltip = belalpha40_global_hope_tt }
+}
+
+belalpha40.3 = { type = character_event theme = dread title = belalpha40.3.t desc = belalpha40.3.desc
+ trigger = { is_ai = no }
+ left_portrait = { character = root } right_portrait = { character = scope:belalpha40_enemy }
+ option = { name = belalpha40.3.a }
+}
+
+# Recheck the exact war and eligibility when the player sees or accepts the invitation.
+belalpha40.4 = {
+ type = character_event
+ theme = elven
+ title = belalpha40.4.t
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { this = character:lineoffingolfin2 has_title = title:k_gondolin bel123_116_gondolin_active = yes }
+    desc = bel132_secret_coalition_invitation
+   }
+   desc = belalpha40.4.desc
+  }
+ }
+ trigger = { bel115_can_accept_coalition_invitation = yes }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:belalpha39_coalition_leader }
+ option = {
+  name = belalpha40.4.a
+  ai_chance = { base = 50 }
+  trigger = { bel115_can_accept_coalition_invitation = yes }
+  scope:belalpha39_coalition_war = { add_attacker = root hidden_effect = { bel119_enforce_ulfang_war_side = yes } }
+ }
+ option = { name = belalpha40.4.b ai_chance = { base = 50 } }
+}
+
+belalpha40.12 = { type = character_event window = fullscreen_event theme = elven
+ title = bel115_second_age_title desc = bel115_second_age_desc
+ override_background = { reference = balrog_struggle_start }
+ option = { name = bel115_second_age_ack }
+}

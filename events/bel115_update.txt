@@ -1,0 +1,20 @@
+namespace = bel115_update
+bel115_update.1 = { type = character_event hidden = yes
+ trigger = { is_alive = yes scope:bel115_journey_camp ?= { holder = root } }
+ immediate = { bel116_register_camp = yes bel115_resume_camp = yes }
+}
+bel115_update.2 = { type = character_event hidden = yes
+ trigger = { is_alive = yes is_ruler = no scope:bel115_journey_camp ?= { NOT = { exists = holder } has_variable = bel116_inheritable_camp } }
+ immediate = {
+  create_title_and_vassal_change = { type = granted save_scope_as = bel115_camp_transfer add_claim_on_loss = no }
+  scope:bel115_journey_camp = { change_title_holder = { holder = root change = scope:bel115_camp_transfer } }
+  resolve_title_and_vassal_change = scope:bel115_camp_transfer
+  if = { limit = { scope:bel115_journey_camp.holder = root }
+   change_government = landless_adventurer_government
+   set_primary_title_to = scope:bel115_journey_camp
+   every_in_list = { list = bel116_camp_followers limit = { is_alive = yes is_ruler = no is_imprisoned = no this != root } root = { add_courtier = prev } }
+   bel116_register_camp = yes
+   bel115_resume_camp = yes
+  }
+ }
+}

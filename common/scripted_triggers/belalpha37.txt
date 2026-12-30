@@ -1,0 +1,6 @@
+belalpha37_thulin_available = { title:c_glittering_caves = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } title:d_glittering_caves = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } }
+belalpha37_thrar_available = { title:c_nar_agathol = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } title:d_markhu_khazad = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } }
+belalpha37_sindri_available = { title:c_falek_dim = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } title:d_nurunkizdin = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } }
+belalpha37_bavor_available = { title:c_kurdurasi = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } title:d_kurdurasi = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } }
+belalpha37_cuind_available = { title:c_ainglad = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } }
+belalpha37_tareg_available = { title:c_caras_torn = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } } }

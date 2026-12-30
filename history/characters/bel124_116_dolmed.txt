@@ -1,0 +1,25 @@
+# The grandson of Eldran the Elder and son of Gróin.
+bel124_eldran_ii = {
+ name = Eldran
+ father = belalpha17_8_son
+ dynasty = dynasty_eldran
+ culture = broadbeams
+ religion = faith_khazad
+ dna = eldran_I_dna
+ sexuality = heterosexual
+ disallow_random_traits = yes
+ trait = diligent
+ trait = temperate
+ trait = brave
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 13
+ stewardship = 16
+ intrigue = 8
+ learning = 10
+ prowess = 15
+ 5032.7.20 = {
+  birth = yes
+  effect = { add_character_flag = has_scripted_appearance }
+ }
+}

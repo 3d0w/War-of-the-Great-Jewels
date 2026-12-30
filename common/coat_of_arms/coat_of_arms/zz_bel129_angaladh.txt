@@ -1,0 +1,229 @@
+﻿bel129_elinel = {
+ pattern="pattern_solid.dds"
+ color1=green
+ color2=dark_green
+ color3=blue
+ color4=white
+ colored_emblem={
+  color1=white
+  texture="ce_cc_edain_border_31.dds"
+  instance={
+   depth=7.010000
+  }
+ }
+ colored_emblem={
+  color1=dark_green
+  color2=light_gold
+  texture="ce_empty.dds"
+  instance={
+   scale={ 0.975000 0.975000 }
+   depth=6.010000
+  }
+ }
+ colored_emblem={
+  color1=white
+  color2=blue
+  texture="ce_star_07.dds"
+  instance={
+   position={ 0.100000 0.500000 }
+   scale={ 0.100000 0.100000 }
+   rotation=270
+  }
+  instance={
+   position={ 0.500000 0.900000 }
+   scale={ 0.100000 0.100000 }
+   depth=1.010000
+   rotation=180
+  }
+  instance={
+   position={ 0.900000 0.500000 }
+   scale={ 0.100000 0.100000 }
+   depth=2.010000
+   rotation=90
+  }
+  instance={
+   position={ 0.500000 0.100000 }
+   scale={ 0.100000 0.100000 }
+   depth=3.010000
+  }
+ }
+ colored_emblem={
+  color1=white
+  texture="ce_empty.dds"
+  instance={
+   depth=5.010000
+  }
+ }
+ colored_emblem={
+  color1=green
+  color2=white
+  color3=yellow_light
+  texture="cc_b_lothcar_e.dds"
+  instance={
+   scale={ 0.800000 0.800000 }
+   depth=4.010000
+  }
+ }
+ colored_emblem={
+  color1=dark_green
+  color2=white
+  texture="ce_cc_edain_border_30.dds"
+  instance={
+   depth=8.010000
+  }
+ }
+}
+
+house_bel129_elinel = {
+ pattern="pattern_solid.dds"
+ color1=green
+ color2=dark_green
+ color3=blue
+ color4=white
+ colored_emblem={
+  color1=white
+  texture="ce_cc_edain_border_31.dds"
+  instance={
+   depth=7.010000
+  }
+ }
+ colored_emblem={
+  color1=dark_green
+  color2=light_gold
+  texture="ce_empty.dds"
+  instance={
+   scale={ 0.975000 0.975000 }
+   depth=6.010000
+  }
+ }
+ colored_emblem={
+  color1=white
+  color2=blue
+  texture="ce_star_07.dds"
+  instance={
+   position={ 0.100000 0.500000 }
+   scale={ 0.100000 0.100000 }
+   rotation=270
+  }
+  instance={
+   position={ 0.500000 0.900000 }
+   scale={ 0.100000 0.100000 }
+   depth=1.010000
+   rotation=180
+  }
+  instance={
+   position={ 0.900000 0.500000 }
+   scale={ 0.100000 0.100000 }
+   depth=2.010000
+   rotation=90
+  }
+  instance={
+   position={ 0.500000 0.100000 }
+   scale={ 0.100000 0.100000 }
+   depth=3.010000
+  }
+ }
+ colored_emblem={
+  color1=white
+  texture="ce_empty.dds"
+  instance={
+   depth=5.010000
+  }
+ }
+ colored_emblem={
+  color1=green
+  color2=white
+  color3=yellow_light
+  texture="cc_b_lothcar_e.dds"
+  instance={
+   scale={ 0.800000 0.800000 }
+   depth=4.010000
+  }
+ }
+ colored_emblem={
+  color1=dark_green
+  color2=white
+  texture="ce_cc_edain_border_30.dds"
+  instance={
+   depth=8.010000
+  }
+ }
+}
+
+
+
+
+
+bel129_tiriel = {
+ pattern = "pattern_solid.dds"
+ color1 = navy_blue
+ color2 = frost_blue
+ colored_emblem = { texture = "ce_edain_frame_two_color_wave.dds" color1 = frost_blue color2 = white }
+ colored_emblem = {
+  texture = "ce_elven_leaf2.dds" color1 = white
+  instance = { position = { 0.5 0.5 } scale = { 0.67 0.67 } }
+ }
+}
+
+house_bel129_tiriel = {
+ pattern = "pattern_solid.dds"
+ color1 = navy_blue
+ color2 = frost_blue
+ colored_emblem = { texture = "ce_edain_frame_two_color_wave.dds" color1 = frost_blue color2 = white }
+ colored_emblem = {
+  texture = "ce_elven_leaf2.dds" color1 = white
+  instance = { position = { 0.5 0.5 } scale = { 0.67 0.67 } }
+ }
+}
+
+bel129_calandor = {
+ pattern = "pattern_solid.dds"
+ color1 = maroon
+ color2 = light_gold
+ colored_emblem = {
+  texture = "ce_stag.dds" color1 = light_gold
+  instance = { position = { 0.5 0.53 } scale = { 0.70 0.70 } }
+ }
+ colored_emblem = {
+  texture = "ce_star_06.dds" color1 = light_gold
+  instance = { position = { 0.5 0.15 } scale = { 0.13 0.13 } }
+ }
+}
+
+house_bel129_calandor = {
+ pattern = "pattern_solid.dds"
+ color1 = maroon
+ color2 = light_gold
+ colored_emblem = {
+  texture = "ce_stag.dds" color1 = light_gold
+  instance = { position = { 0.5 0.53 } scale = { 0.70 0.70 } }
+ }
+ colored_emblem = {
+  texture = "ce_star_06.dds" color1 = light_gold
+  instance = { position = { 0.5 0.15 } scale = { 0.13 0.13 } }
+ }
+}
+
+bel129_faelwen = {
+ pattern = "pattern_solid.dds"
+ color1 = white
+ color2 = dark_green
+ colored_emblem = { texture = "ce_cc_edain_border_30.dds" color1 = dark_green color2 = green }
+ colored_emblem = {
+  texture = "ce_elven_flowerbud_03.dds" color1 = dark_green color2 = green color3 = light_gold
+  instance = { position = { 0.50 0.50 } scale = { 0.70 0.70 } }
+ }
+}
+
+house_bel129_faelwen = {
+ pattern = "pattern_solid.dds"
+ color1 = white
+ color2 = dark_green
+ colored_emblem = { texture = "ce_cc_edain_border_30.dds" color1 = dark_green color2 = green }
+ colored_emblem = {
+  texture = "ce_elven_flowerbud_03.dds" color1 = dark_green color2 = green color3 = light_gold
+  instance = { position = { 0.50 0.50 } scale = { 0.70 0.70 } }
+ }
+}
+
+

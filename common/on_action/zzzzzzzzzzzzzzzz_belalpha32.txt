@@ -1,0 +1,16 @@
+﻿on_game_start_after_lobby = { on_actions = { belalpha32_start } }
+belalpha32_start = {
+ trigger = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } }
+ effect = {
+  belalpha32_fingolfin_followers = yes
+  character:lineoffinwe5 = { trigger_event = { id = belalpha32.10 days = 1 } }
+  character:lineoffinwe3 = { belalpha32_roaming_crown = yes }
+ }
+}
+on_travel_plan_abort = { on_actions = { belalpha32_journey_recovery } }
+on_travel_plan_cancel = { on_actions = { belalpha32_journey_recovery } }
+on_travel_plan_complete = { on_actions = { belalpha32_journey_recovery } }
+belalpha32_journey_recovery = {
+ trigger = { this = character:lineoffinwe3 is_alive = yes is_imprisoned = no has_character_flag = belalpha22_story_started NOT = { has_character_flag = belalpha22_arrived } }
+ effect = { trigger_event = { id = belalpha32.20 days = 1 } }
+}

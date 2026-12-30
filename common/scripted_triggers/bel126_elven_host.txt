@@ -1,0 +1,46 @@
+﻿# Only the permanent Elven divisions. Paid MAA using these same types are excluded separately.
+bel126_elven_host_type = {
+ OR = {
+  is_maa_type = noldor_swordsmen
+  is_maa_type = noldor_cavalry
+  is_maa_type = hir_hathol
+  is_maa_type = marchwardens
+  is_maa_type = falathrim_haven_guard
+  is_maa_type = laiquendi_scouts
+  is_maa_type = ossiriand_rangers
+  is_maa_type = vanyar_pikemen
+  is_maa_type = vanyar_cavalry
+  is_maa_type = teleri_archers
+  is_maa_type = teleri_light_infantry
+  is_maa_type = avarin_archers
+  is_maa_type = avarin_heavy_infantry
+  is_maa_type = avarin_skirmishers
+  is_maa_type = avarin_pikemen
+  is_maa_type = cuind_wanderers
+  is_maa_type = cuind_skirmishers
+ }
+}
+bel126_elven_reserve_war = {
+ any_character_war = {
+  OR = {
+   using_cb = belalpha39_defy_angband
+   using_cb = bel117_raid_falas
+   using_cb = bel117_raid_doriath
+   using_cb = bel117_raid_ossiriand
+  }
+ }
+}
+bel126_known_elven_owner = {
+ OR = {
+  has_character_flag = bel126_issued_host
+  has_character_flag = bel1203_received_host
+  has_character_flag = bel124_116_host
+  has_character_flag = bel1497_starting_host
+  has_character_flag = belalpha28_tareg_host
+  has_character_flag = belalpha30_cuind_host
+  has_character_flag = belalpha38_host_tracked
+  has_variable = bel41_swords
+  has_variable_list = bel126_permanent_regiments
+ }
+ NOT = { has_character_flag = bel125_host_partition_done }
+}

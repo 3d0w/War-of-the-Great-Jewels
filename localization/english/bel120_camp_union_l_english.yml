@@ -1,0 +1,12 @@
+﻿l_english:
+ bel120_union_host: "The United Host of the Noldor"
+ bel120_union_t: "The United Host of the Noldor"
+ bel120_union_d: "Our companions have gathered under a single banner.\n\nMy previous host: [ROOT.Char.MakeScope.Var('bel120_union_before').GetValue|0]\nWarriors joining us: [ROOT.Char.MakeScope.Var('bel120_union_incoming').GetValue|0]\nCombined host: [ROOT.Char.MakeScope.Var('bel120_union_total').GetValue|0]"
+ bel120_union_a: "We shall march together."
+ bel120_raid_warning_a: "To arms!"
+ bel120_raid_falas_t: "The Shadow of Angband — Eglarest"
+ bel120_raid_falas_d: "Morgoth has returned to Angband. Our scouts report an Orc host advancing on Eglarest. The Enemy has declared war upon us. We must gather our warriors before the attack falls upon us."
+ bel120_raid_doriath_t: "The Shadow of Angband — Brethil"
+ bel120_raid_doriath_d: "Morgoth has returned to Angband. Our scouts report an Orc host advancing on Brethil. The Enemy has declared war upon us. We must gather our warriors before the attack falls upon us."
+ bel120_raid_ossiriand_t: "The Shadow of Angband — Rathlóriel"
+ bel120_raid_ossiriand_d: "Morgoth has returned to Angband. Our scouts report an Orc host advancing on Rathlóriel. The Enemy has declared war upon us. We must gather our warriors before the attack falls upon us."

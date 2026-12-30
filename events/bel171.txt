@@ -1,0 +1,70 @@
+﻿namespace = bel171
+bel171.1 = {
+ type = character_event theme = war title = bel171.1.t
+ desc = { first_valid = { triggered_desc = { trigger = { bel110_feanor_refused = yes } desc = bel111_formenos_attacker_desc } desc = bel171.1.d } }
+ left_portrait = root right_portrait = scope:bel111_formenos_guard
+ override_background = { reference = courtyard }
+ trigger = { this = character:bel26_melkor var:bel_return_stage ?= flag:to_formenos bel110_formenos_arrived = yes }
+ immediate = {
+  add_character_flag = bel_dark_arrived_formenos
+  set_variable = { name = bel_return_stage value = flag:challenge }
+  bel109_apply_morgoth_travel = yes
+  if = { limit = { bel110_feanor_refused = yes } character:lineoffinwe3 = { save_scope_as = bel111_formenos_guard } }
+  else = { character:lineoffinwe1 = { save_scope_as = bel111_formenos_guard } }
+ }
+ option = { name = bel171.1.a
+  set_variable = { name = bel_return_stage value = flag:challenge_accepted }
+  bel171_resolve_formenos = yes
+ }
+}
+bel171.2 = {
+ type = character_event theme = war title = bel171.2.t desc = bel171.2.d
+ left_portrait = root right_portrait = { character = character:lineoffinwe1 animation = dead }
+ override_background = { reference = courtyard }
+ trigger = { this = character:bel26_melkor var:bel_return_stage ?= flag:spoils }
+ option = { name = bel171.2.a set_variable = { name = bel_return_stage value = flag:homeward } trigger_event = bel171.3 }
+}
+
+bel171.3 = {
+ type = character_event
+ theme = war
+ title = bel171.3.t
+ desc = bel171.3.desc
+ left_portrait = root
+ override_background = { reference = bel_dark_ungoliant }
+ trigger = { this = character:bel26_melkor var:bel_return_stage ?= flag:homeward }
+ option = {
+  name = bel171.3.a
+  if = { limit = { is_landless_adventurer = yes exists = domicile } bel110_start_ice = yes }
+  else = {
+   set_variable = { name = bel_return_stage value = flag:to_ice }
+   bel_return_ice_arrival = yes
+  }
+ }
+}
+
+# Fëanor's player sees the purpose of the visit before the native single combat.
+bel171.4 = {
+ type = character_event
+ theme = war
+ title = bel111_formenos_warning_t
+ desc = bel111_formenos_warning_d
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:bel26_melkor animation = personality_bold }
+ override_background = { reference = courtyard }
+ trigger = {
+  this = character:lineoffinwe3
+  is_alive = yes
+  has_character_flag = bel111_formenos_warning_pending
+  NOT = { has_global_variable = bel_formenos_done }
+  NOT = { has_global_variable = bel_formenos_duel_running }
+ }
+ option = {
+  name = bel111_formenos_warning_a
+  hidden_effect = {
+   remove_character_flag = bel111_formenos_warning_pending
+   add_character_flag = bel111_formenos_warned
+   bel171_resolve_formenos = yes
+  }
+ }
+}

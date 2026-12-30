@@ -1,0 +1,14 @@
+﻿bel133_muster_reserve = {
+ picture = { reference = gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds }
+ desc = bel133_muster_reserve_desc
+ selection_tooltip = bel133_muster_reserve_tooltip
+ confirm_text = bel133_muster_reserve_confirm
+ is_shown = { bel133_can_muster = yes }
+ is_valid = { bel133_can_muster = yes }
+ effect = {
+  custom_tooltip = bel133_muster_reserve_effect
+  hidden_effect = { bel133_manual_muster = yes }
+ }
+ ai_check_interval = 0
+ ai_will_do = { base = 0 }
+}

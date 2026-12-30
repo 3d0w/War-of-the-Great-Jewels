@@ -1,0 +1,76 @@
+﻿bel10_apply = {
+	bel27_install_bornmir = yes
+	title:b_bel_0770 = {
+		set_capital_barony = yes
+	}
+	province:8617 = {
+		if = {
+			limit = {
+				has_holding = no
+			}
+			set_holding_type = elven_holding
+			add_building = elven_settlement_04
+			add_building = elven_port_04
+			add_building = elven_markets_04
+			add_building = elven_forges_04
+		}
+		if = {
+			limit = {
+				has_special_building_slot = no
+			}
+			add_special_building_slot = bel08_brithombar
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_building = bel08_brithombar
+				}
+			}
+			add_special_building = bel08_brithombar
+		}
+	}
+	character:lineofsauron = {
+		set_character_faith = faith:dark_worship
+	}
+	title:d_bel_angband = {
+		every_de_jure_county = {
+			set_county_faith = faith:dark_worship
+		}
+	}
+	title:d_bel_thangorodrim_annun = {
+		every_de_jure_county = {
+			set_county_faith = faith:dark_worship
+		}
+	}
+	title:d_bel_thangorodrim = {
+		every_de_jure_county = {
+			set_county_faith = faith:dark_worship
+		}
+	}
+	title:d_bel_thangorodrim_rhun = {
+		every_de_jure_county = {
+			set_county_faith = faith:dark_worship
+		}
+	}
+	title:d_bel_gate_angband = {
+		every_de_jure_county = {
+			set_county_faith = faith:dark_worship
+		}
+	}
+	province:4841 = {
+		if = {
+			limit = {
+				has_great_building = no
+			}
+			add_great_building = wonder_belegost_reborn
+		}
+	}
+	province:4869 = {
+		if = {
+			limit = {
+				has_great_building = no
+			}
+			add_great_building = wonder_nogrod_reborn
+		}
+	}
+}

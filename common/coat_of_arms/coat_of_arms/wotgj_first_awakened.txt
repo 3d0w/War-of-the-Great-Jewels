@@ -1,0 +1,104 @@
+﻿bel_awake_house_ermon = {
+    pattern = "pattern_solid.dds"
+    color1 = navy_blue
+    color2 = moria_blue
+    color3 = light_gold
+    colored_emblem = {
+        texture = "ce_edain_sun_01.dds"
+        color1 = light_gold
+        color2 = umbar_gold
+        instance = { position = { 0.500 0.456 } scale = { 0.402 0.402 } }
+    }
+    colored_emblem = {
+        texture = "ce_star_20.dds"
+        color1 = white
+        color2 = light_gold
+        instance = { position = { 0.432 0.690 } scale = { 0.092 0.092 } depth = 1.010 }
+        instance = { position = { 0.568 0.690 } scale = { 0.092 0.092 } depth = 2.010 }
+    }
+    colored_emblem = {
+        texture = "ce_edain_frame_two_color_wave.dds"
+        color1 = white
+        color2 = moria_blue
+        instance = { scale = { 0.940 0.940 } depth = 3.010 }
+    }
+}
+
+house_bel_awake_house_ermon = {
+    pattern = "pattern_solid.dds"
+    color1 = navy_blue
+    color2 = moria_blue
+    color3 = light_gold
+    colored_emblem = {
+        texture = "ce_edain_sun_01.dds"
+        color1 = light_gold
+        color2 = umbar_gold
+        instance = { position = { 0.500 0.456 } scale = { 0.402 0.402 } }
+    }
+    colored_emblem = {
+        texture = "ce_star_20.dds"
+        color1 = white
+        color2 = light_gold
+        instance = { position = { 0.432 0.690 } scale = { 0.092 0.092 } depth = 1.010 }
+        instance = { position = { 0.568 0.690 } scale = { 0.092 0.092 } depth = 2.010 }
+    }
+    colored_emblem = {
+        texture = "ce_edain_frame_two_color_wave.dds"
+        color1 = white
+        color2 = moria_blue
+        instance = { scale = { 0.940 0.940 } depth = 3.010 }
+    }
+}
+
+bel_awake_house_elmir = {
+    pattern = "pattern_solid.dds"
+    color1 = dark_burgundy
+    color2 = pitch_black
+    color3 = rhun_lightgold
+    colored_emblem = {
+        texture = "ce_eastern_sun.dds"
+        color1 = rhun_lightgold
+        color2 = pitch_black
+        instance = { position = { 0.500 0.456 } scale = { 0.402 0.402 } }
+    }
+    colored_emblem = {
+        texture = "ce_star_20.dds"
+        color1 = rhun_lightgold
+        color2 = rhun_lightgold
+        instance = { position = { 0.432 0.690 } scale = { 0.092 0.092 } depth = 1.010 }
+        instance = { position = { 0.568 0.690 } scale = { 0.092 0.092 } depth = 2.010 }
+    }
+    colored_emblem = {
+        texture = "ce_edain_frame_two_color_fire.dds"
+        color1 = rhun_lightgold
+        color2 = pitch_black
+        instance = { scale = { 0.940 0.940 } depth = 3.010 }
+    }
+}
+
+house_bel_awake_house_elmir = {
+    pattern = "pattern_solid.dds"
+    color1 = dark_burgundy
+    color2 = pitch_black
+    color3 = rhun_lightgold
+    colored_emblem = {
+        texture = "ce_eastern_sun.dds"
+        color1 = rhun_lightgold
+        color2 = pitch_black
+        instance = { position = { 0.500 0.456 } scale = { 0.402 0.402 } }
+    }
+    colored_emblem = {
+        texture = "ce_star_20.dds"
+        color1 = rhun_lightgold
+        color2 = rhun_lightgold
+        instance = { position = { 0.432 0.690 } scale = { 0.092 0.092 } depth = 1.010 }
+        instance = { position = { 0.568 0.690 } scale = { 0.092 0.092 } depth = 2.010 }
+    }
+    colored_emblem = {
+        texture = "ce_edain_frame_two_color_fire.dds"
+        color1 = rhun_lightgold
+        color2 = pitch_black
+        instance = { scale = { 0.940 0.940 } depth = 3.010 }
+    }
+}
+

@@ -1,0 +1,26 @@
+namespace = belalpha24
+belalpha24.1 = {
+ type = character_event theme = elven title = belalpha24.1.t desc = belalpha24.1.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_bold }
+ trigger = { this = character:lineoffinwe3 is_alive = yes NOT = { has_character_flag = belalpha24_ambush_notice } NOT = { has_character_flag = belalpha23_ambush_started } character:bel26_melkor = { has_character_flag = belalpha30_send_raiders } }
+ immediate = { add_character_flag = belalpha24_ambush_notice }
+ option = {
+ name = belalpha24.1.a ai_chance = { base = 100 }
+ hidden_effect = {
+  character:lineoffinwe3 = {
+   if = { limit = { NOT = { has_character_flag = belalpha27_assault_prepared } }
+    add_character_flag = belalpha27_assault_prepared
+    add_character_flag = belalpha23_ambush_started
+    add_character_flag = belalpha23_ambush_pending
+
+    trigger_event = { id = belalpha27.1 days = 1 }
+   }
+  }
+ }
+}
+}
+belalpha24.2 = {
+ type = character_event hidden = yes
+ trigger = { always = no }
+}

@@ -1,0 +1,103 @@
+﻿bel129_baran = {
+ name = "Baran"
+ culture = daen
+ religion = faith_daen_gaoth
+ dna = bel129_baran_dna
+ disallow_random_traits = yes
+ dynasty_house = house_bel_awake_house_daen
+ trait = diligent
+ trait = temperate
+ trait = generous
+ trait = education_stewardship_2
+ 5057.8.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5080.4.10 = { add_spouse = bel129_laina }
+ 5106.6.14 = { death = yes }
+}
+
+bel129_laina = {
+ name = "Laina"
+ culture = daen
+ religion = faith_daen_gaoth
+ dna = bel129_laina_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = patient
+ trait = calm
+ trait = compassionate
+ trait = education_learning_2
+ 5062.2.23 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5114.12.4 = { death = yes }
+}
+
+bel129_bregan = {
+ name = "Bregan"
+ culture = daen
+ religion = faith_daen_gaoth
+ dna = bel129_bregan_dna
+ disallow_random_traits = yes
+ dynasty_house = house_bel_awake_house_daen
+ father = bel129_baran
+ mother = bel129_laina
+ trait = brave
+ trait = just
+ trait = diligent
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 14
+ intrigue = 6
+ learning = 9
+ prowess = 11
+ 5088.4.18 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5108.4.6 = { add_spouse = bel129_maira }
+}
+
+bel129_maira = {
+ name = "Maira"
+ culture = daen
+ religion = faith_daen_gaoth
+ dna = bel129_maira_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = compassionate
+ trait = honest
+ trait = calm
+ trait = education_stewardship_2
+ diplomacy = 11
+ martial = 6
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 5
+ 5089.10.29 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel129_bregan }
+}
+
+bel129_rudan = {
+ name = "Rúdan"
+ culture = daen
+ religion = faith_daen_gaoth
+ dna = bel129_rudan_dna
+ disallow_random_traits = yes
+ dynasty_house = house_bel_awake_house_daen
+ father = bel129_bregan
+ mother = bel129_maira
+ trait = pensive
+ 5110.10.8 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel129_bregan }
+}
+
+bel129_saira = {
+ name = "Saïra"
+ culture = daen
+ religion = faith_daen_gaoth
+ dna = bel129_saira_dna
+ disallow_random_traits = yes
+ dynasty_house = house_bel_awake_house_daen
+ female = yes
+ father = bel129_bregan
+ mother = bel129_maira
+ trait = charming
+ 5113.4.22 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel129_bregan }
+}

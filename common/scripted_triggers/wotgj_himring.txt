@@ -1,0 +1,54 @@
+﻿# Only the AI house opposite the two younger brothers. Never replace a player decision.
+wotgj_himring_route = {
+ wotgj_va_brothers_pov = yes
+ is_alive = yes is_ai = yes is_imprisoned = no
+ OR = {
+  this = character:lineoffinwe3
+  AND = { this = character:lineoffeanor1 character:lineoffinwe3 ?= { is_alive = no } }
+ }
+}
+wotgj_himring_available = {
+ wotgj_fin_open_seat = { DUCHY = d_bel_himring COUNTY = c_himring BARONY = b_bel_0555 }
+}
+wotgj_himring_lord = {
+ is_alive = yes has_title = title:c_himring has_title = title:d_bel_himring
+ OR = {
+  this = character:lineoffinwe3
+  AND = { this = character:lineoffeanor1 character:lineoffinwe3 ?= { is_alive = no } }
+ }
+}
+wotgj_himring_cadet = {
+ is_alive = yes is_ai = yes is_imprisoned = no
+ NOR = { has_trait = sailed_west has_trait = doom_sundered }
+}
+# Eligible seats are recorded at dispatch. A dead, imprisoned or player prince cannot block the story.
+wotgj_himring_complete = {
+ highest_held_title_tier >= tier_kingdom
+ save_temporary_scope_as = wotgj_him_check
+ NOR = {
+  character:lineoffeanor2 ?= {
+   has_character_flag = wotgj_him_expected wotgj_himring_cadet = yes
+   NAND = { has_title = title:d_belalpha33_maglor_gap has_title = title:c_bel_0069 has_title = title:b_bel_0573 liege ?= scope:wotgj_him_check }
+  }
+  character:lineoffeanor3 ?= {
+   has_character_flag = wotgj_him_expected wotgj_himring_cadet = yes
+   NAND = { has_title = title:d_bel_aglon has_title = title:c_bel_0065 has_title = title:b_bel_0353 liege ?= scope:wotgj_him_check }
+  }
+  character:lineoffeanor4 ?= {
+   has_character_flag = wotgj_him_expected wotgj_himring_cadet = yes
+   NAND = { has_title = title:d_bel_helevorn has_title = title:c_bel_0085 has_title = title:b_bel_0578 liege ?= scope:wotgj_him_check }
+  }
+  character:lineoffeanor6 ?= {
+   has_character_flag = wotgj_him_expected wotgj_himring_cadet = yes
+   NAND = { has_title = title:d_bel_dor_dinen has_title = title:c_bel_0078 has_title = title:b_bel_0532 liege ?= scope:wotgj_him_check }
+  }
+  character:lineoffeanor8 ?= {
+   has_character_flag = wotgj_him_expected wotgj_himring_cadet = yes
+   NAND = { has_title = title:d_estolad has_title = title:c_bel_0123 has_title = title:b_bel_0707 liege ?= scope:wotgj_him_check }
+  }
+  character:lineoffeanor9 ?= {
+   has_character_flag = wotgj_him_expected wotgj_himring_cadet = yes
+   NAND = { has_title = title:d_bel_himlad has_title = title:c_bel_0110 has_title = title:b_bel_0708 liege ?= scope:wotgj_him_check }
+  }
+ }
+}

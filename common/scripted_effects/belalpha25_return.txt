@@ -1,0 +1,7 @@
+belalpha25_turn_back = {
+ every_character_war = { limit = { OR = { using_cb = belalpha22_recover_silmarils using_cb = bel1112_recover_silmarils_angband } primary_attacker = root } end_war = white_peace }
+ # The war callback removes Fury. No victory or Silmaril transfer is awarded.
+ belalpha22_end_fury = yes
+ add_character_flag = belalpha25_returning
+ trigger_event = { id = belalpha25.1 days = 1 }
+}

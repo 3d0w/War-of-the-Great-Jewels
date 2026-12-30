@@ -1,0 +1,44 @@
+﻿# Tharâth keeps the iron veins of Kheled-dûm.
+10504 = { # b_kd_01
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_roads_02 dwarven_pike_barracks_01 }
+ }
+}
+10505 = { # b_kd_02
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 iron_mines_01 }
+  effect = { add_province_modifier = mining_iron_province_modifier }
+ }
+}
+10506 = { # b_kd_03
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = military_specialization_01
+  buildings = { dwarven_depths_04 iron_mines_03 dwarven_forge_03 dwarven_roads_03 }
+  effect = { add_province_modifier = mining_iron_province_modifier }
+ }
+}
+10507 = { # b_kd_04
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_fungal_farm_02 }
+ }
+}
+10508 = { # b_kd_05
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_02 dwarven_roads_01 }
+ }
+}

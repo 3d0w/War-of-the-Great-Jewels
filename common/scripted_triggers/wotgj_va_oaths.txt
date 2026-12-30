@@ -1,0 +1,18 @@
+﻿# Son scope. Protect other rulers and any independent realm the son already has.
+wotgj_va_followed_fingolfin = {
+ is_alive = yes is_ruler = no is_imprisoned = no
+ NOR = { has_trait = sailed_west has_trait = doom_sundered }
+ OR = {
+  is_courtier_of = character:lineoffinwe5
+  AND = {
+   has_character_flag = bel137_left_with_fingolfin
+   var:belalpha18_exile_host ?= character:lineoffinwe5
+  }
+ }
+ title:$DUCHY$ = {
+  OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } holder ?= character:lineoffinwe5 }
+ }
+ title:$COUNTY$ = {
+  OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } holder ?= character:lineoffinwe5 }
+ }
+}

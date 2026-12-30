@@ -1,0 +1,38 @@
+﻿# Initial splendor for Fankil's dynasty, Lossorë. The historical dynasties
+# are already present before Fankil becomes a ruler. Match Sauron's tier
+# once, without granting spendable renown or changing personal prestige.
+on_game_start = { on_actions = { wpc_lossore_initial_splendor } }
+on_game_start_after_lobby = { on_actions = { wpc_lossore_initial_splendor } }
+# An older campaign may already have passed both startup hooks.
+yearly_global_pulse = { on_actions = { wpc_lossore_initial_splendor } }
+
+wpc_lossore_initial_splendor = {
+ trigger = {
+  NOT = { has_global_variable = wpc_lossore_splendor_applied }
+  OR = { bel_pre_exile_bookmark = yes game_start_date = 5118.3.20 }
+  exists = dynasty:bel128_lossore
+  dynasty:dynasty_sauron ?= { dynasty_prestige_level > 0 }
+ }
+ effect = {
+  dynasty:dynasty_sauron = { save_scope_as = wpc_sauron_line }
+  dynasty:bel128_lossore = {
+   if = {
+    limit = { dynasty_prestige_level < scope:wpc_sauron_line.dynasty_prestige_level }
+    # The number of missing levels is evaluated once, before the first gain.
+    while = {
+     count = {
+      value = scope:wpc_sauron_line.dynasty_prestige_level
+      subtract = dynasty_prestige_level
+      max = 10
+     }
+     limit = { dynasty_prestige_level < scope:wpc_sauron_line.dynasty_prestige_level }
+     add_dynasty_prestige_level = 1
+    }
+   }
+   if = {
+    limit = { dynasty_prestige_level >= scope:wpc_sauron_line.dynasty_prestige_level }
+    set_global_variable = wpc_lossore_splendor_applied
+   }
+  }
+ }
+}

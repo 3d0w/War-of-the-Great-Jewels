@@ -1,0 +1,69 @@
+﻿bel_oro_coa_setup = {
+ effect = {
+  province:10435 = {
+   if = {
+    limit = { has_great_building = no has_holding_type = dwarven_holding }
+    add_great_building = wonder_thulin_throne_t4
+    add_to_global_variable_list = { name = lotr_gp_poi_list target = this }
+   }
+  }
+  if = {
+   limit = { title:k_kibilzahar.holder ?= character:lineofthulin0e }
+  title:d_oro_01.holder ?= { if = { limit = { NOT = { this = title:k_thulins_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thulins_folk.holder } } }
+  title:c_oro_001.holder ?= { if = { limit = { NOT = { this = title:d_oro_01.holder } } bel118_sworn_to = { LIEGE = title:d_oro_01.holder } } }
+  title:c_oro_003.holder ?= { if = { limit = { NOT = { this = title:d_oro_01.holder } } bel118_sworn_to = { LIEGE = title:d_oro_01.holder } } }
+  title:d_kheled_dum.holder ?= { if = { limit = { NOT = { this = title:k_thulins_folk.holder } } bel118_sworn_to = { LIEGE = title:k_thulins_folk.holder } } }
+  title:c_kd_01.holder ?= { if = { limit = { NOT = { this = title:d_kheled_dum.holder } } bel118_sworn_to = { LIEGE = title:d_kheled_dum.holder } } }
+  title:c_kd_04.holder ?= { if = { limit = { NOT = { this = title:d_kheled_dum.holder } } bel118_sworn_to = { LIEGE = title:d_kheled_dum.holder } } }
+  title:d_oro_02.holder ?= { bel118_sworn_to = { LIEGE = title:k_thulins_folk.holder } }
+  title:c_oro_005.holder ?= { bel118_sworn_to = { LIEGE = title:d_oro_02.holder } }
+  title:c_oro_009.holder ?= { bel118_sworn_to = { LIEGE = title:d_oro_02.holder } }
+  title:d_oro_03.holder ?= { bel118_sworn_to = { LIEGE = title:k_thulins_folk.holder } }
+  title:c_oro_012.holder ?= { bel118_sworn_to = { LIEGE = title:d_oro_03.holder } }
+  title:c_oro_016.holder ?= { bel118_sworn_to = { LIEGE = title:d_oro_04.holder } }
+  title:c_oro_018.holder ?= { bel118_sworn_to = { LIEGE = title:d_oro_04.holder } }
+  title:c_oro_020.holder ?= { bel118_sworn_to = { LIEGE = title:d_oro_04.holder } }
+  title:d_oro_05.holder ?= { bel118_sworn_to = { LIEGE = title:k_thulins_folk.holder } }
+  title:c_oro_026.holder ?= { bel118_sworn_to = { LIEGE = title:d_oro_05.holder } }
+  }
+  title:k_thulins_folk.holder ?= { if = { limit = { primary_title.tier = tier_kingdom } set_primary_title_to = title:k_thulins_folk } }
+  if = {
+   limit = { exists = dynasty:dynasty_thulin }
+   title:k_kibilzahar = { set_coa = dynasty:dynasty_thulin.dynasty_founder.house }
+   title:d_oro_04 = { set_coa = dynasty:dynasty_thulin.dynasty_founder.house }
+  }
+ }
+}
+on_game_start = { on_actions = { bel_oro_coa_setup } }
+
+on_primary_title_change = { on_actions = { bel_thulin_royal_primary } }
+on_title_gain = { on_actions = { bel_thulin_royal_primary } }
+bel_thulin_royal_primary = {
+ trigger = {
+  primary_title.tier = tier_kingdom
+  has_title = title:k_thulins_folk
+  NOT = { primary_title = title:k_thulins_folk }
+ }
+ effect = { set_primary_title_to = title:k_thulins_folk }
+}
+
+# Tharâth holds the mining county as well. Keep the capital in the main hall.
+on_game_start_after_lobby = { on_actions = { kd130_seats } }
+kd130_seats = {
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  title:k_thulins_folk.holder ?= character:lineofthulin0e
+ }
+ effect = {
+  character:lineofthulin0c2 ?= {
+   if = {
+    limit = {
+     has_title = title:d_kheled_dum
+     has_title = title:c_kd_03
+     NOT = { capital_county = title:c_kd_03 }
+    }
+    set_realm_capital = title:c_kd_03
+   }
+  }
+ }
+}

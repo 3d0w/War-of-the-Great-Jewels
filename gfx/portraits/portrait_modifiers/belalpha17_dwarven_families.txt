@@ -1,0 +1,168 @@
+belalpha17_1_wife = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = female_clothes_secular_dde_hre_nobility_01_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_fp1_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_1_wife } } } }
+belalpha17_1_son = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = male_clothes_secular_dde_hre_nobility_02_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_15 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_04 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_1_son } } } }
+belalpha17_1_daughter_in_law = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = female_clothes_secular_dde_hre_nobility_01_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_fp1_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_1_daughter_in_law } } } }
+belalpha17_1_grandson = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = male_clothes_secular_dde_hre_nobility_02_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_04 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_1_grandson } } } }
+belalpha17_2_son = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = male_clothes_secular_dde_hre_nobility_01_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_04 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_2_son } } } }
+belalpha17_2_daughter_in_law = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = female_clothes_secular_dde_hre_nobility_02_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_fp1_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_2_daughter_in_law } } } }
+belalpha17_2_grandson = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = male_clothes_secular_dde_hre_nobility_01_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_15 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_04 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_2_grandson } } } }
+belalpha17_3_son = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = male_clothes_secular_dde_hre_nobility_02_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_04 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_3_son } } } }
+belalpha17_3_daughter_in_law = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = female_clothes_secular_dde_hre_nobility_01_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_15 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_fp1_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_3_daughter_in_law } } } }
+belalpha17_3_grandson = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = male_clothes_secular_dde_hre_nobility_02_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_04 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_3_grandson } } } }
+belalpha17_4_son = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = m_clothes_eastern_dwarf_imperial_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_15 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_4_son } } } }
+belalpha17_4_daughter_in_law = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = f_clothes_eastern_dwarf_imperial_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_4_daughter_in_law } } } }
+belalpha17_4_grandson = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = male_clothes_secular_north_high_winter_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_4_grandson } } } }
+belalpha17_5_son = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = m_clothes_eastern_dwarf_high_nob_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_5_son } } } }
+belalpha17_5_daughter_in_law = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = f_clothes_eastern_dwarf_high_nob_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_5_daughter_in_law } } } }
+belalpha17_5_grandson = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = male_clothes_secular_north_high_winter_02 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_15 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_5_grandson } } } }
+belalpha17_6_son = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = m_clothes_eastern_dwarf_high_nob_02 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_6_son } } } }
+belalpha17_6_daughter_in_law = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = f_clothes_eastern_dwarf_high_nob_02 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_15 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_6_daughter_in_law } } } }
+belalpha17_6_grandson = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = m_clothes_eastern_dwarf_imperial_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_6_grandson } } } }
+belalpha17_7_son = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = male_clothes_secular_north_high_winter_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_15 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_7_son } } } }
+belalpha17_7_daughter_in_law = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = female_clothes_northern_dress_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_7_daughter_in_law } } } }
+belalpha17_7_grandson = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = eastern_dwarf_high_clothes accessory = m_clothes_eastern_dwarf_high_nob_01 }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+ accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_7_grandson } } } }
+belalpha17_8_wife = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = female_clothes_secular_dde_hre_nobility_02_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_15 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_fp1_02 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_8_wife } } } }
+belalpha17_8_son = { usage = game selection_behavior = max priority = 20000 fixed = { dna_modifiers = {
+ accessory = { mode = add gene = clothes template = western_dwarf_high_clothes accessory = male_clothes_secular_dde_hre_nobility_01_high }
+ accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+ accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_04 }
+ accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:belalpha17_8_son } } } }

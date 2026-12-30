@@ -1,0 +1,40 @@
+bel125_nogrod_trade_end = {
+ character:lineoffeanor4 ?= { remove_character_modifier = bel125_nogrod_trade_caranthir }
+ global_var:bel125_nogrod_trade_dwarf ?= { remove_character_modifier = bel125_nogrod_trade_dwarf }
+ remove_global_variable = bel125_nogrod_trade_dwarf
+}
+bel125_nogrod_trade_restore = {
+ if = {
+  limit = { bel125_nogrod_trade_eligible = yes NOT = { bel125_nogrod_trade_active = yes } }
+  hidden_effect = { if = { limit = { has_global_variable = bel125_nogrod_trade_dwarf } bel125_nogrod_trade_end = yes } }
+  character:lineoffeanor4 = { add_character_modifier = { modifier = bel125_nogrod_trade_caranthir } }
+  title:k_nogrod.holder = {
+   set_global_variable = { name = bel125_nogrod_trade_dwarf value = this }
+   add_character_modifier = { modifier = bel125_nogrod_trade_dwarf }
+  }
+ }
+}
+bel125_belegost_trade_end = {
+ character:lineoffeanor4 ?= { remove_character_modifier = bel125_belegost_trade_caranthir }
+ global_var:bel125_belegost_trade_dwarf ?= { remove_character_modifier = bel125_belegost_trade_dwarf }
+ remove_global_variable = bel125_belegost_trade_dwarf
+}
+bel125_belegost_trade_restore = {
+ if = {
+  limit = { bel125_belegost_trade_eligible = yes NOT = { bel125_belegost_trade_active = yes } }
+  hidden_effect = { if = { limit = { has_global_variable = bel125_belegost_trade_dwarf } bel125_belegost_trade_end = yes } }
+  character:lineoffeanor4 = { add_character_modifier = { modifier = bel125_belegost_trade_caranthir } }
+  title:k_belegost.holder = {
+   set_global_variable = { name = bel125_belegost_trade_dwarf value = this }
+   add_character_modifier = { modifier = bel125_belegost_trade_dwarf }
+  }
+ }
+}
+bel125_start_caranthir_trade = {
+ bel125_nogrod_trade_restore = yes
+ bel125_belegost_trade_restore = yes
+}
+bel125_validate_caranthir_trade = {
+ if = { limit = { has_global_variable = bel125_nogrod_trade_dwarf NOT = { bel125_nogrod_trade_active = yes } } bel125_nogrod_trade_end = yes }
+ if = { limit = { has_global_variable = bel125_belegost_trade_dwarf NOT = { bel125_belegost_trade_active = yes } } bel125_belegost_trade_end = yes }
+}

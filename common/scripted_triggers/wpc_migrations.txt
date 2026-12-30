@@ -1,0 +1,36 @@
+﻿# Only the two pre-exile bookmarks. Old (pre-oath) CB outcomes cannot enter.
+wpc_pa_after_victory = {
+ wotgj_pa_bookmarks = yes
+ has_global_variable = wotgj_pa_home
+ has_global_variable = wpc_battle_concluded
+ OR = { has_global_variable = wpc_attacker_won has_global_variable = wpc_defender_won }
+ NOR = {
+  has_global_variable = wpc_invalidated
+  has_global_variable = wpc_inconclusive
+ }
+}
+
+wpc_pa_awaiting_departure = {
+ wpc_pa_after_victory = yes
+ NOT = { has_global_variable = wotgj_pa_disbanded }
+}
+
+wpc_pa_house_pending = {
+ OR = {
+  has_global_variable = wpc_pa_waiting_beor
+  has_global_variable = wpc_pa_waiting_haleth
+  has_global_variable = wpc_pa_waiting_hador
+  has_global_variable = wpc_pa_waiting_talathrim
+  has_global_variable = wpc_pa_waiting_ulfang
+  has_global_variable = wpc_pa_waiting_lorgan
+ }
+}
+
+wpc_pa_free_companion = {
+ is_alive = yes
+ is_ruler = no
+ is_hostage = no
+ is_imprisoned = no
+ is_travelling = no
+ NOR = { exists = current_travel_plan exists = involved_activity }
+}

@@ -1,0 +1,201 @@
+﻿belalpha33_hithlum = { type = special type_icon = "icon_wonder_aldburg.dds" 
+ construction_time = very_slow_construction_time cost_gold = 1200
+ can_construct_potential = { this = province:7999 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 5 stationed_heavy_cavalry_damage_mult = 0.15 stationed_light_cavalry_damage_mult = 0.15 supply_limit_mult = 0.3
+}
+ max_garrison = 1800 levy = 700
+ county_modifier = {
+ levy_size = 0.25 monthly_county_control_growth_factor = 0.1
+}
+ flag = travel_point_of_interest_martial
+
+ character_modifier = { monthly_prestige = 0.2 knight_effectiveness_mult = 0.1 }
+}
+belalpha33_dorthonion = { type = special type_icon = "icon_building_garrison_tower.dds" 
+ construction_time = slow_construction_time cost_gold = 1000
+ can_construct_potential = { this = province:8243 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 4 defender_holding_advantage = 15 stationed_archers_damage_mult = 0.2 stationed_archers_toughness_mult = 0.15
+}
+ max_garrison = 1400 levy = 400
+ county_modifier = {
+ supply_limit_mult = 0.3
+}
+ flag = travel_point_of_interest_martial
+}
+belalpha33_ladros = { type = special type_icon = "icon_building_garrison_tower.dds" 
+ construction_time = slow_construction_time cost_gold = 900
+ can_construct_potential = { this = province:8262 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 2 monthly_income = 1.5
+}
+ max_garrison = 700 levy = 250
+ county_modifier = {
+ development_growth_factor = 0.2 supply_limit_mult = 0.5 build_gold_cost = -0.1
+}
+ flag = travel_point_of_interest_diplomatic
+}
+belalpha33_himring = { type = special type_icon = "icon_structure_alamut_castle.dds"
+ construction_time = very_slow_construction_time cost_gold = 1500
+ can_construct_potential = { this = province:8457 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+  fort_level = 11
+  garrison_size = 0.4
+  stationed_maa_toughness_mult = 0.35
+  defender_holding_advantage = 20
+ }
+ max_garrison = 3000 levy = 900
+ county_modifier = {
+ levy_size = 0.1
+}
+ flag = travel_point_of_interest_martial
+}
+belalpha33_maglor_gap = { type = special type_icon = "icon_building_mountain_pass.dds" 
+ construction_time = slow_construction_time cost_gold = 1100
+ can_construct_potential = { this = province:4244 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 3 defender_holding_advantage = 20 stationed_light_cavalry_damage_mult = 0.25 stationed_light_cavalry_pursuit_mult = 0.2
+}
+ max_garrison = 1100 levy = 350
+ county_modifier = {
+ supply_limit_mult = 0.25
+}
+ flag = travel_point_of_interest_martial
+}
+belalpha33_dol_aras = { type = special type_icon = "icon_building_observatory.dds" 
+ construction_time = slow_construction_time cost_gold = 900
+ can_construct_potential = { this = province:4243 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 3 hostile_raid_time = 0.4
+}
+ max_garrison = 1000 levy = 200
+ county_modifier = {
+ monthly_county_control_growth_factor = 0.2
+}
+ flag = travel_point_of_interest_learning
+
+ character_modifier = { monthly_learning_lifestyle_xp_gain_mult = 0.1 diplomatic_range_mult = 0.1 }
+}
+belalpha33_arthorien = { type = special type_icon = "icon_building_blacksmiths.dds" 
+ construction_time = slow_construction_time cost_gold = 850
+ can_construct_potential = { this = province:4335 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 2 stationed_heavy_infantry_damage_mult = 0.2
+}
+ max_garrison = 700 levy = 200
+ county_modifier = {
+ build_gold_cost = -0.15 build_speed = -0.15
+}
+ flag = travel_point_of_interest_learning
+
+ character_modifier = { monthly_crafting_lifestyle_xp_gain_mult = 0.15 prowess = 1 }
+}
+belalpha33_estolad = { type = special type_icon = "icon_building_dormitory.dds" 
+ construction_time = slow_construction_time cost_gold = 800
+ can_construct_potential = { this = province:8590 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ monthly_income = 2
+}
+ max_garrison = 500 levy = 150
+ county_modifier = {
+ tax_mult = 0.15 development_growth_factor = 0.2 supply_limit_mult = 0.25
+}
+ flag = travel_point_of_interest_diplomatic
+
+ character_modifier = { monthly_prestige = 0.1 }
+}
+belalpha33_himlad = { type = special type_icon = "icon_building_barracks.dds" 
+ construction_time = slow_construction_time cost_gold = 1000
+ can_construct_potential = { this = province:8591 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 3 stationed_heavy_infantry_toughness_mult = 0.15 stationed_pikemen_damage_mult = 0.2
+}
+ max_garrison = 1200 levy = 650
+ county_modifier = {
+ levy_size = 0.2 monthly_county_control_growth_add = 0.15
+}
+ flag = travel_point_of_interest_martial
+
+ character_modifier = { men_at_arms_maintenance = -0.05 }
+}
+belalpha33_caranthir = { type = special type_icon = "icon_wonder_numenorean_tower.dds" 
+ construction_time = very_slow_construction_time cost_gold = 1200
+ can_construct_potential = { this = province:4247 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 5 defender_holding_advantage = 10
+}
+ max_garrison = 1600 levy = 400
+ county_modifier = {
+ tax_mult = 0.2 development_growth_factor = 0.1
+}
+ flag = travel_point_of_interest_diplomatic
+
+ character_modifier = { stewardship = 1 monthly_prestige = 0.15 }
+}
+belalpha33_tol_sirion = { type = special type_icon = "icon_wonder_isengard.dds" 
+ asset = { type = pdxmesh name = "tol_sirion_mesh" }
+ construction_time = very_slow_construction_time cost_gold = 1500
+ can_construct_potential = { this = province:8221 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+  fort_level = 10
+  defender_holding_advantage = 25
+  hostile_raid_time = 0.5
+  stationed_maa_toughness_mult = 0.25
+ }
+ max_garrison = 2400 levy = 500
+ county_modifier = {
+ supply_limit_mult = 0.4
+}
+ flag = travel_point_of_interest_martial
+
+ character_modifier = { controlled_province_advantage = 5 }
+}
+belalpha33_dor_lomin = { type = special type_icon = "icon_building_hall_of_heroes.dds" 
+ construction_time = slow_construction_time cost_gold = 1000
+ can_construct_potential = { this = province:8199 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+ fort_level = 3 stationed_heavy_infantry_damage_mult = 0.15
+}
+ max_garrison = 1300 levy = 700
+ county_modifier = {
+ levy_size = 0.2
+}
+ flag = travel_point_of_interest_martial
+
+ character_modifier = { knight_effectiveness_mult = 0.15 monthly_prestige = 0.3 }
+}
+belalpha33_vinyamar = { type = special type_icon = "icon_building_tradeport.dds" 
+ asset = {
+  type = pdxmesh
+  name = "vinyamar_mesh"
+ }
+ construction_time = very_slow_construction_time cost_gold = 1400
+ can_construct_potential = { this = province:8355 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+  fort_level = 5
+  monthly_income = 2.75
+  supply_limit_mult = 0.35
+ }
+ max_garrison = 1200 levy = 300
+ county_modifier = {
+  development_growth_factor = 0.3
+  tax_mult = 0.25
+ }
+ flag = travel_point_of_interest_diplomatic
+
+ character_modifier = { embarkation_cost_mult = -0.25 naval_movement_speed_mult = 0.1 diplomacy = 1 }
+}

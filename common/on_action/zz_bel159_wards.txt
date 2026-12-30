@@ -1,0 +1,16 @@
+﻿# A voluntary handover preserves the Wards. Ordinary succession never passes them on.
+on_death = { on_actions = { bel159_wards_death } }
+on_title_lost = { on_actions = { bel159_wards_loss } }
+on_title_destroyed = { on_actions = { bel159_wards_destruction } }
+bel159_wards_death = {
+ trigger = { bel160_ward_keeper = yes }
+ effect = { set_global_variable = { name = bel159_wards_lifted value = yes } }
+}
+bel159_wards_loss = {
+ trigger = { scope:title = title:k_pal_avari bel160_ward_keeper = yes }
+ effect = { set_global_variable = { name = bel159_wards_lifted value = yes } }
+}
+bel159_wards_destruction = {
+ trigger = { scope:landed_title = title:k_pal_avari bel160_ward_keeper = yes }
+ effect = { set_global_variable = { name = bel159_wards_lifted value = yes } }
+}

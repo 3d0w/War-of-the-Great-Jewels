@@ -1,0 +1,6 @@
+﻿bel167_fankil_survivor = {
+ default = bel167_fankil_dead
+ categories = { realms historicity }
+ bel167_fankil_dead = { flag = lotr_game_rule }
+ bel167_fankil_alive = { flag = lotr_game_rule }
+}

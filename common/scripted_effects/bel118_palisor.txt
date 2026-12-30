@@ -1,0 +1,255 @@
+﻿bel118_baradhrim_host = {
+ if = { limit = { has_variable = bel_palisor_camp exists = domicile }
+  spawn_army = { name = bel_palisor_cultural_host_name location = domicile.domicile_location uses_supply = no inheritable = yes
+   men_at_arms = { type = bel118_baradhrim_maa men = { value = 5000 multiply = bel33_human_host_factor round = yes } }
+  }
+ }
+}
+bel118_offer_baradhrim = {
+ global_var:bel_awake_lorgan ?= { trigger_event = { id = bel_palisor.10 days = 30 } }
+ global_var:bel_awake_bor ?= { trigger_event = { id = bel_palisor.10 days = 30 } }
+ global_var:bel_awake_ulfang ?= { trigger_event = { id = bel_palisor.10 days = 30 } }
+}
+bel118_sworn_to = {
+ if = { limit = { $LIEGE$ ?= { is_alive = yes is_landed = yes } NOT = { liege = $LIEGE$ } }
+  create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel118_fealty add_claim_on_loss = no }
+  change_liege = { liege = $LIEGE$ change = scope:bel118_fealty }
+  resolve_title_and_vassal_change = scope:bel118_fealty
+ }
+}
+bel118_finish_baradhrim = {
+ save_scope_as = bel118_new_vassal
+ if = { limit = { OR = { scope:bel_palisor_home = title:c_bel_0030 scope:bel_palisor_home = title:c_bel_0034 } }
+  bel118_sworn_to = { LIEGE = character:lineoffeanor1 }
+  if = { limit = { liege = character:lineoffeanor1 }
+   if = { limit = { scope:bel_palisor_home = title:c_bel_0030 } character:lineoffeanor1 = { trigger_event = bel120.30 } }
+   else = { character:lineoffeanor1 = { trigger_event = bel120.31 } }
+  }
+  if = { limit = { scope:bel_palisor_home = title:c_bel_0030 }
+   set_global_variable = bel118_ulfang_settled
+   set_global_variable = { name = bel_awake_ulfang value = this }
+   character:bel26_melkor = { trigger_event = bel118.6 }
+   if = { limit = { has_global_variable = bel118_ulfang_revealed } bel118_ulfang_allegiance = yes }
+   character:lineoffeanor1 ?= { bel119_start_ulfang_watch = yes }
+  }
+ }
+
+}
+bel118_ulfang_initialize = {
+ save_scope_as = bel118_ulfang
+ add_to_list = bel118_ulfang_family
+ every_courtier = { add_to_list = bel118_ulfang_family }
+ every_in_list = {
+  list = bel118_ulfang_family
+  add_character_flag = bel118_ulfang_oath
+  make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:dark_worship }
+  add_secret = { type = secret_bel118_ulfang }
+ }
+}
+bel118_ulfang_allegiance = {
+ if = { limit = { has_title = title:c_bel_0030 }
+  bel118_sworn_to = { LIEGE = character:bel26_melkor }
+  if = { limit = { faith != faith:dark_worship } set_character_faith = faith:dark_worship }
+  title:c_bel_0030 = { if = { limit = { faith != faith:dark_worship } set_county_faith = faith:dark_worship } }
+ }
+}
+bel119_unmask_ulfang = {
+  set_global_variable = bel118_ulfang_revealed
+  global_var:bel_awake_ulfang ?= {
+   save_scope_as = bel119_ulfang_head
+   set_character_faith = faith:dark_worship
+   every_courtier = { limit = { has_character_flag = bel118_ulfang_oath } set_character_faith = faith:dark_worship }
+   every_spouse = { limit = { is_alive = yes has_character_flag = bel118_ulfang_oath } set_character_faith = faith:dark_worship }
+   every_child = { limit = { is_alive = yes has_character_flag = bel118_ulfang_oath } set_character_faith = faith:dark_worship }
+  }
+  title:c_bel_0030.holder ?= {
+   if = { limit = { bel119_ulfang_head = yes }
+    save_scope_as = bel119_ulfang_head
+    bel118_ulfang_allegiance = yes
+   }
+  }
+}
+bel118_ulfang_reveal = {
+ if = { limit = { NOT = { has_global_variable = bel118_ulfang_revealed } }
+  bel119_unmask_ulfang = yes
+  if = { limit = { NOT = { exists = scope:bel118_betrayal_war } }
+   character:lineoffeanor1 ?= {
+    every_character_war = { limit = { bel118_ulfang_war = yes } save_scope_as = bel118_betrayal_war }
+   }
+  }
+  if = { limit = { exists = scope:bel118_betrayal_war }
+   scope:bel118_betrayal_war = { bel119_enforce_ulfang_war_side = yes }
+  }
+  else = {
+   character:lineoffeanor1 ?= { trigger_event = bel118.7 }
+   character:bel26_melkor ?= { trigger_event = bel118.7 }
+  }
+ }
+}
+bel119_enforce_ulfang_war_side = {
+ if = { limit = { bel118_ulfang_war = yes title:c_bel_0030.holder ?= { bel119_ulfang_head = yes } }
+  save_scope_as = bel118_betrayal_war
+  title:c_bel_0030.holder = { save_scope_as = bel119_ulfang_head }
+  if = { limit = { NOT = { has_global_variable = bel118_ulfang_revealed } } bel119_unmask_ulfang = yes }
+  if = { limit = { exists = scope:bel119_ulfang_head }
+   scope:bel119_ulfang_head = { bel118_ulfang_allegiance = yes }
+   if = {
+    limit = { is_attacker = character:bel26_melkor NOT = { is_attacker = scope:bel119_ulfang_head } }
+    if = { limit = { is_defender = scope:bel119_ulfang_head } remove_participant = scope:bel119_ulfang_head }
+    add_attacker = scope:bel119_ulfang_head
+   }
+   else_if = {
+    limit = { is_defender = character:bel26_melkor NOT = { is_defender = scope:bel119_ulfang_head } }
+    if = { limit = { is_attacker = scope:bel119_ulfang_head } remove_participant = scope:bel119_ulfang_head }
+    add_defender = scope:bel119_ulfang_head
+   }
+   if = { limit = {
+     NOT = { is_target_in_global_variable_list = { name = bel119_ulfang_announced_wars target = this } }
+     OR = {
+      AND = { is_attacker = character:bel26_melkor is_attacker = scope:bel119_ulfang_head }
+      AND = { is_defender = character:bel26_melkor is_defender = scope:bel119_ulfang_head }
+     }
+    }
+    add_to_global_variable_list = { name = bel119_ulfang_announced_wars target = this }
+    every_war_attacker = { trigger_event = bel118.7 }
+    every_war_defender = { trigger_event = bel118.7 }
+   }
+  }
+ }
+}
+bel119_start_ulfang_watch = {
+ if = { limit = { is_alive = yes NOT = { has_character_flag = bel119_ulfang_watch } }
+  add_character_flag = bel119_ulfang_watch
+  trigger_event = { id = bel119.30 days = 1 }
+ }
+}
+bel118_record_captain = {
+ if = { limit = { is_alive = yes NOT = { is_target_in_global_variable_list = { name = bel118_palisor_captains target = this } } }
+  add_to_global_variable_list = { name = bel118_palisor_captains target = this }
+ }
+}
+bel118_exile_elmir = {
+ if = { limit = { global_var:bel_awake_elmir ?= { is_alive = yes } character:bel26_melkor = { is_alive = yes } }
+  global_var:bel_awake_elmir = {
+   save_scope_as = bel118_exiled_elmir
+   hidden_effect = {
+    every_courtier_or_guest = { add_to_list = bel118_exiled_house }
+    every_spouse = { add_to_list = bel118_exiled_house }
+    every_child = { add_to_list = bel118_exiled_house }
+   }
+   create_title_and_vassal_change = { type = conquest save_scope_as = bel118_elmir_confiscation add_claim_on_loss = no }
+   every_held_title = { limit = { tier >= tier_county } change_title_holder = { holder = scope:bel_palisor_winner change = scope:bel118_elmir_confiscation take_baronies = yes } }
+   resolve_title_and_vassal_change = scope:bel118_elmir_confiscation
+   custom_tooltip = bel120_elmir_exile_tt
+   hidden_effect = { if = { limit = { is_ruler = no } character:bel26_melkor = { add_courtier = scope:bel118_exiled_elmir } } }
+  }
+  hidden_effect = { every_in_list = { list = bel118_exiled_house limit = { is_alive = yes is_ruler = no is_imprisoned = no } character:bel26_melkor = { add_courtier = prev } } }
+ }
+}
+bel118_palisor_world_result = {
+ if = { limit = { NOT = { has_global_variable = bel118_world_result } }
+  set_global_variable = bel118_world_result
+  add_elven_hope_global_effect = { VALUE = $VALUE$ HOPE_EFFECT = $TOOLTIP$ }
+  every_player = { trigger_event = $EVENT$ }
+ }
+}
+
+bel118_edain_patron = {
+ if = { limit = { var:bel_palisor_home = title:c_bel_0057 }
+  set_variable = { name = bel119_edain_lord value = character:lineoffinwe5 }
+ }
+ else = { set_variable = { name = bel119_edain_lord value = character:lineoffinarfin1 } }
+}
+bel119_prepare_edain_offer = {
+ if = { limit = { is_alive = yes is_landless_adventurer = yes has_variable = bel_palisor_camp NOT = { has_variable = bel119_edain_offer_started } }
+  set_variable = bel119_edain_offer_started
+  bel118_edain_patron = yes
+  trigger_event = { id = bel119.40 days = 2 }
+ }
+}
+bel118_start_edain_journey = {
+ bel118_edain_patron = yes
+ if = { limit = { bel119_edain_can_visit = yes }
+  set_variable = { name = bel119_edain_destination value = var:bel119_edain_lord.capital_province }
+  var:bel_palisor_camp = {
+   save_scope_as = bel115_journey_camp
+   set_variable = { name = bel115_route value = flag:bel118_edain }
+  }
+  bel115_prepare_migration_heir = yes
+  belalpha38_prepare_story_travel = yes
+  bel136_journey = { DEST = var:bel119_edain_destination ROUTE = edain }
+  # The shared journey check now owns retries. bel119.43 still handles older trips.
+ }
+ else = { trigger_event = { id = bel119.40 days = 30 } }
+}
+wpc_pa_edain_direct_offer = {
+ var:bel_palisor_camp ?= {
+  remove_variable = bel115_route
+  set_variable = bel115_migration_offer_pending
+ }
+ trigger_event = { id = bel_palisor.10 days = 1 }
+}
+bel119_edain_arrives = {
+ if = { limit = { wpc_pa_edain_patron_lost = yes } wpc_pa_edain_direct_offer = yes }
+ else_if = { limit = {
+   is_landless_adventurer = yes NOT = { has_variable = bel119_edain_at_court }
+   var:bel119_edain_lord ?= { is_alive = yes is_landed = yes }
+  }
+  save_scope_as = bel119_edain_guest
+  var:bel_palisor_camp ?= { remove_variable = bel115_route }
+  set_variable = bel119_edain_at_court
+  if = { limit = { is_ai = no } save_scope_as = bel119_edain_chooser }
+  else = { var:bel119_edain_lord = { save_scope_as = bel119_edain_chooser } }
+  scope:bel119_edain_chooser = {
+   set_variable = { name = bel119_edain_petitioner value = scope:bel119_edain_guest }
+   bel119_open_edain_audience = yes
+  }
+ }
+}
+bel119_open_edain_audience = {
+ if = { limit = { var:bel119_edain_petitioner.var:bel_palisor_home ?= { this = title:c_bel_0057 } }
+  trigger_event = bel118.22
+ }
+ else = { trigger_event = bel118.23 }
+}
+bel119_restore_edain_audience_scopes = {
+ var:bel119_edain_petitioner = {
+  save_scope_as = bel118_edain
+  var:bel119_edain_lord = { save_scope_as = bel118_patron }
+ }
+}
+bel118_grant_edain = {
+ save_scope_as = bel118_edain_grantee
+ every_courtier_or_guest = { add_to_list = bel118_edain_followers }
+ create_title_and_vassal_change = { type = granted save_scope_as = bel118_edain_grant add_claim_on_loss = no }
+ title:$COUNTY$ = {
+  title_province = { set_holding_type = tribal_holding }
+  change_title_holder = { holder = scope:bel118_edain_grantee change = scope:bel118_edain_grant take_baronies = yes }
+  set_county_culture = scope:bel118_edain_grantee.culture
+  set_county_faith = scope:bel118_edain_grantee.faith
+ }
+ if = { limit = { always = $TAKE_DUCHY$ }
+  title:$DUCHY$ = { change_title_holder = { holder = scope:bel118_edain_grantee change = scope:bel118_edain_grant } }
+ }
+ resolve_title_and_vassal_change = scope:bel118_edain_grant
+ if = { limit = { has_title = title:$COUNTY$ }
+  bel134_close_at_home = { COUNTY = title:$COUNTY$ }
+  bel_palisor_close_camp = yes
+  change_government = tribal_government
+  if = { limit = { always = $TAKE_DUCHY$ has_title = title:$DUCHY$ } set_primary_title_to = title:$DUCHY$ }
+  else = { set_primary_title_to = title:$COUNTY$ }
+  bel118_sworn_to = { LIEGE = scope:bel118_patron }
+  if = { limit = { liege = scope:bel118_patron }
+   vassal_contract_set_obligation_level = { type = religious_rights level = 1 }
+   vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+   set_variable = { name = bel118_edain_charter value = scope:bel118_patron }
+   primary_title = { set_variable = { name = bel118_edain_charter value = scope:bel118_patron } }
+  }
+  every_in_list = { list = bel118_edain_followers limit = { is_alive = yes is_ruler = no is_imprisoned = no } scope:bel118_edain_grantee = { add_courtier = prev } }
+  bel134_finish_settlement = { COUNTY = title:$COUNTY$ }
+  every_army = { limit = { is_army_in_combat = no } set_army_location = title:$COUNTY$.title_province }
+  remove_variable = bel119_edain_at_court
+  remove_variable = bel119_edain_destination
+  root = { remove_variable = bel119_edain_petitioner }
+ }
+}

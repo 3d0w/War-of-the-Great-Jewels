@@ -1,0 +1,13 @@
+namespace = bel1497_setup
+bel1497_setup.1 = {
+ type = character_event
+ hidden = yes
+ trigger = { game_start_date = 4972.1.1 }
+ immediate = {
+  bel07_cleanup_artifacts = yes
+  bel1497_setup_camps = yes
+  bel1497_setup_relations = yes
+  belalpha2_morgoth_head_of_faith = yes
+  bel31_rebuild_elf_homelands = yes
+ }
+}

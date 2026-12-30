@@ -1,0 +1,31 @@
+namespace = belalpha39
+belalpha39.21 = { type = character_event theme = orcs title = belalpha39.21.t desc = belalpha39.21.desc
+ left_portrait = { character = root animation = personality_bold } right_portrait = { character = character:lineoffinwe5 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha39_notice_21 } }
+ immediate = { add_character_flag = belalpha39_notice_21 }
+ option = { name = belalpha39.21.a }
+}
+belalpha39.22 = { type = character_event theme = orcs title = belalpha39.22.t desc = belalpha39.22.desc
+ left_portrait = { character = root animation = personality_bold } right_portrait = { character = character:lineoffinwe5 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha39_notice_22 } }
+ immediate = { add_character_flag = belalpha39_notice_22 }
+ option = { name = belalpha39.22.a }
+}
+belalpha39.23 = { type = character_event theme = orcs title = belalpha39.23.t desc = belalpha39.23.desc
+ left_portrait = { character = root animation = laugh } right_portrait = { character = character:lineoffinwe5 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha39_notice_23 } }
+ immediate = { add_character_flag = belalpha39_notice_23 }
+ option = { name = belalpha39.23.a }
+}
+belalpha39.24 = { type = character_event theme = orcs title = belalpha39.24.t desc = belalpha39.24.desc
+ left_portrait = { character = root animation = personality_bold } right_portrait = { character = character:lineoffinwe5 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha39_notice_24 } }
+ immediate = { add_character_flag = belalpha39_notice_24 }
+ option = { name = belalpha39.24.a }
+}
+belalpha39.25 = { type = character_event theme = orcs title = belalpha39.25.t desc = belalpha39.25.desc
+ left_portrait = { character = root animation = personality_bold } right_portrait = { character = character:lineoffinwe5 }
+ trigger = { this = character:bel26_melkor is_alive = yes is_ai = no NOT = { has_character_flag = belalpha39_notice_25 } }
+ immediate = { add_character_flag = belalpha39_notice_25 }
+ option = { name = belalpha39.25.a }
+}

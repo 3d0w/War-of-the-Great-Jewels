@@ -1,0 +1,7 @@
+namespace = belalpha19
+# Drain a timer already queued in an older save.
+belalpha19.1 = {
+ type = character_event
+ hidden = yes
+ trigger = { always = no }
+}

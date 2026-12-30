@@ -1,0 +1,51 @@
+﻿namespace = wotgj_himring
+
+# Journey on the surviving AI leader's own domicile.
+wotgj_himring.1 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes has_character_flag = wotgj_him_travelling }
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = wotgj_himring.1 days = 2 } }
+  else = {
+   remove_character_flag = wotgj_him_travelling
+   if = {
+    limit = { wotgj_himring_route = yes wotgj_himring_available = yes }
+    bel36_disembark = { DEST = province:8457 }
+    wotgj_himring_settle = yes
+   }
+   remove_character_flag = belalpha34_home_choice_pending
+   add_character_flag = belalpha34_arc_closed
+   character:lineoffinwe5 ?= { trigger_event = { id = belalpha34.1 days = 1 } }
+  }
+ }
+}
+
+wotgj_himring.2 = {
+ type = character_event hidden = yes
+ trigger = { wotgj_himring_lord = yes has_character_flag = wotgj_him_pending }
+ immediate = {
+  trigger_event = { id = wotgj_himring.3 days = 2 }
+  wotgj_himring_distribute = yes
+ }
+}
+
+wotgj_himring.3 = {
+ type = character_event hidden = yes
+ trigger = { wotgj_himring_lord = yes has_character_flag = wotgj_him_pending }
+ immediate = {
+  if = {
+   limit = { wotgj_himring_complete = no NOT = { has_character_flag = wotgj_him_retry } }
+   add_character_flag = { flag = wotgj_him_retry days = 9 }
+   trigger_event = { id = wotgj_himring.2 days = 1 }
+  }
+  else = {
+   remove_character_flag = wotgj_him_pending
+   if = {
+    limit = { wotgj_himring_complete = yes }
+    add_character_flag = wotgj_him_confirmed
+    if = { limit = { has_character_flag = wotgj_fin_distribution } add_character_flag = wotgj_fin_duchies_given }
+   }
+   if = { limit = { has_character_flag = wotgj_fin_distribution } wotgj_fin_finish = yes }
+  }
+ }
+}

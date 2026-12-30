@@ -1,0 +1,141 @@
+﻿bel171_watch_ice = {
+ trigger = { this = character:bel26_melkor is_alive = yes has_character_flag = bel171_march var:bel_return_stage ?= flag:to_ice }
+ effect = {
+  
+  bel_return_ice_arrival = yes
+ }
+}
+bel171_watch_angband = {
+ trigger = { this = character:bel26_melkor is_alive = yes has_character_flag = bel171_march var:bel_return_stage ?= flag:to_angband }
+ effect = {
+  bel109_angband_march = yes
+ }
+}
+
+# Old saves may already have the original daily callback queued.
+bel171_watch_formenos = {
+ trigger = { this = character:bel26_melkor is_alive = yes var:bel_return_stage ?= flag:to_formenos NOT = { has_character_flag = bel172_formenos_driver } }
+ effect = { bel172_depart_formenos = yes }
+}
+monthly_playable_pulse = { on_actions = { bel172_resume_formenos } }
+bel172_resume_formenos = {
+ trigger = {
+  this = character:bel26_melkor is_alive = yes has_global_variable = bel_dark_trees_fallen
+  OR = { is_ai = no bel110_feanor_refused = yes }
+  NOR = { has_global_variable = bel_formenos_done has_global_variable = bel_formenos_duel_running has_character_flag = bel172_formenos_driver }
+  OR = { NOT = { has_variable = bel_return_stage } var:bel_return_stage ?= flag:to_formenos }
+ }
+ effect = {
+  if = { limit = { has_character_flag = bel171_march }
+   set_variable = { name = bel_return_stage value = flag:to_formenos }
+   bel172_depart_formenos = yes
+  }
+  else = { bel171_begin_route = yes }
+ }
+}
+bel172_check_formenos = {
+ trigger = { this = character:bel26_melkor is_alive = yes var:bel_return_stage ?= flag:to_formenos }
+ effect = {
+  if = { limit = { exists = current_travel_plan }
+   if = { limit = { current_travel_plan.travel_plan_owner ?= this NOT = { current_travel_plan.final_destination_province ?= province:10397 } }
+    current_travel_plan = { abort_travel_plan = yes }
+   }
+   trigger_event = { on_action = bel172_check_formenos days = 1 }
+  }
+  else_if = {
+   limit = { OR = { is_travelling = yes has_character_flag = bel136_move_grace } }
+   trigger_event = { on_action = bel172_check_formenos days = 1 }
+  }
+  else_if = { limit = { domicile.domicile_location ?= province:10397 }
+   bel_return_land_at = { DEST = province:10397 }
+   remove_variable = bel110_formenos_idle
+   bel136_check_formenos_arrival = yes
+  }
+  else_if = {
+   limit = { is_landless_adventurer = no }
+   # Without the adventurer mechanic, the camp cannot move; wait before placing the character at Formenos.
+   if = { limit = { NOT = { has_variable = bel110_formenos_idle } } set_variable = { name = bel110_formenos_idle value = 0 } }
+   change_variable = { name = bel110_formenos_idle add = 1 }
+   if = { limit = { var:bel110_formenos_idle >= 14 } set_location = province:10397 remove_variable = bel110_formenos_idle bel136_check_formenos_arrival = yes }
+   else = { trigger_event = { on_action = bel172_check_formenos days = 1 } }
+  }
+  else_if = { limit = { NOT = { exists = domicile } }
+   trigger_event = { on_action = bel172_check_formenos days = 1 }
+  }
+  else_if = {
+   limit = { has_global_variable = bel24_wait_for_duel }
+   # Try the actual camp route first. Only if the engine repeatedly rejects it, use a delayed waypoint fallback.
+   if = { limit = { NOT = { has_variable = bel110_formenos_idle } } set_variable = { name = bel110_formenos_idle value = 0 } }
+   change_variable = { name = bel110_formenos_idle add = 3 }
+   if = { limit = { var:bel110_formenos_idle >= 21 } bel_return_land_at = { DEST = province:10397 } remove_variable = bel110_formenos_idle bel136_check_formenos_arrival = yes }
+   else = {
+    if = { limit = { var:bel110_formenos_idle = 9 } bel_return_land_at = { DEST = province:3901 } }
+    bel172_depart_formenos = yes
+   }
+  }
+  else_if = { limit = { NOT = { has_character_flag = bel172_retried } }
+   add_character_flag = bel172_retried
+   bel172_depart_formenos = yes
+  }
+  else_if = { limit = { NOT = { domicile.domicile_location = province:3901 } }
+   # The road through Valinor if the engine repeatedly rejects the itinerary.
+   bel_return_land_at = { DEST = province:3901 }
+   bel172_depart_formenos = yes
+  }
+  else = {
+   bel_return_land_at = { DEST = province:10397 }
+   bel136_check_formenos_arrival = yes
+  }
+ }
+}
+
+monthly_playable_pulse = { on_actions = { bel173_resume_angband } }
+bel173_resume_angband = {
+ trigger = { this = character:bel26_melkor is_alive = yes is_landless_adventurer = yes var:bel_return_stage ?= flag:to_angband NOT = { has_character_flag = bel173_route_active } }
+ effect = { bel109_angband_march = yes }
+}
+bel173_angband_tick = {
+ trigger = { this = character:bel26_melkor is_alive = yes var:bel_return_stage ?= flag:to_angband }
+ effect = { bel116_escort_morgoth = yes }
+}
+
+# The second leg (Formenos -> Helcaraxe) uses the same camp travel for a human or AI.
+bel110_ice_tick = {
+ trigger = { this = character:bel26_melkor is_alive = yes var:bel_return_stage ?= flag:to_ice has_character_flag = bel110_ice_active }
+ effect = {
+  bel109_apply_morgoth_travel = yes
+  if = { limit = { exists = current_travel_plan }
+   if = { limit = { current_travel_plan.travel_plan_owner ?= this NOT = { current_travel_plan.final_destination_province ?= province:1086 } } current_travel_plan = { abort_travel_plan = yes } }
+  }
+  else_if = { limit = { is_travelling = no domicile.domicile_location ?= province:1086 }
+   bel133_camp_arrival = yes
+   if = {
+    limit = { bel136_at_destination = { DEST = province:1086 } }
+    bel_return_ice_arrival = yes
+   }
+  }
+  else_if = { limit = { exists = domicile is_travelling = no NOT = { has_character_flag = bel136_move_grace } }
+   if = { limit = { NOT = { has_variable = bel110_ice_idle } } set_variable = { name = bel110_ice_idle value = 0 } }
+   change_variable = { name = bel110_ice_idle add = 1 }
+   if = { limit = { var:bel110_ice_idle >= 21 } bel_return_land_at = { DEST = province:1086 } }
+   else = { bel110_try_ice = yes }
+  }
+  if = { limit = { var:bel_return_stage ?= flag:to_ice } trigger_event = { on_action = bel110_ice_tick days = 1 } }
+ }
+}
+
+# Deadline on the short AI escape, never on a player's actual trip.
+bel115_morgoth_ice_deadline = {
+ trigger = {
+  this = character:bel26_melkor is_alive = yes is_ai = yes
+  has_global_variable = bel_formenos_feanor_fell
+  var:bel_return_stage ?= flag:to_ice
+  NOT = { has_global_variable = bel115_morgoth_reached_ice }
+ }
+ effect = { bel115_force_morgoth_ice = yes }
+}
+bel116_escort_deadline = {
+ trigger = { this = character:bel26_melkor is_alive = yes NOT = { has_character_flag = bel116_escorted_angband }
+  OR = { var:bel_return_stage ?= flag:hunger var:bel_return_stage ?= flag:balrogs var:bel_return_stage ?= flag:depart_angband var:bel_return_stage ?= flag:to_angband } }
+ effect = { bel116_escort_morgoth = yes }
+}

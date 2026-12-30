@@ -1,0 +1,5 @@
+﻿# The dark coalition recruits exiles. The Avari pay the full price for loyalists.
+wpc_dwarf_rally_prestige_cost = {
+ value = 500
+ if = { limit = { wpc_is_dark_leader = yes } subtract = 250 }
+}

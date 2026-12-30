@@ -1,0 +1,92 @@
+﻿wpc_temple_host_guard_decision = {
+ title = wpc_temple_host_guard_decision
+ desc = wpc_temple_host_guard_decision_desc
+ selection_tooltip = wpc_temple_host_guard_tt
+ confirm_text = wpc_temple_host_guard_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_wulf_gather_oathsworn_warriors.dds" }
+ decision_group_type = realms_in_exile_major
+ sort_order = 91
+ is_shown = { wpc_temple_host_guard_open = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_temple_host_site_tt wpc_temple_host_recipient = yes }
+ }
+ cost = { gold = 300 piety = 500 }
+ ai_goal = yes
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_temple_host_guard_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_temple_host_guard_open = yes
+     is_adult = yes is_imprisoned = no
+     wpc_temple_host_recipient = yes
+    }
+    set_global_variable = wpc_temple_host_guard_raised
+    spawn_army = {
+     name = wpc_temple_host_guard_army
+     location = province:10846
+     origin = province:10846
+     uses_supply = no
+     inheritable = yes
+     men_at_arms = { type = armored_footmen men = 500 }
+     men_at_arms = { type = pikemen_unit men = 250 }
+    }
+    wpc_record_move = { KIND = guard POINTS = 12 }
+   }
+   else = { add_gold = 300 add_piety = 500 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active wpc_is_duke = yes wpc_temple_host_guard_open = yes wpc_temple_intact = yes }
+ ai_will_do = { base = 100 modifier = { factor = 0 OR = { gold < 300 piety < 500 } } }
+}
+
+wpc_temple_host_servants_decision = {
+ title = wpc_temple_host_servants_decision
+ desc = wpc_temple_host_servants_decision_desc
+ selection_tooltip = wpc_temple_host_servants_tt
+ confirm_text = wpc_temple_host_servants_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_orcs_01.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 90
+ is_shown = { wpc_temple_host_servants_open = yes }
+ is_valid = {
+  wpc_fankil_available = yes
+  custom_tooltip = { text = wpc_temple_host_site_tt wpc_temple_host_recipient = yes }
+ }
+ cost = { gold = 250 prestige = 200 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_temple_host_servants_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_temple_host_servants_open = yes
+     wpc_fankil_available = yes
+     wpc_temple_host_recipient = yes
+    }
+    set_global_variable = wpc_temple_host_servants_sent
+    # The recipient owns the contingent. Credit the donor below.
+    title:d_bel_hildorien.holder = {
+     spawn_army = {
+      name = wpc_temple_host_servants_army
+      location = province:10846
+      origin = province:10846
+      uses_supply = no
+      inheritable = yes
+      men_at_arms = { type = belalpha16_orc_warriors men = 500 }
+     }
+     add_character_modifier = { modifier = wpc_temple_host_iron years = 15 }
+    }
+    wpc_record_move = { KIND = servants POINTS = 10 }
+   }
+   else = { add_gold = 250 add_prestige = 200 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active wpc_is_dark_leader = yes wpc_temple_host_servants_open = yes wpc_temple_intact = yes }
+ ai_will_do = { base = 100 modifier = { factor = 0 OR = { gold < 250 prestige < 200 } } }
+}

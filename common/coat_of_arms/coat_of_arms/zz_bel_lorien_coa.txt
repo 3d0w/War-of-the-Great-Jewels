@@ -1,0 +1,69 @@
+﻿# Blason d'Irmo (dynastie Lorien) : valide
+dynasty_bel_lorien = {
+	pattern="pattern_horizontal_split_01.dds"
+	color1=rgb { 34 20 60 }
+	color2=rgb { 80 40 120 }
+	color3=white
+	colored_emblem={
+		color1=rgb { 205 205 225 }
+		color2=rgb { 205 205 225 }
+		texture="ce_cc_edain_border_22.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 205 205 225 }
+		color2=rgb { 170 60 150 }
+		texture="ce_lotus_flower.dds"
+		instance={
+			position={ 0.500000 0.580000 }
+			scale={ 0.600000 0.600000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 205 205 225 }
+		color2=rgb { 205 205 225 }
+		texture="ce_cc_edain_stars_05.dds"
+		instance={
+			position={ 0.500000 0.200000 }
+			scale={ 0.300000 0.300000 }
+			depth=3.010000
+		}
+	}
+}
+house_bel_lorien = {
+	pattern="pattern_horizontal_split_01.dds"
+	color1=rgb { 34 20 60 }
+	color2=rgb { 80 40 120 }
+	color3=white
+	colored_emblem={
+		color1=rgb { 205 205 225 }
+		color2=rgb { 205 205 225 }
+		texture="ce_cc_edain_border_22.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 205 205 225 }
+		color2=rgb { 170 60 150 }
+		texture="ce_lotus_flower.dds"
+		instance={
+			position={ 0.500000 0.580000 }
+			scale={ 0.600000 0.600000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 205 205 225 }
+		color2=rgb { 205 205 225 }
+		texture="ce_cc_edain_stars_05.dds"
+		instance={
+			position={ 0.500000 0.200000 }
+			scale={ 0.300000 0.300000 }
+			depth=3.010000
+		}
+	}
+}

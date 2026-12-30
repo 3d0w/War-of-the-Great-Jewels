@@ -1,0 +1,12 @@
+﻿on_game_start_after_lobby = { on_actions = { bel130_initial_wilderness bel130_angband_succession } }
+
+yearly_global_pulse = { on_actions = { bel130_initial_wilderness } }
+
+bel130_initial_wilderness = {
+ trigger = { bel130_early_bookmark = yes }
+ effect = { bel131_restore_wilderness = yes }
+}
+bel130_angband_succession = {
+ trigger = { OR = { game_start_date = 4972.1.1 game_start_date = 5118.3.20 } }
+ effect = { character:bel26_melkor ?= { bel119_designate_sauron = yes } }
+}

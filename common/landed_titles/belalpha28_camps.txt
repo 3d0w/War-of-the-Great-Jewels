@@ -1,0 +1,12 @@
+d_laamp_belalpha28_thrar = {
+ color = { 92 68 118 } capital = c_gundabad
+ definite_form = yes landless = yes require_landless = yes
+ ruler_uses_title_name = no no_automatic_claims = yes destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_belalpha28_tareg = {
+ color = { 70 132 75 } capital = c_pal_007
+ definite_form = yes landless = yes require_landless = yes
+ ruler_uses_title_name = no no_automatic_claims = yes destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}

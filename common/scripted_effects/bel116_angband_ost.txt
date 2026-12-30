@@ -1,0 +1,23 @@
+﻿# 280,000 regulars; the five Balrogs and Gothmog are unchanged.
+bel116_raise_angband_ost = {
+  if = {
+   limit = { NOT = { has_character_flag = bel116_angband_ost_initialized } }
+   spawn_army = {
+    location = province:8077
+    name = bel12_angband_host
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = belalpha16_orc_rabble men = { value = 74800 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_warriors men = { value = 74600 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_archers men = { value = 56000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_pikemen men = { value = 37400 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_trackers men = { value = 18600 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_wargrider_scouts men = { value = 16800 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_angband_trolls men = { value = 1800 multiply = bel33_evil_host_factor round = yes } }
+
+    men_at_arms = { type = bel1497_balrog men = bel34_balrogs }
+    men_at_arms = { type = belalpha10_gothmog stacks = 1 }
+   }
+   add_character_flag = bel116_angband_ost_initialized
+  }
+ }

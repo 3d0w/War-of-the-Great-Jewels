@@ -1,0 +1,1268 @@
+﻿h_noldor = {
+	5593.1.1 = {
+		holder = lineoforodreth4
+	}
+	7293.1.1 = {
+		holder = 0
+	}
+}
+e_lindon = {
+	5592.1.1 = {
+		holder = lineoforodreth4
+	}
+	9033.7.12 = {
+		holder = lineofcirdan
+	}
+}
+d_mithlond = {
+	5593.7.12 = {
+		holder = lineofcirdan
+		liege = e_lindon
+	}
+}
+c_mithrhulond = {
+	5592.1.1 = {
+		change_development_level = 20
+	}
+	5593.7.12 = {
+		holder = lineofcirdan
+		liege = e_lindon
+	}
+	9033.1.1 = {
+		change_development_level = 10
+	}
+	11000.1.1 = {
+		change_development_level = 8
+	}
+}
+c_lond_in_telerrim = {
+	5592.1.1 = {
+		change_development_level = 10
+	}
+	5593.7.12 = {
+		holder = lineofcirdan
+	}
+	9033.1.1 = {
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 4
+	}
+	12154.8.28 = {
+		holder = lineofmenelrana4
+		liege = e_lindon
+	}
+}
+c_mithannunlond = {
+	5592.1.1 = {
+		change_development_level = 20
+	}
+	5593.7.12 = {
+		holder = lineoforodreth4
+	}
+	5593.7.12 = {
+		holder = lineofcirdan
+		liege = e_lindon
+	}
+	9033.1.1 = {
+		change_development_level = 10
+	}
+	11000.1.1 = {
+		change_development_level = 6
+	}
+}
+c_dor_thalos = {
+	5592.1.1 = {
+		change_development_level = 10
+	}
+	5593.7.12 = {
+		holder = lineoforodreth4
+	}
+	8912.1.1 = {
+		holder = lineoferien
+		liege = e_lindon
+	}
+	9033.1.1 = {
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 4
+	}
+}
+c_dinfalas = {
+	5592.1.1 = {
+		change_development_level = 10
+	}
+	5593.7.12 = {
+		holder = lineoforodreth4
+	}
+	9033.7.12 = {
+		holder = lineofmallien
+		liege = e_lindon
+	}
+	9033.1.1 = {
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12056.4.13 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_imladorn = {
+	5592.1.1 = {
+		change_development_level = 6
+	}
+	5593.7.12 = {
+		holder = lineoforodreth4
+	}
+	9033.7.12 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_ronalindon = {
+	5592.1.1 = {
+		change_development_level = 10
+	}
+	5593.7.12 = {
+		holder = lineofmallien
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12061.1.30 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+d_emyn_beraid = {
+	8913.1.1 = {
+		holder = lineofbornmir3
+		liege = e_lindon
+	}
+	9029.2.30 = {
+		holder = lineofbornmir5
+	}
+	12069.12.25 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+	}
+}
+c_elostirion = {
+	5592.1.1 = {
+		change_development_level = 8
+	}
+	8913.1.1 = {
+		holder = lineofbornmir3
+	}
+	9029.2.30 = {
+		holder = lineofbornmir5
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12069.12.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_forostirion = {
+	5592.1.1 = {
+		change_development_level = 6
+	}
+	8913.1.1 = {
+		holder = lineofbornmir3
+	}
+	9029.2.30 = {
+		holder = lineofbornmir5
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12063.2.19 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_harostirion = {
+	5592.1.1 = {
+		change_development_level = 6
+	}
+	8913.1.1 = {
+		holder = lineofbornmir3
+	}
+	9029.2.30 = {
+		holder = lineofbornmir5
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12055.3.12 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_nen_i_naugrim = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_nannuduin = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_lhun_i_nibben = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_naug_badamrun = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_ramb_luin = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_emyn_dornhoth = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+k_harlindon = {
+	5592.1.1 = {
+		holder = lineofelmo5
+		liege = e_lindon
+	}
+	6024.1.1 = {
+		holder = 0
+	}
+}
+d_ardolyalinya = {
+	4700.1.1 = {
+		holder = lineoflenwe3
+	}
+	4956.1.1 = {
+		holder = 0
+	}
+	5592.1.1 = {
+		holder = lineofelmo5
+		liege = e_lindon
+	}
+	6024.1.1 = {
+		holder = lineofauredhir1
+		liege = e_lindon
+	}
+}
+c_harlond = {
+	5592.1.1 = {
+		holder = lineofelmo5
+		liege = e_lindon
+		change_development_level = 14
+	}
+	6024.1.1 = {
+		holder = lineofauredhir1
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 10
+	}
+	11000.1.1 = {
+		change_development_level = 6
+	}
+}
+c_arkemar = {
+	5592.1.1 = {
+		holder = lineofelmo5
+		liege = e_lindon
+		change_development_level = 10
+	}
+	6024.1.1 = {
+		holder = lineofauredhir1
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+}
+c_taerlorn = {
+	5592.1.1 = {
+		holder = lineofelmo5
+		liege = e_lindon
+		change_development_level = 10
+	}
+	6024.1.1 = {
+		holder = lineofauredhir1
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12056.11.3 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+c_dor_firn_i_guinar = {
+	4700.1.1 = {
+		holder = lineoflenwe3
+	}
+	4956.1.1 = {
+		holder = k_wastelands_holder
+	}
+	5592.1.1 = {
+		change_development_level = 8
+	}
+	8000.1.1 = {
+		holder = lineofaearwen
+		liege = d_ardolyalinya
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12079.8.20 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+c_lairiardhon = {
+	5592.1.1 = {
+		change_development_level = 10
+	}
+	8000.1.1 = {
+		holder = lineofaearwen
+		liege = d_ardolyalinya
+	}
+	9033.7.12 = {
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12079.8.20 = {
+		holder = lineofauredhir1
+	}
+	12164.9.5 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+d_elvaedhorien = {
+	4700.1.1 = {
+		holder = lineoflenwe3
+	}
+	4956.1.1 = {
+		holder = 0
+	}
+	5592.1.1 = {
+		holder = lineoflamril1
+		liege = e_lindon
+	}
+	9026.2.30 = {
+		holder = lineoflamril3
+		liege = e_lindon
+	}
+	12099.12.31 = {
+		holder = lineofalwedon3
+	}
+	12128.4.16 = {
+		holder = 0
+	}
+}
+c_halfalas = {
+	5592.1.1 = {
+		holder = lineoflamril1
+		liege = e_lindon
+		change_development_level = 10
+	}
+	9026.2.30 = {
+		holder = lineoflamril3
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12099.12.31 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+c_gwaelad = {
+	5592.1.1 = {
+		holder = lineoflamril1
+		liege = e_lindon
+		change_development_level = 8
+	}
+	7204.7.4 = {
+		holder = lineofalwedon3
+		liege = d_elvaedhorien
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12128.4.16 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+c_caleneithel = {
+	5592.1.1 = {
+		holder = lineoflamril1
+		liege = e_lindon
+		change_development_level = 8
+	}
+	9026.2.30 = {
+		holder = lineoflamril3
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12094.4.24 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+d_dor_leithan = {
+	6890.1.6 = {
+		holder = lineofmenelrana1
+		liege = e_lindon
+	}
+	12102.4.14 = {
+		holder = lineofmenelrana4
+	}
+	12154.8.28 = {
+		holder = 0
+	}
+}
+c_talanobel = {
+	5592.1.1 = {
+		change_development_level = 8
+	}
+	6690.1.6 = {
+		holder = lineofmenelrana1
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12102.4.14 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+c_ardquetto = {
+	5592.1.1 = {
+		change_development_level = 6
+	}
+	6690.1.6 = {
+		holder = lineofmenelrana1
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12089.12.30 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+c_danwaith = {
+	5592.1.1 = {
+		change_development_level = 7
+	}
+	6690.1.6 = {
+		holder = lineofmenelrana1
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12070.1.4 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+c_lanthir_lamath = {
+	5592.1.1 = {
+		change_development_level = 6
+	}
+	6090.1.6 = {
+		holder = lineofmegilhir1
+	}
+	6890.1.6 = {
+		liege = d_dor_leithan
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12102.10.15 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+c_denethora = {
+	5592.1.1 = {
+		change_development_level = 5
+	}
+	6090.1.6 = {
+		holder = lineofmegilhir1
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12102.4.14 = {
+		holder = lineofmenelrana4
+	}
+	12154.8.28 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+}
+d_dor_tinuviel = {
+	6999.5.7 = {
+		holder = lineofmenelrana3
+		liege = e_lindon
+	}
+	9033.1.1 = {
+		holder = 0
+		liege = 0
+	}
+}
+c_bar_i_dinuviel = {
+	5592.1.1 = {
+		change_development_level = 5
+	}
+	6999.5.7 = {
+		holder = lineofmenelrana3
+	}
+	9030.6.1 = {
+		holder = lineofmenelrana1
+	}
+	9033.7.12 = {
+		change_development_level = 3
+	}
+	11000.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_harnelost = {
+	5592.1.1 = {
+		change_development_level = 4
+	}
+	6999.5.7 = {
+		holder = lineofmenelrana3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_baranduin = {
+	5592.1.1 = {
+		change_development_level = 4
+	}
+	6999.5.7 = {
+		holder = lineofmenelrana3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_hartond = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	6999.5.7 = {
+		holder = lineofmenelrana3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_gladhith = {
+	5592.1.1 = {
+		change_development_level = 4
+	}
+	6999.5.7 = {
+		holder = lineofmenelrana3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+d_geleidhien = {
+	5592.1.1 = {
+		holder = lineofpenlod3
+		liege = e_lindon
+	}
+}
+c_forlond = {
+	5592.1.1 = {
+		change_development_level = 10
+		holder = lineofpenlod3
+		liege = e_lindon
+	}
+	5914.1.1 = {
+		change_development_level = 14
+	}
+	9033.7.12 = {
+		change_development_level = 10
+	}
+	11000.1.1 = {
+		change_development_level = 6
+	}
+}
+c_galfalas = {
+	5592.1.1 = {
+		change_development_level = 8
+		holder = lineofinglor1
+		liege = d_geleidhien
+	}
+	9033.7.12 = {
+		holder = lineofinglor3
+		change_development_level = 5
+	}
+	11008.12.24 = {
+		holder = lineofinglor5
+		change_development_level = 3
+	}
+}
+c_taur_idur_in_enyd = {
+	5592.1.1 = {
+		holder = lineofinglor1
+		change_development_level = 8
+		liege = d_geleidhien
+	}
+	9033.7.12 = {
+		holder = lineofinglor3
+		change_development_level = 5
+	}
+	11008.12.24 = {
+		holder = lineofinglor5
+		change_development_level = 3
+	}
+	12173.2.28 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_forast = {
+	5592.1.1 = {
+		holder = lineofpenlod3
+		change_development_level = 8
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 4
+	}
+	12166.3.6 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_nenthanc = {
+	5592.1.1 = {
+		holder = lineofpenlod3
+		change_development_level = 8
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12148.5.11 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_amon_ereb = {
+	5592.1.1 = {
+		holder = lineofpenlod3
+		change_development_level = 8
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	7000.1.1 = {
+		holder = lineofpenlod4
+		liege = d_geleidhien
+	}
+	12139.8.14 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_ascaniriand = {
+	5592.1.1 = {
+		holder = lineofinglor1
+		change_development_level = 7
+		liege = d_geleidhien
+	}
+	9033.7.12 = {
+		holder = lineofinglor3
+		change_development_level = 5
+	}
+	11008.12.24 = {
+		holder = lineofinglor5
+		change_development_level = 3
+	}
+	12157.4.8 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+d_estolad = {
+	5005.2.1 = {
+		holder = lineoffeanor8
+	}
+	5472.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor8
+		liege = 0
+		government = elven_government
+	}
+}
+c_nibben = {
+	5592.1.1 = {
+		change_development_level = 8
+		holder = lineoffaelivrin3
+		liege = e_lindon
+	}
+	9034.2.3 = {
+		holder = lineoffaelivrin10
+		change_development_level = 6
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12113.7.9 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_edenathrad = {
+	5592.1.1 = {
+		holder = lineoffaelivrin3
+		change_development_level = 7
+		liege = e_lindon
+	}
+	9034.2.3 = {
+		holder = lineoffaelivrin10
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12124.11.24 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_ras_toronion = {
+	5025.12.10 = {
+		holder = lineofainarion1
+	}
+	5588.4.22 = {
+		holder = lineofainarion4
+	}
+	5592.1.1 = {
+		change_development_level = 7
+		liege = e_lindon
+	}
+	9029.5.12 = {
+		holder = lineofainarion6
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12120.8.20 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_estoriand = {
+	5592.1.1 = {
+		holder = lineofsarisse
+		change_development_level = 7
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12132.6.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_uveduinore = {
+	5592.1.1 = {
+		holder = lineofsarisse
+		change_development_level = 6
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12132.6.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_manoriand = {
+	5025.12.10 = {
+		holder = lineofainarion1
+	}
+	5588.4.22 = {
+		holder = lineofainarion4
+	}
+	5592.1.1 = {
+		change_development_level = 6
+		liege = e_lindon
+	}
+	9029.5.12 = {
+		holder = lineofainarion6
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 4
+	}
+	12100.4.3 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_seldoriand = {
+	5592.1.1 = {
+		change_development_level = 7
+	}
+	6200.5.18 = {
+		holder = lineofnacilionvector
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12100.4.3 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_halethdyr = {
+	5592.1.1 = {
+		holder = lineofmithrimion3
+		change_development_level = 6
+		liege = e_lindon
+	}
+	7300.3.2 = {
+		holder = lineofmithrimion5
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12099.8.24 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_brunmen_hadhod = {
+	5592.1.1 = {
+		change_development_level = 6
+	}
+	6200.5.18 = {
+		holder = lineofnacilionvector
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12104.12.3 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_rhudranor = {
+	5592.1.1 = {
+		holder = lineofmithrimion3
+		change_development_level = 6
+		liege = e_lindon
+	}
+	7300.3.2 = {
+		holder = lineofmithrimion5
+	}
+	9033.7.12 = {
+		change_development_level = 5
+	}
+	11000.1.1 = {
+		change_development_level = 4
+	}
+	12085.1.14 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_sandariand = {
+	5592.1.1 = {
+		holder = lineofmithrimion3
+		change_development_level = 5
+		liege = e_lindon
+	}
+	7300.3.2 = {
+		holder = lineofmithrimion6
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12078.3.19 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_eryn_luin = {
+	5592.1.1 = {
+		change_development_level = 5
+	}
+	6200.5.18 = {
+		holder = lineofnacilionvector
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12130.12.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+d_thargelion = {
+	5003.12.22 = {
+		holder = lineoffeanor4
+	}
+	5474.3.12 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = k_bel_thargelion
+		government = elven_government
+	}
+}
+c_helevorn = {
+	5003.12.22 = {
+		holder = lineoffeanor4
+	}
+	5474.3.12 = {
+		holder = k_wastelands_holder
+	}
+	5592.1.1 = {
+		holder = lineoflauriel
+		change_development_level = 5
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12063.4.27 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_rhumbad = {
+	5592.1.1 = {
+		change_development_level = 6
+	}
+	6314.2.28 = {
+		holder = lineofnemcraft
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12060.4.20 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_londolas = {
+	5025.12.10 = {
+		holder = lineofainarion1
+	}
+	5588.4.22 = {
+		holder = lineofainarion4
+	}
+	5592.1.1 = {
+		change_development_level = 6
+		liege = e_lindon
+	}
+	9029.5.12 = {
+		holder = lineofainarion6
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12087.11.2 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_dor_maglor = {
+	5592.1.1 = {
+		holder = lineoflauriel
+		change_development_level = 5
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 4
+	}
+	11000.1.1 = {
+		change_development_level = 3
+	}
+	12087.11.2 = {
+		holder = k_wastelands_holder
+		change_development_level
+		-100
+		government = wastelands_government
+	}
+}
+c_dor_maedhros = {
+	5592.1.1 = {
+		holder = lineoflauriel
+		change_development_level = 4
+		liege = e_lindon
+	}
+	9033.7.12 = {
+		change_development_level = 3
+	}
+	12078.5.12 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_lothlann = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_tir_bronadui = {
+	5592.1.1 = {
+		change_development_level = 3
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+d_andunaloni = {
+	5005.1.1 = {
+		holder = lineoffinarfin2
+	}
+	5457.1.1 = {
+		holder = lineoffinarfin4
+	}
+	5457.1.2 = {
+		holder = 0
+	}
+}
+c_dorthonion = {
+	5592.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+c_anach = {
+	5592.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+}
+k_sirgala = {
+	2500.1.18 = {
+		holder = lineofbornmir1
+	}
+	4906.1.1 = {
+		de_jure_liege = e_arnor
+		holder = lineofbornmir1
+		liege = 0
+		government = elven_government
+	}
+	5700.12.13 = {
+		liege = e_lindon
+		de_jure_liege = e_lindon
+	}
+	7299.4.12 = {
+		holder = lineofbornmir3
+	}
+	8913.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofbornmir1
+		liege = 0
+		government = elven_government
+	}
+}

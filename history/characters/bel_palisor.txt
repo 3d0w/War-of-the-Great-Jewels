@@ -1,0 +1,16 @@
+bel_palisor_nuin = {
+ name = Nuin
+ culture = hisildi
+ religion = faith_moriquendi
+ sexuality = heterosexual
+ trait = compassionate
+ trait = patient
+ trait = diligent
+ trait = education_learning_3
+ 4200.1.1 = { birth = yes }
+ 4906.1.1 = {
+  employer = lineofnurwe2
+  effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family }
+ }
+ 5078.1.1 = { death = { death_reason = death_battle } }
+}

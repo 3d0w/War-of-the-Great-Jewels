@@ -1,0 +1,674 @@
+bel112_camel_culture = {
+ OR = {
+  this = culture:arani this = culture:arysisani this = culture:ashanuri this = culture:aukuag this = culture:chelkari this = culture:corsair this = culture:darsalai this = culture:haruze this = culture:jelut this = culture:kindilar this = culture:lurmsakari this = culture:lushek_pust this = culture:mejhanian this = culture:muranian this = culture:nuari this = culture:old_pust this = culture:pezarsani this = culture:poan this = culture:qarsag this = culture:siaken this = culture:soriyan this = culture:tedjin
+  any_parent_culture_or_above = { OR = { this = culture:arani this = culture:arysisani this = culture:ashanuri this = culture:aukuag this = culture:chelkari this = culture:corsair this = culture:darsalai this = culture:haruze this = culture:jelut this = culture:kindilar this = culture:lurmsakari this = culture:lushek_pust this = culture:mejhanian this = culture:muranian this = culture:nuari this = culture:old_pust this = culture:pezarsani this = culture:poan this = culture:qarsag this = culture:siaken this = culture:soriyan this = culture:tedjin } }
+ }
+}
+
+bel112_elephant_culture = {
+ OR = {
+  this = culture:ahava this = culture:ayten this = culture:bausairin this = culture:bozishnarud this = culture:bulgan this = culture:chennacatti this = culture:danak this = culture:drenim this = culture:fariyin this = culture:gai this = culture:ganim this = culture:gusar this = culture:harani this = culture:hathorim this = culture:inkamakil this = culture:isauban this = culture:koronandi this = culture:lomchy this = culture:lynerian this = culture:mag this = culture:masra this = culture:mulamburil this = culture:mumakanil this = culture:muranian this = culture:nafarati this = culture:narudbriyig this = culture:nuari this = culture:poan this = culture:sederi this = culture:sekak this = culture:sengani this = culture:sharaeke this = culture:tuktani this = culture:tuladen this = culture:tumag this = culture:tyari this = culture:usakani
+  any_parent_culture_or_above = { OR = { this = culture:ahava this = culture:ayten this = culture:bausairin this = culture:bozishnarud this = culture:bulgan this = culture:chennacatti this = culture:danak this = culture:drenim this = culture:fariyin this = culture:gai this = culture:ganim this = culture:gusar this = culture:harani this = culture:hathorim this = culture:inkamakil this = culture:isauban this = culture:koronandi this = culture:lomchy this = culture:lynerian this = culture:mag this = culture:masra this = culture:mulamburil this = culture:mumakanil this = culture:muranian this = culture:nafarati this = culture:narudbriyig this = culture:nuari this = culture:poan this = culture:sederi this = culture:sekak this = culture:sengani this = culture:sharaeke this = culture:tuktani this = culture:tuladen this = culture:tumag this = culture:tyari this = culture:usakani } }
+ }
+}
+
+bel112_canoe_culture = {
+ OR = {
+  this = culture:ahava this = culture:ambason this = culture:ganim this = culture:hathorim this = culture:inkamakil this = culture:koronandi this = culture:lynerian this = culture:mumakanil this = culture:nafarati this = culture:sekak this = culture:sharaeke this = culture:tuktani
+  any_parent_culture_or_above = { OR = { this = culture:ahava this = culture:ambason this = culture:ganim this = culture:hathorim this = culture:inkamakil this = culture:koronandi this = culture:lynerian this = culture:mumakanil this = culture:nafarati this = culture:sekak this = culture:sharaeke this = culture:tuktani } }
+ }
+}
+
+bel112_eligible_innovation_adena_warfare = {
+ OR = {
+			this = culture:adena
+			any_parent_culture_or_above = { this = culture:adena }
+		}
+}
+
+bel112_eligible_innovation_advanced_hillmen_warfare = {
+ has_cultural_pillar = heritage_hillmen
+		OR = {
+			this = culture:hillmen
+			this = { any_parent_culture_or_above = { this = culture:hillmen } }
+		}
+  is_target_in_global_variable_list = { name = unavailable_unique_decisions target = flag:decision_restore_hillmen_rhudaur }
+}
+
+bel112_eligible_innovation_advanced_hobbit_warfare = {
+ has_cultural_pillar = heritage_periannath
+  is_target_in_global_variable_list = { name = unavailable_unique_decisions target = flag:reform_hobbitry_in_arms }
+}
+
+bel112_eligible_innovation_african_canoes = {
+ bel112_canoe_culture = yes
+}
+
+bel112_eligible_innovation_ambason_warfare = {
+ OR = {
+			this = culture:ambason
+			any_parent_culture_or_above = { this = culture:ambason }
+		}
+}
+
+bel112_eligible_innovation_anarikean_warfare = {
+ has_cultural_pillar = heritage_south_khailuza
+		OR = {
+			this = culture:bulchyadean
+			this = { any_parent_culture_or_above = { this = culture:bulchyadean } }
+		}
+}
+
+bel112_eligible_innovation_angmar_warriors = {
+ OR = {
+			this = culture:angmarrim
+			any_parent_culture_or_above = { this = culture:angmarrim }
+			
+		}
+}
+
+bel112_eligible_innovation_armored_dunmen_warfare = {
+ has_cultural_pillar = heritage_daen_lintis
+  is_target_in_global_variable_list = { name = unavailable_unique_decisions target = flag:decision_eira_dwarven_armor }
+}
+
+bel112_eligible_innovation_armored_lasgalendrim_warfare = {
+ OR = {
+			this = culture:lasgalendrim
+			this = culture:galadhrim 
+		}
+  is_target_in_global_variable_list = { name = unavailable_unique_decisions target = flag:decision_armored_greenwood_warfare }
+}
+
+bel112_eligible_innovation_avarin_warfare = {
+ has_cultural_pillar = heritage_moriquendi
+}
+
+bel112_eligible_innovation_beffraen_warfare = {
+ this = culture:beffraen
+}
+
+bel112_eligible_innovation_bellakari_warfare = {
+ has_cultural_pillar = heritage_bellakari
+}
+
+bel112_eligible_innovation_blacklock_warfare = {
+ OR = {
+			
+			has_cultural_pillar = heritage_blacklock
+		}
+}
+
+bel112_eligible_innovation_breemen_warfare = {
+ OR = {
+			this = culture:breemen
+			any_parent_culture_or_above = { this = culture:breemen }
+		}
+}
+
+bel112_eligible_innovation_broadbeam_warfare = {
+ OR = {
+			
+			has_cultural_pillar = heritage_broadbeam
+		}
+}
+
+bel112_eligible_innovation_bulgan_warfare = {
+ this = culture:bulgan
+}
+
+bel112_eligible_innovation_calaquendi_warfare = {
+ OR = {
+			has_cultural_pillar = heritage_calaquendi
+			this = culture:maiar
+			this = culture:valar
+		}
+}
+
+bel112_eligible_innovation_caledhrim_soldiers = {
+ this = culture:caledhrim
+}
+
+bel112_eligible_innovation_caragor = {
+ OR = {
+			this = culture:maiar_fallen
+			is_undead_culture = yes
+			is_orc_culture = yes
+		}
+		NOT = { this = culture:isengard_urukhai }
+}
+
+bel112_eligible_innovation_chaialla_warfare = {
+ OR = {
+			this = culture:chaialla
+			any_parent_culture_or_above = { this = culture:chaialla }
+		}
+}
+
+bel112_eligible_innovation_cuind_warfare = {
+ this = culture:cuind
+}
+
+bel112_eligible_innovation_daen_warfare = {
+ OR = {
+			has_cultural_pillar = heritage_daen_coentis
+			
+			
+		}
+}
+
+bel112_eligible_innovation_dalemen_warfare = {
+ OR = {
+			this = culture:dalemen
+			any_parent_culture_or_above = { this = culture:dalemen }
+		}
+}
+
+bel112_eligible_innovation_donan_warfare = {
+ OR = {
+			this = culture:donan
+			any_parent_culture_or_above = { this = culture:donan }
+		}
+}
+
+bel112_eligible_innovation_dorwinionrim_warfare = {
+ OR = {
+			this = culture:dorwinionrim
+			any_parent_culture_or_above = { this = culture:dorwinionrim }
+		}
+}
+
+bel112_eligible_innovation_draconic_warriors = {
+ is_orc_culture = yes
+}
+
+bel112_eligible_innovation_drel_warfare = {
+ OR = {
+			this = culture:drel
+			any_parent_culture_or_above = { this = culture:drel }
+		}
+}
+
+bel112_eligible_innovation_druedain_warfare = {
+ has_cultural_pillar = heritage_druedain
+		NOR = {
+			this = culture:chaialla
+			this = culture:beffraen
+		}
+}
+
+bel112_eligible_innovation_dune_sea_warfare = {
+ has_cultural_pillar = heritage_middle_apysaic
+}
+
+bel112_eligible_innovation_dunedain_ranger_warfare = {
+ OR = {
+			this = culture:dunedain_ranger
+			this = culture:uialedain
+		}
+}
+
+bel112_eligible_innovation_dunedain_warriors = {
+ OR = { 
+			this = culture:new_dunedain
+			this = culture:dunedain
+		}
+}
+
+bel112_eligible_innovation_dunlending_warriors = {
+ has_cultural_pillar = heritage_daen_lintis
+}
+
+bel112_eligible_innovation_eastern_adunai_warfare = {
+ has_cultural_pillar = heritage_eastern_adunaic
+}
+
+bel112_eligible_innovation_elephantry = {
+ bel112_elephant_culture = yes
+}
+
+bel112_eligible_innovation_eotheod_warfare = {
+ has_cultural_pillar = heritage_eotheod
+}
+
+bel112_eligible_innovation_falathrim_warfare = {
+ this = culture:falathrim
+}
+
+bel112_eligible_innovation_firebeard_warfare = {
+ OR = {
+			
+			has_cultural_pillar = heritage_firebeard
+		}
+}
+
+bel112_eligible_innovation_galadhrim_warfare = {
+ this = culture:galadhrim
+}
+
+bel112_eligible_innovation_geshani_warfare = {
+ has_cultural_pillar = heritage_geshan
+}
+
+bel112_eligible_innovation_goblin_warfare = {
+ has_cultural_pillar = heritage_goblin
+		NOR = {
+			this = culture:echomaker_goblin	
+			any_parent_culture_or_above = { this = culture:echomaker_goblin }
+		}
+}
+
+bel112_eligible_innovation_goblin_warg_riders = {
+ is_orc_culture = yes
+}
+
+bel112_eligible_innovation_great_beasts = {
+ is_orc_culture = yes
+}
+
+bel112_eligible_innovation_haradrim_tradition = {
+ OR = { 
+			has_cultural_pillar = heritage_northern_apysaic
+			this = culture:jelut
+			any_parent_culture_or_above = { this = culture:jelut }
+		}
+}
+
+bel112_eligible_innovation_harondorim_warfare = {
+ OR = {
+			this = culture:harondorim
+			any_parent_culture_or_above = { this = culture:harondorim }
+		}
+}
+
+bel112_eligible_innovation_harshandatt_warfare = {
+ has_cultural_pillar = heritage_harshandatt
+}
+
+bel112_eligible_innovation_hathorim_warfare = {
+ has_cultural_pillar = heritage_hathorim
+}
+
+bel112_eligible_innovation_hillmen_warfare = {
+ has_cultural_pillar = heritage_hillmen
+}
+
+bel112_eligible_innovation_hobbit_warfare = {
+ has_cultural_pillar = heritage_periannath
+}
+
+bel112_eligible_innovation_honin_warfare = {
+ this = culture:honnin
+}
+
+bel112_eligible_innovation_ironfist_warfare = {
+ OR = {
+			
+			has_cultural_pillar = heritage_ironfist
+		}
+}
+
+bel112_eligible_innovation_khyan_warfare = {
+ has_cultural_pillar = heritage_south_khailuza
+}
+
+bel112_eligible_innovation_kinnlai_warfare = {
+ this = culture:kinnlai
+}
+
+bel112_eligible_innovation_knights_of_kharadune_warfare = {
+ has_cultural_pillar = heritage_southern_adunaic
+		OR = {
+			this = culture:kharadunaim
+			any_parent_culture_or_above = { this = culture:kharadunaim }
+		}
+}
+
+bel112_eligible_innovation_koronandi_warfare = {
+ OR = {
+			this = culture:koronandi
+			this = { any_parent_culture_or_above = { this = culture:koronandi } }
+		}
+}
+
+bel112_eligible_innovation_laiquendi_warfare = {
+ this = culture:laiquendi
+}
+
+bel112_eligible_innovation_lasgalendrim_warfare = {
+ this = culture:lasgalendrim
+}
+
+bel112_eligible_innovation_logath_warfare = {
+ OR = {
+			this = culture:logath
+			any_parent_culture_or_above = { this = culture:logath }
+		}
+}
+
+bel112_eligible_innovation_lomiquendi_warfare = {
+ OR = {
+			has_cultural_pillar = heritage_lomiquendi
+			this = culture:minyar
+		}
+}
+
+bel112_eligible_innovation_longbeard_warfare = {
+ OR = {
+			
+			has_cultural_pillar = heritage_longbeard
+		}
+}
+
+bel112_eligible_innovation_longboats = {
+ has_cultural_pillar = heritage_womaw
+}
+
+bel112_eligible_innovation_lossoth_hunters = {
+ this = culture:lossoth
+}
+
+bel112_eligible_innovation_lynerian_warfare = {
+ OR = {
+			this = culture:lynerian
+			this = { any_parent_culture_or_above = { this = culture:lynerian } }
+		}
+}
+
+bel112_eligible_innovation_mag_warfare = {
+ OR = {
+			this = culture:mag
+			any_parent_culture_or_above = { this = culture:mag }
+		}
+}
+
+bel112_eligible_innovation_marchwardens_warfare = {
+ OR = {
+			this = culture:falathrim
+			this = culture:sindar
+		}
+}
+
+bel112_eligible_innovation_mardrukan_warfare = {
+ OR = {
+			this = culture:mardrukan
+			any_parent_culture_or_above = { this = culture:mardrukan }
+		}
+}
+
+bel112_eligible_innovation_mordorrim_warfare = {
+ OR = {
+		    this = culture:mordorrim
+			is_undead_culture = yes
+		}
+}
+
+bel112_eligible_innovation_moria_warfare = {
+ is_orc_culture = yes
+}
+
+bel112_eligible_innovation_mumakani_warfare = {
+ has_cultural_pillar = heritage_mumakani
+}
+
+bel112_eligible_innovation_nimrodel_rangers = {
+ this = culture:belfalathrim
+  is_target_in_global_variable_list = { name = unavailable_unique_decisions target = flag:decision_dol_amroth_swan_guard }
+}
+
+bel112_eligible_innovation_noldor_warfare = {
+ this = culture:noldor
+}
+
+bel112_eligible_innovation_northern_adunai_warfare = {
+ OR = {
+			has_cultural_pillar = heritage_northern_adunaic
+			this = culture:umbarean
+		}
+}
+
+bel112_eligible_innovation_numenorean_warriors = {
+ this = culture:numenorean
+}
+
+bel112_eligible_innovation_nurnoth_warfare = {
+ OR = {
+			this = culture:nurnoth
+			any_parent_culture_or_above = { this = culture:nurnoth }
+		}
+}
+
+bel112_eligible_innovation_olog_hai = {
+ OR = {
+			this = culture:maiar_fallen
+			is_undead_culture = yes
+			is_orc_culture = yes
+		}
+		NOT = { this = culture:isengard_urukhai }
+}
+
+bel112_eligible_innovation_orc_pits = {
+ OR = {
+			is_orc_culture = yes
+
+			is_undead_culture = yes
+			this = culture:mordorrim
+		}
+		NOT = { this = culture:isengard_urukhai }
+	
+ NOT = { this = culture:valar_fallen }
+}
+
+bel112_eligible_innovation_pel_warfare = {
+ OR = {
+			this = culture:pel
+			any_parent_culture_or_above = { this = culture:pel }
+		}
+}
+
+bel112_eligible_innovation_qarsa_warfare = {
+ OR = {
+			this = culture:qarsag
+			any_parent_culture_or_above = { this = culture:qarsag }
+		}
+}
+
+bel112_eligible_innovation_quilted_armor = {
+ OR = {
+			is_druedain_culture = yes
+			is_human_culture = yes 
+		}
+}
+
+bel112_eligible_innovation_raiders_of_the_north = {
+ is_orc_culture = yes
+}
+
+bel112_eligible_innovation_rayan_warfare = {
+ OR = {
+			has_cultural_pillar = heritage_southern_apysaic
+			this = culture:kindilar
+		}
+}
+
+bel112_eligible_innovation_rukhashai_warfare = {
+ OR = {
+			this = culture:rukhashai
+			any_parent_culture_or_above = { this = culture:rukhashai }
+		}
+}
+
+bel112_eligible_innovation_sederi_warfare = {
+ OR = {
+			this = culture:sederi
+			any_parent_culture_or_above = { this = culture:sederi }
+		}
+}
+
+bel112_eligible_innovation_shadow_arts = {
+ is_orc_culture = yes
+}
+
+bel112_eligible_innovation_shayn_warfare = {
+ has_cultural_pillar = heritage_shayn
+		NOT = { this = culture:lynerian }
+}
+
+bel112_eligible_innovation_sindar_warfare = {
+ this = culture:sindar
+}
+
+bel112_eligible_innovation_sirayni_warfare = {
+ OR = {
+			AND = {
+				has_cultural_pillar = heritage_new_sirayni
+				NOT = {
+					this = culture:bulgan	
+				}
+			}
+			has_cultural_pillar = heritage_old_sirayni
+		}
+}
+
+bel112_eligible_innovation_sirrandrai_warfare = {
+ this = culture:sirrandrai
+}
+
+bel112_eligible_innovation_slavers_nurn = {
+ OR = {
+			this = culture:nurniag
+			any_parent_culture_or_above = { this = culture:nurniag }
+		}
+}
+
+bel112_eligible_innovation_southern_adunai_warfare = {
+ has_cultural_pillar = heritage_southern_adunaic
+}
+
+bel112_eligible_innovation_spirits_pact = {
+ this = culture:penni
+}
+
+bel112_eligible_innovation_stiffbeard_warfare = {
+ OR = {
+			
+			has_cultural_pillar = heritage_stiffbeard
+		}
+}
+
+bel112_eligible_innovation_stonefoot_warfare = {
+ OR = {
+			
+			has_cultural_pillar = heritage_stonefoot
+		}
+}
+
+bel112_eligible_innovation_table_of_princes = {
+ has_cultural_pillar = heritage_harshandatt
+}
+
+bel112_eligible_innovation_talon_knights = {
+ this = culture:belfalathrim
+  is_target_in_global_variable_list = { name = unavailable_unique_decisions target = flag:decision_dol_amroth_swan_guard }
+}
+
+bel112_eligible_innovation_tedjin_warfare = {
+ has_cultural_pillar = heritage_tedjin
+}
+
+bel112_eligible_innovation_teleri_warfare = {
+ this = culture:teleri
+}
+
+bel112_eligible_innovation_tulwangi_warfare = {
+ OR = {
+			
+			has_cultural_pillar = heritage_tulwangi
+		}
+}
+
+bel112_eligible_innovation_umbaredain_warfare = {
+ this = culture:umbaredain
+}
+
+bel112_eligible_innovation_uruks = {
+ OR = {
+			this = culture:maiar_fallen
+			is_undead_culture = yes
+			is_orc_culture = yes
+		}
+		NOT = { this = culture:isengard_urukhai }
+}
+
+bel112_eligible_innovation_usakani_warfare = {
+ OR = {
+			this = culture:usakani
+			any_parent_culture_or_above = { this = culture:usakani }
+			this = culture:lomchy
+			any_parent_culture_or_above = { this = culture:lomchy }
+		}
+}
+
+bel112_eligible_innovation_valemen_warfare = {
+ OR = {
+			this = culture:valemen
+			any_parent_culture_or_above = { this = culture:valemen }
+		}
+}
+
+bel112_eligible_innovation_vanyar_warfare = {
+ this = culture:vanyar
+}
+
+bel112_eligible_innovation_volcanic_metallurgy = {
+ always = no
+}
+
+bel112_eligible_innovation_vulmaw_warfare = {
+ OR = {
+			this = culture:vulmaw
+			any_parent_culture_or_above = { this = culture:vulmaw }
+		}
+}
+
+bel112_eligible_innovation_war_camels = {
+ bel112_camel_culture = yes
+}
+
+bel112_eligible_innovation_warriors_rhun = {
+ OR = {
+			has_cultural_pillar = heritage_igath
+			AND = {
+				has_cultural_pillar = heritage_ioriag
+				NOT = {
+					OR = { 
+						this = culture:variag
+						any_parent_culture_or_above = { this = culture:variag }
+					}
+				}
+			}
+			
+		}
+}
+
+bel112_eligible_innovation_wood_trolls = {
+ is_orc_culture = yes
+}
+
+bel112_eligible_innovation_woodmen_warfare = {
+ OR = {
+			this = culture:woodmen
+			any_parent_culture_or_above = { this = culture:woodmen }
+		}
+}
+
+bel112_eligible_innovation_wootz_steel = {
+ has_cultural_pillar = heritage_ironfist
+}
+
+bel112_eligible_innovation_yellow_mountain_warfare = {
+ OR = {
+			this = culture:echomaker_goblin
+			any_parent_culture_or_above = { this = culture:echomaker_goblin }
+		}
+}

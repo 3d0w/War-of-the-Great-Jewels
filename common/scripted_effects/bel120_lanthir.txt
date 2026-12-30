@@ -1,0 +1,148 @@
+# Use the historical Lanthir with his native DNA in every bookmark.
+bel121_stage_lanthir = {
+ character:lineoflanthir1 ?= {
+  if = {
+   limit = { is_alive = yes is_ruler = no has_character_flag = bel121_lanthir_awaiting_sunrise NOT = { has_global_variable = bel_first_sunrise_year } }
+   set_age = 0
+   # A settled Middle-earth pool keeps him off Tareg's roster and avoids the Aman return hooks.
+   move_to_pool_at = title:k_doriath.holder.capital_province
+  }
+ }
+}
+
+bel115_bring_lanthir = {
+ if = {
+  limit = { bel1497_early_start_trigger = yes has_global_variable = bel_first_sunrise_year NOT = { has_global_variable = bel120_lanthir } }
+  title:d_laamp_belalpha28_tareg.holder ?= {
+   if = {
+    limit = { is_alive = yes character:lineoflanthir1 ?= { is_alive = yes } }
+    character:lineoflanthir1 = {
+     if = {
+      limit = { has_character_flag = bel121_lanthir_awaiting_sunrise }
+      set_age = 0
+      remove_trait = cannot_marry
+      remove_character_flag = bel121_lanthir_awaiting_sunrise
+     }
+     set_global_variable = { name = bel120_lanthir value = this }
+    }
+    if = { limit = { character:lineoflanthir1 = { is_ruler = no is_imprisoned = no } } add_courtier = character:lineoflanthir1 }
+   }
+  }
+ }
+}
+bel118_tareg_companions = {
+ if = {
+  limit = { is_alive = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_global_variable = bel118_tareg_divided } }
+  save_scope_as = bel120_penni_court
+  bel120_add_penni_to_tareg = { ID = bel119_penni_aelion }
+  bel120_add_penni_to_tareg = { ID = bel119_penni_durel }
+  bel120_add_penni_to_tareg = { ID = bel119_penni_thalwen }
+  bel120_add_penni_to_tareg = { ID = bel119_penni_saelir }
+  bel120_add_penni_to_tareg = { ID = bel119_penni_nimross }
+ }
+}
+bel120_add_penni_to_tareg = {
+ if = {
+  limit = { character:$ID$ ?= { is_alive = yes is_ruler = no is_imprisoned = no NOT = { is_courtier_of = scope:bel120_penni_court } } }
+  add_courtier = character:$ID$
+ }
+}
+bel120_lanthir_takes_penni = {
+ bel120_send_penni_to_lanthir = { ID = bel119_penni_aelion }
+ bel120_send_penni_to_lanthir = { ID = bel119_penni_durel }
+ bel120_send_penni_to_lanthir = { ID = bel119_penni_thalwen }
+ bel120_send_penni_to_lanthir = { ID = bel119_penni_saelir }
+ bel120_send_penni_to_lanthir = { ID = bel119_penni_nimross }
+}
+bel120_send_penni_to_lanthir = {
+ if = {
+  limit = { character:$ID$ ?= { is_alive = yes is_ruler = no is_imprisoned = no } }
+  add_courtier = character:$ID$
+ }
+}
+bel118_split_tareg = {
+ if = {
+  limit = { NOT = { has_global_variable = bel118_tareg_divided } }
+  bel115_bring_lanthir = yes
+  bel118_tareg_companions = yes
+  domicile.domicile_location ?= { save_scope_as = bel120_lanthir_site }
+  global_var:bel120_lanthir ?= {
+   if = {
+    limit = { is_alive = yes is_ruler = no }
+    bel_palisor_create_named_camp = { NAME = bel118_lanthir_camp SITE = 9832 }
+    if = {
+     limit = { is_landless_adventurer = yes }
+     if = { limit = { exists = scope:bel120_lanthir_site } domicile ?= { move_domicile = scope:bel120_lanthir_site } }
+     set_variable = { name = bel_palisor_home value = title:c_caras_torn }
+     var:bel_palisor_camp ?= { set_variable = { name = bel_palisor_home value = title:c_caras_torn } }
+     bel120_lanthir_takes_penni = yes
+     bel116_register_camp = yes
+     set_variable = bel118_lanthir_departure
+     trigger_event = { id = bel118.11 days = 5 }
+    }
+    # If the engine refuses a child's camp title, a landed regency still works.
+    else_if = {
+     limit = { is_ruler = no title:c_caras_torn = { bel_awake_empty_title = yes } }
+     bel120_found_caras_torn = yes
+    }
+   }
+  }
+  if = {
+   limit = { global_var:bel120_lanthir ?= { is_alive = yes is_ruler = yes } }
+   set_global_variable = bel118_tareg_divided
+   if = { limit = { is_ai = no } trigger_event = bel118.10 }
+  }
+  else_if = {
+   limit = { global_var:bel120_lanthir ?= { is_alive = yes } }
+   trigger_event = { id = bel118.12 days = 30 }
+  }
+ }
+}
+bel120_found_caras_torn = {
+ if = {
+  limit = { is_alive = yes title:c_caras_torn = { bel_awake_empty_title = yes } }
+  save_scope_as = bel120_caras_lord
+  every_courtier_or_guest = { add_to_list = bel120_caras_followers }
+  create_title_and_vassal_change = { type = granted save_scope_as = bel120_caras_grant add_claim_on_loss = no }
+  province:3911 = { set_holding_type = elven_holding }
+  title:c_caras_torn = {
+   change_title_holder = { holder = scope:bel120_caras_lord change = scope:bel120_caras_grant take_baronies = yes }
+   set_county_culture = culture:penni
+   set_county_faith = faith:faith_penni
+  }
+  resolve_title_and_vassal_change = scope:bel120_caras_grant
+  if = {
+   limit = { has_title = title:c_caras_torn }
+   bel134_close_at_home = { COUNTY = title:c_caras_torn }
+   if = { limit = { has_variable = bel_palisor_camp } bel_palisor_close_camp = yes }
+   change_government = elven_government
+   set_primary_title_to = title:c_caras_torn
+   if = {
+    limit = { liege ?= { is_wastelands = yes } }
+    create_title_and_vassal_change = { type = independency save_scope_as = bel120_caras_free add_claim_on_loss = no }
+    becomes_independent = { change = scope:bel120_caras_free }
+    resolve_title_and_vassal_change = scope:bel120_caras_free
+   }
+   remove_variable = bel118_lanthir_departure
+   every_in_list = {
+    list = bel120_caras_followers
+    limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    scope:bel120_caras_lord = { add_courtier = prev }
+   }
+   bel134_finish_settlement = { COUNTY = title:c_caras_torn }
+   bel120_lanthir_takes_penni = yes
+  }
+ }
+}
+bel120_finish_legacy_lanthir_split = {
+ if = {
+  limit = { has_global_variable = bel118_tareg_divided NOT = { has_global_variable = bel120_legacy_split_ready } }
+  set_global_variable = bel120_legacy_split_ready
+  bel115_bring_lanthir = yes
+  global_var:bel120_lanthir ?= {
+   if = { limit = { is_alive = yes is_ruler = yes } bel120_lanthir_takes_penni = yes }
+   if = { limit = { is_landless_adventurer = yes has_variable = bel118_lanthir_departure } trigger_event = { id = bel118.11 days = 5 } }
+  }
+  if = { limit = { is_ai = no global_var:bel120_lanthir ?= { is_ruler = yes } } trigger_event = bel118.10 }
+ }
+}

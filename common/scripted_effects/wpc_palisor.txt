@@ -1,0 +1,433 @@
+﻿wpc_register = {
+ if = {
+  limit = {
+   is_alive = yes OR = { is_ruler = yes is_landless_adventurer = yes } is_wastelands = no
+   NOR = { has_character_flag = wpc_light_member has_character_flag = wpc_dark_member }
+  }
+  add_character_flag = wpc_$SIDE$_member
+  add_to_global_variable_list = { name = wpc_$SIDE$ target = this }
+  wpc_confederations_enrol = { SIDE = $SIDE$ }
+  if = {
+   limit = { is_landless_adventurer = yes wpc_confederations_running = yes }
+   trigger_event = { on_action = wpc_confederations_recheck days = 1 }
+  }
+ }
+}
+wpc_join_light = { wpc_register = { SIDE = light } }
+wpc_join_dark = { wpc_register = { SIDE = dark } }
+# A save may predate the personal ledger. Only repair an actual shortfall,
+# never add two counters for the same deed. The final phase is authoritative.
+wpc_reconcile_score = {
+ if = {
+  limit = { has_global_variable = wpc_active }
+  if = {
+   limit = { NOT = { has_global_variable = wpc_tension } }
+   set_global_variable = { name = wpc_tension value = 0 }
+  }
+  if = {
+   limit = { exists = struggle:wpc_palisor_struggle struggle:wpc_palisor_struggle ?= { is_struggle_phase = wpc_p9_battle } }
+   set_global_variable = { name = wpc_tension value = 500 }
+  }
+  else_if = {
+   limit = { has_global_variable = wpc_credited global_var:wpc_credited > global_var:wpc_tension }
+   set_global_variable = { name = wpc_tension value = global_var:wpc_credited }
+  }
+  if = { limit = { global_var:wpc_tension >= 500 } wpc_score_threshold = yes }
+ }
+}
+wpc_native_finish = {
+ if = {
+  limit = { has_global_variable = wpc_active }
+  set_global_variable = { name = wpc_tension value = 500 }
+  # A synchronous phase callback must return before we end the struggle.
+  if = { limit = { NOT = { has_global_variable = wpc_posting_catalyst } } wpc_score_threshold = yes }
+ }
+}
+
+# One committed action updates the war budget and the contributor ledger
+# before firing the matching native catalyst, including the last move.
+wpc_record_move = {
+ wpc_reconcile_score = yes
+ if = {
+  limit = { has_global_variable = wpc_active global_var:wpc_tension < 500 }
+  if = {
+   limit = { NOT = { has_global_variable = wpc_moves_$KIND$ } }
+   set_global_variable = { name = wpc_moves_$KIND$ value = 0 }
+  }
+  change_global_variable = { name = wpc_moves_$KIND$ add = 1 }
+  # This is the acting character, even for an effect called from a province
+  # or a delayed event. Do not attribute past, unrecorded actions to successors.
+  save_scope_as = wpc_contributor
+  if = {
+   limit = { NOT = { is_target_in_global_variable_list = { name = wpc_contributors target = this } } }
+   add_to_global_variable_list = { name = wpc_contributors target = this }
+  }
+  if = {
+   limit = { NOT = { has_variable = wpc_contribution } }
+   set_variable = { name = wpc_contribution value = 0 }
+  }
+  if = {
+   limit = { NOT = { has_global_variable = wpc_credited } }
+   set_global_variable = { name = wpc_credited value = 0 }
+  }
+  # The last action can be worth more than the points left before war.
+  save_scope_value_as = {
+   name = wpc_points_gained
+   value = {
+    value = $POINTS$
+    max = { value = 500 subtract = global_var:wpc_tension }
+   }
+  }
+  change_variable = { name = wpc_contribution add = scope:wpc_points_gained }
+  change_global_variable = { name = wpc_credited add = scope:wpc_points_gained }
+  change_global_variable = { name = wpc_tension add = $POINTS$ }
+  if = { limit = { global_var:wpc_tension > 500 } set_global_variable = { name = wpc_tension value = 500 } }
+  struggle:wpc_palisor_struggle ?= {
+   if = {
+    limit = { phase_has_catalyst = wpc_cat_$KIND$_$POINTS$ }
+    set_global_variable = wpc_posting_catalyst
+    activate_struggle_catalyst = {
+     catalyst = wpc_cat_$KIND$_$POINTS$
+     character = scope:wpc_contributor
+    }
+    remove_global_variable = wpc_posting_catalyst
+   }
+  }
+  if = { limit = { global_var:wpc_tension >= 500 } wpc_score_threshold = yes }
+ }
+}
+# Direct declaration on the very action that reaches 500. If the engine
+# cannot create a war, one retry is scheduled on the current duke.
+wpc_score_threshold = {
+ if = {
+  limit = {
+   has_global_variable = wpc_active
+   global_var:wpc_tension >= 500
+   NOR = {
+    exists = global_var:wpc_war
+    has_global_variable = wpc_opening
+    has_global_variable = wpc_battle_concluded
+   }
+  }
+  if = { limit = { global_var:wpc_tension > 500 } set_global_variable = { name = wpc_tension value = 500 } }
+  title:d_bel_hildorien.holder ?= { wpc_launch_war = yes }
+  if = {
+   limit = {
+    has_global_variable = wpc_active
+    NOT = { has_global_variable = wpc_pending_war }
+   }
+   title:d_bel_hildorien.holder ?= {
+    set_global_variable = { name = wpc_pending_war value = yes days = 9 }
+    trigger_event = { on_action = wpc_war_check days = 7 }
+   }
+  }
+ }
+}
+# One job per march. Callbacks arriving after the oath cannot restart it.
+wpc_schedule_visit = {
+ if = {
+  limit = {
+   wotgj_pa_bookmarks = yes
+   has_character_flag = wotgj_pa_echo_settled
+   NOR = { has_global_variable = wpc_oath has_character_flag = wpc_journey }
+  }
+  add_character_flag = wpc_journey
+  set_variable = { name = wpc_departure_attempts value = 0 }
+  trigger_event = { id = wpc.1 days = 2 }
+ }
+}
+wpc_visit = {
+ # A peace-time commander may still be attached to the original host.
+ # Relieve him at the Halls only. Never call him out of an active battle.
+ if = {
+  limit = {
+   wpc_can_visit = yes is_at_war = no is_travelling = no
+   commanding_army ?= { location = province:10885 is_army_in_combat = no }
+  }
+  commanding_army = { remove_commander = yes }
+ }
+ if = { limit = { wpc_can_visit = yes bel133_available_at_camp = yes }
+  if = { limit = { location = global_var:wotgj_pa_father_elmir.capital_province }
+   wpc_open_oath = yes
+  }
+  else = {
+   change_variable = { name = wpc_departure_attempts add = 1 }
+   start_travel_plan = {
+    destination = global_var:wotgj_pa_father_elmir.capital_province
+    travel_with_domicile = no
+    return_trip = yes
+    players_use_planner = no
+    on_arrival_destinations = all_but_last
+    on_arrival_event = wpc.2
+   }
+  }
+ }
+ # A single fallback timer survives cancelled routes, and is retired at home.
+ if = {
+  limit = {
+   has_character_flag = wpc_journey
+   NOT = { has_global_variable = wpc_returned }
+   has_title = title:c_bel166_echo_01
+   wpc_can_visit = yes
+   OR = { is_travelling = yes var:wpc_departure_attempts < 6 }
+
+  }
+  trigger_event = { id = wpc.1 days = 30 }
+ }
+ else_if = {
+  limit = { NOT = { has_global_variable = wpc_oath } }
+  remove_character_flag = wpc_journey
+  remove_variable = wpc_departure_attempts
+  set_global_variable = wpc_visit_deferred
+ }
+}
+wpc_check_home = {
+ if = {
+  limit = {
+   has_global_variable = wpc_active
+   has_character_flag = wpc_journey
+   NOT = { has_global_variable = wpc_returned }
+   bel133_available_at_camp = yes
+   OR = { location ?= province:10885 location ?= capital_province }
+  }
+  remove_character_flag = wpc_journey
+  set_global_variable = wpc_returned
+  wpc_prioritise_first_temple = yes
+  if = { limit = { is_ai = no has_global_variable = wpc_active } trigger_event = wpc.5 }
+ }
+ # On a cancelled journey there may be no return leg. Never replace a live trip.
+ else_if = {
+  limit = {
+   has_global_variable = wpc_active
+   has_character_flag = wpc_journey
+   has_title = title:c_bel166_echo_01
+   has_global_variable = wpc_oath
+   bel133_available_at_camp = yes
+   exists = capital_province
+   exists = location
+   NOR = { has_global_variable = wpc_returned has_character_flag = wpc_retrace_route }
+  }
+  add_character_flag = { flag = wpc_retrace_route days = 90 }
+  start_travel_plan = {
+   destination = capital_province
+   travel_with_domicile = no
+   return_trip = no
+   players_use_planner = no
+  }
+ }
+}
+wpc_open_oath = {
+ if = {
+  limit = {
+   wpc_can_visit = yes
+   has_character_flag = wpc_journey
+   OR = {
+    location ?= global_var:wotgj_pa_father_elmir.capital_province
+    current_travel_plan ?= { current_location = global_var:wotgj_pa_father_elmir.capital_province }
+   }
+  }
+  global_var:wotgj_pa_father_ermon = {
+   create_title_and_vassal_change = { type = independency save_scope_as = wpc_freedom add_claim_on_loss = no }
+   becomes_independent = { change = scope:wpc_freedom }
+   resolve_title_and_vassal_change = scope:wpc_freedom
+  }
+  if = { limit = { global_var:wotgj_pa_father_ermon = { is_independent_ruler = yes wotgj_pa_is_seated = yes } }
+   remove_variable = wpc_departure_attempts
+   set_global_variable = wpc_oath
+   set_global_variable = wpc_active
+   set_global_variable = { name = wpc_tension value = 0 }
+   title:k_pal_avari.holder = { wpc_join_light = yes }
+   global_var:wotgj_pa_father_ermon = {
+    set_global_variable = { name = wpc_ermon_seat value = var:wotgj_pa_seat }
+    if = { limit = { is_tributary_of = title:k_pal_avari.holder } end_tributary = yes }
+    if = { limit = { is_allied_to = global_var:wotgj_pa_father_elmir } break_alliance = global_var:wotgj_pa_father_elmir }
+    wpc_join_light = yes
+   }
+   if = { limit = { title:d_laamp_belalpha28_tareg.holder ?= { is_alive = yes OR = { is_ruler = yes is_landless_adventurer = yes } } }
+    title:d_laamp_belalpha28_tareg.holder = { wpc_join_light = yes }
+   }
+   else = { character:lineoftareg ?= { wpc_join_light = yes } }
+   wpc_join_dark = yes
+   global_var:wotgj_pa_father_elmir = {
+    if = { limit = { is_tributary_of = title:k_pal_avari.holder } end_tributary = yes }
+    if = { limit = { is_allied_to = title:k_pal_avari.holder } break_alliance = title:k_pal_avari.holder }
+    set_character_faith = faith:dark_worship
+    wpc_convert_sworn_court = yes
+    var:wotgj_pa_seat = { set_county_faith = faith:dark_worship }
+    wpc_join_dark = yes
+   }
+   wpc_confederations_open = yes
+   if = {
+    limit = { NOT = { exists = struggle:wpc_palisor_struggle } }
+    start_struggle = { struggle_type = wpc_palisor_struggle start_phase = wpc_p9_watch }
+   }
+   global_var:wotgj_pa_father_elmir = { every_child = { limit = { wpc_child_uncommitted = yes } trigger_event = wpc.11 } }
+   global_var:wotgj_pa_father_ermon = { every_child = { limit = { wpc_child_uncommitted = yes } trigger_event = wpc.11 } }
+   wpc_announce_oaths = yes
+  }
+ }
+}
+
+wpc_consecrate = {
+ if = { limit = {
+   has_global_variable = wpc_active wpc_is_duke = yes
+   wpc_temple_in_realm = { DUKE = title:d_bel_hildorien.holder }
+   province:10846 = { is_occupied = no has_building = bel_palisor_human_awakening }
+  }
+  province:10846 = {
+   remove_building = bel_palisor_human_awakening
+   add_special_building = wpc_temple_02
+  }
+  if = { limit = { province:10846 = { has_building = wpc_temple_02 } }
+   if = { limit = { NOT = { has_global_variable = wpc_temple } }
+    set_global_variable = wpc_temple
+    wpc_record_move = { KIND = temple POINTS = 25 }
+    every_player = { limit = { wpc_participant = yes } trigger_event = wpc.6 }
+   }
+  }
+  else = {
+   province:10846 = { add_special_building = bel_palisor_human_awakening }
+   add_gold = 250
+   add_piety = 300
+  }
+ }
+}
+wpc_persecute = {
+ set_global_variable = { name = wpc_hunt_cooldown value = yes years = 5 }
+ add_piety = 150
+ add_dread = 15
+ title:c_bel_romenfalas = {
+  add_county_modifier = { modifier = wpc_militia years = 3 }
+  add_county_modifier = { modifier = wpc_persecution years = 5 }
+ }
+ wpc_record_move = { KIND = hunt POINTS = 15 }
+ global_var:wpc_ermon_seat.holder ?= {
+  if = { limit = { is_ai = no wpc_defence_open = yes wpc_is_faithful = yes } trigger_event = wpc.7 }
+ }
+}
+wpc_close_peace = {
+ if = { limit = { has_global_variable = wpc_active }
+  remove_global_variable = wpc_active
+  struggle:wpc_palisor_struggle ?= { end_struggle = yes }
+  set_global_variable = wpc_truce
+  wpc_cancel_unused_aid = yes
+  # The oaths end without a battle. Leave every unrelated confederation alone.
+  every_confederation = {
+   limit = { OR = { has_variable = wpc_confederation_light has_variable = wpc_confederation_dark } }
+   disband_confederation = yes
+  }
+  every_player = { limit = { wpc_coalition_member = yes } trigger_event = wpc.13 }
+ }
+}
+
+# Preserve the oath at death, before CK3 clears character data. A realm
+# with multiple pledged territorial crowns can split. A personal pledge
+# follows only the main title. Unclaimed marks expire by themselves.
+wpc_mark_oath = {
+ if = {
+  limit = { any_held_title = { wpc_oath_seat = yes } }
+  every_held_title = {
+   limit = { wpc_oath_seat = yes }
+   set_variable = { name = wpc_bequest_$SIDE$ value = scope:wpc_signatory days = 4 }
+  }
+ }
+ else = {
+  primary_title ?= {
+   set_variable = { name = wpc_bequest_$SIDE$ value = scope:wpc_signatory days = 4 }
+  }
+ }
+ # Retain the roster entry until the new holder is identified. Dead
+ # members are filtered by the campaign even where the seat goes extinct.
+}
+
+# Character. Do not replay recruitment, personal contributions, starting
+# money or troops. Do not take a member out of an unrelated confederation.
+wpc_assume_pledge = {
+ save_scope_as = wpc_successor
+ if = {
+  limit = { is_target_in_global_variable_list = { name = wpc_$SIDE$ target = scope:previous_holder } }
+  remove_list_global_variable = { name = wpc_$SIDE$ target = scope:previous_holder }
+ }
+ if = {
+  limit = { has_character_flag = wpc_$OTHER$_member }
+  remove_character_flag = wpc_$OTHER$_member
+ }
+ if = {
+  limit = { is_target_in_global_variable_list = { name = wpc_$OTHER$ target = this } }
+  remove_list_global_variable = { name = wpc_$OTHER$ target = this }
+ }
+ if = {
+  limit = { NOT = { has_character_flag = wpc_$SIDE$_member } }
+  add_character_flag = wpc_$SIDE$_member
+ }
+ if = {
+  limit = { NOT = { is_target_in_global_variable_list = { name = wpc_$SIDE$ target = this } } }
+  add_to_global_variable_list = { name = wpc_$SIDE$ target = this }
+ }
+ confederation ?= {
+  if = {
+   limit = { has_variable = wpc_confederation_$OTHER$ }
+   remove_confederation_member = scope:wpc_successor
+  }
+ }
+ # Keep the same company. Its territorial claim is renewed by
+ # wpc_claimant_inheritance after CK3 processes ordinary succession.
+ if = {
+  limit = { scope:title = { exists = var:wpc_claimed_kingdom } }
+  scope:title.var:wpc_claimed_kingdom = {
+   set_variable = { name = wpc_claimant value = scope:wpc_successor }
+  }
+  if = { limit = { NOT = { has_character_flag = wpc_dwarf_claimant } } add_character_flag = wpc_dwarf_claimant }
+ }
+ if = {
+  limit = { NOT = { has_character_flag = wpc_partition_pending } }
+  add_character_flag = { flag = wpc_partition_pending days = 2 }
+  trigger_event = { on_action = wpc_after_partition days = 1 }
+ }
+}
+
+# Root is the actual successor. Update the campaign immediately so that
+# the annual validity check and the muster see the heir in the same tick.
+wpc_receive_oath = {
+ if = {
+  limit = { scope:title = { wpc_inherited_oath = { SIDE = light } } }
+  # The Halls and the duke remain on the opposing side if they inherit
+  # an incidental ally. There is only one entry per living signatory.
+  if = {
+   limit = { NOR = { wpc_is_dark_leader = yes wpc_is_duke = yes } }
+   wpc_assume_pledge = { SIDE = light OTHER = dark }
+   if = {
+    limit = {
+     OR = {
+      scope:title = title:d_laamp_belalpha28_tareg
+      scope:previous_holder = character:lineoftareg
+      global_var:wpc_tareg_successor ?= scope:previous_holder
+     }
+    }
+    set_global_variable = { name = wpc_tareg_successor value = this }
+   }
+  }
+ }
+ else_if = {
+  limit = {
+   scope:title = { wpc_inherited_oath = { SIDE = dark } }
+   NOT = { wpc_is_light_leader = yes }
+  }
+  wpc_assume_pledge = { SIDE = dark OTHER = light }
+  if = { limit = { scope:title = title:c_bel166_echo_01 } set_global_variable = wpc_returned }
+  if = {
+   limit = {
+    scope:title = title:d_bel_hildorien
+    NOT = { faith = faith:dark_worship }
+    NOT = { has_character_flag = wpc_ducal_answer_pending }
+   }
+   add_character_flag = { flag = wpc_ducal_answer_pending days = 45 }
+   trigger_event = { id = wpc.12 days = 1 }
+  }
+ }
+ scope:title = {
+  if = { limit = { has_variable = wpc_bequest_light } remove_variable = wpc_bequest_light }
+  if = { limit = { has_variable = wpc_bequest_dark } remove_variable = wpc_bequest_dark }
+  set_variable = { name = wpc_last_predecessor value = scope:previous_holder days = 3 }
+ }
+}

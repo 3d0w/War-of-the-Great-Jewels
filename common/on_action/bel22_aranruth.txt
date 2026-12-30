@@ -1,0 +1,28 @@
+﻿on_game_start_after_lobby = { on_actions = { bel22_aranruth_start } }
+quarterly_playable_pulse = { on_actions = { bel22_aranruth_resume } }
+
+bel22_aranruth_start = {
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  character:lineofelwe1 ?= { is_alive = yes }
+  NOT = { has_global_variable = bel23_aranruth_checked }
+ }
+ effect = {
+  set_global_variable = { name = bel23_aranruth_checked value = yes }
+  character:lineofelwe1 = {
+   if = {
+    limit = { NOT = { any_artifact = { has_variable = aranruth } } }
+    create_artifact_aranruth_effect = { OWNER = character:lineofelwe1 }
+   }
+  }
+ }
+}
+
+bel22_aranruth_resume = {
+ trigger = {
+  this = character:lineofelwe1
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  NOT = { has_global_variable = bel23_aranruth_checked }
+ }
+ effect = { trigger_event = { on_action = bel22_aranruth_start } }
+}

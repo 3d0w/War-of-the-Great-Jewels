@@ -1,0 +1,21 @@
+belalpha27_noldor_ready = {
+ has_raised_armies = yes
+ any_army = { location = province:8207 is_army_in_combat = no army_size >= 15000 }
+}
+
+belalpha43_feanor_ambush_war = {
+ using_cb = belalpha23_linhithui_ambush
+ primary_attacker = character:bel26_melkor
+ primary_defender = character:lineoffinwe3
+}
+belalpha43_feanor_ambush_active = {
+ any_character_war = { belalpha43_feanor_ambush_war = yes }
+}
+belalpha43_raiders_in_combat = {
+ character:bel26_melkor = {
+  any_army = {
+   is_army_in_combat = yes
+   any_army_maa_regiment = { is_maa_type = belalpha23_ambush_rabble }
+  }
+ }
+}

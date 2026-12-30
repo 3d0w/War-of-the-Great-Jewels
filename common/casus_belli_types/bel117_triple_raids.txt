@@ -1,0 +1,57 @@
+﻿
+bel117_raid_falas = {
+ icon = county_conquest_cb group = event ai = no allow_hostages = no truce_days = 0
+ allowed_for_character = { this = character:bel26_melkor has_title = title:k_bel_angband }
+ allowed_against_character = { OR = { this = character:lineofcirdan has_title = title:k_bel_falas } }
+ cost = { prestige = { value = 0 } }
+ on_declaration = { hidden_effect = { scope:defender = { if = { limit = { is_ai = no NOT = { has_character_flag = bel120_warned_falas } } add_character_flag = bel120_warned_falas trigger_event = { id = bel120_raid_warning.1 days = 1 } } } } }
+ on_victory = { hidden_effect = { bel117_raid_result = { FRONT = falas OUTCOME = lost } } }
+ on_defeat = { hidden_effect = { bel117_raid_result = { FRONT = falas OUTCOME = won } } }
+ on_white_peace = { hidden_effect = { bel117_raid_result = { FRONT = falas OUTCOME = neutral } } }
+ on_invalidated = { hidden_effect = { bel117_raid_result = { FRONT = falas OUTCOME = neutral } } }
+ on_primary_attacker_death = inherit on_primary_defender_death = inherit
+ attacker_allies_inherit = no defender_allies_inherit = no
+ war_name = bel117_raid_falas_war cb_name = bel117_raid_falas_war
+ white_peace_possible = no attacker_ticking_warscore = 0 defender_ticking_warscore = 0
+ max_attacker_score_from_battles = 100 max_defender_score_from_battles = 100
+ attacker_score_from_battles_scale = 100 defender_score_from_battles_scale = 100
+ landless_attacker_needs_armies = no
+}
+
+bel117_raid_doriath = {
+ icon = county_conquest_cb group = event ai = no allow_hostages = no truce_days = 0
+ allowed_for_character = { this = character:bel26_melkor has_title = title:k_bel_angband }
+ allowed_against_character = { OR = { this = character:lineofelwe1 has_title = title:k_doriath } }
+ cost = { prestige = { value = 0 } }
+ on_declaration = { hidden_effect = { scope:defender = { if = { limit = { is_ai = no NOT = { has_character_flag = bel120_warned_doriath } } add_character_flag = bel120_warned_doriath trigger_event = { id = bel120_raid_warning.2 days = 1 } } } } }
+ on_victory = { hidden_effect = { bel117_raid_result = { FRONT = doriath OUTCOME = lost } } }
+ on_defeat = { hidden_effect = { bel117_raid_result = { FRONT = doriath OUTCOME = won } } }
+ on_white_peace = { hidden_effect = { bel117_raid_result = { FRONT = doriath OUTCOME = neutral } } }
+ on_invalidated = { hidden_effect = { bel117_raid_result = { FRONT = doriath OUTCOME = neutral } } }
+ on_primary_attacker_death = inherit on_primary_defender_death = inherit
+ attacker_allies_inherit = no defender_allies_inherit = no
+ war_name = bel117_raid_doriath_war cb_name = bel117_raid_doriath_war
+ white_peace_possible = no attacker_ticking_warscore = 0 defender_ticking_warscore = 0
+ max_attacker_score_from_battles = 100 max_defender_score_from_battles = 100
+ attacker_score_from_battles_scale = 100 defender_score_from_battles_scale = 100
+ landless_attacker_needs_armies = no
+}
+
+bel117_raid_ossiriand = {
+ icon = county_conquest_cb group = event ai = no allow_hostages = no truce_days = 0
+ allowed_for_character = { this = character:bel26_melkor has_title = title:k_bel_angband }
+ allowed_against_character = { OR = { this = character:lineoflenwe3 has_title = title:k_ossiriand } }
+ cost = { prestige = { value = 0 } }
+ on_declaration = { hidden_effect = { scope:defender = { if = { limit = { is_ai = no NOT = { has_character_flag = bel120_warned_ossiriand } } add_character_flag = bel120_warned_ossiriand trigger_event = { id = bel120_raid_warning.3 days = 1 } } } } }
+ on_victory = { hidden_effect = { bel117_raid_result = { FRONT = ossiriand OUTCOME = lost } } }
+ on_defeat = { hidden_effect = { bel117_raid_result = { FRONT = ossiriand OUTCOME = won } } }
+ on_white_peace = { hidden_effect = { bel117_raid_result = { FRONT = ossiriand OUTCOME = neutral } } }
+ on_invalidated = { hidden_effect = { bel117_raid_result = { FRONT = ossiriand OUTCOME = neutral } } }
+ on_primary_attacker_death = inherit on_primary_defender_death = inherit
+ attacker_allies_inherit = no defender_allies_inherit = no
+ war_name = bel117_raid_ossiriand_war cb_name = bel117_raid_ossiriand_war
+ white_peace_possible = no attacker_ticking_warscore = 0 defender_ticking_warscore = 0
+ max_attacker_score_from_battles = 100 max_defender_score_from_battles = 100
+ attacker_score_from_battles_scale = 100 defender_score_from_battles_scale = 100
+ landless_attacker_needs_armies = no
+}

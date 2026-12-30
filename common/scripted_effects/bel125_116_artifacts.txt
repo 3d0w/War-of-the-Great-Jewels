@@ -1,0 +1,36 @@
+bel125_116_historical_artifacts = {
+ bel_restore_manwe_sword = yes
+}
+
+# Called once by each early historical setup; the quarterly migration only
+# enters this effect if Eonwe still owns the old version's sword.
+bel_restore_manwe_sword = {
+ if = {
+  limit = {
+   bel130_early_bookmark = yes
+   NOT = { has_global_variable = bel_manwe_sword_restored }
+   character:lineofmanwe ?= { is_alive = yes }
+  }
+  character:lineofmanwe = {
+   if = {
+    limit = { NOT = { any_artifact = { has_variable = sword_of_manwe } } }
+    if = {
+     limit = { character:lineofeonwe ?= { is_alive = yes } }
+     character:lineofeonwe = { create_artifact_sword_of_manwe_effect = { OWNER = this } }
+    }
+    else = { create_artifact_sword_of_manwe_effect = { OWNER = this } }
+   }
+  }
+  character:lineofeonwe ?= {
+   random_character_artifact = {
+    limit = { has_variable = sword_of_manwe }
+    set_owner = {
+     target = character:lineofmanwe
+     history = { type = given actor = character:lineofeonwe recipient = character:lineofmanwe }
+    }
+    equip_artifact_to_owner_replace = yes
+   }
+  }
+  set_global_variable = { name = bel_manwe_sword_restored value = yes }
+ }
+}

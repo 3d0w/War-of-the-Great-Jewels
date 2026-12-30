@@ -1,0 +1,102 @@
+namespace = bel125
+
+bel125.10 = {
+ type = character_event
+ theme = realm
+ title = bel125_west_title
+ desc = bel125_west_desc
+ left_portrait = { character = root }
+ trigger = { game_start_date = 5118.3.20 is_landless_adventurer = yes exists = var:bel_palisor_home }
+ immediate = { var:bel_palisor_home = { save_scope_as = bel_palisor_home } }
+ option = {
+  name = bel125_west_go
+  trigger = { bel_palisor_migration_available = yes }
+  ai_chance = { base = 100 }
+  bel_palisor_migrate = yes
+ }
+ option = { name = bel125_west_stay ai_chance = { base = 0 } }
+}
+
+bel125.21 = {
+ type = character_event
+ theme = dwarven
+ title = bel27_intro.8.t
+ desc = bel125_dwarf_exp_desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = scope:bel125_dwarf_king }
+ trigger = { game_start_date = 5118.3.20 is_landless_adventurer = yes has_title = title:d_laamp_bel125_durin }
+ immediate = {
+  play_music_cue = lotr_cue_dwarves
+  title:k_khazad_dum.holder ?= { save_scope_as = bel125_dwarf_king }
+  title:c_east_hall = { save_scope_as = bel125_dwarf_home }
+ }
+ option = {
+  name = bel125_dwarf_settle
+  ai_chance = { base = 100 }
+  trigger = {
+   title:k_khazad_dum.holder ?= { is_alive = yes is_landed = yes is_dwarf = yes }
+   title:c_east_hall = { OR = { bel_awake_empty_title = yes holder = title:k_khazad_dum.holder } }
+  }
+  belalpha37_colonize = { COUNTY = c_east_hall BARONY = b_east_hall PROVINCE = 4910 CAMP = d_laamp_bel125_durin HOLDING = dwarven_holding GOVERNMENT = feudal_government DUCAL_GRANT = "" PRIMARY = "set_primary_title_to = title:c_east_hall" }
+  bel118_sworn_to = { LIEGE = title:k_khazad_dum.holder }
+  trigger_event = belalpha37.40
+ }
+ option = { name = bel125_dwarf_keep ai_chance = { base = 0 } }
+}
+
+bel125.22 = {
+ type = character_event
+ theme = dwarven
+ title = bel27_intro.9.t
+ desc = bel125_dwarf_exp_desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = scope:bel125_dwarf_king }
+ trigger = { game_start_date = 5118.3.20 is_landless_adventurer = yes has_title = title:d_laamp_bel125_uri }
+ immediate = {
+  play_music_cue = lotr_cue_dwarves
+  title:k_nogrod.holder ?= { save_scope_as = bel125_dwarf_king }
+  title:c_zillinakhur = { save_scope_as = bel125_dwarf_home }
+ }
+ option = {
+  name = bel125_dwarf_settle
+  ai_chance = { base = 100 }
+  trigger = {
+   title:k_nogrod.holder ?= { is_alive = yes is_landed = yes is_dwarf = yes }
+   title:c_zillinakhur = { OR = { bel_awake_empty_title = yes holder = title:k_nogrod.holder } }
+  }
+  belalpha37_colonize = { COUNTY = c_zillinakhur BARONY = b_zillinakhur PROVINCE = 4870 CAMP = d_laamp_bel125_uri HOLDING = dwarven_holding GOVERNMENT = feudal_government DUCAL_GRANT = "" PRIMARY = "set_primary_title_to = title:c_zillinakhur" }
+  bel118_sworn_to = { LIEGE = title:k_nogrod.holder }
+  trigger_event = belalpha37.40
+ }
+ option = { name = bel125_dwarf_keep ai_chance = { base = 0 } }
+}
+
+bel125.23 = {
+ type = character_event
+ theme = dwarven
+ title = bel27_intro.10.t
+ desc = bel125_dwarf_exp_desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = scope:bel125_dwarf_king }
+ trigger = { game_start_date = 5118.3.20 is_landless_adventurer = yes has_title = title:d_laamp_bel125_dwalin }
+ immediate = {
+  play_music_cue = lotr_cue_dwarves
+  title:k_belegost.holder ?= { save_scope_as = bel125_dwarf_king }
+  title:c_fantekhem = { save_scope_as = bel125_dwarf_home }
+ }
+ option = {
+  name = bel125_dwarf_settle
+  ai_chance = { base = 100 }
+  trigger = {
+   title:k_belegost.holder ?= { is_alive = yes is_landed = yes is_dwarf = yes }
+   title:c_fantekhem = { OR = { bel_awake_empty_title = yes holder = title:k_belegost.holder } }
+  }
+  belalpha37_colonize = { COUNTY = c_fantekhem BARONY = b_fantekhem PROVINCE = 4842 CAMP = d_laamp_bel125_dwalin HOLDING = dwarven_holding GOVERNMENT = feudal_government DUCAL_GRANT = "" PRIMARY = "set_primary_title_to = title:c_fantekhem" }
+  bel118_sworn_to = { LIEGE = title:k_belegost.holder }
+  trigger_event = belalpha37.40
+ }
+ option = { name = bel125_dwarf_keep ai_chance = { base = 0 } }
+}

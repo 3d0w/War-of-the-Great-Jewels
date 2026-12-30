@@ -1,0 +1,7 @@
+namespace = belalpha39
+belalpha39.10 = { type = character_event window = fullscreen_event theme = dread
+ title = belalpha39.10.t desc = belalpha39.10.desc
+ override_background = { reference = balrog_struggle_start }
+ trigger = { is_ai = no OR = { NOT = { bel_pre_exile_bookmark = yes } has_global_variable = bel47_gothmog_killed_feanor } }
+ option = { name = { trigger = { faith_is_evil = yes } text = belalpha39.10.evil } name = belalpha39.10.a custom_tooltip = belalpha39_death_hope_effect }
+}

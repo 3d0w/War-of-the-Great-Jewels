@@ -1,0 +1,173 @@
+﻿# Three western halls and five eastern halls toward Sirion.
+10510 = { # b_ng_01
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	5118.3.20 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = kn_elven_halls_holding
+		buildings = { kn_elven_halls_02 elven_barracks_01 }
+	}
+	5497.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+10511 = { # b_ng_02
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	5118.3.20 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = kn_elven_halls_holding
+		buildings = { kn_elven_halls_01 elven_mine_01 }
+	}
+	5497.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+10512 = { # b_ng_03
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	5118.3.20 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = kn_elven_halls_holding
+		buildings = { kn_elven_halls_03 elven_forges_02 kn_lit_galleries_01 }
+	}
+	5497.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+10513 = { # b_ng_04
+	special_building_slot = bel1112_nargothrond_halls
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	5118.3.20 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = kn_elven_halls_holding
+		buildings = { kn_elven_halls_02 elven_markets_01 kn_lit_galleries_01 }
+		special_building = bel1112_nargothrond_halls
+	}
+	5497.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+10514 = { # b_ng_05
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	5118.3.20 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = kn_elven_halls_holding
+		buildings = { kn_elven_halls_02 elven_fletchers_01 }
+	}
+	5497.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+10525 = { # b_ng_06
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	5118.3.20 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = kn_elven_halls_holding
+		buildings = { kn_elven_halls_01 kn_spring_gardens_01 }
+	}
+	5497.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+10526 = { # b_ng_07
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	5118.3.20 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = kn_elven_halls_holding
+		buildings = { kn_elven_halls_02 kn_lit_galleries_01 }
+	}
+	5497.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+10527 = { # b_ng_08
+	special_building_slot = ng132_watch_sirion
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	5118.3.20 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = kn_elven_halls_holding
+		buildings = { kn_elven_halls_02 elven_barracks_01 }
+		special_building = ng132_watch_sirion
+	}
+	5497.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}

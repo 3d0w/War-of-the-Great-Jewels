@@ -1,0 +1,52 @@
+on_game_start = { on_actions = { bel1497_before_lobby } }
+bel1497_before_lobby = {
+ trigger = { game_start_date = 4972.1.1 }
+ effect = {
+  bel1497_setup_camps = yes
+  bel1497_setup_relations = yes
+  belalpha2_morgoth_head_of_faith = yes
+ }
+}
+on_game_start_after_lobby = { on_actions = { bel1497_after_lobby } }
+bel1497_after_lobby = {
+ trigger = { game_start_date = 4972.1.1 }
+ effect = {
+  if = {
+   limit = { NOT = { has_global_variable = bel1497_initialized } }
+   set_global_variable = { name = bel1497_initialized value = yes }
+   bel06_apply = yes
+   bel07_apply = yes
+   bel09_apply = yes
+   bel10_apply = yes
+   bel14_setup_mithrim = yes
+   bel15_apply_thangorodrim = yes
+   bel18_setup_camps = yes
+   bel19_set_house_heads = yes
+   bel1497_setup_camps = yes
+   bel1497_setup_relations = yes
+  belalpha2_morgoth_head_of_faith = yes
+   bel31_bornmir_denethor = yes
+   bel31_rebuild_elf_homelands = yes
+   bel1497_setup_silmarils = yes
+   character:bel26_melkor = {
+    bel1497_raise_morgoth_host = yes
+    trigger_event = { id = bel1497_setup.1 days = 1 }
+    if = { limit = { is_ai = no } trigger_event = { id = bel1497_intro.1 days = 1 } }
+   }
+   character:lineoffinwe3 = {
+    if = {
+     limit = { has_title = title:d_laamp_bel1497_feanor }
+     bel1497_raise_feanor_host = yes
+     trigger_event = { id = bel1497_intro.2 days = 1 }
+    }
+   }
+   character:lineoffinwe5 = {
+    if = {
+     limit = { has_title = title:d_laamp_bel1497_fingolfin }
+     bel1497_raise_fingolfin_host = yes
+     trigger_event = { id = bel1497_intro.3 days = 1 }
+    }
+   }
+  }
+ }
+}

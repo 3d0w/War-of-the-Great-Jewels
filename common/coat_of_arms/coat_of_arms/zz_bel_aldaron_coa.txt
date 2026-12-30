@@ -1,0 +1,123 @@
+﻿# Blason d'Oromë (dynastie Aldaron) : valide
+dynasty_bel_aldaron = {
+	pattern="pattern_horizontal_split_01.dds"
+	color1=rgb { 18 46 28 }
+	color2=rgb { 34 82 48 }
+	color3=yellow
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_cc_edain_border_26.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=yellow
+		texture="ce_cc_valar_01.dds"
+		instance={
+			position={ 0.500000 0.200000 }
+			scale={ 0.260000 0.260000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=white
+		texture="ce_greyhound_courant.dds"
+		instance={
+			position={ 0.500000 0.520000 }
+			scale={ 0.620000 0.620000 }
+			depth=3.010000
+		}
+	}
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_horn.dds"
+		instance={
+			position={ 0.500000 0.820000 }
+			scale={ 0.320000 0.320000 }
+			depth=4.010000
+		}
+	}
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_oak_leaf.dds"
+		instance={
+			position={ 0.150000 0.800000 }
+			scale={ 0.160000 0.160000 }
+			depth=5.010000
+			rotation=20
+		}
+		instance={
+			position={ 0.850000 0.800000 }
+			scale={ -0.160000 0.160000 }
+			depth=6.010000
+			rotation=340
+		}
+	}
+}
+house_bel_aldaron = {
+	pattern="pattern_horizontal_split_01.dds"
+	color1=rgb { 18 46 28 }
+	color2=rgb { 34 82 48 }
+	color3=yellow
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_cc_edain_border_26.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=yellow
+		texture="ce_cc_valar_01.dds"
+		instance={
+			position={ 0.500000 0.200000 }
+			scale={ 0.260000 0.260000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=white
+		texture="ce_greyhound_courant.dds"
+		instance={
+			position={ 0.500000 0.520000 }
+			scale={ 0.620000 0.620000 }
+			depth=3.010000
+		}
+	}
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_horn.dds"
+		instance={
+			position={ 0.500000 0.820000 }
+			scale={ 0.320000 0.320000 }
+			depth=4.010000
+		}
+	}
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		texture="ce_oak_leaf.dds"
+		instance={
+			position={ 0.150000 0.800000 }
+			scale={ 0.160000 0.160000 }
+			depth=5.010000
+			rotation=20
+		}
+		instance={
+			position={ 0.850000 0.800000 }
+			scale={ -0.160000 0.160000 }
+			depth=6.010000
+			rotation=340
+		}
+	}
+}

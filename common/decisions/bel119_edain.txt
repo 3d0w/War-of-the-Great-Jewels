@@ -1,0 +1,10 @@
+bel119_edain_audience_decision = {
+ desc = bel119_edain_audience_decision_desc
+ selection_tooltip = bel119_edain_audience_decision_tooltip
+ confirm_text = bel119_edain_audience_decision_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds" }
+ is_shown = { is_ai = no bel119_edain_audience_ready = yes }
+ is_valid = { bel119_edain_audience_ready = yes }
+ ai_check_interval = 0
+ effect = { bel119_open_edain_audience = yes }
+}

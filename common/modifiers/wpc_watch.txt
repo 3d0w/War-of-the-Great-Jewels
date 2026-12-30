@@ -1,0 +1,20 @@
+﻿# Character modifiers affect all archer regiments of Ermon's current
+# ruler and the army of the patrol captain respectively.
+wpc_watch_bowmasters = {
+ icon = martial_positive
+ archers_damage_mult = 0.15
+ archers_toughness_mult = 0.10
+}
+wpc_watch_scouts = {
+ icon = martial_positive
+ movement_speed = 0.20
+ forest_advantage = 10
+ deep_forest_advantage = 10
+ mallorn_forest_advantage = 10
+}
+# Province modifier on the holdings of each eligible county.
+wpc_watch_refuges = {
+ icon = martial_positive
+ fort_level = 1
+ defender_holding_advantage = 5
+}

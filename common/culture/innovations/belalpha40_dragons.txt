@@ -1,0 +1,12 @@
+innovation_belalpha40_fire_drakes = {
+ skill = martial group = culture_group_regional culture_era = culture_era_tribal
+ icon = "gfx/interface/icons/culture_innovations/innovation_maa_01.dds"
+ potential = { has_variable = belalpha40_fire_drakes_unlocked }
+ custom = unlock_belalpha40_fire_drakes flag = global_maa
+}
+innovation_belalpha40_winged_drakes = {
+ skill = martial group = culture_group_regional culture_era = culture_era_tribal
+ icon = "gfx/interface/icons/culture_innovations/innovation_maa_02.dds"
+ potential = { has_variable = belalpha40_winged_drakes_unlocked }
+ custom = unlock_belalpha40_winged_drakes flag = global_maa
+}

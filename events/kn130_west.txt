@@ -1,0 +1,30 @@
+﻿namespace = kn130_west
+
+kn130_west.1 = {
+ type = character_event
+ theme = war
+ title = kn130_arrival_title
+ desc = kn130_arrival_desc
+ left_portrait = { character = character:lineofmanwe animation = personality_bold }
+ right_portrait = { character = scope:kn130_enemy animation = personality_bold }
+ option = { name = kn130_arrival_ok }
+}
+
+kn130_west.2 = {
+ hidden = yes
+ trigger = {
+  this = character:lineofmanwe
+  is_alive = yes
+  scope:kn130_war ?= { using_cb = kn130_war_of_the_west primary_attacker = root }
+ }
+ immediate = { kn130_recheck_hosts = yes }
+}
+
+kn130_west.3 = {
+ hidden = yes
+ trigger = { this = character:lineofmanwe }
+ immediate = {
+  remove_character_flag = kn130_west_pending
+  trigger_event = lotr_war_events.0006
+ }
+}

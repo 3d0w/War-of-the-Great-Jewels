@@ -1,0 +1,23 @@
+﻿belalpha30_barad_eithel = {
+ type = special type_icon = "icon_wonder_numenorean_tower.dds"
+ asset = {
+  type = pdxmesh
+  name = "barad_eithel_twin_mesh"
+ }
+ construction_time = very_slow_construction_time
+ cost_gold = 1500
+ can_construct_potential = { this = province:9682 }
+ can_construct = { scope:holder = { is_elf = yes NOT = { culture = culture:bel138_fallen_eldar } } has_holding_type = elven_holding }
+ province_modifier = {
+  fort_level = 12
+  defender_holding_advantage = 24
+  supply_limit_mult = 0.35
+  stationed_maa_damage_mult = 0.3
+  stationed_maa_toughness_mult = 0.35
+ }
+ max_garrison = 3000 levy = 800
+ county_modifier = {
+  monthly_county_control_growth_add = 0.3
+ }
+ flag = travel_point_of_interest_martial
+}

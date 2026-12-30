@@ -1,0 +1,82 @@
+﻿wpc_ford_decision = {
+ title = wpc_ford_decision
+ desc = wpc_ford_decision_desc
+ selection_tooltip = wpc_ford_decision_tt
+ confirm_text = wpc_ford_decision_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_wulf_gather_oathsworn_warriors.dds" }
+ decision_group_type = realms_in_exile_major
+ sort_order = 91
+ is_shown = { wpc_ford_visible = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = {
+   text = wpc_clear_ford_tt
+   global_var:wpc_ermon_seat.title_province ?= { wpc_ford_clear = yes }
+  }
+ }
+ cost = { gold = wpc_ford_price }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_ford_decision_tt
+  hidden_effect = {
+   if = { limit = { wpc_ford_can_start = yes } wpc_ford_commission = yes }
+   else = { add_gold = wpc_ford_price }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active wpc_is_faithful = yes }
+ ai_will_do = { base = 95 modifier = { factor = 0 gold < wpc_ford_price } }
+}
+
+wpc_fund_ford_decision = {
+ title = wpc_fund_ford_decision
+ desc = wpc_fund_ford_decision_desc
+ selection_tooltip = wpc_fund_ford_decision_tt
+ confirm_text = wpc_fund_ford_decision_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 92
+ is_shown = { wpc_funding_visible = yes }
+ is_valid = {
+  gold >= 100
+  custom_tooltip = { text = wpc_aid_ready_tt wpc_funding_ready = yes }
+ }
+ effect = {
+  custom_tooltip = wpc_fund_ford_decision_tt
+  hidden_effect = { trigger_event = wpc_defence.1 }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active wpc_is_light_leader = yes }
+ ai_will_do = {
+  base = 70
+  modifier = { factor = 0 gold < 150 }
+ }
+}
+
+wpc_talan_decision = {
+ title = wpc_talan_decision
+ desc = wpc_talan_decision_desc
+ selection_tooltip = wpc_talan_decision_tt
+ confirm_text = wpc_talan_decision_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_grey_elven_archers.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 90
+ is_shown = { wpc_talan_visible = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_talan_ready_tt wpc_talan_any = yes }
+ }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_talan_decision_tt
+  hidden_effect = { trigger_event = wpc_defence.2 }
+ }
+ ai_check_interval = 12
+ ai_potential = { has_global_variable = wpc_active wpc_is_light_leader = yes }
+ ai_will_do = {
+  base = 35
+  modifier = { factor = 0 gold < 200 }
+ }
+}

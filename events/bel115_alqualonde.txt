@@ -1,0 +1,36 @@
+namespace = bel115_alqualonde
+
+bel115_alqualonde.1 = {
+ type = character_event
+ window = fullscreen_event
+ theme = elven
+ override_background = { reference = kinslaying }
+ title = bel115_alqualonde.1.t
+ desc = bel115_alqualonde.1.desc
+ option = { name = bel115_alqualonde.1.a custom_tooltip = bel115_alqualonde_hope_tt }
+}
+
+# Check Thingol alone. Public exposure uses the standard secret effect.
+bel115_alqualonde.2 = {
+ type = character_event
+ hidden = yes
+ trigger = { this = character:lineofelwe1 is_alive = yes }
+ immediate = {
+  if = {
+   limit = { has_global_variable = bel115_alqualonde_exposed }
+   bel116_apply_alqualonde_relations = yes
+  }
+  else_if = {
+   limit = { any_known_secret = { secret_type = secret_bel115_alqualonde } }
+   random_known_secret = {
+    limit = { secret_type = secret_bel115_alqualonde }
+    expose_secret = root
+   }
+  }
+  if = {
+   limit = { NOT = { has_global_variable = bel116_alqualonde_relations_applied } }
+   trigger_event = { id = bel115_alqualonde.2 days = 1 }
+  }
+  else = { remove_character_flag = bel116_thingol_alqualonde_watch }
+ }
+}

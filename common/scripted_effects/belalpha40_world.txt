@@ -1,0 +1,16 @@
+belalpha40_thangorodrim_falls = {
+ # Apply the reward independently of the number of readers and delivery retries.
+ if = { limit = { NOT = { has_global_variable = belalpha40_thangorodrim_fallen } }
+  set_global_variable = { name = belalpha40_thangorodrim_fallen value = yes }
+  add_elven_hope_global_effect = { VALUE = 30 HOPE_EFFECT = effect_belalpha40_thangorodrim_falls }
+ }
+ # One global dispatch prevents re-announcing the fall to every later player heir.
+ if = { limit = { NOT = { has_global_variable = belalpha41_fall_dispatched } }
+ set_global_variable = { name = belalpha41_fall_dispatched value = yes }
+ # Same-tick delivery also reaches a human defender before the death/game-over step.
+ every_player = { limit = { NOT = { has_character_flag = belalpha41_fall_notified } }
+  add_character_flag = belalpha41_fall_notified
+  trigger_event = belalpha40.11
+ }
+ }
+}

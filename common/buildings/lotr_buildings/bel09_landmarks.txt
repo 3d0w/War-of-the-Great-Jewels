@@ -1,0 +1,31 @@
+﻿bel09_throne_angband = {
+	type = special
+	construction_time = very_slow_construction_time
+	cost_gold = 2000
+	province_modifier = {
+		fort_level = 12
+		defender_holding_advantage = 20
+		stationed_maa_damage_mult = 0.20
+		stationed_maa_toughness_mult = 0.20
+	}
+	max_garrison = 4000
+	levy = 1500
+	character_modifier = {
+		men_at_arms_maintenance = -0.10
+	}
+	type_icon = "icon_wonder_minas_morgul.dds"
+}
+bel09_barad_nimras = {
+	type = special
+	type_icon = "icon_wonder_numenorean_tower.dds"
+	construction_time = very_slow_construction_time
+	cost_gold = 500
+	province_modifier = {
+		fort_level = 2
+		defender_holding_advantage = 3
+		supply_limit_mult = 0.10
+	}
+	county_modifier = {
+		development_growth_factor = 0.10
+	}
+}

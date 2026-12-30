@@ -1,0 +1,64 @@
+bm_bel1497 = {
+ start_date = 4954.1.1
+ is_playable = yes
+ recommended = no
+ group = bm_group_bel1497
+ weight = { value = 1000 }
+ character = {
+  name = "bel1490_thingol"
+  history_id = lineofelwe1
+  title = e_bel_doriath
+  dynasty = dynasty_elwe
+  type = male
+  birth = 1085.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = sindar
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 990 588 }
+  animation = personality_honorable
+ }
+ character = {
+  name = "bel1490_cirdan"
+  history_id = lineofcirdan
+  title = k_bel_falas
+  dynasty = dynasty_nowe
+  type = male
+  birth = 1032.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = falathrim
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 455 720 }
+  animation = personality_honorable
+ }
+ character = {
+  name = "bel1490_denethor"
+  history_id = lineoflenwe3
+  title = k_ossiriand
+  dynasty_house = house_bel09_denethor
+  type = male
+  birth = 1050.1.1
+  government = elven_government
+  religion = faith_nandorin
+  culture = laiquendi
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 1480 850 }
+  animation = personality_honorable
+ }
+ character = {
+  name = "bel1490_sauron"
+  history_id = lineofsauron
+  title = h_bel_lord_of_darkness
+  dynasty = dynasty_sauron
+  type = male
+  birth = 1.1.1
+  government = feudal_government
+  religion = dark_worship
+  culture = maiar_fallen
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_EASY"
+  position = { 1035 275 }
+  animation = personality_honorable
+ }
+}
+

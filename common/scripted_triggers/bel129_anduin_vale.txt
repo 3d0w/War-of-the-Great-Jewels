@@ -1,0 +1,31 @@
+# Province/character history holds the lobby faith; these checks cover startup courtiers.
+bel129_lenwe_vale_county = {
+ OR = {
+  this = title:c_aldford
+  this = title:c_astberg
+  this = title:c_audaghaim
+  this = title:c_beornsele
+  this = title:c_cirneford
+  this = title:c_eorcan
+  this = title:c_feldlaes
+  this = title:c_gladden_fields
+  this = title:c_holtwic
+  this = title:c_hudesfell
+  this = title:c_melburg
+  this = title:c_mernael
+  this = title:c_odarthalla
+  this = title:c_ramban
+  this = title:c_rhosghobel
+  this = title:c_rochir
+  this = title:c_sarn_lothduin
+  this = title:c_thorlorien
+  this = title:c_vinweald
+  this = title:c_wenoburga
+ }
+ holder ?= {
+  OR = {
+   this = character:lineoflenwe1
+   is_vassal_or_below_of = character:lineoflenwe1
+  }
+ }
+}

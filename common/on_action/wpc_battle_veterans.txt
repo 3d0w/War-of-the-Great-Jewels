@@ -1,0 +1,52 @@
+﻿# Unlike the signatory lists, actual combatants include reinforcements
+# and may leave the war before its conclusion. Do not poll the world.
+on_war_started = { on_actions = { wpc_battle_record_opening } }
+on_join_war_as_secondary = { on_actions = { wpc_battle_record_ally } }
+on_combat_end_winner = { on_actions = { wpc_battle_record_engagement } }
+on_siege_completion = { on_actions = { wpc_battle_record_siege } }
+
+# At declaration the global war reference has not been installed yet.
+wpc_battle_record_opening = {
+ trigger = { scope:war ?= { using_cb = wpc_temple_cb } }
+ effect = {
+  scope:war = {
+   save_temporary_scope_as = wpc_service_war
+   every_war_attacker = { wpc_battle_record_service = yes }
+   every_war_defender = { wpc_battle_record_service = yes }
+  }
+ }
+}
+wpc_battle_record_ally = {
+ trigger = { scope:war ?= { using_cb = wpc_temple_cb } }
+ effect = {
+  scope:war = { save_temporary_scope_as = wpc_service_war }
+  wpc_battle_record_service = yes
+ }
+}
+
+# RiE fires the winner hook once per combat and exposes both sides.
+# Match the actual war rather than any battle fought by the same rulers.
+wpc_battle_record_engagement = {
+ trigger = {
+  exists = global_var:wpc_war
+  combat.combat_war ?= { this = global_var:wpc_war using_cb = wpc_temple_cb }
+ }
+ effect = {
+  combat.combat_war = { save_temporary_scope_as = wpc_service_war }
+  wpc_battle_record_side = yes
+  enemy_side ?= { wpc_battle_record_side = yes }
+ }
+}
+wpc_battle_record_siege = {
+ trigger = {
+  exists = global_var:wpc_war
+  scope:war ?= { this = global_var:wpc_war using_cb = wpc_temple_cb }
+  exists = scope:barony.title_province
+ }
+ effect = {
+  scope:war = { save_temporary_scope_as = wpc_service_war }
+  scope:barony.title_province = {
+   every_army_in_location = { wpc_battle_record_siege_army = yes }
+  }
+ }
+}

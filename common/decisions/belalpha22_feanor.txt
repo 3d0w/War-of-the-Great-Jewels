@@ -1,0 +1,11 @@
+belalpha22_resume_journey = {
+ picture = { reference = gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds }
+ desc = belalpha22_resume_journey_desc
+ selection_tooltip = belalpha22_resume_journey_tooltip
+ confirm_text = belalpha22_resume_journey_confirm
+ is_shown = { this = character:lineoffinwe3 game_start_date = 4972.1.1 has_character_flag = belalpha22_story_started NOT = { has_character_flag = belalpha22_arrived } }
+ is_valid = { is_travelling = no is_in_army = no is_imprisoned = no }
+ effect = { belalpha22_start_journey = yes }
+ ai_check_interval = 7
+ ai_will_do = { base = 100 }
+}

@@ -1,0 +1,20 @@
+bel125_nogrod_trade_eligible = {
+ game_start_date = 5118.3.20
+ character:lineoffeanor4 ?= { is_alive = yes is_landed = yes has_title = title:k_bel_thargelion faith_is_good = yes }
+ title:k_nogrod.holder ?= { is_alive = yes is_landed = yes is_dwarf = yes faith_is_good = yes NOT = { this = character:lineoffeanor4 } }
+}
+bel125_nogrod_trade_active = {
+ bel125_nogrod_trade_eligible = yes
+ global_var:bel125_nogrod_trade_dwarf ?= { this = title:k_nogrod.holder has_character_modifier = bel125_nogrod_trade_dwarf }
+ character:lineoffeanor4 = { has_character_modifier = bel125_nogrod_trade_caranthir }
+}
+bel125_belegost_trade_eligible = {
+ game_start_date = 5118.3.20
+ character:lineoffeanor4 ?= { is_alive = yes is_landed = yes has_title = title:k_bel_thargelion faith_is_good = yes }
+ title:k_belegost.holder ?= { is_alive = yes is_landed = yes is_dwarf = yes faith_is_good = yes NOT = { this = character:lineoffeanor4 } }
+}
+bel125_belegost_trade_active = {
+ bel125_belegost_trade_eligible = yes
+ global_var:bel125_belegost_trade_dwarf ?= { this = title:k_belegost.holder has_character_modifier = bel125_belegost_trade_dwarf }
+ character:lineoffeanor4 = { has_character_modifier = bel125_belegost_trade_caranthir }
+}

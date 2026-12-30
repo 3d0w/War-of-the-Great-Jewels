@@ -1,0 +1,31 @@
+﻿on_death = { on_actions = { bel133_thingol_death } }
+
+bel133_thingol_death = {
+ trigger = {
+  this = character:lineofelwe1
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+ }
+ effect = {
+  set_global_variable = { name = bel133_girdle_lifted value = yes }
+  character:lineofmelian ?= {
+   if = {
+    limit = { is_alive = yes }
+    if = {
+     limit = { NOT = { has_trait = sailed_west } }
+     add_trait = sailed_west
+     set_variable = { name = sailed_west_date value = current_year }
+     create_character_memory = { type = sailed_west_memory }
+    }
+    if = { limit = { is_imprisoned = yes } release_from_prison = yes }
+    if = { limit = { is_ruler = yes } depose = yes }
+    if = {
+     limit = {
+      character:lineofingwe2 ?= { is_alive = yes is_ruler = yes }
+      NOT = { employer = character:lineofingwe2 }
+     }
+     set_employer = character:lineofingwe2
+    }
+   }
+  }
+ }
+}

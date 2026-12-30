@@ -1,0 +1,764 @@
+﻿3108 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	8990.1.1 = {
+		buildings = {
+			elven_settlement_02
+			elven_markets_01
+			tree_flet_02
+		}
+	}
+	11014.12.22 = {
+		special_building_slot = wonder_caras_galadhon
+		special_building = wonder_caras_galadhon
+		buildings = {
+			elven_settlement_05
+			elven_barracks_05
+			tree_flet_05
+		}
+		duchy_capital_building = sanctuary_groves_02
+	}
+	12136.9.3 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_caras_galadhon_abandoned_01
+		special_building = wonder_caras_galadhon_abandoned_02
+		buildings = {
+			bear_den
+		}
+	}
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = elven_holding
+		special_building_slot = wonder_caras_galadhon
+	
+		buildings = { elven_settlement_05 elven_forestry_03 elven_library_02 elven_markets_03 elven_citadel_02 }
+	}
+
+	4972.1.1 = {
+		holding = elven_holding
+		culture = nandor
+		religion = faith_nandorin
+		buildings = { elven_settlement_05 elven_forestry_03 elven_library_02 elven_markets_03 elven_citadel_02 }
+	}
+
+	5118.3.20 = {
+		holding = elven_holding
+		culture = nandor
+		religion = faith_nandorin
+		buildings = { elven_settlement_05 elven_forestry_03 elven_library_02 elven_markets_03 elven_citadel_02 }
+	}
+
+	5593.1.1 = {
+		holding = wastelands_holding
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		buildings = {  }
+	}
+}
+3109 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = none
+	}
+
+	4972.1.1 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		holding = none
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+}
+3110 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = none
+	}
+
+	4972.1.1 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		holding = none
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+}
+3111 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = none
+	}
+
+	4972.1.1 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		holding = none
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+}
+3112 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	8990.1.1 = {
+		buildings = {
+			elven_settlement_03
+			tree_flet_03
+			elven_hunting_grounds_03
+		}
+	}
+	12069.4.17 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wolf_den
+		}
+	}
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = elven_holding
+	
+		buildings = { elven_settlement_01 elven_forestry_01 elven_markets_01 }
+	}
+
+	4972.1.1 = {
+		holding = elven_holding
+		culture = nandor
+		religion = faith_nandorin
+		buildings = { elven_settlement_01 elven_forestry_01 elven_markets_01 }
+	}
+
+	5118.3.20 = {
+		holding = elven_holding
+		culture = nandor
+		religion = faith_nandorin
+		buildings = { elven_settlement_01 elven_forestry_01 elven_markets_01 }
+	}
+
+	5593.1.1 = {
+		holding = wastelands_holding
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		buildings = {  }
+	}
+}
+3113 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = none
+	}
+
+	4972.1.1 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		holding = none
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+}
+3114 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = none
+	}
+
+	4972.1.1 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		holding = none
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+}
+3115 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	8990.1.1 = {
+		buildings = {
+			elven_settlement_04
+			tree_flet_04
+			elven_markets_04
+		}
+	}
+	12100.2.5 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bear_den
+		}
+	}
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = elven_holding
+	
+		buildings = { elven_settlement_02 elven_forestry_02 elven_hunting_grounds_01 }
+	}
+
+	4972.1.1 = {
+		holding = elven_holding
+		culture = nandor
+		religion = faith_nandorin
+		buildings = { elven_settlement_02 elven_forestry_02 elven_hunting_grounds_01 }
+	}
+
+	5118.3.20 = {
+		holding = elven_holding
+		culture = nandor
+		religion = faith_nandorin
+		buildings = { elven_settlement_02 elven_forestry_02 elven_hunting_grounds_01 }
+	}
+
+	5593.1.1 = {
+		holding = wastelands_holding
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		buildings = {  }
+	}
+}
+3116 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = none
+	}
+
+	4972.1.1 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		holding = none
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+}
+3117 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = nandor
+		religion = faith_nandorin
+		holding = none
+	}
+
+	4972.1.1 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5118.3.20 = {
+		holding = none
+		culture = nandor
+		religion = faith_nandorin
+	}
+
+	5593.1.1 = {
+		holding = none
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+}
+3118 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	8990.1.1 = {
+		buildings = {
+			elven_settlement_03
+			tree_flet_03
+			elven_fletchers_03
+		}
+	}
+	12060.12.4 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bear_den
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+3119 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3120 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3121 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3122 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	8990.1.1 = {
+		buildings = {
+			elven_settlement_03
+			tree_flet_03
+			elven_barracks_03
+		}
+	}
+	12123.8.22 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bear_den
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+3123 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3124 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3125 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	8990.1.1 = {
+		buildings = {
+			elven_settlement_03
+			tree_flet_03
+			elven_mustering_grounds_01
+		}
+	}
+	12094.10.30 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bear_den
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+3126 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3127 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3128 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3129 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	8990.1.1 = {
+		buildings = {
+			elven_settlement_02
+			tree_flet_02
+			elven_hunting_grounds_02
+		}
+	}
+	12081.2.14 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wolf_den
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+3130 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3131 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+3132 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	8990.1.1 = {
+		buildings = {
+			elven_settlement_02
+			tree_flet_02
+			elven_hunting_grounds_02
+		}
+	}
+	12087.8.11 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wolf_den
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+3133 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+173 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	1.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11800.1.1 = {
+		culture = leofring
+		religion = faith_fey_court
+		holding = tribal_holding
+	}
+	12082.4.12 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+175 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	11014.7.9 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+	11800.1.1 = {
+		culture = leofring
+		religion = faith_fey_court
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+174 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	11014.7.9 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+	11800.1.1 = {
+		culture = leofring
+		religion = faith_fey_court
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+180 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	1.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11800.1.1 = {
+		culture = leofring
+		religion = faith_fey_court
+		holding = tribal_holding
+	}
+	12082.4.12 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+176 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	11014.7.9 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+	11800.1.1 = {
+		culture = leofring
+		religion = faith_fey_court
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+179 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = none
+	11014.7.9 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+	11800.1.1 = {
+		culture = leofring
+		religion = faith_fey_court
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+178 = {
+	culture = galadhrim
+	religion = faith_eldar
+	holding = elven_holding
+	1.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	11750.2.19 = {
+		culture = leofring
+		religion = faith_fey_court
+		holding = tribal_holding
+	}
+	11920.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	12057.5.29 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+3134 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+177 = {
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}

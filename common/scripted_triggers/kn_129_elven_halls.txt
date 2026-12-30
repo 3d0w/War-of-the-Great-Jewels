@@ -1,0 +1,16 @@
+﻿# Character. Preserve racial checks for the Fallen while separating holding rights.
+kn_can_hold_elven_halls = {
+ bel124_uses_elven_holdings = yes
+}
+
+# Province. Only a neighbouring landed surface province counts. Not rock, water or another hall.
+kn_halls_surface_exit = {
+ custom_description = {
+  text = kn_129_halls_surface_exit_tt
+  terrain = halls
+  any_neighboring_province = {
+   exists = county
+   NOT = { terrain = halls }
+  }
+ }
+}

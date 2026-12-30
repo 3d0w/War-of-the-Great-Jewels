@@ -1,0 +1,12 @@
+﻿l_korean:
+ bel120_union_host: "놀도르의 연합 군세"
+ bel120_union_t: "놀도르의 연합 군세"
+ bel120_union_d: "동료들이 하나의 깃발 아래 모였습니다.\n\n기존 군세: [ROOT.Char.MakeScope.Var('bel120_union_before').GetValue|0]\n합류한 전사: [ROOT.Char.MakeScope.Var('bel120_union_incoming').GetValue|0]\n연합 군세: [ROOT.Char.MakeScope.Var('bel120_union_total').GetValue|0]"
+ bel120_union_a: "함께 진군하자."
+ bel120_raid_warning_a: "무기를 들어라!"
+ bel120_raid_falas_t: "앙그반드의 그림자 — 에글라레스트"
+ bel120_raid_falas_d: "모르고스가 앙그반드로 돌아왔다. 정찰병은 오르크 군세가 에글라레스트로 진군하고 있다고 전한다. 적이 전쟁을 선포했다. 전사들을 모아야 한다."
+ bel120_raid_doriath_t: "앙그반드의 그림자 — 브레실"
+ bel120_raid_doriath_d: "모르고스가 앙그반드로 돌아왔다. 정찰병은 오르크 군세가 브레실로 진군하고 있다고 전한다. 적이 전쟁을 선포했다. 전사들을 모아야 한다."
+ bel120_raid_ossiriand_t: "앙그반드의 그림자 — 라스로리엘"
+ bel120_raid_ossiriand_d: "모르고스가 앙그반드로 돌아왔다. 정찰병은 오르크 군세가 라스로리엘로 진군하고 있다고 전한다. 적이 전쟁을 선포했다. 전사들을 모아야 한다."

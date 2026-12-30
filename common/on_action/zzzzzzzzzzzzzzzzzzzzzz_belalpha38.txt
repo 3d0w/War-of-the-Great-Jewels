@@ -1,0 +1,24 @@
+﻿on_game_start_after_lobby = { on_actions = { belalpha38_start } }
+belalpha38_start = { trigger = { bel1497_early_start_trigger = yes } effect = {
+ character:lineoffinwe3 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffinwe5 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:bel26_melkor ?= {
+  if = { limit = { is_alive = yes bel_pre_exile_bookmark = yes } bel19_morgoth_difficulty = yes }
+  else_if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes }
+ }
+ character:bel_awake_fankil ?= { if = { limit = { is_alive = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_morthur ?= { if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_gorthul ?= { if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_hurath ?= { if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_durzag ?= { if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_narthur ?= { if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha33_gorgash ?= { if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha33_uglukh ?= { if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha33_burzag ?= { if = { limit = { is_alive = yes is_ruler = yes } belalpha38_evil_difficulty = yes } }
+} }
+on_combat_end_winner = { on_actions = { belalpha38_record_survivors } }
+belalpha38_record_survivors = { trigger = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } } effect = {
+ character:lineoffinwe3 = { if = { limit = { is_alive = yes has_character_flag = belalpha38_host_tracked } belalpha38_read_host = yes } }
+ character:lineoffinwe5 = { if = { limit = { is_alive = yes has_character_flag = belalpha38_host_tracked } belalpha38_read_host = yes } }
+ character:lineoffeanor1 = { if = { limit = { is_alive = yes has_character_flag = belalpha38_host_tracked } belalpha38_read_host = yes } }
+} }

@@ -1,0 +1,9 @@
+bel1497_high_king_noldor = {
+ type = character
+ gender = male
+ special = holder
+ tier = empire
+ priority = 2000
+ titles = { e_noldor }
+ flavourization_rules = { top_liege = no only_holder = yes }
+}

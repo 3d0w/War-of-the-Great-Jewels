@@ -1,0 +1,217 @@
+﻿# Fixed resources in the two original halls. No free mines or holding conversion.
+wpc_kn_ensure_deposits = {
+ province:10888 = {
+  if = {
+   limit = { NOT = { has_province_modifier = mining_gold_province_modifier } }
+   add_province_modifier = mining_gold_province_modifier
+  }
+ }
+ province:10890 = {
+  if = {
+   limit = { NOT = { has_province_modifier = mining_iron_province_modifier } }
+   add_province_modifier = mining_iron_province_modifier
+  }
+ }
+}
+
+# Only the capital duchy. One returned-land transaction for seven titles.
+# The individually checked baronies are transferred explicitly.
+wpc_kn_grant = {
+ create_title_and_vassal_change = { type = returned save_scope_as = wpc_kn_change add_claim_on_loss = no }
+ title:d_wpc_kn_01 = { change_title_holder = { holder = scope:wpc_kn_duke change = scope:wpc_kn_change } }
+ title:c_wpc_kn_01 = { change_title_holder = { holder = scope:wpc_kn_duke change = scope:wpc_kn_change } }
+ title:b_wpc_kn_01 = { change_title_holder = { holder = scope:wpc_kn_duke change = scope:wpc_kn_change } }
+ title:c_wpc_kn_02 = { change_title_holder = { holder = scope:wpc_kn_duke change = scope:wpc_kn_change } }
+ title:b_wpc_kn_02 = { change_title_holder = { holder = scope:wpc_kn_duke change = scope:wpc_kn_change } }
+ title:c_wpc_kn_03 = { change_title_holder = { holder = scope:wpc_kn_duke change = scope:wpc_kn_change } }
+ title:b_wpc_kn_03 = { change_title_holder = { holder = scope:wpc_kn_duke change = scope:wpc_kn_change } }
+ resolve_title_and_vassal_change = scope:wpc_kn_change
+}
+
+# One immediate fallback for titles the wilderness holder retained.
+# No delayed confiscation, no already settled title can be taken.
+wpc_kn_finish_title = {
+ if = {
+  limit = {
+   NOT = { has_title = title:$SEAT$ }
+   title:$SEAT$ = { bel_awake_empty_title = yes }
+  }
+  get_title = title:$SEAT$
+ }
+}
+
+wpc_kn_populate_hall = {
+ title:$COUNTY$ = {
+  set_county_culture = culture:angband_orcs
+  set_county_faith = faith:dark_worship
+ }
+ province:$HALL$ = {
+  if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+  if = { limit = { NOT = { has_building_or_higher = $DEPTH$ } } add_building = $DEPTH$ }
+  if = { limit = { NOT = { has_building_or_higher = $BUILDING$ } } add_building = $BUILDING$ }
+ }
+ title:$BARONY$ = { set_capital_barony = yes }
+}
+
+# Character scope, the new duke. Grant no troops and no other land.
+wpc_kn_seat_duke = {
+ wpc_kn_finish_title = { SEAT = d_wpc_kn_01 }
+ wpc_kn_finish_title = { SEAT = c_wpc_kn_01 }
+ wpc_kn_finish_title = { SEAT = b_wpc_kn_01 }
+ wpc_kn_finish_title = { SEAT = c_wpc_kn_02 }
+ wpc_kn_finish_title = { SEAT = b_wpc_kn_02 }
+ wpc_kn_finish_title = { SEAT = c_wpc_kn_03 }
+ wpc_kn_finish_title = { SEAT = b_wpc_kn_03 }
+ if = {
+  limit = { wpc_kn_holds_vaults = yes }
+  wpc_kn_populate_hall = {
+   COUNTY = c_wpc_kn_01 BARONY = b_wpc_kn_01 HALL = 10888
+   DEPTH = dwarven_depths_03 BUILDING = uruk_pits_01
+  }
+  wpc_kn_populate_hall = {
+   COUNTY = c_wpc_kn_02 BARONY = b_wpc_kn_02 HALL = 10889
+   DEPTH = dwarven_depths_02 BUILDING = slave_mines_01
+  }
+  wpc_kn_populate_hall = {
+   COUNTY = c_wpc_kn_03 BARONY = b_wpc_kn_03 HALL = 10890
+   DEPTH = dwarven_depths_02 BUILDING = furnaces_01
+  }
+  wpc_kn_ensure_deposits = yes
+  set_primary_title_to = title:d_wpc_kn_01
+  change_government = orcish_government
+  if = {
+   limit = { exists = liege }
+   create_title_and_vassal_change = { type = independency save_scope_as = wpc_kn_freedom add_claim_on_loss = no }
+   becomes_independent = { change = scope:wpc_kn_freedom }
+   resolve_title_and_vassal_change = scope:wpc_kn_freedom
+  }
+  bel134_finish_settlement = { COUNTY = title:c_wpc_kn_01 }
+ }
+}
+
+# These Orcs arrive with the founding duke. Fankil remains the decision root.
+# Let the new ruler select councillors and commanders from his own court.
+wpc_kn_create_retainer = {
+ create_character = {
+  employer = scope:wpc_kn_duke
+  location = province:10888
+  culture = culture:angband_orcs
+  faith = faith:dark_worship
+  dynasty = none
+  gender_female_chance = 0
+  age = { 20 35 }
+  random_traits = no
+  $SKILL$ = { $LOW$ $HIGH$ }
+  trait = $EDUCATION$
+  trait = $FIRST$
+  trait = $SECOND$
+  trait = $THIRD$
+  save_scope_as = $OFFICER$
+ }
+}
+
+wpc_kn_first_court = {
+ # Captain and champion
+ wpc_kn_create_retainer = {
+  OFFICER = wpc_kn_captain
+  SKILL = martial LOW = 8 HIGH = 11 EDUCATION = education_martial_3
+  FIRST = brave SECOND = ambitious THIRD = stubborn
+ }
+ wpc_kn_create_retainer = {
+  OFFICER = wpc_kn_champion
+  SKILL = prowess LOW = 12 HIGH = 16 EDUCATION = education_martial_2
+  FIRST = wrathful SECOND = callous THIRD = brave
+ }
+ # Quartermaster, spy, envoy and keeper of the rites
+ wpc_kn_create_retainer = {
+  OFFICER = wpc_kn_quartermaster
+  SKILL = stewardship LOW = 7 HIGH = 10 EDUCATION = education_stewardship_3
+  FIRST = diligent SECOND = greedy THIRD = patient
+ }
+ wpc_kn_create_retainer = {
+  OFFICER = wpc_kn_spy
+  SKILL = intrigue LOW = 7 HIGH = 10 EDUCATION = education_intrigue_3
+  FIRST = deceitful SECOND = patient THIRD = cynical
+ }
+ wpc_kn_create_retainer = {
+  OFFICER = wpc_kn_envoy
+  SKILL = diplomacy LOW = 8 HIGH = 11 EDUCATION = education_diplomacy_2
+  FIRST = gregarious SECOND = ambitious THIRD = deceitful
+ }
+ wpc_kn_create_retainer = {
+  OFFICER = wpc_kn_keeper
+  SKILL = learning LOW = 8 HIGH = 11 EDUCATION = education_learning_2
+  FIRST = zealous SECOND = sadistic THIRD = stubborn
+ }
+ # Use the same diarchy and heir effects as RiE's appointment interaction.
+ # Only the founding duke appoints this captain. Duels remain under RiE control.
+ if = {
+  limit = {
+   lotr_may_appoint_heir_to_orc_realm_trigger = yes
+   scope:wpc_kn_captain ?= { is_alive = yes is_adult = yes is_courtier_of = scope:wpc_kn_duke }
+  }
+  try_start_diarchy = lotr_orc_second_in_command
+  set_diarch = scope:wpc_kn_captain
+  set_designated_heir_unsafe = scope:wpc_kn_captain
+ }
+}
+
+# Fankil pays the decision cost. The new duke brings his own treasure.
+# The vacancy guard is checked again after character creation.
+wpc_kn_found = {
+ if = {
+  limit = { wpc_kn_can_propose = yes wpc_fankil_available = yes wpc_kn_empty = yes }
+  create_character = {
+   location = province:10888
+   culture = culture:angband_orcs
+   faith = faith:dark_worship
+   dynasty = generate
+   gender_female_chance = 0
+   age = { 25 36 }
+   random_traits = no
+   diplomacy = { 5 9 }
+   stewardship = { 8 12 }
+   martial = { 10 14 }
+   intrigue = { 6 11 }
+   prowess = { 12 17 }
+   trait = education_martial_3
+   trait = rough_terrain_expert
+   trait = brave
+   trait = ambitious
+   trait = callous
+   save_scope_as = wpc_kn_duke
+   after_creation = {
+    set_variable = { name = grant_wilderness_titles value = yes days = 2 }
+   }
+  }
+  if = {
+   limit = {
+    scope:wpc_kn_duke ?= { is_alive = yes is_landed = no }
+    wpc_kn_empty = yes
+   }
+   wpc_kn_grant = yes
+   scope:wpc_kn_duke = { wpc_kn_seat_duke = yes }
+   if = {
+    limit = {
+     scope:wpc_kn_duke = {
+      wpc_kn_holds_vaults = yes
+      is_landed = yes
+      is_independent_ruler = yes
+     }
+    }
+    scope:wpc_kn_duke = {
+     if = { limit = { gold < 0 } add_gold = { value = 0 subtract = scope:wpc_kn_duke.gold } }
+     add_gold = 500
+     add_prestige_experience = 500
+     wpc_kn_first_court = yes
+     wpc_kn_pledge = yes
+    }
+    wpc_record_move = { KIND = duke POINTS = 8 }
+    if = { limit = { is_ai = no } trigger_event = wpc_kn.1 }
+   }
+   else = { add_gold = 500 add_prestige = 500 }
+  }
+  else = { add_gold = 500 add_prestige = 500 }
+ }
+ else = { add_gold = 500 add_prestige = 500 }
+}

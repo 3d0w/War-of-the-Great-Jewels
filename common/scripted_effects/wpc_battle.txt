@@ -1,0 +1,188 @@
+﻿# Called on the current ruler of Hildorien as soon as the last point is earned.
+wpc_launch_war = {
+ if = {
+  limit = { wpc_ready_to_fight = yes }
+  save_scope_as = wpc_coastal_duke
+  if = {
+   limit = { wpc_temple_in_realm = { DUKE = scope:wpc_coastal_duke } }
+   title:c_bel_romenfalas = { save_scope_as = wpc_battle_goal }
+  }
+  # A neutral realm could already have held the Awakening at settlement.
+  # Use the duke's local seat in that exceptional case, never a foreign coast.
+  else_if = {
+   limit = { capital_county.de_jure_liege ?= title:d_bel_hildorien }
+   capital_county = { save_scope_as = wpc_battle_goal }
+  }
+  else_if = {
+   limit = { any_held_title = { tier = tier_county de_jure_liege = title:d_bel_hildorien } }
+   random_held_title = {
+    limit = { tier = tier_county de_jure_liege = title:d_bel_hildorien }
+    save_scope_as = wpc_battle_goal
+   }
+  }
+  else = { capital_county = { save_scope_as = wpc_battle_goal } }
+  set_global_variable = { name = wpc_war_target value = scope:wpc_battle_goal }
+  set_global_variable = wpc_opening
+  remove_global_variable = wpc_active
+  title:k_pal_avari.holder = {
+   start_war = {
+    cb = wpc_temple_cb
+    target = scope:wpc_coastal_duke
+    target_title = scope:wpc_battle_goal
+   }
+   random_character_war = {
+    limit = {
+     using_cb = wpc_temple_cb
+     primary_attacker = title:k_pal_avari.holder
+     primary_defender = scope:wpc_coastal_duke
+    }
+    set_global_variable = { name = wpc_war value = this }
+   }
+  }
+  remove_global_variable = wpc_opening
+  if = {
+   limit = { exists = global_var:wpc_war }
+   struggle:wpc_palisor_struggle ?= { end_struggle = yes }
+   if = { limit = { has_global_variable = wpc_pending_war } remove_global_variable = wpc_pending_war }
+   wpc_muster_both_coalitions = yes
+   wpc_cancel_unused_aid = yes
+   every_player = { limit = { wpc_coalition_member = yes } trigger_event = wpc.8 }
+  }
+  else_if = {
+   # If CK3 refuses the declaration, no troops, morale or siege modifiers
+   # have been issued. Keep the crisis open for a later attempt.
+   limit = { NOT = { has_global_variable = wpc_battle_concluded } }
+   remove_global_variable = wpc_war_target
+   set_global_variable = wpc_active
+  }
+ }
+}
+
+# Character. Never add a combatant twice, including automatic allies and
+# inherited commitments. Mercenary camps and pledged adventurers use their
+# own regiments rather than receiving copies at the war's outbreak.
+wpc_enlist_combatant = {
+ if = {
+  limit = { is_alive = yes OR = { is_ruler = yes is_landless_adventurer = yes } is_wastelands = no }
+  save_temporary_scope_as = wpc_recruit
+  global_var:wpc_war = {
+   if = {
+    limit = {
+     NOR = {
+      is_attacker = scope:wpc_recruit
+      is_defender = scope:wpc_recruit
+     }
+    }
+    add_$SIDE$ = scope:wpc_recruit
+   }
+  }
+ }
+}
+
+wpc_muster_both_coalitions = {
+ every_in_global_list = {
+  variable = wpc_light
+  limit = {
+   has_character_flag = wpc_light_member
+   NOT = { has_character_flag = wpc_dark_member }
+  }
+  wpc_enlist_combatant = { SIDE = attacker }
+ }
+ every_in_global_list = {
+  variable = wpc_dark
+  limit = {
+   has_character_flag = wpc_dark_member
+   NOT = { has_character_flag = wpc_light_member }
+  }
+  wpc_enlist_combatant = { SIDE = defender }
+ }
+ if = {
+  limit = { has_global_variable = wpc_sappers }
+  global_var:wpc_war_target.title_province ?= { add_province_modifier = { modifier = wpc_sapper_works } }
+ }
+ # No call-up decision. Resolve the real vassals at mobilisation time.
+ if = {
+  limit = {
+   OR = {
+    title:d_pal_02.holder ?= { is_vassal_or_below_of = title:k_pal_avari.holder }
+    title:d_pal_04.holder ?= { is_vassal_or_below_of = title:k_pal_avari.holder }
+   }
+  }
+  set_global_variable = wpc_forest
+  if = {
+   limit = {
+    has_global_variable = wpc_wolves
+    NOT = { has_global_variable = wpc_bavor_light }
+   }
+   # No phantom troops while the two duchies are cut off. The delayed
+   # on-action checks that this war still exists when the roads reopen.
+   global_var:wpc_war.primary_attacker = {
+    trigger_event = { on_action = wpc_reopen_passes days = 90 }
+   }
+   # Backups if the king dies during those 90 days. The first surviving
+   # recipient resolves both duchies once and disables the other callbacks.
+   title:d_pal_02.holder ?= {
+    if = {
+     limit = { is_vassal_or_below_of = title:k_pal_avari.holder }
+     trigger_event = { on_action = wpc_reopen_passes days = 90 }
+    }
+   }
+   title:d_pal_04.holder ?= {
+    if = {
+     limit = { is_vassal_or_below_of = title:k_pal_avari.holder }
+     trigger_event = { on_action = wpc_reopen_passes days = 90 }
+    }
+   }
+  }
+  else = { wpc_muster_forest = yes }
+ }
+}
+
+wpc_muster_forest = {
+ set_global_variable = wpc_forest_ready
+ title:d_pal_02.holder ?= {
+  if = {
+   limit = { wpc_forest_contingent = yes }
+   wpc_enlist_combatant = { SIDE = attacker }
+  }
+ }
+ title:d_pal_04.holder ?= {
+  if = {
+   limit = { wpc_forest_contingent = yes }
+   wpc_enlist_combatant = { SIDE = attacker }
+  }
+ }
+}
+
+# The outcome guard is set before any death or title loss can fire another
+# callback. Only a decisive result can schedule the migrations.
+wpc_close_battle = {
+ if = {
+  limit = { NOT = { has_global_variable = wpc_battle_concluded } }
+  set_global_variable = wpc_battle_concluded
+  struggle:wpc_palisor_struggle ?= { end_struggle = yes }
+  set_global_variable = $OUTCOME$
+  wpc_resolve_winner = yes
+  if = {
+   limit = { has_global_variable = wpc_war }
+   remove_global_variable = wpc_war
+  }
+  if = {
+   limit = { has_global_variable = wpc_forest_ready }
+   remove_global_variable = wpc_forest_ready
+  }
+  if = {
+   limit = { exists = global_var:wpc_war_target }
+   global_var:wpc_war_target.title_province ?= {
+    if = { limit = { has_province_modifier = wpc_sapper_works } remove_province_modifier = wpc_sapper_works }
+   }
+   remove_global_variable = wpc_war_target
+  }
+  else = {
+   # This war may have started on the previous build.
+   province:10846 = {
+    if = { limit = { has_province_modifier = wpc_sapper_works } remove_province_modifier = wpc_sapper_works }
+   }
+  }
+ }
+}

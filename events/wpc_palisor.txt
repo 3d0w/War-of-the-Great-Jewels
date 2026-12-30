@@ -1,0 +1,224 @@
+﻿namespace = wpc
+# One travel plan for the outward journey and the return. The court,
+# original host, provisions and rally point all stay at the Echoing Halls.
+wpc.1 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  wotgj_pa_bookmarks = yes
+  this = character:bel_awake_fankil
+  has_character_flag = wpc_journey
+  has_title = title:c_bel166_echo_01
+  NOT = { has_global_variable = wpc_returned }
+ }
+ immediate = {
+  if = { limit = { has_global_variable = wpc_oath } wpc_check_home = yes }
+  if = { limit = { NOT = { has_global_variable = wpc_oath } } wpc_visit = yes }
+  if = {
+   limit = { has_global_variable = wpc_active NOT = { has_global_variable = wpc_returned } }
+   trigger_event = { id = wpc.1 days = 15 }
+  }
+ }
+}
+wpc.2 = {
+ type = character_event hidden = yes
+ trigger = { wpc_can_visit = yes has_character_flag = wpc_journey }
+ immediate = { wpc_open_oath = yes }
+}
+wpc.3 = {
+ type = character_event hidden = yes
+ trigger = { has_character_flag = wpc_journey has_global_variable = wpc_active }
+ immediate = { wpc_check_home = yes }
+}
+
+wpc.4 = {
+ type = character_event
+ window = fullscreen_event_with_portrait
+ theme = court
+ override_background = { reference = bp3_coast }
+ title = wpc_switch_title
+ desc = {
+  desc = wpc.4.d
+  desc = wpc_switch_news
+ }
+ left_portrait = { character = global_var:wotgj_pa_father_ermon }
+ right_portrait = { character = global_var:wotgj_pa_father_elmir }
+ center_portrait = { character = character:bel_awake_fankil }
+ trigger = { wpc_switch_window = yes }
+ option = { name = bel_awake.keep }
+ option = {
+  name = bel_awake.play_ermon
+  trigger = { wpc_switch_ermon = yes }
+  ai_chance = { base = 0 }
+  if = {
+   limit = { wpc_switch_ermon = yes }
+   set_player_character = global_var:wotgj_pa_father_ermon
+  }
+ }
+ option = {
+  name = bel_awake.play_elmir
+  trigger = { wpc_switch_elmir = yes }
+  ai_chance = { base = 0 }
+  if = {
+   limit = { wpc_switch_elmir = yes }
+   set_player_character = global_var:wotgj_pa_father_elmir
+  }
+ }
+ option = {
+  name = bel118_play_fankil
+  trigger = { wpc_switch_fankil = yes }
+  ai_chance = { base = 0 }
+  if = {
+   limit = { wpc_switch_fankil = yes }
+   set_player_character = character:bel_awake_fankil
+  }
+ }
+}
+
+wpc.5 = {
+ type = character_event
+ theme = court
+ override_background = { reference = throne_room_orc }
+ title = wpc.5.t
+ desc = {
+  desc = wpc.5.d
+  
+ }
+ left_portrait = { character = root }
+ trigger = { is_ai = no }
+ 
+ option = { name = wpc_ok }
+}
+
+wpc.6 = {
+ type = character_event
+ theme = court
+ override_background = { reference = temple_generic }
+ title = wpc.6.t
+ desc = {
+  desc = wpc.6.d
+  
+ }
+ left_portrait = { character = title:d_bel_hildorien.holder }
+ trigger = { is_ai = no }
+ 
+ option = { name = wpc_ok }
+}
+
+wpc.7 = {
+ type = character_event
+ theme = court
+ override_background = { reference = wilderness_forest }
+ title = wpc.7.t
+ desc = {
+  desc = wpc.7.d
+  
+ }
+ left_portrait = { character = root }
+ trigger = { is_ai = no }
+ 
+ option = { name = wpc_ok }
+}
+
+wpc.8 = {
+ type = character_event
+ theme = martial
+ override_background = { reference = army_camp }
+ title = wpc.8.t
+ desc = wpc.8.d
+ left_portrait = { character = title:k_pal_avari.holder }
+ right_portrait = { character = title:d_bel_hildorien.holder }
+ trigger = { is_ai = no }
+ 
+ option = { name = wpc_ok }
+}
+
+wpc.11 = {
+ type = character_event
+ theme = court
+ override_background = { reference = elven_holding }
+ title = wpc.11.t
+ desc = {
+  desc = wpc.11.d
+  
+ }
+ trigger = { has_global_variable = wpc_active wpc_child_uncommitted = yes }
+ 
+
+ option = {
+  name = wpc_kin_light
+  ai_chance = { base = 20 modifier = { add = 60 father ?= global_var:wotgj_pa_father_ermon } }
+  if = {
+   limit = { has_global_variable = wpc_active wpc_child_uncommitted = yes }
+   add_character_flag = wpc_child_pledged
+   set_character_faith = faith:bel_faith_first_light
+   if = {
+    limit = { is_ruler = yes wpc_in_palisor = yes }
+    wpc_join_light = yes
+   }
+   else_if = {
+    limit = {
+     is_ruler = no is_married = no is_travelling = no
+     global_var:wpc_ermon_seat.holder ?= { is_alive = yes is_ruler = yes }
+     OR = { is_courtier_of = global_var:wotgj_pa_father_ermon is_courtier_of = global_var:wotgj_pa_father_elmir }
+     NOT = { is_courtier_of = global_var:wpc_ermon_seat.holder }
+    }
+    save_scope_as = wpc_newcomer
+    global_var:wpc_ermon_seat.holder = { add_courtier = scope:wpc_newcomer }
+   }
+  }
+ }
+
+ option = {
+  name = wpc_kin_dark
+  ai_chance = { base = 20 modifier = { add = 60 father ?= global_var:wotgj_pa_father_elmir } }
+  if = {
+   limit = { has_global_variable = wpc_active wpc_child_uncommitted = yes }
+   add_character_flag = wpc_child_pledged
+   set_character_faith = faith:dark_worship
+   if = {
+    limit = { is_ruler = yes wpc_in_palisor = yes }
+    wpc_join_dark = yes
+   }
+   else_if = {
+    limit = {
+     is_ruler = no is_married = no is_travelling = no
+     title:d_bel_hildorien.holder ?= { is_alive = yes is_ruler = yes }
+     OR = { is_courtier_of = global_var:wotgj_pa_father_ermon is_courtier_of = global_var:wotgj_pa_father_elmir }
+     NOT = { is_courtier_of = title:d_bel_hildorien.holder }
+    }
+    save_scope_as = wpc_newcomer
+    title:d_bel_hildorien.holder = { add_courtier = scope:wpc_newcomer }
+   }
+  }
+ }
+
+}
+
+wpc.12 = {
+ type = character_event
+ theme = court
+ override_background = { reference = temple }
+ title = wpc.12.t
+ desc = {
+  desc = wpc.12.d
+  
+ }
+ trigger = { has_global_variable = wpc_active wpc_is_duke = yes NOT = { faith = faith:dark_worship } }
+ 
+ option = { name = wpc_renew set_character_faith = faith:dark_worship }
+}
+
+wpc.13 = {
+ type = character_event
+ theme = court
+ override_background = { reference = wilderness_forest_deep }
+ title = wpc.13.t
+ desc = {
+  desc = wpc.13.d
+  
+ }
+ trigger = { is_ai = no }
+ 
+ option = { name = wpc_ok }
+}

@@ -1,0 +1,223 @@
+﻿# Elewen in the west, Finrod in the east. Both wings are Noldorin.
+c_ng_01 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = elewen_himring
+		liege = d_bel_nargothrond
+		government = elven_government
+		change_development_level = 3
+	}
+	5497.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_ng_01 = {
+	5118.3.20 = { holder = elewen_himring liege = c_ng_01 }
+	5497.1.1 = { holder = 0 }
+}
+c_ng_02 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = elewen_himring
+		liege = d_bel_nargothrond
+		government = elven_government
+		change_development_level = 3
+	}
+	5497.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_ng_02 = {
+	5118.3.20 = { holder = elewen_himring liege = c_ng_02 }
+	5497.1.1 = { holder = 0 }
+}
+c_ng_03 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = elewen_himring
+		liege = d_bel_nargothrond
+		government = elven_government
+		change_development_level = 3
+	}
+	5497.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_ng_03 = {
+	5118.3.20 = { holder = elewen_himring liege = c_ng_03 }
+	5497.1.1 = { holder = 0 }
+}
+c_ng_04 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+		change_development_level = 3
+	}
+	5467.1.1 = {
+		holder = lineoforodreth1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+	5497.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_ng_04 = {
+	5118.3.20 = { holder = lineoffinarfin1 liege = c_ng_04 }
+	5467.1.1 = { holder = lineoforodreth1 liege = c_ng_04 }
+	5497.1.1 = { holder = 0 }
+}
+c_ng_05 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+		change_development_level = 3
+	}
+	5467.1.1 = {
+		holder = lineoforodreth1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+	5497.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_ng_05 = {
+	5118.3.20 = { holder = lineoffinarfin1 liege = c_ng_05 }
+	5467.1.1 = { holder = lineoforodreth1 liege = c_ng_05 }
+	5497.1.1 = { holder = 0 }
+}
+c_ng_06 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+		change_development_level = 3
+	}
+	5467.1.1 = {
+		holder = lineoforodreth1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+	5497.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_ng_06 = {
+	5118.3.20 = { holder = lineoffinarfin1 liege = c_ng_06 }
+	5467.1.1 = { holder = lineoforodreth1 liege = c_ng_06 }
+	5497.1.1 = { holder = 0 }
+}
+c_ng_07 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+		change_development_level = 3
+	}
+	5467.1.1 = {
+		holder = lineoforodreth1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+	5497.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_ng_07 = {
+	5118.3.20 = { holder = lineoffinarfin1 liege = c_ng_07 }
+	5467.1.1 = { holder = lineoforodreth1 liege = c_ng_07 }
+	5497.1.1 = { holder = 0 }
+}
+c_ng_08 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+		change_development_level = 3
+	}
+	5467.1.1 = {
+		holder = lineoforodreth1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+	5497.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_ng_08 = {
+	5118.3.20 = { holder = lineoffinarfin1 liege = c_ng_08 }
+	5467.1.1 = { holder = lineoforodreth1 liege = c_ng_08 }
+	5497.1.1 = { holder = 0 }
+}

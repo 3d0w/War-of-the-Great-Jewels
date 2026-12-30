@@ -1,0 +1,474 @@
+﻿
+bel117_raid_independent = {
+ if = {
+  limit = { is_independent_ruler = no exists = liege }
+  set_variable = { name = bel117_raid_former_liege value = liege }
+  create_title_and_vassal_change = { type = independency save_scope_as = bel117_raid_indep add_claim_on_loss = no }
+  becomes_independent = { change = scope:bel117_raid_indep }
+  resolve_title_and_vassal_change = scope:bel117_raid_indep
+ }
+}
+bel117_declare_raid = {
+ if = { limit = { $TARGET$ ?= { is_alive = yes is_landed = yes has_title = title:$KING$ } }
+  $TARGET$ = {
+   bel117_raid_independent = yes
+   if = {
+    limit = { NOT = { has_global_variable = bel118_raid_$FRONT$_retry } }
+    wotgj_raid_muster_roll = { FRONT = $FRONT$ AREA = $AREA$ }
+   }
+  }
+  start_war = { cb = bel117_raid_$FRONT$ target = $TARGET$ }
+ }
+ else = { set_global_variable = { name = bel117_raid_$FRONT$_result value = flag:neutral } }
+}
+bel117_front_find_reserve = {
+ if = { limit = { regiment_owner ?= scope:bel117_front_owner is_event_maa_regiment = yes is_maa_type = $UNIT$ maa_current_troops_count > 0
+  NOT = { is_in_list = bel117_front_raised_$FRONT$ } NOT = { is_in_list = bel117_front_reserve_$UNIT$ } }
+  add_to_list = bel117_front_reserve_$UNIT$
+ }
+}
+bel117_front_position = {
+ save_scope_as = bel117_front_owner
+ every_army = {
+  every_army_maa_regiment = { add_to_list = bel117_front_raised_$FRONT$ }
+  if = { limit = { is_army_in_combat = no NOT = { location = province:$PROV$ } } set_army_location = province:$PROV$ }
+ }
+ if = {
+  limit = { NOT = { exists = commanding_army } is_available = yes }
+  every_army = { limit = { location = province:$PROV$ is_army_in_combat = no army_size > 0 scope:bel117_front_owner = { NOT = { exists = commanding_army } } } assign_commander = scope:bel117_front_owner }
+ }
+}
+# Spawn only when the defending host is physically present, and confirm the creation.
+bel117_front_spawn = {
+ if = { limit = { NOT = { has_global_variable = bel117_raid_$FRONT$_spawned } }
+  clear_saved_scope = bel118_new_raid_army
+  spawn_army = {
+   name = bel117_raid_$FRONT$_war location = province:$PROV$ origin = province:8077
+   war = scope:bel117_raid_war_$FRONT$ inheritable = no uses_supply = no save_scope_as = bel118_new_raid_army
+   men_at_arms = { type = bel117_rabble_$FRONT$ men = bel123_triple_raid_strength_$FRONT$ }
+  }
+  if = { limit = { OR = { exists = scope:bel118_new_raid_army any_army = { any_army_maa_regiment = { is_maa_type = bel117_rabble_$FRONT$ } } } }
+   set_global_variable = bel117_raid_$FRONT$_spawned
+  }
+  clear_saved_scope = bel118_new_raid_army
+ }
+}
+# Reassemble disbanded raiders using their actual surviving regiments, not a fresh 50,000.
+bel118_front_restage_raiders = {
+ save_scope_as = bel117_front_owner
+ every_army = {
+  every_army_maa_regiment = { add_to_list = bel117_front_raised_$FRONT$ }
+  if = { limit = { is_army_in_combat = no any_army_maa_regiment = { is_maa_type = bel117_rabble_$FRONT$ } NOT = { location = province:$PROV$ } }
+   set_army_location = province:$PROV$
+  }
+ }
+ if = { limit = { has_global_variable = bel117_raid_$FRONT$_spawned }
+  every_maa_regiment = { bel117_front_find_reserve = { FRONT = $FRONT$ UNIT = bel117_rabble_$FRONT$ } }
+  every_held_title = { every_owned_title_maa_regiment = { bel117_front_find_reserve = { FRONT = $FRONT$ UNIT = bel117_rabble_$FRONT$ } } }
+  every_in_list = {
+   list = bel117_front_reserve_bel117_rabble_$FRONT$
+   limit = { regiment_owner ?= scope:bel117_front_owner }
+   save_scope_as = bel118_old_raider
+   save_scope_value_as = { name = bel118_raider_men value = maa_current_troops_count }
+   scope:bel117_front_owner = {
+    clear_saved_scope = bel118_rebuilt_raiders
+    spawn_army = {
+     name = bel117_raid_$FRONT$_war location = province:$PROV$ origin = province:8077
+     war = scope:bel117_raid_war_$FRONT$ inheritable = no uses_supply = no save_scope_as = bel118_rebuilt_raiders
+     men_at_arms = { type = bel117_rabble_$FRONT$ men = scope:bel118_raider_men }
+    }
+    if = { limit = { exists = scope:bel118_rebuilt_raiders } scope:bel118_old_raider = { destroy_maa_regiment = yes } }
+    clear_saved_scope = bel118_rebuilt_raiders
+   }
+  }
+ }
+}
+# Repeat the deployment until the actual CK3 battle starts. Never move an army in combat.
+bel118_front_tick = {
+ if = { limit = { NOT = { has_global_variable = bel117_raid_$FRONT$_result } NOT = { has_global_variable = bel118_raid_$FRONT$_engaged } }
+  clear_saved_scope = bel117_raid_war_$FRONT$
+  random_character_war = { limit = { using_cb = bel117_raid_$FRONT$ } save_scope_as = bel117_raid_war_$FRONT$ }
+  if = { limit = { exists = scope:bel117_raid_war_$FRONT$ }
+   if = {
+    limit = {
+     any_army = { location = province:$PROV$ is_army_in_combat = yes any_army_maa_regiment = { is_maa_type = bel117_rabble_$FRONT$ } }
+     scope:bel117_raid_war_$FRONT$.primary_defender = { any_army = { location = province:$PROV$ is_army_in_combat = yes involved_combat_side.enemy_side.side_primary_participant = character:bel26_melkor } }
+    }
+    set_global_variable = bel118_raid_$FRONT$_engaged
+   }
+   else = {
+    scope:bel117_raid_war_$FRONT$ = {
+     save_scope_as = bel119_defence_war
+     if = { limit = { NOT = { has_variable = bel119_muster_days } } set_variable = { name = bel119_muster_days value = 0 } }
+     change_variable = { name = bel119_muster_days add = 1 }
+    }
+    province:$PROV$ = { save_scope_as = bel119_battlefield }
+    scope:bel117_raid_war_$FRONT$.primary_defender = {
+     bel117_front_position = { FRONT = $FRONT$ PROV = $PROV$ }
+     if = { limit = { NOT = { scope:bel119_defence_war = { has_variable = bel119_full_muster } } } bel119_front_muster_all = { FRONT = $FRONT$ PROV = $PROV$ } }
+    }
+    if = {
+     limit = { scope:bel119_defence_war.var:bel119_muster_days >= 5 }
+     if = { limit = { NOT = { scope:bel119_defence_war = { has_variable = bel119_full_muster } } }
+      scope:bel119_defence_war.primary_defender = {
+       bel119_front_complete_muster = yes
+       bel117_front_position = { FRONT = $FRONT$ PROV = $PROV$ }
+      }
+      scope:bel119_defence_war = { set_variable = bel119_full_muster }
+     }
+     if = { limit = { scope:bel119_defence_war.primary_defender = { any_army = { location = province:$PROV$ army_size > 0 is_army_in_combat = no } } }
+      if = { limit = { NOT = { has_global_variable = bel117_raid_$FRONT$_spawned } } bel117_front_spawn = { FRONT = $FRONT$ PROV = $PROV$ } }
+      else = { bel118_front_restage_raiders = { FRONT = $FRONT$ PROV = $PROV$ } }
+     }
+    }
+
+   }
+  }
+  else = {
+   # Retry a refused declaration once; do not turn a missing war into an Elven defeat.
+   if = { limit = { NOT = { has_global_variable = bel118_raid_$FRONT$_retry } }
+    set_global_variable = bel118_raid_$FRONT$_retry
+    bel117_declare_raid = { TARGET = title:$KING$.holder KING = $KING$ FRONT = $FRONT$ AREA = $KING$ }
+   }
+   else = { bel117_raid_result = { FRONT = $FRONT$ OUTCOME = neutral } }
+  }
+ }
+}
+bel117_raid_result = {
+ if = { limit = { has_global_variable = bel117_triple_started NOT = { has_global_variable = bel117_raid_$FRONT$_result } }
+  set_global_variable = { name = bel117_raid_$FRONT$_result value = flag:$OUTCOME$ }
+  character:bel26_melkor ?= {
+   every_maa_regiment = { limit = { is_maa_type = bel117_rabble_$FRONT$ } destroy_maa_regiment = yes }
+   every_army = { every_army_maa_regiment = { limit = { is_maa_type = bel117_rabble_$FRONT$ } destroy_maa_regiment = yes } }
+   every_held_title = { every_owned_title_maa_regiment = { limit = { is_maa_type = bel117_rabble_$FRONT$ } destroy_maa_regiment = yes } }
+  }
+  character:lineofmanwe = { trigger_event = { id = bel117_triple.3 days = 1 } }
+ }
+}
+# Take a separate roll per front before war, not after succession.
+# Ordinarily all de facto territory counts, including new colonies.
+# If a foreign crown was already united with this one, restrict the
+# ambiguous case to the targeted territory instead of taking both.
+wotgj_raid_muster_roll = {
+ if = {
+  limit = { NOT = { has_global_variable = wotgj_raid_roll_$FRONT$ } }
+  set_global_variable = wotgj_raid_roll_$FRONT$
+  if = {
+   limit = {
+    any_held_title = {
+     tier >= tier_kingdom
+     NOT = { this = title:$AREA$ }
+     NOT = { title:$AREA$ = { is_de_jure_liege_or_above_target = prev } }
+    }
+   }
+   set_global_variable = wotgj_raid_shared_$FRONT$
+  }
+  wotgj_raid_record_ruler = { FRONT = $FRONT$ AREA = $AREA$ }
+  every_vassal_or_below = {
+   limit = { is_alive = yes is_wastelands = no }
+   wotgj_raid_record_ruler = { FRONT = $FRONT$ AREA = $AREA$ }
+  }
+  every_sub_realm_county = {
+   limit = { wotgj_raid_in_scope = { FRONT = $FRONT$ AREA = $AREA$ } }
+   add_to_global_variable_list = { name = wotgj_raid_titles_$FRONT$ target = this }
+  }
+ }
+}
+wotgj_raid_record_ruler = {
+ every_held_title = {
+  limit = { tier >= tier_duchy wotgj_raid_in_scope = { FRONT = $FRONT$ AREA = $AREA$ } }
+  add_to_global_variable_list = { name = wotgj_raid_titles_$FRONT$ target = this }
+ }
+ if = {
+  limit = { primary_title ?= { wotgj_raid_in_scope = { FRONT = $FRONT$ AREA = $AREA$ } } }
+  add_to_global_variable_list = { name = wotgj_raid_people_$FRONT$ target = this }
+  every_courtier_or_guest = {
+   limit = { is_alive = yes }
+   add_to_global_variable_list = { name = wotgj_raid_people_$FRONT$ target = this }
+  }
+ }
+}
+wotgj_raid_release_roll = {
+ if = {
+  limit = { has_global_variable = wotgj_raid_roll_$FRONT$ }
+  clear_global_variable_list = wotgj_raid_titles_$FRONT$
+  clear_global_variable_list = wotgj_raid_people_$FRONT$
+  remove_global_variable = wotgj_raid_roll_$FRONT$
+ }
+ if = { limit = { has_global_variable = wotgj_raid_shared_$FRONT$ } remove_global_variable = wotgj_raid_shared_$FRONT$ }
+}
+# Intersect the actual battlefield roll with the surviving realm before
+# transferring anything. A third party's subsequent conquest stays theirs.
+# An old war already in progress has no roll. Limit it to de jure land.
+bel117_refugee_collect = {
+ title:$KING$.holder ?= {
+  if = { limit = { is_alive = yes is_wastelands = no NOT = { this = character:bel26_melkor } }
+   if = {
+    limit = { NOT = { has_global_variable = wotgj_raid_roll_$FRONT$ } }
+    set_global_variable = wotgj_raid_shared_$FRONT$
+    wotgj_raid_muster_roll = { FRONT = $FRONT$ AREA = $AREA$ }
+   }
+   save_scope_as = wotgj_raid_lord_$FRONT$
+   every_in_global_list = {
+    variable = wotgj_raid_titles_$FRONT$
+    limit = {
+     holder ?= {
+      is_alive = yes is_wastelands = no
+      OR = { this = scope:wotgj_raid_lord_$FRONT$ is_vassal_or_below_of = scope:wotgj_raid_lord_$FRONT$ }
+     }
+    }
+    if = { limit = { tier = tier_county } add_to_list = bel117_counties_$FRONT$ }
+    else_if = { limit = { tier >= tier_duchy } add_to_list = bel117_titles_$FRONT$ }
+   }
+   every_in_global_list = {
+    variable = wotgj_raid_people_$FRONT$
+    limit = {
+     is_alive = yes
+     OR = {
+      this = scope:wotgj_raid_lord_$FRONT$
+      is_vassal_or_below_of = scope:wotgj_raid_lord_$FRONT$
+      AND = {
+       is_ruler = no
+       OR = {
+        NOT = { exists = court_owner }
+        court_owner ?= scope:wotgj_raid_lord_$FRONT$
+        court_owner ?= { is_vassal_or_below_of = scope:wotgj_raid_lord_$FRONT$ }
+       }
+      }
+     }
+    }
+    add_to_list = bel117_refugees_$FRONT$
+   }
+  }
+ }
+}
+bel117_capture_raid_county = {
+ if = { limit = { character:bel26_melkor ?= { is_alive = yes is_landed = yes } }
+  save_scope_as = bel117_raid_taken_county
+  create_title_and_vassal_change = { type = conquest save_scope_as = bel117_raid_transfer add_claim_on_loss = no }
+  change_title_holder = { holder = character:bel26_melkor change = scope:bel117_raid_transfer take_baronies = yes }
+  resolve_title_and_vassal_change = scope:bel117_raid_transfer
+ }
+}
+bel117_raid_collapse = {
+ every_in_list = { list = bel117_counties_$FRONT$ bel117_capture_raid_county = yes }
+ every_in_list = { list = bel117_titles_$FRONT$ save_scope_as = bel117_raid_old_title holder ?= { destroy_title = scope:bel117_raid_old_title } }
+}
+# The destination is chosen after all three fronts are resolved.
+bel117_refugee_destination = {
+ if = { limit = { $DEST$ ?= { is_alive = yes is_landed = yes } } $DEST$ = { save_scope_as = bel117_refuge_$FRONT$ } }
+}
+bel117_refugee_flee = {
+ if = { limit = { exists = scope:bel117_refuge_$FRONT$ }
+  every_in_list = { list = bel117_refugees_$FRONT$ limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+   save_scope_as = bel117_refugee
+   scope:bel117_refuge_$FRONT$ = { add_courtier = scope:bel117_refugee }
+  }
+ }
+}
+# County and duchy grants are resolved separately so the recipient is already
+# landed when the ducal title changes hands.
+bel122_green_county_grant = {
+ title:$COUNTY$ = {
+  if = {
+   limit = { holder ?= scope:bel122_green_ruler }
+   change_title_holder = { holder = scope:bel117_nimriel change = scope:bel122_green_counties take_baronies = yes }
+  }
+ }
+}
+bel122_green_duchy_grant = {
+ title:$DUCHY$ = {
+  if = {
+   limit = {
+    title:$CAPITAL$.holder ?= scope:bel117_nimriel
+    OR = { holder ?= scope:bel122_green_ruler NOT = { exists = holder } }
+   }
+   change_title_holder = { holder = scope:bel117_nimriel change = scope:bel122_green_duchies }
+  }
+ }
+}
+bel122_grant_green_domain = {
+ save_scope_as = bel122_green_ruler
+ clear_saved_scope = bel117_nimriel
+ if = { limit = { character:belalpha7_nimriel ?= { is_alive = yes } } character:belalpha7_nimriel = { save_scope_as = bel117_nimriel } }
+ else_if = { limit = { character:belalpha7_laerion ?= { is_alive = yes } } character:belalpha7_laerion = { save_scope_as = bel117_nimriel } }
+ if = {
+  limit = { exists = scope:bel117_nimriel NOT = { this = scope:bel117_nimriel } }
+  if = {
+   limit = { scope:bel117_nimriel = { is_ruler = no is_imprisoned = no NOT = { is_courtier_of = scope:bel122_green_ruler } } }
+   add_courtier = scope:bel117_nimriel
+  }
+  # Move Denethor's capital off the island if he has a remaining county.
+  if = {
+   limit = { capital_county ?= title:c_bel_0240 title:c_bel_0259.holder ?= scope:bel122_green_ruler }
+   set_realm_capital = title:c_bel_0259
+  }
+  create_title_and_vassal_change = { type = granted save_scope_as = bel122_green_counties add_claim_on_loss = no }
+  bel122_green_county_grant = { COUNTY = c_bel_0240 }
+  bel122_green_county_grant = { COUNTY = c_bel_0238 }
+  bel122_green_county_grant = { COUNTY = c_bel_0247 }
+  if = {
+   limit = { always = $SPLIT$ }
+   bel122_green_county_grant = { COUNTY = c_bel_0259 }
+   bel122_green_county_grant = { COUNTY = c_bel_0251 }
+   bel122_green_county_grant = { COUNTY = c_bel_0253 }
+  }
+  resolve_title_and_vassal_change = scope:bel122_green_counties
+  create_title_and_vassal_change = { type = granted save_scope_as = bel122_green_duchies add_claim_on_loss = no }
+  bel122_green_duchy_grant = { DUCHY = d_bel_tol_galen CAPITAL = c_bel_0240 }
+  if = { limit = { always = $SPLIT$ } bel122_green_duchy_grant = { DUCHY = d_bel_nen_ernil CAPITAL = c_bel_0259 } }
+  resolve_title_and_vassal_change = scope:bel122_green_duchies
+  scope:bel117_nimriel = {
+   if = {
+    limit = { has_title = title:c_bel_0240 }
+    change_government = elven_government
+    set_realm_capital = title:c_bel_0240
+    if = { limit = { always = $SPLIT$ is_independent_ruler = no } bel117_raid_independent = yes }
+   }
+  }
+ }
+}
+bel117_ossiriand_split = {
+ # Denethor can already have died in the actual battle before the scripted resolution.
+ title:k_ossiriand.holder ?= {
+  if = {
+   limit = { OR = { this = character:lineoflenwe3 character:lineoflenwe3 ?= { is_alive = no } } NOT = { this = character:bel26_melkor } }
+   if = {
+    limit = { character:lineoflenwe3 ?= { any_child = { is_alive = yes } } }
+    # A living child inherits the whole realm, including Tol Galen.
+    character:lineoflenwe3 ?= {
+     if = {
+      limit = { is_alive = yes has_title = title:k_ossiriand }
+      if = {
+       limit = { NOT = { primary_heir ?= { is_child_of = character:lineoflenwe3 is_alive = yes } } }
+       random_child = { limit = { is_alive = yes } save_scope_as = bel117_denethor_heir }
+       if = { limit = { exists = scope:bel117_denethor_heir } set_designated_heir_unsafe = scope:bel117_denethor_heir }
+      }
+      death = { death_reason = death_battle }
+     }
+    }
+   }
+   else = {
+    # Release the regional rulers before ending the kingdom; preserve landed
+    # barons under their counties rather than releasing them individually.
+    every_vassal = { limit = { wotgj_raid_green_vassal = yes } add_to_list = bel117_ossiriand_dukes }
+    every_in_list = { list = bel117_ossiriand_dukes
+     if = { limit = { is_independent_ruler = no } create_title_and_vassal_change = { type = independency save_scope_as = bel117_green_indep add_claim_on_loss = no } becomes_independent = { change = scope:bel117_green_indep } resolve_title_and_vassal_change = scope:bel117_green_indep }
+    }
+    bel122_grant_green_domain = { SPLIT = yes }
+    if = { limit = { has_title = title:k_ossiriand } destroy_title = title:k_ossiriand }
+    character:lineoflenwe3 ?= { if = { limit = { is_alive = yes } death = { death_reason = death_battle } } }
+    bel112_found_ossiriand_confederation = yes
+   }
+  }
+ }
+}
+
+bel117_triple_start = {
+ if = { limit = { this = character:bel26_melkor is_alive = yes has_title = title:k_bel_angband has_global_variable = bel_exile21_angband_announced NOT = { has_global_variable = bel117_triple_started } }
+  set_global_variable = bel117_triple_started
+  character:lineoflenwe3 ?= {
+   if = { limit = { is_alive = yes } wotgj_denethor_review_heir = yes }
+  }
+  bel117_declare_raid = { TARGET = title:k_bel_falas.holder KING = k_bel_falas FRONT = falas AREA = k_bel_falas }
+  bel117_declare_raid = { TARGET = title:k_doriath.holder KING = k_doriath FRONT = doriath AREA = e_bel_doriath }
+  bel117_declare_raid = { TARGET = title:k_ossiriand.holder KING = k_ossiriand FRONT = ossiriand AREA = k_ossiriand }
+  trigger_event = { id = bel117_triple.2 days = 2 }
+ }
+}
+
+bel117_triple_muster_spawn = {
+ # A single daily watchdog controls three independent battlefield deployments.
+ bel117_triple_deploy = yes
+}
+bel117_triple_deploy = {
+ add_character_flag = { flag = bel118_triple_watchdog days = 3 }
+ bel118_front_tick = { FRONT = falas KING = k_bel_falas PROV = 8631 }
+ bel118_front_tick = { FRONT = doriath KING = k_doriath PROV = 8532 }
+ bel118_front_tick = { FRONT = ossiriand KING = k_ossiriand PROV = 4178 }
+ if = { limit = { bel118_triple_waiting = yes }
+  trigger_event = { id = bel117_triple.4 days = 1 }
+ }
+ character:lineofmanwe = { trigger_event = { id = bel117_triple.3 days = 1 } }
+}
+bel117_triple_combat = {
+ if = { limit = { has_global_variable = bel117_raid_falas_spawned NOT = { has_global_variable = bel117_raid_falas_result }
+  OR = { side_primary_participant = character:lineofcirdan side_primary_participant = { has_title = title:k_bel_falas } } enemy_side.side_primary_participant = character:bel26_melkor }
+  character:bel26_melkor = { every_character_war = { limit = { using_cb = bel117_raid_falas } end_war = defender } }
+ }
+ else_if = { limit = { has_global_variable = bel117_raid_falas_spawned NOT = { has_global_variable = bel117_raid_falas_result }
+  OR = { enemy_side.side_primary_participant = character:lineofcirdan enemy_side.side_primary_participant = { has_title = title:k_bel_falas } } side_primary_participant = character:bel26_melkor }
+  character:bel26_melkor = { every_character_war = { limit = { using_cb = bel117_raid_falas } end_war = attacker } }
+ }
+ if = { limit = { has_global_variable = bel117_raid_doriath_spawned NOT = { has_global_variable = bel117_raid_doriath_result }
+  OR = { side_primary_participant = character:lineofelwe1 side_primary_participant = { has_title = title:k_doriath } } enemy_side.side_primary_participant = character:bel26_melkor }
+  character:bel26_melkor = { every_character_war = { limit = { using_cb = bel117_raid_doriath } end_war = defender } }
+ }
+ else_if = { limit = { has_global_variable = bel117_raid_doriath_spawned NOT = { has_global_variable = bel117_raid_doriath_result }
+  OR = { enemy_side.side_primary_participant = character:lineofelwe1 enemy_side.side_primary_participant = { has_title = title:k_doriath } } side_primary_participant = character:bel26_melkor }
+  character:bel26_melkor = { every_character_war = { limit = { using_cb = bel117_raid_doriath } end_war = attacker } }
+ }
+ if = { limit = { has_global_variable = bel117_raid_ossiriand_spawned NOT = { has_global_variable = bel117_raid_ossiriand_result }
+  OR = { side_primary_participant = character:lineoflenwe3 side_primary_participant = { has_title = title:k_ossiriand } } enemy_side.side_primary_participant = character:bel26_melkor }
+  character:bel26_melkor = { every_character_war = { limit = { using_cb = bel117_raid_ossiriand } end_war = defender } }
+ }
+ else_if = { limit = { has_global_variable = bel117_raid_ossiriand_spawned NOT = { has_global_variable = bel117_raid_ossiriand_result }
+  OR = { enemy_side.side_primary_participant = character:lineoflenwe3 enemy_side.side_primary_participant = { has_title = title:k_ossiriand } } side_primary_participant = character:bel26_melkor }
+  character:bel26_melkor = { every_character_war = { limit = { using_cb = bel117_raid_ossiriand } end_war = attacker } }
+ }
+}
+
+bel117_triple_finish = {
+ if = { limit = { has_global_variable = bel117_raid_falas_result has_global_variable = bel117_raid_doriath_result has_global_variable = bel117_raid_ossiriand_result NOT = { has_global_variable = bel117_triple_finished } }
+  set_global_variable = bel117_triple_finished
+  if = { limit = { global_var:bel117_raid_falas_result ?= flag:lost } bel117_refugee_collect = { FRONT = falas KING = k_bel_falas AREA = k_bel_falas } }
+  if = { limit = { global_var:bel117_raid_doriath_result ?= flag:lost } bel117_refugee_collect = { FRONT = doriath KING = k_doriath AREA = e_bel_doriath } }
+  if = { limit = { global_var:bel117_raid_ossiriand_result ?= flag:lost } bel117_refugee_collect = { FRONT = ossiriand KING = k_ossiriand AREA = k_ossiriand } }
+  if = { limit = { global_var:bel117_raid_falas_result ?= flag:lost } bel117_raid_collapse = { FRONT = falas } }
+  if = { limit = { global_var:bel117_raid_doriath_result ?= flag:lost } bel117_raid_collapse = { FRONT = doriath } }
+  if = { limit = { global_var:bel117_raid_ossiriand_result ?= flag:lost }
+   bel117_raid_collapse = { FRONT = ossiriand }
+   character:lineoflenwe3 ?= { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+  }
+  else_if = {
+   limit = { global_var:bel117_raid_ossiriand_result ?= flag:won }
+   # Snapshot the child exception before any scripted death or title changes.
+   if = { limit = { character:lineoflenwe3 ?= { any_child = { is_alive = yes } } } set_global_variable = bel124_ossiriand_child_preserved }
+   else = { set_global_variable = bel124_ossiriand_no_child }
+   bel117_ossiriand_split = yes
+   if = {
+    limit = { has_global_variable = bel124_ossiriand_no_child }
+    character:lineoflenwe3 ?= { if = { limit = { is_alive = yes } death = { death_reason = death_battle } } }
+    character:lineofmanwe ?= { trigger_event = { id = bel124_fix.3 days = 1 } }
+   }
+  }
+  # Restore Cirdan's original Doriath vassalage only if BOTH realms survive.
+  if = { limit = { NOT = { global_var:bel117_raid_falas_result ?= flag:lost } NOT = { global_var:bel117_raid_doriath_result ?= flag:lost } }
+   title:k_bel_falas.holder ?= {
+    if = { limit = { var:bel117_raid_former_liege ?= { is_alive = yes is_landed = yes } } bel118_sworn_to = { LIEGE = var:bel117_raid_former_liege } remove_variable = bel117_raid_former_liege }
+   }
+  }
+  # Falas refugees: Doriath, Ossiriand, Sirgala. Doriath: Falas, Ossiriand, Sirgala.
+  if = { limit = { global_var:bel117_raid_falas_result ?= flag:lost }
+   if = { limit = { NOT = { global_var:bel117_raid_doriath_result ?= flag:lost } title:c_bel_0358.holder ?= { is_alive = yes is_wastelands = no } } bel117_refugee_destination = { FRONT = falas DEST = title:c_bel_0358.holder } }
+   else_if = { limit = { NOT = { global_var:bel117_raid_ossiriand_result ?= flag:lost } title:c_bel_0240.holder ?= { is_alive = yes is_wastelands = no } } bel117_refugee_destination = { FRONT = falas DEST = title:c_bel_0240.holder } }
+   else = { bel117_refugee_destination = { FRONT = falas DEST = title:k_sirgala.holder } }
+   bel117_refugee_flee = { FRONT = falas }
+  }
+  if = { limit = { global_var:bel117_raid_doriath_result ?= flag:lost }
+   if = { limit = { NOT = { global_var:bel117_raid_falas_result ?= flag:lost } title:c_bel_0166.holder ?= { is_alive = yes is_wastelands = no } } bel117_refugee_destination = { FRONT = doriath DEST = title:c_bel_0166.holder } }
+   else_if = { limit = { NOT = { global_var:bel117_raid_ossiriand_result ?= flag:lost } title:c_bel_0240.holder ?= { is_alive = yes is_wastelands = no } } bel117_refugee_destination = { FRONT = doriath DEST = title:c_bel_0240.holder } }
+   else = { bel117_refugee_destination = { FRONT = doriath DEST = title:k_sirgala.holder } }
+   bel117_refugee_flee = { FRONT = doriath }
+  }
+  if = { limit = { global_var:bel117_raid_ossiriand_result ?= flag:lost }
+   if = { limit = { NOT = { global_var:bel117_raid_doriath_result ?= flag:lost } title:c_bel_0358.holder ?= { is_alive = yes is_wastelands = no } } bel117_refugee_destination = { FRONT = ossiriand DEST = title:c_bel_0358.holder } }
+   else_if = { limit = { NOT = { global_var:bel117_raid_falas_result ?= flag:lost } title:c_bel_0166.holder ?= { is_alive = yes is_wastelands = no } } bel117_refugee_destination = { FRONT = ossiriand DEST = title:c_bel_0166.holder } }
+   else = { bel117_refugee_destination = { FRONT = ossiriand DEST = title:k_sirgala.holder } }
+   bel117_refugee_flee = { FRONT = ossiriand }
+  }
+  wotgj_raid_release_roll = { FRONT = falas }
+  wotgj_raid_release_roll = { FRONT = doriath }
+  wotgj_raid_release_roll = { FRONT = ossiriand }
+ }
+}

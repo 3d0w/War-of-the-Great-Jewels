@@ -1,0 +1,80 @@
+﻿# Character scope = Túvo. The decision validates the succession and ward state.
+bel160_reclaim_avari_effect = {
+ save_scope_as = bel160_restored_king
+ character:lineofnurwe3 = {
+  # The old court can disperse as soon as the last title changes hands.
+  capital_county ?= { save_scope_as = bel160_previous_seat }
+  every_vassal = {
+   limit = { highest_held_title_tier >= tier_county }
+   add_to_list = bel160_avari_vassals
+  }
+  every_courtier = { add_to_list = bel160_avari_household }
+  add_to_list = bel160_avari_household
+  every_character_artifact = {
+   limit = { ep1_artifact_is_court_artifact_trigger = yes }
+   add_to_list = bel160_avari_regalia
+  }
+
+  # Grant only titles she personally holds, including her own baronies.
+  # The king keeps his halls and landed vassals keep their own holdings.
+  create_title_and_vassal_change = {
+   type = granted
+   save_scope_as = bel160_avari_handover
+   add_claim_on_loss = no
+  }
+  every_held_title = {
+   change_title_holder_include_vassals = {
+    holder = scope:bel160_restored_king
+    change = scope:bel160_avari_handover
+   }
+  }
+  resolve_title_and_vassal_change = scope:bel160_avari_handover
+ }
+
+ if = {
+  limit = { has_title = title:k_pal_avari }
+  if = { limit = { NOT = { has_government = elven_government } } change_government = elven_government }
+  if = { limit = { highest_held_title_tier = tier_kingdom } set_primary_title_to = title:k_pal_avari }
+  if = { limit = { has_title = title:c_pal_010 } set_realm_capital = title:c_pal_010 }
+  else_if = {
+   limit = { exists = scope:bel160_previous_seat has_title = scope:bel160_previous_seat }
+   set_realm_capital = scope:bel160_previous_seat
+  }
+  house ?= {
+   if = {
+    limit = { OR = { NOT = { exists = house_head } house_head = character:lineofnurwe3 } }
+    set_house_head = scope:bel160_restored_king
+   }
+  }
+
+  # Reattach any outlying lord omitted by the normal title transfer.
+  every_in_list = {
+   list = bel160_avari_vassals
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { is_vassal_or_below_of = scope:bel160_restored_king }
+    highest_held_title_tier < scope:bel160_restored_king.highest_held_title_tier
+   }
+   bel118_sworn_to = { LIEGE = scope:bel160_restored_king }
+  }
+  every_in_list = {
+   list = bel160_avari_household
+   limit = { is_alive = yes is_ruler = no is_imprisoned = no NOT = { is_courtier_of = scope:bel160_restored_king } }
+   set_employer = scope:bel160_restored_king
+   if = {
+    limit = { NOT = { is_courtier_of = scope:bel160_restored_king } }
+    scope:bel160_restored_king = { add_courtier = prev }
+   }
+  }
+  # The royal court collection follows the crown. Personal equipment stays with Dardariann.
+  every_in_list = {
+   list = bel160_avari_regalia
+   limit = { artifact_owner = character:lineofnurwe3 }
+   set_owner = {
+    target = scope:bel160_restored_king
+    history = { type = given actor = character:lineofnurwe3 recipient = scope:bel160_restored_king }
+   }
+  }
+ }
+}

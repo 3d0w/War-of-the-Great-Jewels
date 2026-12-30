@@ -1,0 +1,24 @@
+﻿belalpha35_maedhros_captive = {
+ this = character:lineoffeanor1 NOT = { has_character_flag = belalpha33_rescued }
+ OR = { is_imprisoned = yes has_character_flag = belalpha29_serech_ambush }
+}
+belalpha35_free = { is_alive = yes is_imprisoned = no NOT = { belalpha35_maedhros_captive = yes } }
+belalpha35_story_busy = {
+ OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed }
+ OR = {
+  # Finarfin's own settlement does not end Maedhros' story travel.
+  AND = { wotgj_fin_pending = yes NOT = { has_character_flag = wotgj_fin_ambush_shown } }
+  has_character_flag = wotgj_fin_distribution
+  has_character_flag = belalpha35_verify_transfer
+  has_character_flag = belalpha35_verify_settlement
+  AND = {
+
+
+ NOT = { has_global_variable = belalpha34_meeting_resolved }
+ NOT = { has_global_variable = belalpha33_camps_merged }
+ NOT = { has_global_variable = belalpha33_noldor_settlement }
+ OR = { this = character:lineoffinwe3 this = character:lineoffinwe5 this = character:lineoffeanor1 has_character_flag = belalpha18_noldor_exile }
+
+ }
+ }
+}

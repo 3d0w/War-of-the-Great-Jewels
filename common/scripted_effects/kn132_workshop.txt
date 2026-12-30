@@ -1,0 +1,143 @@
+﻿# Character scope. Revalidate at execution, including the exact province and rank.
+# The same price and duration keys as the regular building are supplied by the UI.
+kn132_workshop_commission = {
+ if = {
+  limit = {
+   kn132_workshop_owner = yes
+   scope:kn_site = { kn132_can_add_$BUILD$ = yes }
+   kn132_workshop_within_limit = yes
+   gold >= $GOLD$
+   OR = {
+    # Only the barracks, fletchers, stables and gardens spend prestige.
+    prestige >= $PRESTIGE$
+    always = $NO_PRESTIGE$
+   }
+  }
+  remove_short_term_gold = $GOLD$
+  if = {
+   limit = { always = $HAS_PRESTIGE$ }
+   add_prestige = { value = $PRESTIGE$ multiply = -1 }
+  }
+  scope:kn_site = {
+   save_scope_as = kn132_plot
+   set_variable = { name = kn132_patron value = root }
+   set_variable = { name = kn132_plan value = flag:$BUILD$ }
+   set_variable = { name = kn132_work_time value = yes days = $TIME$ }
+   add_province_modifier = { modifier = kn132_work_$BUILD$ days = $TIME$ }
+   add_to_global_variable_list = { name = kn132_worksites target = this }
+  }
+  trigger_event = { on_action = kn132_workshop_deliver days = $TIME$ }
+ }
+}
+
+# Province scope. Resolve once only, never paying the conqueror if the refuge was lost.
+# If the builder died, the actual inheritor takes their place in the inheritance hook.
+kn132_workshop_finish_item = {
+ save_scope_as = kn132_plot
+ if = {
+  limit = { has_province_modifier = kn132_work_$BUILD$ }
+  remove_province_modifier = kn132_work_$BUILD$
+ }
+ if = {
+  limit = {
+   var:kn132_patron ?= barony.holder
+   kn132_workshop_site = yes
+   kn132_can_add_$BUILD$ = yes
+  }
+  add_building = $BUILD$
+  if = {
+   limit = { has_building_or_higher = $BUILD$ }
+   set_variable = { name = kn132_installed value = yes }
+  }
+ }
+ if = {
+  limit = { has_variable = kn132_installed }
+  remove_variable = kn132_installed
+  barony.holder = {
+   if = {
+    limit = { is_ai = no }
+    send_interface_toast = { type = event_toast_effect_good title = kn132_finished_desc desc = kn132_result_$BUILD$ }
+   }
+  }
+ }
+ else_if = {
+  limit = { var:kn132_patron ?= { is_alive = yes } }
+  var:kn132_patron = {
+   add_gold = $GOLD$
+   if = {
+    limit = { always = $HAS_PRESTIGE$ }
+    add_prestige_no_experience = $PRESTIGE$
+   }
+   if = {
+    limit = { is_ai = no }
+    send_interface_toast = { type = event_toast_effect_neutral title = kn132_cancelled_desc desc = kn132_result_$BUILD$ }
+   }
+  }
+ }
+ remove_variable = kn132_plan
+ remove_variable = kn132_patron
+ remove_list_global_variable = { name = kn132_worksites target = this }
+}
+
+# Province scope. Never allow a stale scheduled action to override a newer job.
+kn132_workshop_resolve = {
+ if = {
+  limit = { has_variable = kn132_plan NOT = { has_variable = kn132_work_time } }
+  if = {
+   limit = { var:kn132_plan = flag:elven_barracks_01 }
+   kn132_workshop_finish_item = { BUILD = elven_barracks_01 GOLD = normal_building_tier_1_cost PRESTIGE = cheap_building_tier_1_cost HAS_PRESTIGE = yes }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_fletchers_01 }
+   kn132_workshop_finish_item = { BUILD = elven_fletchers_01 GOLD = normal_building_tier_1_cost PRESTIGE = cheap_building_tier_1_cost HAS_PRESTIGE = yes }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_stables_01 }
+   kn132_workshop_finish_item = { BUILD = elven_stables_01 GOLD = normal_building_tier_1_cost PRESTIGE = cheap_building_tier_1_cost HAS_PRESTIGE = yes }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_forges_01 }
+   kn132_workshop_finish_item = { BUILD = elven_forges_01 GOLD = normal_building_tier_1_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_markets_01 }
+   kn132_workshop_finish_item = { BUILD = elven_markets_01 GOLD = normal_building_tier_1_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_mine_01 }
+   kn132_workshop_finish_item = { BUILD = elven_mine_01 GOLD = normal_building_tier_1_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:kn_spring_gardens_01 }
+   kn132_workshop_finish_item = { BUILD = kn_spring_gardens_01 GOLD = expensive_building_tier_1_cost PRESTIGE = cheap_building_tier_1_cost HAS_PRESTIGE = yes }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:kn_lit_galleries_01 }
+   kn132_workshop_finish_item = { BUILD = kn_lit_galleries_01 GOLD = normal_building_tier_1_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_library_01 }
+   kn132_workshop_finish_item = { BUILD = elven_library_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_guild_01 }
+   kn132_workshop_finish_item = { BUILD = elven_guild_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_embassy_01 }
+   kn132_workshop_finish_item = { BUILD = elven_embassy_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:elven_sanctuary_01 }
+   kn132_workshop_finish_item = { BUILD = elven_sanctuary_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:kn_hidden_gates_01 }
+   kn132_workshop_finish_item = { BUILD = kn_hidden_gates_01 GOLD = expensive_building_tier_2_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+  else_if = {
+   limit = { var:kn132_plan = flag:hall_of_lords_01 }
+   kn132_workshop_finish_item = { BUILD = hall_of_lords_01 GOLD = expensive_building_tier_6_cost PRESTIGE = 0 HAS_PRESTIGE = no }
+  }
+ }
+}

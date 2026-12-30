@@ -1,0 +1,6 @@
+﻿l_spanish:
+ bel125_inherited_elven_host: "Hueste élfica heredada"
+ bel125_host_succession_desc: "\n\nLos [SCOPE.GetValue('bel125_ost_survivors')|0] supervivientes de la hueste élfica siguen siendo leales a [SCOPE.sC('bel125_ost_heir').GetFirstName], que hereda su mando."
+ bel126_court_follows: "\n\nLos cortesanos libres siguen a [SCOPE.sC('bel126_successor').GetFirstName]. Si el heredero aún no tiene corte ni campamento, vagarán hasta poder reunirse con él."
+ bel126_court_leaves: "\n\nAl no haber un heredero vivo, los cortesanos libres dejan a su señor y se vuelven errantes."
+ bel126_court_dispersed: "\n\nSin un heredero que los guíe, los [SCOPE.GetValue('bel125_ost_survivors')|0] soldados de la hueste se dispersan."

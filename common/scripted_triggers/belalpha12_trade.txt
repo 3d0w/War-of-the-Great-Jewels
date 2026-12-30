@@ -1,0 +1,28 @@
+belalpha12_belegost_available = {
+ exists = title:e_bel_doriath.holder
+ exists = title:k_belegost.holder
+ title:e_bel_doriath.holder = { is_alive = yes faith_is_good = yes }
+ title:k_belegost.holder = { is_alive = yes faith_is_good = yes }
+ NOT = { title:e_bel_doriath.holder = title:k_belegost.holder }
+}
+belalpha12_belegost_active = {
+ has_global_variable = belalpha12_belegost_elf
+ has_global_variable = belalpha12_belegost_dwarf
+ belalpha12_belegost_available = yes
+ global_var:belalpha12_belegost_elf = { this = title:e_bel_doriath.holder has_character_modifier = belalpha12_trade_belegost }
+ global_var:belalpha12_belegost_dwarf = { this = title:k_belegost.holder has_character_modifier = belalpha12_trade_doriath }
+}
+belalpha12_nogrod_available = {
+ exists = title:e_bel_doriath.holder
+ exists = title:k_nogrod.holder
+ title:e_bel_doriath.holder = { is_alive = yes faith_is_good = yes }
+ title:k_nogrod.holder = { is_alive = yes faith_is_good = yes }
+ NOT = { title:e_bel_doriath.holder = title:k_nogrod.holder }
+}
+belalpha12_nogrod_active = {
+ has_global_variable = belalpha12_nogrod_elf
+ has_global_variable = belalpha12_nogrod_dwarf
+ belalpha12_nogrod_available = yes
+ global_var:belalpha12_nogrod_elf = { this = title:e_bel_doriath.holder has_character_modifier = belalpha12_trade_nogrod }
+ global_var:belalpha12_nogrod_dwarf = { this = title:k_nogrod.holder has_character_modifier = belalpha12_trade_doriath }
+}

@@ -1,0 +1,22 @@
+namespace = belalpha18
+# Drain a timer already queued in an older save.
+belalpha18.1 = {
+ type = character_event
+ hidden = yes
+ trigger = { always = no }
+}
+belalpha18.2 = {
+ type = character_event hidden = yes
+ trigger = { belalpha18_protected_exile = yes is_alive = yes is_ruler = no is_imprisoned = no is_in_valinor = yes }
+ immediate = {
+  if = { limit = { exists = var:belalpha18_exile_host var:belalpha18_exile_host = { is_alive = yes is_in_valinor = no } }
+   var:belalpha18_exile_host = { add_courtier = root }
+  }
+  else_if = { limit = { character:lineoffinwe5 = { is_alive = yes is_ruler = yes is_in_valinor = no } }
+   character:lineoffinwe5 = { add_courtier = root }
+  }
+  else_if = { limit = { character:lineoffinwe3 = { is_alive = yes is_ruler = yes is_in_valinor = no } }
+   character:lineoffinwe3 = { add_courtier = root }
+  }
+ }
+}

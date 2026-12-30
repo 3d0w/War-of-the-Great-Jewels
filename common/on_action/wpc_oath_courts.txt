@@ -1,0 +1,21 @@
+﻿# Check the actual court affiliation. Elmir's vassals have no such
+# obligation, whereas the sworn Dwarven kings convert the whole realm.
+on_join_court = { on_actions = { wpc_join_sworn_court } }
+on_birth_child = { on_actions = { wpc_join_sworn_court } }
+wpc_join_sworn_court = {
+ trigger = {
+  has_global_variable = wpc_active wotgj_pa_bookmarks = yes
+  is_alive = yes is_ruler = no is_imprisoned = no
+  NOT = { faith = faith:dark_worship }
+  exists = employer
+  is_courtier_of = employer
+  employer = {
+   OR = {
+    wpc_is_duke = yes
+    AND = { is_dwarf = yes has_character_flag = wpc_dark_member }
+    any_liege_or_above = { is_dwarf = yes has_character_flag = wpc_dark_member }
+   }
+  }
+ }
+ effect = { set_character_faith = faith:dark_worship }
+}

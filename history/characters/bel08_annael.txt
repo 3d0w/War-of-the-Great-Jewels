@@ -1,0 +1,33 @@
+﻿bel08_annael = {
+	name = Annael
+	dynasty = dynasty_bel27_annael
+	culture = sindar
+	religion = faith_moriquendi
+	sexuality = heterosexual
+	trait = brave
+	trait = patient
+	trait = compassionate
+	trait = education_martial_3
+	trait = lifestyle_traveler
+	diplomacy = 8
+	martial = 10
+	stewardship = 6
+	intrigue = 3
+	learning = 8
+	prowess = 11
+	4000.1.1 = {
+		birth = yes
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+			add_character_flag = do_not_generate_starting_family
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = travel
+				value = 60
+			}
+		}
+	}
+	dna = bel09_annael_dna
+}

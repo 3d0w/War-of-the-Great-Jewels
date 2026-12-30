@@ -1,0 +1,45 @@
+﻿bel165_fankil_orc = {
+    name = bel165_fankil_orc_name
+    dynasty = dynasty_bel165_fankil_orc
+    culture = angband_orcs
+    religion = dark_worship
+    disallow_random_traits = yes
+    sexuality = heterosexual
+    diplomacy = 6
+    martial = 14
+    stewardship = 9
+    intrigue = 7
+    learning = 5
+    prowess = 16
+    trait = brave
+    trait = wrathful
+    trait = stubborn
+    trait = education_martial_3
+    5055.8.12 = {
+        birth = yes
+    }
+    5078.1.1 = { trait = veteran_of_palisor }
+}
+
+bel165_fankil_goblin = {
+    name = bel165_fankil_goblin_name
+    dynasty = dynasty_bel165_fankil_goblin
+    culture = palisor_goblin
+    religion = dark_worship
+    disallow_random_traits = yes
+    sexuality = heterosexual
+    diplomacy = 8
+    martial = 10
+    stewardship = 9
+    intrigue = 15
+    learning = 7
+    prowess = 10
+    trait = patient
+    trait = deceitful
+    trait = diligent
+    trait = education_intrigue_3
+    5058.6.23 = {
+        birth = yes
+    }
+    5078.1.1 = { trait = veteran_of_palisor }
+}

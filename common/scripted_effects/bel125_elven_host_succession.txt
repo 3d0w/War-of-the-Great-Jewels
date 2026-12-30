@@ -1,0 +1,403 @@
+﻿# In peace CK3 may create event regiments without an army object. The initial
+# manifest therefore lives on the owner, not on spawn_army's optional scope.
+bel126_add_inherited_issue = {
+ if = { limit = { NOT = { has_variable = bel126_issue_$UNIT$ } }
+  set_variable = { name = bel126_issue_$UNIT$ value = 0 }
+ }
+ change_variable = { name = bel126_issue_$UNIT$ add = $MEN$ }
+ add_character_flag = bel126_issued_host
+}
+bel126_tag_temporaries = {
+ save_scope_as = bel126_reserve_owner
+ scope:bel126_temporary_host ?= {
+  every_army_maa_regiment = {
+   save_scope_as = bel126_reserve_regiment
+   scope:bel126_reserve_owner = { add_to_variable_list = { name = bel126_temporary_regiments target = scope:bel126_reserve_regiment } }
+  }
+ }
+ clear_saved_scope = bel126_temporary_host
+}
+bel126_watch_regiment = {
+ if = {
+  limit = {
+   is_event_maa_regiment = yes
+   bel126_elven_host_type = yes
+   OR = { NOT = { exists = regiment_owner } regiment_owner = scope:bel126_tracker }
+  }
+  save_scope_as = bel126_tracked
+  scope:bel126_tracker = {
+   if = {
+    limit = {
+     OR = {
+      has_variable_list = bel126_temporary_regiments
+      bel126_elven_reserve_war = no
+      is_target_in_variable_list = { name = bel34_host target = scope:bel126_tracked }
+     }
+     NOR = {
+      is_target_in_variable_list = { name = bel126_temporary_regiments target = scope:bel126_tracked }
+      is_target_in_variable_list = { name = bel126_permanent_regiments target = scope:bel126_tracked }
+     }
+    }
+    add_to_variable_list = { name = bel126_permanent_regiments target = scope:bel126_tracked }
+    scope:bel126_tracked = {
+     bel126_flag_seen = yes
+    }
+   }
+  }
+ }
+}
+bel126_mark_seen = {
+ scope:bel126_tracker = { add_character_flag = bel126_seen_$UNIT$ }
+}
+bel126_flag_seen = {
+ if = { limit = { is_maa_type = noldor_swordsmen } bel126_mark_seen = { UNIT = noldor_swordsmen } }
+ else_if = { limit = { is_maa_type = noldor_cavalry } bel126_mark_seen = { UNIT = noldor_cavalry } }
+ else_if = { limit = { is_maa_type = hir_hathol } bel126_mark_seen = { UNIT = hir_hathol } }
+ else_if = { limit = { is_maa_type = marchwardens } bel126_mark_seen = { UNIT = marchwardens } }
+ else_if = { limit = { is_maa_type = falathrim_haven_guard } bel126_mark_seen = { UNIT = falathrim_haven_guard } }
+ else_if = { limit = { is_maa_type = laiquendi_scouts } bel126_mark_seen = { UNIT = laiquendi_scouts } }
+ else_if = { limit = { is_maa_type = ossiriand_rangers } bel126_mark_seen = { UNIT = ossiriand_rangers } }
+ else_if = { limit = { is_maa_type = vanyar_pikemen } bel126_mark_seen = { UNIT = vanyar_pikemen } }
+ else_if = { limit = { is_maa_type = vanyar_cavalry } bel126_mark_seen = { UNIT = vanyar_cavalry } }
+ else_if = { limit = { is_maa_type = teleri_archers } bel126_mark_seen = { UNIT = teleri_archers } }
+ else_if = { limit = { is_maa_type = teleri_light_infantry } bel126_mark_seen = { UNIT = teleri_light_infantry } }
+ else_if = { limit = { is_maa_type = avarin_archers } bel126_mark_seen = { UNIT = avarin_archers } }
+ else_if = { limit = { is_maa_type = avarin_heavy_infantry } bel126_mark_seen = { UNIT = avarin_heavy_infantry } }
+ else_if = { limit = { is_maa_type = avarin_skirmishers } bel126_mark_seen = { UNIT = avarin_skirmishers } }
+ else_if = { limit = { is_maa_type = avarin_pikemen } bel126_mark_seen = { UNIT = avarin_pikemen } }
+ else_if = { limit = { is_maa_type = cuind_wanderers } bel126_mark_seen = { UNIT = cuind_wanderers } }
+ else_if = { limit = { is_maa_type = cuind_skirmishers } bel126_mark_seen = { UNIT = cuind_skirmishers } }
+}
+
+# Pre-V126 campaigns have no new issue records. Use the existing host flags
+# only for relative weights. Never infer a live soldier count from them.
+bel126_legacy_weights = {
+ if = { limit = { this = character:lineofelwe1 }
+  set_variable = { name = bel126_issue_hir_hathol value = 1 }
+  set_variable = { name = bel126_issue_marchwardens value = 1 }
+ }
+ else_if = { limit = { this = character:lineofcirdan }
+  set_variable = { name = bel126_issue_falathrim_haven_guard value = 1 }
+ }
+ else_if = { limit = { this = character:lineoflenwe3 }
+  set_variable = { name = bel126_issue_laiquendi_scouts value = 3 }
+  set_variable = { name = bel126_issue_ossiriand_rangers value = 2 }
+ }
+ else_if = { limit = { this = character:lineofingwe2 }
+  set_variable = { name = bel126_issue_vanyar_pikemen value = 3 }
+  set_variable = { name = bel126_issue_vanyar_cavalry value = 1 }
+ }
+ else_if = { limit = { this = character:lineofolwe1 }
+  set_variable = { name = bel126_issue_teleri_archers value = 3 }
+  set_variable = { name = bel126_issue_teleri_light_infantry value = 2 }
+ }
+ else_if = { limit = { this = character:elewen_himring }
+  set_variable = { name = bel126_issue_teleri_light_infantry value = 1 }
+ }
+ else_if = { limit = { has_character_flag = belalpha28_tareg_host }
+  set_variable = { name = bel126_issue_avarin_archers value = 4 }
+  set_variable = { name = bel126_issue_avarin_heavy_infantry value = 3 }
+  set_variable = { name = bel126_issue_avarin_skirmishers value = 2 }
+  set_variable = { name = bel126_issue_avarin_pikemen value = 1 }
+ }
+ else_if = { limit = { has_character_flag = belalpha30_cuind_host }
+  set_variable = { name = bel126_issue_cuind_wanderers value = 1 }
+  set_variable = { name = bel126_issue_cuind_skirmishers value = 1 }
+ }
+ else_if = { limit = { has_variable = bel41_swords has_variable = bel41_horses }
+  set_variable = { name = bel126_issue_noldor_swordsmen value = var:bel41_swords }
+  set_variable = { name = bel126_issue_noldor_cavalry value = var:bel41_horses }
+ }
+ else_if = { limit = { has_variable = belalpha38_host_swords has_variable = belalpha38_host_cavalry }
+  set_variable = { name = bel126_issue_noldor_swordsmen value = var:belalpha38_host_swords }
+  set_variable = { name = bel126_issue_noldor_cavalry value = var:belalpha38_host_cavalry }
+ }
+ else_if = { limit = { this = character:lineoffinwe5 }
+  if = { limit = { has_character_flag = bel124_116_host }
+   set_variable = { name = bel126_issue_noldor_swordsmen value = 33 }
+   set_variable = { name = bel126_issue_noldor_cavalry value = 7 }
+  }
+  else = {
+   set_variable = { name = bel126_issue_noldor_swordsmen value = bel33_issued_tirion_swords }
+   set_variable = { name = bel126_issue_noldor_cavalry value = bel33_issued_tirion_cavalry }
+  }
+ }
+ else_if = { limit = { has_character_flag = bel124_116_host }
+  set_variable = { name = bel126_issue_noldor_swordsmen value = 17 }
+  set_variable = { name = bel126_issue_noldor_cavalry value = 3 }
+ }
+}
+# Iterate owned regiments directly, without requiring event troops to expose
+# a separate regiment_owner target. Lists use transient references only.
+bel126_collect_regiment = {
+ if = {
+  limit = {
+   NOT = { is_in_list = bel126_examined }
+   OR = { NOT = { exists = regiment_owner } regiment_owner = scope:bel138_target }
+  }
+  add_to_list = bel126_examined
+  if = { limit = { is_event_maa_regiment = yes }
+   save_scope_as = bel126_candidate
+   if = {
+    limit = {
+     bel126_elven_host_type = yes
+     scope:bel138_target = {
+      NOT = { is_target_in_variable_list = { name = bel126_temporary_regiments target = scope:bel126_candidate } }
+      OR = {
+       NOT = { has_character_flag = bel126_war_copies }
+       has_variable_list = bel126_temporary_regiments
+       is_target_in_variable_list = { name = bel126_permanent_regiments target = scope:bel126_candidate }
+       is_target_in_variable_list = { name = bel34_host target = scope:bel126_candidate }
+       is_target_in_variable_list = { name = bel38_regiments target = scope:bel126_candidate }
+       is_target_in_variable_list = { name = belalpha38_host_regiments target = scope:bel126_candidate }
+       is_target_in_variable_list = { name = bel_exile21_swords_regiments target = scope:bel126_candidate }
+       is_target_in_variable_list = { name = bel_exile21_cavalry_regiments target = scope:bel126_candidate }
+      }
+     }
+    }
+    add_to_list = bel126_old_host
+   }
+   else = { scope:bel138_target = { add_character_flag = bel126_mixed_host } }
+  }
+  else = { add_to_list = bel126_non_event }
+ }
+}
+bel126_collect_list = {
+ if = { limit = { has_variable_list = $LIST$ }
+  every_in_list = { variable = $LIST$ bel126_collect_regiment = yes }
+ }
+}
+bel126_measure = {
+ set_variable = { name = bel126_live_$UNIT$ value = 0 }
+ every_in_list = {
+  list = bel126_old_host
+  limit = { is_maa_type = $UNIT$ }
+  save_scope_value_as = { name = bel126_now value = maa_current_troops_count }
+  scope:bel138_target = {
+   add_character_flag = bel126_has_live_handle
+   add_character_flag = bel126_seen_$UNIT$
+   change_variable = { name = bel126_live_$UNIT$ add = scope:bel126_now }
+  }
+ }
+ # Do not let a type aggregate double count a visible regiment, paid MAA,
+ # mercenaries, or a war-only duplicate of the host.
+ if = {
+  limit = {
+   has_variable = bel126_issue_$UNIT$
+   var:bel126_issue_$UNIT$ > 0
+   NOR = { has_character_flag = bel126_has_live_handle has_character_flag = bel126_mixed_host has_character_flag = bel126_war_copies }
+  }
+  set_variable = { name = bel126_native value = "number_maa_soldiers_of_type($UNIT$)" }
+  every_in_list = {
+   list = bel126_non_event
+   limit = { is_maa_type = $UNIT$ }
+   save_scope_value_as = { name = bel126_paid value = maa_current_troops_count }
+   scope:bel138_target = { change_variable = { name = bel126_native subtract = scope:bel126_paid } }
+  }
+  if = { limit = { var:bel126_native > 0 }
+   set_variable = { name = bel126_live_$UNIT$ value = var:bel126_native }
+   add_character_flag = bel126_has_dormant
+  }
+  else_if = { limit = { NOT = { has_character_flag = bel126_seen_$UNIT$ } }
+   set_variable = { name = bel126_dormant_$UNIT$ value = var:bel126_issue_$UNIT$ }
+   change_variable = { name = bel126_weight add = var:bel126_issue_$UNIT$ }
+   add_character_flag = bel126_has_dormant
+  }
+ }
+ remove_character_flag = bel126_has_live_handle
+ change_variable = { name = bel125_ost_total add = var:bel126_live_$UNIT$ }
+}
+# Allocate only the measured remainder. Dividing first avoids overflow on
+# difficulties with very large hosts. The last division keeps rounding residue.
+bel126_resolve = {
+ if = { limit = { has_variable = bel126_dormant_$UNIT$ var:bel126_remaining > 0 }
+  if = { limit = { var:bel126_weight = var:bel126_dormant_$UNIT$ }
+   set_variable = { name = bel126_live_$UNIT$ value = var:bel126_remaining }
+  }
+  else = {
+   set_variable = { name = bel126_live_$UNIT$ value = { value = var:bel126_remaining divide = var:bel126_weight multiply = var:bel126_dormant_$UNIT$ round = yes max = var:bel126_remaining } }
+  }
+  change_variable = { name = bel126_remaining subtract = var:bel126_live_$UNIT$ }
+  change_variable = { name = bel126_weight subtract = var:bel126_dormant_$UNIT$ }
+  change_variable = { name = bel125_ost_total add = var:bel126_live_$UNIT$ }
+ }
+ if = {
+  limit = { var:bel126_live_$UNIT$ > 0 exists = scope:bel125_ost_heir }
+  scope:bel125_ost_heir = {
+   if = { limit = { NOT = { has_variable = bel125_inherit_$UNIT$ } }
+    set_variable = { name = bel125_inherit_$UNIT$ value = 0 }
+   }
+   change_variable = { name = bel125_inherit_$UNIT$ add = scope:bel138_target.var:bel126_live_$UNIT$ }
+   add_character_flag = bel125_heir_host_pending
+  }
+ }
+ remove_variable = bel126_live_$UNIT$
+ remove_variable = bel126_issue_$UNIT$
+ remove_variable = bel126_dormant_$UNIT$
+ remove_character_flag = bel126_seen_$UNIT$
+}
+bel125_bequeath_elven_host = {
+ clear_saved_scope = bel125_ost_heir
+ clear_saved_scope = bel125_ost_survivors
+ if = { limit = { NOT = { has_character_flag = bel125_host_partition_done } }
+  if = { limit = { exists = scope:bel168_heir scope:bel168_heir = { is_alive = yes NOT = { this = scope:bel138_target } } }
+   scope:bel168_heir = { save_scope_as = bel125_ost_heir }
+  }
+  if = { limit = { bel126_known_elven_owner = yes NOT = { has_character_flag = bel126_issued_host } }
+   bel126_legacy_weights = yes
+  }
+  add_character_flag = bel125_host_partition_done
+  if = { limit = { bel126_elven_reserve_war = yes } add_character_flag = bel126_war_copies }
+  every_maa_regiment = { bel126_collect_regiment = yes }
+  every_army = { every_army_maa_regiment = { bel126_collect_regiment = yes } }
+  every_held_title = { every_owned_title_maa_regiment = { bel126_collect_regiment = yes } }
+  bel126_collect_list = { LIST = bel126_permanent_regiments }
+  bel126_collect_list = { LIST = bel34_host }
+  bel126_collect_list = { LIST = bel38_regiments }
+  bel126_collect_list = { LIST = belalpha38_host_regiments }
+  bel126_collect_list = { LIST = bel_exile21_swords_regiments }
+  bel126_collect_list = { LIST = bel_exile21_cavalry_regiments }
+  set_variable = { name = bel125_ost_total value = 0 }
+  set_variable = { name = bel126_weight value = 0 }
+  set_variable = { name = bel126_remaining value = 0 }
+  bel126_measure = { UNIT = noldor_swordsmen }
+  bel126_measure = { UNIT = noldor_cavalry }
+  bel126_measure = { UNIT = hir_hathol }
+  bel126_measure = { UNIT = marchwardens }
+  bel126_measure = { UNIT = falathrim_haven_guard }
+  bel126_measure = { UNIT = laiquendi_scouts }
+  bel126_measure = { UNIT = ossiriand_rangers }
+  bel126_measure = { UNIT = vanyar_pikemen }
+  bel126_measure = { UNIT = vanyar_cavalry }
+  bel126_measure = { UNIT = teleri_archers }
+  bel126_measure = { UNIT = teleri_light_infantry }
+  bel126_measure = { UNIT = avarin_archers }
+  bel126_measure = { UNIT = avarin_heavy_infantry }
+  bel126_measure = { UNIT = avarin_skirmishers }
+  bel126_measure = { UNIT = avarin_pikemen }
+  bel126_measure = { UNIT = cuind_wanderers }
+  bel126_measure = { UNIT = cuind_skirmishers }
+  # Retire the source first, even if there is no heir. The blanket command
+  # is reserved for a known dormant host with no other visible event troops.
+  if = { limit = { has_character_flag = bel126_has_dormant NOR = { has_character_flag = bel126_mixed_host has_character_flag = bel126_war_copies } }
+   set_variable = { name = bel126_before value = current_military_strength }
+   destroy_all_event_troops = yes
+   set_variable = { name = bel126_delta value = { value = var:bel126_before subtract = current_military_strength min = 0 } }
+   if = { limit = { var:bel126_weight > 0 }
+    set_variable = { name = bel126_remaining value = { value = var:bel126_delta subtract = var:bel125_ost_total min = 0 } }
+    if = { limit = { has_character_flag = bel126_issued_host }
+     # Only an unobserved, never-fought issue can survive a stale strength
+     # cache. An old save, a fielded unit or a wiped host never use this path.
+     if = { limit = { var:bel126_delta = 0 NOT = { has_character_flag = bel126_host_fought } }
+      set_variable = { name = bel126_remaining value = var:bel126_weight }
+     }
+     set_variable = { name = bel126_remaining value = { value = var:bel126_remaining max = var:bel126_weight } }
+    }
+   }
+   remove_variable = bel126_before
+   remove_variable = bel126_delta
+  }
+  else = { every_in_list = { list = bel126_old_host destroy_maa_regiment = yes } }
+  bel126_resolve = { UNIT = noldor_swordsmen }
+  bel126_resolve = { UNIT = noldor_cavalry }
+  bel126_resolve = { UNIT = hir_hathol }
+  bel126_resolve = { UNIT = marchwardens }
+  bel126_resolve = { UNIT = falathrim_haven_guard }
+  bel126_resolve = { UNIT = laiquendi_scouts }
+  bel126_resolve = { UNIT = ossiriand_rangers }
+  bel126_resolve = { UNIT = vanyar_pikemen }
+  bel126_resolve = { UNIT = vanyar_cavalry }
+  bel126_resolve = { UNIT = teleri_archers }
+  bel126_resolve = { UNIT = teleri_light_infantry }
+  bel126_resolve = { UNIT = avarin_archers }
+  bel126_resolve = { UNIT = avarin_heavy_infantry }
+  bel126_resolve = { UNIT = avarin_skirmishers }
+  bel126_resolve = { UNIT = avarin_pikemen }
+  bel126_resolve = { UNIT = cuind_wanderers }
+  bel126_resolve = { UNIT = cuind_skirmishers }
+  if = { limit = { var:bel125_ost_total > 0 }
+   save_scope_value_as = { name = bel125_ost_survivors value = var:bel125_ost_total }
+   scope:bel125_ost_heir ?= { trigger_event = { on_action = bel125_heir_host_check days = 1 } }
+  }
+  else = { clear_saved_scope = bel125_ost_heir }
+  # The old prince cannot restore his former soldiers from a dormant camp.
+  if = { limit = { OR = { has_variable = bel41_swords has_variable = belalpha38_host_swords has_variable = bel116_inherit_foot } }
+   set_variable = { name = bel41_swords value = 0 }
+   set_variable = { name = bel41_horses value = 0 }
+   set_variable = { name = belalpha38_host_swords value = 0 }
+   set_variable = { name = belalpha38_host_cavalry value = 0 }
+   set_variable = { name = bel120_lammoth_swords value = 0 }
+   set_variable = { name = bel120_lammoth_horses value = 0 }
+   set_variable = { name = bel116_inherit_foot value = 0 }
+   set_variable = { name = bel116_inherit_horse value = 0 }
+  }
+  remove_variable = bel125_ost_total
+  remove_variable = bel126_remaining
+  remove_variable = bel126_weight
+  remove_variable = bel126_native
+  remove_character_flag = bel126_war_copies
+  remove_character_flag = bel126_mixed_host
+  remove_character_flag = bel126_has_dormant
+  remove_character_flag = bel126_issued_host
+  clear_variable_list = bel126_permanent_regiments
+ }
+}
+# Character scope. An heir may already command troops of their own. Never replace those.
+bel125_deliver_elven_host = {
+ if = {
+  limit = {
+   has_character_flag = bel125_heir_host_pending
+   is_alive = yes
+   is_ruler = yes
+   OR = {
+    AND = { is_landed = yes exists = capital_province }
+    AND = { is_landless_adventurer = yes exists = domicile.domicile_location }
+   }
+  }
+  clear_saved_scope = bel125_muster_province
+  if = { limit = { is_landless_adventurer = yes exists = domicile.domicile_location }
+   domicile.domicile_location = { save_scope_as = bel125_muster_province }
+  }
+  else = { capital_province = { save_scope_as = bel125_muster_province } }
+  remove_character_flag = bel125_heir_host_pending
+  bel125_raise_inherited_division = { UNIT = noldor_swordsmen }
+  bel125_raise_inherited_division = { UNIT = noldor_cavalry }
+  bel125_raise_inherited_division = { UNIT = hir_hathol }
+  bel125_raise_inherited_division = { UNIT = marchwardens }
+  bel125_raise_inherited_division = { UNIT = falathrim_haven_guard }
+  bel125_raise_inherited_division = { UNIT = laiquendi_scouts }
+  bel125_raise_inherited_division = { UNIT = ossiriand_rangers }
+  bel125_raise_inherited_division = { UNIT = vanyar_pikemen }
+  bel125_raise_inherited_division = { UNIT = vanyar_cavalry }
+  bel125_raise_inherited_division = { UNIT = teleri_archers }
+  bel125_raise_inherited_division = { UNIT = teleri_light_infantry }
+  bel125_raise_inherited_division = { UNIT = avarin_archers }
+  bel125_raise_inherited_division = { UNIT = avarin_heavy_infantry }
+  bel125_raise_inherited_division = { UNIT = avarin_skirmishers }
+  bel125_raise_inherited_division = { UNIT = avarin_pikemen }
+  bel125_raise_inherited_division = { UNIT = cuind_wanderers }
+  bel125_raise_inherited_division = { UNIT = cuind_skirmishers }
+
+  clear_saved_scope = bel125_muster_province
+ }
+}
+bel125_raise_inherited_division = {
+ if = { limit = { has_variable = bel125_inherit_$UNIT$ var:bel125_inherit_$UNIT$ > 0 }
+  clear_saved_scope = bel34_new_host
+  spawn_army = {
+   name = bel125_inherited_elven_host
+   location = scope:bel125_muster_province
+   origin = scope:bel125_muster_province
+   uses_supply = no
+   inheritable = yes
+   save_scope_as = bel34_new_host
+   men_at_arms = { type = $UNIT$ men = var:bel125_inherit_$UNIT$ }
+  }
+  # At peace an unraised special regiment is a successful issue even though
+  # the army scope is empty. Never queue another monthly grant for it.
+  bel126_add_inherited_issue = { UNIT = $UNIT$ MEN = var:bel125_inherit_$UNIT$ }
+  remove_variable = bel125_inherit_$UNIT$
+  if = { limit = { exists = scope:bel34_new_host } bel34_remember_host = yes }
+  clear_saved_scope = bel34_new_host
+ }
+}

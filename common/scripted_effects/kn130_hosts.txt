@@ -1,0 +1,204 @@
+﻿# A static province is intentional. The harbour remains a landing point even
+# under another ruler, in the wilderness, or after the fall of the Falas.
+# No county is granted and no local ruler is forced into the war.
+
+# Regiment scope. Index each living special regiment exactly once per muster.
+# Set aside the fielded troops first, including those already in combat.
+kn130_register_reserve = {
+ if = {
+  limit = {
+   kn130_expedition_regiment = { FIRST = $FIRST$ SECOND = $SECOND$ }
+   maa_current_troops_count > 0
+   NOR = {
+    is_in_list = kn130_fielded_$KEY$
+    is_in_list = kn130_reserve_$KEY$
+   }
+  }
+  save_scope_as = kn130_candidate
+  if = {
+   limit = {
+    scope:kn130_captain = {
+     NOT = { is_target_in_variable_list = { name = bel126_temporary_regiments target = scope:kn130_candidate } }
+    }
+   }
+   add_to_list = kn130_reserve_$KEY$
+  }
+ }
+}
+
+# Saved rosters can contain references from before succession. They need a
+# positive ownership check, unlike the ruler's own two regiment iterators.
+kn130_scan_roster = {
+ if = { limit = { has_variable_list = $ROSTER$ }
+  every_in_list = {
+   variable = $ROSTER$
+   limit = { regiment_owner ?= scope:kn130_captain }
+   kn130_register_reserve = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ }
+  }
+ }
+}
+
+# Regiment scope. Re-form only the living men of a dormant special regiment.
+# Keep the original until the engine confirms a replacement at Eglarest.
+# These pre-existing hosts must remain inheritable and survive the war.
+kn130_disembark_reserve = {
+ save_scope_as = kn130_old_regiment
+ save_scope_value_as = { name = kn130_living value = maa_current_troops_count }
+ scope:kn130_captain = {
+  clear_saved_scope = bel34_new_host
+  spawn_army = {
+   name = $NAME$
+   location = province:8631
+   origin = capital_province
+   uses_supply = no
+   inheritable = yes
+   men_at_arms = { type = $UNIT$ men = scope:kn130_living }
+   save_scope_as = bel34_new_host
+  }
+  if = {
+   limit = { exists = scope:bel34_new_host }
+   scope:kn130_old_regiment = { destroy_maa_regiment = yes }
+   bel34_remember_host = yes
+   if = { limit = { this = character:lineofolwe1 }
+    scope:bel34_new_host = { every_army_maa_regiment = { bel38_track = yes } }
+   }
+  }
+  clear_saved_scope = bel34_new_host
+ }
+}
+
+# Character. A fresh key for each commander and pass keeps their lists separate.
+kn130_disembark = {
+ save_scope_as = kn130_captain
+ every_army = {
+  limit = { army_owner = scope:kn130_captain }
+  every_army_maa_regiment = { add_to_list = kn130_fielded_$KEY$ }
+  if = {
+   limit = {
+    is_army_in_combat = no
+    location.county.duchy ?= title:d_valinor
+    OR = {
+     scope:kn130_captain.commanding_army ?= this
+     any_army_maa_regiment = { kn130_expedition_regiment = { FIRST = $FIRST$ SECOND = $SECOND$ } }
+    }
+   }
+   set_army_location = province:8631
+  }
+ }
+ every_maa_regiment = { kn130_register_reserve = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ } }
+ every_held_title = {
+  every_owned_title_maa_regiment = { kn130_register_reserve = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ } }
+ }
+ kn130_scan_roster = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ ROSTER = bel34_host }
+ kn130_scan_roster = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ ROSTER = bel126_permanent_regiments }
+ kn130_scan_roster = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ ROSTER = bel38_regiments }
+ kn130_scan_roster = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ ROSTER = belalpha38_host_regiments }
+ kn130_scan_roster = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ ROSTER = bel_exile21_swords_regiments }
+ kn130_scan_roster = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $KEY$ ROSTER = bel_exile21_cavalry_regiments }
+ every_in_list = {
+  list = kn130_reserve_$KEY$
+  limit = { maa_current_troops_count > 0 NOT = { is_in_list = kn130_fielded_$KEY$ } }
+  if = { limit = { is_maa_type = $FIRST$ } kn130_disembark_reserve = { NAME = $NAME$ UNIT = $FIRST$ } }
+  else_if = { limit = { is_maa_type = $SECOND$ } kn130_disembark_reserve = { NAME = $NAME$ UNIT = $SECOND$ } }
+ }
+ if = {
+  limit = { NOT = { exists = commanding_army } is_imprisoned = no }
+  # An eligible king with a spent host may come in person. Never replace
+  # his losses with a new full-strength host, or take another king's men.
+  if = {
+   limit = {
+    location.county.duchy ?= title:d_valinor
+    NOT = { exists = current_travel_plan }
+    NOT = { exists = involved_activity }
+   }
+   set_location = province:8631
+  }
+  random_army = {
+   limit = {
+    army_owner = scope:kn130_captain
+    location = province:8631
+    is_army_in_combat = no
+    army_size > 0
+    any_army_maa_regiment = { kn130_expedition_regiment = { FIRST = $FIRST$ SECOND = $SECOND$ } }
+   }
+   assign_commander = scope:kn130_captain
+  }
+ }
+}
+
+# Character. The war stores its own roster before moving the participants.
+# Never add an enemy or substitute a new holder who merely inherited a title.
+kn130_invite_king = {
+ character:$ID$ ?= {
+  if = {
+   limit = {
+    kn130_king_stayed = yes
+    scope:kn130_war = { NOT = { is_defender = character:$ID$ } }
+   }
+   scope:kn130_war = {
+    set_variable = kn130_called_$ID$
+    if = { limit = { NOT = { is_attacker = character:$ID$ } } add_attacker = character:$ID$ }
+   }
+  }
+ }
+}
+
+kn130_dispatch_party = {
+ character:$ID$ ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    is_imprisoned = no
+    scope:kn130_war = { has_variable = kn130_called_$ID$ is_attacker = character:$ID$ }
+   }
+   kn130_disembark = { FIRST = $FIRST$ SECOND = $SECOND$ KEY = $ID$_$PASS$ NAME = $NAME$ }
+  }
+ }
+}
+
+kn130_deploy_host_roster = {
+ kn130_dispatch_party = { PASS = $PASS$ ID = lineofmanwe FIRST = bel_manwe_great_eagle SECOND = bel_manwe_thorondor NAME = bel_manwe_eagle_host }
+ kn130_dispatch_party = { PASS = $PASS$ ID = lineofingwe2 FIRST = vanyar_pikemen SECOND = vanyar_cavalry NAME = bel1203_host_vanyar }
+ kn130_dispatch_party = { PASS = $PASS$ ID = lineofolwe1 FIRST = teleri_light_infantry SECOND = teleri_archers NAME = bel1203_host_teleri }
+ kn130_dispatch_party = { PASS = $PASS$ ID = lineoffinwe1 FIRST = noldor_swordsmen SECOND = noldor_cavalry NAME = belalpha33_noldor_host }
+ kn130_dispatch_party = { PASS = $PASS$ ID = lineoffinwe3 FIRST = noldor_swordsmen SECOND = noldor_cavalry NAME = bel1497_feanor_host }
+ kn130_dispatch_party = { PASS = $PASS$ ID = lineoffinwe5 FIRST = noldor_swordsmen SECOND = noldor_cavalry NAME = bel1497_fingolfin_host }
+ kn130_dispatch_party = { PASS = $PASS$ ID = lineoffinwe8 FIRST = noldor_swordsmen SECOND = noldor_cavalry NAME = bel_exile21_finarfin_host }
+}
+
+# Public entry points. Both receive Manwe as current character and the actual
+# invasion war as scope:kn130_war. Never deploy before war creation succeeds.
+kn130_land_hosts = {
+ if = {
+  limit = {
+   this = character:lineofmanwe
+   scope:kn130_war ?= { primary_attacker = character:lineofmanwe NOT = { has_variable = kn130_called_lineofmanwe } }
+  }
+  scope:kn130_war = { set_variable = kn130_called_lineofmanwe }
+  kn130_invite_king = { ID = lineofingwe2 }
+  kn130_invite_king = { ID = lineofolwe1 }
+  kn130_invite_king = { ID = lineoffinwe1 }
+  kn130_invite_king = { ID = lineoffinwe3 }
+  kn130_invite_king = { ID = lineoffinwe5 }
+  kn130_invite_king = { ID = lineoffinwe8 }
+  kn130_deploy_host_roster = { PASS = first }
+ }
+}
+
+# J+2. The AI and the engine can expose troops a couple of ticks after war
+# declaration. Re-scan actual owners once. Never drag deployed stacks back.
+kn130_recheck_hosts = {
+ if = {
+  limit = {
+   this = character:lineofmanwe
+   scope:kn130_war ?= {
+    primary_attacker = character:lineofmanwe
+    has_variable = kn130_called_lineofmanwe
+    NOT = { has_variable = kn130_muster_checked }
+   }
+  }
+  scope:kn130_war = { set_variable = kn130_muster_checked }
+  kn130_deploy_host_roster = { PASS = late }
+ }
+}

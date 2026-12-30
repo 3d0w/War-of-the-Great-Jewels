@@ -1,0 +1,45 @@
+﻿on_game_start_after_lobby = { on_actions = { bel160_halls_start } }
+on_death = { on_actions = { bel160_fall_in_halls } }
+
+bel160_halls_start = {
+ trigger = { game_start_date = 5118.3.20 }
+ effect = {
+  character:lineofnurwe2 ?= {
+   if = {
+    limit = { is_alive = yes has_title = title:c_tz_15 NOT = { has_character_flag = bel160_story_started } }
+    add_character_flag = bel160_story_started
+    add_character_flag = bel160_withdrawn
+    if = { limit = { NOT = { has_trait = veteran_of_palisor } } add_trait = veteran_of_palisor }
+    if = { limit = { bel160_has_wounds = no } add_trait = wounded_3 }
+    if = { limit = { NOT = { has_government = elven_government } } change_government = elven_government }
+    set_capital_county = title:c_tz_15
+    trigger_event = { id = bel160.1 days = 1 }
+   }
+  }
+ }
+}
+
+bel160_fall_in_halls = {
+ trigger = { this = character:lineofnurwe2 bel130_early_bookmark = yes }
+ effect = {
+  # Only the last breath in seclusion can cost the heir the county.
+  if = { limit = { bel160_secluded = yes } bel160_abandon_halls_effect = yes }
+  # The on_death scope is still alive. Check the death from a stable scope after succession.
+  character:k_wastelands_holder = {
+   trigger_event = { on_action = bel160_burial_after_succession days = 1 }
+  }
+ }
+}
+
+# The native wounded recovery pulse can finish the recovery before the next stage.
+bel160_check_natural_healing = {
+ trigger = {
+  this = character:lineofnurwe2
+  has_character_flag = bel160_convalescing
+  is_alive = yes
+ }
+ effect = {
+  if = { limit = { bel160_has_wounds = no } bel160_finish_healing = yes }
+  else = { trigger_event = { on_action = bel160_check_natural_healing days = 1 } }
+ }
+}

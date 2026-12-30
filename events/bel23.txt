@@ -1,0 +1,304 @@
+﻿namespace = bel23
+bel23.1 = {
+ type = character_event theme = elven title = bel23.1.t desc = bel23.1.desc
+ left_portrait = { character = root }
+
+ option = { name = bel23.1.a
+ show_as_tooltip = { character:lineoffinwe5 = { get_title = title:c_formenos } domicile ?= { move_domicile = province:1086 } } hidden_effect = { bel23_leave = yes }
+ }
+ option = { name = bel23.1.b
+ trigger = { is_ai = no any_independent_ruler = { bel_return_playable_other = yes } }
+ if = { limit = { character:lineofelwe1 ?= { bel_return_playable_other = yes } } show_as_tooltip = { set_player_character = character:lineofelwe1 } }
+ hidden_effect = {
+  bel25_switch_other = yes
+  character:lineoffinwe3 = { if = { limit = { is_ai = yes } bel23_stay = yes } }
+ }
+ }
+ option = { name = bel23.1.c
+ trigger = { is_ai = yes NOT = { has_global_variable = bel163_march } } bel23_stay = yes
+ }
+}
+bel23.2 = {
+ type = character_event theme = elven title = bel23.2.t desc = bel23.2.desc
+ left_portrait = { character = root }
+trigger = { NOT = { has_character_flag = bel29_oath_received } }
+ immediate = { add_character_flag = bel29_oath_received bel23_heir = yes bel111_formenos_origin = yes }
+ option = { name = bel23.2.a
+ bel23_travel = { DEST = province:3900 EVENT = bel23.3 LEG = tirion }
+ }
+}
+bel23.3 = {
+ trigger = {
+  var:bel23_leg ?= flag:tirion
+  location = province:3900
+  domicile.domicile_location ?= province:3900
+  NOT = { exists = current_travel_plan }
+ }
+
+ type = character_event theme = elven title = bel23.3.t desc = bel23.3.desc
+ left_portrait = { character = root }
+ right_portrait = { character = character:lineoffinwe5 }
+
+ immediate = { remove_variable = bel23_leg remove_variable = bel23_destination }
+ option = { name = bel23.3.a
+ duel = {
+  skill = diplomacy target = character:lineoffinwe5
+  75 = { min = 1 compare_modifier = { value = scope:duel_value multiplier = 1 } desc = bel23.tirion.yes character:lineoffinwe5 = { bel27_recruit_fingolfin = yes } create_alliance = { target = character:lineoffinwe5 allied_through_owner = root allied_through_target = character:lineoffinwe5 } set_global_variable = bel23_allies trigger_event = bel23.10 }
+  25 = { desc = bel23.tirion.no trigger_event = bel23.11 }
+ }
+ }
+}
+bel23.4 = {
+ trigger = {
+  var:bel23_leg ?= flag:harbour
+  location = province:3902
+  domicile.domicile_location ?= province:3902
+  NOT = { exists = current_travel_plan }
+ }
+ type = character_event hidden = yes immediate = { remove_variable = bel23_leg remove_variable = bel23_destination  bel23_meet = { LEG = harbour EVENT = bel23.50 } } }
+bel23.50 = { type = character_event hidden = yes immediate = {
+ if = { limit = { has_global_variable = bel163_march } character:lineofingwe2 = { trigger_event = bel163.2 } }
+ else = { trigger_event = bel23.5 }
+} }
+bel23.5 = {
+ type = character_event theme = elven title = bel23.5.t desc = bel23.5.desc
+ trigger = {
+  this = character:lineoffeanor1
+  has_global_variable = bel23_met_harbour
+  location = province:3902
+  domicile.domicile_location ?= province:3902
+  NOT = { exists = current_travel_plan }
+ }
+ left_portrait = { character = root }
+ right_portrait = { character = character:lineofolwe1 }
+
+ option = { name = bel23.5.a
+ duel = {
+  skill = diplomacy target = character:lineofolwe1
+  25 = { min = 1 compare_modifier = { value = scope:duel_value multiplier = 1 } desc = bel23.port.yes trigger_event = bel23.15 }
+  75 = { desc = bel23.port.no trigger_event = bel23.16 }
+ }
+ }
+}
+bel23.6 = {
+ trigger = { var:bel23_leg ?= flag:crossing }
+ type = character_event hidden = yes immediate = { var:bel23_destination = { save_scope_as = bel36_old_destination } bel36_disembark = { DEST = scope:bel36_old_destination } remove_variable = bel23_leg remove_variable = bel23_destination bel23_meet = { LEG = crossing EVENT = bel23.7 } } }
+bel23.7 = { type = character_event hidden = yes immediate = { belalpha36_announce_return = yes trigger_event = { id = bel23.8 days = 1 } } }
+bel23.8 = {
+ type = character_event theme = elven title = bel23.8.t desc = bel23.8.desc
+ left_portrait = { character = root }
+
+ option = { name = bel23.8.a
+ show_as_tooltip = {
+  if = { limit = { has_global_variable = bel27_finarfin_joined } character:lineoffinwe8 = { get_title = title:k_nargothrond start_tributary = { contract_group = tributary_subjugated suzerain = character:lineoffeanor1 } } }
+  if = { limit = { has_global_variable = bel23_allies } character:lineoffinwe5 = { start_tributary = { contract_group = tributary_subjugated suzerain = character:lineoffeanor1 } } }
+  if = { limit = { OR = { has_global_variable = bel23_allies has_global_variable = bel27_finarfin_joined } }
+   character:lineoffinarfin1 ?= { if = { limit = { is_alive = yes } get_title = title:d_bel_eithel_sirion } }
+   character:lineoffinarfin2 ?= { if = { limit = { is_alive = yes } get_title = title:d_dorthonion } }
+   character:lineoffinarfin4 ?= { if = { limit = { is_alive = yes } get_title = title:d_ladros } }
+  } get_title = title:c_himring if = { limit = { has_global_variable = bel23_allies } character:lineoffinwe5 = { get_title = title:c_bel_barad_eithel } } } hidden_effect = { bel23_settle = yes }
+ }
+ option = { name = bel23.8.b
+  hidden_effect = { if = { limit = { this = character:lineoffeanor1 } bel117_adventurer_choice = yes } }
+ }
+}
+
+bel23.10 = {
+ type = character_event theme = elven title = bel23.10.t desc = bel23.10.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineoffinwe5 }
+ option = { name = bel23.10.a
+  trigger_event = bel23.12
+ }
+}
+
+bel23.11 = {
+ type = character_event theme = elven title = bel23.11.t desc = bel23.11.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineoffinwe5 }
+ option = { name = bel23.11.a
+  trigger_event = bel23.12
+ }
+}
+
+bel23.12 = {
+ type = character_event theme = elven title = bel23.12.t desc = bel23.12.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineoffinwe8 }
+ option = { name = bel23.12.a
+   duel = {
+  skill = diplomacy target = character:lineoffinwe8
+  50 = { min = 1 compare_modifier = { value = scope:duel_value multiplier = 1 } desc = bel27.fin.yes character:lineoffinwe8 = { bel27_recruit_finarfin = yes } create_alliance = { target = character:lineoffinwe8 allied_through_owner = root allied_through_target = character:lineoffinwe8 } set_global_variable = bel27_finarfin_joined bel31_divide_host = yes trigger_event = bel23.13 }
+  50 = { desc = bel27.fin.no bel31_divide_host = yes trigger_event = bel23.14 }
+ }
+ }
+}
+
+bel23.13 = {
+ type = character_event theme = elven title = bel23.13.t desc = bel23.13.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineoffinwe8 }
+ option = { name = bel23.13.a
+  hidden_effect = { bel30_family_camp = { HOST = lineoffinwe8 } }
+  bel23_company = { DEST = province:3902 EVENT = bel23.4 LEG = harbour }
+ }
+}
+
+bel23.14 = {
+ type = character_event theme = elven title = bel23.14.t desc = bel23.14.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineoffinwe8 }
+ option = { name = bel23.14.a
+  hidden_effect = { if = { limit = { has_global_variable = bel23_allies } bel137_divide_household = yes } }
+  bel23_company = { DEST = province:3902 EVENT = bel23.4 LEG = harbour }
+ }
+}
+
+bel23.15 = {
+ type = character_event theme = elven title = bel23.15.t desc = bel23.15.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineofolwe1 }
+ option = { name = bel23.15.a
+  custom_tooltip = bel115_olwe_delay_tt
+  hidden_effect = { bel115_queue_olwe_transit = { ROUTE = ships } }
+ }
+}
+
+bel23.16 = {
+ type = character_event theme = elven title = bel23.16.t desc = bel23.16.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineofolwe1 }
+ option = { name = bel23.16.a
+  custom_tooltip = bel115_olwe_delay_tt
+  custom_tooltip = bel115_ice_loss_tt
+  custom_tooltip = bel113_ice_cross_tt
+  hidden_effect = { bel115_queue_olwe_transit = { ROUTE = ice } }
+ }
+}
+
+bel23.17 = {
+ type = character_event
+ theme = elven
+ title = bel111_ice_report_t
+ desc = { desc = bel111_ice_report_d desc = bel165.losses }
+ left_portrait = root
+ trigger = { this = character:lineoffeanor1 has_character_flag = bel111_ice_loss_applied NOT = { has_character_flag = bel111_ice_reported } }
+ immediate = { add_character_flag = bel111_ice_reported bel111_ice_report = yes }
+ option = { name = bel111_ice_report_a hidden_effect = { trigger_event = bel23.7 } }
+}
+
+bel23.19 = {
+ type = character_event
+ hidden = yes
+ immediate = { }
+}
+
+bel23.20 = {
+ type = character_event
+ theme = elven
+ title = bel112_route_notice_t
+ desc = { first_valid = { triggered_desc = { trigger = { var:bel23_leg ?= flag:ice_lammoth } desc = bel113_route_notice_ice_d } desc = bel112_route_notice_d } }
+ left_portrait = root
+ trigger = {
+  is_ai = no has_variable = bel23_leg
+  OR = { var:bel23_leg ?= flag:tirion var:bel23_leg ?= flag:harbour var:bel23_leg ?= flag:ice_lammoth var:bel23_leg ?= flag:mithrim }
+  NOT = { exists = current_travel_plan }
+ }
+ option = { name = bel112_route_notice_a }
+}
+
+# The watchdog triggers this only when both the character and the camp have
+# arrived at Lammoth and CK3 has finished its native relocation plan.
+bel23.21 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  var:bel23_leg ?= flag:ice_lammoth
+  has_character_flag = bel113_ice_party_member
+  NOT = { has_character_flag = bel113_ice_arrived }
+  location = province:8173
+  domicile.domicile_location ?= province:8173
+  NOT = { exists = current_travel_plan }
+ }
+ immediate = { bel113_finish_ice_leg = yes }
+}
+
+bel23.23 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  this = character:lineoffeanor1 is_alive = yes
+  has_global_variable = bel113_ice_route
+  NOT = { has_global_variable = bel23_met_crossing }
+ }
+ immediate = { bel113_finish_ice_company = yes }
+}
+
+# Poll only until the initial landing is complete. The popup is a hard gate:
+# the actual journey towards Lammoth is not requested until its option is chosen.
+bel23.25 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  this = character:lineoffeanor1 is_alive = yes
+  has_global_variable = bel113_ice_route
+  NOT = { has_global_variable = bel114_ice_departed }
+  NOT = { has_character_flag = bel114_ice_preview_shown }
+ }
+ immediate = {
+  if = {
+   limit = {
+    exists = domicile
+    domicile.domicile_location = province:1086
+    NOT = { exists = current_travel_plan }
+   }
+   bel133_camp_arrival = yes
+   trigger_event = bel23.24
+  }
+  else = {
+   if = {
+    limit = { NOT = { exists = current_travel_plan } }
+    if = { limit = { NOT = { exists = domicile } } bel26_prepare_camp = yes }
+    if = { limit = { exists = domicile NOT = { domicile.domicile_location = province:1086 } } bel36_disembark = { DEST = province:1086 } }
+   }
+   trigger_event = { id = bel23.25 days = 2 }
+  }
+ }
+}
+
+bel23.24 = {
+ type = character_event
+ theme = elven
+ title = bel114_ice_departure_t
+ desc = bel115_ice_departure_d
+ left_portrait = root
+ trigger = {
+  this = character:lineoffeanor1
+  is_alive = yes
+  has_global_variable = bel113_ice_route
+  NOT = { has_global_variable = bel114_ice_departed }
+  NOT = { has_character_flag = bel114_ice_preview_shown }
+  location = province:1086
+  domicile.domicile_location ?= province:1086
+  NOT = { exists = current_travel_plan }
+ }
+ immediate = {
+  add_character_flag = bel114_ice_preview_shown
+  # The reduction and report occur here, before the travel to Lammoth.
+  # The per-leader flag prevents charging the loss a second time on arrival.
+  bel111_ice_loss_company = yes
+  bel111_ice_report = yes
+  save_scope_value_as = { name = bel115_own_before value = var:bel165_before }
+  save_scope_value_as = { name = bel115_own_after value = var:bel165_after }
+  add_character_flag = bel111_ice_reported
+ }
+ option = {
+  name = bel114_ice_departure_a
+  custom_tooltip = bel113_ice_cross_tt
+  hidden_effect = { bel114_depart_ice_company = yes }
+ }
+}
+
+bel23.26 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  this = character:lineoffeanor1 is_alive = yes
+  has_variable = bel115_olwe_route
+  has_character_flag = bel115_olwe_transit_queued
+ }
+ immediate = { bel115_olwe_transit_tick = yes }
+}

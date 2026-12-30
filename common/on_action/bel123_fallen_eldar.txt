@@ -1,0 +1,33 @@
+﻿# Initialise technology before the lobby and repair existing saves once.
+on_game_start = { on_actions = { bel123_fallen_initial_tech } }
+on_game_start_after_lobby = { on_actions = { bel123_fallen_migration } }
+monthly_playable_pulse = { on_actions = { bel123_fallen_migration bel123_fallen_monthly } }
+on_character_culture_change = { on_actions = { bel123_fallen_changed } }
+
+bel123_fallen_initial_tech = {
+ effect = { bel123_fallen_start_innovations = yes }
+}
+bel123_fallen_migration = {
+ trigger = { NOT = { has_global_variable = bel123_fallen_migrated } }
+ effect = {
+  set_global_variable = bel123_fallen_migrated
+  bel123_fallen_start_innovations = yes
+  every_living_character = { limit = { culture = culture:bel138_fallen_eldar has_character_flag = bel138_corrupted_by_morgoth } bel123_fallen_character = yes }
+  every_county = { limit = { culture = culture:bel138_fallen_eldar } set_county_culture = culture:angband_orcs }
+ }
+}
+bel123_fallen_changed = {
+ trigger = { culture = culture:bel138_fallen_eldar has_character_flag = bel138_corrupted_by_morgoth }
+ effect = { bel123_fallen_innovations = yes bel123_fallen_character = yes }
+}
+bel123_fallen_monthly = {
+ trigger = { culture = culture:bel138_fallen_eldar has_character_flag = bel138_corrupted_by_morgoth }
+ effect = {
+  bel123_fallen_character = yes
+  # The restricted culture must never become a population culture.
+  if = {
+   limit = { is_landed = yes }
+   every_sub_realm_county = { limit = { culture = culture:bel138_fallen_eldar } set_county_culture = culture:angband_orcs }
+  }
+ }
+}

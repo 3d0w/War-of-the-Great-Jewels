@@ -1,0 +1,163 @@
+﻿# All effects in character scope unless indicated otherwise.
+wpc_fankil_open_works = {
+ if = {
+  limit = { wpc_fankil_can_open = yes }
+  set_global_variable = wpc_works
+  set_global_variable = { name = wpc_works_underway value = yes days = $DAYS$ }
+  wpc_record_move = { KIND = pits POINTS = $GAIN$ }
+ }
+}
+
+# Shared bilateral value. Use the same clamped adjustment as bel168_acceptance
+# for a shortfall only. No global culture iteration or creation-date changes.
+wpc_goblin_acceptance_floor = {
+ culture:palisor_goblin = {
+  if = {
+   limit = { cultural_acceptance = { target = culture:maiar_fallen value < 80 } }
+   change_cultural_acceptance = { target = culture:maiar_fallen value = -100 }
+   change_cultural_acceptance = { target = culture:maiar_fallen value = 80 }
+  }
+ }
+}
+
+# Culture scope. The historical dates 5003 and 5078 belong to the 116
+# bookmark. For a live campaign use the actual birth of the culture.
+wpc_fankil_innovation = {
+ if = { limit = { NOT = { has_innovation = $KEY$ } } add_innovation = $KEY$ }
+}
+wpc_fankil_foundation = {
+ reset_culture_creation_date = yes
+ wpc_fankil_innovation = { KEY = innovation_bannus }
+ wpc_fankil_innovation = { KEY = innovation_barracks }
+ wpc_fankil_innovation = { KEY = innovation_casus_belli }
+ wpc_fankil_innovation = { KEY = innovation_catapult }
+ wpc_fankil_innovation = { KEY = innovation_city_planning }
+ wpc_fankil_innovation = { KEY = innovation_crop_rotation }
+ wpc_fankil_innovation = { KEY = innovation_currency_01 }
+ wpc_fankil_innovation = { KEY = innovation_development_01 }
+ wpc_fankil_innovation = { KEY = innovation_gavelkind }
+ wpc_fankil_innovation = { KEY = innovation_motte }
+ wpc_fankil_innovation = { KEY = innovation_mustering_grounds }
+}
+
+# Named historical captains are unborn in these two bookmarks. Generate
+# contemporaries in the local culture without applying the Angband templates.
+wpc_fankil_officer = {
+ save_scope_as = wpc_fankil_employer
+ create_character = {
+  location = province:10885
+  employer = scope:wpc_fankil_employer
+  culture = culture:palisor_goblin
+  faith = faith:dark_worship
+  gender_female_chance = 0
+  age = { 20 34 }
+  random_traits = no
+  martial = { 8 13 }
+  stewardship = { 5 10 }
+  intrigue = { 6 11 }
+  prowess = { 8 14 }
+  trait = $EDUCATION$
+  trait = $COMMAND$
+  trait = $FIRST$
+  trait = $SECOND$
+  trait = $THIRD$
+  save_scope_as = $OFFICER$
+  after_creation = {
+   add_character_flag = wpc_goblin_officer
+  }
+ }
+}
+wpc_fankil_raise_goblins = {
+ if = {
+  limit = {
+   wpc_fankil_in_halls = yes
+   has_global_variable = wpc_works
+   NOR = { has_global_variable = wpc_works_underway has_global_variable = wpc_goblins }
+  }
+  set_global_variable = wpc_goblins
+  culture:palisor_goblin = { wpc_fankil_foundation = yes }
+  title:c_bel166_echo_01 = { set_county_culture = culture:palisor_goblin }
+  wpc_goblin_acceptance_floor = yes
+  wpc_fankil_officer = {
+   OFFICER = wpc_foreman EDUCATION = education_stewardship_3 COMMAND = military_engineer
+   FIRST = greedy SECOND = diligent THIRD = stubborn
+  }
+  wpc_fankil_officer = {
+   OFFICER = wpc_scout EDUCATION = education_intrigue_3 COMMAND = rough_terrain_expert
+   FIRST = deceitful SECOND = patient THIRD = ambitious
+  }
+  wpc_fankil_officer = {
+   OFFICER = wpc_marshal EDUCATION = education_martial_3 COMMAND = aggressive_attacker
+   FIRST = brave SECOND = wrathful THIRD = callous
+  }
+  # The local company joins any army already sent by Morgoth.
+  spawn_army = {
+   name = wpc_fankil_first_company
+   location = province:10885 origin = province:10885
+   uses_supply = no inheritable = yes
+   men_at_arms = { type = goblin_skirmishers men = 2000 }
+  }
+  set_global_variable = { name = wpc_goblins_training value = yes days = 365 }
+  wpc_record_move = { KIND = pits POINTS = 15 }
+  if = { limit = { is_ai = no } trigger_event = wpc_fankil.2 }
+ }
+}
+
+wpc_fankil_finish_pits = {
+ if = {
+  limit = {
+   wpc_fankil_in_halls = yes
+   has_global_variable = wpc_goblins
+   NOR = { has_global_variable = wpc_goblins_training has_global_variable = wpc_pits }
+   province:10885 = {
+    OR = { has_special_building = no has_building = bel166_pits_of_fankil_01 }
+   }
+  }
+  # Permit construction only for the duration of this transaction.
+  # A failed placement neither unlocks units nor consumes the decision.
+  set_global_variable = wpc_pits
+  province:10885 = {
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = bel166_pits_of_fankil_01 }
+   if = { limit = { NOT = { has_building = bel166_pits_of_fankil_01 } } add_special_building = bel166_pits_of_fankil_01 }
+  }
+  if = {
+   limit = { province:10885 = { has_building = bel166_pits_of_fankil_01 } }
+   culture:palisor_goblin = {
+    wpc_fankil_innovation = { KEY = innovation_orc_pits }
+    wpc_fankil_innovation = { KEY = innovation_goblin_warfare }
+   }
+   wpc_record_move = { KIND = pits POINTS = 10 }
+  }
+  else = { remove_global_variable = wpc_pits }
+ }
+}
+wpc_fankil_choose_doctrine = {
+ if = {
+  limit = { wpc_fankil_can_choose = yes }
+  set_global_variable = $DOCTRINE$
+  wpc_record_move = { KIND = pits POINTS = $GAIN$ }
+ }
+}
+wpc_fankil_new_captain = {
+ random_list = {
+  1 = {
+   wpc_fankil_officer = {
+    OFFICER = wpc_new_captain EDUCATION = education_martial_3 COMMAND = military_engineer
+    FIRST = greedy SECOND = patient THIRD = diligent
+   }
+  }
+  1 = {
+   wpc_fankil_officer = {
+    OFFICER = wpc_new_captain EDUCATION = education_martial_3 COMMAND = rough_terrain_expert
+    FIRST = stubborn SECOND = cynical THIRD = wrathful
+   }
+  }
+  1 = {
+   wpc_fankil_officer = {
+    OFFICER = wpc_new_captain EDUCATION = education_martial_3 COMMAND = organizer
+    FIRST = ambitious SECOND = deceitful THIRD = brave
+   }
+  }
+ }
+ if = { limit = { is_ai = no } trigger_event = wpc_fankil.4 }
+}

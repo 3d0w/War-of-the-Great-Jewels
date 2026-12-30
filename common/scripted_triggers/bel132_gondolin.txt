@@ -1,0 +1,47 @@
+﻿bel132_gondolin_seeker = {
+ this = character:bel26_melkor
+ is_alive = yes
+ is_landed = yes
+ has_title = title:k_bel_angband
+}
+
+bel132_gondolin_stands = {
+ NOT = { has_global_variable = bel132_gondolin_fallen }
+ title:k_gondolin.holder ?= {
+  this = character:lineoffingolfin2
+  is_alive = yes
+  is_independent_ruler = yes
+  has_title = title:c_bel_0544
+ }
+}
+
+bel132_gondolin_agent_eligible = {
+ is_available_adult = yes
+ NOT = { this = scope:bel132_gondolin_patron }
+ NOR = {
+  has_variable = gone_adventuring
+  has_variable = bel132_gondolin_active_patron
+ }
+ OR = {
+  is_courtier_of = scope:bel132_gondolin_patron
+  is_vassal_or_below_of = scope:bel132_gondolin_patron
+ }
+}
+
+bel132_gondolin_can_search = {
+ bel132_gondolin_seeker = yes
+ bel132_gondolin_stands = yes
+ is_imprisoned = no
+ NOR = {
+  has_character_flag = bel132_gondolin_searching
+  has_character_flag = bel132_gondolin_cooldown
+  has_character_flag = bel132_gondolin_knows_gate
+ }
+}
+
+bel132_gondolin_can_attack = {
+ bel132_gondolin_seeker = yes
+ bel132_gondolin_stands = yes
+ is_imprisoned = no
+ has_character_flag = bel132_gondolin_knows_gate
+}

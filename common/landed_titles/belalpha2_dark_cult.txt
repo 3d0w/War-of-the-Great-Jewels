@@ -1,0 +1,11 @@
+d_belalpha2_dark_cult = {
+ color = { 55 0 0 }
+ landless = yes
+ allow_domicile = no
+ definite_form = yes
+ no_automatic_claims = yes
+ always_follows_primary_heir = yes
+ ruler_uses_title_name = no
+ capital = c_bel_0470
+ ai_primary_priority = { add = @never_primary_score }
+}

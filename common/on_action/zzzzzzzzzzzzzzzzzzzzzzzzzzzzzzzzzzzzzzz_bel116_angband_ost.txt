@@ -1,0 +1,22 @@
+﻿on_game_start_after_lobby = { on_actions = { bel116_siege_angband_setup } }
+
+bel116_siege_angband_setup = {
+ trigger = { game_start_date = 5118.3.20 }
+ effect = {
+  character:bel26_melkor ?= {
+   if = {
+    limit = { is_alive = yes is_landed = yes has_title = title:k_bel_angband }
+    if = { limit = { has_title = title:c_bel_0470 } set_capital_county = title:c_bel_0470 }
+    set_primary_title_to = title:k_bel_angband
+    bel116_raise_angband_ost = yes
+   }
+  }
+  bel123_116_setup_realms = yes
+  bel124_116_complete_setup = yes
+  bel125_116_setup = yes
+  bel131_116_prepare_forts = yes
+  bel133_found_feanorian_confederation = yes
+  bel112_found_ossiriand_confederation = yes
+  character:lineoffinwe5 ?= { bel163_designate_fingon = yes trigger_event = { id = bel163.10 days = 2 } }
+ }
+}

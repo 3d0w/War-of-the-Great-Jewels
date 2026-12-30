@@ -1,0 +1,65 @@
+﻿# Use the same event-regiment census for the non-Noldorin companies.
+bel124_other_ice_loss = {
+ bel119_census_register_all = yes
+ bel120_read_story_type = { KIND = ice_foot UNIT = $FOOT$ OLD = swords INHERIT = foot }
+ bel120_read_story_type = { KIND = ice_horse UNIT = $HORSE$ OLD = cavalry INHERIT = horse }
+ # Starting hosts can be dormant and omitted by both character and army iterators.
+ if = {
+  limit = { this = character:lineofingwe2 has_character_flag = bel1203_received_host var:bel120_seen_ice_foot = 0 var:bel120_seen_ice_horse = 0 var:bel120_story_ice_foot = 0 var:bel120_story_ice_horse = 0 }
+  set_variable = { name = bel120_story_ice_foot value = { value = 22500 multiply = bel33_good_host_factor round = yes } }
+  set_variable = { name = bel120_story_ice_horse value = { value = 7500 multiply = bel33_good_host_factor round = yes } }
+ }
+ else_if = {
+  limit = { this = character:elewen_himring has_title = title:d_laamp_bel42_elewen var:bel120_seen_ice_foot = 0 var:bel120_seen_ice_horse = 0 var:bel120_story_ice_foot = 0 var:bel120_story_ice_horse = 0 }
+  set_variable = { name = bel120_story_ice_horse value = 50 }
+ }
+ else_if = {
+  limit = { this = character:lineofolwe1 has_character_flag = bel1203_received_host NOT = { has_character_flag = bel38_mobilized } var:bel120_seen_ice_foot = 0 var:bel120_seen_ice_horse = 0 var:bel120_story_ice_foot = 0 var:bel120_story_ice_horse = 0 }
+  set_variable = { name = bel120_story_ice_foot value = { value = 30000 multiply = bel33_good_host_factor round = yes } }
+  set_variable = { name = bel120_story_ice_horse value = { value = 20000 multiply = bel33_good_host_factor round = yes } }
+ }
+ set_variable = { name = bel165_before value = { value = var:bel120_story_ice_foot add = var:bel120_story_ice_horse } }
+ if = {
+  limit = { NOT = { any_in_list = { variable = bel119_census_refs is_event_maa_regiment = yes NOR = { is_maa_type = $FOOT$ is_maa_type = $HORSE$ } } } }
+  destroy_all_event_troops = yes
+ }
+ else = { every_in_list = { variable = bel119_census_refs limit = { is_event_maa_regiment = yes OR = { is_maa_type = $FOOT$ is_maa_type = $HORSE$ } } destroy_maa_regiment = yes } }
+ clear_variable_list = bel119_census_refs
+ set_variable = { name = bel41_swords value = { value = var:bel120_story_ice_foot divide = 2 floor = yes } }
+ set_variable = { name = bel41_horses value = { value = var:bel165_before divide = 2 floor = yes subtract = var:bel41_swords } }
+ set_variable = { name = bel165_after value = { value = var:bel41_swords add = var:bel41_horses } }
+ add_character_flag = bel126_issued_host
+ set_variable = { name = bel126_issue_$FOOT$ value = var:bel41_swords }
+ set_variable = { name = bel126_issue_$HORSE$ value = var:bel41_horses }
+ if = { limit = { var:bel41_swords > 0 } spawn_army = { save_scope_as = bel34_new_host location = domicile.domicile_location name = $NAME$ uses_supply = no inheritable = yes men_at_arms = { type = $FOOT$ men = var:bel41_swords } } bel34_remember_host = yes }
+ if = { limit = { var:bel41_horses > 0 } spawn_army = { save_scope_as = bel34_new_host location = domicile.domicile_location name = $NAME$ uses_supply = no inheritable = yes men_at_arms = { type = $HORSE$ men = var:bel41_horses } } bel34_remember_host = yes }
+ add_character_flag = bel111_ice_loss_applied
+}
+bel124_host_loss = {
+ if = {
+  limit = { is_alive = yes exists = domicile NOT = { has_character_flag = bel111_ice_loss_applied } NOT = { has_character_flag = bel163_crossed } }
+  if = { limit = { bel121_noldor_leader = yes } bel111_ice_loss = yes }
+  else_if = { limit = { this = character:lineofingwe2 } bel124_other_ice_loss = { FOOT = vanyar_pikemen HORSE = vanyar_cavalry NAME = bel1203_host_vanyar } }
+  else_if = { limit = { OR = { this = character:elewen_himring this = character:lineofolwe1 } } bel124_other_ice_loss = { FOOT = teleri_archers HORSE = teleri_light_infantry NAME = bel42.sailors } }
+ }
+}
+bel124_ice_muster = {
+ if = { limit = { is_alive = yes exists = domicile domicile.domicile_location = province:1086 }
+  remove_character_flag = bel124_ice_approach
+  bel124_host_loss = yes
+  if = {
+   limit = { is_ai = no has_character_flag = bel111_ice_loss_applied NOT = { has_character_flag = bel111_ice_reported } }
+   add_character_flag = bel124_ice_report_pending
+   trigger_event = { id = bel124_fix.1 days = 1 }
+  }
+  else = { bel124_start_crossing = yes }
+ }
+}
+bel124_start_crossing = {
+ remove_character_flag = bel124_ice_report_pending
+ remove_character_flag = bel124_ice_approach
+ add_character_flag = bel121_ice_leg
+ add_character_modifier = bel113_ice_march
+ if = { limit = { exists = domicile } set_variable = { name = bel121_food value = domicile.provisions } }
+ bel34_sail = { DEST = province:8173 }
+}

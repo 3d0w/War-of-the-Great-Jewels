@@ -1,0 +1,9561 @@
+﻿lineurgal1 = {
+	name = Kultamieli
+	dynasty = dynasty_urgal
+	religion = faith_angmar_azira
+	culture = balsharim
+	trait = temperate
+	trait = vengeful
+	trait = cynical
+	trait = education_intrigue_2
+	10284.10.27 = {
+		birth = yes
+	}
+	10318.9.5 = {
+		add_spouse = lineurgal2
+	}
+	10360.11.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal2 = {
+	name = KA_py
+	female = yes
+	religion = faith_angmar_azira
+	culture = balsharim
+	trait = patient
+	trait = brave
+	trait = greedy
+	10301.5.17 = {
+		birth = yes
+	}
+	10328.1.25 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+lineurgal3 = {
+	name = Toivo
+	dynasty = dynasty_urgal
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineurgal1
+	mother = lineurgal2
+	trait = sadistic
+	trait = wrathful
+	trait = arrogant
+	trait = education_martial_3
+	trait = torturer
+	trait = overseer
+	trait = organizer
+	10327.6.28 = {
+		birth = yes
+	}
+	10359.8.16 = {
+		add_spouse = lineurgal4
+	}
+	10367.9.9 = {
+		death = {
+			death_reason = death_raid
+		}
+	}
+}
+lineurgal4 = {
+	name = Tuulitar
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	trait = lazy
+	trait = forgiving
+	trait = greedy
+	10330.2.4 = {
+		birth = yes
+	}
+	10400.6.21 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+lineurgal5 = {
+	name = Kultamieli
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	dna = kultamieli_dna
+	father = lineurgal3
+	mother = lineurgal4
+	trait = sadistic
+	trait = wrathful
+	trait = arrogant
+	trait = education_intrigue_3
+	diplomacy = 4
+	martial = 8
+	intrigue = 6
+	prowess = 6
+	10360.1.26 = {
+		birth = yes
+	}
+	10380.1.1 = {
+		give_nickname = nick_the_merciless_angmar
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10390.10.20 = {
+		add_spouse = lineurgal6
+	}
+	10414.11.7 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineurgal6 = {
+	name = Creusa
+	female = yes
+	religion = faith_angmar_evil
+	culture = estarewas
+	trait = callous
+	trait = honest
+	trait = shy
+	trait = depressed_1
+	10359.4.23 = {
+		birth = yes
+	}
+	10408.12.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal7 = {
+	name = Aikamieli
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal5
+	mother = lineurgal6
+	trait = vengeful
+	trait = lazy
+	trait = shy
+	10392.7.8 = {
+		birth = yes
+	}
+	10410.2.7 = {
+		add_spouse = lineurgal8
+	}
+	10440.7.18 = {
+		death = {
+			death_reason = death_ended_on_feast_table
+		}
+	}
+}
+lineurgal8 = {
+	name = Ilmatar
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = callous
+	trait = deceitful
+	trait = cynical
+	10393.7.12 = {
+		birth = yes
+	}
+	10462.10.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal9 = {
+	name = Aatos
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal7
+	mother = lineurgal8
+	trait = patient
+	trait = calm
+	trait = temperate
+	10415.10.7 = {
+		birth = yes
+	}
+	10445.12.9 = {
+		add_spouse = lineurgal10
+	}
+	10461.7.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal10 = {
+	name = Miela
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = lustful
+	trait = ambitious
+	trait = stubborn
+	10418.1.18 = {
+		birth = yes
+	}
+	10488.2.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal11 = {
+	name = Kalervo
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal9
+	mother = lineurgal10
+	trait = arbitrary
+	trait = sadistic
+	trait = stubborn
+	trait = education_intrigue_3
+	trait = torturer
+	trait = flagellant
+	10449.5.2 = {
+		birth = yes
+	}
+	10450.8.20 = {
+		give_nickname = nick_the_torturer
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10474.5.7 = {
+		add_spouse = lineurgal12
+	}
+	10498.2.5 = {
+		death = {
+			death_reason = death_siege
+		}
+	}
+}
+lineurgal12 = {
+	name = Ilta
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = arbitrary
+	trait = cynical
+	trait = generous
+	10452.10.18 = {
+		birth = yes
+	}
+	10498.2.5 = {
+		death = {
+			death_reason = death_siege
+		}
+	}
+}
+lineurgal13 = {
+	name = Tuulikki
+	female = yes
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal11
+	mother = lineurgal12
+	trait = gluttonous
+	trait = patient
+	trait = generous
+	10475.12.15 = {
+		birth = yes
+	}
+	10545.12.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal14 = {
+	name = Auvo
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal11
+	mother = lineurgal12
+	trait = brave
+	trait = generous
+	trait = wrathful
+	trait = education_martial_1
+	10484.11.10 = {
+		birth = yes
+	}
+	10502.2.1 = {
+		add_spouse = lineurgal15
+	}
+	10506.8.13 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineurgal15 = {
+	name = Terhi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = paranoid
+	trait = shy
+	trait = content
+	10485.7.20 = {
+		birth = yes
+	}
+	10557.10.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal16 = {
+	name = Rautio
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal9
+	mother = lineurgal10
+	trait = stubborn
+	trait = temperate
+	trait = ambitious
+	trait = education_intrigue_3
+	10452.7.3 = {
+		birth = yes
+	}
+	10481.1.9 = {
+		add_spouse = lineurgal17
+	}
+	10491.2.25 = {
+		death = {
+			death_reason = death_raid
+		}
+	}
+}
+lineurgal17 = {
+	name = Miela
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = zealous
+	trait = arrogant
+	trait = vengeful
+	10449.9.28 = {
+		birth = yes
+	}
+	10517.1.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal18 = {
+	name = Talvikki
+	female = yes
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal16
+	mother = lineurgal17
+	trait = humble
+	trait = compassionate
+	trait = honest
+	10482.9.6 = {
+		birth = yes
+	}
+	10548.10.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal19 = {
+	name = Miela
+	female = yes
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal16
+	mother = lineurgal17
+	trait = lazy
+	trait = content
+	trait = forgiving
+	10483.5.10 = {
+		birth = yes
+	}
+	10556.7.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal20 = {
+	name = Asko
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal16
+	mother = lineurgal17
+	trait = paranoid
+	trait = lazy
+	trait = patient
+	trait = education_martial_2
+	10485.3.9 = {
+		birth = yes
+	}
+	10508.10.5 = {
+		add_spouse = lineurgal21
+	}
+	10508.12.23 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineurgal21 = {
+	name = Suvi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = impatient
+	trait = greedy
+	trait = calm
+	10483.3.1 = {
+		birth = yes
+	}
+	10562.5.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal22 = {
+	name = Liekko
+	female = yes
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal9
+	mother = lineurgal10
+	trait = patient
+	trait = fickle
+	trait = gluttonous
+	10453.4.11 = {
+		birth = yes
+	}
+	10525.8.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal23 = {
+	name = Ilta
+	female = yes
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal7
+	mother = lineurgal8
+	trait = callous
+	trait = diligent
+	trait = chaste
+	10420.12.6 = {
+		birth = yes
+	}
+	10492.3.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal24 = {
+	name = Into
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal7
+	mother = lineurgal8
+	trait = humble
+	trait = cynical
+	trait = diligent
+	trait = education_stewardship_3
+	10425.11.14 = {
+		birth = yes
+	}
+	10445.12.21 = {
+		add_spouse = lineurgal25
+	}
+	10459.8.24 = {
+		death = {
+			death_reason = death_ill
+		}
+	}
+}
+lineurgal25 = {
+	name = Suvi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = temperate
+	trait = diligent
+	trait = vengeful
+	10427.10.12 = {
+		birth = yes
+	}
+	10455.9.1 = {
+		death = {
+			death_reason = death_consumption
+		}
+	}
+}
+lineurgal26 = {
+	name = Maija
+	female = yes
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal24
+	mother = lineurgal25
+	trait = lazy
+	trait = humble
+	trait = ambitious
+	10451.4.4 = {
+		birth = yes
+	}
+	10526.12.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal27 = {
+	name = Ilmalempi
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal24
+	mother = lineurgal25
+	trait = wrathful
+	trait = just
+	trait = cynical
+	trait = education_diplomacy_2
+	10453.7.23 = {
+		birth = yes
+	}
+	10477.6.3 = {
+		add_spouse = lineurgal28
+	}
+	10489.3.13 = {
+		death = {
+			death_reason = death_murder_known
+			killer = lineurgal16
+		}
+	}
+}
+lineurgal28 = {
+	name = Toivikki
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = paranoid
+	trait = greedy
+	trait = shy
+	10455.2.23 = {
+		birth = yes
+	}
+	10533.4.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal29 = {
+	name = Voitto
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal27
+	mother = lineurgal28
+	trait = vengeful
+	trait = content
+	trait = stubborn
+	10477.3.22 = {
+		birth = yes
+	}
+	10502.4.1 = {
+		add_spouse = lineurgal30
+	}
+	10504.3.25 = {
+		death = {
+			death_reason = death_siege
+		}
+	}
+}
+lineurgal30 = {
+	name = Tuuli
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = arrogant
+	trait = wrathful
+	trait = ambitious
+	10479.2.23 = {
+		birth = yes
+	}
+	10552.9.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal31 = {
+	name = Valtalempi
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal27
+	mother = lineurgal28
+	trait = content
+	trait = sadistic
+	trait = gregarious
+	10482.9.4 = {
+		birth = yes
+	}
+	10499.8.27 = {
+		add_spouse = lineurgal32
+	}
+	10504.3.25 = {
+		death = {
+			death_reason = death_siege
+		}
+	}
+}
+lineurgal32 = {
+	name = Tuija
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = fickle
+	trait = temperate
+	trait = cynical
+	10482.5.22 = {
+		birth = yes
+	}
+	10564.12.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal33 = {
+	name = Kotarikko
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal27
+	mother = lineurgal28
+	trait = brave
+	trait = lustful
+	trait = vengeful
+	trait = education_intrigue_1
+	10487.4.7 = {
+		birth = yes
+	}
+	10515.10.6 = {
+		add_spouse = lineurgal34
+	}
+	10519.2.27 = {
+		death = {
+			death_reason = death_raid
+		}
+	}
+}
+lineurgal34 = {
+	name = Kivutar
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = zealous
+	trait = humble
+	trait = impatient
+	10490.3.5 = {
+		birth = yes
+	}
+	10520.2.18 = {
+		death = {
+			death_reason = death_murder
+		}
+	}
+}
+lineurgal35 = {
+	name = Airikka
+	female = yes
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal5
+	mother = lineurgal6
+	trait = brave
+	trait = trusting
+	trait = gluttonous
+	10393.3.13 = {
+		birth = yes
+	}
+	10472.9.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal36 = {
+	name = Kalevi
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal5
+	mother = lineurgal6
+	trait = greedy
+	trait = deceitful
+	trait = trusting
+	10395.8.21 = {
+		birth = yes
+	}
+	10424.7.5 = {
+		add_spouse = lineurgal37
+	}
+	10458.5.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal37 = {
+	name = Gothina
+	female = yes
+	religion = faith_angmar_evil
+	culture = estarewas
+	trait = craven
+	trait = forgiving
+	trait = humble
+	10397.11.18 = {
+		birth = yes
+	}
+	10436.4.23 = {
+		death = {
+			death_reason = death_execution
+		}
+	}
+}
+lineurgal38 = {
+	name = Mesi
+	female = yes
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal36
+	mother = lineurgal37
+	trait = generous
+	trait = humble
+	trait = craven
+	10429.8.19 = {
+		birth = yes
+	}
+	10501.11.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal39 = {
+	name = Vihavaino
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal36
+	mother = lineurgal37
+	trait = arbitrary
+	trait = sadistic
+	trait = paranoid
+	trait = education_intrigue_2
+	10433.1.25 = {
+		birth = yes
+	}
+	10461.7.10 = {
+		add_spouse = lineurgal40
+	}
+	10463.10.3 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineurgal40 = {
+	name = Mahla
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	trait = sadistic
+	trait = lazy
+	trait = content
+	10430.7.24 = {
+		birth = yes
+	}
+	10506.5.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal41 = {
+	name = Lempivaino
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal39
+	mother = lineurgal40
+	trait = patient
+	trait = wrathful
+	trait = fickle
+	10461.4.6 = {
+		birth = yes
+	}
+	10495.1.3 = {
+		add_spouse = lineurgal42
+	}
+	10522.8.17 = {
+		death = {
+			death_reason = death_duel
+		}
+	}
+}
+lineurgal42 = {
+	name = Aragonte
+	female = yes
+	religion = faith_angmar_evil
+	culture = estarewas
+	trait = fickle
+	trait = trusting
+	trait = vengeful
+	10464.4.1 = {
+		birth = yes
+	}
+	10539.8.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineurgal43 = {
+	name = Aikio
+	dynasty = dynasty_urgal
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineurgal41
+	mother = lineurgal42
+	trait = brave
+	trait = impatient
+	trait = arbitrary
+	trait = education_martial_2
+	10502.9.2 = {
+		birth = yes
+	}
+	10526.12.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineoflauri1 = {
+	name = Lempivalta
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = diligent
+	trait = patient
+	trait = paranoid
+	diplomacy = 8
+	martial = 8
+	stewardship = 4
+	intrigue = 4
+	learning = 7
+	prowess = 3
+	trait = education_diplomacy_3
+	10054.12.17 = {
+		birth = yes
+	}
+	10081.12.6 = {
+		add_spouse = lineoflauri2
+	}
+	10126.1.27 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineoflauri2 = {
+	name = Kielo
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = fickle
+	trait = arrogant
+	trait = diligent
+	diplomacy = 5
+	martial = 3
+	stewardship = 1
+	intrigue = 9
+	learning = 7
+	prowess = 6
+	trait = education_intrigue_3
+	10064.3.11 = {
+		birth = yes
+	}
+	10158.8.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri3 = {
+	name = Tervahartia
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri1
+	mother = lineoflauri2
+	sexuality = heterosexual
+	trait = patient
+	trait = vengeful
+	trait = diligent
+	diplomacy = 3
+	martial = 8
+	stewardship = 8
+	intrigue = 5
+	learning = 6
+	prowess = 11
+	trait = education_martial_3
+	10084.10.12 = {
+		birth = yes
+	}
+	10106.12.19 = {
+		add_spouse = lineoflauri4
+	}
+	10165.8.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri4 = {
+	name = Terhi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = lustful
+	trait = cynical
+	trait = shy
+	diplomacy = 8
+	martial = 7
+	stewardship = 5
+	intrigue = 10
+	learning = 5
+	prowess = 5
+	trait = education_intrigue_2
+	10089.1.5 = {
+		birth = yes
+	}
+	10187.4.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri5 = {
+	name = Otso
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri3
+	mother = lineoflauri4
+	sexuality = heterosexual
+	trait = cynical
+	trait = arrogant
+	trait = temperate
+	diplomacy = 6
+	martial = 8
+	stewardship = 4
+	intrigue = 8
+	learning = 6
+	prowess = 6
+	trait = education_martial_1
+	10112.12.27 = {
+		birth = yes
+	}
+	10133.8.16 = {
+		add_spouse = lineoflauri6
+	}
+	10198.4.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri6 = {
+	name = Vanamo
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = asexual
+	trait = brave
+	trait = just
+	trait = callous
+	diplomacy = 4
+	martial = 5
+	stewardship = 6
+	intrigue = 9
+	learning = 4
+	prowess = 8
+	trait = education_intrigue_3
+	10116.5.17 = {
+		birth = yes
+	}
+	10219.8.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri7 = {
+	name = Lempo
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri5
+	mother = lineoflauri6
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = calm
+	trait = brave
+	diplomacy = 4
+	martial = 8
+	stewardship = 6
+	intrigue = 4
+	learning = 5
+	prowess = 7
+	trait = education_martial_4
+	10154.3.23 = {
+		birth = yes
+	}
+	10174.10.7 = {
+		add_spouse = lineoflauri8
+	}
+	10242.4.6 = {
+		death = {
+			death_reason = death_warg
+		}
+	}
+}
+lineoflauri8 = {
+	name = Ilta
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = zealous
+	trait = generous
+	trait = humble
+	diplomacy = 4
+	martial = 9
+	stewardship = 5
+	intrigue = 2
+	learning = 5
+	prowess = 7
+	trait = education_martial_2
+	10157.3.12 = {
+		birth = yes
+	}
+	10223.8.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri9 = {
+	name = Kultamieli
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri7
+	mother = lineoflauri8
+	sexuality = heterosexual
+	trait = content
+	trait = calm
+	trait = diligent
+	diplomacy = 10
+	martial = 4
+	stewardship = 7
+	intrigue = 9
+	learning = 5
+	prowess = 5
+	trait = education_diplomacy_3
+	10207.12.25 = {
+		birth = yes
+	}
+	10242.3.16 = {
+		add_spouse = lineoflauri10
+	}
+	10294.9.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri10 = {
+	name = Leinikka
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = deceitful
+	trait = chaste
+	trait = lazy
+	diplomacy = 8
+	martial = 7
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	prowess = 2
+	trait = education_diplomacy_2
+	10225.4.2 = {
+		birth = yes
+	}
+	10329.6.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri11 = {
+	name = Sotijalo
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri9
+	mother = lineoflauri10
+	sexuality = heterosexual
+	trait = impatient
+	trait = lazy
+	trait = cynical
+	diplomacy = 6
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 8
+	prowess = 8
+	trait = education_stewardship_1
+	10266.1.1 = {
+		birth = yes
+	}
+	10299.11.23 = {
+		add_spouse = lineoflauri12
+	}
+	10309.9.27 = {
+		death = {
+			death_reason = death_ill
+		}
+	}
+}
+lineoflauri12 = {
+	name = Rauha
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = greedy
+	trait = sadistic
+	trait = chaste
+	diplomacy = 7
+	martial = 7
+	stewardship = 7
+	intrigue = 6
+	learning = 10
+	prowess = 8
+	trait = education_learning_2
+	10282.4.18 = {
+		birth = yes
+	}
+	10360.11.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri13 = {
+	name = Aatos
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri11
+	mother = lineoflauri12
+	sexuality = heterosexual
+	trait = impatient
+	trait = vengeful
+	trait = wrathful
+	diplomacy = 4
+	martial = 7
+	stewardship = 5
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_martial_3
+	10300.1.17 = {
+		birth = yes
+	}
+	10319.11.18 = {
+		add_spouse = linekimmo5b
+	}
+	10348.5.13 = {
+		add_spouse = linejalmari7b
+	}
+	10370.10.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri14 = {
+	name = Satajalka
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dna = satajalka_dna
+	father = lineoflauri13
+	mother = linekimmo5b
+	sexuality = heterosexual
+	trait = stubborn
+	trait = trusting
+	trait = arrogant
+	diplomacy = 4
+	martial = 4
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 10
+	trait = education_learning_2
+	10329.11.2 = {
+		birth = yes
+	}
+	10353.10.9 = {
+		add_spouse = linemainio13a
+	}
+	10378.9.15 = {
+		death = {
+			death_reason = death_murder
+			killer = lineoflauri15
+		}
+	}
+}
+lineoflauri15 = {
+	name = Rahko
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dna = rahko_dna
+	father = lineoflauri13
+	mother = linejalmari7b
+	sexuality = heterosexual
+	diplomacy = 9
+	martial = 9
+	stewardship = 7
+	intrigue = 8
+	learning = 4
+	prowess = 10
+	10351.1.23 = {
+		birth = yes
+	}
+	10370.1.23 = {
+		trait = education_martial_3
+		trait = wrathful
+		trait = diligent
+		trait = vengeful
+	}
+	10374.8.7 = {
+		trait = shrewd
+		trait = viking
+		trait = reaver
+		trait = aggressive_attacker
+		add_trait_xp = {
+			trait = reaver
+			value = 70
+		}
+		add_trait_xp = {
+			trait = aggressive_attacker
+			value = 35
+		}
+		effect = {
+			lotr_set_signature_weapon_history_effect = {
+				WEAPON = flag:axe_and_shield
+			}
+		}
+	}
+	10376.4.29 = {
+		add_spouse = linetahvo11
+	}
+	10378.9.15 = {
+		trait = scarred
+		add_trait_xp = {
+			trait = scarred
+			value = 45
+		}
+	}
+	10411.7.2 = {
+		death = {
+			death_reason = death_battle
+			killer = lineofgwaeliad32brother2son3
+		}
+	}
+}
+lineoflauri16bastard1 = {
+	name = Valto
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri15
+	sexuality = heterosexual
+	diplomacy = 7
+	martial = 7
+	stewardship = 6
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	disallow_random_traits = yes
+	trait = curious
+	10371.11.27 = {
+		birth = yes
+		trait = bastard
+	}
+	10381.11.27 = {
+		trait = gregarious
+		trait = wrathful
+	}
+	10387.11.27 = {
+		trait = education_martial_3
+		trait = impatient
+	}
+	10389.7.8 = {
+		death = {
+			death_reason = death_battle
+			killer = lineisildur19brother
+		}
+	}
+}
+lineoflauri16 = {
+	name = Tursas
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri15
+	mother = linetahvo11
+	sexuality = heterosexual
+	diplomacy = 5
+	martial = 8
+	stewardship = 4
+	intrigue = 7
+	learning = 6
+	prowess = 9
+	disallow_random_traits = yes
+	trait = bossy
+	10377.3.30 = {
+		birth = yes
+	}
+	10393.3.30 = {
+		trait = education_martial_4
+		trait = brave
+		trait = stubborn
+		trait = callous
+	}
+	10442.5.22 = {
+		death = {
+			death_reason = death_battle
+			killer = lineisildur19
+		}
+	}
+}
+lineoflauri16b = {
+	name = Kotarikko
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri15
+	mother = linetahvo11
+	sexuality = heterosexual
+	diplomacy = 4
+	martial = 5
+	stewardship = 6
+	intrigue = 3
+	learning = 6
+	prowess = 6
+	disallow_random_traits = yes
+	trait = rowdy
+	10379.9.11 = {
+		birth = yes
+	}
+	10395.9.11 = {
+		trait = education_martial_2
+		trait = ambitious
+		trait = impatient
+		trait = honest
+	}
+	10418.5.22 = {
+		death = {
+			death_reason = death_battle
+			killer = lineofesteldir9
+		}
+	}
+}
+lineoflauri17 = {
+	name = Urho
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri14
+	mother = linemainio13a
+	sexuality = heterosexual
+	trait = ambitious
+	trait = vengeful
+	trait = callous
+	diplomacy = 4
+	martial = 7
+	stewardship = 3
+	intrigue = 6
+	learning = 5
+	prowess = 8
+	trait = education_martial_2
+	10362.12.16 = {
+		birth = yes
+	}
+	10378.10.29 = {
+		employer = linemainio11
+	}
+	10388.8.16 = {
+		add_spouse = lineoflauri18
+	}
+	10447.1.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri18 = {
+	name = Pihla
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = compassionate
+	trait = craven
+	trait = temperate
+	diplomacy = 3
+	martial = 7
+	stewardship = 7
+	intrigue = 7
+	learning = 6
+	prowess = 7
+	trait = education_martial_2
+	10371.4.1 = {
+		birth = yes
+	}
+	10445.5.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri19 = {
+	name = Kalpa
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri14
+	mother = linemainio13a
+	sexuality = heterosexual
+	diplomacy = 7
+	martial = 4
+	stewardship = 5
+	intrigue = 6
+	learning = 7
+	prowess = 4
+	10365.12.10 = {
+		birth = yes
+	}
+	10378.10.29 = {
+		employer = linemainio11
+	}
+	10361.12.10 = {
+		trait = education_stewardship_3
+		trait = just
+		trait = wrathful
+		trait = stubborn
+	}
+	10406.9.8 = {
+		add_spouse = lineoflauri20
+	}
+	10455.10.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri20 = {
+	name = Kukka
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = sadistic
+	trait = gluttonous
+	diplomacy = 6
+	martial = 5
+	stewardship = 5
+	intrigue = 7
+	learning = 5
+	prowess = 7
+	trait = education_intrigue_3
+	10389.9.11 = {
+		birth = yes
+	}
+	10493.11.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineoflauri21 = {
+	name = Valto
+	dynasty = dynasty_lauri
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineoflauri17
+	mother = lineoflauri18
+	sexuality = heterosexual
+	trait = arrogant
+	trait = brave
+	trait = chaste
+	diplomacy = 3
+	martial = 8
+	stewardship = 4
+	intrigue = 3
+	learning = 5
+	prowess = 8
+	trait = education_martial_3
+	10401.7.9 = {
+		birth = yes
+	}
+	10471.1.12 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linetuure1 = {
+	name = Kalervo
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = just
+	trait = paranoid
+	trait = humble
+	diplomacy = 10
+	martial = 6
+	stewardship = 6
+	intrigue = 7
+	learning = 7
+	prowess = 5
+	trait = education_diplomacy_4
+	10111.6.18 = {
+		birth = yes
+	}
+	10140.10.13 = {
+		add_spouse = linetuure2
+	}
+	10189.1.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure2 = {
+	name = PA_ivi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = lustful
+	trait = trusting
+	trait = gregarious
+	diplomacy = 8
+	martial = 6
+	stewardship = 3
+	intrigue = 5
+	learning = 2
+	prowess = 5
+	trait = education_diplomacy_2
+	10123.7.21 = {
+		birth = yes
+	}
+	10204.8.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure3 = {
+	name = Kalervo
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure1
+	mother = linetuure2
+	sexuality = heterosexual
+	trait = patient
+	trait = arbitrary
+	trait = diligent
+	diplomacy = 7
+	martial = 8
+	stewardship = 8
+	intrigue = 6
+	learning = 5
+	prowess = 5
+	trait = education_martial_3
+	10168.9.9 = {
+		birth = yes
+	}
+	10188.5.20 = {
+		add_spouse = linetuure4
+	}
+	10266.2.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure4 = {
+	name = Kivutar
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = stubborn
+	trait = lustful
+	trait = just
+	diplomacy = 1
+	martial = 7
+	stewardship = 6
+	intrigue = 8
+	learning = 9
+	prowess = 7
+	trait = education_learning_4
+	10171.10.4 = {
+		birth = yes
+	}
+	10255.3.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure5 = {
+	name = Vihavaino
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure3
+	mother = linetuure4
+	sexuality = heterosexual
+	trait = callous
+	trait = impatient
+	trait = calm
+	diplomacy = 5
+	martial = 2
+	stewardship = 3
+	intrigue = 7
+	learning = 7
+	prowess = 9
+	trait = education_intrigue_2
+	10210.3.4 = {
+		birth = yes
+	}
+	10244.7.22 = {
+		add_spouse = linetuure6
+	}
+	10293.1.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure6 = {
+	name = Tuulitar
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = diligent
+	trait = just
+	trait = humble
+	diplomacy = 3
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 8
+	prowess = 8
+	trait = education_stewardship_3
+	10227.6.15 = {
+		birth = yes
+	}
+	10306.5.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure7 = {
+	name = Untamo
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure5
+	mother = linetuure6
+	sexuality = heterosexual
+	trait = honest
+	trait = diligent
+	trait = impatient
+	diplomacy = 10
+	martial = 5
+	stewardship = 2
+	intrigue = 8
+	learning = 7
+	prowess = 6
+	trait = education_diplomacy_2
+	10244.11.3 = {
+		birth = yes
+	}
+	10263.4.21 = {
+		add_spouse = linetuure8
+	}
+	10357.5.15 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linetuure8 = {
+	name = Lemmikki
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = calm
+	trait = temperate
+	trait = callous
+	diplomacy = 6
+	martial = 8
+	stewardship = 7
+	intrigue = 4
+	learning = 4
+	prowess = 8
+	trait = education_martial_3
+	10246.8.20 = {
+		birth = yes
+	}
+	10288.6.23 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+linetuure9 = {
+	name = Kultamieli
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure7
+	mother = linetuure8
+	sexuality = heterosexual
+	trait = forgiving
+	trait = stubborn
+	trait = temperate
+	diplomacy = 7
+	martial = 6
+	stewardship = 3
+	intrigue = 5
+	learning = 4
+	prowess = 7
+	trait = education_diplomacy_3
+	10276.6.16 = {
+		birth = yes
+	}
+	10305.11.26 = {
+		add_spouse = linetuure10
+	}
+	10364.12.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure10 = {
+	name = Aamu
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = homosexual
+	trait = gregarious
+	trait = temperate
+	trait = callous
+	diplomacy = 4
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	trait = education_learning_2
+	10288.10.8 = {
+		birth = yes
+	}
+	10359.5.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure11 = {
+	name = Pilvi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure9
+	mother = linetuure10
+	sexuality = heterosexual
+	trait = trusting
+	trait = cynical
+	trait = just
+	diplomacy = 7
+	martial = 9
+	stewardship = 7
+	intrigue = 8
+	learning = 5
+	prowess = 4
+	trait = education_martial_3
+	10308.9.21 = {
+		birth = yes
+	}
+	10373.5.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure12 = {
+	name = Rautio
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure9
+	mother = linetuure10
+	sexuality = heterosexual
+	trait = chaste
+	trait = forgiving
+	trait = lazy
+	diplomacy = 7
+	martial = 9
+	stewardship = 11
+	intrigue = 7
+	learning = 7
+	prowess = 5
+	trait = education_stewardship_2
+	10311.9.8 = {
+		birth = yes
+	}
+	10336.6.22 = {
+		add_spouse = linemerghach11daughter
+	}
+	10374.6.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure14 = {
+	name = IkA_valko
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dna = ikavalko_dna
+	father = linetuure12
+	mother = linemerghach11daughter
+	sexuality = heterosexual
+	trait = just
+	trait = craven
+	trait = calm
+	diplomacy = 10
+	martial = 5
+	stewardship = 7
+	intrigue = 7
+	learning = 7
+	prowess = 4
+	trait = education_stewardship_2
+	10342.7.2 = {
+		birth = yes
+	}
+	10366.5.22 = {
+		add_spouse = linemainio13
+	}
+	10436.5.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure15 = {
+	name = Lempi
+	female = yes
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure14
+	mother = linemainio13
+	sexuality = heterosexual
+	trait = zealous
+	trait = trusting
+	trait = honest
+	diplomacy = 5
+	martial = 8
+	stewardship = 7
+	intrigue = 5
+	learning = 10
+	prowess = 5
+	trait = education_learning_3
+	10365.4.21 = {
+		birth = yes
+	}
+	10442.3.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure16 = {
+	name = Valto
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure14
+	mother = linemainio13
+	sexuality = heterosexual
+	diplomacy = 10
+	martial = 6
+	stewardship = 9
+	intrigue = 6
+	learning = 7
+	prowess = 9
+	disallow_random_traits = yes
+	trait = charming
+	10368.6.9 = {
+		birth = yes
+	}
+	10384.6.9 = {
+		trait = education_diplomacy_4
+		trait = generous
+		trait = vengeful
+		trait = impatient
+	}
+	10399.11.2 = {
+		add_spouse = linetuure17
+	}
+	10466.9.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure17 = {
+	name = Lemmikki
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = forgiving
+	trait = callous
+	trait = just
+	diplomacy = 6
+	martial = 3
+	stewardship = 8
+	intrigue = 3
+	learning = 5
+	prowess = 4
+	trait = education_stewardship_2
+	10382.7.20 = {
+		birth = yes
+	}
+	10480.12.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure18 = {
+	name = Ahma
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure16
+	mother = linetuure17
+	sexuality = heterosexual
+	trait = calm
+	trait = generous
+	trait = arbitrary
+	diplomacy = 6
+	martial = 4
+	stewardship = 5
+	intrigue = 6
+	learning = 9
+	prowess = 6
+	trait = education_learning_3
+	10403.11.19 = {
+		birth = yes
+	}
+	10430.9.17 = {
+		add_spouse = linetuure19
+	}
+	10496.10.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure19 = {
+	name = Mesi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = calm
+	trait = generous
+	trait = gregarious
+	diplomacy = 8
+	martial = 6
+	stewardship = 3
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	trait = education_diplomacy_2
+	10413.11.15 = {
+		birth = yes
+	}
+	10513.11.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure20 = {
+	name = Aimo
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure18
+	mother = linetuure19
+	sexuality = heterosexual
+	trait = chaste
+	trait = ambitious
+	trait = cynical
+	diplomacy = 6
+	martial = 8
+	stewardship = 5
+	intrigue = 8
+	learning = 9
+	prowess = 5
+	trait = education_learning_3
+	10437.6.6 = {
+		birth = yes
+	}
+	10459.11.22 = {
+		add_spouse = linetuure21
+	}
+	10515.5.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure21 = {
+	name = Kanerva
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = content
+	trait = patient
+	trait = honest
+	diplomacy = 7
+	martial = 5
+	stewardship = 8
+	intrigue = 7
+	learning = 6
+	prowess = 7
+	trait = education_stewardship_2
+	10442.11.4 = {
+		birth = yes
+	}
+	10574.8.24 = {
+		death = {
+			death_reason = death_treatment
+		}
+	}
+}
+linetuure22 = {
+	name = Pilvi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure16
+	mother = linetuure17
+	sexuality = heterosexual
+	trait = lazy
+	trait = lustful
+	trait = zealous
+	diplomacy = 11
+	martial = 6
+	stewardship = 7
+	intrigue = 2
+	learning = 7
+	prowess = 7
+	trait = education_diplomacy_1
+	10416.10.25 = {
+		birth = yes
+	}
+	10510.8.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure23 = {
+	name = Oiva
+	disallow_random_traits = yes
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure14
+	mother = linemainio13
+	sexuality = heterosexual
+	diplomacy = 7
+	martial = 8
+	stewardship = 7
+	intrigue = 5
+	learning = 5
+	prowess = 5
+	trait = education_martial_4
+	trait = bossy
+	10375.9.22 = {
+		birth = yes
+	}
+	10400.1.1 = {
+		add_trait = patient
+		add_trait = chaste
+		add_trait = craven
+	}
+	10404.3.27 = {
+		add_spouse = linetuure24
+	}
+	10523.5.15 = {
+		death = {
+			death_reason = death_wounds
+		}
+	}
+}
+linetuure24 = {
+	name = Salme
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = arrogant
+	trait = gluttonous
+	trait = lazy
+	diplomacy = 5
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_2
+	10387.7.9 = {
+		birth = yes
+	}
+	10464.11.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure25 = {
+	name = Kielo
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure23
+	mother = linetuure24
+	sexuality = heterosexual
+	trait = arrogant
+	trait = temperate
+	trait = arbitrary
+	diplomacy = 8
+	martial = 7
+	stewardship = 7
+	intrigue = 5
+	learning = 6
+	prowess = 9
+	trait = education_diplomacy_3
+	10416.7.25 = {
+		birth = yes
+	}
+	10510.11.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure26 = {
+	name = Aatos
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure23
+	mother = linetuure24
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = forgiving
+	trait = wrathful
+	diplomacy = 7
+	martial = 11
+	stewardship = 5
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	trait = education_martial_2
+	10419.9.26 = {
+		birth = yes
+	}
+	10453.12.3 = {
+		add_spouse = linetuure27
+	}
+	10524.4.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure27 = {
+	name = Tuovi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = arrogant
+	trait = lustful
+	trait = diligent
+	diplomacy = 6
+	martial = 1
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 5
+	trait = education_stewardship_1
+	10436.11.24 = {
+		birth = yes
+	}
+	10530.9.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure28 = {
+	name = Kielo
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure26
+	mother = linetuure27
+	sexuality = heterosexual
+	trait = sadistic
+	trait = brave
+	trait = stubborn
+	diplomacy = 4
+	martial = 6
+	stewardship = 7
+	intrigue = 4
+	learning = 9
+	prowess = 6
+	trait = education_learning_2
+	10458.9.27 = {
+		birth = yes
+	}
+	10676.6.6 = {
+		death = {
+			death_reason = death_great_pox
+		}
+	}
+}
+linetuure29 = {
+	name = Valta
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure26
+	mother = linetuure27
+	sexuality = heterosexual
+	trait = honest
+	trait = lustful
+	trait = gluttonous
+	diplomacy = 3
+	martial = 3
+	stewardship = 8
+	intrigue = 7
+	learning = 5
+	prowess = 7
+	trait = education_stewardship_2
+	10463.10.27 = {
+		birth = yes
+	}
+	10464.1.7 = {
+		give_nickname = nick_the_ruthless
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10483.1.14 = {
+		add_spouse = linetuure30
+	}
+	10556.4.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure30 = {
+	name = PA_ivi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = cynical
+	trait = arrogant
+	trait = patient
+	diplomacy = 10
+	martial = 5
+	stewardship = 3
+	intrigue = 9
+	learning = 8
+	prowess = 4
+	trait = education_diplomacy_3
+	10466.12.20 = {
+		birth = yes
+	}
+	10548.3.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure31 = {
+	name = HyvA_paulo
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure14
+	mother = linemainio13
+	sexuality = heterosexual
+	diplomacy = 8
+	martial = 6
+	stewardship = 11
+	intrigue = 5
+	learning = 8
+	prowess = 4
+	trait = education_stewardship_2
+	10381.6.6 = {
+		birth = yes
+	}
+	10397.6.6 = {
+		trait = callous
+		trait = cynical
+		trait = diligent
+	}
+	10402.3.17 = {
+		add_spouse = linetuure32
+	}
+	10466.11.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure32 = {
+	name = Lyylikki
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = homosexual
+	trait = cynical
+	trait = lustful
+	trait = arbitrary
+	diplomacy = 3
+	martial = 5
+	stewardship = 6
+	intrigue = 7
+	learning = 7
+	prowess = 5
+	trait = education_intrigue_2
+	10385.11.13 = {
+		birth = yes
+	}
+	10456.11.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure33 = {
+	name = Suvimarja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure31
+	mother = linetuure32
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = vengeful
+	trait = gregarious
+	diplomacy = 5
+	martial = 7
+	stewardship = 9
+	intrigue = 6
+	learning = 4
+	prowess = 5
+	trait = education_stewardship_4
+	10403.5.16 = {
+		birth = yes
+	}
+	10478.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure34 = {
+	name = Aimo
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure31
+	mother = linetuure32
+	sexuality = heterosexual
+	trait = forgiving
+	trait = callous
+	trait = arrogant
+	diplomacy = 7
+	martial = 8
+	stewardship = 3
+	intrigue = 6
+	learning = 9
+	prowess = 4
+	trait = education_learning_4
+	10405.10.12 = {
+		birth = yes
+	}
+	10428.10.5 = {
+		add_spouse = linetuure35
+	}
+	10487.2.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure35 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = stubborn
+	trait = honest
+	trait = patient
+	diplomacy = 6
+	martial = 7
+	stewardship = 6
+	intrigue = 7
+	learning = 6
+	prowess = 6
+	trait = education_martial_3
+	10411.9.11 = {
+		birth = yes
+	}
+	10483.3.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure36 = {
+	name = Satatieto
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure34
+	mother = linetuure35
+	sexuality = heterosexual
+	trait = gregarious
+	trait = content
+	trait = gluttonous
+	diplomacy = 5
+	martial = 7
+	stewardship = 4
+	intrigue = 5
+	learning = 7
+	prowess = 7
+	trait = education_martial_3
+	10445.6.10 = {
+		birth = yes
+	}
+	10477.9.19 = {
+		add_spouse = linetuure37
+	}
+	10520.6.8 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+linetuure37 = {
+	name = Airikka
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = cynical
+	trait = generous
+	trait = wrathful
+	diplomacy = 10
+	martial = 6
+	stewardship = 7
+	intrigue = 5
+	learning = 4
+	prowess = 7
+	trait = education_diplomacy_4
+	10460.5.13 = {
+		birth = yes
+	}
+	10527.2.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure38 = {
+	name = Lempo
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure31
+	mother = linetuure32
+	sexuality = heterosexual
+	trait = just
+	trait = humble
+	trait = gregarious
+	diplomacy = 8
+	martial = 7
+	stewardship = 6
+	intrigue = 5
+	learning = 8
+	prowess = 4
+	trait = education_diplomacy_4
+	10413.7.16 = {
+		birth = yes
+	}
+	10444.5.13 = {
+		add_spouse = linetuure39
+	}
+	10515.1.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure39 = {
+	name = Vilja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = generous
+	trait = brave
+	trait = lazy
+	diplomacy = 5
+	martial = 7
+	stewardship = 9
+	intrigue = 7
+	learning = 9
+	prowess = 3
+	trait = education_stewardship_3
+	10427.1.20 = {
+		birth = yes
+	}
+	10528.9.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure40 = {
+	name = Kaukovalta
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure38
+	mother = linetuure39
+	sexuality = heterosexual
+	trait = stubborn
+	trait = greedy
+	trait = sadistic
+	diplomacy = 7
+	martial = 6
+	stewardship = 4
+	intrigue = 5
+	learning = 9
+	prowess = 4
+	trait = education_learning_3
+	10454.1.2 = {
+		birth = yes
+	}
+	10478.4.18 = {
+		add_spouse = linetuure41
+	}
+	10557.9.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure41 = {
+	name = Airikka
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = paranoid
+	trait = lazy
+	trait = zealous
+	diplomacy = 3
+	martial = 5
+	stewardship = 8
+	intrigue = 8
+	learning = 4
+	prowess = 9
+	trait = education_stewardship_4
+	10461.3.5 = {
+		birth = yes
+	}
+	10550.9.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure42 = {
+	name = Rautio
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure38
+	mother = linetuure39
+	sexuality = heterosexual
+	trait = stubborn
+	trait = shy
+	trait = calm
+	diplomacy = 5
+	martial = 2
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 8
+	trait = education_stewardship_4
+	10460.9.23 = {
+		birth = yes
+	}
+	10489.12.22 = {
+		add_spouse = linetuure43
+	}
+	10576.1.20 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linetuure43 = {
+	name = Tuija
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = diligent
+	trait = just
+	trait = honest
+	diplomacy = 6
+	martial = 6
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 8
+	trait = education_diplomacy_2
+	10472.6.19 = {
+		birth = yes
+	}
+	10566.8.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure44 = {
+	name = Kaukomieli
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure38
+	mother = linetuure39
+	sexuality = heterosexual
+	trait = calm
+	trait = vengeful
+	trait = lustful
+	diplomacy = 8
+	martial = 9
+	stewardship = 7
+	intrigue = 3
+	learning = 7
+	prowess = 5
+	trait = education_martial_4
+	10461.3.26 = {
+		birth = yes
+	}
+	10489.10.25 = {
+		add_spouse = linetuure45
+	}
+	10548.6.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure45 = {
+	name = KA_py
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = vengeful
+	trait = wrathful
+	trait = arbitrary
+	diplomacy = 6
+	martial = 6
+	stewardship = 4
+	intrigue = 9
+	learning = 5
+	prowess = 9
+	trait = education_intrigue_4
+	10472.9.26 = {
+		birth = yes
+	}
+	10572.7.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure46 = {
+	name = Kultavaino
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure12
+	mother = linemerghach11daughter
+	sexuality = heterosexual
+	trait = callous
+	trait = temperate
+	trait = brave
+	diplomacy = 5
+	martial = 7
+	stewardship = 4
+	intrigue = 7
+	learning = 6
+	prowess = 8
+	trait = education_martial_2
+	10343.8.21 = {
+		birth = yes
+	}
+	10372.7.12 = {
+		add_spouse = linetuure47
+	}
+	10474.3.16 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linetuure47 = {
+	name = Tuulitar
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = sadistic
+	trait = generous
+	trait = paranoid
+	diplomacy = 4
+	martial = 6
+	stewardship = 8
+	intrigue = 5
+	learning = 3
+	prowess = 9
+	trait = education_stewardship_2
+	10355.7.23 = {
+		birth = yes
+	}
+	10441.4.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure48 = {
+	name = Aatos
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure46
+	mother = linetuure47
+	sexuality = heterosexual
+	disallow_random_traits = yes
+	diplomacy = 2
+	martial = 5
+	stewardship = 5
+	intrigue = 5
+	learning = 9
+	prowess = 7
+	trait = education_learning_4
+	trait = pensive
+	10373.11.14 = {
+		birth = yes
+	}
+	10400.1.1 = {
+		trait = greedy
+		trait = temperate
+		trait = forgiving
+	}
+	10402.2.28 = {
+		add_spouse = linetuure49
+	}
+	10457.10.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure49 = {
+	name = Tuuli
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = gregarious
+	trait = ambitious
+	trait = diligent
+	diplomacy = 8
+	martial = 5
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	prowess = 5
+	trait = education_diplomacy_4
+	10385.5.25 = {
+		birth = yes
+	}
+	10484.10.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure50 = {
+	name = Oiva
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure48
+	mother = linetuure49
+	sexuality = heterosexual
+	trait = cynical
+	trait = temperate
+	trait = calm
+	diplomacy = 7
+	martial = 6
+	stewardship = 9
+	intrigue = 2
+	learning = 5
+	prowess = 6
+	trait = education_stewardship_3
+	10413.7.9 = {
+		birth = yes
+	}
+	10442.10.8 = {
+		add_spouse = linetuure51
+	}
+	10495.3.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure51 = {
+	name = Miela
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = bisexual
+	trait = gluttonous
+	trait = cynical
+	trait = just
+	diplomacy = 3
+	martial = 5
+	stewardship = 9
+	intrigue = 7
+	learning = 4
+	prowess = 4
+	trait = education_stewardship_3
+	10425.6.13 = {
+		birth = yes
+	}
+	10507.5.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure52 = {
+	name = Urho
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure50
+	mother = linetuure51
+	sexuality = heterosexual
+	trait = just
+	trait = diligent
+	trait = forgiving
+	diplomacy = 8
+	martial = 7
+	stewardship = 9
+	intrigue = 2
+	learning = 7
+	prowess = 3
+	trait = education_stewardship_2
+	10445.9.18 = {
+		birth = yes
+	}
+	10446.11.22 = {
+		give_nickname = nick_the_theologian
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10480.12.4 = {
+		add_spouse = linetuure53
+	}
+	10528.12.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure53 = {
+	name = Suoma
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = compassionate
+	trait = deceitful
+	trait = forgiving
+	diplomacy = 3
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 4
+	prowess = 5
+	trait = education_martial_3
+	10463.1.12 = {
+		birth = yes
+	}
+	10549.8.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure54 = {
+	name = Mesi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure50
+	mother = linetuure51
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = compassionate
+	trait = stubborn
+	diplomacy = 9
+	martial = 5
+	stewardship = 5
+	intrigue = 5
+	learning = 8
+	prowess = 8
+	trait = education_diplomacy_4
+	10455.2.3 = {
+		birth = yes
+	}
+	10527.1.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure55 = {
+	name = Terhi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure50
+	mother = linetuure51
+	sexuality = heterosexual
+	trait = gregarious
+	trait = ambitious
+	trait = lustful
+	diplomacy = 8
+	martial = 5
+	stewardship = 5
+	intrigue = 4
+	learning = 4
+	prowess = 9
+	trait = education_diplomacy_4
+	10457.4.5 = {
+		birth = yes
+	}
+	10682.6.7 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linetuure56 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure46
+	mother = linetuure47
+	sexuality = heterosexual
+	trait = content
+	trait = generous
+	trait = forgiving
+	diplomacy = 7
+	martial = 5
+	stewardship = 1
+	intrigue = 6
+	learning = 5
+	prowess = 10
+	trait = education_diplomacy_4
+	10386.1.9 = {
+		birth = yes
+	}
+	10460.8.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure57 = {
+	name = Valta
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure12
+	mother = linemerghach11daughter
+	sexuality = heterosexual
+	trait = craven
+	trait = shy
+	trait = zealous
+	diplomacy = 7
+	martial = 7
+	stewardship = 6
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_4
+	10346.7.1 = {
+		birth = yes
+	}
+	10378.6.6 = {
+		add_spouse = linetuure58
+	}
+	10423.1.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure58 = {
+	name = Suoma
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = diligent
+	trait = craven
+	trait = paranoid
+	diplomacy = 4
+	martial = 3
+	stewardship = 5
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	trait = education_intrigue_4
+	10361.4.1 = {
+		birth = yes
+	}
+	10456.11.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure59 = {
+	name = Into
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure57
+	mother = linetuure58
+	sexuality = heterosexual
+	trait = calm
+	trait = forgiving
+	trait = lazy
+	diplomacy = 6
+	martial = 8
+	stewardship = 5
+	intrigue = 4
+	learning = 4
+	prowess = 5
+	trait = education_martial_4
+	10401.12.18 = {
+		birth = yes
+	}
+	10432.8.7 = {
+		add_spouse = linetuure60
+	}
+	10467.5.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure60 = {
+	name = Taimi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = chaste
+	trait = ambitious
+	trait = humble
+	diplomacy = 6
+	martial = 6
+	stewardship = 4
+	intrigue = 3
+	learning = 5
+	prowess = 9
+	trait = education_diplomacy_3
+	10415.5.11 = {
+		birth = yes
+	}
+	10510.12.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure61 = {
+	name = Ilmalempi
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure59
+	mother = linetuure60
+	sexuality = heterosexual
+	trait = wrathful
+	trait = vengeful
+	trait = compassionate
+	diplomacy = 4
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 9
+	prowess = 4
+	trait = education_learning_4
+	10457.2.17 = {
+		birth = yes
+	}
+	10491.10.10 = {
+		add_spouse = linetuure62
+	}
+	10528.8.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure62 = {
+	name = Tuuli
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = chaste
+	trait = wrathful
+	trait = compassionate
+	diplomacy = 4
+	martial = 4
+	stewardship = 7
+	intrigue = 4
+	learning = 6
+	prowess = 7
+	trait = education_stewardship_2
+	10474.12.4 = {
+		birth = yes
+	}
+	10561.8.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure63 = {
+	name = Suoma
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tuure
+	father = linetuure61
+	mother = linetuure62
+	sexuality = heterosexual
+	trait = calm
+	trait = fickle
+	trait = compassionate
+	diplomacy = 5
+	martial = 8
+	stewardship = 7
+	intrigue = 6
+	learning = 11
+	prowess = 6
+	trait = education_learning_3
+	10502.1.10 = {
+		birth = yes
+	}
+	10607.2.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure64 = {
+	name = HyvA_neuvo
+	dynasty = dynasty_tuure
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetuure61
+	mother = linetuure62
+	sexuality = heterosexual
+	trait = stubborn
+	trait = compassionate
+	trait = trusting
+	diplomacy = 8
+	martial = 7
+	stewardship = 1
+	intrigue = 7
+	learning = 10
+	prowess = 4
+	trait = education_learning_1
+	10503.11.8 = {
+		birth = yes
+	}
+	10537.4.3 = {
+		add_spouse = linetuure65
+	}
+	10602.9.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetuure65 = {
+	name = Tyyne
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = wrathful
+	trait = arbitrary
+	trait = content
+	diplomacy = 1
+	martial = 7
+	stewardship = 5
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_martial_3
+	10520.2.13 = {
+		birth = yes
+	}
+	10620.2.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo1 = {
+	name = Onni
+	dynasty = dynasty_tahvo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = fickle
+	trait = gluttonous
+	diplomacy = 14
+	martial = 15
+	stewardship = 16
+	intrigue = 14
+	learning = 13
+	prowess = 25
+	trait = education_stewardship_4
+	10190.4.12 = {
+		birth = yes
+	}
+	10213.2.24 = {
+		add_spouse = linetahvo2
+	}
+	10277.4.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo2 = {
+	name = Pilvi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = bisexual
+	trait = zealous
+	trait = craven
+	trait = callous
+	diplomacy = 5
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 6
+	prowess = 6
+	trait = education_stewardship_2
+	10196.7.12 = {
+		birth = yes
+	}
+	10262.2.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo3 = {
+	name = Lempivaino
+	dynasty = dynasty_tahvo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetahvo1
+	mother = linetahvo2
+	sexuality = heterosexual
+	trait = lazy
+	trait = paranoid
+	trait = humble
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 10
+	learning = 5
+	prowess = 6
+	trait = education_intrigue_2
+	10243.1.18 = {
+		birth = yes
+	}
+	10244.12.26 = {
+		give_nickname = nick_the_dull
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10261.9.5 = {
+		add_spouse = linetahvo4
+	}
+	10317.12.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo4 = {
+	name = Leinikka
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = wrathful
+	trait = gluttonous
+	diplomacy = 5
+	martial = 3
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 9
+	trait = education_diplomacy_4
+	10244.7.14 = {
+		birth = yes
+	}
+	10335.2.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo5 = {
+	name = HyvA_neuvo
+	dynasty = dynasty_tahvo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetahvo3
+	mother = linetahvo4
+	sexuality = heterosexual
+	trait = lustful
+	trait = just
+	trait = generous
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	trait = education_diplomacy_1
+	10270.3.3 = {
+		birth = yes
+	}
+	10289.10.10 = {
+		add_spouse = linetahvo6
+	}
+	10339.6.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo6 = {
+	name = Maija
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = vengeful
+	trait = fickle
+	diplomacy = 9
+	martial = 7
+	stewardship = 7
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_3
+	10272.5.16 = {
+		birth = yes
+	}
+	10362.6.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo7 = {
+	name = Aikio
+	dynasty = dynasty_tahvo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetahvo5
+	mother = linetahvo6
+	sexuality = heterosexual
+	trait = deceitful
+	trait = compassionate
+	trait = greedy
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_1
+	10290.7.17 = {
+		birth = yes
+	}
+	10309.9.23 = {
+		add_spouse = linetahvo8
+	}
+	10353.8.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo8 = {
+	name = Salme
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = vengeful
+	trait = shy
+	trait = lustful
+	diplomacy = 6
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_stewardship_3
+	10292.7.4 = {
+		birth = yes
+	}
+	10382.9.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo9 = {
+	name = Aarto
+	dynasty = dynasty_tahvo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetahvo7
+	mother = linetahvo8
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = gregarious
+	trait = humble
+	diplomacy = 2
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_learning_1
+	10309.4.13 = {
+		birth = yes
+	}
+	10334.7.21 = {
+		add_spouse = linetahvo10
+	}
+	10377.1.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo10 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = trusting
+	trait = calm
+	trait = content
+	diplomacy = 7
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	trait = education_diplomacy_3
+	10317.3.17 = {
+		birth = yes
+	}
+	10388.6.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo11 = {
+	name = Tuuli
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_tahvo
+	father = linetahvo9
+	mother = linetahvo10
+	sexuality = heterosexual
+	trait = gregarious
+	trait = ambitious
+	trait = stubborn
+	diplomacy = 3
+	martial = 6
+	stewardship = 4
+	intrigue = 9
+	learning = 3
+	prowess = 6
+	trait = education_intrigue_2
+	10348.3.9 = {
+		birth = yes
+	}
+	10414.10.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo12 = {
+	name = Mielitoivo
+	dynasty = dynasty_tahvo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetahvo9
+	mother = linetahvo10
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = diligent
+	trait = wrathful
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_2
+	10349.11.9 = {
+		birth = yes
+	}
+	10370.4.22 = {
+		add_spouse = linetahvo13
+	}
+	10380.12.11 = {
+		death = {
+			death_reason = death_contest_duel_accident
+			killer = lineoflauri15
+		}
+	}
+}
+linetahvo13 = {
+	name = Lempi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = zealous
+	trait = humble
+	trait = temperate
+	diplomacy = 9
+	martial = 5
+	stewardship = 6
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_diplomacy_4
+	10353.8.1 = {
+		birth = yes
+	}
+	10380.12.12 = {
+		trait = widowed
+		employer = lineoflauri15
+	}
+	10448.4.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo14 = {
+	name = Kultavaino
+	dynasty = dynasty_tahvo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetahvo12
+	mother = linetahvo13
+	sexuality = heterosexual
+	diplomacy = 6
+	martial = 3
+	stewardship = 6
+	intrigue = 4
+	learning = 7
+	prowess = 6
+	disallow_random_traits = yes
+	trait = rowdy
+	10377.8.12 = {
+		birth = yes
+	}
+	10380.12.12 = {
+		employer = lineoflauri15
+	}
+	10393.8.12 = {
+		trait = education_martial_3
+		trait = brave
+		trait = paranoid
+		trait = arrogant
+	}
+	10456.10.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo15 = {
+	name = Mielikki
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = craven
+	trait = patient
+	trait = forgiving
+	diplomacy = 4
+	martial = 3
+	stewardship = 3
+	intrigue = 4
+	learning = 7
+	prowess = 4
+	trait = education_learning_1
+	10387.11.7 = {
+		birth = yes
+	}
+	10455.9.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahvo16 = {
+	name = Sampo
+	dynasty = dynasty_tahvo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linetahvo14
+	mother = linetahvo15
+	sexuality = heterosexual
+	trait = arrogant
+	trait = sadistic
+	trait = paranoid
+	diplomacy = 5
+	martial = 4
+	stewardship = 3
+	intrigue = 7
+	learning = 3
+	prowess = 7
+	trait = education_intrigue_4
+	10410.8.12 = {
+		birth = yes
+	}
+	10478.10.18 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineraimo1 = {
+	name = Aikio
+	dynasty = dynasty_raimo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = fickle
+	trait = gluttonous
+	diplomacy = 23
+	martial = 26
+	stewardship = 22
+	intrigue = 22
+	learning = 24
+	prowess = 19
+	trait = education_martial_4
+	10157.1.15 = {
+		birth = yes
+	}
+	10189.11.22 = {
+		add_spouse = lineraimo2
+	}
+	10245.9.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo2 = {
+	name = Suoma
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = bisexual
+	trait = zealous
+	trait = craven
+	trait = callous
+	diplomacy = 5
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 6
+	prowess = 6
+	trait = education_stewardship_2
+	10172.9.8 = {
+		birth = yes
+	}
+	10259.8.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo3 = {
+	name = Valtalempi
+	dynasty = dynasty_raimo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineraimo1
+	mother = lineraimo2
+	sexuality = heterosexual
+	trait = lazy
+	trait = paranoid
+	trait = humble
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 10
+	learning = 5
+	prowess = 6
+	trait = education_intrigue_2
+	10205.7.28 = {
+		birth = yes
+	}
+	10206.9.23 = {
+		give_nickname = nick_the_judge
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10234.7.27 = {
+		add_spouse = lineraimo4
+	}
+	10297.6.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo4 = {
+	name = Maija
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = wrathful
+	trait = gluttonous
+	diplomacy = 5
+	martial = 3
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 9
+	trait = education_diplomacy_4
+	10217.1.14 = {
+		birth = yes
+	}
+	10285.7.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo5 = {
+	name = Valto
+	dynasty = dynasty_raimo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineraimo3
+	mother = lineraimo4
+	sexuality = heterosexual
+	trait = lustful
+	trait = just
+	trait = generous
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	trait = education_diplomacy_1
+	10258.6.6 = {
+		birth = yes
+	}
+	10291.12.2 = {
+		add_spouse = lineraimo6
+	}
+	10327.10.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo6 = {
+	name = Mahla
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = vengeful
+	trait = fickle
+	diplomacy = 9
+	martial = 7
+	stewardship = 7
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_3
+	10274.3.14 = {
+		birth = yes
+	}
+	10359.12.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo7 = {
+	name = Havu
+	dynasty = dynasty_raimo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineraimo5
+	mother = lineraimo6
+	sexuality = heterosexual
+	trait = deceitful
+	trait = compassionate
+	trait = greedy
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_1
+	10303.4.7 = {
+		birth = yes
+	}
+	10337.3.1 = {
+		add_spouse = lineraimo8
+	}
+	10364.5.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo8 = {
+	name = Tuulikki
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = vengeful
+	trait = shy
+	trait = lustful
+	diplomacy = 6
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_stewardship_3
+	10320.11.15 = {
+		birth = yes
+	}
+	10398.6.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo9 = {
+	name = IkA_valko
+	dynasty = dynasty_raimo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineraimo7
+	mother = lineraimo8
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = gregarious
+	trait = humble
+	diplomacy = 2
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_learning_1
+	10345.12.21 = {
+		birth = yes
+	}
+	10363.10.10 = {
+		add_spouse = lineraimo10
+	}
+	10422.4.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo10 = {
+	name = Mahla
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = trusting
+	trait = calm
+	trait = content
+	diplomacy = 7
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	trait = education_diplomacy_3
+	10346.4.5 = {
+		birth = yes
+	}
+	10433.3.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo11 = {
+	name = Kotarikko
+	dynasty = dynasty_raimo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineraimo9
+	mother = lineraimo10
+	sexuality = heterosexual
+	diplomacy = 6
+	martial = 4
+	stewardship = 9
+	intrigue = 3
+	learning = 6
+	prowess = 5
+	trait = education_stewardship_4
+	10379.11.19 = {
+		birth = yes
+	}
+	10395.11.19 = {
+		trait = gregarious
+		trait = ambitious
+		trait = stubborn
+	}
+	10397.8.15 = {
+		add_spouse = lineraimo12
+	}
+	10473.5.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo12 = {
+	name = Pihla
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_2
+	10380.1.8 = {
+		birth = yes
+	}
+	10396.1.8 = {
+		trait = diligent
+		trait = wrathful
+		trait = craven
+	}
+	10458.4.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo13 = {
+	name = Tuovi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_raimo
+	father = lineraimo11
+	mother = lineraimo12
+	sexuality = heterosexual
+	trait = zealous
+	trait = humble
+	trait = temperate
+	diplomacy = 9
+	martial = 5
+	stewardship = 6
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_diplomacy_4
+	10405.10.5 = {
+		birth = yes
+	}
+	10488.10.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo14 = {
+	name = Leinikka
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dynasty = dynasty_raimo
+	father = lineraimo11
+	mother = lineraimo12
+	sexuality = heterosexual
+	trait = forgiving
+	trait = lustful
+	trait = gregarious
+	diplomacy = 4
+	martial = 11
+	stewardship = 4
+	intrigue = 2
+	learning = 5
+	prowess = 6
+	trait = education_martial_4
+	10408.6.6 = {
+		birth = yes
+	}
+	10502.6.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo15 = {
+	name = Otso
+	dynasty = dynasty_raimo
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineraimo11
+	mother = lineraimo12
+	sexuality = heterosexual
+	trait = trusting
+	trait = arbitrary
+	trait = impatient
+	diplomacy = 5
+	martial = 6
+	stewardship = 6
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_3
+	10409.12.22 = {
+		birth = yes
+	}
+	10432.12.25 = {
+		add_spouse = lineraimo16
+	}
+	10489.4.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineraimo16 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = shy
+	trait = ambitious
+	trait = arrogant
+	diplomacy = 6
+	martial = 7
+	stewardship = 8
+	intrigue = 5
+	learning = 5
+	prowess = 5
+	trait = education_stewardship_2
+	10415.3.25 = {
+		birth = yes
+	}
+	10475.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari1 = {
+	name = Sotijalo
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = forgiving
+	trait = zealous
+	diplomacy = 4
+	martial = 7
+	stewardship = 7
+	intrigue = 7
+	learning = 8
+	prowess = 4
+	trait = education_learning_4
+	10143.10.23 = {
+		birth = yes
+	}
+	10161.7.6 = {
+		add_spouse = linejalmari2
+	}
+	10234.8.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari2 = {
+	name = Lempi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = calm
+	trait = gluttonous
+	trait = vengeful
+	diplomacy = 6
+	martial = 4
+	stewardship = 4
+	intrigue = 4
+	learning = 3
+	prowess = 7
+	trait = education_diplomacy_3
+	10144.9.23 = {
+		birth = yes
+	}
+	10222.1.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari3 = {
+	name = Kalervo
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linejalmari1
+	mother = linejalmari2
+	sexuality = heterosexual
+	trait = temperate
+	trait = vengeful
+	trait = cynical
+	diplomacy = 3
+	martial = 7
+	stewardship = 7
+	intrigue = 2
+	learning = 6
+	prowess = 6
+	trait = education_martial_2
+	10188.1.9 = {
+		birth = yes
+	}
+	10189.5.6 = {
+		give_nickname = nick_the_fury
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10220.12.27 = {
+		add_spouse = linejalmari4
+	}
+	10270.1.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari4 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = generous
+	trait = impatient
+	trait = lazy
+	diplomacy = 5
+	martial = 6
+	stewardship = 9
+	intrigue = 4
+	learning = 7
+	prowess = 5
+	trait = education_stewardship_2
+	10203.4.20 = {
+		birth = yes
+	}
+	10293.11.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari5 = {
+	name = Aarto
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linejalmari3
+	mother = linejalmari4
+	sexuality = bisexual
+	trait = honest
+	trait = shy
+	trait = sadistic
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 6
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_4
+	10251.9.17 = {
+		birth = yes
+	}
+	10278.6.27 = {
+		add_spouse = linejalmari6
+	}
+	10311.11.6 = {
+		death = {
+			death_reason = death_consumption
+		}
+	}
+}
+linejalmari6 = {
+	name = Suoma
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = greedy
+	trait = patient
+	trait = calm
+	diplomacy = 7
+	martial = 7
+	stewardship = 6
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	trait = education_diplomacy_3
+	10261.4.28 = {
+		birth = yes
+	}
+	10345.4.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari7 = {
+	name = Kotarikko
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dna = kotarikko_dna
+	father = linejalmari5
+	mother = linejalmari6
+	sexuality = heterosexual
+	trait = trusting
+	trait = stubborn
+	trait = sadistic
+	diplomacy = 7
+	martial = 8
+	stewardship = 8
+	intrigue = 6
+	learning = 4
+	prowess = 7
+	trait = education_martial_3
+	trait = reaver
+	trait = flexible_leader
+	10310.2.22 = {
+		birth = yes
+	}
+	10333.4.11 = {
+		add_spouse = linejalmari8
+	}
+	10355.10.10 = {
+		add_trait_xp = {
+			trait = reaver
+			value = 85
+		}
+		add_trait_xp = {
+			trait = flexible_leader
+			value = 40
+		}
+	}
+	10395.8.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari7b = {
+	name = Marja
+	female = yes
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linejalmari5
+	mother = linejalmari6
+	sexuality = heterosexual
+	trait = honest
+	trait = zealous
+	trait = callous
+	diplomacy = 5
+	martial = 3
+	stewardship = 4
+	intrigue = 7
+	learning = 5
+	prowess = 3
+	trait = education_intrigue_3
+	10317.7.19 = {
+		birth = yes
+	}
+	10394.12.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari8 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = lustful
+	trait = shy
+	trait = generous
+	diplomacy = 4
+	martial = 5
+	stewardship = 7
+	intrigue = 8
+	learning = 6
+	prowess = 4
+	trait = education_intrigue_4
+	10316.11.9 = {
+		birth = yes
+	}
+	10395.6.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari9 = {
+	name = Aarto
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linejalmari7
+	mother = linejalmari8
+	sexuality = heterosexual
+	trait = ambitious
+	trait = greedy
+	trait = diligent
+	diplomacy = 7
+	martial = 5
+	stewardship = 5
+	intrigue = 8
+	learning = 6
+	prowess = 9
+	trait = education_intrigue_3
+	10346.9.25 = {
+		birth = yes
+	}
+	10381.12.23 = {
+		add_spouse = linejalmari10
+	}
+	10413.1.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari10 = {
+	name = Pilvi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = lazy
+	trait = content
+	trait = forgiving
+	diplomacy = 1
+	martial = 7
+	stewardship = 8
+	intrigue = 5
+	learning = 7
+	prowess = 6
+	trait = education_stewardship_4
+	10364.8.26 = {
+		birth = yes
+	}
+	10453.6.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari11 = {
+	name = Lempivaino
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linejalmari9
+	mother = linejalmari10
+	sexuality = heterosexual
+	trait = generous
+	trait = stubborn
+	trait = patient
+	diplomacy = 8
+	martial = 4
+	stewardship = 6
+	intrigue = 9
+	learning = 5
+	prowess = 9
+	trait = education_intrigue_2
+	10410.6.11 = {
+		birth = yes
+	}
+	10411.11.4 = {
+		give_nickname = nick_the_butcher
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10428.1.6 = {
+		add_spouse = linejalmari12
+	}
+	10503.3.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari12 = {
+	name = Mielikki
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = cynical
+	trait = humble
+	trait = diligent
+	diplomacy = 8
+	martial = 3
+	stewardship = 6
+	intrigue = 7
+	learning = 5
+	prowess = 5
+	trait = education_diplomacy_2
+	10411.9.28 = {
+		birth = yes
+	}
+	10493.2.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari13 = {
+	name = Lempivaino
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linejalmari11
+	mother = linejalmari12
+	sexuality = heterosexual
+	trait = ambitious
+	trait = calm
+	trait = cynical
+	diplomacy = 7
+	martial = 9
+	stewardship = 5
+	intrigue = 9
+	learning = 8
+	prowess = 6
+	trait = education_martial_3
+	10432.1.23 = {
+		birth = yes
+	}
+	10452.8.3 = {
+		add_spouse = linejalmari14
+	}
+	10492.8.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari14 = {
+	name = Kanerva
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = content
+	trait = stubborn
+	trait = generous
+	diplomacy = 4
+	martial = 7
+	stewardship = 3
+	intrigue = 4
+	learning = 7
+	prowess = 6
+	trait = education_martial_2
+	10435.3.10 = {
+		birth = yes
+	}
+	10511.11.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari15 = {
+	name = Sampo
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linejalmari11
+	mother = linejalmari12
+	sexuality = heterosexual
+	trait = generous
+	trait = fickle
+	trait = temperate
+	diplomacy = 8
+	martial = 4
+	stewardship = 4
+	intrigue = 2
+	learning = 4
+	prowess = 5
+	trait = education_diplomacy_2
+	10433.8.8 = {
+		birth = yes
+	}
+	10434.9.20 = {
+		give_nickname = nick_the_generous
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10451.9.23 = {
+		add_spouse = linejalmari16
+	}
+	10496.5.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari16 = {
+	name = Airikka
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = impatient
+	trait = lustful
+	trait = lazy
+	diplomacy = 2
+	martial = 8
+	stewardship = 8
+	intrigue = 8
+	learning = 5
+	prowess = 6
+	trait = education_martial_3
+	10434.8.12 = {
+		birth = yes
+	}
+	10504.1.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari17 = {
+	name = Havu
+	dynasty = dynasty_jalmari
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linejalmari11
+	mother = linejalmari12
+	sexuality = heterosexual
+	trait = ambitious
+	trait = forgiving
+	trait = humble
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 3
+	learning = 6
+	prowess = 4
+	trait = education_diplomacy_4
+	10443.3.12 = {
+		birth = yes
+	}
+	10471.4.20 = {
+		add_spouse = linejalmari18
+	}
+	10526.10.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejalmari18 = {
+	name = PA_ivi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = generous
+	trait = trusting
+	trait = sadistic
+	diplomacy = 5
+	martial = 4
+	stewardship = 7
+	intrigue = 2
+	learning = 5
+	prowess = 7
+	trait = education_stewardship_2
+	10454.12.20 = {
+		birth = yes
+	}
+	10537.6.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi1 = {
+	name = Lauri
+	dynasty = dynasty_pasi
+	religion = faith_angmar_azira
+	culture = balsharim
+	sexuality = heterosexual
+	trait = deceitful
+	trait = fickle
+	trait = trusting
+	diplomacy = 5
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 7
+	prowess = 7
+	trait = education_stewardship_3
+	10137.2.19 = {
+		birth = yes
+	}
+	10164.11.9 = {
+		add_spouse = linepasi2
+	}
+	10189.11.8 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linepasi2 = {
+	name = Kukka
+	female = yes
+	religion = faith_angmar_azira
+	culture = balsharim
+	sexuality = heterosexual
+	trait = ambitious
+	trait = humble
+	trait = temperate
+	diplomacy = 6
+	martial = 9
+	stewardship = 5
+	intrigue = 7
+	learning = 8
+	prowess = 5
+	trait = education_martial_2
+	10147.10.9 = {
+		birth = yes
+	}
+	10209.5.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi3 = {
+	name = Voitto
+	dynasty = dynasty_pasi
+	religion = faith_angmar_azira
+	culture = balsharim
+	father = linepasi1
+	mother = linepasi2
+	sexuality = asexual
+	trait = temperate
+	trait = humble
+	trait = lazy
+	diplomacy = 8
+	martial = 8
+	stewardship = 3
+	intrigue = 6
+	learning = 6
+	prowess = 3
+	trait = education_diplomacy_3
+	10172.3.13 = {
+		birth = yes
+	}
+	10198.6.8 = {
+		add_spouse = linepasi4
+	}
+	10249.3.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi4 = {
+	name = Tuovi
+	female = yes
+	religion = faith_angmar_azira
+	culture = balsharim
+	sexuality = heterosexual
+	trait = callous
+	trait = humble
+	trait = honest
+	diplomacy = 7
+	martial = 3
+	stewardship = 4
+	intrigue = 5
+	learning = 2
+	prowess = 4
+	trait = education_diplomacy_3
+	10181.7.2 = {
+		birth = yes
+	}
+	10257.11.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi5 = {
+	name = Kotarikko
+	dynasty = dynasty_pasi
+	religion = faith_angmar_azira
+	culture = balsharim
+	father = linepasi3
+	mother = linepasi4
+	sexuality = heterosexual
+	trait = craven
+	trait = generous
+	trait = calm
+	diplomacy = 7
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 9
+	prowess = 7
+	trait = education_learning_3
+	10204.9.18 = {
+		birth = yes
+	}
+	10230.11.3 = {
+		add_spouse = linepasi6
+	}
+	10291.10.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi6 = {
+	name = Aino
+	female = yes
+	religion = faith_angmar_azira
+	culture = balsharim
+	sexuality = heterosexual
+	trait = calm
+	trait = diligent
+	trait = temperate
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 8
+	learning = 2
+	prowess = 8
+	trait = education_diplomacy_3
+	10213.1.13 = {
+		birth = yes
+	}
+	10277.9.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi7 = {
+	name = IkA_valko
+	dynasty = dynasty_pasi
+	religion = faith_angmar_azira
+	culture = balsharim
+	father = linepasi5
+	mother = linepasi6
+	sexuality = heterosexual
+	trait = callous
+	trait = just
+	trait = brave
+	diplomacy = 10
+	martial = 1
+	stewardship = 9
+	intrigue = 3
+	learning = 5
+	prowess = 6
+	trait = education_diplomacy_4
+	10237.3.19 = {
+		birth = yes
+	}
+	10265.7.10 = {
+		add_spouse = linepasi8
+	}
+	10302.11.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi8 = {
+	name = Pihla
+	female = yes
+	religion = faith_angmar_azira
+	culture = balsharim
+	sexuality = heterosexual
+	trait = generous
+	trait = shy
+	trait = impatient
+	diplomacy = 6
+	martial = 5
+	stewardship = 3
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	trait = education_diplomacy_3
+	10248.8.8 = {
+		birth = yes
+	}
+	10312.5.4 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+linepasi9 = {
+	name = Jalo
+	dynasty = dynasty_pasi
+	religion = faith_angmar_azira
+	culture = balsharim
+	father = linepasi7
+	mother = linepasi8
+	sexuality = heterosexual
+	trait = ambitious
+	trait = impatient
+	trait = arrogant
+	diplomacy = 3
+	martial = 5
+	stewardship = 9
+	intrigue = 8
+	learning = 4
+	prowess = 4
+	trait = education_martial_3
+	10278.1.13 = {
+		birth = yes
+	}
+	10303.12.15 = {
+		add_spouse = linepasi10
+	}
+	10340.2.1 = {
+		death = {
+			death_reason = death_execution
+			killer = nazgul1
+		}
+	}
+}
+linepasi10 = {
+	name = Kivutar
+	female = yes
+	religion = faith_angmar_azira
+	culture = balsharim
+	sexuality = heterosexual
+	trait = impatient
+	trait = arbitrary
+	trait = gluttonous
+	diplomacy = 7
+	martial = 5
+	stewardship = 8
+	intrigue = 7
+	learning = 8
+	prowess = 5
+	trait = education_stewardship_2
+	10286.10.9 = {
+		birth = yes
+	}
+	10340.2.1 = {
+		death = {
+			death_reason = death_execution
+			killer = nazgul1
+		}
+	}
+}
+linepasi11 = {
+	name = Kalervo
+	dynasty = dynasty_pasi
+	religion = faith_angmar_azira
+	culture = balsharim
+	father = linepasi9
+	mother = linepasi10
+	sexuality = heterosexual
+	trait = humble
+	trait = just
+	trait = chaste
+	diplomacy = 7
+	martial = 8
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 6
+	trait = education_martial_4
+	10308.5.21 = {
+		birth = yes
+	}
+	10337.5.23 = {
+		add_spouse = linepasi12
+	}
+	10369.9.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi12 = {
+	name = Tyyne
+	female = yes
+	religion = faith_angmar_azira
+	culture = hillmen
+	sexuality = heterosexual
+	trait = deceitful
+	trait = arbitrary
+	trait = craven
+	diplomacy = 7
+	martial = 8
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 7
+	trait = education_martial_2
+	10320.1.20 = {
+		birth = yes
+	}
+	10382.1.1 = {
+		employer = linedeirach19
+	}
+	10411.5.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi13 = {
+	name = Terhi
+	female = yes
+	religion = faith_angmar_azira
+	culture = balsharim
+	dynasty = dynasty_pasi
+	father = linepasi9
+	mother = linepasi10
+	sexuality = heterosexual
+	trait = impatient
+	trait = shy
+	trait = content
+	diplomacy = 5
+	martial = 3
+	stewardship = 10
+	intrigue = 5
+	learning = 7
+	prowess = 5
+	trait = education_stewardship_4
+	10318.8.21 = {
+		birth = yes
+	}
+	10340.2.1 = {
+		death = {
+			death_reason = death_execution
+			killer = nazgul1
+		}
+	}
+}
+linepasi14 = {
+	name = Suvimarja
+	female = yes
+	religion = faith_angmar_azira
+	culture = balsharim
+	dynasty = dynasty_pasi
+	father = linepasi9
+	mother = linepasi10
+	sexuality = heterosexual
+	trait = fickle
+	trait = calm
+	trait = shy
+	diplomacy = 6
+	martial = 6
+	stewardship = 2
+	intrigue = 5
+	learning = 4
+	prowess = 5
+	trait = education_diplomacy_3
+	10321.4.25 = {
+		birth = yes
+	}
+	10382.1.1 = {
+		employer = linedeirach19
+	}
+	10385.9.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linepasi15 = {
+	name = Onni
+	religion = faith_angmar_azira
+	culture = balsharim
+	dynasty = dynasty_pasi
+	father = linepasi11
+	mother = linepasi12
+	sexuality = heterosexual
+	trait = content
+	trait = calm
+	trait = brave
+	diplomacy = 5
+	martial = 8
+	stewardship = 3
+	intrigue = 2
+	learning = 3
+	prowess = 8
+	trait = education_diplomacy_3
+	10355.9.29 = {
+		birth = yes
+	}
+	10382.1.1 = {
+		employer = linedeirach19
+	}
+	10444.4.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho1 = {
+	name = Kalevi
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = fickle
+	trait = gluttonous
+	diplomacy = 19
+	martial = 20
+	stewardship = 24
+	intrigue = 17
+	learning = 15
+	prowess = 24
+	trait = education_stewardship_4
+	10159.12.2 = {
+		birth = yes
+	}
+	10188.12.14 = {
+		add_spouse = lineterho2
+	}
+	10222.5.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho2 = {
+	name = Aino
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = bisexual
+	trait = zealous
+	trait = craven
+	trait = callous
+	diplomacy = 5
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 6
+	prowess = 6
+	trait = education_stewardship_2
+	10171.8.24 = {
+		birth = yes
+	}
+	10255.7.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho3 = {
+	name = Vihavaino
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineterho1
+	mother = lineterho2
+	sexuality = heterosexual
+	trait = lazy
+	trait = paranoid
+	trait = humble
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 10
+	learning = 5
+	prowess = 6
+	trait = education_intrigue_2
+	10206.1.25 = {
+		birth = yes
+	}
+	10207.1.24 = {
+		give_nickname = nick_the_giant
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10231.8.8 = {
+		add_spouse = lineterho4
+	}
+	10292.6.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho4 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = wrathful
+	trait = gluttonous
+	diplomacy = 5
+	martial = 3
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 9
+	trait = education_diplomacy_4
+	10214.12.23 = {
+		birth = yes
+	}
+	10287.2.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho5 = {
+	name = Kultavaino
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineterho3
+	mother = lineterho4
+	sexuality = heterosexual
+	trait = lustful
+	trait = just
+	trait = generous
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	trait = education_diplomacy_1
+	10253.2.24 = {
+		birth = yes
+	}
+	10272.4.19 = {
+		add_spouse = lineterho6
+	}
+	10334.4.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho6 = {
+	name = Terhi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = vengeful
+	trait = fickle
+	diplomacy = 9
+	martial = 7
+	stewardship = 7
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_3
+	10282.2.9 = {
+		birth = yes
+	}
+	10348.11.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho7 = {
+	name = Toivo
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineterho5
+	mother = lineterho6
+	sexuality = heterosexual
+	trait = deceitful
+	trait = compassionate
+	trait = greedy
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_1
+	10302.4.23 = {
+		birth = yes
+	}
+	10328.10.14 = {
+		add_spouse = lineterho8
+	}
+	10380.4.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho7b = {
+	name = Lyylikki
+	female = yes
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineterho5
+	mother = lineterho6
+	sexuality = heterosexual
+	trait = stubborn
+	trait = sadistic
+	trait = trusting
+	diplomacy = 7
+	martial = 9
+	stewardship = 8
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_martial_3
+	10308.2.28 = {
+		birth = yes
+	}
+	10383.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho8 = {
+	name = Aino
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = vengeful
+	trait = shy
+	trait = lustful
+	diplomacy = 6
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_stewardship_3
+	10311.7.9 = {
+		birth = yes
+	}
+	10400.3.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho9 = {
+	name = Valtalempi
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineterho7
+	mother = lineterho8
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = gregarious
+	trait = humble
+	diplomacy = 2
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_learning_1
+	10335.4.18 = {
+		birth = yes
+	}
+	10356.3.10 = {
+		add_spouse = lineterho10
+	}
+	10425.8.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho10 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = trusting
+	trait = calm
+	trait = content
+	diplomacy = 7
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	trait = education_diplomacy_3
+	10339.9.26 = {
+		birth = yes
+	}
+	10405.10.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho11 = {
+	name = Kukka
+	female = yes
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineterho9
+	mother = lineterho10
+	sexuality = heterosexual
+	trait = gregarious
+	trait = ambitious
+	trait = stubborn
+	diplomacy = 3
+	martial = 6
+	stewardship = 4
+	intrigue = 9
+	learning = 3
+	prowess = 6
+	trait = education_intrigue_2
+	10357.11.25 = {
+		birth = yes
+	}
+	10443.6.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho12 = {
+	name = Mielivalta
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineterho9
+	mother = lineterho10
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = diligent
+	trait = wrathful
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_2
+	10367.4.18 = {
+		birth = yes
+	}
+	10394.7.5 = {
+		add_spouse = lineterho13
+	}
+	10427.5.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho12b = {
+	name = Miela
+	female = yes
+	dynasty = dynasty_terho
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = lineterho9
+	mother = lineterho10
+	sexuality = heterosexual
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	disallow_random_traits = yes
+	trait = bossy
+	10369.10.2 = {
+		birth = yes
+	}
+	10385.10.2 = {
+		trait = education_martial_2
+		trait = arbitrary
+		trait = diligent
+	}
+	10432.9.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineterho13 = {
+	name = Taimi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = curious
+	diplomacy = 9
+	martial = 5
+	stewardship = 6
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_diplomacy_4
+	10377.2.13 = {
+		birth = yes
+	}
+	10393.2.13 = {
+		trait = zealous
+		trait = humble
+		trait = temperate
+	}
+	10470.6.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio1 = {
+	name = Kalervo
+	dynasty = dynasty_mainio
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = forgiving
+	trait = lustful
+	trait = gregarious
+	diplomacy = 11
+	martial = 4
+	stewardship = 2
+	intrigue = 5
+	learning = 6
+	prowess = 9
+	trait = education_diplomacy_3
+	10162.4.28 = {
+		birth = yes
+	}
+	10182.3.3 = {
+		add_spouse = linemainio2
+	}
+	10195.10.11 = {
+		death = {
+			death_reason = death_great_pox
+		}
+	}
+}
+linemainio2 = {
+	name = Tuija
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = impatient
+	trait = sadistic
+	diplomacy = 5
+	martial = 6
+	stewardship = 6
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_3
+	10165.2.26 = {
+		birth = yes
+	}
+	10236.1.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio3 = {
+	name = Sampo
+	dynasty = dynasty_mainio
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linemainio1
+	mother = linemainio2
+	sexuality = heterosexual
+	trait = shy
+	trait = ambitious
+	trait = arrogant
+	diplomacy = 7
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 4
+	trait = education_martial_3
+	10185.5.7 = {
+		birth = yes
+	}
+	10210.6.28 = {
+		add_spouse = linemainio4
+	}
+	10275.4.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio4 = {
+	name = Maija
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = zealous
+	trait = gregarious
+	trait = content
+	diplomacy = 7
+	martial = 7
+	stewardship = 7
+	intrigue = 8
+	learning = 4
+	prowess = 8
+	trait = education_intrigue_2
+	10193.8.17 = {
+		birth = yes
+	}
+	10267.7.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio5 = {
+	name = Armas
+	dynasty = dynasty_mainio
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linemainio3
+	mother = linemainio4
+	sexuality = heterosexual
+	trait = vengeful
+	trait = gregarious
+	trait = chaste
+	diplomacy = 4
+	martial = 3
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 4
+	trait = education_stewardship_3
+	10212.3.22 = {
+		birth = yes
+	}
+	10234.2.18 = {
+		add_spouse = linemainio6
+	}
+	10244.3.24 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linemainio6 = {
+	name = Lempi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = cynical
+	trait = temperate
+	trait = wrathful
+	diplomacy = 7
+	martial = 7
+	stewardship = 2
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_4
+	10217.3.13 = {
+		birth = yes
+	}
+	10306.12.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio7 = {
+	name = HyvA_neuvo
+	dynasty = dynasty_mainio
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linemainio5
+	mother = linemainio6
+	sexuality = heterosexual
+	trait = impatient
+	trait = lazy
+	trait = forgiving
+	diplomacy = 9
+	martial = 4
+	stewardship = 7
+	intrigue = 5
+	learning = 4
+	prowess = 4
+	trait = education_diplomacy_1
+	10237.5.10 = {
+		birth = yes
+	}
+	10270.4.24 = {
+		add_spouse = linemainio8
+	}
+	10324.12.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio8 = {
+	name = Terhi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = shy
+	trait = sadistic
+	trait = ambitious
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 6
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_4
+	10253.4.25 = {
+		birth = yes
+	}
+	10347.2.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio9 = {
+	name = Mielitoivo
+	dynasty = dynasty_mainio
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dna = mielitoivo_dna
+	father = linemainio7
+	mother = linemainio8
+	sexuality = heterosexual
+	trait = greedy
+	trait = patient
+	trait = calm
+	diplomacy = 7
+	martial = 6
+	stewardship = 4
+	intrigue = 5
+	learning = 5
+	prowess = 8
+	trait = education_diplomacy_1
+	10290.9.13 = {
+		birth = yes
+	}
+	10325.12.23 = {
+		add_spouse = lineterho7b
+	}
+	10366.5.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio11 = {
+	name = Sotijalo
+	dynasty = dynasty_mainio
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dna = sotijalo_dna
+	father = linemainio9
+	mother = lineterho7b
+	sexuality = heterosexual
+	trait = paranoid
+	trait = deceitful
+	trait = generous
+	diplomacy = 7
+	martial = 5
+	stewardship = 6
+	intrigue = 7
+	learning = 8
+	prowess = 8
+	trait = education_diplomacy_3
+	trait = twin
+	10335.12.17 = {
+		birth = yes
+	}
+	10354.7.19 = {
+		add_spouse = linemainio12
+	}
+	10409.8.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio12 = {
+	name = Aino
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = greedy
+	trait = diligent
+	trait = zealous
+	diplomacy = 7
+	martial = 5
+	stewardship = 5
+	intrigue = 8
+	learning = 6
+	prowess = 9
+	trait = education_intrigue_3
+	10337.4.6 = {
+		birth = yes
+	}
+	10401.8.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio13a = {
+	name = HyvA_tty
+	female = yes
+	dynasty = dynasty_mainio
+	religion = faith_angmar_azira
+	culture = angmarrim
+	dna = hyvatty_dna
+	father = linemainio9
+	mother = lineterho7b
+	sexuality = heterosexual
+	trait = patient
+	trait = cynical
+	trait = craven
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 11
+	learning = 5
+	prowess = 5
+	trait = education_intrigue_3
+	trait = twin
+	10335.12.17 = {
+		birth = yes
+	}
+	10378.9.15 = {
+		trait = widowed
+	}
+	10378.10.29 = {
+		employer = linemainio11
+	}
+	10433.12.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linemainio13 = {
+	name = Tyyni
+	female = yes
+	dynasty = dynasty_mainio
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linemainio9
+	mother = lineterho7b
+	sexuality = heterosexual
+	trait = lazy
+	trait = content
+	trait = forgiving
+	diplomacy = 1
+	martial = 7
+	stewardship = 8
+	intrigue = 5
+	learning = 7
+	prowess = 6
+	trait = education_stewardship_4
+	10340.4.11 = {
+		birth = yes
+	}
+	10419.9.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu1 = {
+	name = Oiva
+	dynasty = dynasty_santtu
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = fickle
+	trait = gluttonous
+	diplomacy = 24
+	martial = 17
+	stewardship = 19
+	intrigue = 18
+	learning = 26
+	prowess = 19
+	trait = education_learning_4
+	10177.3.19 = {
+		birth = yes
+	}
+	10203.11.23 = {
+		add_spouse = linesanttu2
+	}
+	10257.5.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu2 = {
+	name = Terhi
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = bisexual
+	trait = zealous
+	trait = craven
+	trait = callous
+	diplomacy = 5
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 6
+	prowess = 6
+	trait = education_stewardship_2
+	10186.8.15 = {
+		birth = yes
+	}
+	10252.4.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu3 = {
+	name = Valto
+	dynasty = dynasty_santtu
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linesanttu1
+	mother = linesanttu2
+	sexuality = heterosexual
+	trait = lazy
+	trait = paranoid
+	trait = humble
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 10
+	learning = 5
+	prowess = 6
+	trait = education_intrigue_2
+	10233.7.18 = {
+		birth = yes
+	}
+	10234.9.25 = {
+		give_nickname = nick_the_giant
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10253.1.21 = {
+		add_spouse = linesanttu4
+	}
+	10328.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu4 = {
+	name = Airikka
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = wrathful
+	trait = gluttonous
+	diplomacy = 5
+	martial = 3
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 9
+	trait = education_diplomacy_4
+	10236.7.17 = {
+		birth = yes
+	}
+	10298.11.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu5 = {
+	name = Aikio
+	dynasty = dynasty_santtu
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linesanttu3
+	mother = linesanttu4
+	sexuality = heterosexual
+	trait = lustful
+	trait = just
+	trait = generous
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	trait = education_diplomacy_1
+	10285.10.18 = {
+		birth = yes
+	}
+	10307.6.11 = {
+		add_spouse = linesanttu6
+	}
+	10356.1.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu6 = {
+	name = Tuulikki
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = vengeful
+	trait = fickle
+	diplomacy = 9
+	martial = 7
+	stewardship = 7
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_3
+	10290.5.10 = {
+		birth = yes
+	}
+	10351.7.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu7 = {
+	name = Lauri
+	dynasty = dynasty_santtu
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linesanttu5
+	mother = linesanttu6
+	sexuality = heterosexual
+	trait = deceitful
+	trait = compassionate
+	trait = greedy
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_1
+	10309.12.4 = {
+		birth = yes
+	}
+	10344.12.13 = {
+		add_spouse = linesanttu8
+	}
+	10375.12.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu8 = {
+	name = Suoma
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = vengeful
+	trait = shy
+	trait = lustful
+	diplomacy = 6
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_stewardship_3
+	10327.8.4 = {
+		birth = yes
+	}
+	10391.10.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu9 = {
+	name = Mielitoivo
+	dynasty = dynasty_santtu
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linesanttu7
+	mother = linesanttu8
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = gregarious
+	trait = humble
+	diplomacy = 2
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_learning_1
+	10351.3.10 = {
+		birth = yes
+	}
+	10372.1.23 = {
+		add_spouse = linesanttu10
+	}
+	10431.4.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu10 = {
+	name = Pihla
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = trusting
+	trait = calm
+	trait = content
+	diplomacy = 7
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	trait = education_diplomacy_3
+	10355.11.3 = {
+		birth = yes
+	}
+	10434.11.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu11 = {
+	name = Untamo
+	dynasty = dynasty_santtu
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linesanttu9
+	mother = linesanttu10
+	sexuality = heterosexual
+	disallow_random_traits = yes
+	diplomacy = 6
+	martial = 4
+	stewardship = 9
+	intrigue = 3
+	learning = 6
+	prowess = 5
+	trait = education_stewardship_4
+	trait = bossy
+	10373.6.19 = {
+		birth = yes
+	}
+	10398.7.14 = {
+		add_spouse = linesanttu12
+	}
+	10400.1.1 = {
+		trait = gluttonous
+		trait = ambitious
+		trait = stubborn
+	}
+	10454.11.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu12 = {
+	name = Lauha
+	female = yes
+	religion = faith_angmar_azira
+	culture = angmarrim
+	sexuality = heterosexual
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_2
+	10381.12.21 = {
+		birth = yes
+	}
+	10397.12.21 = {
+		trait = diligent
+		trait = wrathful
+		trait = craven
+	}
+	10447.11.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesanttu13 = {
+	name = Tuuli
+	female = yes
+	dynasty = dynasty_santtu
+	religion = faith_angmar_azira
+	culture = angmarrim
+	father = linesanttu7
+	mother = linesanttu8
+	sexuality = heterosexual
+	trait = zealous
+	trait = humble
+	trait = temperate
+	diplomacy = 9
+	martial = 5
+	stewardship = 6
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_diplomacy_4
+	10353.2.16 = {
+		birth = yes
+	}
+	10416.9.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska1 = {
+	name = Kotarikko
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = forgiving
+	trait = lustful
+	trait = gregarious
+	diplomacy = 11
+	martial = 4
+	stewardship = 2
+	intrigue = 5
+	learning = 6
+	prowess = 9
+	trait = education_diplomacy_3
+	10139.10.2 = {
+		birth = yes
+	}
+	10158.3.27 = {
+		add_spouse = linejaska2
+	}
+	10199.4.23 = {
+		death = {
+			death_reason = death_great_pox
+		}
+	}
+}
+linejaska2 = {
+	name = Marja
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = impatient
+	trait = sadistic
+	diplomacy = 5
+	martial = 6
+	stewardship = 6
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_3
+	10141.3.8 = {
+		birth = yes
+	}
+	10208.11.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska3 = {
+	name = Jalo
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska1
+	mother = linejaska2
+	sexuality = heterosexual
+	trait = shy
+	trait = ambitious
+	trait = arrogant
+	diplomacy = 7
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 4
+	trait = education_martial_3
+	10176.3.20 = {
+		birth = yes
+	}
+	10200.5.17 = {
+		add_spouse = linejaska4
+	}
+	10257.9.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska4 = {
+	name = PA_ivA_
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = zealous
+	trait = gregarious
+	trait = content
+	diplomacy = 7
+	martial = 7
+	stewardship = 7
+	intrigue = 8
+	learning = 4
+	prowess = 8
+	trait = education_intrigue_2
+	10183.10.11 = {
+		birth = yes
+	}
+	10253.11.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska5 = {
+	name = Mielitoivo
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska3
+	mother = linejaska4
+	sexuality = heterosexual
+	trait = vengeful
+	trait = gregarious
+	trait = chaste
+	diplomacy = 4
+	martial = 3
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 4
+	trait = education_stewardship_3
+	10226.8.27 = {
+		birth = yes
+	}
+	10247.9.4 = {
+		add_spouse = linejaska6
+	}
+	10276.8.9 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linejaska6 = {
+	name = Ilta
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = cynical
+	trait = temperate
+	trait = wrathful
+	diplomacy = 7
+	martial = 7
+	stewardship = 2
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_4
+	10230.4.10 = {
+		birth = yes
+	}
+	10319.5.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska7 = {
+	name = Kaukovalta
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska5
+	mother = linejaska6
+	sexuality = heterosexual
+	trait = impatient
+	trait = lazy
+	trait = forgiving
+	diplomacy = 9
+	martial = 4
+	stewardship = 7
+	intrigue = 5
+	learning = 4
+	prowess = 4
+	trait = education_diplomacy_1
+	10255.7.9 = {
+		birth = yes
+	}
+	10288.6.1 = {
+		add_spouse = linejaska8
+	}
+	10317.2.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska8 = {
+	name = Pilvi
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = shy
+	trait = sadistic
+	trait = ambitious
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 6
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_4
+	10271.3.5 = {
+		birth = yes
+	}
+	10343.7.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska9 = {
+	name = Arvo
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska7
+	mother = linejaska8
+	sexuality = heterosexual
+	trait = greedy
+	trait = patient
+	trait = calm
+	diplomacy = 7
+	martial = 6
+	stewardship = 4
+	intrigue = 5
+	learning = 5
+	prowess = 8
+	trait = education_diplomacy_1
+	10291.11.9 = {
+		birth = yes
+	}
+	10315.6.4 = {
+		add_spouse = linejaska10
+	}
+	10380.5.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska10 = {
+	name = Aino
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = stubborn
+	trait = sadistic
+	trait = trusting
+	diplomacy = 7
+	martial = 9
+	stewardship = 8
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_martial_3
+	10298.8.25 = {
+		birth = yes
+	}
+	10372.4.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska11 = {
+	name = Mielivalta
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska9
+	mother = linejaska10
+	sexuality = heterosexual
+	trait = lustful
+	trait = shy
+	trait = generous
+	diplomacy = 5
+	martial = 7
+	stewardship = 8
+	intrigue = 6
+	learning = 4
+	prowess = 8
+	trait = education_stewardship_2
+	10315.7.25 = {
+		birth = yes
+	}
+	10345.6.17 = {
+		add_spouse = linejaska12
+	}
+	10408.10.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska12 = {
+	name = Mesi
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = greedy
+	trait = diligent
+	trait = zealous
+	diplomacy = 7
+	martial = 5
+	stewardship = 5
+	intrigue = 8
+	learning = 6
+	prowess = 9
+	trait = education_intrigue_3
+	10328.4.15 = {
+		birth = yes
+	}
+	10390.9.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska13 = {
+	name = Aamu
+	female = yes
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska11
+	mother = linejaska12
+	sexuality = heterosexual
+	trait = lazy
+	trait = content
+	trait = forgiving
+	diplomacy = 1
+	martial = 7
+	stewardship = 8
+	intrigue = 5
+	learning = 7
+	prowess = 6
+	trait = education_stewardship_4
+	10349.5.11 = {
+		birth = yes
+	}
+	10427.4.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska14 = {
+	name = Mielivalta
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska11
+	mother = linejaska12
+	sexuality = heterosexual
+	trait = generous
+	trait = stubborn
+	trait = patient
+	diplomacy = 8
+	martial = 4
+	stewardship = 6
+	intrigue = 9
+	learning = 5
+	prowess = 9
+	trait = education_intrigue_2
+	10357.8.18 = {
+		birth = yes
+	}
+	10358.3.13 = {
+		give_nickname = nick_the_butcher
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10391.1.12 = {
+		add_spouse = linejaska15
+	}
+	10417.2.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska15 = {
+	name = Kanerva
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	disallow_random_traits = yes
+	diplomacy = 8
+	martial = 3
+	stewardship = 6
+	intrigue = 7
+	learning = 5
+	prowess = 5
+	trait = education_diplomacy_2
+	trait = charming
+	10374.11.3 = {
+		birth = yes
+	}
+	10400.1.1 = {
+		trait = cynical
+		trait = humble
+		trait = diligent
+	}
+	10451.12.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska16 = {
+	name = Aatos
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska11
+	mother = linejaska12
+	sexuality = heterosexual
+	trait = ambitious
+	trait = calm
+	trait = cynical
+	diplomacy = 7
+	martial = 9
+	stewardship = 5
+	intrigue = 9
+	learning = 8
+	prowess = 6
+	trait = education_martial_3
+	10360.12.16 = {
+		birth = yes
+	}
+	10378.4.15 = {
+		add_spouse = linejaska17
+	}
+	10436.9.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska17 = {
+	name = Lyylikki
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = content
+	trait = stubborn
+	trait = generous
+	diplomacy = 4
+	martial = 7
+	stewardship = 3
+	intrigue = 4
+	learning = 7
+	prowess = 6
+	trait = education_martial_2
+	10361.2.15 = {
+		birth = yes
+	}
+	10432.5.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska18 = {
+	name = Sotijalo
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska9
+	mother = linejaska10
+	sexuality = heterosexual
+	trait = generous
+	trait = fickle
+	trait = temperate
+	diplomacy = 8
+	martial = 4
+	stewardship = 4
+	intrigue = 2
+	learning = 4
+	prowess = 5
+	trait = education_diplomacy_2
+	10329.2.17 = {
+		birth = yes
+	}
+	10330.9.28 = {
+		give_nickname = nick_the_generous
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10356.7.14 = {
+		add_spouse = linejaska19
+	}
+	10406.3.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska19 = {
+	name = Maija
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = impatient
+	trait = lustful
+	trait = lazy
+	diplomacy = 2
+	martial = 8
+	stewardship = 8
+	intrigue = 8
+	learning = 5
+	prowess = 6
+	trait = education_martial_3
+	10339.7.28 = {
+		birth = yes
+	}
+	10429.12.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska20 = {
+	name = Lempivaino
+	dynasty = dynasty_jaska
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejaska18
+	mother = linejaska19
+	sexuality = heterosexual
+	trait = ambitious
+	trait = forgiving
+	trait = humble
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 3
+	learning = 6
+	prowess = 4
+	trait = education_diplomacy_4
+	10372.12.17 = {
+		birth = yes
+	}
+	10403.1.6 = {
+		add_spouse = linejaska21
+	}
+	10433.11.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejaska21 = {
+	name = Tuija
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = generous
+	trait = trusting
+	trait = sadistic
+	diplomacy = 5
+	martial = 4
+	stewardship = 7
+	intrigue = 2
+	learning = 5
+	prowess = 7
+	trait = education_stewardship_2
+	10386.12.13 = {
+		birth = yes
+	}
+	10470.5.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko1 = {
+	name = Untamo
+	dynasty = dynasty_kerkko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = fickle
+	trait = gluttonous
+	diplomacy = 22
+	martial = 26
+	stewardship = 26
+	intrigue = 22
+	learning = 22
+	prowess = 14
+	trait = education_martial_4
+	10200.10.15 = {
+		birth = yes
+	}
+	10230.11.22 = {
+		add_spouse = linekerkko2
+	}
+	10291.12.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko2 = {
+	name = Ilta
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = bisexual
+	trait = zealous
+	trait = craven
+	trait = callous
+	diplomacy = 5
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 6
+	prowess = 6
+	trait = education_stewardship_2
+	10213.9.2 = {
+		birth = yes
+	}
+	10296.2.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko3 = {
+	name = Aikio
+	dynasty = dynasty_kerkko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekerkko1
+	mother = linekerkko2
+	sexuality = heterosexual
+	trait = lazy
+	trait = paranoid
+	trait = humble
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 10
+	learning = 5
+	prowess = 6
+	trait = education_intrigue_2
+	trait = giant
+	10253.5.5 = {
+		birth = yes
+	}
+	10254.7.14 = {
+		give_nickname = nick_the_giant
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10271.12.18 = {
+		add_spouse = linekerkko4
+	}
+	10346.5.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko4 = {
+	name = Mesi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = humble
+	trait = wrathful
+	trait = gluttonous
+	diplomacy = 5
+	martial = 3
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 9
+	trait = education_diplomacy_4
+	10254.11.5 = {
+		birth = yes
+	}
+	10345.4.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko5 = {
+	name = Asko
+	dynasty = dynasty_kerkko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekerkko3
+	mother = linekerkko4
+	sexuality = heterosexual
+	trait = lustful
+	trait = just
+	trait = generous
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	trait = education_diplomacy_1
+	10281.10.21 = {
+		birth = yes
+	}
+	10315.8.10 = {
+		add_spouse = linekerkko6
+	}
+	10355.2.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko6 = {
+	name = PA_ivi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = vengeful
+	trait = fickle
+	diplomacy = 9
+	martial = 7
+	stewardship = 7
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_3
+	10298.4.3 = {
+		birth = yes
+	}
+	10383.2.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko7 = {
+	name = Untamo
+	dynasty = dynasty_kerkko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekerkko5
+	mother = linekerkko6
+	sexuality = heterosexual
+	trait = deceitful
+	trait = compassionate
+	trait = greedy
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_1
+	10336.4.12 = {
+		birth = yes
+	}
+	10370.3.22 = {
+		add_spouse = linekerkko8
+		employer = nazgul1
+	}
+	10403.7.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko8 = {
+	name = Tyyni
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = vengeful
+	trait = shy
+	trait = lustful
+	diplomacy = 6
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_stewardship_3
+	10353.8.24 = {
+		birth = yes
+	}
+	10438.1.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko9 = {
+	name = Onni
+	dynasty = dynasty_kerkko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekerkko7
+	mother = linekerkko8
+	sexuality = heterosexual
+	disallow_random_traits = yes
+	diplomacy = 2
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_learning_1
+	trait = curious
+	10373.5.10 = {
+		birth = yes
+	}
+	10400.1.1 = {
+		trait = gluttonous
+		trait = gregarious
+		trait = humble
+	}
+	10406.9.4 = {
+		add_spouse = linekerkko10
+	}
+	10459.4.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko10 = {
+	name = Mielikki
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = trusting
+	trait = calm
+	trait = content
+	diplomacy = 7
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	trait = education_diplomacy_3
+	10389.1.21 = {
+		birth = yes
+	}
+	10464.7.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko11 = {
+	name = Valto
+	dynasty = dynasty_kerkko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekerkko9
+	mother = linekerkko10
+	sexuality = heterosexual
+	trait = gregarious
+	trait = ambitious
+	trait = stubborn
+	diplomacy = 6
+	martial = 4
+	stewardship = 9
+	intrigue = 3
+	learning = 6
+	prowess = 5
+	trait = education_stewardship_4
+	10426.2.3 = {
+		birth = yes
+	}
+	10455.3.18 = {
+		add_spouse = linekerkko12
+	}
+	10486.9.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko12 = {
+	name = Airikka
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = diligent
+	trait = wrathful
+	trait = craven
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_2
+	10438.6.4 = {
+		birth = yes
+	}
+	10504.6.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko13 = {
+	name = Suvi
+	female = yes
+	dynasty = dynasty_kerkko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekerkko11
+	mother = linekerkko12
+	sexuality = heterosexual
+	trait = zealous
+	trait = humble
+	trait = temperate
+	diplomacy = 9
+	martial = 5
+	stewardship = 6
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_diplomacy_4
+	10456.11.20 = {
+		birth = yes
+	}
+	10550.8.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko14 = {
+	name = Asko
+	dynasty = dynasty_kerkko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekerkko11
+	mother = linekerkko12
+	sexuality = heterosexual
+	trait = forgiving
+	trait = lustful
+	trait = gregarious
+	diplomacy = 11
+	martial = 4
+	stewardship = 2
+	intrigue = 5
+	learning = 6
+	prowess = 9
+	trait = education_diplomacy_3
+	10466.5.23 = {
+		birth = yes
+	}
+	10485.9.14 = {
+		add_spouse = linekerkko15
+	}
+	10544.9.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekerkko15 = {
+	name = Tuulikki
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = impatient
+	trait = sadistic
+	diplomacy = 5
+	martial = 6
+	stewardship = 6
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_3
+	10468.12.23 = {
+		birth = yes
+	}
+	10553.7.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo1 = {
+	name = Jalo
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = generous
+	trait = shy
+	trait = ambitious
+	diplomacy = 6
+	martial = 7
+	stewardship = 8
+	intrigue = 5
+	learning = 5
+	prowess = 5
+	trait = education_stewardship_2
+	10212.10.24 = {
+		birth = yes
+	}
+	10241.2.23 = {
+		add_spouse = linekimmo2
+	}
+	10285.9.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo2 = {
+	name = Kanerva
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = forgiving
+	trait = zealous
+	trait = gregarious
+	diplomacy = 4
+	martial = 7
+	stewardship = 7
+	intrigue = 7
+	learning = 8
+	prowess = 4
+	trait = education_learning_4
+	10224.7.8 = {
+		birth = yes
+	}
+	10289.10.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo3 = {
+	name = Sampo
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo1
+	mother = linekimmo2
+	sexuality = heterosexual
+	trait = calm
+	trait = gluttonous
+	trait = vengeful
+	diplomacy = 4
+	martial = 4
+	stewardship = 4
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_learning_3
+	10253.5.25 = {
+		birth = yes
+	}
+	10288.8.20 = {
+		add_spouse = linekimmo4
+	}
+	10324.12.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo4 = {
+	name = Vilja
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = temperate
+	trait = vengeful
+	trait = cynical
+	diplomacy = 7
+	martial = 3
+	stewardship = 7
+	intrigue = 7
+	learning = 2
+	prowess = 6
+	trait = education_diplomacy_3
+	10271.12.11 = {
+		birth = yes
+	}
+	10349.12.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo5 = {
+	name = Terho
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo3
+	mother = linekimmo4
+	sexuality = heterosexual
+	trait = patient
+	trait = generous
+	trait = lazy
+	diplomacy = 6
+	martial = 9
+	stewardship = 4
+	intrigue = 7
+	learning = 5
+	prowess = 4
+	trait = education_martial_2
+	10300.10.28 = {
+		birth = yes
+	}
+	10328.12.21 = {
+		add_spouse = linekimmo6
+	}
+	10365.8.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo5b = {
+	name = Toivikki
+	female = yes
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo3
+	mother = linekimmo4
+	sexuality = heterosexual
+	trait = lustful
+	trait = impatient
+	trait = trusting
+	diplomacy = 5
+	martial = 8
+	stewardship = 7
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_3
+	10302.2.15 = {
+		birth = yes
+	}
+	10346.2.10 = {
+		death = {
+			death_reason = death_childbirth
+		}
+	}
+}
+linekimmo6 = {
+	name = Lauha
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = bisexual
+	trait = honest
+	trait = shy
+	trait = sadistic
+	diplomacy = 4
+	martial = 5
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 4
+	trait = education_learning_3
+	10311.8.3 = {
+		birth = yes
+	}
+	10370.1.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo7 = {
+	name = Aikamieli
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo5
+	mother = linekimmo6
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = honest
+	trait = patient
+	diplomacy = 4
+	martial = 6
+	stewardship = 6
+	intrigue = 4
+	learning = 8
+	prowess = 5
+	trait = education_diplomacy_3
+	10335.7.16 = {
+		birth = yes
+	}
+	10364.1.19 = {
+		add_spouse = linekimmo8
+	}
+	10386.1.25 = {
+		death = {
+			death_reason = death_execution
+		}
+	}
+}
+linekimmo8 = {
+	name = Mesi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = trusting
+	trait = stubborn
+	trait = sadistic
+	diplomacy = 8
+	martial = 7
+	stewardship = 9
+	intrigue = 8
+	learning = 6
+	prowess = 4
+	trait = education_stewardship_4
+	10347.4.24 = {
+		birth = yes
+	}
+	10419.4.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo9 = {
+	name = Otso
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo7
+	mother = linekimmo8
+	sexuality = heterosexual
+	diplomacy = 6
+	martial = 6
+	stewardship = 4
+	intrigue = 7
+	learning = 5
+	prowess = 6
+	10364.11.28 = {
+		birth = yes
+	}
+	10380.11.28 = {
+		trait = education_martial_2
+		trait = brave
+		trait = lustful
+		trait = shy
+		effect = {
+			create_betrothal = character:lineterho12b
+		}
+	}
+	10386.1.1 = {
+		add_spouse = lineterho12b
+	}
+	10404.12.19 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linekimmo10 = {
+	name = Aamu
+	female = yes
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo7
+	mother = linekimmo8
+	sexuality = heterosexual
+	trait = ambitious
+	trait = greedy
+	trait = diligent
+	diplomacy = 8
+	martial = 7
+	stewardship = 5
+	intrigue = 5
+	learning = 8
+	prowess = 6
+	trait = education_diplomacy_4
+	10396.5.28 = {
+		birth = yes
+	}
+	10489.6.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo11 = {
+	name = Kultavaino
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo9
+	mother = linekimmo10
+	sexuality = heterosexual
+	trait = lazy
+	trait = content
+	trait = forgiving
+	diplomacy = 18
+	martial = 22
+	stewardship = 24
+	intrigue = 20
+	learning = 24
+	prowess = 20
+	trait = education_stewardship_4
+	10440.9.4 = {
+		birth = yes
+	}
+	10472.5.1 = {
+		add_spouse = linekimmo12
+	}
+	10503.9.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo12 = {
+	name = Terhi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = generous
+	trait = stubborn
+	trait = patient
+	diplomacy = 5
+	martial = 8
+	stewardship = 4
+	intrigue = 6
+	learning = 9
+	prowess = 5
+	trait = education_learning_4
+	10455.11.9 = {
+		birth = yes
+	}
+	10545.10.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo13 = {
+	name = Suvimarja
+	female = yes
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo11
+	mother = linekimmo12
+	sexuality = heterosexual
+	trait = humble
+	trait = cynical
+	trait = diligent
+	diplomacy = 8
+	martial = 3
+	stewardship = 6
+	intrigue = 7
+	learning = 5
+	prowess = 5
+	trait = education_diplomacy_2
+	10479.2.28 = {
+		birth = yes
+	}
+	10568.7.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo14 = {
+	name = Armas
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo11
+	mother = linekimmo12
+	sexuality = heterosexual
+	trait = ambitious
+	trait = calm
+	trait = cynical
+	diplomacy = 7
+	martial = 9
+	stewardship = 5
+	intrigue = 9
+	learning = 8
+	prowess = 6
+	trait = education_martial_3
+	10482.5.23 = {
+		birth = yes
+	}
+	10510.9.8 = {
+		add_spouse = linekimmo15
+	}
+	10556.10.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo15 = {
+	name = Talvikki
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = content
+	trait = stubborn
+	trait = generous
+	diplomacy = 4
+	martial = 7
+	stewardship = 3
+	intrigue = 4
+	learning = 7
+	prowess = 6
+	trait = education_martial_2
+	10493.4.10 = {
+		birth = yes
+	}
+	10554.8.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo16 = {
+	name = Aarto
+	dynasty = dynasty_kimmo
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = linekimmo11
+	mother = linekimmo12
+	sexuality = heterosexual
+	trait = generous
+	trait = fickle
+	trait = temperate
+	diplomacy = 8
+	martial = 4
+	stewardship = 4
+	intrigue = 2
+	learning = 4
+	prowess = 5
+	trait = education_diplomacy_2
+	10486.10.5 = {
+		birth = yes
+	}
+	10487.5.19 = {
+		give_nickname = nick_the_generous
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10511.11.17 = {
+		add_spouse = linekimmo17
+	}
+	10576.2.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekimmo17 = {
+	name = PA_ivA_
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = impatient
+	trait = lustful
+	trait = lazy
+	diplomacy = 2
+	martial = 8
+	stewardship = 8
+	intrigue = 8
+	learning = 5
+	prowess = 6
+	trait = education_martial_3
+	10494.6.18 = {
+		birth = yes
+	}
+	10578.4.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko1 = {
+	name = Oiva
+	dynasty = dynasty_esko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = ambitious
+	trait = forgiving
+	trait = humble
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 3
+	learning = 6
+	prowess = 4
+	trait = education_diplomacy_4
+	10199.1.28 = {
+		birth = yes
+	}
+	10234.4.15 = {
+		add_spouse = lineesko2
+	}
+	10262.9.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko2 = {
+	name = Aamu
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = generous
+	trait = trusting
+	trait = sadistic
+	diplomacy = 5
+	martial = 4
+	stewardship = 7
+	intrigue = 2
+	learning = 5
+	prowess = 7
+	trait = education_stewardship_2
+	10217.5.12 = {
+		birth = yes
+	}
+	10288.9.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko3 = {
+	name = Vihavaino
+	dynasty = dynasty_esko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineesko1
+	mother = lineesko2
+	sexuality = heterosexual
+	trait = deceitful
+	trait = fickle
+	trait = trusting
+	diplomacy = 5
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 7
+	prowess = 7
+	trait = education_stewardship_3
+	10255.3.26 = {
+		birth = yes
+	}
+	10280.10.3 = {
+		add_spouse = lineesko4
+	}
+	10348.7.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko4 = {
+	name = Maija
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = ambitious
+	trait = humble
+	trait = temperate
+	diplomacy = 6
+	martial = 9
+	stewardship = 5
+	intrigue = 7
+	learning = 8
+	prowess = 5
+	trait = education_martial_2
+	10263.7.9 = {
+		birth = yes
+	}
+	10341.3.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko5 = {
+	name = Aarto
+	dynasty = dynasty_esko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineesko3
+	mother = lineesko4
+	sexuality = asexual
+	trait = temperate
+	trait = humble
+	trait = lazy
+	diplomacy = 8
+	martial = 8
+	stewardship = 3
+	intrigue = 6
+	learning = 6
+	prowess = 3
+	trait = education_diplomacy_3
+	10308.5.21 = {
+		birth = yes
+	}
+	10327.8.8 = {
+		add_spouse = lineesko6
+	}
+	10376.2.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko6 = {
+	name = Suvi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = callous
+	trait = humble
+	trait = honest
+	diplomacy = 7
+	martial = 3
+	stewardship = 4
+	intrigue = 5
+	learning = 2
+	prowess = 4
+	trait = education_diplomacy_3
+	10316.5.27 = {
+		birth = yes
+	}
+	10378.12.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko7 = {
+	name = Varjois
+	dynasty = dynasty_esko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	dna = varjois_dna
+	father = lineesko5
+	mother = lineesko6
+	sexuality = heterosexual
+	diplomacy = 11
+	martial = 3
+	stewardship = 9
+	intrigue = 10
+	learning = 7
+	prowess = 3
+	10329.1.9 = {
+		birth = yes
+	}
+	10345.1.9 = {
+		trait = education_learning_3
+		trait = sadistic
+		trait = zealous
+		trait = eccentric
+		employer = nazgul1
+	}
+	10347.9.20 = {
+		add_spouse = lineesko8
+	}
+	10354.7.22 = {
+		trait = sorcerer_1
+		trait = loyal
+		trait = shrewd
+	}
+	10373.4.13 = {
+		effect = {
+			add_secret = {
+				type = secret_murder
+				target = character:lineesko11
+			}
+		}
+	}
+	10409.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko8 = {
+	name = Pilvi
+	female = yes
+	religion = faith_angmar_evil
+	culture = angmarrim
+	sexuality = heterosexual
+	trait = impatient
+	trait = humble
+	trait = temperate
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 8
+	learning = 2
+	prowess = 8
+	trait = education_diplomacy_3
+	10327.2.19 = {
+		birth = yes
+	}
+	10347.9.20 = {
+		trait = depressed_1
+	}
+	10454.1.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineesko9 = {
+	name = Untamo
+	dynasty = dynasty_esko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineesko7
+	mother = lineesko8
+	sexuality = heterosexual
+	diplomacy = 2
+	martial = 7
+	stewardship = 3
+	intrigue = 7
+	learning = 6
+	prowess = 9
+	10348.1.3 = {
+		birth = yes
+	}
+	10364.1.3 = {
+		trait = education_martial_3
+		trait = sadistic
+		trait = deceitful
+		trait = zealous
+	}
+	10370.8.13 = {
+		trait = holy_warrior
+		add_trait_xp = {
+			trait = holy_warrior
+			value = 75
+		}
+		effect = {
+			lotr_set_signature_weapon_history_effect = {
+				WEAPON = flag:spear
+			}
+		}
+	}
+	10389.7.8 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineesko10 = {
+	name = Onni
+	dynasty = dynasty_esko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineesko7
+	mother = lineesko8
+	sexuality = bisexual
+	diplomacy = 2
+	martial = 6
+	stewardship = 2
+	intrigue = 5
+	learning = 3
+	prowess = 9
+	10351.5.21 = {
+		birth = yes
+	}
+	10367.5.21 = {
+		trait = education_martial_2
+		trait = zealous
+		trait = callous
+		trait = arbitrary
+	}
+	10370.8.13 = {
+		trait = holy_warrior
+		add_trait_xp = {
+			trait = holy_warrior
+			value = 55
+		}
+		effect = {
+			lotr_set_signature_weapon_history_effect = {
+				WEAPON = flag:spear
+			}
+		}
+	}
+	10389.7.8 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineesko11 = {
+	name = Armas
+	dynasty = dynasty_esko
+	religion = faith_angmar_evil
+	culture = angmarrim
+	father = lineesko7
+	mother = lineesko8
+	sexuality = heterosexual
+	trait = paranoid
+	trait = zealous
+	trait = shy
+	diplomacy = 5
+	martial = 2
+	stewardship = 6
+	intrigue = 6
+	learning = 7
+	prowess = 2
+	trait = education_learning_3
+	10354.9.15 = {
+		birth = yes
+	}
+	10373.4.13 = {
+		death = {
+			death_reason = death_mysterious
+			killer = lineesko7
+		}
+	}
+}
+linearre1 = {
+	name = Voitto
+	dynasty = dynasty_arre
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = just
+	trait = impatient
+	trait = gluttonous
+	diplomacy = 3
+	martial = 6
+	stewardship = 6
+	intrigue = 3
+	learning = 6
+	prowess = 4
+	trait = education_martial_2
+	10155.10.5 = {
+		birth = yes
+	}
+	10190.2.28 = {
+		add_spouse = linearre2
+	}
+	10236.10.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre2 = {
+	name = Tuulikki
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = lazy
+	trait = generous
+	trait = gregarious
+	diplomacy = 3
+	martial = 6
+	stewardship = 6
+	intrigue = 9
+	learning = 5
+	prowess = 4
+	trait = education_intrigue_3
+	10173.4.12 = {
+		birth = yes
+	}
+	10251.2.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre3 = {
+	name = Otso
+	dynasty = dynasty_arre
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linearre1
+	mother = linearre2
+	sexuality = heterosexual
+	trait = lazy
+	trait = calm
+	trait = just
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	prowess = 3
+	trait = education_martial_2
+	10190.5.13 = {
+		birth = yes
+	}
+	10217.7.20 = {
+		add_spouse = linearre4
+	}
+	10257.3.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre4 = {
+	name = Tuovi
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = lazy
+	trait = chaste
+	trait = craven
+	diplomacy = 7
+	martial = 8
+	stewardship = 6
+	intrigue = 8
+	learning = 10
+	prowess = 6
+	trait = education_learning_1
+	10200.2.6 = {
+		birth = yes
+	}
+	10283.9.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre5 = {
+	name = Arijoutsi
+	dynasty = dynasty_arre
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linearre3
+	mother = linearre4
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = generous
+	trait = vengeful
+	diplomacy = 8
+	martial = 4
+	stewardship = 6
+	intrigue = 7
+	learning = 6
+	prowess = 7
+	trait = education_diplomacy_2
+	10237.5.12 = {
+		birth = yes
+	}
+	10270.12.10 = {
+		add_spouse = linearre6
+	}
+	10318.2.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre6 = {
+	name = Suvi
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = fickle
+	trait = ambitious
+	trait = callous
+	diplomacy = 4
+	martial = 6
+	stewardship = 5
+	intrigue = 5
+	learning = 10
+	prowess = 6
+	trait = education_learning_3
+	10253.7.18 = {
+		birth = yes
+	}
+	10281.11.25 = {
+		death = {
+			death_reason = death_leper
+		}
+	}
+}
+linearre7 = {
+	name = Kalevi
+	dynasty = dynasty_arre
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linearre5
+	mother = linearre6
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = impatient
+	trait = diligent
+	diplomacy = 6
+	martial = 7
+	stewardship = 5
+	intrigue = 5
+	learning = 7
+	prowess = 6
+	trait = education_martial_3
+	10276.2.2 = {
+		birth = yes
+	}
+	10304.1.15 = {
+		add_spouse = linearre8
+	}
+	10352.7.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre8 = {
+	name = Talvikki
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = lustful
+	trait = wrathful
+	trait = craven
+	diplomacy = 6
+	martial = 9
+	stewardship = 5
+	intrigue = 5
+	learning = 8
+	prowess = 6
+	trait = education_martial_2
+	10287.2.15 = {
+		birth = yes
+	}
+	10379.6.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre9 = {
+	name = Valta
+	dynasty = dynasty_arre
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linearre7
+	mother = linearre8
+	sexuality = bisexual
+	trait = paranoid
+	trait = sadistic
+	trait = diligent
+	diplomacy = 7
+	martial = 10
+	stewardship = 6
+	intrigue = 3
+	learning = 8
+	prowess = 4
+	trait = education_martial_2
+	10325.2.4 = {
+		birth = yes
+	}
+	10359.10.3 = {
+		add_spouse = linearre10
+	}
+	10381.1.11 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linearre10 = {
+	name = Pihla
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = compassionate
+	trait = deceitful
+	trait = temperate
+	diplomacy = 6
+	martial = 7
+	stewardship = 6
+	intrigue = 6
+	learning = 3
+	prowess = 2
+	trait = education_martial_2
+	10342.5.22 = {
+		birth = yes
+	}
+	10419.2.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre11 = {
+	name = Kalervo
+	dynasty = dynasty_arre
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linearre9
+	mother = linearre10
+	sexuality = heterosexual
+	disallow_random_traits = yes
+	diplomacy = 5
+	martial = 3
+	stewardship = 8
+	intrigue = 7
+	learning = 5
+	prowess = 8
+	trait = education_stewardship_4
+	trait = bossy
+	10374.12.28 = {
+		birth = yes
+	}
+	10375.10.20 = {
+		give_nickname = nick_the_chivalrous
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10399.12.5 = {
+		add_spouse = linearre12
+	}
+	10400.1.1 = {
+		trait = content
+		trait = greedy
+		trait = lustful
+	}
+	10464.1.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre12 = {
+	name = Pilvi
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = cynical
+	trait = compassionate
+	trait = shy
+	diplomacy = 8
+	martial = 6
+	stewardship = 6
+	intrigue = 8
+	learning = 7
+	prowess = 8
+	trait = education_diplomacy_2
+	10382.8.20 = {
+		birth = yes
+	}
+	10458.2.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre13 = {
+	name = Ilmalempi
+	dynasty = dynasty_arre
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linearre11
+	mother = linearre12
+	sexuality = heterosexual
+	trait = paranoid
+	trait = gluttonous
+	trait = gregarious
+	diplomacy = 6
+	martial = 4
+	stewardship = 5
+	intrigue = 6
+	learning = 8
+	prowess = 8
+	trait = education_learning_2
+	10421.5.18 = {
+		birth = yes
+	}
+	10444.7.21 = {
+		add_spouse = linearre14
+	}
+	10497.5.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linearre14 = {
+	name = PA_ivA_
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = asexual
+	trait = greedy
+	trait = gluttonous
+	trait = fickle
+	diplomacy = 3
+	martial = 8
+	stewardship = 6
+	intrigue = 8
+	learning = 8
+	prowess = 7
+	trait = education_martial_4
+	10427.8.22 = {
+		birth = yes
+	}
+	10503.9.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri1 = {
+	name = Onni
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = lazy
+	trait = craven
+	trait = cynical
+	diplomacy = 5
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 4
+	prowess = 4
+	trait = education_martial_3
+	10169.5.4 = {
+		birth = yes
+	}
+	10191.4.28 = {
+		add_spouse = linejyri2
+	}
+	10216.8.24 = {
+		death = {
+			death_reason = death_leper
+		}
+	}
+}
+linejyri2 = {
+	name = Ilta
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = ambitious
+	trait = just
+	trait = gregarious
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 10
+	learning = 5
+	prowess = 8
+	trait = education_intrigue_4
+	10174.9.6 = {
+		birth = yes
+	}
+	10259.8.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri3 = {
+	name = Aimo
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejyri1
+	mother = linejyri2
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = humble
+	trait = calm
+	diplomacy = 3
+	martial = 4
+	stewardship = 5
+	intrigue = 6
+	learning = 6
+	prowess = 8
+	trait = education_intrigue_1
+	10200.1.3 = {
+		birth = yes
+	}
+	10232.10.25 = {
+		add_spouse = linejyri4
+	}
+	10263.7.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri4 = {
+	name = PA_ivA_
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = craven
+	trait = chaste
+	diplomacy = 7
+	martial = 5
+	stewardship = 8
+	intrigue = 4
+	learning = 5
+	prowess = 6
+	trait = education_stewardship_3
+	10215.8.11 = {
+		birth = yes
+	}
+	10288.10.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri5 = {
+	name = Arvo
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejyri3
+	mother = linejyri4
+	sexuality = heterosexual
+	trait = forgiving
+	trait = craven
+	trait = cynical
+	diplomacy = 6
+	martial = 9
+	stewardship = 5
+	intrigue = 6
+	learning = 3
+	prowess = 8
+	trait = education_martial_3
+	10244.4.6 = {
+		birth = yes
+	}
+	10279.12.6 = {
+		add_spouse = linejyri6
+	}
+	10289.5.14 = {
+		death = {
+			death_reason = death_treatment
+		}
+	}
+}
+linejyri6 = {
+	name = PA_ivi
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = impatient
+	trait = ambitious
+	trait = stubborn
+	diplomacy = 6
+	martial = 7
+	stewardship = 4
+	intrigue = 6
+	learning = 8
+	prowess = 6
+	trait = education_learning_3
+	10262.12.2 = {
+		birth = yes
+	}
+	10322.4.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri7 = {
+	name = Vihavaino
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejyri5
+	mother = linejyri6
+	sexuality = heterosexual
+	trait = patient
+	trait = forgiving
+	trait = just
+	diplomacy = 9
+	martial = 5
+	stewardship = 8
+	intrigue = 4
+	learning = 6
+	prowess = 2
+	trait = education_diplomacy_3
+	10289.10.18 = {
+		birth = yes
+	}
+	10320.8.17 = {
+		add_spouse = linejyri8
+	}
+	10349.1.13 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+linejyri8 = {
+	name = Rauha
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = shy
+	trait = brave
+	trait = arbitrary
+	diplomacy = 10
+	martial = 3
+	stewardship = 8
+	intrigue = 3
+	learning = 10
+	prowess = 11
+	trait = education_diplomacy_3
+	10303.9.17 = {
+		birth = yes
+	}
+	10396.7.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri9 = {
+	name = Kalpa
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejyri7
+	mother = linejyri8
+	sexuality = heterosexual
+	trait = callous
+	trait = patient
+	trait = zealous
+	diplomacy = 4
+	martial = 5
+	stewardship = 2
+	intrigue = 5
+	learning = 9
+	prowess = 5
+	trait = education_learning_3
+	10324.5.3 = {
+		birth = yes
+	}
+	10350.4.6 = {
+		add_spouse = linejyri10
+	}
+	10405.9.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri10 = {
+	name = Mielikki
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = ambitious
+	trait = wrathful
+	trait = arrogant
+	diplomacy = 3
+	martial = 7
+	stewardship = 6
+	intrigue = 9
+	learning = 4
+	prowess = 5
+	trait = education_intrigue_3
+	10333.9.18 = {
+		birth = yes
+	}
+	10396.2.16 = {
+		death = {
+			death_reason = death_leper
+		}
+	}
+}
+linejyri11 = {
+	name = Arijoutsi
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejyri9
+	mother = linejyri10
+	sexuality = heterosexual
+	trait = brave
+	trait = callous
+	trait = impatient
+	diplomacy = 6
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 7
+	prowess = 5
+	trait = education_stewardship_2
+	10361.6.14 = {
+		birth = yes
+	}
+	10383.3.25 = {
+		add_spouse = linejyri12
+	}
+	10424.8.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri12 = {
+	name = PA_ivA_
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = trusting
+	trait = stubborn
+	diplomacy = 6
+	martial = 11
+	stewardship = 7
+	intrigue = 6
+	learning = 8
+	prowess = 5
+	trait = education_martial_2
+	10366.4.15 = {
+		birth = yes
+	}
+	10438.11.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri13 = {
+	name = IkA_valko
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejyri11
+	mother = linejyri12
+	sexuality = heterosexual
+	trait = arrogant
+	trait = forgiving
+	trait = callous
+	diplomacy = 5
+	martial = 4
+	stewardship = 7
+	intrigue = 8
+	learning = 4
+	prowess = 9
+	trait = education_intrigue_3
+	10388.2.1 = {
+		birth = yes
+	}
+	10417.7.9 = {
+		add_spouse = linejyri14
+	}
+	10454.4.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri14 = {
+	name = Lyylikki
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = honest
+	trait = trusting
+	trait = lustful
+	diplomacy = 8
+	martial = 6
+	stewardship = 6
+	intrigue = 3
+	learning = 3
+	prowess = 8
+	trait = education_diplomacy_4
+	10400.1.20 = {
+		birth = yes
+	}
+	10476.7.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri15 = {
+	name = Kanerva
+	female = yes
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejyri11
+	mother = linejyri12
+	sexuality = bisexual
+	trait = chaste
+	trait = vengeful
+	trait = shy
+	diplomacy = 9
+	martial = 4
+	stewardship = 8
+	intrigue = 7
+	learning = 5
+	prowess = 3
+	trait = education_diplomacy_4
+	10390.10.26 = {
+		birth = yes
+	}
+	10479.11.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejyri16 = {
+	name = Mesi
+	female = yes
+	dynasty = dynasty_jyri
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejyri11
+	mother = linejyri12
+	sexuality = heterosexual
+	trait = brave
+	trait = callous
+	trait = ambitious
+	diplomacy = 8
+	martial = 6
+	stewardship = 4
+	intrigue = 5
+	learning = 7
+	prowess = 8
+	trait = education_diplomacy_2
+	10393.4.7 = {
+		birth = yes
+	}
+	10479.2.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko1 = {
+	name = Kalpa
+	dynasty = dynasty_jakko
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = humble
+	trait = fickle
+	trait = gluttonous
+	diplomacy = 20
+	martial = 25
+	stewardship = 18
+	intrigue = 19
+	learning = 25
+	prowess = 16
+	trait = education_martial_4
+	10198.10.18 = {
+		birth = yes
+	}
+	10226.3.17 = {
+		add_spouse = linejakko2
+	}
+	10258.8.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko2 = {
+	name = Vilja
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = bisexual
+	trait = zealous
+	trait = craven
+	trait = callous
+	diplomacy = 5
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 6
+	prowess = 6
+	trait = education_stewardship_2
+	10209.6.18 = {
+		birth = yes
+	}
+	10294.10.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko3 = {
+	name = Kalervo
+	dynasty = dynasty_jakko
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejakko1
+	mother = linejakko2
+	sexuality = heterosexual
+	trait = lazy
+	trait = paranoid
+	trait = humble
+	diplomacy = 9
+	martial = 5
+	stewardship = 7
+	intrigue = 10
+	learning = 5
+	prowess = 6
+	trait = education_intrigue_2
+	trait = giant
+	10252.5.8 = {
+		birth = yes
+	}
+	10253.4.1 = {
+		give_nickname = nick_the_giant
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	10280.12.6 = {
+		add_spouse = linejakko4
+	}
+	10333.12.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko4 = {
+	name = Tuovi
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = humble
+	trait = wrathful
+	trait = gluttonous
+	diplomacy = 5
+	martial = 3
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 9
+	trait = education_diplomacy_4
+	10263.4.8 = {
+		birth = yes
+	}
+	10340.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko5 = {
+	name = Voitto
+	dynasty = dynasty_jakko
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejakko3
+	mother = linejakko4
+	sexuality = heterosexual
+	trait = lustful
+	trait = just
+	trait = generous
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	trait = education_diplomacy_1
+	10306.3.13 = {
+		birth = yes
+	}
+	10339.12.14 = {
+		add_spouse = linejakko6
+	}
+	10366.5.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko6 = {
+	name = Miela
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = vengeful
+	trait = fickle
+	diplomacy = 9
+	martial = 7
+	stewardship = 7
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_3
+	10322.7.13 = {
+		birth = yes
+	}
+	10385.12.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko7 = {
+	name = Onni
+	dynasty = dynasty_jakko
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejakko5
+	mother = linejakko6
+	sexuality = heterosexual
+	trait = deceitful
+	trait = compassionate
+	trait = greedy
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_1
+	10362.5.3 = {
+		birth = yes
+	}
+	10382.1.23 = {
+		add_spouse = linejakko8
+	}
+	10435.8.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko8 = {
+	name = Salme
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = vengeful
+	trait = shy
+	trait = lustful
+	diplomacy = 6
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_stewardship_3
+	10364.5.27 = {
+		birth = yes
+	}
+	10453.8.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko9 = {
+	name = Vihavaino
+	dynasty = dynasty_jakko
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejakko7
+	mother = linejakko8
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = gregarious
+	trait = humble
+	diplomacy = 2
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_learning_1
+	10421.12.28 = {
+		birth = yes
+	}
+	10439.8.10 = {
+		add_spouse = linejakko10
+	}
+	10494.11.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko10 = {
+	name = Leinikka
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = trusting
+	trait = calm
+	trait = content
+	diplomacy = 7
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 7
+	prowess = 9
+	trait = education_diplomacy_3
+	10422.8.12 = {
+		birth = yes
+	}
+	10485.11.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko11 = {
+	name = Voitto
+	dynasty = dynasty_jakko
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejakko9
+	mother = linejakko10
+	sexuality = heterosexual
+	trait = gregarious
+	trait = ambitious
+	trait = stubborn
+	diplomacy = 6
+	martial = 4
+	stewardship = 9
+	intrigue = 3
+	learning = 6
+	prowess = 5
+	trait = education_stewardship_4
+	10462.10.15 = {
+		birth = yes
+	}
+	10480.8.16 = {
+		add_spouse = linejakko12
+	}
+	10526.5.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko12 = {
+	name = Hopea
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = diligent
+	trait = wrathful
+	trait = craven
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_2
+	10463.12.13 = {
+		birth = yes
+	}
+	10534.12.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko13 = {
+	name = Hopea
+	female = yes
+	dynasty = dynasty_jakko
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejakko11
+	mother = linejakko12
+	sexuality = heterosexual
+	trait = zealous
+	trait = humble
+	trait = temperate
+	diplomacy = 9
+	martial = 5
+	stewardship = 6
+	intrigue = 3
+	learning = 7
+	prowess = 6
+	trait = education_diplomacy_4
+	10485.2.25 = {
+		birth = yes
+	}
+	10556.12.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko14 = {
+	name = Kultavaino
+	dynasty = dynasty_jakko
+	religion = faith_angmar_balsha
+	culture = balsharim
+	father = linejakko11
+	mother = linejakko12
+	sexuality = heterosexual
+	trait = forgiving
+	trait = lustful
+	trait = gregarious
+	diplomacy = 11
+	martial = 4
+	stewardship = 2
+	intrigue = 5
+	learning = 6
+	prowess = 9
+	trait = education_diplomacy_3
+	10496.10.10 = {
+		birth = yes
+	}
+	10522.6.23 = {
+		add_spouse = linejakko15
+	}
+	10569.7.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linejakko15 = {
+	name = KA_py
+	female = yes
+	religion = faith_angmar_balsha
+	culture = balsharim
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = impatient
+	trait = sadistic
+	diplomacy = 5
+	martial = 6
+	stewardship = 6
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_3
+	10505.7.8 = {
+		birth = yes
+	}
+	10588.8.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}

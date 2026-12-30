@@ -1,0 +1,46 @@
+﻿belalpha31_restore_crown = {
+ if = { limit = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } character:lineoffinwe1 = { is_alive = no } character:lineoffinwe3 = { is_alive = yes } title:e_noldor = { NOT = { exists = holder } } }
+  create_title_and_vassal_change = { type = granted save_scope_as = belalpha31_crown add_claim_on_loss = no }
+  title:e_noldor = { change_title_holder = { holder = character:lineoffinwe3 change = scope:belalpha31_crown } }
+  resolve_title_and_vassal_change = scope:belalpha31_crown
+ }
+}
+belalpha31_collect_cuind = {
+ if = { limit = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } character:lineofmeglasul1 = { is_alive = yes has_title = title:d_laamp_belalpha29_cuind } }
+  every_living_character = {
+   limit = { culture = culture:cuind is_ruler = no is_imprisoned = no NOT = { this = character:lineofmeglasul1 } NOT = { is_courtier_of = character:lineofmeglasul1 } }
+   save_scope_as = belalpha31_cuind_follower
+   add_character_flag = belalpha29_cuind_company
+   character:lineofmeglasul1 = { add_courtier = scope:belalpha31_cuind_follower }
+  }
+ }
+}
+belalpha31_helcaraxe = {
+ title:d_bel_helcaraxe = { every_de_jure_county = { add_county_modifier = { modifier = belalpha31_helcaraxe } } }
+}
+belalpha31_ice_travel = {
+ if = {
+  limit = {
+   OR = {
+    this = character:bel26_melkor
+    has_character_modifier = bel113_ice_march
+   }
+  }
+  current_travel_plan ?= {
+   if = { limit = { has_travel_plan_modifier = belalpha31_helcaraxe_travel } remove_travel_plan_modifier = belalpha31_helcaraxe_travel }
+  }
+ }
+ else = {
+  current_travel_plan ?= {
+   if = { limit = { current_location = { county.duchy = title:d_bel_helcaraxe } NOT = { has_travel_plan_modifier = belalpha31_helcaraxe_travel } }
+    add_travel_plan_modifier = belalpha31_helcaraxe_travel
+   }
+   else_if = { limit = { NOT = { current_location = { county.duchy = title:d_bel_helcaraxe } } has_travel_plan_modifier = belalpha31_helcaraxe_travel }
+    remove_travel_plan_modifier = belalpha31_helcaraxe_travel
+   }
+  }
+ }
+}
+belalpha31_fingolfin_travel = {
+ belalpha36_to_lammoth = yes
+}

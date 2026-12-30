@@ -1,0 +1,12 @@
+# Remove a company left by older test builds; forging does not grant soldiers.
+on_game_start_after_lobby = { on_actions = { bel117_clear_old_hunters } }
+quarterly_playable_pulse = { on_actions = { bel117_clear_old_hunters } }
+bel117_clear_old_hunters = {
+ effect = {
+  if = {
+   limit = { bel1497_early_start_trigger = yes }
+   if = { limit = { is_ruler = yes } bel117_clear_hunter_regiments = yes }
+   else = { every_ruler = { limit = { any_maa_regiment = { is_maa_type = bel116_dragon_hunters } } bel117_clear_hunter_regiments = yes } }
+  }
+ }
+}

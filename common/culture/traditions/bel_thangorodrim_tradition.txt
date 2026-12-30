@@ -1,0 +1,40 @@
+tradition_bel_thangorodrim_dwellers = {
+ category = regional
+ layers = {
+  0 = steward
+  1 = mena
+  4 = lotr_mining_fervour.dds
+ }
+ is_shown = {
+  is_orc_culture = yes
+  OR = {
+   this = culture:angband_orcs
+   any_culture_county = { OR = { duchy = title:d_bel_angband duchy = title:d_bel_thangorodrim_annun duchy = title:d_bel_thangorodrim duchy = title:d_bel_thangorodrim_rhun duchy = title:d_bel_gate_angband } }
+  }
+ }
+ can_pick = {
+  custom_tooltip = {
+   text = bel_culture_in_halls_desc
+   any_culture_county = { any_county_province = { terrain = halls } }
+  }
+ }
+ parameters = {
+  bel_cavern_commander_trait_more_common = yes
+  can_recruit_halls_specialist = yes
+ }
+ province_modifier = {
+  halls_levy_size = 0.10
+  halls_supply_limit_mult = 0.30
+ }
+ character_modifier = {
+  # Same reduction as Gorgoroth, applied to the underground terrain.
+  halls_travel_danger = volcanic_plains_medium_danger_reduction
+ }
+ cost = {
+  prestige = {
+   add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }
+   multiply = tradition_replacement_cost_if_relevant
+  }
+ }
+ ai_will_do = { value = 100 }
+}

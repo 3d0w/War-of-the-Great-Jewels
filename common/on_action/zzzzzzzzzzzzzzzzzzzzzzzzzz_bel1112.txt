@@ -1,0 +1,26 @@
+quarterly_playable_pulse = { on_actions = { bel1112_oath_pulse } }
+on_game_start_after_lobby = { on_actions = { bel1112_landed_sirgala } }
+on_title_gain = { on_actions = { bel1112_finrod_seat } }
+
+bel1112_oath_pulse = {
+ trigger = { this = character:lineoffeanor1 has_global_variable = belalpha35_rescue_settled }
+ effect = { bel1112_migrate_feanorian_pact = yes bel1112_maintain_maedhros_pact = yes }
+}
+bel1112_landed_sirgala = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = { character:lineofbornmir1 ?= { bel1112_bornmir_vassals = yes } }
+}
+bel1112_finrod_seat = {
+ trigger = { game_start_date = 4972.1.1 this = character:lineoffinarfin1 }
+ effect = { trigger_event = { id = bel1111.4 days = 1 } }
+}
+
+quarterly_playable_pulse = { on_actions = { bel1112_crossing_save_fix } }
+bel1112_crossing_save_fix = {
+ trigger = {
+  this = character:lineoffinwe5
+  OR = { has_character_flag = bel1111_crossing_resolved has_character_flag = belalpha31_fingolfin_arrived }
+  NOT = { has_character_flag = bel1112_crossing_save_fixed }
+ }
+ effect = { bel1112_remove_crossing_guard = yes add_character_flag = bel1112_crossing_save_fixed }
+}

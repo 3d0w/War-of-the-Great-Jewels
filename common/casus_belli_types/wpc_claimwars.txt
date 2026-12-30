@@ -1,0 +1,68 @@
+﻿# Only a decision can open this claim. No ordinary war declaration is changed.
+wpc_claimwars_cb = {
+ icon = claim_cb
+ group = claim
+ ai = no
+ allow_hostages = no
+ landless_attacker_needs_armies = no
+ cost = { prestige = { value = 0 } }
+ target_titles = claim
+ allowed_for_character = { scope:attacker = { has_variable = wpc_cw_opening } }
+ allowed_against_character = { scope:defender = { is_wastelands = no } }
+ is_allowed_claim_title = {
+  this = scope:attacker.var:wpc_cw_opening
+  scope:claimant = scope:attacker
+  tier = tier_kingdom
+ }
+ valid_to_start = {
+  scope:attacker = {
+   is_landless_adventurer = yes
+   has_variable = wpc_cw_opening
+   has_claim_on = var:wpc_cw_opening
+  }
+ }
+ should_invalidate = {
+  NOT = {
+   any_in_list = {
+    list = target_titles
+    tier = tier_kingdom
+    var:wpc_cw_company.holder ?= scope:attacker
+    holder ?= { OR = { this = scope:defender is_vassal_or_below_of = scope:defender } }
+   }
+  }
+ }
+ on_declaration = { on_declared_war = yes }
+ on_primary_attacker_death = inherit
+ on_primary_defender_death = inherit
+ transfer_behavior = transfer
+ attacker_allies_inherit = yes
+ defender_allies_inherit = yes
+ war_name = "CLAIM_WAR_NAME"
+ my_war_name = "CLAIM_WAR_NAME_MY"
+ war_name_base = "CLAIM_WAR_NAME_BASE"
+ cb_name = "CLAIM_CB_NAME"
+ should_show_war_goal_subview = yes
+ attacker_wargoal_percentage = 0.8
+ max_defender_score_from_occupation = 150
+ max_attacker_score_from_occupation = 150
+
+ on_victory_desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { has_global_variable = wpc_defender_won }
+    desc = wpc_claimwars_dark_result
+   }
+   desc = wpc_claimwars_light_result
+  }
+ }
+ on_victory = {
+  wpc_claimwars_install = yes
+  add_truce_attacker_victory_effect = yes
+ }
+ on_defeat_desc = { desc = wpc_claimwars_repelled }
+ on_defeat = { add_truce_attacker_defeat_effect = yes }
+ on_white_peace_desc = { desc = wpc_claimwars_repelled }
+ on_white_peace = { add_truce_white_peace_effect = yes }
+ on_invalidated_desc = msg_claim_war_invalidated_message
+ on_invalidated = {}
+}

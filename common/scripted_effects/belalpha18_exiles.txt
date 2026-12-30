@@ -1,0 +1,59 @@
+﻿belalpha18_tag_exiles = {
+ if = { limit = { game_start_date = 4972.1.1 }
+ character:lineoffinwe3 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffeanor1 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffeanor2 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffeanor3 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffeanor4 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffeanor6 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffeanor8 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffeanor9 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffeanor10 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe3 } }
+ character:lineoffinwe5 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffingolfin1 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffingolfin2 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffingolfin3 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffingolfin4 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffingolfin5 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineofmalantur11 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffinarfin1 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffinarfin2 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffinarfin3 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffinarfin4 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoffinarfin5 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ character:lineoforodreth1 = { add_character_flag = belalpha18_noldor_exile belalpha44_apply_valar_ban = yes set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } }
+ }
+}
+belalpha18_exile_court_guard = {
+ if = { limit = { game_start_date = 4972.1.1 is_elf = yes NOT = { this = character:lineoffinwe6 } OR = { culture = culture:noldor has_character_flag = belalpha18_noldor_exile }
+   OR = { scope:new_employer = character:lineoffinwe3 scope:new_employer = character:lineoffinwe5 has_character_flag = belalpha18_noldor_exile }
+  }
+  add_character_flag = belalpha18_noldor_exile
+  belalpha44_apply_valar_ban = yes
+  if = { limit = { scope:new_employer = { is_in_valinor = no } }
+   set_variable = { name = belalpha18_exile_host value = scope:new_employer }
+  }
+  else_if = { limit = { belalpha18_protected_exile = yes is_ruler = no is_imprisoned = no }
+   trigger_event = { id = belalpha18.2 days = 1 }
+  }
+ }
+}
+
+# Use RiE's native ban and allow its normal removal after a pardon.
+belalpha44_apply_valar_ban = {
+ if = { limit = { OR = { game_start_date = 4972.1.1 game_start_date = 5118.3.20 } has_character_flag = belalpha18_noldor_exile } bel39_historical_mark = yes }
+ bel115_grant_alqualonde_secret = yes
+ if = {
+  limit = {
+   is_alive = yes
+   NOR = { this = character:lineoffinwe6 this = character:lineoffinwe8 this = character:elewen_himring }
+   NOT = { has_trait = sailed_west }
+   NOT = { has_character_flag = belalpha44_valar_ban_given }
+  }
+  add_character_flag = belalpha44_valar_ban_given
+  if = {
+   limit = { NOT = { has_character_modifier = valar_ban_modifier } }
+   add_character_modifier = { modifier = valar_ban_modifier }
+  }
+ }
+}

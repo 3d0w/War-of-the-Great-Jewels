@@ -1,0 +1,13 @@
+namespace = belalpha40
+belalpha40.20 = { type = character_event theme = dread title = belalpha40.20.t desc = belalpha40.20.desc
+ trigger = { is_ai = no }
+ left_portrait = { character = root animation = personality_greedy }
+ override_background = { reference = wilderness_volcanic }
+ option = { name = belalpha40.20.a }
+}
+belalpha40.21 = { type = character_event theme = dread title = belalpha40.21.t desc = belalpha40.21.desc
+ trigger = { is_ai = no }
+ left_portrait = { character = root animation = personality_bold }
+ override_background = { reference = wilderness_volcanic }
+ option = { name = belalpha40.21.a }
+}

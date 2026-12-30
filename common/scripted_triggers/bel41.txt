@@ -1,0 +1,4 @@
+﻿bel41_choose_brother = {
+ this = character:lineoffinwe5 is_ai = no has_global_variable = bel41_brothers_pending
+ character:lineoffinwe8 ?= { is_alive = yes is_ai = yes }
+}

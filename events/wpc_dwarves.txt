@@ -1,0 +1,112 @@
+﻿namespace = wpc_dwarves
+
+# AI recipients resolve directly in wpc_dwarf_ask with fixed weights.
+wpc_dwarves.1 = {
+ type = character_event
+ theme = dwarven
+ override_background = { reference = throne_room_dwarf_eastern }
+ title = wpc_dwarves.1.t
+ desc = {
+  desc = wpc_dwarves.1.open
+  first_valid = {
+   triggered_desc = {
+    trigger = { scope:wpc_crown = title:k_nargubraz scope:wpc_sender = { wpc_is_light_leader = yes } }
+    desc = wpc_thrar_terms_light
+   }
+   triggered_desc = {
+    trigger = { scope:wpc_crown = title:k_nargubraz scope:wpc_sender = { wpc_is_dark_leader = yes } }
+    desc = wpc_thrar_terms_dark
+   }
+   triggered_desc = {
+    trigger = { scope:wpc_crown = title:k_baraz_lagil scope:wpc_sender = { wpc_is_light_leader = yes } }
+    desc = wpc_bavor_terms_light
+   }
+   triggered_desc = {
+    trigger = { scope:wpc_crown = title:k_baraz_lagil scope:wpc_sender = { wpc_is_dark_leader = yes } }
+    desc = wpc_bavor_terms_dark
+   }
+   triggered_desc = {
+    trigger = { scope:wpc_crown = title:k_gamil_nala scope:wpc_sender = { wpc_is_light_leader = yes } }
+    desc = wpc_sindri_terms_light
+   }
+   triggered_desc = {
+    trigger = { scope:wpc_crown = title:k_gamil_nala scope:wpc_sender = { wpc_is_dark_leader = yes } }
+    desc = wpc_sindri_terms_dark
+   }
+   triggered_desc = {
+    trigger = { scope:wpc_crown = title:k_kibilzahar scope:wpc_sender = { wpc_is_light_leader = yes } }
+    desc = wpc_thulin_terms_light
+   }
+   triggered_desc = {
+    trigger = { scope:wpc_crown = title:k_kibilzahar scope:wpc_sender = { wpc_is_dark_leader = yes } }
+    desc = wpc_thulin_terms_dark
+   }
+  }
+  desc = wpc_dwarves.1.end
+ }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:wpc_sender }
+ trigger = { wpc_dwarf_can_answer = yes }
+ option = {
+  name = wpc_dwarves.1.accept
+  trigger = { wpc_dwarf_can_answer = yes }
+  custom_tooltip = wpc_dwarves.1.accept_tt
+  if = { limit = { scope:wpc_sender = { wpc_is_dark_leader = yes } } custom_tooltip = wpc_dwarf_bow_tt }
+  hidden_effect = { wpc_dwarf_accept = yes }
+  ai_chance = {
+   base = 75
+   modifier = { add = -65 scope:wpc_sender = { wpc_is_dark_leader = yes } }
+  }
+ }
+ option = {
+  name = wpc_dwarves.1.refuse
+  trigger = { wpc_dwarf_can_answer = yes }
+  custom_tooltip = wpc_dwarves.1.refuse_tt
+  hidden_effect = { wpc_dwarf_refuse = yes }
+  ai_chance = {
+   base = 25
+   modifier = { add = 65 scope:wpc_sender = { wpc_is_dark_leader = yes } }
+  }
+ }
+ option = {
+  name = wpc_dwarves.1.expired
+  trigger = { wpc_dwarf_can_answer = no }
+ }
+}
+
+# Voluntary commitment is player-only, including on an MP reconnection.
+wpc_dwarves.2 = {
+ type = character_event
+ theme = dwarven
+ override_background = { reference = throne_room_dwarf_eastern }
+ title = wpc_dwarves.2.t
+ desc = wpc_dwarves.2.desc
+ left_portrait = {
+  trigger = { wpc_dwarf_volunteer_light = yes }
+  character = title:k_pal_avari.holder
+ }
+ right_portrait = {
+  trigger = { wpc_dwarf_volunteer_dark = yes }
+  character = title:c_bel166_echo_01.holder
+ }
+ trigger = { is_ai = no is_imprisoned = no wpc_dwarf_can_volunteer = yes }
+ option = {
+  name = wpc_dwarves.2.light
+  trigger = { is_ai = no is_imprisoned = no wpc_dwarf_can_volunteer = yes wpc_dwarf_volunteer_light = yes }
+  custom_tooltip = wpc_dwarves.2.light_tt
+  hidden_effect = { wpc_dwarf_volunteer = { SIDE = light SEAT = k_pal_avari } }
+  ai_chance = { base = 0 }
+ }
+ option = {
+  name = wpc_dwarves.2.dark
+  trigger = { is_ai = no is_imprisoned = no wpc_dwarf_can_volunteer = yes wpc_dwarf_volunteer_dark = yes }
+  custom_tooltip = wpc_dwarves.2.dark_tt
+  custom_tooltip = wpc_dwarf_bow_tt
+  hidden_effect = { wpc_dwarf_volunteer = { SIDE = dark SEAT = c_bel166_echo_01 } }
+  ai_chance = { base = 0 }
+ }
+ option = {
+  name = wpc_dwarves.2.wait
+  ai_chance = { base = 100 }
+ }
+}

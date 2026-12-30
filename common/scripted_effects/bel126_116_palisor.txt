@@ -1,0 +1,102 @@
+﻿# The Avari war is already over at this bookmark; neither host debits a live character.
+bel126_116_palisor_setup = {
+ # The independent forest kingdom passes to Túvo’s daughter.
+ character:lineofnurwe3 ?= {
+  if = { limit = { is_alive = yes has_title = title:k_pal_avari has_title = title:c_pal_010 }
+   set_primary_title_to = title:k_pal_avari
+   set_capital_county = title:c_pal_010
+   change_government = elven_government
+  }
+ }
+ character:lineoflanthir1 ?= {
+  if = { limit = { is_alive = yes has_title = title:k_nelornieth has_title = title:c_caras_torn }
+   set_primary_title_to = title:k_nelornieth
+   set_capital_county = title:c_caras_torn
+   change_government = elven_government
+   if = { limit = { NOT = { has_trait = veteran_of_palisor } } add_trait = veteran_of_palisor }
+   bel120_lanthir_takes_penni = yes
+  }
+ }
+ character:lineofsargon1 ?= {
+  if = { limit = { is_alive = yes has_title = title:d_dor_banath has_title = title:c_caras_edel }
+   set_primary_title_to = title:d_dor_banath
+   set_capital_county = title:c_caras_edel
+   change_government = elven_government
+   bel118_sworn_to = { LIEGE = character:lineoflanthir1 }
+  }
+ }
+ if = { limit = { has_dlc_feature = roads_to_power }
+  character:lineoftareg ?= {
+   if = { limit = { is_alive = yes is_landless_adventurer = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = bel126_116_tareg_initialized } }
+    set_primary_title_to = title:d_laamp_belalpha28_tareg
+    domicile ?= { move_domicile = province:3911 change_provisions = max_provisions }
+    if = { limit = { NOT = { has_trait = veteran_of_palisor } } add_trait = veteran_of_palisor }
+    clear_saved_scope = bel34_new_host
+    add_character_flag = bel126_issued_host
+    set_variable = { name = bel126_issue_avarin_archers value = { value = 1000 multiply = bel33_good_host_factor round = yes } }
+    set_variable = { name = bel126_issue_avarin_heavy_infantry value = { value = 750 multiply = bel33_good_host_factor round = yes } }
+    set_variable = { name = bel126_issue_avarin_skirmishers value = { value = 500 multiply = bel33_good_host_factor round = yes } }
+    set_variable = { name = bel126_issue_avarin_pikemen value = { value = 1000 multiply = bel33_good_host_factor subtract = { value = 750 multiply = bel33_good_host_factor round = yes } } }
+    spawn_army = { save_scope_as = bel34_new_host
+     name = belalpha28_tareg_host location = province:3911 origin = province:3911
+     uses_supply = no inheritable = yes
+     men_at_arms = { type = avarin_archers men = var:bel126_issue_avarin_archers }
+     men_at_arms = { type = avarin_heavy_infantry men = var:bel126_issue_avarin_heavy_infantry }
+     men_at_arms = { type = avarin_skirmishers men = var:bel126_issue_avarin_skirmishers }
+     men_at_arms = { type = avarin_pikemen men = var:bel126_issue_avarin_pikemen }
+    }
+    bel34_remember_host = yes
+    clear_saved_scope = bel34_new_host
+    add_character_flag = bel126_116_tareg_initialized
+    add_character_flag = belalpha28_tareg_host
+    bel116_register_camp = yes
+    trigger_event = { id = bel126.1 days = 2 }
+   }
+  }
+ }
+}
+
+bel126_116_tareg_travel = {
+ if = {
+  limit = { bel126_tareg_journey_available = yes is_travelling = no is_imprisoned = no }
+  title:d_laamp_belalpha28_tareg = {
+   save_scope_as = bel115_journey_camp
+   set_variable = { name = bel115_route value = flag:bel126_tareg_west }
+  }
+  if = { limit = { bel136_at_destination = { DEST = province:9682 } }
+   trigger_event = { id = bel126.2 days = 1 }
+  }
+  else = {
+   bel115_prepare_migration_heir = yes
+   commanding_army ?= { remove_commander = yes }
+   belalpha38_prepare_story_travel = yes
+   bel136_journey = { DEST = province:9682 ROUTE = tareg_west }
+  }
+ }
+}
+
+bel126_116_tareg_arrive = {
+ save_scope_as = bel126_tareg_captain
+ title:d_laamp_belalpha28_tareg = { remove_variable = bel115_route }
+ bel133_camp_arrival = yes
+ every_army = { limit = { is_army_in_combat = no } set_army_location = province:9682 }
+ character:lineoffinwe5 ?= {
+  if = { limit = { is_alive = yes is_landed = yes }
+   save_scope_as = bel126_tareg_patron
+   scope:bel126_tareg_captain = {
+    if = { limit = { is_tributary = yes NOT = { is_tributary_of = scope:bel126_tareg_patron } } end_tributary = yes }
+    if = { limit = { NOT = { is_tributary_of = scope:bel126_tareg_patron } }
+     offer_fealty_ranger_interaction_effect = { TRIBUTARY = scope:bel126_tareg_captain SUZERAIN = scope:bel126_tareg_patron }
+    }
+    if = { limit = { is_tributary_of = scope:bel126_tareg_patron }
+     title:d_laamp_belalpha28_tareg = { set_variable = bel126_barad_eithel_pledge }
+    }
+    if = { limit = { NOT = { is_allied_to = scope:bel126_tareg_patron } }
+     create_alliance = { target = scope:bel126_tareg_patron allied_through_owner = scope:bel126_tareg_captain allied_through_target = scope:bel126_tareg_patron }
+    }
+    trigger_event = bel126.3
+   }
+   trigger_event = bel126.4
+  }
+ }
+}

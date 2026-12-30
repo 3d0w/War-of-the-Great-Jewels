@@ -1,0 +1,82 @@
+﻿wpc_ermon_refuge_decision = {
+ title = wpc_ermon_refuge_decision
+ desc = wpc_ermon_refuge_decision_desc
+ selection_tooltip = wpc_ermon_refuge_tt
+ confirm_text = wpc_ermon_refuge_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_huz_settle_rhovanion.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 93
+ is_shown = { wpc_ermon_actions_open = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_ermon_land_tt wpc_ermon_clear_seat = yes }
+  custom_tooltip = { text = wpc_ermon_hunt_tt wpc_ermon_families_waiting = yes }
+ }
+ cost = { gold = 100 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_ermon_refuge_tt
+  hidden_effect = {
+   if = {
+    limit = { wpc_ermon_can_act = yes wpc_ermon_families_waiting = yes }
+    set_global_variable = { name = wpc_last_welcome value = global_var:wpc_moves_hunt }
+    global_var:wpc_ermon_seat = {
+     change_development_level = 1
+     if = { limit = { has_county_modifier = wpc_ermon_families } remove_county_modifier = wpc_ermon_families }
+     add_county_modifier = { modifier = wpc_ermon_families years = 5 }
+    }
+    wpc_record_move = { KIND = refuge POINTS = 5 }
+   }
+   else = { add_gold = 100 }
+  }
+ }
+ ai_check_interval = 1
+ ai_potential = { has_global_variable = wpc_active wpc_is_faithful = yes wpc_ermon_families_waiting = yes }
+ ai_will_do = { base = 100 modifier = { factor = 0 gold < 100 } }
+}
+
+wpc_ermon_archers_decision = {
+ title = wpc_ermon_archers_decision
+ desc = wpc_ermon_archers_decision_desc
+ selection_tooltip = wpc_ermon_archers_tt
+ confirm_text = wpc_ermon_archers_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_wulf_gather_oathsworn_warriors.dds" }
+ decision_group_type = realms_in_exile_major
+ sort_order = 92
+ is_shown = {
+  wpc_ermon_actions_open = yes
+  NOT = { has_global_variable = wpc_first_bows }
+ }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_ermon_land_tt wpc_ermon_clear_seat = yes }
+ }
+ cost = { gold = 300 prestige = 500 }
+ ai_goal = yes
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_ermon_archers_tt
+  hidden_effect = {
+   if = {
+    limit = { wpc_ermon_can_act = yes NOT = { has_global_variable = wpc_first_bows } }
+    set_global_variable = wpc_first_bows
+    # A special host, not a bypass for paid regular recruitment at the ford.
+    spawn_army = {
+     name = wpc_ermon_first_host
+     location = global_var:wpc_ermon_seat.title_province
+     origin = global_var:wpc_ermon_seat.title_province
+     uses_supply = no
+     inheritable = yes
+     men_at_arms = { type = wpc_ford_guard men = 500 }
+    }
+    wpc_record_move = { KIND = archers POINTS = 8 }
+   }
+   else = { add_gold = 300 add_prestige = 500 }
+  }
+ }
+ ai_check_interval = 1
+ ai_potential = { has_global_variable = wpc_active wpc_is_faithful = yes NOT = { has_global_variable = wpc_first_bows } }
+ ai_will_do = { base = 100 modifier = { factor = 0 OR = { gold < 300 prestige < 500 } } }
+}

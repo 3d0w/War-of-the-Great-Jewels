@@ -1,0 +1,27 @@
+﻿#####################
+#		CCP5		#
+#####################
+
+ccp5_french_marshal_sword_01 = {
+	set_tags = "bel_hand_primary_right,bel_hand_moved_handle"
+	entity = {	required_tags = "bel_maedhros_left_handed"        node = "bn_l_prop"		entity = "ccp5_french_sword_01_left_a_portrait_entity" }
+	entity = {	required_tags = ""        node = "bn_r_prop"		entity = "ccp5_french_sword_01_a_portrait_entity" }
+}
+
+ccp5_french_marshal_sword_02 = {
+	set_tags = "bel_hand_primary_right,bel_hand_moved_handle"
+	entity = {	required_tags = "bel_maedhros_left_handed"        node = "bn_l_prop"		entity = "ccp5_french_sword_02_left_a_portrait_entity" }
+	entity = {	required_tags = ""        node = "bn_r_prop"		entity = "ccp5_french_sword_02_a_portrait_entity" }
+}
+
+ccp5_french_marshal_sword_01_left = {
+	set_tags = "bel_hand_primary_left"
+	entity = { required_tags = "bel_maedhros_left_handed,bel_hand_primary_right" shared_pose_entity = torso }
+	entity = {	required_tags = ""        node = "bn_l_prop"		entity = "ccp5_french_sword_01_left_a_portrait_entity" }
+}
+
+ccp5_french_marshal_sword_02_left = {
+	set_tags = "bel_hand_primary_left"
+	entity = { required_tags = "bel_maedhros_left_handed,bel_hand_primary_right" shared_pose_entity = torso }
+	entity = {	required_tags = ""        node = "bn_l_prop"		entity = "ccp5_french_sword_02_left_a_portrait_entity" }
+}

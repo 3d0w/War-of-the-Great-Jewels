@@ -1,0 +1,208 @@
+﻿bel1497_raise_morgoth_host = {
+  if = {
+   limit = { NOT = { has_character_flag = bel1497_morgoth_army_initialized } }
+   spawn_army = {
+    location = province:8077
+    name = bel12_angband_host
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = belalpha16_orc_rabble men = { value = 40000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_warriors men = { value = 40000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_archers men = { value = 30000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_pikemen men = { value = 20000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_trackers men = { value = 10000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_wargrider_scouts men = { value = 9100 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_angband_trolls men = { value = 900 multiply = bel33_evil_host_factor round = yes } }
+
+    men_at_arms = { type = bel1497_balrog men = bel34_balrogs }
+    men_at_arms = { type = belalpha10_gothmog stacks = 1 }
+   }
+   add_character_flag = bel1497_morgoth_army_initialized
+  }
+ }
+bel1497_raise_feanor_host = {
+ if = {
+  limit = { game_start_date = 4972.1.1 NOT = { has_character_flag = bel1497_starting_host } }
+  add_character_flag = bel126_issued_host
+  set_variable = { name = bel126_issue_noldor_swordsmen value = { value = 13600 multiply = bel33_good_host_factor round = yes } }
+  set_variable = { name = bel126_issue_noldor_cavalry value = { value = 2400 multiply = bel33_good_host_factor round = yes } }
+  spawn_army = {
+   save_scope_as = belalpha24_feanor_host
+   location = domicile.domicile_location
+   name = bel1497_feanor_host
+   uses_supply = no
+   inheritable = yes
+   men_at_arms = { type = noldor_swordsmen men = var:bel126_issue_noldor_swordsmen }
+   men_at_arms = { type = noldor_cavalry men = var:bel126_issue_noldor_cavalry }
+  }
+  scope:belalpha24_feanor_host ?= { assign_commander = root }
+  set_variable = { name = belalpha38_host_swords value = { value = 13600 multiply = bel33_good_host_factor round = yes } } set_variable = { name = belalpha38_host_cavalry value = { value = 2400 multiply = bel33_good_host_factor round = yes } }
+  add_character_flag = belalpha38_host_tracked
+  save_scope_as = belalpha38_host_owner
+  scope:belalpha24_feanor_host ?= { every_army_maa_regiment = { belalpha38_register_regiment = yes } }
+  belalpha38_register_host = yes
+  add_character_flag = bel1497_starting_host
+ }
+}
+bel1497_raise_fingolfin_host = {
+ if = {
+  limit = { game_start_date = 4972.1.1 NOT = { has_character_flag = bel1497_starting_host } }
+  add_character_flag = bel126_issued_host
+  set_variable = { name = bel126_issue_noldor_swordsmen value = { value = 25800 multiply = bel33_good_host_factor subtract = 6000 round = yes } }
+  set_variable = { name = bel126_issue_noldor_cavalry value = { value = 4200 multiply = bel33_good_host_factor round = yes } }
+  spawn_army = { save_scope_as = belalpha38_fingolfin_host
+   location = domicile.domicile_location
+   name = bel1497_fingolfin_host
+   uses_supply = no
+   inheritable = yes
+   men_at_arms = { type = noldor_swordsmen men = var:bel126_issue_noldor_swordsmen }
+   men_at_arms = { type = noldor_cavalry men = var:bel126_issue_noldor_cavalry }
+  }
+  create_maa_regiment = { type = bel1113_crossing_column check_can_recruit = no size = 1 }
+  add_character_flag = bel1111_crossing_draft
+  set_variable = { name = belalpha38_host_swords value = { value = 25800 multiply = bel33_good_host_factor round = yes } } set_variable = { name = belalpha38_host_cavalry value = { value = 4200 multiply = bel33_good_host_factor round = yes } }
+  add_character_flag = belalpha38_host_tracked
+  save_scope_as = belalpha38_host_owner
+  scope:belalpha38_fingolfin_host ?= { every_army_maa_regiment = { belalpha38_register_regiment = yes } }
+  belalpha38_register_host = yes
+  add_character_flag = bel1497_starting_host
+ }
+}
+bel1497_setup_camps = {
+ belalpha18_tag_exiles = yes
+
+ if = {
+  limit = { has_dlc_feature = roads_to_power }
+  character:lineoffinwe3 = {
+   if = {
+    limit = { is_alive = yes has_title = title:d_laamp_bel1497_feanor }
+    change_government = landless_adventurer_government
+    if = { limit = { NOT = { has_character_flag = belalpha22_story_started } } domicile ?= { move_domicile = title:c_bel_0047.title_province } bel133_camp_arrival = yes }
+    # At the bookmark opening the heir belongs to his living father's household.
+    character:lineoffeanor1 ?= {
+     if = { limit = { game_start_date = 4972.1.1 current_date = 4972.1.1
+       is_alive = yes is_landless_adventurer = yes
+       NOT = { any_held_title = { OR = { tier = tier_county tier >= tier_kingdom } } }
+      }
+      save_scope_as = bel46_heir
+      primary_title = { save_scope_as = bel46_opening_camp }
+      destroy_laamp_effect = { ADVENTURER = scope:bel46_heir }
+      bel40_close_camp = yes
+      if = { limit = { has_title = scope:bel46_opening_camp } destroy_title = scope:bel46_opening_camp }
+     }
+     if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe3 = { add_courtier = prev } }
+    }
+    character:lineoffeanor2 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe3 = { add_courtier = prev } } }
+    character:lineoffeanor3 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe3 = { add_courtier = prev } } }
+    character:lineoffeanor4 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe3 = { add_courtier = prev } } }
+    character:lineoffeanor6 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe3 = { add_courtier = prev } } }
+    character:lineoffeanor8 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe3 = { add_courtier = prev } } }
+    character:lineoffeanor9 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe3 = { add_courtier = prev } } }
+    character:lineoffeanor10 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe3 = { add_courtier = prev } } }
+   }
+  }
+  character:lineoffinwe5 = {
+   if = {
+    limit = { is_alive = yes has_title = title:d_laamp_bel1497_fingolfin }
+    change_government = landless_adventurer_government
+    if = { limit = { NOT = { has_character_flag = belalpha31_fingolfin_journey } } domicile ?= { move_domicile = province:1078 } bel133_camp_arrival = yes }
+    character:lineoffingolfin1 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffingolfin2 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffingolfin3 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffingolfin4 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffingolfin5 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    bel_elewen_join_fingolfin = yes
+    character:lineofmalantur11 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffinarfin1 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffinarfin2 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffinarfin3 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffinarfin4 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoffinarfin5 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+    character:lineoforodreth1 ?= { if = { limit = { is_alive = yes is_ruler = no } character:lineoffinwe5 = { add_courtier = prev } } }
+   }
+  }
+  character:lineoffinwe3 = {
+   if = {
+    limit = { has_title = title:d_laamp_bel1497_feanor }
+    belalpha31_restore_crown = yes
+    belalpha32_roaming_crown = yes
+   }
+  }
+ }
+}
+bel1497_setup_relations = {
+ character:bel26_melkor = {
+  set_character_faith = faith:dark_worship
+  every_secret = { limit = { type = secret_crypto_religionist } remove_secret = yes }
+  set_capital_county = title:c_bel_0470
+  if = { limit = { has_title = title:h_bel_lord_of_darkness } set_primary_title_to = title:h_bel_lord_of_darkness }
+  else = { set_primary_title_to = title:k_bel_angband }
+  set_relation_nemesis = character:lineoffinwe3
+  if = { limit = { character:lineofsauron = { is_alive = yes is_ruler = no } } add_courtier = character:lineofsauron }
+  bel119_designate_sauron = yes
+ }
+ character:lineoffinwe3 = {
+  set_relation_nemesis = character:bel26_melkor
+  set_relation_rival = character:lineoffinwe5
+ }
+ character:lineoffinwe5 = { set_relation_rival = character:lineoffinwe3 }
+
+ if = {
+  limit = { game_start_date = 4972.1.1 character:lineoffingolfin1 = { is_alive = yes } character:lineoffeanor1 = { is_alive = yes } }
+  character:lineoffingolfin1 = {
+   if = { limit = { NOT = { has_relation_best_friend = character:lineoffeanor1 } }
+    set_relation_best_friend = character:lineoffeanor1
+   }
+  }
+ }
+
+ character:lineoffinwe3 = { belalpha23_feanor_succession = yes }
+}
+bel1497_setup_silmarils = {
+ character:bel26_melkor = {
+  if = {
+   limit = { NOT = { has_character_flag = bel1497_silmarils_initialized } }
+   create_artifact_silmaril_effect = { OWNER = this }
+   scope:newly_created_artifact = { set_artifact_description = bel1497_silmaril_description }
+   create_artifact_silmaril_effect = { OWNER = this }
+   scope:newly_created_artifact = { set_artifact_description = bel1497_silmaril_description }
+   create_artifact_silmaril_effect = { OWNER = this }
+   scope:newly_created_artifact = { set_artifact_description = bel1497_silmaril_description }
+   add_character_flag = bel1497_silmarils_initialized
+  }
+ }
+}
+
+belalpha2_morgoth_head_of_faith = {
+ faith:dark_worship = {
+  remove_doctrine = doctrine_theocracy_temporal
+  remove_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
+  remove_doctrine = doctrine_clerical_succession_spiritual_appointment
+  add_doctrine = doctrine_theocracy_lay_clergy
+  add_doctrine = doctrine_clerical_succession_temporal_appointment
+  remove_doctrine = doctrine_spiritual_head
+  remove_doctrine = doctrine_no_head
+  add_doctrine = doctrine_temporal_head
+  set_religious_head_title = title:d_belalpha2_dark_cult
+ }
+ title:d_belalpha2_dark_cult = {
+  add_title_law = temporal_head_of_faith_succession_law
+ }
+ character:bel26_melkor = {
+  if = {
+   limit = { NOT = { has_title = title:d_belalpha2_dark_cult } }
+   create_title_and_vassal_change = {
+    type = granted
+    save_scope_as = belalpha2_hof_change
+    add_claim_on_loss = no
+   }
+   title:d_belalpha2_dark_cult = {
+    change_title_holder = { holder = character:bel26_melkor change = scope:belalpha2_hof_change }
+   }
+   resolve_title_and_vassal_change = scope:belalpha2_hof_change
+  }
+  if = { limit = { has_title = title:h_bel_lord_of_darkness } set_primary_title_to = title:h_bel_lord_of_darkness }
+  else = { set_primary_title_to = title:k_bel_angband }
+  change_government = feudal_government
+ }
+}

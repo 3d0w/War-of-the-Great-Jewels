@@ -1,0 +1,6 @@
+﻿bel120_triple_raid_strength = { value = 25000 multiply = bel33_evil_host_factor round = yes }
+
+# Independent base strengths, with the original evil difficulty multiplier.
+bel123_triple_raid_strength_falas = { value = 20000 multiply = bel33_evil_host_factor round = yes }
+bel123_triple_raid_strength_doriath = { value = bel120_triple_raid_strength }
+bel123_triple_raid_strength_ossiriand = { value = 20000 multiply = bel33_evil_host_factor round = yes }

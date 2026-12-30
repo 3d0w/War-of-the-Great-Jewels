@@ -1,0 +1,91 @@
+﻿bm_bel116_angband = {
+ start_date = 5118.3.20
+ is_playable = yes
+ recommended = no
+ group = bm_group_bel_1a_116
+ weight = { value = 980 }
+ character = {
+  name = "bel116_angband_morgoth"
+  history_id = bel26_melkor
+  title = h_bel_lord_of_darkness
+  dynasty_house = house_bel26_bauglir
+  type = male
+  birth = 1.1.1
+  government = feudal_government
+  religion = dark_worship
+  culture = valar_fallen
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_EASY"
+  position = { 818 256 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel116_angband_fingolfin"
+  history_id = lineoffinwe5
+  title = e_noldor
+  dynasty_house = house_fingolfin
+  type = male
+  birth = 2032.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = noldor
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 374 410 }
+  animation = personality_honorable
+ }
+ character = {
+  name = "bel116_angband_maedhros"
+  history_id = lineoffeanor1
+  title = k_bel_himring
+  dynasty_house = house_feanor
+  type = male
+  birth = 2913.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = noldor
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 1155 532 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel116_angband_turgon"
+  history_id = lineoffingolfin2
+  title = k_gondolin
+  dynasty_house = house_fingolfin
+  type = male
+  birth = 3086.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = noldor
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_EASY"
+  position = { 633 578 }
+  animation = personality_rational
+ }
+ character = {
+  name = "bel116_angband_thingol"
+  history_id = lineofelwe1
+  title = e_bel_doriath
+  dynasty = dynasty_elwe
+  type = male
+  birth = 1085.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = sindar
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 898 788 }
+  animation = personality_honorable
+ }
+ character = {
+  name = "bel116_angband_finrod"
+  history_id = lineoffinarfin1
+  title = k_nargothrond
+  dynasty_house = house_finarfin
+  type = male
+  birth = 2894.1.1
+  government = elven_government
+  religion = faith_eldar
+  culture = noldor
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 376 868 }
+  animation = personality_honorable
+ }
+}

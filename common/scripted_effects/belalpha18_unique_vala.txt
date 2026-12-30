@@ -1,0 +1,12 @@
+belalpha18_unique_vala_character = {
+ if = { limit = { culture = culture:valar_fallen NOT = { this = character:bel26_melkor } }
+  remove_trait = valar
+  if = { limit = { has_trait = maiar } set_culture = culture:maiar_fallen }
+  else = { set_culture = culture:utumno_orcs }
+ }
+}
+belalpha18_unique_vala_global = {
+ if = { limit = { bel1497_early_start_trigger = yes }
+  every_living_character = { limit = { culture = culture:valar_fallen NOT = { this = character:bel26_melkor } } belalpha18_unique_vala_character = yes }
+ }
+}

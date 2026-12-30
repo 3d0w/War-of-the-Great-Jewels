@@ -1,0 +1,38 @@
+﻿# Character. Only the original elven rulers of the three courts are invited.
+# Check the actual seat and presence, never the sailed_west trait.
+kn130_king_stayed = {
+ kn130_character_in_aman = yes
+ is_landed = yes
+ is_imprisoned = no
+ is_landless_adventurer = no
+ bel124_uses_elven_holdings = yes
+ OR = {
+  AND = { this = character:lineofingwe2 has_title = title:k_valimar }
+  AND = { this = character:lineofolwe1 has_title = title:k_alqualonde }
+  AND = {
+   OR = {
+    this = character:lineoffinwe1
+    this = character:lineoffinwe3
+    this = character:lineoffinwe5
+    this = character:lineoffinwe8
+   }
+   has_title = title:k_tirion
+  }
+  # Formenos alone is a county. Only admit its lord if he also bears the Noldor crown.
+  AND = {
+   this = character:lineoffinwe3
+   has_title = title:c_formenos
+   has_title = title:e_noldor
+  }
+ }
+}
+
+# Regiment. Exclude ordinary regiments even if they have the same unit type.
+kn130_expedition_regiment = {
+ is_event_maa_regiment = yes
+ OR = { is_maa_type = $FIRST$ is_maa_type = $SECOND$ }
+ OR = {
+  NOT = { exists = regiment_owner }
+  regiment_owner = scope:kn130_captain
+ }
+}

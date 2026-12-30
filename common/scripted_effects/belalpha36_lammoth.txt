@@ -1,0 +1,73 @@
+﻿belalpha36_to_lammoth = {
+ if = { limit = { bel_pre_exile_bookmark = yes }
+
+ hidden_effect = { belalpha33_fingolfin_crown = yes add_character_flag = belalpha31_fingolfin_journey add_character_flag = belalpha36_lammoth_started commanding_army ?= { remove_commander = yes } }
+ hidden_effect = { belalpha38_prepare_story_travel = yes }
+ bel121_ice_route = yes
+ trigger_event = { id = bel121_exodus.7 days = 2 }
+
+ }
+ else = {
+
+ hidden_effect = { belalpha33_fingolfin_crown = yes add_character_flag = belalpha31_fingolfin_journey add_character_flag = belalpha36_lammoth_started commanding_army ?= { remove_commander = yes } }
+ hidden_effect = { belalpha38_prepare_story_travel = yes }
+ # The 1497 bookmark starts on the ice. Reuse the arrival watcher, but
+ # do not apply the pre-exile losses or start a second sea transition.
+ bel34_sail = { DEST = province:8173 }
+ trigger_event = { id = bel121_exodus.7 days = 2 }
+
+ }
+}
+belalpha36_to_mithrim = {
+ if = { limit = { has_global_variable = bel42_with_fingolfin } character:elewen_himring = { bel36_disembark = { DEST = province:8173 } bel34_sail = { DEST = title:c_bel_0049.title_province } } }
+ if = { limit = { has_global_variable = bel41_ice } character:lineoffinwe8 = { bel36_disembark = { DEST = province:8173 } bel34_sail = { DEST = title:c_bel_0049.title_province } } }
+ hidden_effect = { belalpha33_fingolfin_crown = yes commanding_army ?= { remove_commander = yes } }
+ hidden_effect = { belalpha38_prepare_story_travel = yes }
+ bel34_sail = { DEST = title:c_bel_0049.title_province }
+ trigger_event = { id = bel121_exodus.8 days = 2 }
+}
+belalpha36_clear_lammoth = {
+ every_living_character = { limit = { OR = { has_title = title:k_bel_angband this = character:bel26_melkor } }
+  every_maa_regiment = { limit = { is_maa_type = belalpha36_lammoth_rabble } destroy_maa_regiment = yes }
+  every_army = { every_army_maa_regiment = { limit = { is_maa_type = belalpha36_lammoth_rabble } destroy_maa_regiment = yes } }
+ }
+}
+belalpha36_lammoth_defeat = {
+ if = { limit = { has_global_variable = bel42_with_fingolfin } character:elewen_himring = { bel42_other_departure = yes } }
+ if = { limit = { has_global_variable = bel41_ice } character:lineoffinwe8 = { trigger_event = bel41.13 } }
+ character:lineoffinwe5 = { add_character_flag = belalpha36_lammoth_failed }
+ if = { limit = { has_global_variable = bel41_ice has_global_variable = bel39_betrayed }
+  character:lineoffinwe8 ?= { if = { limit = { is_alive = yes } trigger_event = { id = belalpha36.90 days = 3 } } }
+ }
+ character:lineoffingolfin1 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle } } }
+ character:lineoffingolfin2 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle } } }
+ character:lineoffingolfin4 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle } } }
+ character:lineoffinwe5 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle } } }
+}
+belalpha36_lammoth_battle = {
+ if = { limit = { side_primary_participant = character:lineoffinwe5 enemy_side.side_primary_participant = { has_title = title:k_bel_angband } character:lineoffinwe5 = { has_character_flag = belalpha36_lammoth_pending } }
+  character:lineoffinwe5 = {
+   belalpha38_read_host = yes
+   if = { limit = { bel_pre_exile_bookmark = yes } add_character_flag = bel117_lammoth_participant bel120_capture_survivors = yes if = { limit = { has_global_variable = bel41_ice } character:lineoffinwe8 ?= { add_character_flag = bel117_lammoth_participant bel120_capture_survivors = yes } } }
+   every_character_war = { limit = { using_cb = belalpha36_lammoth_ambush } end_war = defender }
+  }
+ }
+ else_if = { limit = { enemy_side.side_primary_participant = character:lineoffinwe5 side_primary_participant = { has_title = title:k_bel_angband } character:lineoffinwe5 = { has_character_flag = belalpha36_lammoth_pending } }
+  character:lineoffinwe5 = { every_character_war = { limit = { using_cb = belalpha36_lammoth_ambush } end_war = attacker } }
+ }
+}
+
+# Lammoth is a forced battle. Only the defenders' available armies are staged.
+# The separate manual muster never moves an army that is already on the map.
+bel45_muster = {
+ save_scope_as = bel45_captain
+ every_army = {
+  limit = {
+   army_owner = scope:bel45_captain is_army_in_combat = no is_army_in_siege = no
+   NOT = { location = province:8173 }
+  }
+  set_army_location = province:8173
+ }
+ province:8173 = { save_scope_as = bel133_assembly }
+ bel133_muster_here = { NAME = $NAME$ }
+}

@@ -1,0 +1,13 @@
+﻿# Only the historical rulers take the oath. It is not reimposed on later owners.
+on_game_start_after_lobby = { on_actions = { bel166_palisor_dukes } }
+bel166_palisor_dukes = {
+    trigger = { game_start_date = 5118.3.20 }
+    effect = {
+        character:bel165_fankil_orc ?= {
+            bel166_palisor_oath = { DUCHY = d_bel166_ash CAPITAL = c_bel166_ash_01 }
+        }
+        character:bel165_fankil_goblin ?= {
+            bel166_palisor_oath = { DUCHY = d_bel166_echo CAPITAL = c_bel166_echo_01 }
+        }
+    }
+}

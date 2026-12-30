@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ bel120_union_host: "诺多联合大军"
+ bel120_union_t: "诺多联合大军"
+ bel120_union_d: "同伴们在同一面旗帜下集结。\n\n原有军队：[ROOT.Char.MakeScope.Var('bel120_union_before').GetValue|0]\n加入的战士：[ROOT.Char.MakeScope.Var('bel120_union_incoming').GetValue|0]\n联合军队：[ROOT.Char.MakeScope.Var('bel120_union_total').GetValue|0]"
+ bel120_union_a: "我们将一同前进。"
+ bel120_raid_warning_a: "拿起武器！"
+ bel120_raid_falas_t: "安格班的阴影 — 埃格拉瑞斯特"
+ bel120_raid_falas_d: "魔苟斯已返回安格班。斥候报告一支半兽人军队正在向埃格拉瑞斯特进军。敌人已向我们宣战。我们必须召集战士。"
+ bel120_raid_doriath_t: "安格班的阴影 — 布瑞希尔"
+ bel120_raid_doriath_d: "魔苟斯已返回安格班。斥候报告一支半兽人军队正在向布瑞希尔进军。敌人已向我们宣战。我们必须召集战士。"
+ bel120_raid_ossiriand_t: "安格班的阴影 — 拉斯洛瑞尔"
+ bel120_raid_ossiriand_d: "魔苟斯已返回安格班。斥候报告一支半兽人军队正在向拉斯洛瑞尔进军。敌人已向我们宣战。我们必须召集战士。"

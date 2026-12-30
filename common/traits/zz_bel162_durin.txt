@@ -1,0 +1,19 @@
+﻿# Durin I alone. His other incarnations still use dwarf_father.
+bel162_durin_deathless = {
+    icon = "ukhzad.dds"
+    category = fame
+    random_creation = 0
+    shown_in_ruler_designer = no
+    genetic = no
+    inherit_chance = 0
+    birth = 0
+
+    monthly_prestige = 1
+    monthly_dynasty_prestige = 0.25
+    stewardship = 2
+    vassal_opinion = 10
+
+    # Age at 5627.1.4: (5627 - 1500) + 1985 from dwarven_racial.0100 = 6112.
+    # First health roll: 52 + 190 (Longbeards) + 70 (Father) + 5800 = 6112.
+    life_expectancy = 5800
+}

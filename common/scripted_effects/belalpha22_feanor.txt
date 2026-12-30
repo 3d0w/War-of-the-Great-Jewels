@@ -1,0 +1,67 @@
+﻿belalpha22_start_journey = {
+ if = { limit = { is_alive = yes is_travelling = no NOT = { has_character_flag = belalpha22_arrived } }
+  if = { limit = { NOT = { has_character_flag = belalpha32_departure_ready } }
+   if = { limit = { exists = domicile NOT = { domicile.domicile_location = title:c_bel_0047.title_province } }
+    domicile = { move_domicile = title:c_bel_0047.title_province }
+   }
+   bel133_camp_arrival = yes
+   add_character_flag = belalpha32_departure_ready
+  }
+  belalpha32_roaming_crown = yes
+  hidden_effect = { belalpha38_prepare_story_travel = yes }
+ bel34_sail = { DEST = province:8207 }
+ trigger_event = { id = bel121_exodus.9 days = 2 }
+ }
+}
+belalpha22_settle = {
+ belalpha29_begin_barad = yes
+}
+belalpha22_start_pursuit = {
+ add_character_flag = belalpha22_pursuing
+ add_character_modifier = { modifier = belalpha22_feanor_fury }
+ if = { limit = { character:bel26_melkor = { has_title = title:k_bel_angband } }
+  start_war = { cb = bel1112_recover_silmarils_angband target = character:bel26_melkor target_title = title:c_bel_naur_dur target_title = title:c_bel_0464 target_title = title:c_bel_0471 target_title = title:c_bel_0479 target_title = title:c_bel_0470 }
+ }
+ else = { start_war = { cb = belalpha22_recover_silmarils target = character:bel26_melkor } }
+ hidden_effect = { trigger_event = { id = belalpha22.21 days = 1 } }
+}
+belalpha22_check_first_battle = {
+ character:lineoffinwe3 = {
+  if = { limit = {
+   is_alive = yes has_character_flag = belalpha22_pursuing
+   NOT = { has_character_flag = belalpha22_duel_started }
+   belalpha22_feanor_in_battle = yes
+  }
+   add_character_flag = belalpha22_duel_started
+   trigger_event = belalpha22.3
+  }
+ }
+}
+belalpha22_remove_balrogs = {
+ character:bel26_melkor = {
+  every_maa_regiment = { limit = { is_maa_type = belalpha10_gothmog } add_to_list = belalpha22_gothmog_regiments }
+  every_army = { every_army_maa_regiment = { limit = { is_maa_type = belalpha10_gothmog NOT = { is_in_list = belalpha22_gothmog_regiments } } add_to_list = belalpha22_gothmog_regiments } }
+  every_maa_regiment = { limit = { is_maa_type = bel1497_balrog } add_to_list = belalpha22_balrog_regiments }
+  every_army = { every_army_maa_regiment = { limit = { is_maa_type = bel1497_balrog NOT = { is_in_list = belalpha22_balrog_regiments } } add_to_list = belalpha22_balrog_regiments } }
+  every_in_list = { list = belalpha22_gothmog_regiments destroy_maa_regiment = yes }
+  set_variable = { name = belalpha22_balrogs_to_remove value = 2 }
+  every_in_list = {
+   list = belalpha22_balrog_regiments
+   if = { limit = { character:bel26_melkor.var:belalpha22_balrogs_to_remove > 0 }
+    if = { limit = { maa_max_troops_count <= character:bel26_melkor.var:belalpha22_balrogs_to_remove }
+     save_scope_value_as = { name = belalpha22_removed value = maa_max_troops_count }
+     character:bel26_melkor = { change_variable = { name = belalpha22_balrogs_to_remove subtract = scope:belalpha22_removed } }
+     destroy_maa_regiment = yes
+    }
+    else = {
+     save_scope_value_as = { name = belalpha22_survivors value = { value = maa_current_troops_count subtract = character:bel26_melkor.var:belalpha22_balrogs_to_remove min = 0 } }
+     change_maa_regiment_size = { value = character:bel26_melkor.var:belalpha22_balrogs_to_remove multiply = -1 }
+     change_maa_troops_count = { value = scope:belalpha22_survivors subtract = maa_current_troops_count }
+     character:bel26_melkor = { set_variable = { name = belalpha22_balrogs_to_remove value = 0 } }
+    }
+   }
+  }
+  remove_variable = belalpha22_balrogs_to_remove
+  add_character_flag = belalpha22_gothmog_slain
+ }
+}

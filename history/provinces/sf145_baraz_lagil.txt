@@ -1,0 +1,256 @@
+﻿# One county capital per underground province.
+10693 = { # b_sf_03
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = economic_specialization_01
+  buildings = { dwarven_depths_05 dwarven_quarry_03 dwarven_crafts_02 dwarven_roads_02 }
+ }
+}
+10691 = { # b_sf_01
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_roads_02 dwarven_vaults_01 }
+ }
+}
+10692 = { # b_sf_02
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  effect = { add_province_modifier = mining_peridot_province_modifier }
+  buildings = { dwarven_depths_02 dwarven_toolmaker_guild_01 peridot_mines_01 }
+ }
+}
+10694 = { # b_sf_04
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  effect = { add_province_modifier = mining_onyx_province_modifier }
+  buildings = { dwarven_depths_02 onyx_mines_02 }
+ }
+}
+10695 = { # b_sf_05
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_crafts_02 dwarven_vaults_01 }
+ }
+}
+10696 = { # b_sf_06
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  effect = { add_province_modifier = mining_quartz_province_modifier }
+  buildings = { dwarven_depths_02 quartz_mines_01 }
+ }
+}
+10699 = { # b_sf_09
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = military_specialization_01
+  buildings = { dwarven_depths_05 dwarven_roads_03 dwarven_crafts_02 dwarven_vaults_02 }
+ }
+}
+10697 = { # b_sf_07
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_02 dwarven_armory_02 dwarven_pike_barracks_02 }
+ }
+}
+10698 = { # b_sf_08
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_ale_house_01 dwarven_roads_01 }
+ }
+}
+10700 = { # b_sf_10
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_fungal_farm_02 dwarven_crafts_01 }
+ }
+}
+10701 = { # b_sf_11
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_ale_house_01 }
+ }
+}
+10705 = { # b_sf_15
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = glory_specialization_01
+  special_building_slot = bel08_bavor_hall
+  special_building = bel08_bavor_hall
+  buildings = { dwarven_depths_06 dwarven_crafts_03 dwarven_vaults_03 dwarven_roads_03 dwarven_toolmaker_guild_03 }
+ }
+}
+10702 = { # b_sf_12
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  effect = { add_province_modifier = mining_silver_province_modifier }
+  buildings = { dwarven_depths_02 silver_mines_01 }
+ }
+}
+10703 = { # b_sf_13
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_crafts_02 dwarven_vaults_02 }
+ }
+}
+10704 = { # b_sf_14
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_armory_02 dwarven_hi_barracks_02 }
+ }
+}
+10706 = { # b_sf_16
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_crafts_02 }
+ }
+}
+10707 = { # b_sf_17
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  effect = { add_province_modifier = mining_iron_province_modifier }
+  buildings = { dwarven_depths_02 iron_mines_01 }
+ }
+}
+10710 = { # b_sf_20
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = economic_specialization_01
+  buildings = { dwarven_depths_05 dwarven_crafts_03 dwarven_hi_barracks_02 dwarven_toolmaker_guild_02 }
+ }
+}
+10708 = { # b_sf_18
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  effect = { add_province_modifier = mining_copper_province_modifier }
+  buildings = { dwarven_depths_02 copper_mines_01 }
+ }
+}
+10709 = { # b_sf_19
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_fungal_farm_02 dwarven_roads_01 }
+ }
+}
+10711 = { # b_sf_21
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  effect = { add_province_modifier = mining_iron_province_modifier }
+  buildings = { dwarven_depths_02 iron_mines_02 }
+ }
+}
+10712 = { # b_sf_22
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_quarry_02 dwarven_vaults_01 }
+ }
+}
+10859 = { # b_sf_28
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_roads_01 dwarven_toolmaker_guild_01 }
+ }
+}
+10860 = { # b_sf_29
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_roads_01 dwarven_crafts_01 }
+ }
+}
+10861 = { # b_sf_30
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_02 dwarven_armory_02 dwarven_pike_barracks_02 }
+ }
+}
+10714 = { # b_sf_24
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  duchy_capital_building = military_specialization_01
+  buildings = { dwarven_depths_05 dwarven_armory_02 dwarven_pike_barracks_02 dwarven_archer_barracks_02 dwarven_roads_03 }
+ }
+}
+10713 = { # b_sf_23
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_03 dwarven_vaults_02 dwarven_roads_02 }
+ }
+}
+10715 = { # b_sf_25
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_ale_house_02 }
+ }
+}
+10716 = { # b_sf_26
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  buildings = { dwarven_depths_02 dwarven_fungal_farm_01 }
+ }
+}
+10717 = { # b_sf_27
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ holding = dwarven_holding
+ 4906.1.1 = {
+  effect = { add_province_modifier = mining_amethyst_province_modifier }
+  buildings = { dwarven_depths_02 amethyst_mines_01 }
+ }
+}

@@ -1,0 +1,229 @@
+﻿bel132_gondolin_open_search = {
+ if = {
+  limit = { bel132_gondolin_can_search = yes }
+  save_scope_as = bel132_gondolin_patron
+  clear_variable_list = bel132_gondolin_candidates
+  every_courtier = {
+   limit = { bel132_gondolin_agent_eligible = yes }
+   scope:bel132_gondolin_patron = { add_to_variable_list = { name = bel132_gondolin_candidates target = prev } }
+  }
+  every_vassal_or_below = {
+   limit = { bel132_gondolin_agent_eligible = yes }
+   scope:bel132_gondolin_patron = { add_to_variable_list = { name = bel132_gondolin_candidates target = prev } }
+  }
+  if = {
+   limit = { any_in_list = { variable = bel132_gondolin_candidates always = yes } }
+   if = {
+    limit = { is_ai = yes }
+    ordered_in_list = {
+     variable = bel132_gondolin_candidates
+     limit = { bel132_gondolin_agent_eligible = yes }
+     order_by = intrigue
+     max = 1
+     check_range_bounds = no
+     save_scope_as = bel132_gondolin_agent
+    }
+    bel132_gondolin_dispatch_agent = yes
+   }
+   else = {
+    add_character_flag = { flag = bel132_gondolin_choosing days = 30 }
+    trigger_event = bel132_gondolin.1
+   }
+  }
+ }
+}
+
+bel132_gondolin_dispatch_agent = {
+ remove_character_flag = bel132_gondolin_choosing
+ clear_variable_list = bel132_gondolin_candidates
+ save_scope_as = bel132_gondolin_patron
+ if = {
+  limit = {
+   bel132_gondolin_can_search = yes
+   scope:bel132_gondolin_agent ?= { bel132_gondolin_agent_eligible = yes }
+  }
+  add_character_flag = bel132_gondolin_searching
+  set_variable = { name = bel132_gondolin_active_agent value = scope:bel132_gondolin_agent }
+  if = {
+   limit = { any_councillor = { this = scope:bel132_gondolin_agent } }
+   always_fire_councillor = scope:bel132_gondolin_agent
+  }
+  scope:bel132_gondolin_agent = {
+   set_variable = { name = bel132_gondolin_active_patron value = scope:bel132_gondolin_patron }
+   set_variable = { name = gone_adventuring value = yes days = 366 }
+   add_character_modifier = { modifier = bel132_gondolin_searching_modifier days = 366 }
+   trigger_event = { id = bel132_gondolin.6 days = 365 }
+  }
+  trigger_event = { id = bel132_gondolin.2 days = 365 }
+  if = { limit = { is_ai = no } trigger_event = bel132_gondolin.5 }
+ }
+}
+
+bel132_gondolin_release_agent = {
+ if = {
+  limit = { has_variable = bel132_gondolin_active_patron }
+  remove_variable = gone_adventuring
+  remove_variable = bel132_gondolin_active_patron
+  remove_character_modifier = bel132_gondolin_searching_modifier
+ }
+}
+
+bel132_gondolin_finish_search = {
+ if = {
+  limit = { has_character_flag = bel132_gondolin_searching }
+  remove_character_flag = bel132_gondolin_searching
+  save_scope_as = bel132_gondolin_patron
+  var:bel132_gondolin_active_agent ?= { save_scope_as = bel132_gondolin_agent }
+  if = {
+   limit = { bel132_gondolin_seeker = yes }
+   if = {
+    limit = { bel132_gondolin_stands = yes }
+    if = {
+     limit = {
+      scope:bel132_gondolin_agent ?= {
+       is_alive = yes
+       is_imprisoned = no
+       var:bel132_gondolin_active_patron ?= scope:bel132_gondolin_patron
+      }
+     }
+     random = {
+      chance = scope:bel132_gondolin_agent.bel132_gondolin_discovery_chance
+      add_character_flag = bel132_gondolin_knows_gate
+     }
+    }
+    if = {
+     limit = { has_character_flag = bel132_gondolin_knows_gate }
+     if = { limit = { is_ai = no } trigger_event = bel132_gondolin.3 }
+    }
+    else = {
+     add_character_flag = { flag = bel132_gondolin_cooldown years = 5 }
+     if = { limit = { is_ai = no } trigger_event = bel132_gondolin.4 }
+    }
+   }
+   else = { if = { limit = { is_ai = no } trigger_event = bel132_gondolin.9 } }
+  }
+  scope:bel132_gondolin_agent ?= { bel132_gondolin_release_agent = yes }
+  remove_variable = bel132_gondolin_active_agent
+ }
+}
+
+
+bel132_gondolin_begin_war = {
+ if = {
+  limit = {
+   bel132_gondolin_can_attack = yes
+   NOR = {
+    has_character_flag = bel132_gondolin_war_active
+    is_at_war_with = title:k_gondolin.holder
+    has_truce = title:k_gondolin.holder
+   }
+  }
+  add_character_flag = bel132_gondolin_war_from_decision
+  start_war = {
+   cb = bel132_gondolin_cb
+   target = title:k_gondolin.holder
+   target_title = title:c_bel_0544
+  }
+  remove_character_flag = bel132_gondolin_war_from_decision
+ }
+}
+
+bel132_gondolin_rally_defenders = {
+ scope:defender = {
+  if = { limit = { is_ai = no } trigger_event = bel132_gondolin.7 }
+  every_vassal_or_below = {
+   limit = {
+    is_alive = yes
+    is_ruler = yes
+    is_wastelands = no
+    NOT = { this = scope:attacker }
+   }
+   save_temporary_scope_as = bel132_new_defender
+   scope:war = {
+    if = {
+     limit = {
+      NOR = {
+       any_war_attacker = { this = scope:bel132_new_defender }
+       any_war_defender = { this = scope:bel132_new_defender }
+      }
+     }
+     add_defender = scope:bel132_new_defender
+    }
+   }
+   if = { limit = { is_ai = no } trigger_event = bel132_gondolin.7 }
+  }
+ }
+}
+
+bel132_gondolin_fall = {
+ # Freeze the vassal list before transferring holdings and destroying titles.
+ # Independent allies are not included in the fall of the city's houses.
+ scope:defender = {
+  add_to_list = bel132_gondolin_defending_rulers
+  every_vassal_or_below = {
+   limit = { is_alive = yes is_ruler = yes is_wastelands = no }
+   add_to_list = bel132_gondolin_defending_rulers
+  }
+ }
+ title:k_gondolin = {
+  add_to_list = bel132_gondolin_old_titles
+  every_in_de_jure_hierarchy = {
+   limit = {
+    tier = tier_duchy
+    holder ?= { is_in_list = bel132_gondolin_defending_rulers }
+   }
+   add_to_list = bel132_gondolin_old_titles
+  }
+ }
+ every_county = {
+  limit = {
+   title_province ?= { geographical_region = bel124_hidden_gondolin_region }
+   holder ?= { is_in_list = bel132_gondolin_defending_rulers }
+  }
+  add_to_list = bel132_gondolin_razed_counties
+ }
+ set_global_variable = { name = bel132_gondolin_fallen value = yes }
+ every_in_list = {
+  list = bel132_gondolin_razed_counties
+  every_county_province = {
+    if = { limit = { has_building = bel1112_gondolin_colonie } remove_building = bel1112_gondolin_colonie }
+    if = { limit = { has_building = bel1112_gondolin_palace } remove_building = bel1112_gondolin_palace }
+    if = { limit = { has_building = bel1112_orfalch_gates } remove_building = bel1112_orfalch_gates }
+    if = { limit = { has_building = bel1112_turgon_tower } remove_building = bel1112_turgon_tower }
+    if = { limit = { has_building = bel1113_fountain } remove_building = bel1113_fountain }
+    if = { limit = { has_building = bel1113_hammer_forges } remove_building = bel1113_hammer_forges }
+    if = { limit = { has_building = bel1113_great_market } remove_building = bel1113_great_market }
+    if = { limit = { has_building = bel1113_folkwell_square } remove_building = bel1113_folkwell_square }
+    if = { limit = { has_building = bel1113_north_gate } remove_building = bel1113_north_gate }
+    if = { limit = { has_building = bel1113_main_gate } remove_building = bel1113_main_gate }
+    if = { limit = { has_building = bel1113_snow_tower } remove_building = bel1113_snow_tower }
+    if = { limit = { has_building = bel1113_swallow_range } remove_building = bel1113_swallow_range }
+    if = { limit = { has_building = bel1113_mole_quarter } remove_building = bel1113_mole_quarter }
+    if = { limit = { has_building = bel1113_gar_anion } remove_building = bel1113_gar_anion }
+    if = { limit = { has_building = bel1113_wing_quarter } remove_building = bel1113_wing_quarter }
+}
+  make_settlement_county_wilderness = { COUNTY = this }
+ }
+ every_in_list = {
+  list = bel132_gondolin_old_titles
+  save_temporary_scope_as = bel132_gondolin_fallen_title
+  holder ?= { destroy_title = scope:bel132_gondolin_fallen_title }
+ }
+ every_in_list = {
+  list = bel132_gondolin_defending_rulers
+  if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = scope:attacker } }
+ }
+ scope:attacker = {
+  remove_character_flag = bel132_gondolin_war_active
+  if = { limit = { is_ai = no } trigger_event = bel132_gondolin.8 }
+ }
+}
+
+bel130_discover_gondolin = {
+ var:bel132_gondolin_active_agent ?= { bel132_gondolin_release_agent = yes }
+ remove_variable = bel132_gondolin_active_agent
+ clear_variable_list = bel132_gondolin_candidates
+ remove_character_flag = bel132_gondolin_searching
+ remove_character_flag = bel132_gondolin_choosing
+ add_character_flag = bel132_gondolin_knows_gate
+}

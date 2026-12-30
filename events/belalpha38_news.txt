@@ -1,0 +1,9 @@
+namespace = belalpha38
+belalpha38.10 = { type = character_event window = fullscreen_event theme = battle
+ title = belalpha38.10.t desc = belalpha38.10.desc
+ override_background = { reference = balrog_struggle_start }
+ trigger = { is_ai = no }
+ option = { name = { trigger = { faith_is_evil = yes } text = belalpha38.10.evil } name = belalpha38.10.a }
+
+ immediate = { show_as_tooltip = { add_elven_hope_global_effect = { VALUE = 20 HOPE_EFFECT = effect_belalpha38_balrogs_defeated } } }
+}

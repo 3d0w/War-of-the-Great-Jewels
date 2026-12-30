@@ -1,0 +1,20 @@
+belalpha39_beleriand_hope = {
+ situation:elven_hope_situation = {
+  every_situation_sub_region = { limit = { has_variable = beleriand_hope_value }
+   change_variable = { name = beleriand_hope_value add = $VALUE$ } save_scope_as = beleriand_situation
+  }
+  update_beleriand_phase_effect = yes
+ }
+ if = { limit = { exists = scope:beleriand_situation } if = { limit = { is_alive = yes } create_elven_catalyst_for_history = { VALUE = $VALUE$ HOPE_EFFECT = $REASON$ SITUATION_REGION = beleriand_situation } }
+ else = { character:lineoffinwe8 = { if = { limit = { is_alive = yes } create_elven_catalyst_for_history = { VALUE = $VALUE$ HOPE_EFFECT = $REASON$ SITUATION_REGION = beleriand_situation } } } } }
+}
+
+belalpha39_feanor_death_news = {
+ if = { limit = { NOT = { has_global_variable = belalpha39_feanor_death_announced } }
+  set_global_variable = { name = belalpha39_feanor_death_announced value = yes }
+  belalpha39_beleriand_hope = { VALUE = -20 REASON = effect_belalpha39_feanor_death }
+  if = { limit = { OR = { NOT = { bel_pre_exile_bookmark = yes } has_global_variable = bel47_gothmog_killed_feanor } }
+   every_player = { trigger_event = belalpha39.10 }
+  }
+ }
+}

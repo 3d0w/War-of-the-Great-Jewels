@@ -1,0 +1,765 @@
+﻿# Revised history for the 116 First Age start.
+
+d_laamp_bel125_beor = {
+	5118.3.20 = {
+		holder = bel125_116_beor
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}
+
+d_laamp_bel125_haleth = {
+	5118.3.20 = {
+		holder = bel125_116_haleth
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}
+
+d_laamp_bel125_hador = {
+	5118.3.20 = {
+		holder = bel125_116_hador
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}
+
+d_laamp_bel125_bor = {
+	5118.3.20 = {
+		holder = bel125_116_bor
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}
+
+d_laamp_bel125_ulfang = {
+	5118.3.20 = {
+		holder = bel125_116_ulfang
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}
+
+d_laamp_bel125_lorgan = {
+	5118.3.20 = {
+		holder = bel125_116_lorgan
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}
+
+b_dru_bhuta = {
+	5118.3.20 = {
+		holder = bel125_116_dru
+		liege = c_dru_bhuta
+		government = tribal_government
+	}
+}
+
+b_dhurghud = {
+	5118.3.20 = {
+		holder = bel125_116_dru
+		liege = c_dhurghud
+		government = tribal_government
+	}
+}
+
+b_lond_daer = {
+	5118.3.20 = {
+		holder = bel125_116_daen
+		liege = c_lond_daer
+		government = tribal_government
+	}
+}
+
+b_barad_colgrin = {
+	5118.3.20 = {
+		holder = bel125_116_daen
+		liege = c_colgrin
+		government = tribal_government
+	}
+}
+
+b_fadairigh = {
+	5118.3.20 = {
+		holder = bel125_116_daen
+		liege = c_fadairigh
+		government = tribal_government
+	}
+}
+
+b_tirith_thoron = {
+	5118.3.20 = {
+		holder = bel125_116_northron
+		liege = c_thoron
+		government = tribal_government
+	}
+}
+
+b_ursh_lanna = {
+	5118.3.20 = {
+		holder = bel125_116_northron
+		liege = c_ursh_lanna
+		government = tribal_government
+	}
+}
+
+b_dam_murgula = {
+	5118.3.20 = {
+		holder = bel125_116_northron
+		liege = c_murgula
+		government = tribal_government
+	}
+}
+
+b_burh_anthar = {
+	5118.3.20 = {
+		holder = bel126_northron_lord_1
+		liege = c_anthar
+		government = tribal_government
+	}
+}
+
+b_framsburg = {
+	5118.3.20 = {
+		holder = bel125_116_dwergwine
+		liege = c_framsburg
+		government = tribal_government
+	}
+}
+
+b_frumgarsburg = {
+	5118.3.20 = {
+		holder = bel125_116_dwergwine
+		liege = c_mithlin_vale
+		government = tribal_government
+	}
+}
+
+b_nordenburg = {
+	5118.3.20 = {
+		holder = bel125_116_dwergwine
+		liege = c_feorlond
+		government = tribal_government
+	}
+}
+
+b_thallbad = {
+	5118.3.20 = {
+		holder = bel125_116_hithaeglirim
+		liege = c_central_high_pass
+		government = tribal_government
+	}
+}
+
+b_andrath = {
+	5118.3.20 = {
+		holder = bel125_116_hithaeglirim
+		liege = c_western_high_pass
+		government = tribal_government
+	}
+}
+
+b_paduland = {
+	5118.3.20 = {
+		holder = bel125_116_hithaeglirim
+		liege = c_eastern_high_pass
+		government = tribal_government
+	}
+}
+
+b_fornost_erain = {
+	5118.3.20 = {
+		holder = bel125_116_eriadorim
+		liege = c_fornost
+		government = tribal_government
+	}
+}
+
+b_bree = {
+	5118.3.20 = {
+		holder = bel125_116_eriadorim
+		liege = c_bree
+		government = tribal_government
+	}
+}
+
+b_foradgobel = {
+	5118.3.20 = {
+		holder = bel125_116_eriadorim
+		liege = c_cardhbain
+		government = tribal_government
+	}
+}
+
+b_athilin = {
+	5118.3.20 = {
+		holder = bel126_eriadorim_lord_1
+		liege = c_athilin
+		government = tribal_government
+	}
+}
+
+b_endroth = {
+	5118.3.20 = {
+		holder = bel126_eriadorim_lord_2
+		liege = c_endroth
+		government = tribal_government
+	}
+}
+
+b_rhunlest = {
+	5118.3.20 = {
+		holder = bel126_eriadorim_lord_3
+		liege = c_rhunlest
+		government = tribal_government
+	}
+}
+
+b_maegoth = {
+	5118.3.20 = {
+		holder = bel126_eriadorim_lord_4
+		liege = c_fenddim
+		government = tribal_government
+	}
+}
+
+b_pelepelplu = {
+	5118.3.20 = {
+		holder = bel125_116_khailuza
+		liege = c_pelepelplu
+		government = tribal_government
+	}
+}
+
+b_hamadan = {
+	5118.3.20 = {
+		holder = bel125_116_khailuza
+		liege = c_hamadan
+		government = tribal_government
+	}
+}
+
+b_bhantrif = {
+	5118.3.20 = {
+		holder = bel125_116_khailuza
+		liege = c_bhantrif
+		government = tribal_government
+	}
+}
+
+b_rhagai = {
+	5118.3.20 = {
+		holder = bel126_khailuza_lord_1
+		liege = c_rhagai
+		government = tribal_government
+	}
+}
+
+b_roshan = {
+	5118.3.20 = {
+		holder = bel126_khailuza_lord_2
+		liege = c_roshan
+		government = tribal_government
+	}
+}
+
+b_chalorya = {
+	5118.3.20 = {
+		holder = bel126_khailuza_lord_3
+		liege = c_chalorya
+		government = tribal_government
+	}
+}
+
+d_farakan = {
+	5118.3.20 = {
+		holder = bel125_116_sare
+		liege = 0
+		government = tribal_government
+	}
+}
+
+b_farabas = {
+	5118.3.20 = {
+		holder = bel125_116_sare
+		liege = c_farabas
+		government = tribal_government
+	}
+}
+
+b_urich_asare = {
+	5118.3.20 = {
+		holder = bel125_116_sare
+		liege = c_urich_asare
+		government = tribal_government
+	}
+}
+
+b_ogamad = {
+	5118.3.20 = {
+		holder = bel125_116_sare
+		liege = c_ogamad
+		government = tribal_government
+	}
+}
+
+b_sirul = {
+	5118.3.20 = {
+		holder = bel126_sare_lord_1
+		liege = c_sirul
+		government = tribal_government
+	}
+}
+
+b_isarak = {
+	5118.3.20 = {
+		holder = bel126_sare_lord_2
+		liege = c_isarak
+		government = tribal_government
+	}
+}
+
+b_mumarak = {
+	5118.3.20 = {
+		holder = bel126_sare_lord_3
+		liege = c_mumarak
+		government = tribal_government
+	}
+}
+
+b_sek_amumak = {
+	5118.3.20 = {
+		holder = bel126_sare_lord_4
+		liege = c_sek_amumak
+		government = tribal_government
+	}
+}
+
+b_amaru = {
+	5118.3.20 = {
+		holder = bel125_116_akanali
+		liege = c_amaru
+		government = tribal_government
+	}
+}
+
+b_amudak = {
+	5118.3.20 = {
+		holder = bel125_116_akanali
+		liege = c_amudak
+		government = tribal_government
+	}
+}
+
+b_oskanda = {
+	5118.3.20 = {
+		holder = bel125_116_akanali
+		liege = c_oskanda
+		government = tribal_government
+	}
+}
+
+b_ruak_aji = {
+	5118.3.20 = {
+		holder = bel126_akanali_lord_1
+		liege = c_ruak_aji
+		government = tribal_government
+	}
+}
+
+b_mpero_arunji = {
+	5118.3.20 = {
+		holder = bel126_akanali_lord_2
+		liege = c_mpero_arunji
+		government = tribal_government
+	}
+}
+
+b_ntose = {
+	5118.3.20 = {
+		holder = bel126_akanali_lord_3
+		liege = c_ntose
+		government = tribal_government
+	}
+}
+
+b_ara_rubu = {
+	5118.3.20 = {
+		holder = bel126_akanali_lord_4
+		liege = c_rubu
+		government = tribal_government
+	}
+}
+
+d_ahavayiisi = {
+	5118.3.20 = {
+		holder = bel125_116_ambason
+		liege = 0
+		government = tribal_government
+	}
+}
+
+b_maakahava = {
+	5118.3.20 = {
+		holder = bel125_116_ambason
+		liege = c_maakahava
+		government = tribal_government
+	}
+}
+
+b_sega_skazand = {
+	5118.3.20 = {
+		holder = bel125_116_ambason
+		liege = c_skazantar
+		government = tribal_government
+	}
+}
+
+b_skand_ambason = {
+	5118.3.20 = {
+		holder = bel125_116_ambason
+		liege = c_ambason
+		government = tribal_government
+	}
+}
+
+b_duuribaatha = {
+	5118.3.20 = {
+		holder = bel126_ambason_lord_1
+		liege = c_duuribaatha
+		government = tribal_government
+	}
+}
+
+b_mistrand = {
+	5118.3.20 = {
+		holder = bel125_116_talathrim
+		liege = c_mistrand
+		government = tribal_government
+	}
+}
+
+b_crispa = {
+	5118.3.20 = {
+		holder = bel125_116_talathrim
+		liege = c_crispa
+		government = tribal_government
+	}
+}
+
+b_tset_tareha = {
+	5118.3.20 = {
+		holder = bel125_116_talathrim
+		liege = c_tareha
+		government = tribal_government
+	}
+}
+
+b_pitarana = {
+	5118.3.20 = {
+		holder = bel126_talathrim_lord_1
+		liege = c_pitarana
+		government = tribal_government
+	}
+}
+
+b_astrel = {
+	5118.3.20 = {
+		holder = bel126_talathrim_lord_2
+		liege = c_astrel
+		government = tribal_government
+	}
+}
+
+b_dilgul = {
+	5118.3.20 = {
+		holder = bel126_talathrim_lord_3
+		liege = c_dilgul
+		government = tribal_government
+	}
+}
+
+b_egil_dorn = {
+	5118.3.20 = {
+		holder = bel126_talathrim_lord_4
+		liege = c_nabal_mayzri
+		government = tribal_government
+	}
+}
+
+b_korlan = {
+	5118.3.20 = {
+		holder = bel125_116_koronandi
+		liege = c_korlan
+		government = republic_government
+	}
+}
+
+b_keadai = {
+	5118.3.20 = {
+		holder = bel125_116_koronandi
+		liege = c_kinande
+		government = republic_government
+	}
+}
+
+b_koros = {
+	5118.3.20 = {
+		holder = bel125_116_koronandi
+		liege = c_koros
+		government = republic_government
+	}
+}
+
+b_langonande = {
+	5118.3.20 = {
+		holder = bel126_koronandi_lord_1
+		liege = c_langonande
+		government = republic_government
+	}
+}
+
+b_tudat = {
+	5118.3.20 = {
+		holder = bel126_koronandi_lord_2
+		liege = c_tudat
+		government = republic_government
+	}
+}
+
+e_palisor = {
+ 5078.1.1 = { holder = 0 }
+}
+
+d_bel_hildorien = {
+	5118.3.20 = {
+		holder = bel125_116_elmir
+		liege = 0
+		government = tribal_government
+	}
+
+	5078.1.1 = {
+		holder = bel125_116_elmir_ancestor3
+		liege = 0
+		government = tribal_government
+	}
+	5113.1.1 = {
+		holder = bel125_116_elmir
+		liege = 0
+		government = tribal_government
+	}
+}
+
+b_bel_hildorien = {
+	5118.3.20 = {
+		holder = bel125_116_elmir
+		liege = c_bel_hildorien
+		government = tribal_government
+	}
+
+	5078.1.1 = {
+		holder = bel125_116_elmir_ancestor3
+		liege = c_bel_hildorien
+		government = tribal_government
+	}
+	5113.1.1 = {
+		holder = bel125_116_elmir
+		liege = c_bel_hildorien
+		government = tribal_government
+	}
+}
+
+
+
+
+
+
+
+b_bel_romenfalas = {
+	5118.3.20 = {
+		holder = bel125_116_elmir
+		liege = c_bel_romenfalas
+		government = tribal_government
+	}
+
+	5078.1.1 = {
+		holder = bel125_116_elmir_ancestor3
+		liege = c_bel_romenfalas
+		government = tribal_government
+	}
+	5113.1.1 = {
+		holder = bel125_116_elmir
+		liege = c_bel_romenfalas
+		government = tribal_government
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+b_bel_orontir = {
+	5118.3.20 = {
+		holder = bel125_116_elmir
+		liege = c_bel_orontir
+		government = tribal_government
+	}
+
+	5078.1.1 = {
+		holder = bel125_116_elmir_ancestor3
+		liege = c_bel_orontir
+		government = tribal_government
+	}
+	5113.1.1 = {
+		holder = bel125_116_elmir
+		liege = c_bel_orontir
+		government = tribal_government
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+b_nar_agathol = {
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = c_nar_agathol
+		government = wastelands_government
+	}
+}
+
+b_baraz_arum = {
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = c_baraz_arum
+		government = wastelands_government
+	}
+}
+
+b_kurdaban = {
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = c_kurdaban
+		government = wastelands_government
+	}
+}
+
+d_laamp_bel125_durin = {
+	5118.3.20 = {
+		holder = bel125_116_durin
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}
+
+d_laamp_bel125_uri = {
+	5118.3.20 = {
+		holder = bel125_116_uri
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}
+
+d_laamp_bel125_dwalin = {
+	5118.3.20 = {
+		holder = bel125_116_dwalin
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}

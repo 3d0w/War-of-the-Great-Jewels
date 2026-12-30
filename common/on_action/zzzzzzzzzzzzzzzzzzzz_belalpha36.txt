@@ -1,0 +1,9 @@
+﻿on_game_start_after_lobby = { on_actions = { belalpha36_start } }
+belalpha36_start = { trigger = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } } effect = {
+ belalpha36_treasuries = yes
+ character:lineoffinwe8 = { trigger_event = { id = belalpha36.90 days = 3 } }
+} }
+on_combat_end_winner = { on_actions = { belalpha36_lammoth_result } }
+belalpha36_lammoth_result = { effect = { belalpha36_lammoth_battle = yes } }
+on_title_gain = { on_actions = { belalpha36_turgon_court } }
+belalpha36_turgon_court = { trigger = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } this = character:lineoffingolfin2 is_landed = yes } effect = { belalpha36_aredhel = yes } }

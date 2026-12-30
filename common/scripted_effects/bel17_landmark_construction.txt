@@ -1,0 +1,17 @@
+﻿bel17_finish_landmark = {
+ if = {
+  limit = { bel17_landmark_can_be_founded_here = yes }
+  if = { limit = { this = province:4708 } add_great_building = wonder_annuminas_02 }
+  else_if = { limit = { this = province:4745 } add_great_building = wonder_fornost_02 }
+  else_if = { limit = { this = province:4415 } add_great_building = wonder_cameth_brin_02 }
+  else_if = { limit = { this = province:4532 } add_great_building = wonder_thalion_02 }
+  else_if = { limit = { this = province:4556 } add_great_building = wonder_argond_02 }
+  else_if = { limit = { this = province:4537 } add_great_building = wonder_tharbad_02 }
+  else_if = { limit = { this = province:4770 } add_great_building = wonder_amon_sul_02 }
+  else_if = { limit = { this = province:202 } add_great_building = wonder_osgiliath_02 }
+  else_if = { limit = { this = province:315 } add_great_building = wonder_tirith_aear }
+  else_if = { limit = { this = province:7884 } add_great_building = wonder_mabladdum_rebuilt }
+  else_if = { limit = { this = province:7663 } add_great_building = wonder_gaven_01 }
+  add_to_global_variable_list = { name = lotr_gp_poi_list target = this }
+ }
+}

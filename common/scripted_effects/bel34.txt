@@ -1,0 +1,70 @@
+﻿bel34_remember_host = {
+ save_scope_as = bel34_owner
+ scope:bel34_new_host ?= { every_army_maa_regiment = {
+  save_scope_as = bel34_reg
+  scope:bel34_owner = { add_to_variable_list = { name = bel34_host target = scope:bel34_reg } }
+ } }
+}
+bel34_half = {
+ save_scope_as = bel34_owner
+ every_maa_regiment = { bel34_mark_half = yes }
+ every_army = { every_army_maa_regiment = { bel34_mark_half = yes } }
+ if = { limit = { has_variable_list = bel34_host } every_in_list = { variable = bel34_host bel34_mark_half = yes } }
+ if = { limit = { this = character:lineoffeanor1 character:lineoffinwe3 ?= { has_variable_list = bel34_host } }
+  character:lineoffinwe3 = { every_in_list = { variable = bel34_host bel34_mark_half = yes } }
+ }
+ every_in_list = { list = bel34_to_halve limit = { regiment_owner ?= scope:bel34_owner }
+  change_maa_troops_count = { value = maa_current_troops_count divide = 2 floor = yes multiply = -1 }
+ }
+
+}
+bel34_mark_half = {
+ if = { limit = { regiment_owner ?= scope:bel34_owner is_event_maa_regiment = yes
+   OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } NOT = { is_in_list = bel34_to_halve } }
+  add_to_list = bel34_to_halve
+ }
+}
+bel34_company = {
+ $DO$
+ if = { limit = { has_global_variable = bel34_united }
+  character:lineoffinwe5 ?= { if = { limit = { is_alive = yes has_title = title:d_laamp_bel_exile21_fingolfin } $DO$ } }
+  character:lineoffinwe8 ?= { if = { limit = { is_alive = yes has_title = title:d_laamp_bel_exile21_finarfin NOT = { has_character_flag = bel121_returning_home } } $DO$ } }
+ }
+}
+bel34_sail = {
+ current_travel_plan ?= { abort_travel_plan = yes }
+ set_variable = { name = bel34_destination value = $DEST$ }
+ set_variable = { name = bel121_route_attempts value = 0 }
+ remove_character_flag = bel121_route_planner
+ bel136_new_leg = yes
+ # A failed native relocation must not be interpreted as arrival.
+ if = { limit = { NOT = { has_character_flag = bel121_route_watch } }
+  add_character_flag = bel121_route_watch
+  trigger_event = { id = bel121_exodus.1 days = 1 }
+ }
+}
+bel34_land = {
+ if = { limit = { exists = domicile NOT = { domicile.domicile_location = $DEST$ } }
+  domicile = { move_domicile = $DEST$ }
+ }
+ if = { limit = { bel133_story_camp = yes } bel133_camp_arrival = yes }
+ else = { set_location = $DEST$ }
+ save_scope_as = bel133_landing_owner
+ every_army = {
+  limit = { army_owner = scope:bel133_landing_owner is_army_in_combat = no is_army_in_siege = no NOT = { location = $DEST$ } }
+  set_army_location = $DEST$
+ }
+}
+bel34_resolve_port = {
+ if = { limit = { has_global_variable = bel34_port_war }
+  remove_global_variable = bel34_port_war
+  character:lineoffinwe3 = { trigger_event = { id = $EVENT$ days = 1 } }
+ }
+}
+
+bel34_stage_armies = {
+ every_army = {
+  limit = { is_army_in_combat = no NOT = { location = title:c_valinor_3.title_province } }
+  set_army_location = title:c_valinor_3.title_province
+ }
+}

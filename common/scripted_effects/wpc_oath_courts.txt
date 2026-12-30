@@ -1,0 +1,59 @@
+﻿# Character scope. Restrict conversion to the household, excluding guests,
+# visiting rulers, hostages in prison and the courts of other signatories.
+wpc_convert_sworn_court = {
+ every_courtier = {
+  limit = {
+   is_alive = yes is_imprisoned = no is_ruler = no
+   NOT = { faith = faith:dark_worship }
+  }
+  set_character_faith = faith:dark_worship
+ }
+}
+
+# Existing annual/load recovery. Also covers courtiers generated directly
+# by the engine without a join callback. Never iterate the world.
+wpc_review_sworn_courts = {
+ if = {
+  limit = { has_global_variable = wpc_active wotgj_pa_bookmarks = yes }
+  every_in_global_list = {
+   variable = wpc_dark
+   limit = {
+    is_alive = yes has_character_flag = wpc_dark_member
+    OR = { wpc_is_duke = yes is_dwarf = yes }
+   }
+   wpc_convert_sworn_court = yes
+   if = {
+    limit = { is_dwarf = yes is_landed = yes }
+    every_vassal_or_below = { wpc_convert_sworn_court = yes }
+   }
+  }
+ }
+}
+
+# Any scope. Let the decision itself charge gold and piety and handle
+# failure, narrative and catalyst credit. Never purchase the Temple for a player.
+wpc_prioritise_first_temple = {
+ if = {
+  limit = { has_global_variable = wpc_active global_var:wpc_tension < 500 wotgj_pa_bookmarks = yes }
+  if = {
+   limit = {
+    NOT = { has_global_variable = wpc_temple }
+    province:10846 = { has_building = wpc_temple_02 }
+   }
+   set_global_variable = wpc_temple
+  }
+  else_if = {
+   limit = { has_global_variable = wpc_returned NOT = { wpc_temple_intact = yes } }
+   title:d_bel_hildorien.holder ?= {
+    if = {
+     limit = {
+      is_ai = yes is_alive = yes wpc_is_duke = yes
+      gold >= 250 piety >= 300
+      can_execute_decision = wpc_temple_decision
+     }
+     execute_decision = wpc_temple_decision
+    }
+   }
+  }
+ }
+}

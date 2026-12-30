@@ -1,0 +1,10 @@
+belalpha31_helcaraxe = {
+ icon = stewardship_negative
+ development_growth_factor = -1
+ build_gold_cost = 1
+ build_speed = 1
+}
+belalpha31_helcaraxe_travel = {
+ icon = travel_negative
+ travel_speed_mult = -0.50
+}

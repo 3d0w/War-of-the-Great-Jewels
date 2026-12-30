@@ -1,0 +1,5 @@
+bel_switch_noldor_offer = {
+ character:lineoffinwe5 ?= { if = { limit = { is_alive = yes is_ai = no NOT = { has_character_flag = bel_switch_noldor_offered } } add_character_flag = bel_switch_noldor_offered trigger_event = { id = bel_switch_noldor.1 days = 2 } } }
+ character:lineoffinwe3 ?= { if = { limit = { is_alive = yes is_ai = no NOT = { has_character_flag = bel_switch_noldor_offered } } add_character_flag = bel_switch_noldor_offered trigger_event = { id = bel_switch_noldor.2 days = 2 } } }
+ character:lineoffeanor1 ?= { if = { limit = { is_alive = yes is_ai = no NOT = { has_character_flag = bel_switch_noldor_offered } } add_character_flag = bel_switch_noldor_offered trigger_event = { id = bel_switch_noldor.2 days = 2 } } }
+}

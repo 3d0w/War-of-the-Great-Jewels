@@ -1,0 +1,226 @@
+﻿# In province scope. Check whether an eligible building appeared or advanced.
+# Other buildings already on the holding cannot trigger a gain by themselves.
+wpc_construction_advanced = {
+	OR = {
+		# Fortifications and military buildings
+		wpc_construction_gain_4 = { LINE = castle }
+		wpc_construction_gain_8 = { LINE = barracks }
+		wpc_construction_gain_8 = { LINE = camel_farms }
+		wpc_construction_gain_8 = { LINE = curtain_walls }
+		wpc_construction_gain_8 = { LINE = hill_forts }
+		wpc_construction_gain_8 = { LINE = hillside_grazing }
+		wpc_construction_gain_8 = { LINE = horse_pastures }
+		wpc_construction_gain_8 = { LINE = military_camps }
+		wpc_construction_gain_8 = { LINE = outposts }
+		wpc_construction_gain_8 = { LINE = powder_magazine }
+		wpc_construction_gain_8 = { LINE = ramparts }
+		wpc_construction_gain_8 = { LINE = regimental_grounds }
+		wpc_construction_gain_8 = { LINE = smiths }
+		wpc_construction_gain_8 = { LINE = stables }
+		wpc_construction_gain_8 = { LINE = warrior_lodges }
+		wpc_construction_gain_8 = { LINE = watchtowers }
+		wpc_construction_gain_8 = { LINE = wind_furnace }
+		wpc_construction_gain_8 = { LINE = workshops }
+		# Duchy buildings, tribal warriors and forts
+		wpc_construction_gain_3 = { LINE = military_academy }
+		wpc_construction_gain_3 = { LINE = march }
+		wpc_construction_gain_3 = { LINE = siege_works }
+		wpc_construction_gain_3 = { LINE = royal_armory }
+		wpc_construction_gain_3 = { LINE = jousting_lists }
+		wpc_construction_gain_3 = { LINE = blacksmiths }
+		wpc_construction_gain_3 = { LINE = archery_ranges }
+		wpc_construction_gain_2 = { LINE = longhouses }
+		wpc_construction_gain_2 = { LINE = war_camps }
+		wpc_construction_gain_2 = { LINE = palisades }
+		wpc_construction_gain_4 = { LINE = idjang_forts }
+		wpc_construction_gain_4 = { LINE = wantilan }
+		wpc_construction_gain_4 = { LINE = kora_kora_yards }
+		# RiE garrisons, militia and arms
+		wpc_construction_gain_1 = { LINE = stockades }
+		wpc_construction_gain_1 = { LINE = local_militia }
+		wpc_construction_gain_1 = { LINE = tribal_stockades }
+		wpc_construction_gain_1 = { LINE = tribal_local_militia }
+		wpc_construction_gain_3 = { LINE = republic_arsenal }
+		wpc_construction_gain_3 = { LINE = mumakil_pen }
+		wpc_construction_gain_4 = { LINE = garrison_tower }
+		wpc_construction_gain_4 = { LINE = trebuchet_tower }
+		wpc_construction_gain_8 = { LINE = citadel }
+		# Dwarves
+		wpc_construction_gain_10 = { LINE = dwarven_vaults }
+		wpc_construction_gain_10 = { LINE = dwarven_armory }
+		wpc_construction_gain_10 = { LINE = dwarven_hi_barracks }
+		wpc_construction_gain_10 = { LINE = dwarven_pike_barracks }
+		wpc_construction_gain_10 = { LINE = dwarven_archer_barracks }
+		wpc_construction_gain_10 = { LINE = dwarven_skirmisher_barracks }
+		wpc_construction_gain_5 = { LINE = dwarven_siege_workshop }
+		wpc_construction_gain_3 = { LINE = military_specialization }
+		wpc_construction_gain_3 = { LINE = dwarven_kings_armory_military }
+		wpc_construction_gain_6 = { LINE = dwarven_outpost }
+		wpc_construction_gain_6 = { LINE = dwarven_surface_forge }
+		wpc_construction_gain_4 = { LINE = dwarven_surface_workshop }
+		wpc_construction_gain_6 = { LINE = dwarven_mustering_grounds }
+		# Elves, including the underground refuges
+		wpc_construction_gain_5 = { LINE = kn_hidden_gates }
+		wpc_construction_gain_7 = { LINE = elven_forges }
+		wpc_construction_gain_5 = { LINE = elven_mustering_grounds }
+		wpc_construction_gain_5 = { LINE = elven_citadel }
+		wpc_construction_gain_2 = { LINE = elven_armament }
+		wpc_construction_gain_7 = { LINE = elven_barracks }
+		wpc_construction_gain_7 = { LINE = elven_fletchers }
+		wpc_construction_gain_7 = { LINE = elven_stables }
+		wpc_construction_gain_7 = { LINE = tree_flet }
+		wpc_construction_gain_3 = { LINE = sentinel_keeps }
+		wpc_construction_gain_3 = { LINE = warriors_enclave }
+		# Orcs
+		wpc_construction_gain_8 = { LINE = uruk_pits }
+		wpc_construction_gain_8 = { LINE = warg_pits }
+		wpc_construction_gain_8 = { LINE = scouting_posts }
+		wpc_construction_gain_8 = { LINE = orc_siege_works }
+		wpc_construction_gain_3 = { LINE = orc_barracks }
+		wpc_construction_gain_3 = { LINE = proving_ground }
+		wpc_construction_gain_3 = { LINE = tunnel_network }
+		wpc_construction_gain_3 = { LINE = experimental_workshop }
+		wpc_construction_gain_3 = { LINE = heavy_armoury }
+		wpc_construction_gain_3 = { LINE = snaga_warrens }
+		wpc_construction_gain_3 = { LINE = monster_warrens }
+		wpc_construction_gain_3 = { LINE = warg_warrens }
+	}
+}
+
+wpc_construction_gain_1 = {
+	has_building_or_higher = $LINE$_01
+	NOT = { has_variable = wpc_construction_$LINE$ }
+}
+
+wpc_construction_gain_2 = {
+	has_building_or_higher = $LINE$_01
+	OR = {
+		NOT = { has_variable = wpc_construction_$LINE$ }
+		AND = {
+			has_variable = wpc_construction_$LINE$
+			OR = {
+				AND = { var:wpc_construction_$LINE$ < 2 has_building = $LINE$_02 }
+			}
+		}
+	}
+}
+
+wpc_construction_gain_3 = {
+	has_building_or_higher = $LINE$_01
+	OR = {
+		NOT = { has_variable = wpc_construction_$LINE$ }
+		AND = {
+			has_variable = wpc_construction_$LINE$
+			OR = {
+				AND = { var:wpc_construction_$LINE$ < 2 has_building = $LINE$_02 }
+				AND = { var:wpc_construction_$LINE$ < 3 has_building = $LINE$_03 }
+			}
+		}
+	}
+}
+
+wpc_construction_gain_4 = {
+	has_building_or_higher = $LINE$_01
+	OR = {
+		NOT = { has_variable = wpc_construction_$LINE$ }
+		AND = {
+			has_variable = wpc_construction_$LINE$
+			OR = {
+				AND = { var:wpc_construction_$LINE$ < 2 has_building = $LINE$_02 }
+				AND = { var:wpc_construction_$LINE$ < 3 has_building = $LINE$_03 }
+				AND = { var:wpc_construction_$LINE$ < 4 has_building = $LINE$_04 }
+			}
+		}
+	}
+}
+
+wpc_construction_gain_5 = {
+	has_building_or_higher = $LINE$_01
+	OR = {
+		NOT = { has_variable = wpc_construction_$LINE$ }
+		AND = {
+			has_variable = wpc_construction_$LINE$
+			OR = {
+				AND = { var:wpc_construction_$LINE$ < 2 has_building = $LINE$_02 }
+				AND = { var:wpc_construction_$LINE$ < 3 has_building = $LINE$_03 }
+				AND = { var:wpc_construction_$LINE$ < 4 has_building = $LINE$_04 }
+				AND = { var:wpc_construction_$LINE$ < 5 has_building = $LINE$_05 }
+			}
+		}
+	}
+}
+
+wpc_construction_gain_6 = {
+	has_building_or_higher = $LINE$_01
+	OR = {
+		NOT = { has_variable = wpc_construction_$LINE$ }
+		AND = {
+			has_variable = wpc_construction_$LINE$
+			OR = {
+				AND = { var:wpc_construction_$LINE$ < 2 has_building = $LINE$_02 }
+				AND = { var:wpc_construction_$LINE$ < 3 has_building = $LINE$_03 }
+				AND = { var:wpc_construction_$LINE$ < 4 has_building = $LINE$_04 }
+				AND = { var:wpc_construction_$LINE$ < 5 has_building = $LINE$_05 }
+				AND = { var:wpc_construction_$LINE$ < 6 has_building = $LINE$_06 }
+			}
+		}
+	}
+}
+
+wpc_construction_gain_7 = {
+	has_building_or_higher = $LINE$_01
+	OR = {
+		NOT = { has_variable = wpc_construction_$LINE$ }
+		AND = {
+			has_variable = wpc_construction_$LINE$
+			OR = {
+				AND = { var:wpc_construction_$LINE$ < 2 has_building = $LINE$_02 }
+				AND = { var:wpc_construction_$LINE$ < 3 has_building = $LINE$_03 }
+				AND = { var:wpc_construction_$LINE$ < 4 has_building = $LINE$_04 }
+				AND = { var:wpc_construction_$LINE$ < 5 has_building = $LINE$_05 }
+				AND = { var:wpc_construction_$LINE$ < 6 has_building = $LINE$_06 }
+				AND = { var:wpc_construction_$LINE$ < 7 has_building = $LINE$_07 }
+			}
+		}
+	}
+}
+
+wpc_construction_gain_8 = {
+	has_building_or_higher = $LINE$_01
+	OR = {
+		NOT = { has_variable = wpc_construction_$LINE$ }
+		AND = {
+			has_variable = wpc_construction_$LINE$
+			OR = {
+				AND = { var:wpc_construction_$LINE$ < 2 has_building = $LINE$_02 }
+				AND = { var:wpc_construction_$LINE$ < 3 has_building = $LINE$_03 }
+				AND = { var:wpc_construction_$LINE$ < 4 has_building = $LINE$_04 }
+				AND = { var:wpc_construction_$LINE$ < 5 has_building = $LINE$_05 }
+				AND = { var:wpc_construction_$LINE$ < 6 has_building = $LINE$_06 }
+				AND = { var:wpc_construction_$LINE$ < 7 has_building = $LINE$_07 }
+				AND = { var:wpc_construction_$LINE$ < 8 has_building = $LINE$_08 }
+			}
+		}
+	}
+}
+
+wpc_construction_gain_10 = {
+	has_building_or_higher = $LINE$_01
+	OR = {
+		NOT = { has_variable = wpc_construction_$LINE$ }
+		AND = {
+			has_variable = wpc_construction_$LINE$
+			OR = {
+				AND = { var:wpc_construction_$LINE$ < 2 has_building = $LINE$_02 }
+				AND = { var:wpc_construction_$LINE$ < 3 has_building = $LINE$_03 }
+				AND = { var:wpc_construction_$LINE$ < 4 has_building = $LINE$_04 }
+				AND = { var:wpc_construction_$LINE$ < 5 has_building = $LINE$_05 }
+				AND = { var:wpc_construction_$LINE$ < 6 has_building = $LINE$_06 }
+				AND = { var:wpc_construction_$LINE$ < 7 has_building = $LINE$_07 }
+				AND = { var:wpc_construction_$LINE$ < 8 has_building = $LINE$_08 }
+				AND = { var:wpc_construction_$LINE$ < 9 has_building = $LINE$_09 }
+				AND = { var:wpc_construction_$LINE$ < 10 has_building = $LINE$_10 }
+			}
+		}
+	}
+}

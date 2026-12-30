@@ -1,0 +1,106 @@
+﻿# Blason de Manwe : variante A (valide)
+dynasty_bel_manwe = {
+	pattern="pattern_solid.dds"
+	color1=blue_light
+	color2=white
+	color3=yellow
+	colored_emblem={
+		color1=rgb { 177 143 49 }
+		texture="ce_cc_edain_border_31.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 244 244 244 }
+		texture="ce_star_20.dds"
+		instance={
+			position={ 0.150000 0.150000 }
+			scale={ 0.300000 0.300000 }
+			depth=2.010000
+		}
+		instance={
+			position={ 0.850000 0.150000 }
+			scale={ 0.300000 0.300000 }
+			depth=3.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=yellow
+		texture="ce_cc_wings_01.dds"
+		instance={
+			scale={ 0.950000 0.950000 }
+			depth=4.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=yellow
+		texture="ce_cc_valar_01.dds"
+		instance={
+			scale={ 0.450000 0.450000 }
+			depth=5.010000
+		}
+	}
+}
+house_bel_manwe = {
+	pattern="pattern_solid.dds"
+	color1=blue_light
+	color2=white
+	color3=yellow
+	colored_emblem={
+		color1=rgb { 177 143 49 }
+		texture="ce_cc_edain_border_31.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 244 244 244 }
+		texture="ce_star_20.dds"
+		instance={
+			position={ 0.150000 0.150000 }
+			scale={ 0.300000 0.300000 }
+			depth=2.010000
+		}
+		instance={
+			position={ 0.850000 0.150000 }
+			scale={ 0.300000 0.300000 }
+			depth=3.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=yellow
+		texture="ce_cc_wings_01.dds"
+		instance={
+			scale={ 0.950000 0.950000 }
+			depth=4.010000
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=yellow
+		texture="ce_cc_valar_01.dds"
+		instance={
+			scale={ 0.450000 0.450000 }
+			depth=5.010000
+		}
+	}
+}
+
+dynasty_bel_ciryatan = {
+ pattern = "pattern_solid.tga"
+ color1 = rgb { 14 35 62 }
+ color2 = rgb { 14 35 62 }
+ colored_emblem = {
+  color1 = white color2 = blue color3 = blue
+  texture = "ce_elven_finarfin_2.dds"
+ }
+ colored_emblem = {
+  color1 = rgb { 233 240 246 } color2 = rgb { 153 191 216 }
+  texture = "ce_elven_star_of_feanor_02.dds"
+  instance = { scale = { 0.880000 0.880000 } depth = 1.010000 }
+ }
+}

@@ -1,0 +1,25 @@
+﻿wpc_ford_guard = {
+ type = archers
+ access_through_subject = { always = no }
+ can_recruit = { wpc_ford_guard_available = yes }
+ allowed_in_hired_troops = no
+
+ stack = 100
+ damage = 32
+ toughness = 18
+ pursuit = 4
+ screen = 20
+ counters = { skirmishers = 1 }
+ terrain_bonus = {
+  plains = { toughness = 3 screen = 4 }
+  forest = { damage = 8 toughness = 6 screen = 6 }
+  hills = { damage = 8 toughness = 6 screen = 6 }
+ }
+
+ buy_cost = { gold = 75 }
+ low_maintenance_cost = { gold = 0.25 }
+ high_maintenance_cost = { gold = 0.75 }
+ provision_cost = 7
+ ai_quality = { value = 60 }
+ illustration = { reference = bowmen_northmen }
+}

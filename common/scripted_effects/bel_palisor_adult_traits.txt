@@ -1,0 +1,146 @@
+bel_palisor_adult_traits = {
+ if = { limit = { is_alive = yes age >= 16 NOT = { has_character_flag = bel_palisor_adult_profile } }
+  remove_trait = bossy
+  remove_trait = rowdy
+  remove_trait = charming
+  remove_trait = curious
+  remove_trait = pensive
+  remove_trait = education_intrigue_1
+  remove_trait = education_intrigue_2
+  remove_trait = education_intrigue_3
+  remove_trait = education_intrigue_4
+  remove_trait = education_intrigue_5
+  remove_trait = education_diplomacy_1
+  remove_trait = education_diplomacy_2
+  remove_trait = education_diplomacy_3
+  remove_trait = education_diplomacy_4
+  remove_trait = education_diplomacy_5
+  remove_trait = education_stewardship_1
+  remove_trait = education_stewardship_2
+  remove_trait = education_stewardship_3
+  remove_trait = education_stewardship_4
+  remove_trait = education_stewardship_5
+  remove_trait = education_martial_1
+  remove_trait = education_martial_2
+  remove_trait = education_martial_3
+  remove_trait = education_martial_4
+  remove_trait = education_martial_5
+  remove_trait = education_learning_1
+  remove_trait = education_learning_2
+  remove_trait = education_learning_3
+  remove_trait = education_learning_4
+  remove_trait = education_learning_5
+  remove_trait = education_martial_prowess_1
+  remove_trait = education_martial_prowess_2
+  remove_trait = education_martial_prowess_3
+  remove_trait = education_martial_prowess_4
+  remove_trait = education_republican_knowledge_1
+  remove_trait = education_republican_knowledge_2
+  remove_trait = education_republican_knowledge_3
+  remove_trait = education_republican_knowledge_4
+  remove_trait = lustful
+  remove_trait = chaste
+  remove_trait = gluttonous
+  remove_trait = temperate
+  remove_trait = greedy
+  remove_trait = generous
+  remove_trait = lazy
+  remove_trait = diligent
+  remove_trait = wrathful
+  remove_trait = calm
+  remove_trait = patient
+  remove_trait = impatient
+  remove_trait = arrogant
+  remove_trait = humble
+  remove_trait = deceitful
+  remove_trait = honest
+  remove_trait = craven
+  remove_trait = brave
+  remove_trait = shy
+  remove_trait = gregarious
+  remove_trait = ambitious
+  remove_trait = content
+  remove_trait = arbitrary
+  remove_trait = just
+  remove_trait = cynical
+  remove_trait = zealous
+  remove_trait = paranoid
+  remove_trait = trusting
+  remove_trait = compassionate
+  remove_trait = callous
+  remove_trait = sadistic
+  remove_trait = stubborn
+  remove_trait = fickle
+  remove_trait = eccentric
+  remove_trait = vengeful
+  remove_trait = forgiving
+  bel_palisor_adult_$PROFILE$ = yes
+  add_character_flag = bel_palisor_adult_profile
+ }
+}
+bel_palisor_adult_ermon = { add_trait = education_martial_3 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_ermon_spouse = { add_trait = education_learning_2 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_elmir = { add_trait = education_martial_3 add_trait = ambitious add_trait = deceitful add_trait = wrathful }
+bel_palisor_adult_elmir_spouse = { add_trait = education_stewardship_2 add_trait = wrathful add_trait = ambitious add_trait = deceitful }
+bel_palisor_adult_beor = { add_trait = education_diplomacy_3 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_beor_spouse = { add_trait = education_diplomacy_2 add_trait = calm add_trait = patient add_trait = honest }
+bel_palisor_adult_haleth = { add_trait = education_stewardship_3 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_haleth_spouse = { add_trait = education_intrigue_2 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_hador = { add_trait = education_learning_3 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_hador_spouse = { add_trait = education_martial_2 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_dru = { add_trait = education_learning_3 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_dru_spouse = { add_trait = education_stewardship_2 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_bor = { add_trait = education_stewardship_3 add_trait = calm add_trait = patient add_trait = honest }
+bel_palisor_adult_bor_spouse = { add_trait = education_learning_2 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_daen = { add_trait = education_diplomacy_3 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_daen_spouse = { add_trait = education_martial_2 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_northron = { add_trait = education_stewardship_3 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_northron_spouse = { add_trait = education_diplomacy_2 add_trait = calm add_trait = patient add_trait = honest }
+bel_palisor_adult_dwergwine = { add_trait = education_diplomacy_3 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_dwergwine_spouse = { add_trait = education_martial_2 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_hithaeglirim = { add_trait = education_learning_3 add_trait = calm add_trait = patient add_trait = honest }
+bel_palisor_adult_hithaeglirim_spouse = { add_trait = education_intrigue_2 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_eriadorim = { add_trait = education_learning_3 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_eriadorim_spouse = { add_trait = education_intrigue_2 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_khailuza = { add_trait = education_learning_3 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_khailuza_spouse = { add_trait = education_diplomacy_2 add_trait = calm add_trait = patient add_trait = honest }
+bel_palisor_adult_bozishnarud = { add_trait = education_diplomacy_3 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_bozishnarud_spouse = { add_trait = education_intrigue_2 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_sare = { add_trait = education_learning_3 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_sare_spouse = { add_trait = education_martial_2 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_akanali = { add_trait = education_learning_3 add_trait = calm add_trait = patient add_trait = honest }
+bel_palisor_adult_akanali_spouse = { add_trait = education_learning_2 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_inkamakil = { add_trait = education_martial_3 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_inkamakil_spouse = { add_trait = education_learning_2 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_kirani = { add_trait = education_diplomacy_3 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_kirani_spouse = { add_trait = education_martial_2 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_geshani = { add_trait = education_learning_3 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_geshani_spouse = { add_trait = education_stewardship_2 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_lynerian = { add_trait = education_learning_3 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_lynerian_spouse = { add_trait = education_intrigue_2 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_ganim = { add_trait = education_diplomacy_3 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_ganim_spouse = { add_trait = education_stewardship_2 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_drenim = { add_trait = education_stewardship_3 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_drenim_spouse = { add_trait = education_diplomacy_2 add_trait = calm add_trait = patient add_trait = honest }
+bel_palisor_adult_ahava = { add_trait = education_learning_3 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_ahava_spouse = { add_trait = education_learning_2 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_ambason = { add_trait = education_martial_3 add_trait = patient add_trait = compassionate add_trait = humble }
+bel_palisor_adult_ambason_spouse = { add_trait = education_intrigue_2 add_trait = ambitious add_trait = calm add_trait = temperate }
+bel_palisor_adult_talathrim = { add_trait = education_martial_3 add_trait = diligent add_trait = temperate add_trait = generous }
+bel_palisor_adult_talathrim_spouse = { add_trait = education_martial_2 add_trait = brave add_trait = diligent add_trait = just }
+bel_palisor_adult_ulfang = { add_trait = education_diplomacy_3 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_ulfang_spouse = { add_trait = education_martial_2 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_lorgan = { add_trait = education_diplomacy_3 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_lorgan_spouse = { add_trait = education_stewardship_2 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_brodda = { add_trait = education_stewardship_3 add_trait = wrathful add_trait = ambitious add_trait = deceitful }
+bel_palisor_adult_brodda_spouse = { add_trait = education_martial_2 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_apysaic = { add_trait = education_martial_3 add_trait = wrathful add_trait = ambitious add_trait = deceitful }
+bel_palisor_adult_apysaic_spouse = { add_trait = education_diplomacy_2 add_trait = wrathful add_trait = ambitious add_trait = deceitful }
+bel_palisor_adult_arani = { add_trait = education_learning_3 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_arani_spouse = { add_trait = education_stewardship_2 add_trait = wrathful add_trait = ambitious add_trait = deceitful }
+bel_palisor_adult_mumakanil = { add_trait = education_diplomacy_3 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_mumakanil_spouse = { add_trait = education_martial_2 add_trait = wrathful add_trait = ambitious add_trait = deceitful }
+bel_palisor_adult_koronandi = { add_trait = education_learning_3 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_koronandi_spouse = { add_trait = education_martial_2 add_trait = wrathful add_trait = ambitious add_trait = deceitful }
+bel_palisor_adult_sekak = { add_trait = education_diplomacy_3 add_trait = brave add_trait = stubborn add_trait = wrathful }
+bel_palisor_adult_sekak_spouse = { add_trait = education_martial_2 add_trait = wrathful add_trait = ambitious add_trait = deceitful }

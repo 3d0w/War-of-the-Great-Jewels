@@ -1,0 +1,222 @@
+﻿bel_ost_orc_rabble = {
+ special_recruit_only = yes
+ max_sub_regiments = 100
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ type = skirmishers
+ stack = 400
+ damage = 6
+ toughness = 13
+ pursuit = 0
+ screen = 0
+ terrain_bonus = {
+  desert_mountains = { damage = -2 toughness = -4 }
+  red_desert = { damage = -2 toughness = -4 }
+  desert = { damage = -2 toughness = -4 }
+  dune_sea = { damage = -4 toughness = -8 }
+  volcanic_plains = { damage = 2 toughness = 4 }
+ }
+ allowed_in_hired_troops = no
+ icon = orc_rabble
+ illustration = { reference = orc_rabble }
+}
+
+bel_ost_orc_warriors = {
+ special_recruit_only = yes
+ max_sub_regiments = 200
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ type = heavy_infantry
+ stack = 200
+ damage = 44
+ toughness = 41
+ pursuit = 0
+ screen = 0
+ counters = {
+  pikemen = 1
+  peasant_militia = 2
+ }
+ terrain_bonus = {
+  mountains = { damage = 6 toughness = 4 }
+  desert_mountains = { damage = -14 toughness = -12 }
+  hills = { damage = 6 toughness = 4 }
+  red_desert = { damage = -14 toughness = -12 }
+  desert = { damage = -14 toughness = -12 }
+  dune_sea = { damage = -28 toughness = -26 }
+  volcanic_plains = { damage = 10 toughness = 8 }
+ }
+ allowed_in_hired_troops = no
+ icon = orc_warriors
+ illustration = { reference = orc_warriors }
+}
+
+bel_ost_orc_archers = {
+ special_recruit_only = yes
+ max_sub_regiments = 150
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ type = archers
+ stack = 200
+ damage = 44
+ toughness = 25
+ pursuit = 16
+ screen = 0
+ counters = {
+  skirmishers = 1
+  light_cavalry = 1
+ }
+ terrain_bonus = {
+  desert_mountains = { damage = -14 toughness = -8 pursuit = -4 }
+  hills = { damage = 10 toughness = 6 pursuit = 2 }
+  red_desert = { damage = -14 toughness = -8 pursuit = -4 }
+  desert = { damage = -14 toughness = -8 pursuit = -4 }
+  dune_sea = { damage = -28 toughness = -16 pursuit = -6 }
+  forest = { damage = 6 toughness = 4 pursuit = 2 }
+  volcanic_plains = { damage = 10 toughness = 6 pursuit = 2 }
+ }
+ allowed_in_hired_troops = no
+ icon = orc_archers
+ illustration = { reference = orc_archers }
+}
+
+bel_ost_orc_pikemen = {
+ special_recruit_only = yes
+ max_sub_regiments = 100
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ type = pikemen
+ stack = 200
+ damage = 31
+ toughness = 50
+ pursuit = 0
+ screen = 0
+ counters = {
+  light_cavalry = 1
+  heavy_cavalry = 1
+  camel_cavalry = 1
+  elephant_cavalry = 1
+ }
+ terrain_bonus = {
+  mountains = { damage = 6 toughness = 10 }
+  desert_mountains = { damage = -10 toughness = -16 }
+  hills = { damage = 4 toughness = 6 }
+  red_desert = { damage = -10 toughness = -16 }
+  desert = { damage = -10 toughness = -16 }
+  dune_sea = { damage = -20 toughness = -32 }
+  volcanic_plains = { damage = 6 toughness = 10 }
+ }
+ allowed_in_hired_troops = no
+ icon = orc_pikemen
+ illustration = { reference = orc_pikemen }
+}
+
+bel_ost_orc_trackers = {
+ special_recruit_only = yes
+ max_sub_regiments = 50
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0 #Smakkur
+ type = skirmishers
+ stack = 200
+ damage = 25
+ toughness = 13
+ pursuit = 31
+ screen = 63
+ counters = {
+  heavy_infantry = 1.5
+  pikemen = 1
+ }
+ terrain_bonus = {
+  desert_mountains = { damage = -8 toughness = -4 pursuit = -6 screen = -10 }
+  red_desert = { damage = -8 toughness = -4 pursuit = -6 screen = -10 }
+  desert = { damage = -8 toughness = -4 pursuit = -6 screen = -10 }
+  dune_sea = { damage = -16 toughness = -8 pursuit = -10 screen = -20 }
+  taiga = { damage = 6 toughness = 4 pursuit = 4 screen = 6 }
+  jungle = { damage = 6 toughness = 4 pursuit = 4 screen = 6 }
+  forest = { damage = 6 toughness = 4 pursuit = 4 screen = 6 }
+  volcanic_plains = { damage = 6 toughness = 4 pursuit = 4 screen = 6 }
+ }
+ allowed_in_hired_troops = no
+ icon = smakurr
+ illustration = { reference = smakurr }
+}
+
+bel_ost_wargrider_scouts = {
+ special_recruit_only = yes
+ max_sub_regiments = 91
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0 # Basic Wargrider scouts
+ type = light_cavalry
+ stack = 100
+ damage = 110
+ toughness = 31
+ pursuit = 219
+ screen = 31
+ counters = {
+  skirmishers = 1
+  archers = 1.5
+ }
+ terrain_bonus = {
+  wetlands = { damage = -32 toughness = -12 pursuit = -32 screen = -6 }
+  plains = { damage = 32 toughness = 12 pursuit = 32 screen = 6 }
+  farmlands = { damage = 32 toughness = 12 pursuit = 32 screen = 6 }
+  drylands = { damage = 32 toughness = 12 pursuit = 32 screen = 6 }
+  mountains = { damage = -12 toughness = -4 pursuit = -12 screen = -2 }
+  desert_mountains = { damage = -32 toughness = -12 pursuit = -32 screen = -6 }
+  hills = { damage = 22 toughness = 8 pursuit = 22 screen = 4 }
+  red_desert = { damage = -32 toughness = -12 pursuit = -32 screen = -6 }
+  desert = { damage = -32 toughness = -12 pursuit = -32 screen = -6 }
+  dune_sea = { damage = -70 toughness = -24 pursuit = -70 screen = -12 }
+  volcanic_plains = { damage = 22 toughness = 8 pursuit = 22 screen = 4 }
+ }
+ winter_bonus = {
+  normal_winter = { damage = 10 toughness = 4 pursuit = 10 screen = 10 }
+  harsh_winter = { damage = 10 toughness = 4 pursuit = 10 screen = 10 }
+ }
+ allowed_in_hired_troops = no
+ icon = hunter_orcs_on_fell_wargs
+ illustration = { reference = hunter_orcs_on_fell_wargs }
+}
+
+bel_ost_angband_trolls = {
+ special_recruit_only = yes
+ max_sub_regiments = 60
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ type = monster
+ damage = 1563
+ toughness = 875
+ pursuit = 0
+ screen = 391
+ terrain_bonus = {
+  mountains = { damage = 450 toughness = 254 screen = 56 }
+  hills = { damage = 300 toughness = 169 screen = 38 }
+  taiga = { damage = 150 toughness = 85 screen = 19 }
+  jungle = { damage = -300 toughness = -169 screen = -38 }
+  forest = { damage = -150 toughness = -85 screen = -19 }
+  deep_forest = { damage = -450 toughness = -254 screen = -56 }
+  volcanic_plains = { damage = 1000 toughness = 562 screen = 125 }
+ }
+ counters = {
+  monster = 1
+  heavy_cavalry = 1
+  heavy_infantry = 1
+ }
+ stack = 15
+ icon = olog_hai
+ illustration = { reference = olog_hai }
+}
+

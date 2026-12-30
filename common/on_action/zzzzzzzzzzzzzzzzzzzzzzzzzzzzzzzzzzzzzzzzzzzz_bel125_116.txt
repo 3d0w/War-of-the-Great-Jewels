@@ -1,0 +1,17 @@
+quarterly_playable_pulse = { on_actions = { bel125_116_world_pulse } }
+on_title_gain_inheritance = { on_actions = { bel125_116_talathrim_inheritor } }
+
+bel125_116_world_pulse = {
+ trigger = {
+  game_start_date = 5118.3.20
+  OR = { has_title = title:c_mistrand has_title = title:k_belegost has_title = title:k_nogrod this = character:lineoffeanor4 }
+ }
+ effect = {
+  if = { limit = { has_title = title:c_mistrand } bel125_116_talathrim_oath = yes }
+  bel125_validate_caranthir_trade = yes
+ }
+}
+bel125_116_talathrim_inheritor = {
+ trigger = { game_start_date = 5118.3.20 scope:title ?= { this = title:c_mistrand } }
+ effect = { bel125_116_talathrim_oath = yes }
+}

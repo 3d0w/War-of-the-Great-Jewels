@@ -1,0 +1,4 @@
+belalpha2_morgoth_pose = {
+ scope = character
+ is_valid = { this = character:bel26_melkor OR = { bel_pre_exile_bookmark = yes game_start_date = 4972.1.1 game_start_date = 5118.3.20 } }
+}

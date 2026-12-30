@@ -1,0 +1,159 @@
+﻿# Title scope. The historical LAAMP title may be secondary to a travelling crown.
+bel133_camp_title = {
+ tier = tier_duchy
+ OR = {
+  has_variable = bel40_camp_title
+  has_variable = bel115_human_camp
+  has_variable = bel116_inheritable_camp
+  has_variable = bel133_story_title
+  this = title:d_laamp_bel125_beor
+  this = title:d_laamp_bel125_bor
+  this = title:d_laamp_bel125_durin
+  this = title:d_laamp_bel125_dwalin
+  this = title:d_laamp_bel125_hador
+  this = title:d_laamp_bel125_haleth
+  this = title:d_laamp_bel125_lorgan
+  this = title:d_laamp_bel125_ulfang
+  this = title:d_laamp_bel125_uri
+  this = title:d_laamp_bel1495_morgoth
+  this = title:d_laamp_bel1497_feanor
+  this = title:d_laamp_bel1497_fingolfin
+  this = title:d_laamp_bel163_ingwe
+  this = title:d_laamp_bel166_manwe
+  this = title:d_laamp_bel18_bavor
+  this = title:d_laamp_bel18_sindri
+  this = title:d_laamp_bel18_thulin
+  this = title:d_laamp_bel42_elewen
+  this = title:d_laamp_bel42_olwe
+  this = title:d_laamp_bel_exile21_feanor
+  this = title:d_laamp_bel_exile21_finarfin
+  this = title:d_laamp_bel_exile21_fingolfin
+  this = title:d_laamp_belalpha28_tareg
+  this = title:d_laamp_belalpha28_thrar
+  this = title:d_laamp_belalpha29_cuind
+ }
+}
+
+# Title scope. A travelling crown can coexist with the historical adventure
+# title and the separate landless duchy which actually owns the camp.
+bel136_itinerant_title = {
+ OR = {
+  bel133_camp_title = yes
+  AND = { tier = tier_duchy has_variable = adventurer_creation_reason }
+  this = title:k_belalpha33_fingolfin
+  this = title:k_belalpha33_feanorians
+  this = title:e_noldor
+  this = title:k_thrars_folk
+  this = title:h_mountains
+ }
+}
+
+# Custom story companies and player-created LAAMPs on WotGJ bookmarks.
+# Estates, unrelated travel and campaigns from the base mod are excluded.
+bel133_story_camp = {
+ is_alive = yes
+ OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+ domicile ?= { is_domicile_type = camp }
+ OR = {
+  is_landless_adventurer = yes
+  has_government = landless_adventurer_government
+ }
+ OR = {
+  any_held_title = { bel133_camp_title = yes }
+  has_variable = bel136_goal
+  has_character_flag = bel121_route_watch
+  has_variable = bel23_leg
+  AND = {
+   is_ai = no is_landless_adventurer = yes
+   any_held_title = { tier = tier_duchy has_variable = adventurer_creation_reason }
+  }
+  # Legacy dynamically created camps before the explicit story marker.
+  AND = {
+   OR = { this = character:bel26_melkor this = character:lineofsauron }
+   any_held_title = { tier = tier_duchy has_variable = adventurer_creation_reason }
+  }
+  AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp }
+  AND = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+ }
+}
+
+# A callback may run before the last province has been committed. Never
+# commit a title to the old site during that interval or during a later leg.
+bel134_camp_at_rest = {
+ bel133_story_camp = yes
+ exists = domicile.domicile_location.county
+ is_travelling = no
+ NOT = { exists = current_travel_plan }
+}
+
+# A personal trip to the same province cannot stand in for a camp move.
+bel136_at_destination = {
+ is_travelling = no
+ NOT = { exists = current_travel_plan }
+ domicile.domicile_location ?= $DEST$
+ location ?= $DEST$
+}
+
+# The traveller must be free. In particular a knight's location follows the army.
+bel133_available_at_camp = {
+ is_alive = yes
+ is_imprisoned = no
+ is_travelling = no
+ is_commanding_army = no
+ is_in_army = no
+ NOR = {
+  exists = current_travel_plan
+  exists = involved_activity
+  exists = knight_army
+ }
+}
+
+# Regiment scope. Allow only an actual surviving, unraised special division of
+# this character. Permanent and temporary groups may share the same MaA type.
+bel133_live_reserve = {
+ is_event_maa_regiment = yes
+ is_raised = no
+ maa_current_troops_count > 0
+ regiment_owner ?= $OWNER$
+ NOT = { $OWNER$ = { is_target_in_variable_list = { name = bel126_temporary_regiments target = prev } } }
+}
+
+bel133_noldor_reserve = {
+ OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry }
+ bel133_live_reserve = { OWNER = root }
+}
+
+# The optional manual call-up reads handles from the original muster rolls.
+# No initial army sizes, force ratios, levies or paid retinues are used.
+bel133_has_reserves = {
+ OR = {
+  AND = { has_variable_list = bel34_host any_in_list = { variable = bel34_host bel133_noldor_reserve = yes } }
+  AND = { has_variable_list = belalpha38_host_regiments any_in_list = { variable = belalpha38_host_regiments bel133_noldor_reserve = yes } }
+  AND = { has_variable_list = bel126_permanent_regiments any_in_list = { variable = bel126_permanent_regiments bel133_noldor_reserve = yes } }
+  AND = { has_variable_list = bel_exile21_swords_regiments any_in_list = { variable = bel_exile21_swords_regiments bel133_noldor_reserve = yes } }
+  AND = { has_variable_list = bel_exile21_cavalry_regiments any_in_list = { variable = bel_exile21_cavalry_regiments bel133_noldor_reserve = yes } }
+ }
+}
+
+bel133_can_muster = {
+ is_ai = no
+ bel121_noldor_leader = yes
+ bel133_story_camp = yes
+ bel133_available_at_camp = yes
+ has_character_flag = bel133_camp_arrived
+ var:bel133_camp_site ?= domicile.domicile_location
+ location = domicile.domicile_location
+ is_at_war = yes
+ has_raised_armies = no
+ NOT = { any_army = { army_size > 0 } }
+ NOT = { domicile.domicile_location = { any_army_in_location = { army_size > 0 } } }
+ NOR = {
+  has_character_flag = bel121_sea_pending
+  has_character_flag = bel121_route_watch
+  has_character_flag = bel120_union_pending
+  has_variable = bel136_goal
+  has_variable = bel23_leg
+  has_character_flag = bel133_called_reserves
+ }
+ bel133_has_reserves = yes
+}

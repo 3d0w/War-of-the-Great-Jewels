@@ -1,0 +1,27 @@
+﻿on_birth_child = { on_actions = { bel1204_vala_check } }
+on_join_court = { on_actions = { bel1204_vala_check } }
+on_guest_arrived_from_pool = { on_actions = { bel1204_vala_check } }
+on_title_gain = { on_actions = { bel1204_vala_check } }
+on_character_culture_change = { on_actions = { bel1204_vala_check } }
+on_birthday = { on_actions = { bel1204_vala_check } }
+bel1204_vala_check = {
+ trigger = { bel1204_unlisted_vala = yes }
+ effect = { bel1204_normalize_vala = yes }
+}
+on_game_start = { on_actions = { bel1204_valar_setup } }
+on_game_start_after_lobby = { on_actions = { bel1204_valar_setup } }
+yearly_global_pulse = { on_actions = { bel1204_valar_setup } }
+bel1204_valar_setup = {
+ trigger = { bel130_early_bookmark = yes }
+ effect = {
+  if = {
+   limit = { NOT = { has_global_variable = bel1204_valar_initialized } }
+   bel1204_apply_named_valar = yes
+   set_global_variable = bel1204_valar_initialized
+  }
+  every_living_character = {
+   limit = { bel1204_unlisted_vala = yes }
+   bel1204_normalize_vala = yes
+  }
+ }
+}

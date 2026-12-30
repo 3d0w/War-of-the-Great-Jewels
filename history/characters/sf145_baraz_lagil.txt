@@ -1,0 +1,294 @@
+﻿# Stonefoot lords of Baraz-Lagil.
+sf145_zabad = {
+ name = Kholdin
+ dynasty = dynasty_zabad
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = patient
+ trait = just
+ trait = diligent
+ trait = education_stewardship_3
+ diplomacy = 11
+ martial = 8
+ stewardship = 15
+ intrigue = 7
+ learning = 13
+ prowess = 12
+ 4797.1.12 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5145.1.2 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_zirakturg = {
+ name = Dhara_a_m
+ dynasty = dynasty_sf145_zirakturg
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = stubborn
+ trait = calm
+ trait = ambitious
+ trait = education_stewardship_2
+ diplomacy = 8
+ martial = 9
+ stewardship = 13
+ intrigue = 10
+ learning = 9
+ prowess = 10
+ 4812.4.17 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5151.8.8 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_barazbund = {
+ name = Bhornu_u_l
+ dynasty = dynasty_sf145_barazbund
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = temperate
+ trait = humble
+ trait = shy
+ trait = education_learning_3
+ diplomacy = 7
+ martial = 8
+ stewardship = 12
+ intrigue = 10
+ learning = 15
+ prowess = 9
+ 4817.7.22 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5150.3.14 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_uthour = {
+ name = Khorgu_u_l
+ dynasty = dynasty_uthour
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = trusting
+ trait = brave
+ trait = education_diplomacy_3
+ diplomacy = 15
+ martial = 12
+ stewardship = 11
+ intrigue = 8
+ learning = 8
+ prowess = 14
+ 4782.10.27 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5138.10.20 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_gatholfelak = {
+ name = Dru_u_hin
+ dynasty = dynasty_sf145_gatholfelak
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = impatient
+ trait = generous
+ trait = education_martial_3
+ diplomacy = 10
+ martial = 15
+ stewardship = 8
+ intrigue = 11
+ learning = 7
+ prowess = 16
+ 4807.2.5 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5153.5.1 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_bundun = {
+ name = Abla_a_kh
+ dynasty = dynasty_sf145_bundun
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = generous
+ trait = honest
+ trait = gregarious
+ trait = education_diplomacy_2
+ diplomacy = 14
+ martial = 9
+ stewardship = 11
+ intrigue = 7
+ learning = 9
+ prowess = 11
+ 4834.5.10 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5172.12.7 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_kibilkhuzd = {
+ name = Ghra_a_m
+ dynasty = dynasty_sf145_kibilkhuzd
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = greedy
+ trait = diligent
+ trait = patient
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 9
+ stewardship = 15
+ intrigue = 11
+ learning = 10
+ prowess = 10
+ 4829.8.15 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5161.7.13 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_felakgundun = {
+ name = Wheru_u_l
+ dynasty = dynasty_sf145_felakgundun
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = just
+ trait = forgiving
+ trait = calm
+ trait = education_learning_2
+ diplomacy = 12
+ martial = 6
+ stewardship = 11
+ intrigue = 9
+ learning = 14
+ prowess = 9
+ 4840.11.20 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5180.2.19 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_mazarbundun = {
+ name = Dramu_u_l
+ dynasty = dynasty_sf145_mazarbundun
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = ambitious
+ trait = arrogant
+ trait = diligent
+ trait = education_stewardship_3
+ diplomacy = 11
+ martial = 9
+ stewardship = 15
+ intrigue = 10
+ learning = 8
+ prowess = 12
+ 4800.3.25 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5148.9.25 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_gathaturg = {
+ name = Bhele_e_n
+ dynasty = dynasty_sf145_gathaturg
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = shy
+ trait = cynical
+ trait = stubborn
+ trait = education_intrigue_2
+ diplomacy = 7
+ martial = 10
+ stewardship = 10
+ intrigue = 15
+ learning = 9
+ prowess = 10
+ 4838.6.3 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5173.4.6 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_inbarturg = {
+ name = Dhari_i_m
+ dynasty = dynasty_sf145_inbarturg
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = zealous
+ trait = temperate
+ trait = education_martial_3
+ diplomacy = 10
+ martial = 15
+ stewardship = 11
+ intrigue = 7
+ learning = 9
+ prowess = 16
+ 4798.9.8 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5149.11.12 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_turgbaraz = {
+ name = Farga_a_d
+ dynasty = dynasty_sf145_turgbaraz
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = diligent
+ trait = compassionate
+ trait = brave
+ trait = education_martial_2
+ diplomacy = 10
+ martial = 13
+ stewardship = 10
+ intrigue = 8
+ learning = 12
+ prowess = 14
+ 4846.1.13 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5183.6.18 = { death = { death_reason = death_natural_causes } }
+}
+
+sf145_uzbadun = {
+ name = Lare_e_kh
+ dynasty = dynasty_sf145_uzbadun
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = greedy
+ trait = ambitious
+ trait = deceitful
+ trait = education_intrigue_3
+ diplomacy = 10
+ martial = 7
+ stewardship = 13
+ intrigue = 15
+ learning = 8
+ prowess = 10
+ 4848.4.18 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5189.1.24 = { death = { death_reason = death_natural_causes } }
+}
+
+sf157_lagilturg = {
+ name = Tormog
+ dynasty = dynasty_sf157_lagilturg
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = patient
+ trait = honest
+ trait = education_martial_3
+ diplomacy = 10
+ martial = 15
+ stewardship = 11
+ intrigue = 6
+ learning = 9
+ prowess = 15
+ 4837.10.8 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5175.5.16 = { death = { death_reason = death_natural_causes } }
+}

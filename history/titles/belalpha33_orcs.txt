@@ -1,0 +1,97 @@
+d_bel_ostgaer = { 4906.1.1 = { holder = belalpha33_gorgash liege = 0 government = orcish_government } 4972.1.1 = { holder = belalpha33_gorgash liege = 0 government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = 0
+		government = orcish_government
+	}
+}
+b_bel_0442 = { 4906.1.1 = { holder = belalpha33_gorgash liege = c_bel_0539 government = orcish_government } 4972.1.1 = { holder = belalpha33_gorgash liege = c_bel_0539 government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0539
+	}
+}
+b_bel_0443 = { 4906.1.1 = { holder = belalpha33_gorgash liege = c_bel_0540 government = orcish_government } 4972.1.1 = { holder = belalpha33_gorgash liege = c_bel_0540 government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0540
+	}
+}
+b_bel_0440 = { 4906.1.1 = { holder = belalpha33_gorgash liege = c_bel_0537 government = orcish_government } 4972.1.1 = { holder = belalpha33_gorgash liege = c_bel_0537 government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0537
+	}
+}
+b_bel_0441 = { 4906.1.1 = { holder = belalpha33_gorgash liege = c_bel_0538 government = orcish_government } 4972.1.1 = { holder = belalpha33_gorgash liege = c_bel_0538 government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0538
+	}
+}
+b_rogarthuk = { 4906.1.1 = { holder = belalpha33_uglukh liege = c_rogarthuk government = orcish_government } 4972.1.1 = { holder = belalpha33_uglukh liege = c_rogarthuk government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_gorbrag_foryagsh
+		liege = c_rogarthuk
+	}
+}
+b_durshigak = { 4906.1.1 = { holder = belalpha33_uglukh liege = c_durshigak government = orcish_government } 4972.1.1 = { holder = belalpha33_uglukh liege = c_durshigak government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_gorbrag_foryagsh
+		liege = c_durshigak
+	}
+}
+b_akturag = { 4906.1.1 = { holder = belalpha33_uglukh liege = c_akturag government = orcish_government } 4972.1.1 = { holder = belalpha33_uglukh liege = c_akturag government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_gorbrag_foryagsh
+		liege = c_akturag
+	}
+}
+b_kerisak = { 4906.1.1 = { holder = belalpha33_uglukh liege = c_kerisak government = orcish_government } 4972.1.1 = { holder = belalpha33_uglukh liege = c_kerisak government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_gorbrag_foryagsh
+		liege = c_kerisak
+	}
+}
+b_makharaz = { 4906.1.1 = { holder = belalpha33_uglukh liege = c_makharaz government = orcish_government } 4972.1.1 = { holder = belalpha33_uglukh liege = c_makharaz government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_gorbrag_foryagsh
+		liege = c_makharaz
+	}
+}
+b_mardunazh = { 4906.1.1 = { holder = belalpha33_uglukh liege = c_mardunazh government = orcish_government } 4972.1.1 = { holder = belalpha33_uglukh liege = c_mardunazh government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_gorbrag_foryagsh
+		liege = c_mardunazh
+	}
+}
+b_baruk_zigil = { 4906.1.1 = { holder = belalpha33_burzag liege = c_baruk_zigil government = orcish_government } 4972.1.1 = { holder = belalpha33_burzag liege = c_baruk_zigil government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_narzag_haryagsh
+		liege = c_baruk_zigil
+	}
+}
+b_ongbishuk = { 4906.1.1 = { holder = belalpha33_burzag liege = c_ongbishuk government = orcish_government } 4972.1.1 = { holder = belalpha33_burzag liege = c_ongbishuk government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_narzag_haryagsh
+		liege = c_ongbishuk
+	}
+}
+b_gormakh = { 4906.1.1 = { holder = belalpha33_burzag liege = c_gormakh government = orcish_government } 4972.1.1 = { holder = belalpha33_burzag liege = c_gormakh government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_narzag_haryagsh
+		liege = c_gormakh
+	}
+}
+b_zargul = { 4906.1.1 = { holder = belalpha33_burzag liege = c_zargul government = orcish_government } 4972.1.1 = { holder = belalpha33_burzag liege = c_zargul government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_narzag_haryagsh
+		liege = c_zargul
+	}
+}
+b_garzugul = { 4906.1.1 = { holder = belalpha33_burzag liege = c_garzugul government = orcish_government } 4972.1.1 = { holder = belalpha33_burzag liege = c_garzugul government = orcish_government } 
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_narzag_haryagsh
+		liege = c_garzugul
+	}
+}

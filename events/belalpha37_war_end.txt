@@ -1,0 +1,13 @@
+﻿namespace = belalpha37
+belalpha37.1 = { type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe3 is_alive = yes OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } }
+ immediate = {
+  if = { limit = { any_character_war = { OR = { using_cb = belalpha22_recover_silmarils using_cb = bel1112_recover_silmarils_angband } primary_attacker = root } } trigger_event = { id = belalpha37.1 days = 3 } }
+  else = {
+   add_character_flag = belalpha34_arc_closed
+   remove_character_flag = belalpha22_pursuing
+   # Preserve an already chosen home journey; availability is handled by the existing watcher.
+   character:lineoffinwe5 = { if = { limit = { is_alive = yes } trigger_event = { id = belalpha34.1 days = 1 } } }
+  }
+ }
+}

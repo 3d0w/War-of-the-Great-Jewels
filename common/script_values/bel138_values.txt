@@ -1,0 +1,31 @@
+﻿bel138_corruption_chance = {
+ value = 35
+ add = { value = character:bel26_melkor.intrigue multiply = 1.5 }
+ add = { value = character:bel26_melkor.diplomacy multiply = 0.5 }
+ subtract = { value = learning multiply = 1.5 }
+ subtract = { value = diplomacy multiply = 0.75 }
+ subtract = { value = intrigue multiply = 0.5 }
+ if = { limit = { has_trait = greedy } add = 12 }
+ if = { limit = { has_trait = ambitious } add = 10 }
+ if = { limit = { has_trait = deceitful } add = 12 }
+ if = { limit = { has_trait = arbitrary } add = 12 }
+ if = { limit = { has_trait = callous } add = 12 }
+ if = { limit = { has_trait = sadistic } add = 15 }
+ if = { limit = { has_trait = vengeful } add = 10 }
+ if = { limit = { has_trait = wrathful } add = 6 }
+ if = { limit = { has_trait = impatient } add = 6 }
+ if = { limit = { has_trait = arrogant } add = 6 }
+ if = { limit = { has_trait = cynical } add = 8 }
+ if = { limit = { has_trait = brave } subtract = 15 }
+ if = { limit = { has_trait = just } subtract = 15 }
+ if = { limit = { has_trait = honest } subtract = 10 }
+ if = { limit = { has_trait = compassionate } subtract = 12 }
+ if = { limit = { has_trait = content } subtract = 8 }
+ if = { limit = { has_trait = temperate } subtract = 8 }
+ if = { limit = { has_trait = patient } subtract = 8 }
+ if = { limit = { has_trait = humble } subtract = 8 }
+ if = { limit = { has_trait = stubborn } subtract = 8 }
+ if = { limit = { has_trait = zealous faith != character:bel26_melkor.faith } subtract = 12 }
+ min = 5
+ max = 95
+}

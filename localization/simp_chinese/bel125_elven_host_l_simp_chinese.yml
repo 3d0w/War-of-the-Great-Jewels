@@ -1,0 +1,6 @@
+﻿l_simp_chinese:
+ bel125_inherited_elven_host: "继承的精灵大军"
+ bel125_host_succession_desc: "\n\n精灵军队中幸存的[SCOPE.GetValue('bel125_ost_survivors')|0]名战士仍然效忠于继承指挥权的[SCOPE.sC('bel125_ost_heir').GetFirstName]。"
+ bel126_court_follows: "\n\n自由廷臣追随[SCOPE.sC('bel126_successor').GetFirstName]。若继承人尚无宫廷或营地，他们将暂时流浪，直至能够投奔继承人。"
+ bel126_court_leaves: "\n\n由于没有在世继承人，自由廷臣离开领主，成为流浪者。"
+ bel126_court_dispersed: "\n\n由于没有继承人统领，军中的[SCOPE.GetValue('bel125_ost_survivors')|0]名士兵就此散去。"

@@ -1,0 +1,364 @@
+﻿bel125_116_setup = {
+ if = {
+  limit = { NOT = { has_global_variable = bel125_116_initialized } }
+  set_global_variable = bel125_116_initialized
+  bel125_116_human_realms = yes
+  bel167_resolve_palisor = yes
+  bel126_116_palisor_setup = yes
+  bel127_116_world = yes
+  if = { limit = { has_dlc_feature = roads_to_power }
+   bel125_116_camps = yes
+  }
+  bel125_116_restore_courts = yes
+  bel125_116_cultural_headstart = yes
+  bel125_apply_known_kinslaying = yes
+  bel125_start_caranthir_trade = yes
+  bel125_116_historical_artifacts = yes
+  province:5120 = {
+   if = { limit = { has_building = wonder_carn_dum_01 } remove_building = wonder_carn_dum_01 }
+   if = { limit = { has_building = wonder_carn_dum_ruin_02 } remove_building = wonder_carn_dum_ruin_02 }
+  }
+  province:8406 = {
+   if = {
+    limit = { NOT = { has_building = bel1112_turgon_tower } }
+    if = { limit = { has_building = bel1112_gondolin_colonie } remove_building = bel1112_gondolin_colonie }
+    if = { limit = { has_building = bel1112_gondolin_palace } remove_building = bel1112_gondolin_palace }
+    if = { limit = { has_special_building_slot = no } add_special_building_slot = bel1112_gondolin_colonie }
+    add_special_building = bel1112_turgon_tower
+   }
+  }
+ }
+}
+bel125_116_human_realms = {
+ character:bel125_116_elmir ?= {
+  if = { limit = { is_alive = yes has_title = title:d_bel_hildorien has_title = title:c_bel_romenfalas }
+   set_primary_title_to = title:d_bel_hildorien
+   change_government = tribal_government
+   if = {
+    limit = { NOT = { capital_county = title:c_bel_romenfalas } }
+    set_realm_capital = title:c_bel_romenfalas
+   }
+   if = {
+    limit = {
+     NOT = { has_game_rule = bel167_fankil_alive }
+     is_independent_ruler = yes
+     is_tributary = no
+     character:bel26_melkor ?= { is_alive = yes is_landed = yes }
+    }
+    start_tributary = { contract_group = tributary_subjugated suzerain = character:bel26_melkor }
+   }
+  }
+ }
+ # The First Temple fell in 76. Leave no temple or bonuses on the 116 start.
+ province:10754 = {
+  if = { limit = { has_building = bel_awake_morgoth_temple } remove_building = bel_awake_morgoth_temple }
+ }
+ character:bel125_116_dru ?= {
+  if = { limit = { is_alive = yes has_title = title:d_druadan_forest has_title = title:c_dru_bhuta }
+   set_primary_title_to = title:d_druadan_forest
+   set_capital_county = title:c_dru_bhuta
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_daen ?= {
+  if = { limit = { is_alive = yes has_title = title:d_nen_gwathlo has_title = title:c_lond_daer }
+   set_primary_title_to = title:d_nen_gwathlo
+   set_capital_county = title:c_lond_daer
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_northron ?= {
+  if = { limit = { is_alive = yes has_title = title:d_talath_harroch has_title = title:c_thoron }
+   set_primary_title_to = title:d_talath_harroch
+   set_capital_county = title:c_thoron
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_dwergwine ?= {
+  if = { limit = { is_alive = yes has_title = title:d_ronen_in_anduin has_title = title:c_framsburg }
+   set_primary_title_to = title:d_ronen_in_anduin
+   set_capital_county = title:c_framsburg
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_hithaeglirim ?= {
+  if = { limit = { is_alive = yes has_title = title:d_high_pass has_title = title:c_central_high_pass }
+   set_primary_title_to = title:d_high_pass
+   set_capital_county = title:c_central_high_pass
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_eriadorim ?= {
+  if = { limit = { is_alive = yes has_title = title:d_nan_turath has_title = title:c_fornost }
+   set_primary_title_to = title:d_nan_turath
+   set_capital_county = title:c_fornost
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_khailuza ?= {
+  if = { limit = { is_alive = yes has_title = title:d_upper_khy has_title = title:c_pelepelplu }
+   set_primary_title_to = title:d_upper_khy
+   set_capital_county = title:c_pelepelplu
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_sare ?= {
+  if = { limit = { is_alive = yes has_title = title:d_farakan has_title = title:c_urich_asare }
+   set_primary_title_to = title:d_farakan
+   set_capital_county = title:c_urich_asare
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_akanali ?= {
+  if = { limit = { is_alive = yes has_title = title:d_amarukan has_title = title:c_amaru }
+   set_primary_title_to = title:d_amarukan
+   set_capital_county = title:c_amaru
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_ambason ?= {
+  if = { limit = { is_alive = yes has_title = title:d_ahavayiisi has_title = title:c_ambason }
+   set_primary_title_to = title:d_ahavayiisi
+   set_capital_county = title:c_ambason
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_talathrim ?= {
+  if = { limit = { is_alive = yes has_title = title:d_medloshad has_title = title:c_mistrand }
+   set_primary_title_to = title:d_medloshad
+   set_capital_county = title:c_mistrand
+   change_government = tribal_government
+  }
+ }
+ character:bel125_116_koronandi ?= {
+  if = { limit = { is_alive = yes has_title = title:d_koronande has_title = title:c_korlan }
+   set_primary_title_to = title:d_koronande
+   set_capital_county = title:c_korlan
+   change_government = republic_government
+  }
+ }
+ title:c_mistrand.holder ?= { bel125_116_talathrim_oath = yes }
+}
+
+bel125_116_talathrim_oath = {
+ if = {
+  limit = {
+   game_start_date = 5118.3.20
+   is_alive = yes
+   is_independent_ruler = yes
+   culture = culture:talathrim
+   has_title = title:c_mistrand
+   character:bel26_melkor ?= { is_alive = yes is_landed = yes }
+  }
+  if = {
+   limit = { NOT = { is_tributary_of = character:bel26_melkor } }
+   if = { limit = { is_tributary = yes } end_tributary = yes }
+   start_tributary = { contract_group = tributary_subjugated suzerain = character:bel26_melkor }
+  }
+  if = { limit = { is_tributary_of = character:bel26_melkor }
+   title:c_mistrand = { set_variable = bel115_morgoth_tribute }
+  }
+ }
+}
+
+bel125_116_camps = {
+ character:bel125_116_beor ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_beor is_landless_adventurer = yes }
+   save_scope_as = bel125_family_leader
+   character:bel125_116_beor_spouse ?= { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   every_child = { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   domicile ?= { move_domicile = province:10346 change_provisions = max_provisions }
+   set_variable = { name = bel_palisor_camp value = title:d_laamp_bel125_beor }
+   set_variable = { name = bel_palisor_home value = title:c_ladros }
+   set_global_variable = { name = bel_awake_beor value = this }
+   title:d_laamp_bel125_beor = {
+    set_variable = bel115_human_camp
+    set_variable = { name = bel_palisor_home value = title:c_ladros }
+   }
+   bel_palisor_starting_treasury = yes
+   bel116_register_camp = yes
+   bel_awake_spawn_initial_host = { PROVINCE = 10346 SIZE = 50 }
+  }
+ }
+ character:bel125_116_haleth ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_haleth is_landless_adventurer = yes }
+   save_scope_as = bel125_family_leader
+   character:bel125_116_haleth_spouse ?= { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   every_child = { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   domicile ?= { move_domicile = province:10346 change_provisions = max_provisions }
+   set_variable = { name = bel_palisor_camp value = title:d_laamp_bel125_haleth }
+   set_variable = { name = bel_palisor_home value = title:c_bel_9002 }
+   set_global_variable = { name = bel_awake_haleth value = this }
+   title:d_laamp_bel125_haleth = {
+    set_variable = bel115_human_camp
+    set_variable = { name = bel_palisor_home value = title:c_bel_9002 }
+   }
+   bel_palisor_starting_treasury = yes
+   bel116_register_camp = yes
+   bel_awake_spawn_initial_host = { PROVINCE = 10346 SIZE = 50 }
+  }
+ }
+ character:bel125_116_hador ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_hador is_landless_adventurer = yes }
+   save_scope_as = bel125_family_leader
+   character:bel125_116_hador_spouse ?= { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   every_child = { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   domicile ?= { move_domicile = province:10346 change_provisions = max_provisions }
+   set_variable = { name = bel_palisor_camp value = title:d_laamp_bel125_hador }
+   set_variable = { name = bel_palisor_home value = title:c_bel_0057 }
+   set_global_variable = { name = bel_awake_hador value = this }
+   title:d_laamp_bel125_hador = {
+    set_variable = bel115_human_camp
+    set_variable = { name = bel_palisor_home value = title:c_bel_0057 }
+   }
+   bel_palisor_starting_treasury = yes
+   bel116_register_camp = yes
+   bel_awake_spawn_initial_host = { PROVINCE = 10346 SIZE = 50 }
+  }
+ }
+ character:bel125_116_bor ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_bor is_landless_adventurer = yes }
+   save_scope_as = bel125_family_leader
+   character:bel125_116_bor_spouse ?= { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   every_child = { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   domicile ?= { move_domicile = province:10065 change_provisions = max_provisions }
+   set_variable = { name = bel_palisor_camp value = title:d_laamp_bel125_bor }
+   set_variable = { name = bel_palisor_home value = title:c_bel_0034 }
+   set_global_variable = { name = bel_awake_bor value = this }
+   title:d_laamp_bel125_bor = {
+    set_variable = bel115_human_camp
+    set_variable = { name = bel_palisor_home value = title:c_bel_0034 }
+   }
+   bel_palisor_starting_treasury = yes
+   bel116_register_camp = yes
+   bel118_baradhrim_host = yes
+   trigger_event = { id = bel125.10 days = 3 }
+  }
+ }
+ character:bel125_116_ulfang ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_ulfang is_landless_adventurer = yes }
+   save_scope_as = bel125_family_leader
+   character:bel125_116_ulfang_spouse ?= { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   every_child = { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   domicile ?= { move_domicile = province:10065 change_provisions = max_provisions }
+   set_variable = { name = bel_palisor_camp value = title:d_laamp_bel125_ulfang }
+   set_variable = { name = bel_palisor_home value = title:c_bel_0030 }
+   set_global_variable = { name = bel_awake_ulfang value = this }
+   title:d_laamp_bel125_ulfang = {
+    set_variable = bel115_human_camp
+    set_variable = { name = bel_palisor_home value = title:c_bel_0030 }
+   }
+   bel_palisor_starting_treasury = yes
+   bel116_register_camp = yes
+   bel118_ulfang_initialize = yes
+   bel118_baradhrim_host = yes
+   trigger_event = { id = bel125.10 days = 3 }
+  }
+ }
+ character:bel125_116_lorgan ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_lorgan is_landless_adventurer = yes }
+   save_scope_as = bel125_family_leader
+   character:bel125_116_lorgan_spouse ?= { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   every_child = { if = { limit = { is_alive = yes is_ruler = no } scope:bel125_family_leader = { add_courtier = prev } } }
+   domicile ?= { move_domicile = province:10065 change_provisions = max_provisions }
+   set_variable = { name = bel_palisor_camp value = title:d_laamp_bel125_lorgan }
+   set_variable = { name = bel_palisor_home value = title:c_talvi_muri }
+   set_global_variable = { name = bel_awake_lorgan value = this }
+   title:d_laamp_bel125_lorgan = {
+    set_variable = bel115_human_camp
+    set_variable = { name = bel_palisor_home value = title:c_talvi_muri }
+   }
+   bel_palisor_starting_treasury = yes
+   bel116_register_camp = yes
+   bel118_baradhrim_host = yes
+   trigger_event = { id = bel125.10 days = 3 }
+  }
+ }
+ character:lineofthulin0e ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel18_thulin is_landed = no }
+   if = { limit = { is_landless_adventurer = no } change_government = landless_adventurer_government }
+   set_primary_title_to = title:d_laamp_bel18_thulin
+   domicile ?= { move_domicile = title:c_gundabad.title_province change_provisions = max_provisions }
+   bel116_register_camp = yes
+   trigger_event = { id = bel27_intro.12 days = 1 }
+  }
+ }
+ character:lineofthrar0e ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_thrar is_landed = no }
+   if = { limit = { is_landless_adventurer = no } change_government = landless_adventurer_government }
+   set_primary_title_to = title:d_laamp_belalpha28_thrar
+   domicile ?= { move_domicile = title:c_gundabad.title_province change_provisions = max_provisions }
+   bel116_register_camp = yes
+   trigger_event = { id = bel27_intro.11 days = 1 }
+  }
+ }
+ character:bel125_116_durin ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_durin is_landless_adventurer = yes }
+   domicile ?= { move_domicile = title:c_gundabad.title_province change_provisions = max_provisions }
+   bel116_register_camp = yes
+   trigger_event = { id = bel125.21 days = 1 }
+  }
+ }
+ character:bel125_116_uri ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_uri is_landless_adventurer = yes }
+   domicile ?= { move_domicile = title:c_luznakuz.title_province change_provisions = max_provisions }
+   bel116_register_camp = yes
+   trigger_event = { id = bel125.22 days = 1 }
+  }
+ }
+ character:bel125_116_dwalin ?= {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_bel125_dwalin is_landless_adventurer = yes }
+   domicile ?= { move_domicile = title:c_azelanduzur.title_province change_provisions = max_provisions }
+   bel116_register_camp = yes
+   trigger_event = { id = bel125.23 days = 1 }
+  }
+ }
+}
+
+bel125_restore_thrar_halls = {
+ province:10606 = {
+  if = { limit = { NOT = { has_building = bel08_thrar_hall } }
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = bel08_thrar_hall }
+   add_special_building = bel08_thrar_hall
+  }
+ }
+ if = {
+  limit = { title:c_baraz_arum = { bel_awake_empty_title = yes } has_title = title:d_markhu_khazad }
+  save_scope_as = bel125_new_thrar
+  create_title_and_vassal_change = { type = granted save_scope_as = bel125_thrar_grant add_claim_on_loss = no }
+  title:c_baraz_arum = { change_title_holder = { holder = scope:bel125_new_thrar change = scope:bel125_thrar_grant } }
+  title:b_baraz_arum = { change_title_holder = { holder = scope:bel125_new_thrar change = scope:bel125_thrar_grant } }
+  resolve_title_and_vassal_change = scope:bel125_thrar_grant
+  title:c_baraz_arum = { set_county_culture = scope:bel125_new_thrar.culture set_county_faith = scope:bel125_new_thrar.faith }
+  province:5250 = { set_holding_type = dwarven_holding }
+ }
+ if = {
+  limit = { title:c_kurdaban = { bel_awake_empty_title = yes } has_title = title:d_markhu_khazad }
+  save_scope_as = bel125_new_thrar
+  create_title_and_vassal_change = { type = granted save_scope_as = bel125_thrar_grant add_claim_on_loss = no }
+  title:c_kurdaban = { change_title_holder = { holder = scope:bel125_new_thrar change = scope:bel125_thrar_grant } }
+  title:b_kurdaban = { change_title_holder = { holder = scope:bel125_new_thrar change = scope:bel125_thrar_grant } }
+  resolve_title_and_vassal_change = scope:bel125_thrar_grant
+  title:c_kurdaban = { set_county_culture = scope:bel125_new_thrar.culture set_county_faith = scope:bel125_new_thrar.faith }
+  province:5251 = { set_holding_type = dwarven_holding }
+ }
+ if = {
+  limit = { has_title = title:d_markhu_khazad title:k_barazimab_ul = { bel_awake_empty_title = yes } }
+  save_scope_as = bel125_new_thrar
+  create_title_and_vassal_change = { type = granted save_scope_as = bel125_thrar_crown_grant add_claim_on_loss = no }
+  title:k_barazimab_ul = {
+   if = { limit = { bel_awake_empty_title = yes } change_title_holder = { holder = scope:bel125_new_thrar change = scope:bel125_thrar_crown_grant } }
+  }
+  title:d_duban_urd = {
+   if = { limit = { bel_awake_empty_title = yes } change_title_holder = { holder = scope:bel125_new_thrar change = scope:bel125_thrar_crown_grant } }
+  }
+  title:d_furuk_urd = {
+   if = { limit = { bel_awake_empty_title = yes } change_title_holder = { holder = scope:bel125_new_thrar change = scope:bel125_thrar_crown_grant } }
+  }
+  title:d_maibrik_zudnu = {
+   if = { limit = { bel_awake_empty_title = yes } change_title_holder = { holder = scope:bel125_new_thrar change = scope:bel125_thrar_crown_grant } }
+  }
+  resolve_title_and_vassal_change = scope:bel125_thrar_crown_grant
+  if = { limit = { has_title = title:k_barazimab_ul } set_primary_title_to = title:k_barazimab_ul }
+ }
+}

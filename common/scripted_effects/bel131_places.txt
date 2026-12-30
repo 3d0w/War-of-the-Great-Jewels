@@ -1,0 +1,71 @@
+﻿bel131_116_prepare_forts = {
+ if = {
+  limit = { title:c_bel_0085.holder ?= { this = character:lineoffeanor4 } }
+  province:4247 = {
+   if = {
+    limit = { has_holding_type = elven_holding NOT = { has_building = belalpha33_caranthir } }
+    if = { limit = { has_special_building_slot = no } add_special_building_slot = belalpha33_caranthir }
+    add_special_building = belalpha33_caranthir
+   }
+  }
+ }
+ if = {
+  limit = { title:c_bel_0065.holder ?= { this = character:lineoffeanor3 } }
+  province:4327 = {
+   if = {
+    limit = { has_holding_type = elven_holding NOT = { has_building = bel131_aglon } }
+    if = { limit = { has_special_building_slot = no } add_special_building_slot = bel131_aglon }
+    add_special_building = bel131_aglon
+   }
+  }
+ }
+}
+
+bel131_seed_amon_ereb = {
+ province:8842 = {
+  if = {
+   limit = { NOT = { has_building_or_higher = bel131_amon_ereb_01 } }
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = bel131_amon_ereb_01 }
+   add_special_building = bel131_amon_ereb_01
+  }
+ }
+}
+
+bel131_prepare_carrock = {
+ title:c_beornsele = {
+  if = {
+   limit = { OR = { holder != character:k_wastelands_holder development_level > 0 title_province ?= { NOT = { has_holding_type = wastelands_holding } } } }
+   make_settlement_county_wilderness = { COUNTY = this }
+  }
+ }
+ title:c_aldford = {
+  if = {
+   limit = { OR = { holder != character:k_wastelands_holder development_level > 0 title_province ?= { NOT = { has_holding_type = wastelands_holding } } } }
+   make_settlement_county_wilderness = { COUNTY = this }
+  }
+ }
+ title:c_cirneford = {
+  if = {
+   limit = { OR = { holder != character:k_wastelands_holder development_level > 0 title_province ?= { NOT = { has_holding_type = wastelands_holding } } } }
+   make_settlement_county_wilderness = { COUNTY = this }
+  }
+ }
+ title:c_melburg = {
+  if = {
+   limit = { OR = { holder != character:k_wastelands_holder development_level > 0 title_province ?= { NOT = { has_holding_type = wastelands_holding } } } }
+   make_settlement_county_wilderness = { COUNTY = this }
+  }
+ }
+ title:c_holtwic = {
+  if = {
+   limit = { OR = { holder != character:k_wastelands_holder development_level > 0 title_province ?= { NOT = { has_holding_type = wastelands_holding } } } }
+   make_settlement_county_wilderness = { COUNTY = this }
+  }
+ }
+ title:c_astberg = {
+  if = {
+   limit = { OR = { holder != character:k_wastelands_holder development_level > 0 title_province ?= { NOT = { has_holding_type = wastelands_holding } } } }
+   make_settlement_county_wilderness = { COUNTY = this }
+  }
+ }
+}

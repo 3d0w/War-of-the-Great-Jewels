@@ -1,0 +1,84 @@
+﻿# Mountains of the Wind. The two bands settle only in the FA 116 setup.
+10882 = { # b_bel166_ash_01
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	5118.3.20 = {
+		culture = angband_orcs
+		religion = dark_worship
+		holding = dwarven_holding
+		buildings = { dwarven_depths_03 uruk_pits_01 slave_mines_01 }
+	}
+}
+10883 = { # b_bel166_ash_02
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	5118.3.20 = {
+		culture = angband_orcs
+		religion = dark_worship
+		holding = dwarven_holding
+		buildings = { dwarven_depths_02 warg_pits_01 }
+	}
+}
+10884 = { # b_bel166_ash_03
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	5118.3.20 = {
+		culture = angband_orcs
+		religion = dark_worship
+		holding = dwarven_holding
+		buildings = { dwarven_depths_02 furnaces_01 }
+	}
+}
+10885 = { # b_bel166_echo_01
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding
+		effect = { add_province_modifier = mining_iron_province_modifier }
+	}
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	5118.3.20 = {
+		culture = palisor_goblin
+		religion = dark_worship
+		holding = dwarven_holding
+		special_building_slot = bel166_pits_of_fankil_01
+		special_building = bel166_pits_of_fankil_01
+		buildings = { dwarven_depths_03 slave_mines_01 }
+	}
+}
+10886 = { # b_bel166_echo_02
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	5118.3.20 = {
+		culture = palisor_goblin
+		religion = dark_worship
+		holding = dwarven_holding
+		buildings = { dwarven_depths_02 uruk_pits_01 }
+	}
+}
+10887 = { # b_bel166_echo_03
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	5118.3.20 = {
+		culture = palisor_goblin
+		religion = dark_worship
+		holding = dwarven_holding
+		buildings = { dwarven_depths_02 slave_mines_01 }
+	}
+}

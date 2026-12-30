@@ -1,0 +1,8 @@
+﻿bel1216_boldog_start_traits = {
+ if = { limit = { NOT = { culture = culture:maiar_fallen } } set_culture = culture:maiar_fallen }
+ if = { limit = { NOT = { has_trait = maiar } } add_trait = maiar }
+ if = { limit = { has_trait = dull } remove_trait = dull }
+ if = { limit = { has_trait = intellect_bad_1 } remove_trait = intellect_bad_1 }
+ if = { limit = { has_trait = intellect_bad_2 } remove_trait = intellect_bad_2 }
+ if = { limit = { has_trait = intellect_bad_3 } remove_trait = intellect_bad_3 }
+}

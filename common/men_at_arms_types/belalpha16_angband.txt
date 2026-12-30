@@ -1,0 +1,372 @@
+﻿@maa_buy_cost = 150
+@maa_low_maintenance_cost = 1.0
+@maa_high_maintenance_cost = 5.0
+@cultural_maa_extra_ai_score = 60 # Equivalent to having 6 extra regiments beyond what the code scoring would indicate (see NEGATIVE_SCORE_PER_EXISTING_REGIMENT)
+@provisions_cost_infantry_cheap = 3
+@provisions_cost_infantry_moderate = 7
+@provisions_cost_infantry_expensive = 12
+@provisions_cost_infantry_bankrupting = 15
+@provisions_cost_cavalry_cheap = 7
+@provisions_cost_cavalry_moderate = 15
+@provisions_cost_cavalry_expensive = 21
+@provisions_cost_cavalry_bankrupting = 30
+@provisions_cost_special_cheap = 6
+@provisions_cost_special_moderate = 12
+@provisions_cost_special_expensive = 18
+@provisions_cost_special_bankrupting = 24
+belalpha16_orc_rabble = {
+    type = skirmishers
+
+    access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = { OR = {
+  culture = culture:bel138_fallen_eldar
+  culture ?= { has_innovation = innovation_belalpha16_angband_pits }
+  AND = { culture = culture:maiar_fallen has_title = title:k_bel_angband }
+ } }
+
+    buy_cost = { 
+        gold = 13
+        prestige = 26
+    }
+    low_maintenance_cost = { gold = 0.09 }
+    high_maintenance_cost = { gold = 0.26 }
+    provision_cost = @provisions_cost_infantry_cheap
+
+    stack = 400
+    damage = 6
+    toughness = 13
+    pursuit = 0
+    screen = 0
+
+	terrain_bonus = {
+		desert_mountains = { damage = -2 toughness = -4 }
+		red_desert = { damage = -2 toughness = -4 }
+		desert = { damage = -2 toughness = -4 }
+		dune_sea = { damage = -4 toughness = -8 }
+		volcanic_plains = { damage = 2 toughness = 4 }
+	}
+
+
+    allowed_in_hired_troops = no
+    ai_quality = { value = -150 }
+    icon = orc_rabble
+
+ illustration = { reference = orc_rabble }
+}
+
+belalpha16_orc_warriors = {
+    type = heavy_infantry
+    buy_cost = {
+        gold = 35
+        prestige = 70
+    }
+    low_maintenance_cost = { gold = 0.23 }
+    high_maintenance_cost = { gold = 0.7 }
+    provision_cost = @provisions_cost_infantry_cheap
+    
+    access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = { OR = {
+  culture = culture:bel138_fallen_eldar
+  culture ?= { has_innovation = innovation_belalpha16_angband_pits }
+  AND = { culture = culture:maiar_fallen has_title = title:k_bel_angband }
+ } }
+
+    stack = 200
+    damage = 44
+    toughness = 41
+    pursuit = 0
+    screen = 0
+
+    counters = {
+        pikemen = 1
+        peasant_militia = 2
+    }
+
+	terrain_bonus = {
+		mountains = { damage = 6 toughness = 4 }
+		desert_mountains = { damage = -14 toughness = -12 }
+		hills = { damage = 6 toughness = 4 }
+		red_desert = { damage = -14 toughness = -12 }
+		desert = { damage = -14 toughness = -12 }
+		dune_sea = { damage = -28 toughness = -26 }
+		volcanic_plains = { damage = 10 toughness = 8 }
+	}
+
+    allowed_in_hired_troops = no
+    ai_quality = {
+        #value = 125
+        value = culture_ai_weight_heavy_infantry
+        add = counter_synergy_ai_weight_heavy_infantry
+		add = 40
+    }
+    icon = orc_warriors
+
+ illustration = { reference = orc_warriors }
+}
+
+belalpha16_orc_archers = {
+    type = archers
+    buy_cost = { 
+        gold = 28
+        prestige = 56
+    }
+    low_maintenance_cost = { gold = 0.19 }
+    high_maintenance_cost = { gold = 0.56 }
+    provision_cost = @provisions_cost_infantry_cheap
+
+    access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = { OR = {
+  culture = culture:bel138_fallen_eldar
+  culture ?= { has_innovation = innovation_belalpha16_angband_pits }
+  AND = { culture = culture:maiar_fallen has_title = title:k_bel_angband }
+ } }
+
+    stack = 200
+    damage = 44
+    toughness = 25
+    pursuit = 16
+    screen = 0
+
+    counters = {
+        skirmishers = 1
+        light_cavalry = 1
+    }
+
+	terrain_bonus = {
+		desert_mountains = { damage = -14 toughness = -8 pursuit = -4 }
+		hills = { damage = 10 toughness = 6 pursuit = 2 }
+		red_desert = { damage = -14 toughness = -8 pursuit = -4 }
+		desert = { damage = -14 toughness = -8 pursuit = -4 }
+		dune_sea = { damage = -28 toughness = -16 pursuit = -6 }
+		forest = { damage = 6 toughness = 4 pursuit = 2 }
+		volcanic_plains = { damage = 10 toughness = 6 pursuit = 2 }
+	}
+
+    allowed_in_hired_troops = no
+    ai_quality = {
+        #value = 40
+        value = culture_ai_weight_archers
+        add = counter_synergy_ai_weight_archers
+		add = 30
+    }
+    icon = orc_archers
+
+ illustration = { reference = orc_archers }
+}
+
+belalpha16_orc_pikemen = {
+    type = pikemen
+    buy_cost = { 
+        gold = 32
+        prestige = 64
+    }
+    low_maintenance_cost = { gold = 0.21 }
+    high_maintenance_cost = { gold = 0.64 }
+    provision_cost = @provisions_cost_infantry_cheap
+
+    access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = { OR = {
+  culture = culture:bel138_fallen_eldar
+  culture ?= { has_innovation = innovation_belalpha16_angband_pits }
+  AND = { culture = culture:maiar_fallen has_title = title:k_bel_angband }
+ } }
+
+    stack = 200
+    damage = 31
+    toughness = 50
+    pursuit = 0
+    screen = 0
+    counters = {
+        light_cavalry = 1
+        heavy_cavalry = 1
+        camel_cavalry = 1
+        elephant_cavalry = 1
+    }
+
+	terrain_bonus = {
+		mountains = { damage = 6 toughness = 10 }
+		desert_mountains = { damage = -10 toughness = -16 }
+		hills = { damage = 4 toughness = 6 }
+		red_desert = { damage = -10 toughness = -16 }
+		desert = { damage = -10 toughness = -16 }
+		dune_sea = { damage = -20 toughness = -32 }
+		volcanic_plains = { damage = 6 toughness = 10 }
+	}
+
+    allowed_in_hired_troops = no
+    ai_quality = {
+        value = culture_ai_weight_pikemen
+        add = counter_synergy_ai_weight_pikemen
+		add = 30
+    }
+    icon = orc_pikemen
+
+ illustration = { reference = orc_pikemen }
+}
+
+belalpha16_orc_trackers = { #Smakkur
+    type = skirmishers
+
+    access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = { OR = {
+  culture = culture:bel138_fallen_eldar
+  culture ?= { has_innovation = innovation_belalpha16_angband_pits }
+  AND = { culture = culture:maiar_fallen has_title = title:k_bel_angband }
+ } }
+
+    buy_cost = { 
+        gold = 18
+        prestige = 36
+    }
+    low_maintenance_cost = { gold = 0.12 }
+    high_maintenance_cost = { gold = 0.36 }
+    provision_cost = @provisions_cost_infantry_cheap
+
+    stack = 200
+    damage = 25
+    toughness = 13
+    pursuit = 31
+    screen = 63
+
+    counters = {
+        heavy_infantry = 1.5
+        pikemen = 1
+    }
+
+	terrain_bonus = {
+		desert_mountains = { damage = -8 toughness = -4 pursuit = -6 screen = -10 }
+		red_desert = { damage = -8 toughness = -4 pursuit = -6 screen = -10 }
+		desert = { damage = -8 toughness = -4 pursuit = -6 screen = -10 }
+		dune_sea = { damage = -16 toughness = -8 pursuit = -10 screen = -20 }
+		taiga = { damage = 6 toughness = 4 pursuit = 4 screen = 6 }
+		jungle = { damage = 6 toughness = 4 pursuit = 4 screen = 6 }
+		forest = { damage = 6 toughness = 4 pursuit = 4 screen = 6 }
+		volcanic_plains = { damage = 6 toughness = 4 pursuit = 4 screen = 6 }
+	}
+
+    allowed_in_hired_troops = no
+    ai_quality = {
+        value = culture_ai_weight_skirmishers
+        add = -50
+    }
+    icon = smakurr
+
+ illustration = { reference = smakurr }
+}
+
+belalpha16_wargrider_scouts = { # Basic Wargrider scouts
+    access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = { OR = {
+  culture = culture:bel138_fallen_eldar
+  culture ?= { has_innovation = innovation_belalpha16_angband_pits }
+  AND = { culture = culture:maiar_fallen has_title = title:k_bel_angband }
+ } }
+
+    type = light_cavalry
+
+    buy_cost = { 
+        gold = 56
+        prestige = 112
+    }
+    low_maintenance_cost = { gold = 0.37 }
+    high_maintenance_cost = { gold = 1.12 }
+    provision_cost = @provisions_cost_cavalry_cheap
+
+    stack = 100
+    damage = 110
+    toughness = 31
+    pursuit = 219
+    screen = 31
+
+    counters = {
+        skirmishers = 1
+        archers = 1.5
+    }
+
+	terrain_bonus = {
+		wetlands = { damage = -32 toughness = -12 pursuit = -32 screen = -6 }
+		plains = { damage = 32 toughness = 12 pursuit = 32 screen = 6 }
+		farmlands = { damage = 32 toughness = 12 pursuit = 32 screen = 6 }
+		drylands = { damage = 32 toughness = 12 pursuit = 32 screen = 6 }
+		mountains = { damage = -12 toughness = -4 pursuit = -12 screen = -2 }
+		desert_mountains = { damage = -32 toughness = -12 pursuit = -32 screen = -6 }
+		hills = { damage = 22 toughness = 8 pursuit = 22 screen = 4 }
+		red_desert = { damage = -32 toughness = -12 pursuit = -32 screen = -6 }
+		desert = { damage = -32 toughness = -12 pursuit = -32 screen = -6 }
+		dune_sea = { damage = -70 toughness = -24 pursuit = -70 screen = -12 }
+		volcanic_plains = { damage = 22 toughness = 8 pursuit = 22 screen = 4 }
+	}
+
+    winter_bonus = {
+        normal_winter = { damage = 10 toughness = 4 pursuit = 10 screen = 10 }
+        harsh_winter = { damage = 10 toughness = 4 pursuit = 10 screen = 10 }
+    }
+
+    ai_quality = {
+        value = culture_ai_weight_light_cavalry
+        add = counter_synergy_ai_weight_light_cavalry
+    }
+    allowed_in_hired_troops = no
+    icon = hunter_orcs_on_fell_wargs
+
+ illustration = { reference = hunter_orcs_on_fell_wargs }
+}
+
+belalpha16_angband_trolls = {
+    type = monster
+    buy_cost = { gold = 725 }
+    low_maintenance_cost = { gold = 2.4 }
+    high_maintenance_cost = { gold = 7.2 }
+    provision_cost = @provisions_cost_special_bankrupting
+
+	access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = { OR = {
+  culture = culture:bel138_fallen_eldar
+  culture ?= { has_innovation = innovation_belalpha16_angband_pits }
+  AND = { culture = culture:maiar_fallen has_title = title:k_bel_angband }
+ } }
+
+    damage = 1563
+    toughness = 875
+    pursuit = 0
+    screen = 391
+
+	terrain_bonus = {
+		mountains = { damage = 450 toughness = 254 screen = 56 }
+		hills = { damage = 300 toughness = 169 screen = 38 }
+		taiga = { damage = 150 toughness = 85 screen = 19 }
+		jungle = { damage = -300 toughness = -169 screen = -38 }
+		forest = { damage = -150 toughness = -85 screen = -19 }
+		deep_forest = { damage = -450 toughness = -254 screen = -56 }
+		volcanic_plains = { damage = 1000 toughness = 562 screen = 125 }
+	}
+
+    counters = {
+        monster = 1
+        heavy_cavalry = 1
+        heavy_infantry = 1
+    }
+
+    stack = 15
+    ai_quality = {
+        value = -800
+        if = {
+            limit = { has_character_flag = is_sauron }
+            if = {
+                limit = { has_game_rule = strong_sauron_strength }
+                add = 25
+            }
+            else_if = {
+                limit = { has_game_rule = very_strong_sauron_strength }
+                add = 50
+            }
+            else_if = {
+                limit = { has_game_rule = apocalyptic_sauron_strength }
+                add = 75
+            }
+        }
+    }
+    icon = olog_hai
+
+ illustration = { reference = olog_hai }
+}

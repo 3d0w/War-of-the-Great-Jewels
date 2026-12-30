@@ -1,0 +1,60 @@
+bel125_nogrod_trade_elf_decision = {
+ title = bel125_nogrod_trade_elf_decision
+ desc = bel125_caranthir_trade_desc
+ selection_tooltip = bel125_caranthir_trade_tt
+ confirm_text = bel125_caranthir_trade_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_03.dds" }
+ decision_group_type = realms_in_exile_major
+ is_shown = { bel125_nogrod_trade_eligible = yes this = character:lineoffeanor4 has_title = title:k_bel_thargelion NOT = { bel125_nogrod_trade_active = yes } }
+ is_valid = { bel125_nogrod_trade_eligible = yes }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { bel125_nogrod_trade_restore = yes }
+ ai_check_interval = 12
+ ai_potential = { always = yes }
+ ai_will_do = { base = 50 }
+}
+bel125_nogrod_trade_king_decision = {
+ title = bel125_nogrod_trade_king_decision
+ desc = bel125_caranthir_trade_desc
+ selection_tooltip = bel125_caranthir_trade_tt
+ confirm_text = bel125_caranthir_trade_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_03.dds" }
+ decision_group_type = realms_in_exile_major
+ is_shown = { bel125_nogrod_trade_eligible = yes this = title:k_nogrod.holder NOT = { bel125_nogrod_trade_active = yes } }
+ is_valid = { bel125_nogrod_trade_eligible = yes }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { bel125_nogrod_trade_restore = yes }
+ ai_check_interval = 12
+ ai_potential = { always = yes }
+ ai_will_do = { base = 50 }
+}
+bel125_belegost_trade_elf_decision = {
+ title = bel125_belegost_trade_elf_decision
+ desc = bel125_caranthir_trade_desc
+ selection_tooltip = bel125_caranthir_trade_tt
+ confirm_text = bel125_caranthir_trade_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_03.dds" }
+ decision_group_type = realms_in_exile_major
+ is_shown = { bel125_belegost_trade_eligible = yes this = character:lineoffeanor4 has_title = title:k_bel_thargelion NOT = { bel125_belegost_trade_active = yes } }
+ is_valid = { bel125_belegost_trade_eligible = yes }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { bel125_belegost_trade_restore = yes }
+ ai_check_interval = 12
+ ai_potential = { always = yes }
+ ai_will_do = { base = 50 }
+}
+bel125_belegost_trade_king_decision = {
+ title = bel125_belegost_trade_king_decision
+ desc = bel125_caranthir_trade_desc
+ selection_tooltip = bel125_caranthir_trade_tt
+ confirm_text = bel125_caranthir_trade_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_03.dds" }
+ decision_group_type = realms_in_exile_major
+ is_shown = { bel125_belegost_trade_eligible = yes this = title:k_belegost.holder NOT = { bel125_belegost_trade_active = yes } }
+ is_valid = { bel125_belegost_trade_eligible = yes }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { bel125_belegost_trade_restore = yes }
+ ai_check_interval = 12
+ ai_potential = { always = yes }
+ ai_will_do = { base = 50 }
+}

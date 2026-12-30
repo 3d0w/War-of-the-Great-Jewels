@@ -1,0 +1,16 @@
+bel_palisor_lineofnurwe2_outfit = { usage = game selection_behavior = max priority = 24000 dressed = { dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = bel_palisor_male_hair_custom_14 accessory = male_hair_custom_14 }
+  accessory = { mode = add gene = clothes template = bel_palisor_male_clothes_secular_western_nobility_02_high accessory = male_clothes_secular_western_nobility_02_high }
+  accessory = { mode = add gene = cloaks template = bel_palisor_male_cloaks_secular_western_royalty_01 accessory = male_cloaks_secular_western_royalty_01 }
+  accessory = { mode = add gene = headgear template = bel_palisor_male_headgear_elven_nobility_01 accessory = male_headgear_elven_nobility_01 }
+  accessory = { mode = add gene = legwear template = bel_palisor_male_legwear_secular_western_common_01 accessory = male_legwear_secular_western_common_01 }
+ accessory = { mode = add gene = beards template = no_beard accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofnurwe2 game_start_date = 4972.1.1 } } } }
+bel_palisor_lineoftareg_outfit = { usage = game selection_behavior = max priority = 24000 dressed = { dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = bel_palisor_male_hair_custom_06 accessory = male_hair_custom_06 }
+  accessory = { mode = add gene = clothes template = bel_palisor_male_lasgalendrim_top_02 accessory = male_lasgalendrim_top_02 }
+  accessory = { mode = add gene = headgear template = bel_palisor_male_lasgalendrim_hood_02_up accessory = male_lasgalendrim_hood_02_up }
+  accessory = { mode = add gene = legwear template = bel_palisor_male_lasgalendrim_pants_01 accessory = male_lasgalendrim_pants_01 }
+ accessory = { mode = add gene = beards template = no_beard accessory = empty }
+ accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+ } weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftareg game_start_date = 4972.1.1 } } } }

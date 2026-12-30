@@ -1,0 +1,25 @@
+belalpha39_setup = {
+ if = { limit = { bel1497_early_start_trigger = yes }
+ character:lineoffeanor1 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffeanor2 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffeanor3 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffeanor4 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffeanor6 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffeanor8 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffeanor9 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffinarfin1 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffinarfin2 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffinarfin4 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoforodreth1 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffingolfin1 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ character:lineoffingolfin2 = { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+
+ character:lineofthrar0e = { if = { limit = { has_title = title:d_laamp_belalpha28_thrar }
+  # A higher titular crown must never redirect the native camp to Naragathol.
+  if = { limit = { NOT = { has_title = title:k_thrars_folk } } get_title = title:k_thrars_folk }
+  save_scope_as = belalpha39_thrar
+  set_primary_title_to = title:d_laamp_belalpha28_thrar
+  if = { limit = { exists = domicile } title:k_thrars_folk = { set_capital_county = scope:belalpha39_thrar.domicile.domicile_location.county } }
+ } }
+ }
+}

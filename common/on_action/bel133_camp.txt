@@ -1,0 +1,120 @@
+﻿# Used only by scripted WotGJ relocations. Mirror the native companion loop,
+# without pulling prisoners, commanders or travellers away from their duties.
+bel133_camp_departure = {
+ effect = {
+  remove_variable = bel134_arrival_site
+  remove_character_flag = bel134_returning
+  remove_character_flag = bel134_rebind
+  if = { limit = { exists = domicile.domicile_location }
+   set_variable = { name = bel133_camp_site value = domicile.domicile_location }
+   remove_character_flag = bel133_camp_arrived
+  }
+  every_courtier_or_guest = {
+   limit = { is_ruler = no bel133_available_at_camp = yes }
+   root.current_travel_plan ?= { add_companion = prev }
+  }
+ }
+}
+
+# Record the departure without changing the capital or the government.
+# The built-in on_travel_relocation_start handles player companions.
+on_travel_plan_start = { on_actions = { bel134_new_plan } }
+bel134_new_plan = {
+ trigger = { current_travel_plan ?= { is_travel_with_domicile = yes } bel133_story_camp = yes }
+ effect = {
+  bel135_clear_old_endpoint = yes
+  remove_character_flag = bel135_planner_grace
+  remove_character_flag = bel136_move_grace
+  remove_variable = bel36_landing
+  remove_character_flag = bel135_waiting_for_camp
+  remove_character_flag = bel133_camp_arrived
+  if = {
+   limit = { exists = domicile.domicile_location }
+   set_variable = { name = bel133_camp_site value = domicile.domicile_location }
+  }
+ }
+}
+
+# A marching camp crosses several provinces. Ignore every intermediate
+# update, including the last one if the party is still travelling.
+on_domicile_moved = { on_actions = { bel133_single_move } }
+bel133_single_move = {
+ trigger = {
+  is_domicile_type = camp
+  scope:owner ?= { bel134_camp_at_rest = yes }
+ }
+ effect = { scope:owner = { bel134_camp_endpoint = yes } }
+}
+
+# On success, check the last waypoint before teardown. Aborts only schedule
+# a reconciliation with the actual stopped camp, never with the intended goal.
+on_travel_relocation_end = { on_actions = { bel133_relocation_end } }
+bel133_relocation_end = {
+ trigger = { bel133_story_camp = yes }
+ effect = { bel134_camp_endpoint = yes }
+}
+on_travel_plan_complete = { on_actions = { bel133_camp_plan_ended } }
+bel133_camp_plan_ended = {
+ trigger = { current_travel_plan ?= { is_travel_with_domicile = yes } bel133_story_camp = yes }
+ effect = { bel136_complete_camp = yes }
+}
+on_travel_plan_abort = { on_actions = { bel136_camp_plan_aborted } }
+bel136_camp_plan_aborted = {
+ trigger = { current_travel_plan ?= { is_travel_with_domicile = yes } bel133_story_camp = yes }
+ effect = { bel134_camp_endpoint = yes }
+}
+
+bel133_camp_after_arrival = {
+ effect = {
+  remove_character_flag = bel133_sync_pending
+  if = { limit = { bel134_camp_at_rest = yes } bel134_confirm_camp = yes }
+  else_if = {
+   limit = { has_character_flag = bel135_waiting_for_camp bel133_story_camp = yes }
+   bel134_queue_camp_check = yes
+  }
+ }
+}
+
+quarterly_playable_pulse = { on_actions = { bel134_loaded_camp } }
+bel134_loaded_camp = {
+ trigger = {
+  is_ai = no
+  bel134_camp_at_rest = yes
+  OR = {
+   has_variable = bel135_last_camp
+   NOT = { var:bel133_camp_site ?= domicile.domicile_location }
+   any_held_title = {
+    bel136_itinerant_title = yes
+    NOT = { title_capital_county ?= prev.domicile.domicile_location.county }
+   }
+  }
+ }
+ effect = { bel134_confirm_camp = yes }
+}
+
+# A title can be inherited or exchanged without the domicile changing province.
+on_title_gain = { on_actions = { bel133_new_camp_title } }
+bel133_new_camp_title = {
+ trigger = {
+  scope:title ?= { bel133_camp_title = yes }
+  is_alive = yes
+ }
+ effect = { bel134_queue_camp_check = yes }
+}
+
+# This callback has no authority once the county changes hands or the
+# ruler returns to adventure, and never reads a former camp as a capital.
+bel134_after_settlement = {
+ trigger = { is_alive = yes has_variable = bel134_settled_county }
+ effect = {
+  bel134_commit_realm_seat = { COUNTY = var:bel134_settled_county }
+  remove_variable = bel134_settled_county
+ }
+}
+
+
+# Character scope. Legacy routes do not need a new plan if already underway.
+bel136_journey_check = {
+ trigger = { is_alive = yes has_variable = bel136_goal has_variable = bel136_arrival }
+ effect = { bel136_journey_tick = yes }
+}

@@ -1,0 +1,84 @@
+﻿# Created exclusively by the oath in Hildorien. The regional rules have
+# no passive effects. Decisions, construction and mustering use sworn rulers.
+wpc_palisor_struggle = {
+ cultures = { hisildi penni bel_hildorien maiar_fallen palisor_goblin angband_orcs blacklocks stonefoots ironfists stiffbeards }
+ faiths = { faith_moriquendi faith_penni bel_faith_first_light dark_worship faith_eastern_khazad }
+ regions = { bel_first_age_palisor }
+ involvement_prerequisite_percentage = 0.01
+ transition_state_duration = { days = 1 }
+ start_phase = wpc_p9_watch
+ phase_list = {
+  wpc_p9_watch = {
+   duration = { points = 500 }
+   future_phases = {
+    wpc_p9_battle = {
+     catalysts = {
+      wpc_cat_oath_5 = 5
+      wpc_cat_refusal_2 = 2
+      wpc_cat_claimant_6 = 6
+      wpc_cat_duke_8 = 8
+      wpc_cat_underminers_8 = 8
+      wpc_cat_kn_muster_10 = 10
+      wpc_cat_kn_legions_8 = 8
+      wpc_cat_kn_trolls_12 = 12
+      wpc_cat_kn_wargs_8 = 8
+      wpc_cat_temple_25 = 25
+      wpc_cat_hunt_15 = 15
+      wpc_cat_refuge_5 = 5
+      wpc_cat_archers_8 = 8
+      wpc_cat_pits_2 = 2
+      wpc_cat_pits_10 = 10
+      wpc_cat_pits_12 = 12
+      wpc_cat_pits_15 = 15
+      wpc_cat_works_3 = 3
+      wpc_cat_arsenals_10 = 10
+      wpc_cat_dissent_6 = 6
+      wpc_cat_guard_12 = 12
+      wpc_cat_servants_10 = 10
+      wpc_cat_teaching_8 = 8
+      wpc_cat_shelters_6 = 6
+      wpc_cat_patrol_4 = 4
+     }
+    }
+   }
+
+   war_effects = {
+    name = WAR_EFFECTS_NAME
+    common_parameters = { wpc_p11_peace = yes }
+   }
+   culture_effects = {
+    name = CULTURE_EFFECTS_NAME
+    common_parameters = { wpc_p11_crowns = yes }
+   }
+   faith_effects = {
+    name = FAITH_EFFECTS_NAME
+    common_parameters = { wpc_p11_shadow = yes }
+   }
+   other_effects = {
+    name = OTHER_EFFECTS_NAME
+    common_parameters = { wpc_p11_works = yes }
+   }
+  }
+  # Terminal target only. The war effect closes the UI after the CB succeeds.
+  wpc_p9_battle = {
+   save_progress = yes
+   on_start = { wpc_native_finish = yes }
+   war_effects = {
+    name = WAR_EFFECTS_NAME
+    common_parameters = { wpc_p11_peace = yes }
+   }
+   culture_effects = {
+    name = CULTURE_EFFECTS_NAME
+    common_parameters = { wpc_p11_crowns = yes }
+   }
+   faith_effects = {
+    name = FAITH_EFFECTS_NAME
+    common_parameters = { wpc_p11_shadow = yes }
+   }
+   other_effects = {
+    name = OTHER_EFFECTS_NAME
+    common_parameters = { wpc_p11_march = yes }
+   }
+  }
+ }
+}

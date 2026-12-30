@@ -1,0 +1,12 @@
+﻿l_german:
+ bel120_union_host: "Das vereinte Heer der Noldor"
+ bel120_union_t: "Das vereinte Heer der Noldor"
+ bel120_union_d: "Unsere Gefährten haben sich unter einem Banner versammelt.\n\nMein bisheriges Heer: [ROOT.Char.MakeScope.Var('bel120_union_before').GetValue|0]\nNeue Krieger: [ROOT.Char.MakeScope.Var('bel120_union_incoming').GetValue|0]\nVereintes Heer: [ROOT.Char.MakeScope.Var('bel120_union_total').GetValue|0]"
+ bel120_union_a: "Wir ziehen gemeinsam weiter."
+ bel120_raid_warning_a: "Zu den Waffen!"
+ bel120_raid_falas_t: "Der Schatten Angbands — Eglarest"
+ bel120_raid_falas_d: "Morgoth ist nach Angband zurückgekehrt. Unsere Kundschafter melden ein Orkheer auf dem Weg nach Eglarest. Der Feind hat uns den Krieg erklärt. Wir müssen unsere Krieger sammeln."
+ bel120_raid_doriath_t: "Der Schatten Angbands — Brethil"
+ bel120_raid_doriath_d: "Morgoth ist nach Angband zurückgekehrt. Unsere Kundschafter melden ein Orkheer auf dem Weg nach Brethil. Der Feind hat uns den Krieg erklärt. Wir müssen unsere Krieger sammeln."
+ bel120_raid_ossiriand_t: "Der Schatten Angbands — Rathlóriel"
+ bel120_raid_ossiriand_d: "Morgoth ist nach Angband zurückgekehrt. Unsere Kundschafter melden ein Orkheer auf dem Weg nach Rathlóriel. Der Feind hat uns den Krieg erklärt. Wir müssen unsere Krieger sammeln."

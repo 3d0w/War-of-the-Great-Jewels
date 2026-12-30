@@ -1,0 +1,35 @@
+bm_bel1497_palisor = {
+ start_date = 4954.1.1
+ is_playable = yes
+ recommended = no
+ group = bm_group_bel1497
+ weight = { value = 990 }
+ character = {
+  name = "bel1497_palisor_tuvo"
+  history_id = lineofnurwe2
+  title = k_pal_avari
+  dynasty = dynasty_nurwe
+  type = male
+  birth = 2913.1.1
+  government = elven_government
+  religion = faith_moriquendi
+  culture = hisildi
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_HARD"
+  position = { 1130 730 }
+  animation = personality_honorable
+ }
+ character = {
+  name = "bel1497_palisor_tareg"
+  history_id = lineoftareg
+  title = d_laamp_belalpha28_tareg
+  dynasty = dynasty_tareg
+  type = male
+  birth = 500.1.1
+  government = landless_adventurer_government
+  religion = faith_moriquendi
+  culture = penni
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 700 480 }
+  animation = personality_bold
+ }
+}

@@ -1,0 +1,22 @@
+﻿bel121_feanor_company_travelling = {
+ OR = {
+  bel34_en_route = yes
+  AND = { has_global_variable = bel34_united
+   OR = {
+    character:lineoffinwe5 ?= { is_alive = yes has_title = title:d_laamp_bel_exile21_fingolfin bel34_en_route = yes }
+    character:lineoffinwe8 ?= { is_alive = yes has_title = title:d_laamp_bel_exile21_finarfin NOT = { has_character_flag = bel121_returning_home } bel34_en_route = yes }
+   }
+  }
+ }
+}
+bel121_group_member = {
+ is_alive = yes exists = domicile has_character_flag = bel121_group_member
+ NOT = { has_character_flag = bel121_returning_home }
+ NAND = { this = character:lineoffinwe8 has_global_variable = bel137_house_divided }
+}
+bel121_noldor_leader = {
+ OR = { this = character:lineoffinwe3 this = character:lineoffeanor1 this = character:lineoffinwe5 this = character:lineoffinwe8 }
+}
+
+bel121_ingwe_travelling = { OR = { character:lineofingwe2 ?= { is_alive = yes has_character_flag = bel163_company bel34_en_route = yes } character:lineoffinwe3 ?= { is_alive = yes has_character_flag = bel163_company bel34_en_route = yes } character:lineoffeanor1 ?= { is_alive = yes has_character_flag = bel163_company bel34_en_route = yes } character:lineoffinwe5 ?= { is_alive = yes has_character_flag = bel163_company bel34_en_route = yes } character:lineoffinwe8 ?= { is_alive = yes has_character_flag = bel163_company bel34_en_route = yes } } }
+bel121_manwe_travelling = { OR = { bel34_en_route = yes character:lineoffinwe3 ?= { is_alive = yes has_character_flag = bel166_went_east bel34_en_route = yes } character:lineoffeanor1 ?= { is_alive = yes has_character_flag = bel166_went_east bel34_en_route = yes } character:lineoffinwe5 ?= { is_alive = yes has_character_flag = bel166_went_east bel34_en_route = yes } character:lineoffinwe8 ?= { is_alive = yes has_character_flag = bel166_went_east bel34_en_route = yes } character:lineofingwe2 ?= { is_alive = yes has_character_flag = bel166_went_east bel34_en_route = yes } character:lineofolwe1 ?= { is_alive = yes has_character_flag = bel166_went_east bel34_en_route = yes } } }

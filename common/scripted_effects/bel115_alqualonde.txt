@@ -1,0 +1,138 @@
+bel115_grant_alqualonde_secret = {
+ if = {
+  limit = {
+   is_alive = yes
+   has_character_flag = belalpha18_noldor_exile
+   NOR = {
+    has_global_variable = bel115_alqualonde_exposed
+    any_secret = { type = secret_bel115_alqualonde }
+   }
+  }
+  add_secret = { type = secret_bel115_alqualonde }
+ }
+}
+
+# Current scope: the character about whom Thingol has an opinion.
+bel115_sync_thingol_alqualonde_opinion = {
+ save_temporary_scope_as = bel115_opinion_target
+ character:lineofelwe1 = {
+  if = {
+   limit = { is_alive = yes has_character_modifier = bel115_thingol_learned_alqualonde NOT = { this = scope:bel115_opinion_target } }
+   if = {
+    limit = {
+     scope:bel115_opinion_target = { culture = culture:noldor }
+     NOT = { has_opinion_modifier = { target = scope:bel115_opinion_target modifier = bel115_alqualonde_opinion } }
+    }
+    add_opinion = { target = scope:bel115_opinion_target modifier = bel115_alqualonde_opinion }
+   }
+   else_if = {
+    limit = {
+     scope:bel115_opinion_target = { NOT = { culture = culture:noldor } }
+     has_opinion_modifier = { target = scope:bel115_opinion_target modifier = bel115_alqualonde_opinion }
+    }
+    remove_opinion = { target = scope:bel115_opinion_target modifier = bel115_alqualonde_opinion }
+   }
+   if = {
+    limit = {
+     scope:bel115_opinion_target = { has_trait = oath_of_feanor }
+     NOT = { has_opinion_modifier = { target = scope:bel115_opinion_target modifier = bel116_alqualonde_oath_opinion } }
+    }
+    add_opinion = { target = scope:bel115_opinion_target modifier = bel116_alqualonde_oath_opinion }
+   }
+   else_if = {
+    limit = {
+     scope:bel115_opinion_target = { NOT = { has_trait = oath_of_feanor } }
+     has_opinion_modifier = { target = scope:bel115_opinion_target modifier = bel116_alqualonde_oath_opinion }
+    }
+    remove_opinion = { target = scope:bel115_opinion_target modifier = bel116_alqualonde_oath_opinion }
+   }
+  }
+ }
+}
+
+bel115_expose_alqualonde = {
+ if = {
+  limit = { NOT = { has_global_variable = bel115_alqualonde_exposed } }
+  set_global_variable = { name = bel115_alqualonde_exposed value = yes }
+  belalpha39_beleriand_hope = { VALUE = -15 REASON = effect_bel115_alqualonde }
+  culture:sindar = {
+   change_cultural_acceptance = { target = culture:noldor value = -100 desc = effect_bel115_alqualonde }
+  }
+  bel116_apply_alqualonde_relations = yes
+  # Other copies are obsolete as soon as the massacre is public (is_valid in the secret type).
+  every_player = { trigger_event = bel115_alqualonde.1 }
+ }
+}
+
+# Current scope: a living member of Fëanor's family.
+bel116_make_thingol_rival = {
+ save_temporary_scope_as = bel116_rival_target
+ character:lineofelwe1 = {
+  if = {
+   limit = { has_relation_best_friend = scope:bel116_rival_target }
+   remove_relation_best_friend = scope:bel116_rival_target
+  }
+  if = {
+   limit = { has_relation_friend = scope:bel116_rival_target }
+   remove_relation_friend = scope:bel116_rival_target
+  }
+  if = {
+   limit = {
+    scope:bel116_rival_target = { this = character:lineoffinwe3 }
+    has_relation_nemesis = scope:bel116_rival_target
+   }
+   remove_relation_nemesis = scope:bel116_rival_target
+  }
+  if = {
+   limit = { NOR = { has_relation_rival = scope:bel116_rival_target has_relation_nemesis = scope:bel116_rival_target } }
+   set_relation_rival = { target = scope:bel116_rival_target reason = rival_grave_insult }
+  }
+ }
+}
+
+# Run once, including when upgrading an existing save where the news already spread.
+bel116_apply_alqualonde_relations = {
+ if = {
+  limit = { NOT = { has_global_variable = bel116_alqualonde_relations_applied } }
+  set_global_variable = { name = bel116_alqualonde_relations_applied value = yes }
+  character:lineofelwe1 = {
+   if = {
+    limit = { is_alive = yes }
+    if = {
+     limit = { NOT = { has_character_modifier = bel115_thingol_learned_alqualonde } }
+     add_character_modifier = { modifier = bel115_thingol_learned_alqualonde }
+    }
+    # Historical sons only, including when their father is already dead.
+    character:lineoffinwe3 = { if = { limit = { is_alive = yes } bel116_make_thingol_rival = yes } }
+    character:lineoffeanor1 = { if = { limit = { is_alive = yes } bel116_make_thingol_rival = yes } }
+    character:lineoffeanor2 = { if = { limit = { is_alive = yes } bel116_make_thingol_rival = yes } }
+    character:lineoffeanor3 = { if = { limit = { is_alive = yes } bel116_make_thingol_rival = yes } }
+    character:lineoffeanor4 = { if = { limit = { is_alive = yes } bel116_make_thingol_rival = yes } }
+    character:lineoffeanor6 = { if = { limit = { is_alive = yes } bel116_make_thingol_rival = yes } }
+    character:lineoffeanor8 = { if = { limit = { is_alive = yes } bel116_make_thingol_rival = yes } }
+    character:lineoffeanor9 = { if = { limit = { is_alive = yes } bel116_make_thingol_rival = yes } }
+    every_living_character = {
+     limit = { OR = { culture = culture:noldor has_trait = oath_of_feanor } }
+     bel115_sync_thingol_alqualonde_opinion = yes
+    }
+   }
+  }
+ }
+}
+
+bel116_start_thingol_alqualonde_watch = {
+ if = {
+  limit = { bel1497_early_start_trigger = yes }
+  character:lineofelwe1 = {
+   if = {
+    limit = {
+     is_alive = yes
+     NOT = { has_global_variable = bel116_alqualonde_relations_applied }
+     NOT = { has_character_flag = bel116_thingol_alqualonde_watch }
+    }
+    add_character_flag = bel116_thingol_alqualonde_watch
+    trigger_event = { id = bel115_alqualonde.2 days = 1 }
+   }
+  }
+ }
+}

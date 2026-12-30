@@ -1,0 +1,2 @@
+on_game_start_after_lobby = { on_actions = { belalpha28_starting_host } }
+belalpha28_starting_host = { trigger = { bel1497_early_start_trigger = yes } effect = { belalpha28_setup_camps = yes belalpha28_tareg_host = yes } }

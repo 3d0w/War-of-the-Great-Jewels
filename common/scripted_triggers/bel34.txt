@@ -1,0 +1,17 @@
+﻿bel34_attacker = { OR = { this = character:lineoffinwe3 AND = { has_global_variable = bel34_united OR = { this = character:lineoffinwe5 AND = { this = character:lineoffinwe8 NOT = { has_global_variable = bel38_finarfin_returned } } } } } }
+bel34_en_route = {
+ OR = {
+  has_character_flag = bel124_ice_approach
+  has_character_flag = bel124_ice_report_pending
+  AND = {
+   has_variable = bel34_destination
+   OR = {
+    has_character_flag = bel121_sea_pending
+    has_character_flag = bel121_route_watch
+    exists = current_travel_plan
+    is_travelling = yes
+    NOT = { domicile.domicile_location ?= var:bel34_destination }
+   }
+  }
+ }
+}

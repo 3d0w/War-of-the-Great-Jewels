@@ -1,0 +1,460 @@
+﻿bel29_fixed_hair_and_beards = {
+ usage = game
+ selection_behavior = max
+ priority = 10000
+ lineofainarion2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofainarion2 } }
+ }
+ lineofalatatinn1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01b }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofalatatinn1 } }
+ }
+ lineofalatatinn2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofalatatinn2 } }
+ }
+ lineofamonnil2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofamonnil2 } }
+ }
+ lineofbavor0e = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = bel22_male_hair_western_08 accessory = male_hair_western_08 }
+   accessory = { mode = add gene = beards template = bel22_male_beard_mena_02 accessory = male_beard_mena_02 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofbavor0e } }
+ }
+ lineofbavor0f = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_northern_02 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofbavor0f } }
+ }
+ lineofbelweg3 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofbelweg3 } }
+ }
+ lineofbelweg4 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofbelweg4 } }
+ }
+ lineofcethlond = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01b }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofcethlond } }
+ }
+ lineofdhrim1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_western_09 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofdhrim1 } }
+ }
+ lineofdwalin1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = bel22_male_hair_western_10 accessory = male_hair_western_10 }
+   accessory = { mode = add gene = beards template = bel22_male_beard_fp1_04 accessory = male_beard_fp1_04 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofdwalin1 } }
+ }
+ lineofdwalin2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_fp1_02 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofdwalin2 } }
+ }
+ lineofelmo1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofelmo1 } }
+ }
+ lineofelmo2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofelmo2 } }
+ }
+ lineofelmo3 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofelmo3 } }
+ }
+ lineofelmo4 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofelmo4 } }
+ }
+ lineofelmo6 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01b }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofelmo6 } }
+ }
+ lineofelmo7 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofelmo7 } }
+ }
+ lineofeltavash1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofeltavash1 } }
+ }
+ lineofenel1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofenel1 } }
+ }
+ lineofenel2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofenel2 } }
+ }
+ lineofinglor2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofinglor2 } }
+ }
+ lineofithilbor1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofithilbor1 } }
+ }
+ lineofithilbor2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofithilbor2 } }
+ }
+ lineofithilbor3 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofithilbor3 } }
+ }
+ lineoflatanal1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoflatanal1 } }
+ }
+ lineoflatanal2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoflatanal2 } }
+ }
+ lineoflenwe2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoflenwe2 } }
+ }
+ lineoflodveg1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoflodveg1 } }
+ }
+ lineoflodveg2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoflodveg2 } }
+ }
+ lineofmablung = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofmablung } }
+ }
+ lineofmeglasul1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofmeglasul1 } }
+ }
+ lineofmeglasul2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofmeglasul2 } }
+ }
+ lineofmithrimion2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofmithrimion2 } }
+ }
+ lineofnellas1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofnellas1 } }
+ }
+ lineofnellas2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofnellas2 } }
+ }
+ lineofnestraden1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofnestraden1 } }
+ }
+ lineofnestraden2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofnestraden2 } }
+ }
+ lineofnurwe2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofnurwe2 } }
+ }
+ lineofnurwe3 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofnurwe3 } }
+ }
+ lineofsindri0e = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = bel22_male_hair_custom_09 accessory = male_hair_custom_09 }
+   accessory = { mode = add gene = beards template = bel22_m_beard_ep3_byzantine_04 accessory = m_beard_ep3_byzantine_04 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofsindri0e } }
+ }
+ lineofsindri0f = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_northern_02 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofsindri0f } }
+ }
+ lineoftareg = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftareg } }
+ }
+ lineoftata1 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata1 } }
+ }
+ lineoftata10 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata10 } }
+ }
+ lineoftata11 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata11 } }
+ }
+ lineoftata12 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata12 } }
+ }
+ lineoftata2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata2 } }
+ }
+ lineoftata3 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata3 } }
+ }
+ lineoftata4 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata4 } }
+ }
+ lineoftata5 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01b }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata5 } }
+ }
+ lineoftata6 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata6 } }
+ }
+ lineoftata7 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata7 } }
+ }
+ lineoftata8 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata8 } }
+ }
+ lineoftata9 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineoftata9 } }
+ }
+ lineofthrar0e = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = bel22_male_hair_custom_06 accessory = male_hair_custom_06 }
+   accessory = { mode = add gene = beards template = bel22_m_beard_fp3_iranian_03 accessory = m_beard_fp3_iranian_03 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofthrar0e } }
+ }
+ lineofthrar0f = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_western_01 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofthrar0f } }
+ }
+ lineofthulin0c2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_northern_02 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofthulin0c2 } }
+ }
+ lineofthulin0e = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = bel22_male_hair_fp1_04 accessory = male_hair_fp1_04 }
+   accessory = { mode = add gene = beards template = bel22_m_beard_fp3_iranian_03 accessory = m_beard_fp3_iranian_03 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofthulin0e } }
+ }
+ lineofthulin0f = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_western_01 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofthulin0f } }
+ }
+ lineofuri0e = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = bel22_male_hair_western_07 accessory = male_hair_western_07 }
+   accessory = { mode = add gene = beards template = bel22_male_beard_fp2_iberian_muslim_02 accessory = male_beard_fp2_iberian_muslim_02 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofuri0e } }
+ }
+ lineofuri0f = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_western_01 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofuri0f } }
+ }
+ lineofurindo2 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofurindo2 } }
+ }
+ lineofurindo3 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofurindo3 } }
+ }
+ lineofurindo4 = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:lineofurindo4 } }
+ }
+}

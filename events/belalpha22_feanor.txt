@@ -1,0 +1,127 @@
+﻿namespace = belalpha22
+belalpha22.2 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe3 is_alive = yes NOT = { has_character_flag = belalpha22_arrived } }
+ immediate = {
+  add_character_flag = belalpha22_arrived
+  bel133_camp_arrival = yes
+  belalpha32_roaming_crown = yes
+  trigger_event = { id = belalpha23.1 days = 1 }
+ }
+}
+belalpha22.21 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes has_character_flag = belalpha22_pursuing }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha22.21 days = 1 } }
+  else = {
+   every_army = { limit = { is_army_in_combat = no } assign_commander = root }
+   if = { limit = { bel_pre_exile_bookmark = yes has_global_variable = bel39_betrayed is_ai = yes }
+    trigger_event = { id = belalpha22.47 days = 1 }
+   }
+  }
+ }
+}
+belalpha22.3 = {
+ type = character_event theme = balrog title = belalpha22.3.t desc = belalpha22.3.desc
+ left_portrait = { character = root animation = personality_bold }
+ trigger = { is_alive = yes NOT = { has_character_flag = belalpha22_duel_resolved } }
+ option = {
+  name = belalpha22.3.a
+  ai_chance = { base = 100 }
+  add_character_flag = belalpha22_duel_resolved
+  random_list = {
+   0 = { modifier = { add = belalpha22_duel_success } belalpha22_remove_balrogs = yes hidden_effect = { if = { limit = { bel_pre_exile_bookmark = yes has_global_variable = bel39_betrayed } belalpha38_announce_balrog_victory = yes } trigger_event = belalpha22.4 character:bel26_melkor = { trigger_event = { id = belalpha31.11 days = 1 } } } }
+   0 = { modifier = { add = belalpha22_duel_failure } show_as_tooltip = { death = { death_reason = death_gothmog } } hidden_effect = { trigger_event = { id = belalpha31.50 days = 1 } } }
+  }
+ }
+}
+belalpha22.4 = {
+ type = character_event theme = elven title = belalpha22.4.t desc = belalpha22.4.desc
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:lineoffeanor1 animation = personality_honorable }
+ trigger = { is_alive = yes }
+ option = { name = belalpha29.4.a ai_chance = { base = 100 }
+  hidden_effect = { add_character_flag = belalpha29_survived_balrogs trigger_event = { id = belalpha29.20 days = 1 } }
+ }
+
+ immediate = { belalpha38_announce_balrog_victory = yes }
+}
+belalpha22.5 = {
+ type = character_event theme = elven title = belalpha22.5.t desc = belalpha22.5.desc
+ left_portrait = { character = character:lineoffeanor1 animation = sadness }
+ right_portrait = { character = character:lineoffeanor2 animation = sadness }
+ trigger = { is_alive = yes }
+ option = {
+  name = belalpha22.5.a ai_chance = { base = 100 }
+  hidden_effect = { if = { limit = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } } set_global_variable = bel47_gothmog_killed_feanor }
+   belalpha22_end_fury = yes
+   if = { limit = { character:lineoffeanor1 = { is_alive = yes } }
+
+ save_scope_as = belalpha26_father
+ belalpha38_read_host = yes
+ belalpha29_count_ost = { LIST = belalpha31_ost_before_inheritance }
+ character:lineoffeanor1 = {
+  if = {
+   limit = {
+    bel_pre_exile_bookmark = yes
+    has_global_variable = bel41_ice
+    has_global_variable = bel39_betrayed
+    has_global_variable = bel47_gothmog_killed_feanor
+    has_dlc_feature = roads_to_power
+    NOR = {
+     has_character_flag = belalpha33_rescued
+     has_character_flag = belalpha31_maedhros_settlement_decided
+     has_character_flag = belalpha34_arc_closed
+     has_character_flag = belalpha29_barad_settled
+     has_global_variable = belalpha33_noldor_settlement
+     has_global_variable = belalpha33_camps_merged
+     has_global_variable = belalpha35_rescue_done
+     any_held_title = { tier = tier_county }
+    }
+   }
+   add_character_flag = wotgj_fin_mission
+  }
+  set_variable = { name = belalpha38_host_swords value = scope:belalpha26_father.var:belalpha38_host_swords }
+  set_variable = { name = belalpha38_host_cavalry value = scope:belalpha26_father.var:belalpha38_host_cavalry }
+  add_character_flag = belalpha38_host_tracked
+  set_variable = { name = belalpha31_inherit_swords value = scope:belalpha26_father.var:belalpha29_current_swords }
+  set_variable = { name = belalpha31_inherit_cavalry value = scope:belalpha26_father.var:belalpha29_current_cavalry }
+ }
+ if = { limit = { has_variable_list = belalpha38_host_regiments }
+  every_in_list = { variable = belalpha38_host_regiments save_scope_as = belalpha38_inherited_regiment character:lineoffeanor1 = { add_to_variable_list = { name = belalpha38_host_regiments target = scope:belalpha38_inherited_regiment } } }
+ }
+ every_courtier_or_guest = { add_to_list = belalpha26_followers }
+ every_character_artifact = { add_to_list = belalpha26_artifacts }
+ create_title_and_vassal_change = { type = granted save_scope_as = belalpha26_handover add_claim_on_loss = no }
+ every_held_title = { change_title_holder_include_vassals = { holder = character:lineoffeanor1 change = scope:belalpha26_handover } }
+ resolve_title_and_vassal_change = scope:belalpha26_handover
+ character:lineoffeanor1 = {
+  bel47_inherit_exile_camp = yes
+  if = { limit = { any_held_title = { tier = tier_county } } change_government = elven_government }
+ }
+ every_in_list = { list = belalpha26_followers if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } set_variable = { name = belalpha18_exile_host value = character:lineoffeanor1 } character:lineoffeanor1 = { add_courtier = prev } } }
+ every_in_list = { list = belalpha26_artifacts set_owner = { target = character:lineoffeanor1 history = { type = inherited recipient = character:lineoffeanor1 } } }
+ if = { limit = { is_ai = no } set_player_character = character:lineoffeanor1 }
+   }
+  }
+  hidden_effect = { character:lineoffeanor1 = { trigger_event = { id = belalpha31.51 days = 1 } trigger_event = { id = belalpha29.10 days = 2 } } character:bel26_melkor = { trigger_event = { id = belalpha31.12 days = 1 } } }
+  character:lineoffinwe3 = { death = { death_reason = death_gothmog } }
+}
+}
+
+belalpha22.47 = {
+ type = character_event hidden = yes
+ trigger = { bel_pre_exile_bookmark = yes has_global_variable = bel39_betrayed
+  this = character:lineoffinwe3 is_alive = yes is_ai = yes has_character_flag = belalpha22_pursuing
+  NOT = { has_character_flag = belalpha22_duel_started }
+  any_character_war = { primary_attacker = character:lineoffinwe3 primary_defender = character:bel26_melkor }
+ }
+ immediate = {
+  if = { limit = { any_army = { is_army_in_combat = yes involved_combat_side.enemy_side.side_primary_participant = character:bel26_melkor } }
+   add_character_flag = belalpha22_duel_started trigger_event = belalpha22.3
+  }
+  else = { every_army = { limit = { is_army_in_combat = no } assign_commander = root }
+   trigger_event = { id = belalpha22.47 days = 2 } }
+ }
+}

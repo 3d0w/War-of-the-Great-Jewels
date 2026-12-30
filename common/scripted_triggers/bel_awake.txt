@@ -1,0 +1,38 @@
+bel_awake_empty_title = {
+ OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } }
+}
+bel_awake_can_settle = {
+ character:bel26_melkor = { is_alive = yes is_landed = yes }
+ character:bel_awake_fankil = { is_alive = yes is_landed = no }
+ title:d_bel_hildorien = { bel_awake_empty_title = yes }
+ title:c_bel_hildorien = { bel_awake_empty_title = yes }
+ title:c_bel_romenfalas = { bel_awake_empty_title = yes }
+}
+bel_awake_is_sworn = {
+ is_tributary_of = character:bel26_melkor
+ OR = {
+  AND = { title:d_bel_hildorien = { has_variable = bel_awake_pact } this = title:d_bel_hildorien.holder }
+  AND = { title:c_mistrand = { has_variable = bel115_morgoth_tribute } this = title:c_mistrand.holder }
+  AND = { bel122_morgoth_present = yes bel122_is_bound_umaiar = yes }
+ }
+}
+bel_awake_pact_pair = {
+ OR = {
+  AND = {
+   title:d_bel_hildorien = { has_variable = bel_awake_pact }
+   OR = {
+    AND = { this = title:d_bel_hildorien.holder $OTHER$ = character:bel26_melkor }
+    AND = { this = character:bel26_melkor $OTHER$ = title:d_bel_hildorien.holder }
+   }
+  }
+ }
+}
+
+bel_awake_ermon_pair = {
+ has_global_variable = bel_awake_ermon_pact
+ exists = global_var:bel_awake_ermon
+ OR = {
+  AND = { this = global_var:bel_awake_ermon $OTHER$ = character:lineofnurwe2 }
+  AND = { this = character:lineofnurwe2 $OTHER$ = global_var:bel_awake_ermon }
+ }
+}

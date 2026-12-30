@@ -1,0 +1,203 @@
+﻿# One value for the meter, tooltips and raid. Guard frontend evaluation.
+wpc_score_ui = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_tension }
+  add = global_var:wpc_tension
+ }
+}
+
+wpc_count_oath = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_oath }
+  add = global_var:wpc_moves_oath
+ }
+}
+
+wpc_count_refusal = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_refusal }
+  add = global_var:wpc_moves_refusal
+ }
+}
+
+wpc_count_claimant = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_claimant }
+  add = global_var:wpc_moves_claimant
+ }
+}
+
+wpc_count_duke = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_duke }
+  add = global_var:wpc_moves_duke
+ }
+}
+
+wpc_count_underminers = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_underminers }
+  add = global_var:wpc_moves_underminers
+ }
+}
+
+wpc_count_kn_muster = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_kn_muster }
+  add = global_var:wpc_moves_kn_muster
+ }
+}
+
+wpc_count_kn_legions = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_kn_legions }
+  add = global_var:wpc_moves_kn_legions
+ }
+}
+
+wpc_count_kn_trolls = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_kn_trolls }
+  add = global_var:wpc_moves_kn_trolls
+ }
+}
+
+wpc_count_kn_wargs = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_kn_wargs }
+  add = global_var:wpc_moves_kn_wargs
+ }
+}
+
+wpc_count_temple = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_temple }
+  add = global_var:wpc_moves_temple
+ }
+}
+
+wpc_count_hunt = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_hunt }
+  add = global_var:wpc_moves_hunt
+ }
+}
+
+wpc_count_pits = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_pits }
+  add = global_var:wpc_moves_pits
+ }
+}
+
+wpc_count_works = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_works }
+  add = global_var:wpc_moves_works
+ }
+}
+
+# A sworn participant with no recorded actions still appears in the roster.
+wpc_personal_points = {
+ value = 0
+ if = {
+  limit = { has_variable = wpc_contribution }
+  add = var:wpc_contribution
+ }
+}
+
+# Serech saves already had a total but no author for each past action.
+wpc_unattributed_points = {
+ value = wpc_score_ui
+ if = {
+  limit = { has_global_variable = wpc_credited }
+  subtract = global_var:wpc_credited
+ }
+ min = 0
+}
+
+wpc_count_refuge = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_refuge }
+  add = global_var:wpc_moves_refuge
+ }
+}
+
+wpc_count_archers = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_archers }
+  add = global_var:wpc_moves_archers
+ }
+}
+
+wpc_count_arsenals = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_arsenals }
+  add = global_var:wpc_moves_arsenals
+ }
+}
+
+wpc_count_dissent = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_dissent }
+  add = global_var:wpc_moves_dissent
+ }
+}
+
+wpc_count_guard = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_guard }
+  add = global_var:wpc_moves_guard
+ }
+}
+
+wpc_count_servants = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_servants }
+  add = global_var:wpc_moves_servants
+ }
+}
+
+wpc_count_teaching = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_teaching }
+  add = global_var:wpc_moves_teaching
+ }
+}
+
+wpc_count_shelters = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_shelters }
+  add = global_var:wpc_moves_shelters
+ }
+}
+
+wpc_count_patrol = {
+ value = 0
+ if = {
+  limit = { has_global_variable = wpc_moves_patrol }
+  add = global_var:wpc_moves_patrol
+ }
+}

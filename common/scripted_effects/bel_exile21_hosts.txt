@@ -1,0 +1,124 @@
+﻿# CK3 can keep unraised event regiments outside the character's MaA list.
+bel_exile21_track_regiment = {
+ if = {
+  limit = {
+   is_event_maa_regiment = yes regiment_owner ?= character:lineoffinwe5
+   OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry }
+  }
+  save_scope_as = bel_exile21_regiment
+  if = { limit = { is_maa_type = noldor_swordsmen }
+   character:lineoffinwe5 = { bel_exile21_remember = { TYPE = swords } }
+  }
+  else = { character:lineoffinwe5 = { bel_exile21_remember = { TYPE = cavalry } } }
+ }
+}
+
+bel_exile21_remember = {
+ add_character_flag = bel_exile21_seen_$TYPE$
+ if = { limit = { NOT = { is_target_in_variable_list = { name = bel_exile21_$TYPE$_regiments target = scope:bel_exile21_regiment } } }
+  add_to_variable_list = { name = bel_exile21_$TYPE$_regiments target = scope:bel_exile21_regiment }
+ }
+}
+
+bel_exile21_count_type = {
+  set_variable = { name = bel_exile21_native value = bel33_count_$UNIT$ }
+  every_maa_regiment = {
+   limit = { is_personal_maa_regiment = yes is_maa_type = $UNIT$ }
+   save_scope_value_as = { name = bel_exile21_personal value = maa_current_troops_count }
+   character:lineoffinwe5 = { change_variable = { name = bel_exile21_native subtract = scope:bel_exile21_personal } }
+  }
+}
+
+bel_exile21_calibrate = {
+ bel_exile21_count_type = { UNIT = $UNIT$ }
+ if = { limit = { var:bel_exile21_native >= $INITIAL$ } add_character_flag = bel_exile21_counter_$TYPE$ }
+ remove_variable = bel_exile21_native
+}
+
+bel_exile21_measure_division = {
+ set_variable = { name = bel_exile21_$TYPE$ value = 0 }
+ if = {
+  limit = { has_character_flag = bel_exile21_seen_$TYPE$ }
+  if = { limit = { has_variable_list = bel_exile21_$TYPE$_regiments }
+   every_in_list = {
+    variable = bel_exile21_$TYPE$_regiments
+    limit = { regiment_owner ?= character:lineoffinwe5 is_event_maa_regiment = yes }
+    save_scope_value_as = { name = bel_exile21_living value = maa_current_troops_count }
+    character:lineoffinwe5 = { change_variable = { name = bel_exile21_$TYPE$ add = scope:bel_exile21_living } }
+    add_to_list = bel_exile21_old_host
+   }
+  }
+ }
+ else = {
+  # A never-raised division is dormant. In old saves use a positive native
+  # counter when available, excluding personal regiments of the same type.
+  bel_exile21_count_type = { UNIT = $UNIT$ }
+  if = { limit = { OR = { var:bel_exile21_native > 0 has_character_flag = bel_exile21_counter_$TYPE$ } }
+   set_variable = { name = bel_exile21_$TYPE$ value = { value = var:bel_exile21_native min = 0 max = $INITIAL$ } }
+  }
+  else = { set_variable = { name = bel_exile21_$TYPE$ value = $INITIAL$ } }
+  add_character_flag = bel_exile21_dormant
+ }
+}
+
+bel_exile21_measure_fingolfin = {
+ every_maa_regiment = { bel_exile21_track_regiment = yes }
+ every_army = {
+  limit = { army_owner = character:lineoffinwe5 }
+  every_army_maa_regiment = { bel_exile21_track_regiment = yes }
+ }
+ bel_exile21_measure_division = { TYPE = swords UNIT = noldor_swordsmen INITIAL = bel33_issued_tirion_swords }
+ bel_exile21_measure_division = { TYPE = cavalry UNIT = noldor_cavalry INITIAL = bel33_issued_tirion_cavalry }
+ # Retire the source before granting land or founding either new host.
+ if = { limit = { has_character_flag = bel_exile21_dormant } destroy_all_event_troops = yes }
+ else = { every_in_list = { list = bel_exile21_old_host destroy_maa_regiment = yes } }
+}
+
+bel_exile21_raise_share = {
+ set_variable = { name = bel41_swords value = $SWORDS$ }
+ set_variable = { name = bel41_horses value = $CAVALRY$ }
+ add_character_flag = bel126_issued_host
+ set_variable = { name = bel126_issue_noldor_swordsmen value = var:bel41_swords }
+ set_variable = { name = bel126_issue_noldor_cavalry value = var:bel41_horses }
+ if = { limit = { $SWORDS$ > 0 $CAVALRY$ > 0 }
+  spawn_army = { save_scope_as = bel34_new_host 
+   name = $NAME$ location = title:c_valinor_1.title_province uses_supply = no inheritable = yes
+   men_at_arms = { type = noldor_swordsmen men = $SWORDS$ }
+   men_at_arms = { type = noldor_cavalry men = $CAVALRY$ }
+  }
+   bel34_remember_host = yes
+ }
+ else_if = { limit = { $SWORDS$ > 0 }
+  spawn_army = { save_scope_as = bel34_new_host  name = $NAME$ location = title:c_valinor_1.title_province uses_supply = no inheritable = yes
+   men_at_arms = { type = noldor_swordsmen men = $SWORDS$ } }
+   bel34_remember_host = yes
+ }
+ else_if = { limit = { $CAVALRY$ > 0 }
+  spawn_army = { save_scope_as = bel34_new_host  name = $NAME$ location = title:c_valinor_1.title_province uses_supply = no inheritable = yes
+   men_at_arms = { type = noldor_cavalry men = $CAVALRY$ } }
+   bel34_remember_host = yes
+ }
+}
+
+bel_exile21_share_host = {
+ # Finarfin receives 5/13 of the living army. The indivisible remainder stays with Fingolfin.
+ save_scope_value_as = { name = bel_exile21_younger_total value = { value = var:bel_exile21_swords add = var:bel_exile21_cavalry multiply = 5 divide = 13 floor = yes } }
+ save_scope_value_as = { name = bel_exile21_younger_swords value = { value = var:bel_exile21_swords multiply = 5 divide = 13 floor = yes } }
+ save_scope_value_as = { name = bel_exile21_younger_cavalry value = { value = scope:bel_exile21_younger_total subtract = scope:bel_exile21_younger_swords } }
+ change_variable = { name = bel_exile21_swords subtract = scope:bel_exile21_younger_swords }
+ change_variable = { name = bel_exile21_cavalry subtract = scope:bel_exile21_younger_cavalry }
+ bel_exile21_raise_share = { NAME = bel1497_fingolfin_host SWORDS = var:bel_exile21_swords CAVALRY = var:bel_exile21_cavalry }
+ character:lineoffinwe8 = {
+  bel_exile21_raise_share = { NAME = bel_exile21_finarfin_host SWORDS = scope:bel_exile21_younger_swords CAVALRY = scope:bel_exile21_younger_cavalry }
+ }
+ clear_variable_list = bel_exile21_swords_regiments
+ clear_variable_list = bel_exile21_cavalry_regiments
+ remove_character_flag = bel_exile21_counter_swords
+ remove_character_flag = bel_exile21_counter_cavalry
+ remove_character_flag = bel_exile21_seen_swords
+ remove_character_flag = bel_exile21_seen_cavalry
+ remove_character_flag = bel_exile21_dormant
+ remove_variable = bel_exile21_native
+ remove_variable = bel_exile21_swords
+ remove_variable = bel_exile21_cavalry
+}

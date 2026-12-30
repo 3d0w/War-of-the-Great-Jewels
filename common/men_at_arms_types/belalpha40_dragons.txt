@@ -1,0 +1,44 @@
+﻿belalpha40_fire_drake = {
+ type = belalpha40_dragon_base
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  this = character:bel26_melkor culture = { has_innovation = innovation_belalpha40_fire_drakes } }
+ stack = 1 max = 1 max_sub_regiments = 1
+ damage = 85000 toughness = 137500 pursuit = 11250 screen = 375
+ buy_cost = { gold = 1500 } low_maintenance_cost = { gold = 20 } high_maintenance_cost = { gold = 60 }
+ provision_cost = 0 allowed_in_hired_troops = no
+ counters = { heavy_infantry = 5 archers = 5 pikemen = 5 heavy_cavalry = 5 light_cavalry = 5 skirmishers = 5 monster = 5 }
+ icon = belalpha40_fire_drake illustration = { reference = belalpha40_fire_drake }
+ terrain_bonus = { halls = { damage = 34000 toughness = 55000 } caverns = { damage = 34000 toughness = 55000 } }
+}
+belalpha40_winged_drake = {
+ type = belalpha40_dragon_base
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  this = character:bel26_melkor culture = { has_innovation = innovation_belalpha40_winged_drakes } }
+ stack = 1 max = 1 max_sub_regiments = 1
+ damage = 115000 toughness = 181250 pursuit = 20000 screen = 750
+ buy_cost = { gold = 3000 } low_maintenance_cost = { gold = 30 } high_maintenance_cost = { gold = 90 }
+ provision_cost = 0 allowed_in_hired_troops = no
+ counters = { heavy_infantry = 5 archers = 5 pikemen = 5 heavy_cavalry = 5 light_cavalry = 5 skirmishers = 5 monster = 5 }
+ icon = belalpha40_winged_drake illustration = { reference = belalpha40_winged_drake }
+ terrain_bonus = { halls = { damage = 46000 toughness = 72500 } caverns = { damage = 46000 toughness = 72500 } }
+}
+belalpha40_glaurung = {
+ type = belalpha40_dragon_base
+ special_recruit_only = yes
+ stack = 1 max = 1 max_sub_regiments = 1
+ damage = 135000 toughness = 250000 pursuit = 15000 screen = 625
+ buy_cost = { gold = 0 } low_maintenance_cost = { gold = 0 } high_maintenance_cost = { gold = 0 }
+ provision_cost = 0 allowed_in_hired_troops = no
+ counters = { heavy_infantry = 5 archers = 5 pikemen = 5 heavy_cavalry = 5 light_cavalry = 5 skirmishers = 5 monster = 5 }
+ icon = belalpha40_glaurung illustration = { reference = belalpha40_glaurung }
+ terrain_bonus = { halls = { damage = 54000 toughness = 100000 } caverns = { damage = 54000 toughness = 100000 } }
+}
+belalpha40_ancalagon = {
+ type = belalpha40_dragon_base
+ special_recruit_only = yes
+ stack = 1 max = 1 max_sub_regiments = 1
+ damage = 270000 toughness = 500000 pursuit = 30000 screen = 1250
+ buy_cost = { gold = 0 } low_maintenance_cost = { gold = 0 } high_maintenance_cost = { gold = 0 }
+ provision_cost = 0 allowed_in_hired_troops = no
+ counters = { heavy_infantry = 10 archers = 10 pikemen = 10 heavy_cavalry = 10 light_cavalry = 10 skirmishers = 10 monster = 10 }
+ icon = belalpha40_ancalagon illustration = { reference = belalpha40_ancalagon }
+ terrain_bonus = { halls = { damage = 108000 toughness = 200000 } caverns = { damage = 108000 toughness = 200000 } }
+}

@@ -1,0 +1,50 @@
+﻿# Title scope. A wilderness custodian is not a settled ruler.
+bel_return_free_seat = {
+ OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } }
+ title_province = { is_occupied = no }
+}
+
+# Character scope. Includes control through a vassal seated at the throne.
+bel_return_sauron_holds_angband = {
+ character:lineofsauron = { is_alive = yes }
+ title:c_bel_0470.holder ?= {
+  OR = { this = character:lineofsauron is_vassal_or_below_of = character:lineofsauron }
+ }
+}
+
+
+bel_return_playable_other = {
+ NOT = { bel_aman_story_closed = yes }
+ is_alive = yes
+ is_ai = yes
+ is_playable_character = yes
+ is_wastelands = no
+ NOR = { this = character:bel26_melkor this = character:lineofsauron }
+}
+
+# Before handing over an old save, distinguish a missing introduction from a lost army.
+bel19_angband_host_never_issued = {
+ this = character:lineofsauron
+ bel_pre_exile_bookmark = yes
+ bel_return_sauron_holds_angband = yes
+ NOR = {
+  has_global_variable = bel_return_surrendered
+  has_character_flag = bel11_angband_army_initialized
+  has_character_flag = bel_return_dedicated_host
+  has_character_flag = bel_return_host_secured
+  has_character_flag = bel_return_host_recorded
+  has_variable_list = bel_return_host_ids
+ }
+}
+
+bel19_angband_host_type = {
+ OR = {
+  is_maa_type = bel_ost_orc_rabble
+  is_maa_type = bel_ost_orc_warriors
+  is_maa_type = bel_ost_orc_archers
+  is_maa_type = bel_ost_orc_pikemen
+  is_maa_type = bel_ost_orc_trackers
+  is_maa_type = bel_ost_wargrider_scouts
+  is_maa_type = bel_ost_angband_trolls
+ }
+}

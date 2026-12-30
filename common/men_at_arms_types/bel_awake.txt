@@ -1,0 +1,23 @@
+﻿bel_awake_first_men = {
+ type = skirmishers
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ stack = 100
+ damage = 105 toughness = 72 pursuit = 32 screen = 42
+ icon = light_footmen
+ allowed_in_hired_troops = no
+}
+
+bel_awake_first_men_remainder = {
+ type = skirmishers
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ stack = 1
+ damage = 105 toughness = 72 pursuit = 32 screen = 42
+ icon = light_footmen
+ allowed_in_hired_troops = no
+}

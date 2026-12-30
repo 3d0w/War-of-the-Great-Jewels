@@ -1,0 +1,2 @@
+namespace = belalpha8_setup
+belalpha8_setup.1 = { type = character_event hidden = yes trigger = { bel1497_early_start_trigger = yes } immediate = { belalpha8_family_appearance = yes belalpha8_early_artifacts = yes belalpha9_belegost_nimphelos = yes belalpha11_grond = yes belalpha11_dolmed = yes belalpha12_startup = yes belalpha16_umaiar_court = yes belalpha17_dwarven_families = yes belalpha18_unique_vala_global = yes } }

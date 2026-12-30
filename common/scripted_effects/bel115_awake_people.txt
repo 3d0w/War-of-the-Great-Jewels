@@ -1,0 +1,1347 @@
+# Create the living characters only when the Awakening fires. Historical entries are DNA donors.
+
+bel115_create_ermon = {
+ create_character = {
+  random_traits = no
+  name = "Ermon" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ermon
+  save_scope_as = bel115_person_ermon
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ermon
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ermon
+   add_trait = wotgj_first_awakened
+  }
+ }
+}
+
+bel115_create_ermon_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Míra" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_ermon
+  save_scope_as = bel115_person_ermon_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ermon_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ermon_spouse
+  }
+ }
+}
+
+bel115_create_ermon_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Ermonan" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ermon
+  father = scope:bel115_person_ermon
+  mother = scope:bel115_person_ermon_spouse
+  save_scope_as = bel115_person_ermon_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ermon_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ermon_child1
+  }
+ }
+}
+
+bel115_create_ermon_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Ermonel" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ermon
+  father = scope:bel115_person_ermon
+  mother = scope:bel115_person_ermon_spouse
+  save_scope_as = bel115_person_ermon_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ermon_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ermon_child2
+  }
+ }
+}
+
+bel115_create_elmir = {
+ create_character = {
+  random_traits = no
+  name = "Elmir" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_elmir
+  save_scope_as = bel115_person_elmir
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_elmir
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_elmir
+   add_trait = wotgj_first_awakened
+  }
+ }
+}
+
+bel115_create_elmir_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Nára" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_elmir
+  save_scope_as = bel115_person_elmir_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_elmir_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_elmir_spouse
+  }
+ }
+}
+
+bel115_create_elmir_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Elmiran" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_elmir
+  father = scope:bel115_person_elmir
+  mother = scope:bel115_person_elmir_spouse
+  save_scope_as = bel115_person_elmir_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_elmir_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_elmir_child1
+  }
+ }
+}
+
+bel115_create_elmir_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Elmirel" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_elmir
+  father = scope:bel115_person_elmir
+  mother = scope:bel115_person_elmir_spouse
+  save_scope_as = bel115_person_elmir_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_elmir_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_elmir_child2
+  }
+ }
+}
+
+bel115_create_beor = {
+ create_character = {
+  random_traits = no
+  name = "Baldan" culture = culture:beorian faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_dynasty_beor
+  save_scope_as = bel115_person_beor
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_beor
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_beor
+  }
+ }
+}
+
+bel115_create_beor_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Belwen" culture = culture:beorian faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_beor
+  save_scope_as = bel115_person_beor_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_beor_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_beor_spouse
+  }
+ }
+}
+
+bel115_create_beor_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Baldanan" culture = culture:beorian faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_dynasty_beor
+  father = scope:bel115_person_beor
+  mother = scope:bel115_person_beor_spouse
+  save_scope_as = bel115_person_beor_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_beor_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_beor_child1
+  }
+ }
+}
+
+bel115_create_beor_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Baldanel" culture = culture:beorian faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_dynasty_beor
+  father = scope:bel115_person_beor
+  mother = scope:bel115_person_beor_spouse
+  save_scope_as = bel115_person_beor_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_beor_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_beor_child2
+  }
+ }
+}
+
+bel115_create_haleth = {
+ create_character = {
+  random_traits = no
+  name = "Haladan" culture = culture:haladin faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_dynasty_haleth
+  save_scope_as = bel115_person_haleth
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_haleth
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_haleth
+  }
+ }
+}
+
+bel115_create_haleth_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Harelda" culture = culture:haladin faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_haleth
+  save_scope_as = bel115_person_haleth_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_haleth_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_haleth_spouse
+  }
+ }
+}
+
+bel115_create_haleth_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Haladanan" culture = culture:haladin faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_dynasty_haleth
+  father = scope:bel115_person_haleth
+  mother = scope:bel115_person_haleth_spouse
+  save_scope_as = bel115_person_haleth_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_haleth_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_haleth_child1
+  }
+ }
+}
+
+bel115_create_haleth_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Haladanel" culture = culture:haladin faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_dynasty_haleth
+  father = scope:bel115_person_haleth
+  mother = scope:bel115_person_haleth_spouse
+  save_scope_as = bel115_person_haleth_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_haleth_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_haleth_child2
+  }
+ }
+}
+
+bel115_create_hador = {
+ create_character = {
+  random_traits = no
+  name = "Malrach" culture = culture:hadorim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_hador
+  save_scope_as = bel115_person_hador
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_hador
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hador
+  }
+ }
+}
+
+bel115_create_hador_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Malwen" culture = culture:hadorim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_hador
+  save_scope_as = bel115_person_hador_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_hador_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hador_spouse
+  }
+ }
+}
+
+bel115_create_hador_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Malrachan" culture = culture:hadorim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_hador
+  father = scope:bel115_person_hador
+  mother = scope:bel115_person_hador_spouse
+  save_scope_as = bel115_person_hador_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_hador_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hador_child1
+  }
+ }
+}
+
+bel115_create_hador_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Malrachel" culture = culture:hadorim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_hador
+  father = scope:bel115_person_hador
+  mother = scope:bel115_person_hador_spouse
+  save_scope_as = bel115_person_hador_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_hador_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hador_child2
+  }
+ }
+}
+
+bel115_create_dru = {
+ create_character = {
+  random_traits = no
+  name = "Agath" culture = culture:druedain faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_dynasty_aghanghu
+  save_scope_as = bel115_person_dru
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_dru
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_dru
+  }
+ }
+}
+
+bel115_create_dru_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Agan" culture = culture:druedain faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_dru
+  save_scope_as = bel115_person_dru_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_dru_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_dru_spouse
+  }
+ }
+}
+
+bel115_create_dru_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Agathan" culture = culture:druedain faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_dynasty_aghanghu
+  father = scope:bel115_person_dru
+  mother = scope:bel115_person_dru_spouse
+  save_scope_as = bel115_person_dru_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_dru_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_dru_child1
+  }
+ }
+}
+
+bel115_create_dru_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Agathel" culture = culture:druedain faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_dynasty_aghanghu
+  father = scope:bel115_person_dru
+  mother = scope:bel115_person_dru_spouse
+  save_scope_as = bel115_person_dru_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_dru_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_dru_child2
+  }
+ }
+}
+
+bel115_create_bor = {
+ create_character = {
+  random_traits = no
+  name = "Bóran" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_bor
+  save_scope_as = bel115_person_bor
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_bor
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_bor
+  }
+ }
+}
+
+bel115_create_bor_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Béla" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_bor
+  save_scope_as = bel115_person_bor_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_bor_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_bor_spouse
+  }
+ }
+}
+
+bel115_create_bor_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Bóranan" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_bor
+  father = scope:bel115_person_bor
+  mother = scope:bel115_person_bor_spouse
+  save_scope_as = bel115_person_bor_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_bor_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_bor_child1
+  }
+ }
+}
+
+bel115_create_bor_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Bóranel" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_bor
+  father = scope:bel115_person_bor
+  mother = scope:bel115_person_bor_spouse
+  save_scope_as = bel115_person_bor_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_bor_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_bor_child2
+  }
+ }
+}
+
+bel115_create_daen = {
+ create_character = {
+  random_traits = no
+  name = "Dagan" culture = culture:daen faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_daen
+  save_scope_as = bel115_person_daen
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_daen
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_daen
+  }
+ }
+}
+
+bel115_create_daen_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Dagana" culture = culture:daen faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_daen
+  save_scope_as = bel115_person_daen_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_daen_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_daen_spouse
+  }
+ }
+}
+
+bel115_create_daen_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Daganin" culture = culture:daen faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_daen
+  father = scope:bel115_person_daen
+  mother = scope:bel115_person_daen_spouse
+  save_scope_as = bel115_person_daen_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_daen_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_daen_child1
+  }
+ }
+}
+
+bel115_create_daen_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Daganel" culture = culture:daen faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_daen
+  father = scope:bel115_person_daen
+  mother = scope:bel115_person_daen_spouse
+  save_scope_as = bel115_person_daen_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_daen_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_daen_child2
+  }
+ }
+}
+
+bel115_create_northron = {
+ create_character = {
+  random_traits = no
+  name = "Ardan" culture = culture:northron faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_northron
+  save_scope_as = bel115_person_northron
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_northron
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_northron
+  }
+ }
+}
+
+bel115_create_northron_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Ardana" culture = culture:northron faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_northron
+  save_scope_as = bel115_person_northron_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_northron_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_northron_spouse
+  }
+ }
+}
+
+bel115_create_northron_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Ardanin" culture = culture:northron faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_northron
+  father = scope:bel115_person_northron
+  mother = scope:bel115_person_northron_spouse
+  save_scope_as = bel115_person_northron_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_northron_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_northron_child1
+  }
+ }
+}
+
+bel115_create_northron_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Ardanel" culture = culture:northron faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_northron
+  father = scope:bel115_person_northron
+  mother = scope:bel115_person_northron_spouse
+  save_scope_as = bel115_person_northron_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_northron_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_northron_child2
+  }
+ }
+}
+
+bel115_create_dwergwine = {
+ create_character = {
+  random_traits = no
+  name = "Widar" culture = culture:dwergwine faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_dwergwine
+  save_scope_as = bel115_person_dwergwine
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_dwergwine
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_dwergwine
+  }
+ }
+}
+
+bel115_create_dwergwine_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Widara" culture = culture:dwergwine faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_dwergwine
+  save_scope_as = bel115_person_dwergwine_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_dwergwine_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_dwergwine_spouse
+  }
+ }
+}
+
+bel115_create_dwergwine_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Widarin" culture = culture:dwergwine faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_dwergwine
+  father = scope:bel115_person_dwergwine
+  mother = scope:bel115_person_dwergwine_spouse
+  save_scope_as = bel115_person_dwergwine_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_dwergwine_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_dwergwine_child1
+  }
+ }
+}
+
+bel115_create_dwergwine_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Widarel" culture = culture:dwergwine faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_dwergwine
+  father = scope:bel115_person_dwergwine
+  mother = scope:bel115_person_dwergwine_spouse
+  save_scope_as = bel115_person_dwergwine_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_dwergwine_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_dwergwine_child2
+  }
+ }
+}
+
+bel115_create_hithaeglirim = {
+ create_character = {
+  random_traits = no
+  name = "Hathar" culture = culture:hithaeglirim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_hithaeglirim
+  save_scope_as = bel115_person_hithaeglirim
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_hithaeglirim
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hithaeglirim
+  }
+ }
+}
+
+bel115_create_hithaeglirim_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Hathara" culture = culture:hithaeglirim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_hithaeglirim
+  save_scope_as = bel115_person_hithaeglirim_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_hithaeglirim_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hithaeglirim_spouse
+  }
+ }
+}
+
+bel115_create_hithaeglirim_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Hatharin" culture = culture:hithaeglirim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_hithaeglirim
+  father = scope:bel115_person_hithaeglirim
+  mother = scope:bel115_person_hithaeglirim_spouse
+  save_scope_as = bel115_person_hithaeglirim_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_hithaeglirim_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hithaeglirim_child1
+  }
+ }
+}
+
+bel115_create_hithaeglirim_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Hatharel" culture = culture:hithaeglirim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_hithaeglirim
+  father = scope:bel115_person_hithaeglirim
+  mother = scope:bel115_person_hithaeglirim_spouse
+  save_scope_as = bel115_person_hithaeglirim_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_hithaeglirim_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hithaeglirim_child2
+  }
+ }
+}
+
+bel115_create_eriadorim = {
+ create_character = {
+  random_traits = no
+  name = "Beradan" culture = culture:eriadorim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_eriadorim
+  save_scope_as = bel115_person_eriadorim
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_eriadorim
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_eriadorim
+  }
+ }
+}
+
+bel115_create_eriadorim_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Beradana" culture = culture:eriadorim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_eriadorim
+  save_scope_as = bel115_person_eriadorim_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_eriadorim_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_eriadorim_spouse
+  }
+ }
+}
+
+bel115_create_eriadorim_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Beradanin" culture = culture:eriadorim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_eriadorim
+  father = scope:bel115_person_eriadorim
+  mother = scope:bel115_person_eriadorim_spouse
+  save_scope_as = bel115_person_eriadorim_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_eriadorim_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_eriadorim_child1
+  }
+ }
+}
+
+bel115_create_eriadorim_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Beradanel" culture = culture:eriadorim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_eriadorim
+  father = scope:bel115_person_eriadorim
+  mother = scope:bel115_person_eriadorim_spouse
+  save_scope_as = bel115_person_eriadorim_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_eriadorim_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_eriadorim_child2
+  }
+ }
+}
+
+bel115_create_khailuza = {
+ create_character = {
+  random_traits = no
+  name = "Khayar" culture = culture:khailuza faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_khailuza
+  save_scope_as = bel115_person_khailuza
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_khailuza
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_khailuza
+  }
+ }
+}
+
+bel115_create_khailuza_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Khayara" culture = culture:khailuza faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_khailuza
+  save_scope_as = bel115_person_khailuza_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_khailuza_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_khailuza_spouse
+  }
+ }
+}
+
+bel115_create_khailuza_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Khayarin" culture = culture:khailuza faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_khailuza
+  father = scope:bel115_person_khailuza
+  mother = scope:bel115_person_khailuza_spouse
+  save_scope_as = bel115_person_khailuza_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_khailuza_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_khailuza_child1
+  }
+ }
+}
+
+bel115_create_khailuza_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Khayarel" culture = culture:khailuza faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_khailuza
+  father = scope:bel115_person_khailuza
+  mother = scope:bel115_person_khailuza_spouse
+  save_scope_as = bel115_person_khailuza_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_khailuza_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_khailuza_child2
+  }
+ }
+}
+
+bel115_create_sare = {
+ create_character = {
+  random_traits = no
+  name = "Anári" culture = culture:sare faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_sare
+  save_scope_as = bel115_person_sare
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_sare
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_sare
+  }
+ }
+}
+
+bel115_create_sare_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Anária" culture = culture:sare faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_sare
+  save_scope_as = bel115_person_sare_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_sare_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_sare_spouse
+  }
+ }
+}
+
+bel115_create_sare_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Anáriin" culture = culture:sare faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_sare
+  father = scope:bel115_person_sare
+  mother = scope:bel115_person_sare_spouse
+  save_scope_as = bel115_person_sare_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_sare_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_sare_child1
+  }
+ }
+}
+
+bel115_create_sare_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Anáriel" culture = culture:sare faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_sare
+  father = scope:bel115_person_sare
+  mother = scope:bel115_person_sare_spouse
+  save_scope_as = bel115_person_sare_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_sare_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_sare_child2
+  }
+ }
+}
+
+bel115_create_akanali = {
+ create_character = {
+  random_traits = no
+  name = "Akál" culture = culture:akanali faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_akanali
+  save_scope_as = bel115_person_akanali
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_akanali
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_akanali
+  }
+ }
+}
+
+bel115_create_akanali_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Akála" culture = culture:akanali faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_akanali
+  save_scope_as = bel115_person_akanali_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_akanali_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_akanali_spouse
+  }
+ }
+}
+
+bel115_create_akanali_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Akálin" culture = culture:akanali faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_akanali
+  father = scope:bel115_person_akanali
+  mother = scope:bel115_person_akanali_spouse
+  save_scope_as = bel115_person_akanali_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_akanali_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_akanali_child1
+  }
+ }
+}
+
+bel115_create_akanali_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Akálel" culture = culture:akanali faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_akanali
+  father = scope:bel115_person_akanali
+  mother = scope:bel115_person_akanali_spouse
+  save_scope_as = bel115_person_akanali_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_akanali_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_akanali_child2
+  }
+ }
+}
+
+bel115_create_ambason = {
+ create_character = {
+  random_traits = no
+  name = "Ambar" culture = culture:ambason faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ambason
+  save_scope_as = bel115_person_ambason
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ambason
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ambason
+  }
+ }
+}
+
+bel115_create_ambason_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Ambara" culture = culture:ambason faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_ambason
+  save_scope_as = bel115_person_ambason_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ambason_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ambason_spouse
+  }
+ }
+}
+
+bel115_create_ambason_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Ambarin" culture = culture:ambason faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ambason
+  father = scope:bel115_person_ambason
+  mother = scope:bel115_person_ambason_spouse
+  save_scope_as = bel115_person_ambason_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ambason_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ambason_child1
+  }
+ }
+}
+
+bel115_create_ambason_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Ambarel" culture = culture:ambason faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ambason
+  father = scope:bel115_person_ambason
+  mother = scope:bel115_person_ambason_spouse
+  save_scope_as = bel115_person_ambason_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ambason_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ambason_child2
+  }
+ }
+}
+
+bel115_create_talathrim = {
+ create_character = {
+  random_traits = no
+  name = "Tálan" culture = culture:talathrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_talathrim
+  save_scope_as = bel115_person_talathrim
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_talathrim
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_talathrim
+  }
+ }
+}
+
+bel115_create_talathrim_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Tálana" culture = culture:talathrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_talathrim
+  save_scope_as = bel115_person_talathrim_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_talathrim_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_talathrim_spouse
+  }
+ }
+}
+
+bel115_create_talathrim_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Tálanin" culture = culture:talathrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_talathrim
+  father = scope:bel115_person_talathrim
+  mother = scope:bel115_person_talathrim_spouse
+  save_scope_as = bel115_person_talathrim_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_talathrim_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_talathrim_child1
+  }
+ }
+}
+
+bel115_create_talathrim_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Tálanel" culture = culture:talathrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_talathrim
+  father = scope:bel115_person_talathrim
+  mother = scope:bel115_person_talathrim_spouse
+  save_scope_as = bel115_person_talathrim_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_talathrim_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_talathrim_child2
+  }
+ }
+}
+
+bel115_create_ulfang = {
+ create_character = {
+  random_traits = no
+  name = "Uldar" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ulfang
+  save_scope_as = bel115_person_ulfang
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ulfang
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ulfang
+  }
+ }
+}
+
+bel115_create_ulfang_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Uldwen" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_ulfang
+  save_scope_as = bel115_person_ulfang_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ulfang_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ulfang_spouse
+  }
+ }
+}
+
+bel115_create_ulfang_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Uldaran" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ulfang
+  father = scope:bel115_person_ulfang
+  mother = scope:bel115_person_ulfang_spouse
+  save_scope_as = bel115_person_ulfang_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ulfang_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ulfang_child1
+  }
+ }
+}
+
+bel115_create_ulfang_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Uldarel" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_ulfang
+  father = scope:bel115_person_ulfang
+  mother = scope:bel115_person_ulfang_spouse
+  save_scope_as = bel115_person_ulfang_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_ulfang_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ulfang_child2
+  }
+ }
+}
+
+bel115_create_lorgan = {
+ create_character = {
+  random_traits = no
+  name = "Lorgar" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_lorgan
+  save_scope_as = bel115_person_lorgan
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_lorgan
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_lorgan
+  }
+ }
+}
+
+bel115_create_lorgan_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Lara" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_lorgan
+  save_scope_as = bel115_person_lorgan_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_lorgan_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_lorgan_spouse
+  }
+ }
+}
+
+bel115_create_lorgan_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Lorgaran" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_lorgan
+  father = scope:bel115_person_lorgan
+  mother = scope:bel115_person_lorgan_spouse
+  save_scope_as = bel115_person_lorgan_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_lorgan_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_lorgan_child1
+  }
+ }
+}
+
+bel115_create_lorgan_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Lorgarel" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_lorgan
+  father = scope:bel115_person_lorgan
+  mother = scope:bel115_person_lorgan_spouse
+  save_scope_as = bel115_person_lorgan_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_lorgan_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_lorgan_child2
+  }
+ }
+}
+
+bel115_create_brodda = {
+ create_character = {
+  random_traits = no
+  name = "Brodar" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_brodda
+  save_scope_as = bel115_person_brodda
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_brodda
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_brodda
+  }
+ }
+}
+
+bel115_create_brodda_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Khara" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_brodda
+  save_scope_as = bel115_person_brodda_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_brodda_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_brodda_spouse
+  }
+ }
+}
+
+bel115_create_brodda_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Brodaran" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_brodda
+  father = scope:bel115_person_brodda
+  mother = scope:bel115_person_brodda_spouse
+  save_scope_as = bel115_person_brodda_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_brodda_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_brodda_child1
+  }
+ }
+}
+
+bel115_create_brodda_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Brodarel" culture = culture:baradhrim faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_brodda
+  father = scope:bel115_person_brodda
+  mother = scope:bel115_person_brodda_spouse
+  save_scope_as = bel115_person_brodda_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_brodda_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_brodda_child2
+  }
+ }
+}
+
+bel115_create_koronandi = {
+ create_character = {
+  random_traits = no
+  name = "Koronar" culture = culture:koronandi faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_koronandi
+  save_scope_as = bel115_person_koronandi
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_koronandi
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_koronandi
+  }
+ }
+}
+
+bel115_create_koronandi_spouse = {
+ create_character = {
+  random_traits = no
+  name = "Koronara" culture = culture:koronandi faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_consort_koronandi
+  save_scope_as = bel115_person_koronandi_spouse
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_koronandi_spouse
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_koronandi_spouse
+  }
+ }
+}
+
+bel115_create_koronandi_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Koronarin" culture = culture:koronandi faith = faith:bel_faith_first_light
+  gender_female_chance = 0 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_koronandi
+  father = scope:bel115_person_koronandi
+  mother = scope:bel115_person_koronandi_spouse
+  save_scope_as = bel115_person_koronandi_child1
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_koronandi_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_koronandi_child1
+  }
+ }
+}
+
+bel115_create_koronandi_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Koronarel" culture = culture:koronandi faith = faith:bel_faith_first_light
+  gender_female_chance = 100 age = $AGE$
+  dynasty_house = house:house_bel_awake_house_koronandi
+  father = scope:bel115_person_koronandi
+  mother = scope:bel115_person_koronandi_spouse
+  save_scope_as = bel115_person_koronandi_child2
+  after_creation = {
+   copy_inheritable_appearance_from = character:bel_palisor_person_koronandi_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_koronandi_child2
+  }
+ }
+}

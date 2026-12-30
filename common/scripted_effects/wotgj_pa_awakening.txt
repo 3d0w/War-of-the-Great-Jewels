@@ -1,0 +1,496 @@
+﻿# The calendar is relative to the actual sunrise, not the bookmark year.
+# Do not unlock the wider human world until the brothers come home.
+wotgj_pa_discover = {
+ set_global_variable = wotgj_pa_found
+ set_global_variable = { name = wotgj_pa_return_year value = { value = current_year add = 5 } }
+ if = { limit = { character:lineofnurwe2 ?= { is_alive = yes is_ruler = yes } }
+  character:lineofnurwe2 = { save_scope_as = wotgj_pa_court }
+ }
+ else_if = { limit = { title:k_pal_avari.holder ?= { is_alive = yes is_wastelands = no } }
+  title:k_pal_avari.holder = { save_scope_as = wotgj_pa_court }
+ }
+ else_if = { limit = { title:d_laamp_belalpha28_tareg.holder ?= { is_alive = yes } }
+  title:d_laamp_belalpha28_tareg.holder = { save_scope_as = wotgj_pa_court }
+ }
+ bel115_create_ermon = { AGE = 12 }
+ bel115_create_elmir = { AGE = 12 }
+ scope:bel115_person_ermon = {
+  add_trait = brave
+  add_trait = just
+  wotgj_pa_ward = { KEY = ermon CHILDHOOD = rowdy }
+ }
+ scope:bel115_person_elmir = {
+  add_trait = ambitious
+  add_trait = deceitful
+  wotgj_pa_ward = { KEY = elmir CHILDHOOD = bossy }
+ }
+ every_player = { trigger_event = wotgj_pa.1 }
+ character:lineofnurwe2 ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.2 years = 5 } } }
+ character:lineoffinwe8 ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.2 years = 5 } } }
+ global_var:wotgj_pa_father_ermon ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.2 years = 5 } } }
+ global_var:wotgj_pa_father_elmir ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.2 years = 5 } } }
+}
+wotgj_pa_ward = {
+ set_global_variable = { name = wotgj_pa_father_$KEY$ value = this }
+ add_character_flag = do_not_prune
+ add_trait = cannot_marry
+ add_trait = $CHILDHOOD$
+ save_scope_as = wotgj_pa_pupil
+ if = { limit = { exists = scope:wotgj_pa_court }
+  scope:wotgj_pa_court = { add_courtier = scope:wotgj_pa_pupil }
+  if = { limit = { scope:wotgj_pa_court = character:lineofnurwe2 }
+   set_relation_guardian = character:lineofnurwe2
+  }
+ }
+ else = { move_to_pool_at = province:10846 }
+}
+
+# The county comes from the wilderness pool. A normal grant can be
+# immediately reclaimed by lotr_on_title_gain before independence resolves.
+wotgj_pa_claim_county = {
+ if = {
+  limit = {
+   NOT = { has_variable = wotgj_pa_seat }
+   $COUNTY$ = { wotgj_pa_free_title = yes }
+   $BARONY$ = { wotgj_pa_free_title = yes }
+  }
+  set_variable = { name = wotgj_pa_seat value = $COUNTY$ }
+  set_variable = { name = wotgj_pa_seat_barony value = $BARONY$ }
+ }
+}
+
+wotgj_pa_settle_county = {
+ if = {
+  limit = {
+   is_alive = yes
+   exists = var:wotgj_pa_seat
+   NOT = { has_character_flag = wotgj_pa_home_done }
+  }
+  save_scope_as = wotgj_pa_founder
+  var:wotgj_pa_seat = { save_scope_as = wotgj_pa_county }
+  var:wotgj_pa_seat_barony = { save_scope_as = wotgj_pa_barony }
+  if = {
+   limit = {
+    NOT = { has_title = scope:wotgj_pa_county }
+    scope:wotgj_pa_county = { wotgj_pa_free_title = yes }
+    scope:wotgj_pa_barony = { wotgj_pa_free_title = yes }
+   }
+   set_variable = { name = grant_wilderness_titles value = yes days = 2 }
+   if = { limit = { has_global_variable = wotgj_pa_checks }
+    # The initial transfer did not persist. Use RiE's unlanded Moria path.
+    get_title = scope:wotgj_pa_county
+   }
+   else = {
+    create_title_and_vassal_change = { type = returned save_scope_as = wotgj_pa_transfer add_claim_on_loss = no }
+    scope:wotgj_pa_county = {
+     change_title_holder = { holder = scope:wotgj_pa_founder change = scope:wotgj_pa_transfer take_baronies = yes }
+    }
+    resolve_title_and_vassal_change = scope:wotgj_pa_transfer
+   }
+  }
+  if = { limit = { has_title = scope:wotgj_pa_county }
+   if = { limit = { NOT = { has_title = scope:wotgj_pa_barony } scope:wotgj_pa_barony = { wotgj_pa_free_title = yes } }
+    get_title = scope:wotgj_pa_barony
+   }
+   scope:wotgj_pa_barony = {
+    set_capital_barony = yes
+    title_province = {
+     if = { limit = { NOT = { has_holding_type = tribal_holding } } set_holding_type = tribal_holding }
+    }
+   }
+   scope:wotgj_pa_county = {
+    set_county_culture = culture:bel_hildorien
+    set_county_faith = scope:wotgj_pa_founder.faith
+   }
+   if = { limit = { NOT = { has_government = tribal_government } } change_government = tribal_government }
+   if = {
+    limit = {
+     is_independent_ruler = no
+     exists = liege
+     NOT = { liege = global_var:wotgj_pa_father_elmir }
+    }
+    create_title_and_vassal_change = { type = independency save_scope_as = wotgj_pa_free add_claim_on_loss = no }
+    becomes_independent = { change = scope:wotgj_pa_free }
+    resolve_title_and_vassal_change = scope:wotgj_pa_free
+   }
+   if = { limit = { this = global_var:wotgj_pa_father_elmir }
+    if = { limit = { title:d_bel_hildorien = { wotgj_pa_free_title = yes } }
+     get_title = title:d_bel_hildorien
+    }
+    if = { limit = { has_title = title:d_bel_hildorien } set_primary_title_to = title:d_bel_hildorien }
+   }
+   else_if = { limit = { highest_held_title_tier = tier_county } set_primary_title_to = scope:wotgj_pa_county }
+   bel134_finish_settlement = { COUNTY = scope:wotgj_pa_county }
+   # Elmir and Ermon only. The shared one-time flag also covers the
+   # subsequent muster and any retry of the title transfer.
+   bel_palisor_starting_treasury = yes
+  }
+ }
+}
+
+# Always offer the coastal capital first, reserving its inland neighbour
+# for Ermon. No confiscation if another realm has already settled here.
+wotgj_pa_install_brothers = {
+ global_var:wotgj_pa_father_elmir ?= {
+  if = { limit = { is_alive = yes }
+   wotgj_pa_claim_county = { COUNTY = title:c_bel_romenfalas BARONY = title:b_bel_romenfalas }
+   if = { limit = { title:c_bel_hildorien = { wotgj_pa_free_title = yes } }
+    wotgj_pa_claim_county = { COUNTY = title:c_bel_taureresse BARONY = title:b_bel_taureresse }
+   }
+   wotgj_pa_claim_county = { COUNTY = title:c_bel_earonde BARONY = title:b_bel_earonde }
+   wotgj_pa_settle_county = yes
+  }
+ }
+ global_var:wotgj_pa_father_ermon ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { global_var:wotgj_pa_father_elmir ?= { var:wotgj_pa_seat ?= title:c_bel_earonde } }
+    wotgj_pa_claim_county = { COUNTY = title:c_bel_orontir BARONY = title:b_bel_orontir }
+   }
+   else = {
+    wotgj_pa_claim_county = { COUNTY = title:c_bel_hildorien BARONY = title:b_bel_hildorien }
+    if = { limit = { NOT = { global_var:wotgj_pa_father_elmir ?= { var:wotgj_pa_seat ?= title:c_bel_taureresse } } }
+     wotgj_pa_claim_county = { COUNTY = title:c_bel_taureresse BARONY = title:b_bel_taureresse }
+    }
+   }
+   wotgj_pa_settle_county = yes
+  }
+ }
+}
+
+wotgj_pa_brothers_oath = {
+ global_var:wotgj_pa_father_ermon ?= {
+  if = { limit = {
+    wotgj_pa_is_seated = yes
+    highest_held_title_tier = tier_county
+    global_var:wotgj_pa_father_elmir ?= { wotgj_pa_is_seated = yes has_title = title:d_bel_hildorien }
+   }
+   bel118_sworn_to = { LIEGE = global_var:wotgj_pa_father_elmir }
+  }
+ }
+}
+
+wotgj_pa_register = {
+ if = { limit = { has_variable = bel_palisor_camp has_title = var:bel_palisor_camp }
+  bel116_register_camp = yes
+  bel133_sync_home = yes
+  bel134_queue_camp_check = yes
+  wotgj_fa_sync_opinion = yes
+  every_courtier_or_guest = { limit = { is_human = yes } wotgj_fa_sync_opinion = yes }
+ }
+}
+
+# The family is already present in Hildórien but has no camp before migration.
+wotgj_pa_agath = {
+ if = { limit = { NOT = { has_global_variable = bel_awake_dru } }
+  if = { limit = { global_var:wotgj_pa_father_elmir ?= { wotgj_pa_is_seated = yes } }
+   global_var:wotgj_pa_father_elmir = { save_scope_as = wotgj_pa_dru_host }
+  }
+  else_if = { limit = { global_var:wotgj_pa_father_ermon ?= { wotgj_pa_is_seated = yes } }
+   global_var:wotgj_pa_father_ermon = { save_scope_as = wotgj_pa_dru_host }
+  }
+  bel115_create_dru = { AGE = 16 }
+  bel115_create_dru_spouse = { AGE = 16 }
+  scope:bel115_person_dru = {
+   bel_palisor_adult_traits = { PROFILE = dru }
+   set_global_variable = { name = bel_awake_dru value = this }
+   wotgj_pa_join_hildorien = yes
+  }
+  scope:bel115_person_dru_spouse = {
+   bel_palisor_adult_traits = { PROFILE = dru_spouse }
+   set_global_variable = { name = wotgj_pa_agan value = this }
+   wotgj_pa_join_hildorien = yes
+  }
+  scope:bel115_person_dru = { marry = scope:bel115_person_dru_spouse }
+  bel115_create_dru_child1 = { AGE = 0 }
+  scope:bel115_person_dru_child1 = {
+   set_global_variable = { name = wotgj_pa_agathan value = this }
+   wotgj_pa_join_hildorien = yes
+  }
+  scope:bel115_person_dru = { trigger_event = { id = wotgj_pa.4 years = 5 } }
+ }
+}
+wotgj_pa_join_hildorien = {
+ add_character_flag = do_not_prune
+ save_scope_as = wotgj_pa_guest
+ if = { limit = { exists = scope:wotgj_pa_dru_host }
+  scope:wotgj_pa_dru_host = { add_courtier = scope:wotgj_pa_guest }
+ }
+ else = { move_to_pool_at = province:10846 }
+}
+wotgj_pa_join_agath = {
+ if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+  if = { limit = { NOT = { is_courtier_of = global_var:bel_awake_dru } }
+   save_scope_as = wotgj_pa_relative
+   global_var:bel_awake_dru = { add_courtier = scope:wotgj_pa_relative }
+  }
+  set_character_faith = faith:faith_druedain
+ }
+}
+
+# The five callbacks share one departure. Keep the household in place while
+# the destination is occupied, and never recruit or switch to an idle camp.
+wotgj_pa_dru_departure = {
+ wotgj_pa_resume_early_prologue = yes
+ if = { limit = {
+   wotgj_pa_dru_pending = yes
+   NOT = { has_global_variable = wotgj_pa_preparing_dru }
+   title:c_dru_bhuta = { bel_awake_empty_title = yes }
+   global_var:bel_awake_dru ?= {
+    is_alive = yes is_adult = yes is_imprisoned = no is_travelling = no is_landed = no
+    NOT = { has_variable = bel136_goal }
+   }
+  }
+  set_global_variable = { name = wotgj_pa_preparing_dru value = yes days = 1 }
+  global_var:bel_awake_dru = {
+   if = { limit = { is_ruler = no NOT = { has_variable = bel_palisor_camp } }
+    commanding_army ?= { remove_commander = yes }
+    set_location = { location = province:10846 stick_to_location = no }
+    bel_palisor_new_camp = { NAME = bel_palisor_camp_dru HOME = c_dru_bhuta FAITH = faith_druedain SITE = 10846 }
+   }
+   if = { limit = {
+     has_variable = bel_palisor_camp has_title = var:bel_palisor_camp
+     var:bel_palisor_home ?= title:c_dru_bhuta
+     domicile ?= { is_domicile_type = camp }
+    }
+    set_global_variable = { name = wotgj_pa_dru_title value = var:bel_palisor_camp }
+    set_character_faith = faith:faith_druedain
+    global_var:wotgj_pa_agan ?= { wotgj_pa_join_agath = yes }
+    global_var:wotgj_pa_agathan ?= { wotgj_pa_join_agath = yes }
+    every_child = { limit = { is_alive = yes is_ruler = no is_adult = no is_imprisoned = no } wotgj_pa_join_agath = yes }
+    wotgj_pa_register = yes
+    bel_palisor_cultural_host = { UNIT = druedain_poison_archers BASE_MEN = 5000 }
+    bel_palisor_migrate = yes
+    if = { limit = { has_variable = bel136_goal var:bel136_arrival ?= flag:palisor }
+     set_global_variable = wotgj_pa_dru_decided
+     every_player = { limit = { NOT = { this = global_var:bel_awake_dru } } trigger_event = wotgj_pa.5 }
+    }
+   }
+   else_if = { limit = { NOT = { has_character_flag = wotgj_pa_dru_retry } }
+    add_character_flag = { flag = wotgj_pa_dru_retry days = 30 }
+    trigger_event = { id = wotgj_pa.4 days = 2 }
+   }
+  }
+ }
+ else_if = {
+  limit = {
+   wotgj_pa_dru_pending = yes
+   NOT = { has_global_variable = wotgj_pa_preparing_dru }
+   global_var:bel_awake_dru ?= {
+    is_alive = yes
+    is_landed = no
+    OR = { is_travelling = yes is_imprisoned = yes }
+   }
+  }
+  set_global_variable = { name = wotgj_pa_preparing_dru value = yes days = 27 }
+  global_var:bel_awake_dru = { trigger_event = { id = wotgj_pa.4 days = 28 } }
+ }
+}
+
+wotgj_pa_young_family = {
+ bel115_create_$KEY$_spouse = { AGE = 16 }
+ scope:bel115_person_$KEY$_spouse = { bel_palisor_adult_traits = { PROFILE = $KEY$_spouse } }
+ add_courtier = scope:bel115_person_$KEY$_spouse
+ marry = scope:bel115_person_$KEY$_spouse
+ bel115_create_$KEY$_child1 = { AGE = 0 }
+ add_courtier = scope:bel115_person_$KEY$_child1
+}
+# Only one set of clocks, even when both brothers still have the original callbacks.
+wotgj_pa_return = {
+ if = { limit = { wotgj_pa_return_pending = yes NOT = { has_global_variable = wotgj_pa_checking_home } }
+  if = { limit = { OR = {
+    global_var:wotgj_pa_father_ermon ?= { wotgj_pa_busy = yes }
+    global_var:wotgj_pa_father_elmir ?= { wotgj_pa_busy = yes }
+   } }
+   set_global_variable = { name = wotgj_pa_checking_home value = yes days = 12 }
+   global_var:wotgj_pa_father_ermon ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.2 days = 14 } } }
+   global_var:wotgj_pa_father_elmir ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.2 days = 14 } } }
+  }
+  else = { wotgj_pa_homecoming = yes }
+ }
+}
+# The schedule has one owner even if the five-year callbacks all fire.
+wotgj_pa_homecoming = {
+ if = { limit = { wotgj_pa_return_pending = yes }
+  set_global_variable = wotgj_pa_home
+  set_global_variable = bel_awake_fired
+  set_global_variable = { name = wotgj_pa_dru_year value = { value = current_year add = 5 } }
+  global_var:wotgj_pa_father_elmir ?= { if = { limit = { is_alive = yes }
+   set_global_variable = { name = bel_awake_elmir value = this }
+   wotgj_pa_end_wardship = yes
+   bel_palisor_adult_traits = { PROFILE = elmir }
+  } }
+  global_var:wotgj_pa_father_ermon ?= { if = { limit = { is_alive = yes }
+   set_global_variable = { name = bel_awake_ermon value = this }
+   wotgj_pa_end_wardship = yes
+   bel_palisor_adult_traits = { PROFILE = ermon }
+  } }
+  wotgj_pa_install_brothers = yes
+  wotgj_pa_brothers_oath = yes
+  set_global_variable = { name = wotgj_pa_checks value = 0 }
+  wotgj_pa_schedule_check = yes
+  wotgj_pa_dispatch_offer = yes
+  character:lineofnurwe2 ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.4 years = 5 } } }
+  character:lineoffinwe8 ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.4 years = 5 } } }
+  global_var:wotgj_pa_father_ermon ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.4 years = 5 } } }
+  global_var:wotgj_pa_father_elmir ?= { if = { limit = { is_alive = yes } trigger_event = { id = wotgj_pa.4 years = 5 } } }
+ }
+}
+wotgj_pa_end_wardship = {
+ if = { limit = { has_relation_guardian = character:lineofnurwe2 } remove_relation_guardian = character:lineofnurwe2 }
+}
+wotgj_pa_schedule_check = {
+ if = { limit = { global_var:wotgj_pa_father_elmir ?= { is_alive = yes } }
+  global_var:wotgj_pa_father_elmir = { trigger_event = { id = wotgj_pa.12 days = 1 } }
+ }
+ else_if = { limit = { global_var:wotgj_pa_father_ermon ?= { is_alive = yes } }
+  global_var:wotgj_pa_father_ermon = { trigger_event = { id = wotgj_pa.12 days = 1 } }
+ }
+ else = { wotgj_pa_finish_return = yes }
+}
+wotgj_pa_check_titles = {
+ if = { limit = { NOT = { has_global_variable = wotgj_pa_announced } }
+  if = { limit = { NOT = { wotgj_pa_pair_ready = yes } global_var:wotgj_pa_checks < 3 }
+   change_global_variable = { name = wotgj_pa_checks add = 1 }
+   wotgj_pa_install_brothers = yes
+   wotgj_pa_brothers_oath = yes
+   wotgj_pa_schedule_check = yes
+  }
+  else = { wotgj_pa_finish_return = yes }
+ }
+}
+
+# A grant may settle asynchronously. Only verified holders receive a host.
+wotgj_pa_muster = {
+ if = {
+  limit = { is_alive = yes NOT = { has_character_flag = wotgj_pa_home_done } }
+  if = { limit = { wotgj_pa_is_seated = yes }
+   bel_palisor_starting_treasury = yes
+   var:wotgj_pa_seat.title_province = { save_scope_as = wotgj_pa_origin }
+   wotgj_pa_tribal_host = { SIZE = $SIZE$ }
+  }
+ }
+}
+
+wotgj_pa_house_elmir = {
+ if = { limit = { is_alive = yes NOT = { has_character_flag = wotgj_pa_home_done } }
+  wotgj_pa_muster = { SIZE = 200 }
+  remove_trait = cannot_marry
+  if = { limit = { is_married = no is_betrothed = no NOT = { has_global_variable = wotgj_pa_mother_elmir } }
+   bel115_create_elmir_spouse = { AGE = 16 }
+   scope:bel115_person_elmir_spouse = {
+    bel_palisor_adult_traits = { PROFILE = elmir_spouse }
+    set_global_variable = { name = wotgj_pa_mother_elmir value = this }
+   }
+   if = { limit = { is_landed = yes } add_courtier = scope:bel115_person_elmir_spouse }
+   else = { employer ?= { add_courtier = scope:bel115_person_elmir_spouse } }
+   marry = scope:bel115_person_elmir_spouse
+  }
+  if = { limit = { exists = global_var:wotgj_pa_mother_elmir is_spouse_of = global_var:wotgj_pa_mother_elmir }
+   if = { limit = { NOT = { has_relation_soulmate = global_var:wotgj_pa_mother_elmir } }
+    set_relation_soulmate = global_var:wotgj_pa_mother_elmir
+   }
+   wotgj_pa_start_elmir_births = yes
+  }
+  add_character_flag = wotgj_pa_home_done
+ }
+}
+
+wotgj_pa_house_ermon = {
+ if = { limit = { is_alive = yes NOT = { has_character_flag = wotgj_pa_home_done } }
+  wotgj_pa_muster = { SIZE = 50 }
+  remove_trait = cannot_marry
+  if = { limit = { is_married = no is_betrothed = no NOT = { has_global_variable = wotgj_pa_mother_ermon } }
+   bel115_create_ermon_spouse = { AGE = 16 }
+   scope:bel115_person_ermon_spouse = {
+    bel_palisor_adult_traits = { PROFILE = ermon_spouse }
+    set_global_variable = { name = wotgj_pa_mother_ermon value = this }
+   }
+   if = { limit = { is_landed = yes } add_courtier = scope:bel115_person_ermon_spouse }
+   else = { employer ?= { add_courtier = scope:bel115_person_ermon_spouse } }
+   marry = scope:bel115_person_ermon_spouse
+  }
+  if = { limit = { exists = global_var:wotgj_pa_mother_ermon is_spouse_of = global_var:wotgj_pa_mother_ermon }
+   if = { limit = { NOT = { has_relation_soulmate = global_var:wotgj_pa_mother_ermon } }
+    set_relation_soulmate = global_var:wotgj_pa_mother_ermon
+   }
+   wotgj_pa_start_ermon_births = yes
+  }
+  add_character_flag = wotgj_pa_home_done
+ }
+}
+
+wotgj_pa_tribal_host = {
+ save_scope_as = bel_awake_host_owner
+ spawn_army = {
+  save_scope_as = bel_awake_spawned_host
+  name = bel_awake_first_men location = scope:wotgj_pa_origin origin = scope:wotgj_pa_origin
+  uses_supply = no inheritable = yes
+  men_at_arms = { type = bel_awake_first_men men = { value = $SIZE$ multiply = 100 multiply = bel33_human_host_factor round = yes } }
+ }
+ scope:bel_awake_spawned_host ?= { every_army_maa_regiment = { bel_awake_track_regiment = yes } }
+ bel_awake_register_host = yes
+}
+
+# Elmir accepts the protection of his former guardian once, after the title changes.
+# Never reimpose a broken contract or remove a later suzerain. Older prologues
+# can reach this point through the existing yearly recovery or the Druedain callback.
+wotgj_pa_avari_protection = {
+ if = {
+  limit = {
+   NOT = { has_global_variable = wotgj_pa_protection_checked }
+   wotgj_pa_dru_pending = yes
+  }
+  set_global_variable = wotgj_pa_protection_checked
+  global_var:wotgj_pa_father_elmir ?= {
+   if = {
+    limit = {
+     wotgj_pa_is_seated = yes
+     has_title = title:d_bel_hildorien
+     is_independent_ruler = yes
+     is_tributary = no
+     title:k_pal_avari.holder ?= {
+      this = character:lineofnurwe2
+      is_alive = yes
+      is_landed = yes
+      is_independent_ruler = yes
+     }
+     NOT = { is_at_war_with = character:lineofnurwe2 }
+    }
+    start_tributary = { contract_group = tributary_protectorate suzerain = character:lineofnurwe2 }
+   }
+  }
+ }
+}
+
+# The five-year checks may run on different characters on the same day.
+# No court scan for new campaigns, for subsequent years or after migration.
+wotgj_pa_resume_early_prologue = {
+ if = {
+  limit = {
+   NOT = { has_global_variable = wotgj_pa_protection_checked }
+   wotgj_pa_dru_pending = yes
+  }
+  wotgj_pa_avari_protection = yes
+  character:bel_awake_fankil ?= { wotgj_pa_repair_fankil_recruits = yes }
+ }
+}
+
+wotgj_pa_finish_return = {
+ if = { limit = { NOT = { has_global_variable = wotgj_pa_announced } }
+  if = { limit = { NOT = { wotgj_pa_pair_ready = yes } }
+   debug_log = "WotGJ Palisor - the original pair could not both be seated under the duke of Hildorien"
+  }
+  set_global_variable = wotgj_pa_announced
+  remove_global_variable = wotgj_pa_checks
+  global_var:wotgj_pa_father_elmir ?= {
+   wotgj_pa_house_elmir = yes
+  }
+  global_var:wotgj_pa_father_ermon ?= {
+   wotgj_pa_house_ermon = yes
+  }
+  wotgj_pa_avari_protection = yes
+  wotgj_pa_agath = yes
+  wotgj_fa_initialize_opinion = yes
+  every_player = { trigger_event = wotgj_pa.3 }
+ }
+}

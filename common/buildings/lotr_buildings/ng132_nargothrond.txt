@@ -1,0 +1,25 @@
+﻿ng132_watch_sirion = {
+	type = special
+	type_icon = "icon_building_garrison_tower.dds"
+	construction_time = slow_construction_time
+	cost_gold = 300
+
+	can_construct_potential = {
+		this = province:10527
+	}
+	can_construct = {
+		has_holding_type = kn_elven_halls_holding
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+	is_enabled = {
+		has_holding_type = kn_elven_halls_holding
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+
+	province_modifier = {
+		fort_level = 1
+		defender_holding_advantage = 3
+	}
+	max_garrison = 150
+	flag = travel_point_of_interest_martial
+}

@@ -1,0 +1,1280 @@
+bel125_116_cultural_headstart = {
+ save_scope_value_as = {
+  name = bel125_region_min_1
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = world_innovation_elephants } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_2
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = world_innovation_camels } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_3
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = special_region_innovation_canoes } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_4
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = special_region_innovation_all_things } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_5
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = middleearth_west_rhovanion_tradelands } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_6
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = special_region_greater_harad } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_7
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = middleearth_harad_dunesea } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_8
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = middleearth_mountains_misty_high_pass } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_9
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = special_region_innovation_raiders_of_the_north } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_10
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = middleearth_mountains_iron_greymountains } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ save_scope_value_as = {
+  name = bel125_region_min_11
+  value = {
+   value = 0
+   every_county = { limit = { title_province = { geographical_region = special_region_innovation_deep_tactics } } add = 1 }
+   multiply = 0.1
+   min = 1
+  }
+ }
+ every_culture_global = {
+  limit = { this != culture:wastelands }
+  bel125_116_tree_era_innovations = yes
+  if = {
+   limit = {
+    NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+    culture_head ?= {
+     is_landed = yes
+     NOR = { has_government = tribal_government has_government = nomad_government has_government = herder_government has_government = wanua_government }
+    }
+   }
+   join_era = culture_era_early_medieval
+  }
+  if = { limit = { has_cultural_era_or_later = culture_era_early_medieval } bel125_116_first_age_innovations = yes }
+ }
+}
+
+bel125_116_tree_era_innovations = {
+  if = {
+   limit = { NOT = { has_innovation = innovation_motte }
+   }
+   add_innovation = innovation_motte
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_catapult }
+   }
+   add_innovation = innovation_catapult
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_barracks }
+   }
+   add_innovation = innovation_barracks
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_mustering_grounds }
+   }
+   add_innovation = innovation_mustering_grounds
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_bannus }
+   }
+   add_innovation = innovation_bannus
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_quilted_armor } #LotR
+		OR = {
+			is_druedain_culture = yes
+			is_human_culture = yes 
+		}
+   }
+   add_innovation = innovation_quilted_armor
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_development_01 }
+   }
+   add_innovation = innovation_development_01
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_currency_01 }
+   }
+   add_innovation = innovation_currency_01
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_gavelkind }
+   }
+   add_innovation = innovation_gavelkind
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_crop_rotation }
+   }
+   add_innovation = innovation_crop_rotation
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_city_planning }
+   }
+   add_innovation = innovation_city_planning
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_casus_belli }
+   }
+   add_innovation = innovation_casus_belli
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_plenary_assemblies }
+   }
+   add_innovation = innovation_plenary_assemblies
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_ledger }
+   }
+   add_innovation = innovation_ledger
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_table_of_princes } # OR = { #LOTR
+		# 	#West Slavic
+		# 	this = culture:czech
+		# 	this = culture:slovien
+		# }
+		has_cultural_pillar = heritage_harshandatt # LOTR
+   }
+   add_innovation = innovation_table_of_princes
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_longboats } # LOTR
+		has_cultural_pillar = heritage_womaw
+   }
+   add_innovation = innovation_longboats
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_elephantry } trigger_if = { limit = { bel1497_early_start_trigger = yes } bel112_elephant_culture = yes }
+# LOTR - No elephants for Elves, evil people, and short people
+		is_human_culture = yes any_culture_county = { title_province = { geographical_region = world_innovation_elephants } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = world_innovation_elephants } }
+    any_culture_county = { count >= scope:bel125_region_min_1 title_province = { geographical_region = world_innovation_elephants } }
+   }
+   }
+   add_innovation = innovation_elephantry
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_war_camels } trigger_if = { limit = { bel1497_early_start_trigger = yes } bel112_camel_culture = yes }
+NOR = { this = culture:maiar_fallen this = culture:valar_fallen } any_culture_county = { title_province = { geographical_region = world_innovation_camels } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = world_innovation_camels } }
+    any_culture_county = { count >= scope:bel125_region_min_2 title_province = { geographical_region = world_innovation_camels } }
+   }
+   }
+   add_innovation = innovation_war_camels
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_wootz_steel } # LOTR
+		has_cultural_pillar = heritage_ironfist
+   }
+   add_innovation = innovation_wootz_steel
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_african_canoes } trigger_if = { limit = { bel1497_early_start_trigger = yes } bel112_canoe_culture = yes } any_culture_county = { title_province = { geographical_region = special_region_innovation_canoes } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = special_region_innovation_canoes } }
+    any_culture_county = { count >= scope:bel125_region_min_3 title_province = { geographical_region = special_region_innovation_canoes } }
+   }
+   }
+   add_innovation = innovation_african_canoes
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_varangian_adventurers } has_fp1_dlc_trigger = yes
+		OR = {			
+			# Frankish
+			# this = culture:norman
+			# any_parent_culture_or_above = {
+			# 	this = culture:norse #Norman
+			# }
+			
+			has_cultural_pillar = heritage_goblin
+			has_cultural_pillar = heritage_orc
+			has_cultural_pillar = heritage_daen_lintis
+			
+			this = culture:black_numenorean
+			any_parent_culture_or_above = {
+				this = culture:black_numenorean
+			}
+			# this = culture:umbarean
+			# this = culture:mardrukan
+			
+			this = culture:eotheod
+			this = culture:leofring
+			any_parent_culture_or_above = {
+				this = culture:leofring
+			}
+		}
+		# NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+   }
+   add_innovation = innovation_varangian_adventurers
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_all_things } has_fp1_dlc_trigger = yes
+		OR = {
+			has_cultural_pillar = heritage_daen_lintis
+		} any_culture_county = { title_province = { geographical_region = special_region_innovation_all_things } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = special_region_innovation_all_things } }
+    any_culture_county = { count >= scope:bel125_region_min_4 title_province = { geographical_region = special_region_innovation_all_things } }
+   }
+   }
+   add_innovation = innovation_all_things
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_belalpha16_angband_pits } OR = { this = culture:valar_fallen this = culture:maiar_fallen }
+   }
+   add_innovation = innovation_belalpha16_angband_pits
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_belalpha40_fire_drakes } has_variable = belalpha40_fire_drakes_unlocked
+   }
+   add_innovation = innovation_belalpha40_fire_drakes
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_belalpha40_winged_drakes } has_variable = belalpha40_winged_drakes_unlocked
+   }
+   add_innovation = innovation_belalpha40_winged_drakes
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_numenorean_heritage } OR = {
+			#Numenorean and descendant cultures
+			has_cultural_pillar = heritage_dunedain
+			this = culture:black_numenorean
+			this = culture:old_umbarean
+		}
+   }
+   add_innovation = innovation_numenorean_heritage
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_daen_shipbuilding } OR = {
+			has_cultural_pillar = heritage_daen_lintis
+		}
+   }
+   add_innovation = innovation_daen_shipbuilding
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_northmen_shipbuilding } has_cultural_pillar = heritage_northron any_culture_county = { title_province = { geographical_region = middleearth_west_rhovanion_tradelands } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = middleearth_west_rhovanion_tradelands } }
+    any_culture_county = { count >= scope:bel125_region_min_5 title_province = { geographical_region = middleearth_west_rhovanion_tradelands } }
+   }
+   }
+   add_innovation = innovation_northmen_shipbuilding
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_lesser_numenorean_heritage } OR = {
+			has_cultural_pillar = heritage_southern_adunaic
+			has_cultural_pillar	= heritage_eastern_adunaic	
+			AND = {
+				has_cultural_pillar = heritage_bellakari
+				NOT = { this = culture:bellanarud }
+				NOT = { this = culture:mardrukan }
+			}
+			this = culture:umbarean
+		}
+   }
+   add_innovation = innovation_lesser_numenorean_heritage
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_mumakil_domestication } #Must be Human
+		custom_description = {
+			text = "innovation_human_trigger_req"
+			is_human_culture = yes
+		} any_culture_county = { title_province = { geographical_region = special_region_greater_harad } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = special_region_greater_harad } }
+    any_culture_county = { count >= scope:bel125_region_min_6 title_province = { geographical_region = special_region_greater_harad } }
+   }
+   }
+   add_innovation = innovation_mumakil_domestication
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_war_mumak } has_cultural_parameter = heritage_group_mumakani
+   }
+   add_innovation = innovation_war_mumak
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_scorpion_domestication } any_culture_county = { title_province = { geographical_region = middleearth_harad_dunesea } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = middleearth_harad_dunesea } }
+    any_culture_county = { count >= scope:bel125_region_min_7 title_province = { geographical_region = middleearth_harad_dunesea } }
+   }
+   }
+   add_innovation = innovation_scorpion_domestication
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_ventilation } has_cultural_pillar = heritage_south_khailuza
+   }
+   add_innovation = innovation_ventilation
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_iron_hills_goat_domestication } this = culture:iron_hills
+   }
+   add_innovation = innovation_iron_hills_goat_domestication
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_elven_law } OR = {
+			is_elf_culture = yes
+			is_maiar_culture = yes
+			# is_maiar_fallen_culture = yes
+		}
+   }
+   add_innovation = innovation_elven_law
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_dwarven_law } is_dwarf_culture = yes
+   }
+   add_innovation = innovation_dwarven_law
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_numenorean_law } OR = {
+			#is_human_culture = yes
+			#is_hobbit_culture = yes
+			#is_druedain_culture = yes
+			has_cultural_pillar = heritage_northern_adunaic
+			has_cultural_pillar = heritage_southern_adunaic
+			has_cultural_pillar = heritage_dunedain
+			has_cultural_pillar = heritage_bellakari
+			has_cultural_pillar = heritage_eriadorim
+			
+			this = culture:breelander
+			this = culture:dalemen
+			this = culture:dorwinionrim
+			this = culture:rohirrim
+			this = culture:adornaen
+			this = culture:numenorean
+			
+			any_parent_culture_or_above = { # Hobbits after moving into Eriador
+				this = culture:breelander
+			}
+			any_parent_culture_or_above = {
+				this = culture:dalemen
+			}
+			any_parent_culture_or_above = {
+				this = culture:dorwinionrim
+			}
+			any_parent_culture_or_above = {
+				this = culture:rohirrim
+			}
+			any_parent_culture_or_above = { # catch all for Dunedain/Adunai hybrids
+				this = culture:numenorean
+			}
+		}
+   }
+   add_innovation = innovation_numenorean_law
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_apysan_legacy } always = no #Unlocked by decision
+		custom_description = {
+			text = "innovation_unlocked_by_decision_trigger"
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_apysan_carving 
+			}
+		}
+   }
+   add_innovation = innovation_apysan_legacy
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_dunlending_warriors } has_cultural_pillar = heritage_daen_lintis
+   }
+   add_innovation = innovation_dunlending_warriors
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_armored_dunmen_warfare } has_cultural_pillar = heritage_daen_lintis #Unlocked by decision
+		custom_description = {
+			text = "innovation_unlocked_by_decision_trigger"
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_eira_dwarven_armor 
+			}
+		}
+   }
+   add_innovation = innovation_armored_dunmen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_hillmen_warfare } has_cultural_pillar = heritage_hillmen
+   }
+   add_innovation = innovation_hillmen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_advanced_hillmen_warfare } NOT = { # If you already have one of these MAA innovations, you can't unlock another!
+			has_innovation =  innovation_hillmen_warfare
+		} has_cultural_pillar = heritage_hillmen
+		OR = {
+			this = culture:hillmen
+			this = { any_parent_culture_or_above = { this = culture:hillmen } }
+		}
+   }
+   add_innovation = innovation_advanced_hillmen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_lossoth_hunters } this = culture:lossoth
+   }
+   add_innovation = innovation_lossoth_hunters
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_angmar_warriors } OR = {
+			this = culture:angmarrim
+			any_parent_culture_or_above = { this = culture:angmarrim }
+			# is_undead_culture = yes 
+		}
+   }
+   add_innovation = innovation_angmar_warriors
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_donan_warfare } OR = {
+			this = culture:donan
+			any_parent_culture_or_above = { this = culture:donan }
+		}
+   }
+   add_innovation = innovation_donan_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_sederi_warfare } OR = {
+			this = culture:sederi
+			any_parent_culture_or_above = { this = culture:sederi }
+		}
+   }
+   add_innovation = innovation_sederi_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_usakani_warfare } OR = {
+			this = culture:usakani
+			any_parent_culture_or_above = { this = culture:usakani }
+			this = culture:lomchy
+			any_parent_culture_or_above = { this = culture:lomchy }
+		}
+   }
+   add_innovation = innovation_usakani_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_adena_warfare } OR = {
+			this = culture:adena
+			any_parent_culture_or_above = { this = culture:adena }
+		}
+   }
+   add_innovation = innovation_adena_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_drel_warfare } OR = {
+			this = culture:drel
+			any_parent_culture_or_above = { this = culture:drel }
+		}
+   }
+   add_innovation = innovation_drel_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_pel_warfare } OR = {
+			this = culture:pel
+			any_parent_culture_or_above = { this = culture:pel }
+		}
+   }
+   add_innovation = innovation_pel_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_chaialla_warfare } OR = {
+			this = culture:chaialla
+			any_parent_culture_or_above = { this = culture:chaialla }
+		}
+   }
+   add_innovation = innovation_chaialla_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_mag_warfare } OR = {
+			this = culture:mag
+			any_parent_culture_or_above = { this = culture:mag }
+		}
+   }
+   add_innovation = innovation_mag_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_logath_warfare } OR = {
+			this = culture:logath
+			any_parent_culture_or_above = { this = culture:logath }
+		}
+   }
+   add_innovation = innovation_logath_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_vulmaw_warfare } OR = {
+			this = culture:vulmaw
+			any_parent_culture_or_above = { this = culture:vulmaw }
+		}
+   }
+   add_innovation = innovation_vulmaw_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_bellakari_warfare } has_cultural_pillar = heritage_bellakari
+   }
+   add_innovation = innovation_bellakari_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_dune_sea_warfare } has_cultural_pillar = heritage_middle_apysaic
+   }
+   add_innovation = innovation_dune_sea_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_qarsa_warfare } OR = {
+			this = culture:qarsag
+			any_parent_culture_or_above = { this = culture:qarsag }
+		}
+   }
+   add_innovation = innovation_qarsa_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_daen_warfare } OR = {
+			has_cultural_pillar = heritage_daen_coentis
+			# this = culture:nurnoth
+			# any_parent_culture_or_above = { this = culture:nurnoth }
+		}
+   }
+   add_innovation = innovation_daen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_hobbit_warfare } has_cultural_pillar = heritage_periannath
+   }
+   add_innovation = innovation_hobbit_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_advanced_hobbit_warfare } NOT = { # Will unlock via decision, this is here to hide it from the UI till it's taken
+			has_innovation =  innovation_hobbit_warfare
+		} has_cultural_pillar = heritage_periannath
+   }
+   add_innovation = innovation_advanced_hobbit_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_eotheod_warfare } has_cultural_pillar = heritage_eotheod
+   }
+   add_innovation = innovation_eotheod_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_mardrukan_warfare } OR = {
+			this = culture:mardrukan
+			any_parent_culture_or_above = { this = culture:mardrukan }
+		}
+   }
+   add_innovation = innovation_mardrukan_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_breemen_warfare } OR = {
+			this = culture:breemen
+			any_parent_culture_or_above = { this = culture:breemen }
+		}
+   }
+   add_innovation = innovation_breemen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_dalemen_warfare } OR = {
+			this = culture:dalemen
+			any_parent_culture_or_above = { this = culture:dalemen }
+		}
+   }
+   add_innovation = innovation_dalemen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_dorwinionrim_warfare } OR = {
+			this = culture:dorwinionrim
+			any_parent_culture_or_above = { this = culture:dorwinionrim }
+		}
+   }
+   add_innovation = innovation_dorwinionrim_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_slavers_nurn } OR = {
+			this = culture:nurniag
+			any_parent_culture_or_above = { this = culture:nurniag }
+		}
+   }
+   add_innovation = innovation_slavers_nurn
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_mumakani_warfare } has_cultural_pillar = heritage_mumakani
+   }
+   add_innovation = innovation_mumakani_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_geshani_warfare } has_cultural_pillar = heritage_geshan
+   }
+   add_innovation = innovation_geshani_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_hathorim_warfare } has_cultural_pillar = heritage_hathorim
+   }
+   add_innovation = innovation_hathorim_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_koronandi_warfare } OR = {
+			this = culture:koronandi
+			this = { any_parent_culture_or_above = { this = culture:koronandi } }
+		}
+   }
+   add_innovation = innovation_koronandi_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_shayn_warfare } has_cultural_pillar = heritage_shayn
+		NOT = { this = culture:lynerian }
+   }
+   add_innovation = innovation_shayn_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_ambason_warfare } OR = {
+			this = culture:ambason
+			any_parent_culture_or_above = { this = culture:ambason }
+		}
+   }
+   add_innovation = innovation_ambason_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_numenorean_warriors } this = culture:numenorean
+   }
+   add_innovation = innovation_numenorean_warriors
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_dunedain_warriors } OR = { 
+			this = culture:new_dunedain
+			this = culture:dunedain
+		}
+   }
+   add_innovation = innovation_dunedain_warriors
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_arnorian_soldiers } NOT = { # If you already have one of these MAA innovations, you can't unlock another!
+			OR = {
+				has_innovation =  innovation_dunedain_ranger_warfare
+				has_innovation =  innovation_gondorian_soldiers
+			}
+		}
+		##Quonton
+		NOT = { this = culture:new_dunedain } has_cultural_pillar = heritage_dunedain
+		OR = {
+			this = culture:arnorian
+			this = { any_parent_culture_or_above = { this = culture:arnorian } }
+		}
+		##Quonton
+		NOT = { this = culture:new_dunedain }
+   }
+   add_innovation = innovation_arnorian_soldiers
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_gondorian_soldiers } NOR = { # If you already have one of these MAA innovations, you can't unlock another!
+			has_innovation =  innovation_dunedain_ranger_warfare
+			has_innovation =  innovation_arnorian_soldiers
+			this = culture:new_dunedain
+		} has_cultural_pillar = heritage_dunedain
+		OR = {
+			this = culture:gondorian
+			this = { any_parent_culture_or_above = { this = culture:gondorian } }
+			this = culture:belfalathrim
+			this = { any_parent_culture_or_above = { this = culture:belfalathrim } }
+		}
+		##Quonton
+		NOT = { this = culture:new_dunedain }
+   }
+   add_innovation = innovation_gondorian_soldiers
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_caledhrim_soldiers } this = culture:caledhrim
+   }
+   add_innovation = innovation_caledhrim_soldiers
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_umbaredain_warfare } this = culture:umbaredain
+   }
+   add_innovation = innovation_umbaredain_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_dunedain_ranger_warfare } OR = {
+			this = culture:dunedain_ranger
+			this = culture:uialedain
+		}
+   }
+   add_innovation = innovation_dunedain_ranger_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_talon_knights } this = culture:belfalathrim #Unlocked by decision
+		custom_description = {
+			text = "innovation_unlocked_by_decision_trigger"
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_dol_amroth_swan_guard 
+			}
+		}
+   }
+   add_innovation = innovation_talon_knights
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_nimrodel_rangers } this = culture:belfalathrim #Unlocked by decision
+		custom_description = {
+			text = "innovation_unlocked_by_decision_trigger"
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_dol_amroth_swan_guard 
+			}
+		}
+   }
+   add_innovation = innovation_nimrodel_rangers
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_harondorim_warfare } OR = {
+			this = culture:harondorim
+			any_parent_culture_or_above = { this = culture:harondorim }
+		}
+   }
+   add_innovation = innovation_harondorim_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_orc_pits } OR = {
+			is_orc_culture = yes
+
+			is_undead_culture = yes
+			this = culture:mordorrim
+		}
+		NOT = { this = culture:isengard_urukhai }
+	
+ NOT = { this = culture:valar_fallen }
+   }
+   add_innovation = innovation_orc_pits
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_goblin_warfare } has_cultural_pillar = heritage_goblin
+		NOR = {
+			this = culture:echomaker_goblin	#They get their own innovation
+			any_parent_culture_or_above = { this = culture:echomaker_goblin }
+		}
+   }
+   add_innovation = innovation_goblin_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_goblin_warg_riders } is_orc_culture = yes any_culture_county = { title_province = { geographical_region = middleearth_mountains_misty_high_pass } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = middleearth_mountains_misty_high_pass } }
+    any_culture_county = { count >= scope:bel125_region_min_8 title_province = { geographical_region = middleearth_mountains_misty_high_pass } }
+   }
+   }
+   add_innovation = innovation_goblin_warg_riders
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_raiders_of_the_north } is_orc_culture = yes any_culture_county = { title_province = { geographical_region = special_region_innovation_raiders_of_the_north } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = special_region_innovation_raiders_of_the_north } }
+    any_culture_county = { count >= scope:bel125_region_min_9 title_province = { geographical_region = special_region_innovation_raiders_of_the_north } }
+   }
+   }
+   add_innovation = innovation_raiders_of_the_north
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_draconic_warriors } is_orc_culture = yes any_culture_county = { title_province = { geographical_region = middleearth_mountains_iron_greymountains } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = middleearth_mountains_iron_greymountains } }
+    any_culture_county = { count >= scope:bel125_region_min_10 title_province = { geographical_region = middleearth_mountains_iron_greymountains } }
+   }
+   }
+   add_innovation = innovation_draconic_warriors
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_shadow_arts } is_orc_culture = yes any_culture_county = { title_province = { geographical_region = special_region_innovation_deep_tactics } }
+   OR = {
+    any_culture_county = { percent >= 0.4 title_province = { geographical_region = special_region_innovation_deep_tactics } }
+    any_culture_county = { count >= scope:bel125_region_min_11 title_province = { geographical_region = special_region_innovation_deep_tactics } }
+   }
+   }
+   add_innovation = innovation_shadow_arts
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_volcanic_metallurgy } always = no
+   }
+   add_innovation = innovation_volcanic_metallurgy
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_yellow_mountain_warfare } OR = {
+			this = culture:echomaker_goblin
+			any_parent_culture_or_above = { this = culture:echomaker_goblin }
+		}
+   }
+   add_innovation = innovation_yellow_mountain_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_haradrim_tradition } OR = { # Haruwe or Haruze-descendant
+			has_cultural_pillar = heritage_northern_apysaic
+			this = culture:jelut
+			any_parent_culture_or_above = { this = culture:jelut }
+		}
+   }
+   add_innovation = innovation_haradrim_tradition
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_tedjin_warfare } has_cultural_pillar = heritage_tedjin
+   }
+   add_innovation = innovation_tedjin_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_rayan_warfare } OR = {
+			has_cultural_pillar = heritage_southern_apysaic
+			this = culture:kindilar
+		}
+   }
+   add_innovation = innovation_rayan_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_tulwangi_warfare } OR = {
+			#has_cultural_pillar = heritage_thani_native
+			has_cultural_pillar = heritage_tulwangi
+		}
+   }
+   add_innovation = innovation_tulwangi_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_northern_adunai_warfare } OR = {
+			has_cultural_pillar = heritage_northern_adunaic
+			this = culture:umbarean
+		}
+   }
+   add_innovation = innovation_northern_adunai_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_southern_adunai_warfare } has_cultural_pillar = heritage_southern_adunaic
+   }
+   add_innovation = innovation_southern_adunai_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_eastern_adunai_warfare } has_cultural_pillar = heritage_eastern_adunaic
+   }
+   add_innovation = innovation_eastern_adunai_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_druedain_warfare } has_cultural_pillar = heritage_druedain
+		NOR = {
+			this = culture:chaialla
+			this = culture:beffraen
+		}
+   }
+   add_innovation = innovation_druedain_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_honin_warfare } this = culture:honnin
+   }
+   add_innovation = innovation_honin_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_beffraen_warfare } this = culture:beffraen
+   }
+   add_innovation = innovation_beffraen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_valemen_warfare } OR = {
+			this = culture:valemen
+			any_parent_culture_or_above = { this = culture:valemen }
+		}
+   }
+   add_innovation = innovation_valemen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_woodmen_warfare } OR = {
+			this = culture:woodmen
+			any_parent_culture_or_above = { this = culture:woodmen }
+		}
+   }
+   add_innovation = innovation_woodmen_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_warriors_rhun } OR = {
+			has_cultural_pillar = heritage_igath
+			AND = {
+				has_cultural_pillar = heritage_ioriag
+				NOT = {
+					OR = { # Variag or Variag-descendant
+						this = culture:variag
+						any_parent_culture_or_above = { this = culture:variag }
+					}
+				}
+			}
+			
+		}
+   }
+   add_innovation = innovation_warriors_rhun
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_harshandatt_warfare } has_cultural_pillar = heritage_harshandatt
+   }
+   add_innovation = innovation_harshandatt_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_bulgan_warfare } this = culture:bulgan
+   }
+   add_innovation = innovation_bulgan_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_sirayni_warfare } OR = {
+			AND = {
+				has_cultural_pillar = heritage_new_sirayni
+				NOT = {
+					this = culture:bulgan	
+				}
+			}
+			has_cultural_pillar = heritage_old_sirayni
+		}
+   }
+   add_innovation = innovation_sirayni_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_anarikean_warfare } has_cultural_pillar = heritage_south_khailuza
+		OR = {
+			this = culture:bulchyadean
+			this = { any_parent_culture_or_above = { this = culture:bulchyadean } }
+		}
+   }
+   add_innovation = innovation_anarikean_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_khyan_warfare } has_cultural_pillar = heritage_south_khailuza
+   }
+   add_innovation = innovation_khyan_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_lynerian_warfare } OR = {
+			this = culture:lynerian
+			this = { any_parent_culture_or_above = { this = culture:lynerian } }
+		}
+   }
+   add_innovation = innovation_lynerian_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_longbeard_warfare } OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_longbeard
+		}
+   }
+   add_innovation = innovation_longbeard_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_firebeard_warfare } OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_firebeard
+		}
+   }
+   add_innovation = innovation_firebeard_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_broadbeam_warfare } OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_broadbeam
+		}
+   }
+   add_innovation = innovation_broadbeam_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_ironfist_warfare } OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_ironfist
+		}
+   }
+   add_innovation = innovation_ironfist_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_stiffbeard_warfare } OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_stiffbeard
+		}
+   }
+   add_innovation = innovation_stiffbeard_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_blacklock_warfare } OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_blacklock
+		}
+   }
+   add_innovation = innovation_blacklock_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_stonefoot_warfare } OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_stonefoot
+		}
+   }
+   add_innovation = innovation_stonefoot_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_calaquendi_warfare } OR = {
+			has_cultural_pillar = heritage_calaquendi
+			this = culture:maiar
+			this = culture:valar
+		}
+   }
+   add_innovation = innovation_calaquendi_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_lomiquendi_warfare } OR = {
+			has_cultural_pillar = heritage_lomiquendi
+			this = culture:minyar
+		}
+   }
+   add_innovation = innovation_lomiquendi_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_avarin_warfare } has_cultural_pillar = heritage_moriquendi
+   }
+   add_innovation = innovation_avarin_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_noldor_warfare } this = culture:noldor
+   }
+   add_innovation = innovation_noldor_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_sindar_warfare } this = culture:sindar
+   }
+   add_innovation = innovation_sindar_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_falathrim_warfare } this = culture:falathrim
+   }
+   add_innovation = innovation_falathrim_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_marchwardens_warfare } OR = {
+			this = culture:falathrim
+			this = culture:sindar
+		}
+   }
+   add_innovation = innovation_marchwardens_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_laiquendi_warfare } this = culture:laiquendi
+   }
+   add_innovation = innovation_laiquendi_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_sirrandrai_warfare } this = culture:sirrandrai #Unlocked by event.
+		custom_description = {
+			text = "innovation_unlocked_by_decision_trigger"
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_reclaim_sirgala #lotr
+			}
+		}
+   }
+   add_innovation = innovation_sirrandrai_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_galadhrim_warfare } this = culture:galadhrim
+   }
+   add_innovation = innovation_galadhrim_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_lasgalendrim_warfare } this = culture:lasgalendrim
+   }
+   add_innovation = innovation_lasgalendrim_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_cuind_warfare } this = culture:cuind
+   }
+   add_innovation = innovation_cuind_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_kinnlai_warfare } this = culture:kinnlai
+   }
+   add_innovation = innovation_kinnlai_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_spirits_pact } this = culture:penni
+   }
+   add_innovation = innovation_spirits_pact
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_vanyar_warfare } this = culture:vanyar
+   }
+   add_innovation = innovation_vanyar_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_teleri_warfare } this = culture:teleri
+   }
+   add_innovation = innovation_teleri_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_armored_lasgalendrim_warfare } OR = {
+			this = culture:lasgalendrim
+			this = culture:galadhrim 
+		} #Unlocked by decision
+		custom_description = {
+			text = "innovation_unlocked_by_decision_trigger"
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_armored_greenwood_warfare 
+			}
+		}
+   }
+   add_innovation = innovation_armored_lasgalendrim_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_mordorrim_warfare } OR = {
+		    this = culture:mordorrim
+			is_undead_culture = yes
+		}
+   }
+   add_innovation = innovation_mordorrim_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_nurnoth_warfare } OR = {
+			this = culture:nurnoth
+			any_parent_culture_or_above = { this = culture:nurnoth }
+		}
+   }
+   add_innovation = innovation_nurnoth_warfare
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_champa_rice } OR = {
+			# silk_road_innovation_trigger = { INNOVATION = champa_rice } #LOTR
+			# culture:cham ?= this # LOTR
+			has_cultural_pillar = heritage_shayn #LOTR
+		}
+   }
+   add_innovation = innovation_champa_rice
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_sericulture } #silk_road_innovation_trigger = { INNOVATION = sericulture } #LotR
+		has_tgp_dlc_trigger = yes
+		OR = { #LOTR
+			has_cultural_pillar = heritage_dunedain # Imported by Romendacil II
+			has_cultural_pillar = heritage_womaw # Native
+		} custom_tooltip = {
+			text = silk_road_sericulture_trigger_tt
+			OR = {
+				# has_cultural_pillar = heritage_chinese # LOTR
+				# has_cultural_pillar = heritage_byzantine
+				has_cultural_pillar = heritage_dunedain # Imported by Romendacil II
+				has_cultural_pillar = heritage_womaw # Native
+			}
+		}
+   }
+   add_innovation = innovation_sericulture
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_dragon_kiln } # silk_road_innovation_trigger = { INNOVATION = dragon_kiln } # LOTR
+		has_cultural_pillar = heritage_womaw
+   }
+   add_innovation = innovation_dragon_kiln
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_cupellation } # silk_road_innovation_trigger = { INNOVATION = cupellation } # LOTR
+		is_dwarf_culture = yes #LOTR
+   }
+   add_innovation = innovation_cupellation
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_lacquered_armor } # silk_road_innovation_trigger = { INNOVATION = lacquered_armor }
+		has_cultural_pillar = heritage_south_khailuza #LOTR
+   }
+   add_innovation = innovation_lacquered_armor
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_coking } # silk_road_innovation_trigger = { INNOVATION = coking }
+		has_cultural_pillar = heritage_womaw #LOTR
+   }
+   add_innovation = innovation_coking
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_pharmacopoeia } # silk_road_innovation_trigger = { INNOVATION = pharmacopoeia }
+		has_cultural_parameter = heritage_group_numenorean # LOTR
+   }
+   add_innovation = innovation_pharmacopoeia
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_tiefutu } always = no
+   }
+   add_innovation = innovation_tiefutu
+  }
+}
+
+bel125_116_first_age_innovations = {
+  if = {
+   limit = { NOT = { has_innovation = innovation_battlements }
+   }
+   add_innovation = innovation_battlements
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_burhs }
+   }
+   add_innovation = innovation_burhs
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_hereditary_rule }
+   }
+   add_innovation = innovation_hereditary_rule
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_currency_02 }
+   }
+   add_innovation = innovation_currency_02
+  }
+  if = {
+   limit = { NOT = { has_innovation = innovation_baliffs }
+   }
+   add_innovation = innovation_baliffs
+  }
+}

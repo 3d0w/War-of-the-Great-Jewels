@@ -1,0 +1,33 @@
+﻿namespace = belalpha36
+belalpha36.90 = { type = character_event hidden = yes immediate = {
+ if = { limit = { bel1497_early_start_trigger = yes NOT = { has_global_variable = bel_first_sunrise_year } }
+  bel137_resolve_dawn = yes
+  if = { limit = { NOT = { has_global_variable = bel_first_sunrise_year } }
+   trigger_event = { id = belalpha36.90 days = 3 }
+  }
+ }
+} }
+belalpha36.91 = { type = character_event window = fullscreen_event theme = court title = bel163.sun.t
+ desc = {
+  desc = bel163.sun
+  triggered_desc = { trigger = { has_global_variable = bel166_finished } desc = bel166.sun }
+  triggered_desc = { trigger = { character:lineofingwe2 ?= { bel163_returned = yes } } desc = bel163.sun.lineofingwe2 }
+  triggered_desc = { trigger = { character:lineofolwe1 ?= { bel163_returned = yes } } desc = bel163.sun.lineofolwe1 }
+  triggered_desc = { trigger = { character:lineoffinwe3 ?= { bel163_returned = yes } } desc = bel163.sun.lineoffinwe3 }
+  triggered_desc = { trigger = { character:lineoffinwe5 ?= { bel163_returned = yes } } desc = bel163.sun.lineoffinwe5 }
+  triggered_desc = { trigger = { character:lineoffinwe8 ?= { bel163_returned = yes } } desc = bel163.sun.lineoffinwe8 }
+  triggered_desc = { trigger = { character:lineoffeanor1 ?= { bel163_returned = yes } NOT = { character:lineoffinwe3 ?= { is_alive = yes } } } desc = bel163.sun.lineoffeanor1 }
+ }
+ option = { name = { trigger = { faith_is_evil = yes } text = belalpha38.return.evil }  name = belalpha36.91.a  show_as_tooltip = { custom_tooltip = belalpha39_return_hope_effect } }
+
+ after = {
+  if = { limit = { has_character_flag = bel163_last_audience }
+   remove_character_flag = bel163_last_audience
+   remove_character_flag = bel_harvest_playable
+   set_global_variable = bel_aman_arc_ended
+   add_character_flag = bel23_stays_in_aman
+  }
+ }
+ override_background = { reference = wood_elves }
+ trigger = { is_ai = no }
+}

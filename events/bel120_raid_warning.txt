@@ -1,0 +1,22 @@
+﻿namespace = bel120_raid_warning
+bel120_raid_warning.1 = {
+ type = character_event theme = war title = bel120_raid_falas_t desc = bel120_raid_falas_d
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:bel26_melkor animation = personality_bold }
+ trigger = { is_alive = yes is_ai = no any_character_war = { using_cb = bel117_raid_falas } }
+ option = { name = bel120_raid_warning_a }
+}
+bel120_raid_warning.2 = {
+ type = character_event theme = war title = bel120_raid_doriath_t desc = bel120_raid_doriath_d
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:bel26_melkor animation = personality_bold }
+ trigger = { is_alive = yes is_ai = no any_character_war = { using_cb = bel117_raid_doriath } }
+ option = { name = bel120_raid_warning_a }
+}
+bel120_raid_warning.3 = {
+ type = character_event theme = war title = bel120_raid_ossiriand_t desc = bel120_raid_ossiriand_d
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:bel26_melkor animation = personality_bold }
+ trigger = { is_alive = yes is_ai = no any_character_war = { using_cb = bel117_raid_ossiriand } }
+ option = { name = bel120_raid_warning_a }
+}

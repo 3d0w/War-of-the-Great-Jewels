@@ -1,0 +1,3 @@
+bel117_clear_hunter_regiments = {
+ every_maa_regiment = { limit = { is_maa_type = bel116_dragon_hunters } destroy_maa_regiment = yes }
+}

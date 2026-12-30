@@ -1,0 +1,93 @@
+belalpha38_register_regiment = {
+ if = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry is_maa_type = bel1111_helcaraxe_guard } }
+  save_scope_as = belalpha38_regiment
+  scope:belalpha38_host_owner = {
+   if = { limit = { NOT = { is_target_in_variable_list = { name = belalpha38_host_regiments target = scope:belalpha38_regiment } } }
+    add_to_variable_list = { name = belalpha38_host_regiments target = scope:belalpha38_regiment }
+   }
+  }
+ }
+}
+belalpha38_register_host = {
+ save_scope_as = belalpha38_host_owner
+ every_maa_regiment = { belalpha38_register_regiment = yes }
+ every_army = { limit = { army_owner = scope:belalpha38_host_owner } every_army_maa_regiment = { belalpha38_register_regiment = yes } }
+}
+belalpha38_read_host = {
+ belalpha38_register_host = yes
+ set_variable = { name = belalpha38_seen_regiments value = 0 }
+ set_variable = { name = belalpha38_live_swords value = 0 }
+ set_variable = { name = belalpha38_live_cavalry value = 0 }
+ if = { limit = { has_variable_list = belalpha38_host_regiments }
+  every_in_list = { variable = belalpha38_host_regiments
+   limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry is_maa_type = bel1111_helcaraxe_guard } regiment_owner = scope:belalpha38_host_owner }
+   save_scope_value_as = { name = belalpha38_regiment_men value = maa_current_troops_count }
+   scope:belalpha38_host_owner = { change_variable = { name = belalpha38_seen_regiments add = 1 } }
+   if = { limit = { NOT = { is_maa_type = noldor_cavalry } } scope:belalpha38_host_owner = { change_variable = { name = belalpha38_live_swords add = scope:belalpha38_regiment_men } } }
+   else = { scope:belalpha38_host_owner = { change_variable = { name = belalpha38_live_cavalry add = scope:belalpha38_regiment_men } } }
+  }
+ }
+ if = { limit = { var:belalpha38_seen_regiments > 0 }
+  set_variable = { name = belalpha38_host_swords value = var:belalpha38_live_swords }
+  set_variable = { name = belalpha38_host_cavalry value = var:belalpha38_live_cavalry }
+  add_character_flag = belalpha38_host_tracked
+ }
+ # Backward-compatible seed only when no regiment has ever been readable.
+ # Never interpret military strength or champions as an army troop count.
+ else_if = { limit = { NOT = { has_character_flag = belalpha38_host_tracked } has_character_flag = bel1497_starting_host }
+  if = { limit = { this = character:lineoffinwe5 }
+   set_variable = { name = belalpha38_host_swords value = 19800 } set_variable = { name = belalpha38_host_cavalry value = 4200 }
+  }
+  else = { set_variable = { name = belalpha38_host_swords value = 13600 } set_variable = { name = belalpha38_host_cavalry value = 2400 } }
+  add_character_flag = belalpha38_host_tracked
+ }
+}
+belalpha38_begin_merge = {
+ if = { limit = { NOT = { has_global_variable = belalpha33_camps_merged } NOT = { has_global_variable = belalpha38_merge_started } }
+  set_global_variable = { name = belalpha38_merge_started value = yes }
+  $RECIPIENT$ = {
+   set_variable = { name = belalpha38_donor value = $DONOR$ }
+   trigger_event = belalpha38.80
+  }
+ }
+}
+belalpha38_finish_merge = {
+ save_scope_as = belalpha38_merge_lord
+ var:belalpha38_donor = {
+  save_scope_as = belalpha38_old_lord
+  every_courtier_or_guest = { add_to_list = belalpha38_merge_followers }
+  # The saved references also reach unraised special regiments.
+  if = { limit = { has_variable_list = belalpha38_host_regiments }
+   every_in_list = { variable = belalpha38_host_regiments limit = { regiment_owner = scope:belalpha38_old_lord } destroy_maa_regiment = yes }
+  }
+  every_maa_regiment = { destroy_maa_regiment = yes }
+  every_army = { every_army_maa_regiment = { destroy_maa_regiment = yes } }
+  if = { limit = { is_ai = no } switch_player_character = scope:belalpha38_merge_lord }
+  if = { limit = { has_title = title:k_belalpha33_fingolfin } destroy_title = title:k_belalpha33_fingolfin }
+  create_title_and_vassal_change = { type = granted save_scope_as = belalpha38_merge_titles add_claim_on_loss = no }
+  every_held_title = {
+   limit = { NOR = { this = title:d_laamp_bel1497_feanor this = title:d_laamp_bel1497_fingolfin } }
+   change_title_holder_include_vassals = { holder = scope:belalpha38_merge_lord change = scope:belalpha38_merge_titles }
+  }
+  resolve_title_and_vassal_change = scope:belalpha38_merge_titles
+  destroy_laamp_effect = { ADVENTURER = scope:belalpha38_old_lord }
+  if = { limit = { has_title = title:d_laamp_bel1497_fingolfin } destroy_title = title:d_laamp_bel1497_fingolfin }
+  if = { limit = { has_title = title:d_laamp_bel1497_feanor } destroy_title = title:d_laamp_bel1497_feanor }
+  clear_variable_list = belalpha38_host_regiments
+  set_variable = { name = belalpha38_host_swords value = 0 } set_variable = { name = belalpha38_host_cavalry value = 0 }
+  set_variable = { name = belalpha18_exile_host value = scope:belalpha38_merge_lord }
+ }
+ every_in_list = { list = belalpha38_merge_followers limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+  set_variable = { name = belalpha18_exile_host value = scope:belalpha38_merge_lord }
+  scope:belalpha38_merge_lord = { add_courtier = prev }
+ }
+ add_courtier = scope:belalpha38_old_lord
+ # Retain the actual camp as travel reference after secondary crown transfers.
+ if = { limit = { this = character:lineoffinwe5 } belalpha33_fingolfin_crown = yes }
+ else = { belalpha32_roaming_crown = yes }
+ set_global_variable = { name = belalpha33_camps_merged value = yes }
+ set_global_variable = { name = belalpha34_meeting_resolved value = yes }
+ remove_global_variable = belalpha36_merge_pending
+ if = { limit = { this = character:lineoffinwe5 } trigger_event = belalpha38.84 }
+ else = { trigger_event = belalpha36.84 }
+}

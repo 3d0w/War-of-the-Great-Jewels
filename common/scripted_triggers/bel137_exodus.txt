@@ -1,0 +1,114 @@
+﻿# Character scope. Includes the replacement title used for the ice route.
+bel137_fingolfin_company = {
+ this = character:lineoffinwe5
+ is_alive = yes
+ is_ruler = yes
+ OR = {
+  has_title = title:d_laamp_bel_exile21_fingolfin
+  has_title = title:d_laamp_bel1497_fingolfin
+  AND = { has_variable = bel40_native_camp has_title = var:bel40_native_camp domicile ?= { is_domicile_type = camp } }
+ }
+ NOR = { has_global_variable = belalpha33_camps_merged has_global_variable = belalpha33_noldor_settlement }
+}
+
+# In character scope. A child born at Tirion after the separation has no
+# departure marker. Never recall a former exile who later sailed West.
+bel138_parting_member = {
+ is_alive = yes is_ruler = no is_imprisoned = no
+ NOR = { has_trait = sailed_west has_trait = doom_sundered }
+ OR = {
+  has_character_flag = bel137_left_with_fingolfin
+  this = character:lineoffinarfin1
+  this = character:lineoffinarfin2
+  this = character:lineoffinarfin3
+  this = character:lineoffinarfin4
+  this = character:lineoffinarfin5
+  this = character:lineoforodreth1
+ }
+}
+
+# No general ban on changing courts. Cover the exile, including the first
+# two years after a change of government at Tirion.
+bel138_tirion_transition = {
+ bel1497_early_start_trigger = yes
+ OR = { has_global_variable = bel137_house_divided has_global_variable = bel38_finarfin_returned game_start_date = 4972.1.1 }
+ OR = {
+  NOT = { has_global_variable = bel_first_sunrise_year }
+  AND = { has_global_variable = bel_first_sunrise_year current_year = global_var:bel_first_sunrise_year }
+  character:lineoffinwe8 ?= { has_character_flag = bel138_tirion_watch }
+ }
+}
+
+bel138_at_old_court = {
+ OR = {
+  employer ?= character:lineoffinwe8
+  employer ?= character:lineoffinwe4
+  is_courtier_of = character:lineoffinwe8
+  is_courtier_of = character:lineoffinwe4
+ }
+}
+
+# The host can have exchanged his adventure title, settled in Beleriand or
+# taken command of a merged company. Never send anyone back to Aman.
+bel138_exile_destination = {
+ is_alive = yes is_ruler = yes
+ NOR = { this = character:lineoffinwe8 this = character:lineoffinwe4 }
+ OR = {
+  bel137_fingolfin_company = yes
+  AND = { is_landed = yes capital_province ?= { geographical_region = bel_first_age_beleriand } }
+  domicile.domicile_location ?= { geographical_region = bel_first_age_beleriand }
+ }
+}
+
+# Global. Wait until the expedition actually reaches Middle-earth.
+bel137_expeditions_ready = {
+ OR = { NOT = { has_global_variable = bel166_manwe_path } has_global_variable = bel166_finished }
+ OR = { NOT = { has_global_variable = bel163_march } has_global_variable = bel163_arrived }
+}
+
+# Original completion tests shared by the short watcher and the fallback.
+bel137_return_ready = {
+ OR = {
+   has_global_variable = belalpha34_meeting_resolved
+   has_global_variable = belalpha33_noldor_settlement
+   has_global_variable = belalpha33_camps_merged
+   AND = { character:lineoffinwe5 = { is_alive = no } OR = {
+    character:lineoffinwe3 = { is_alive = yes belalpha34_feanor_done = yes }
+    AND = { character:lineoffinwe3 = { is_alive = no } character:lineoffeanor1 = { OR = { is_alive = no belalpha34_maedhros_done = yes } } }
+   } }
+  }
+}
+
+bel137_no_noldor_survivors = {
+ OR = {
+  has_global_variable = bel117_lammoth_massacred
+  AND = {
+   character:lineoffinwe5 ?= { has_character_flag = belalpha36_lammoth_failed is_alive = no }
+   character:lineoffinwe3 ?= { is_alive = no }
+   character:lineoffeanor1 ?= { is_alive = no }
+  }
+ }
+}
+
+# Do not consume a decision while a messenger is unavailable or the new camp
+# has no province yet. The same conditions protect both stages of the levy.
+bel137_envoy_free = {
+ is_ruler = no bel133_available_at_camp = yes
+}
+bel137_fankil_ready = {
+ this = character:bel26_melkor is_alive = yes is_landed = yes
+ bel_palisor_battle_enabled = yes has_global_variable = bel_awake_fired
+ NOR = { has_global_variable = bel117_fankil_dispatched has_global_variable = bel117_elmir_audience has_global_variable = bel_palisor_battle_started }
+ character:bel_awake_fankil ?= { bel137_envoy_free = yes }
+ global_var:bel_awake_elmir ?= {
+  is_alive = yes is_ruler = yes exists = domicile.domicile_location
+  exists = global_var:bel_awake_elmir_camp has_title = global_var:bel_awake_elmir_camp
+ }
+}
+bel137_nuin_ready = {
+ this = character:lineofnurwe2 is_alive = yes is_landed = yes
+ bel_palisor_battle_enabled = yes has_global_variable = bel_awake_fired
+ has_global_variable = bel137_nuin_offer_pending
+ character:bel_palisor_nuin ?= { bel137_envoy_free = yes }
+ global_var:bel_awake_ermon ?= { is_alive = yes is_ruler = yes exists = domicile.domicile_location }
+}

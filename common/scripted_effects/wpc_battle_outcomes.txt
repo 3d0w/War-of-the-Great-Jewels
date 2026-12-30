@@ -1,0 +1,434 @@
+﻿# The current office holders determine the terms of peace. Keep the four
+# references stable through conquest, ordinary succession and camp transfers.
+wpc_battle_leaders = {
+ scope:attacker = { save_scope_as = wpc_victor_tuvo }
+ scope:defender = { save_scope_as = wpc_victor_elmir }
+ if = {
+  limit = {
+   character:bel_awake_fankil ?= {
+    is_alive = yes is_landed = yes
+    OR = {
+     has_character_flag = wpc_dark_member
+     has_title = title:c_bel166_echo_01
+     global_var:wpc_war ?= { is_defender = character:bel_awake_fankil }
+    }
+   }
+  }
+  character:bel_awake_fankil = { save_scope_as = wpc_victor_fankil }
+ }
+ else_if = {
+  limit = {
+   title:c_bel166_echo_01.holder ?= {
+    is_alive = yes is_landed = yes is_wastelands = no
+    OR = {
+     has_character_flag = wpc_dark_member
+     global_var:wpc_war ?= { is_defender = title:c_bel166_echo_01.holder }
+    }
+   }
+  }
+  title:c_bel166_echo_01.holder = { save_scope_as = wpc_victor_fankil }
+ }
+ if = {
+  limit = {
+   global_var:wpc_ermon_seat.holder ?= {
+    is_alive = yes is_landed = yes is_wastelands = no
+    NOT = { this = scope:defender }
+    OR = {
+     this = global_var:wotgj_pa_father_ermon
+     has_character_flag = wpc_light_member
+     global_var:wpc_war ?= { is_attacker = global_var:wpc_ermon_seat.holder }
+    }
+   }
+  }
+  global_var:wpc_ermon_seat.holder = { save_scope_as = wpc_victor_ermon }
+ }
+ else_if = {
+  limit = {
+   global_var:wotgj_pa_father_ermon ?= {
+    is_alive = yes is_landed = yes has_character_flag = wpc_light_member
+    NOT = { this = scope:defender }
+   }
+  }
+  global_var:wotgj_pa_father_ermon = { save_scope_as = wpc_victor_ermon }
+ }
+}
+
+# Dissolve only the defeated oath. Do not break unrelated alliances or
+# confederations. The crowns retain their history for the claimants.
+wpc_disband_losers = {
+ every_confederation = {
+  limit = { has_variable = wpc_confederation_$SIDE$ }
+  every_confederation_member = {
+   limit = { has_character_flag = wpc_$SIDE$_member }
+   remove_character_flag = wpc_$SIDE$_member
+  }
+  disband_confederation = yes
+ }
+ if = {
+  limit = { has_global_variable_list = wpc_$SIDE$ }
+  every_in_global_list = {
+   variable = wpc_$SIDE$
+   limit = { has_character_flag = wpc_$SIDE$_member }
+   remove_character_flag = wpc_$SIDE$_member
+  }
+  clear_global_variable_list = wpc_$SIDE$
+ }
+}
+
+# Transfer the losing human seat before resolving either death. This also
+# works for the brothers' successors and deliberately spares their lives.
+# Only Elmir's lands in Hildorien are forfeit on the Avari offensive.
+# On a defensive victory Elmir also takes Ermon's own frontier settlements.
+wpc_settle_human_lands = {
+ if = {
+  limit = {
+   scope:$LOSER$ ?= { is_alive = yes is_landed = yes is_wastelands = no }
+   scope:$WINNER$ ?= { is_alive = yes is_landed = yes is_wastelands = no NOT = { this = scope:$LOSER$ } }
+  }
+  scope:$LOSER$ = {
+   every_held_title = {
+    limit = {
+     tier >= tier_county
+     is_landless_type_title = no
+     OR = {
+      this = title:k_bel_hildorien
+      this = title:d_bel_hildorien
+      this = global_var:wpc_war_target
+      this = global_var:wpc_ermon_seat
+      de_jure_liege ?= title:k_bel_hildorien
+      de_jure_liege.de_jure_liege ?= title:k_bel_hildorien
+      AND = {
+       has_global_variable = wpc_defender_won
+       scope:$LOSER$ = global_var:wotgj_pa_father_ermon
+       tier <= tier_duchy
+      }
+     }
+    }
+    add_to_list = wpc_human_titles
+   }
+   every_vassal = {
+    limit = {
+     is_alive = yes is_landed = yes
+     highest_held_title_tier >= tier_county
+     NOT = { this = scope:$WINNER$ }
+     OR = {
+      capital_county.de_jure_liege.de_jure_liege ?= title:k_bel_hildorien
+      AND = {
+       has_global_variable = wpc_defender_won
+       scope:$LOSER$ = global_var:wotgj_pa_father_ermon
+      }
+     }
+    }
+    add_to_list = wpc_human_vassals
+   }
+  }
+  # The objective may have been entrusted to one of the duke's counts.
+  if = {
+   limit = {
+    has_global_variable = wpc_attacker_won
+    global_var:wpc_war_target.holder ?= { is_vassal_or_below_of = scope:$LOSER$ }
+   }
+   global_var:wpc_war_target = { add_to_list = wpc_human_titles }
+  }
+  scope:$WINNER$ = {
+   create_title_and_vassal_change = {
+    type = conquest save_scope_as = wpc_human_grant add_claim_on_loss = no
+   }
+   every_in_list = {
+    list = wpc_human_titles
+    change_title_holder = { holder = scope:$WINNER$ change = scope:wpc_human_grant take_baronies = yes }
+   }
+   resolve_title_and_vassal_change = scope:wpc_human_grant
+   if = {
+    limit = {
+     has_title = title:d_bel_hildorien
+     highest_held_title_tier = tier_duchy
+    }
+    set_primary_title_to = title:d_bel_hildorien
+   }
+   if = {
+    limit = {
+     has_title = title:c_bel_romenfalas
+     has_title = title:d_bel_hildorien
+     highest_held_title_tier <= tier_kingdom
+    }
+    set_realm_capital = title:c_bel_romenfalas
+   }
+  }
+  every_in_list = {
+   list = wpc_human_vassals
+   limit = {
+    is_alive = yes is_landed = yes
+    primary_title.tier < scope:$WINNER$.primary_title.tier
+    NOT = { liege ?= scope:$WINNER$ }
+   }
+   bel118_sworn_to = { LIEGE = scope:$WINNER$ }
+  }
+  # A son or other successor may lose the seat but is never executed.
+  if = {
+   limit = {
+    exists = global_var:wotgj_pa_father_$FALLEN$
+    scope:$LOSER$ = global_var:wotgj_pa_father_$FALLEN$
+    scope:$LOSER$ = { is_alive = yes }
+   }
+   if = {
+    limit = { scope:$WINNER$ ?= global_var:wotgj_pa_father_$SURVIVOR$ }
+    set_global_variable = wpc_$SURVIVOR$_slew_$FALLEN$
+   }
+   scope:$LOSER$ = { death = { death_reason = death_battle killer = scope:$WINNER$ } }
+  }
+ }
+}
+
+wpc_restore_first_light = {
+ if = {
+  limit = {
+   province:10846 = { has_building = wpc_temple_02 }
+   title:c_bel_romenfalas.holder ?= {
+    OR = { this = scope:wpc_victor_ermon is_vassal_or_below_of = scope:wpc_victor_ermon }
+   }
+  }
+  province:10846 = {
+   remove_building = wpc_temple_02
+   add_special_building = bel_palisor_human_awakening
+   if = {
+    limit = { has_building = bel_palisor_human_awakening }
+    set_global_variable = wpc_awakening_restored
+   }
+  }
+  if = { limit = { has_global_variable = wpc_temple } remove_global_variable = wpc_temple }
+ }
+}
+
+wpc_settle_avari_victory = {
+ wpc_prepare_claimwars = { SIDE = light }
+ wpc_disband_losers = { SIDE = dark }
+ wpc_settle_human_lands = {
+  LOSER = wpc_victor_elmir WINNER = wpc_victor_ermon FALLEN = elmir SURVIVOR = ermon
+ }
+ if = { limit = { exists = scope:wpc_victor_ermon } wpc_restore_first_light = yes }
+ if = {
+  limit = {
+   scope:wpc_victor_fankil ?= character:bel_awake_fankil
+   character:bel_awake_fankil = { is_alive = yes }
+   scope:wpc_victor_tuvo ?= { is_alive = yes NOT = { this = character:bel_awake_fankil } }
+  }
+  if = {
+   limit = { scope:wpc_victor_tuvo = character:lineofnurwe2 }
+   set_global_variable = wpc_tuvo_slew_fankil
+  }
+  character:bel_awake_fankil = { death = { death_reason = death_battle killer = scope:wpc_victor_tuvo } }
+ }
+}
+
+# Only the imperial title changes hands. There is no conquest of the Avari
+# forest, no free land in the Red Mountains and no change of county culture.
+wpc_palisor_crown = {
+ if = {
+  limit = { NOT = { has_title = title:e_palisor } }
+  if = {
+   limit = { NOT = { exists = title:e_palisor.holder } }
+   get_title = title:e_palisor
+  }
+  else = {
+   create_title_and_vassal_change = { type = usurped save_scope_as = wpc_imperial_change add_claim_on_loss = yes }
+   title:e_palisor = {
+    change_title_holder = { holder = scope:wpc_victor_fankil change = scope:wpc_imperial_change }
+   }
+   resolve_title_and_vassal_change = scope:wpc_imperial_change
+  }
+ }
+ if = {
+  limit = { has_title = title:e_palisor }
+  set_primary_title_to = title:e_palisor
+ }
+}
+
+# Only a sworn Dwarf who rose to imperial rank is reduced to a king.
+# His kingdom titles must never be given to the emperor of Palisor.
+wpc_submit_dwarven_emperor = {
+ save_temporary_scope_as = wpc_submitted_dwarf
+ # Existing vassal kings cannot be vassals of another king. Keep them
+ # in the realm by placing them directly beneath the new emperor first.
+ every_vassal = {
+  limit = { is_alive = yes is_landed = yes highest_held_title_tier = tier_kingdom }
+  bel118_sworn_to = { LIEGE = scope:wpc_victor_fankil }
+ }
+ every_held_title = {
+  limit = { tier = tier_empire is_dwarven_dynasty_title = no }
+  save_temporary_scope_as = wpc_former_empire
+  scope:wpc_submitted_dwarf = { destroy_title = scope:wpc_former_empire }
+ }
+ # RiE normally runs 9802 when the last territorial empire is lost.
+ # Its hidden downgrade restores the king's clan title and its history.
+ if = {
+  limit = { any_held_title = { tier = tier_empire is_dwarven_dynasty_title = yes } }
+  trigger_event = dwarven.9803
+ }
+ # Account for the native event being resolved after the current effect.
+ set_variable = { name = wpc_palisor_overlord value = scope:wpc_victor_fankil days = 3 }
+ trigger_event = { on_action = wpc_dwarf_fealty_check days = 1 }
+}
+
+# The ruling duke, the pledged Dwarf kings and the Vaults become direct
+# vassals. A claimant camp stays free until it wins its own territorial war.
+wpc_palisor_subject = {
+ if = {
+  limit = {
+   is_alive = yes is_landed = yes is_dwarf = yes
+   highest_held_title_tier = tier_empire
+   any_held_title = { tier = tier_kingdom }
+   OR = {
+    has_character_flag = wpc_dark_member
+    any_held_title = { tier = tier_kingdom has_variable = wpc_sworn_dark }
+   }
+   NOR = {
+    this = scope:wpc_victor_fankil
+    this = character:bel26_melkor
+    is_liege_or_above_of = scope:wpc_victor_fankil
+   }
+  }
+  wpc_submit_dwarven_emperor = yes
+ }
+ if = {
+  limit = {
+   is_alive = yes is_landed = yes is_landless_adventurer = no is_wastelands = no
+   highest_held_title_tier < tier_empire
+   NOR = {
+    this = scope:wpc_victor_fankil
+    this = character:bel26_melkor
+    liege ?= scope:wpc_victor_fankil
+    is_liege_or_above_of = scope:wpc_victor_fankil
+   }
+  }
+  if = { limit = { is_tributary = yes } end_tributary = yes }
+  bel118_sworn_to = { LIEGE = scope:wpc_victor_fankil }
+ }
+}
+
+wpc_gather_shadow_realms = {
+ # Collect before changing lieges. A defensive league may lose members on
+ # vassalisation. Its roster must not control the iteration.
+ every_in_global_list = {
+  variable = wpc_dark
+  limit = { is_alive = yes has_character_flag = wpc_dark_member is_landless_adventurer = no }
+  add_to_list = wpc_shadow_subjects
+ }
+ # A title can have changed hands during the war after the peace-time
+ # succession routine stopped. Only sworn seats actually fighting may pass.
+ global_var:wpc_war ?= {
+  every_war_defender = {
+   limit = {
+    is_alive = yes
+    is_landless_adventurer = no
+    OR = {
+     this = scope:wpc_victor_elmir
+     any_held_title = { has_variable = wpc_sworn_dark }
+    }
+   }
+   add_to_list = wpc_shadow_subjects
+  }
+ }
+ scope:wpc_victor_elmir ?= { add_to_list = wpc_shadow_subjects }
+ every_in_list = {
+  list = wpc_shadow_subjects
+  wpc_palisor_subject = yes
+ }
+}
+
+# Morgoth usually holds the Lord of Darkness hegemony from the fall of
+# the Trees. Recover a vacant title only for the living ruler of Angband.
+# Never unseat another hegemon or subject Palisor to a substitute for Morgoth.
+wpc_imperial_fealty = {
+ if = {
+  limit = {
+   character:bel26_melkor ?= {
+    is_alive = yes is_landed = yes is_independent_ruler = yes
+    NOT = { this = scope:wpc_victor_fankil }
+   }
+  }
+  character:bel26_melkor = {
+   if = {
+    limit = {
+     highest_held_title_tier < tier_hegemony
+     OR = { has_title = title:k_bel_angband has_title = title:c_bel_0470 }
+     NOT = { exists = title:h_bel_lord_of_darkness.holder }
+    }
+    get_title = title:h_bel_lord_of_darkness
+    if = {
+     limit = { has_title = title:h_bel_lord_of_darkness }
+     set_primary_title_to = title:h_bel_lord_of_darkness
+    }
+   }
+  }
+  if = {
+   limit = {
+    character:bel26_melkor = { highest_held_title_tier = tier_hegemony }
+    highest_held_title_tier = tier_empire
+    NOT = { liege ?= character:bel26_melkor }
+   }
+   if = { limit = { is_tributary = yes } end_tributary = yes }
+   bel118_sworn_to = { LIEGE = character:bel26_melkor }
+   if = {
+    limit = { liege ?= character:bel26_melkor this = character:bel_awake_fankil }
+    bel122_grant_morgoth_oath = yes
+   }
+  }
+ }
+}
+
+wpc_settle_shadow_victory = {
+ wpc_prepare_claimwars = { SIDE = dark }
+ wpc_disband_losers = { SIDE = light }
+ wpc_settle_human_lands = {
+  LOSER = wpc_victor_ermon WINNER = wpc_victor_elmir FALLEN = ermon SURVIVOR = elmir
+ }
+ scope:wpc_victor_fankil ?= {
+  wpc_palisor_crown = yes
+  if = {
+   limit = { has_title = title:e_palisor }
+   wpc_gather_shadow_realms = yes
+   wpc_imperial_fealty = yes
+  }
+ }
+ if = {
+  limit = {
+   scope:wpc_victor_tuvo ?= character:lineofnurwe2
+   character:lineofnurwe2 = { is_alive = yes }
+   scope:wpc_victor_fankil ?= { is_alive = yes NOT = { this = character:lineofnurwe2 } }
+  }
+  if = {
+   limit = { scope:wpc_victor_fankil = character:bel_awake_fankil }
+   set_global_variable = wpc_fankil_slew_tuvo
+  }
+  character:lineofnurwe2 = {
+   # This death is already included in the regional loss of 50 Hope.
+   add_character_flag = { flag = wpc_battle_hope_included days = 1 }
+   death = { death_reason = death_battle killer = scope:wpc_victor_fankil }
+  }
+ }
+}
+
+# The CB has set its once-only conclusion guard. Freeze eligibility and
+# record both sides before any title transaction can remove a belligerent.
+wpc_resolve_winner = {
+ if = {
+  limit = {
+   wotgj_pa_bookmarks = yes
+   OR = { has_global_variable = wpc_attacker_won has_global_variable = wpc_defender_won }
+  }
+  if = {
+   limit = { NOT = { exists = global_var:wpc_war } scope:war ?= { using_cb = wpc_temple_cb } }
+   scope:war = { set_global_variable = { name = wpc_war value = this } }
+  }
+  wpc_battle_leaders = yes
+  wpc_award_veterans = yes
+  if = {
+   limit = { has_global_variable = wpc_attacker_won }
+   wpc_settle_avari_victory = yes
+  }
+  else = { wpc_settle_shadow_victory = yes }
+  wpc_battle_news = yes
+  wpc_pa_queue_migrations = yes
+ }
+}

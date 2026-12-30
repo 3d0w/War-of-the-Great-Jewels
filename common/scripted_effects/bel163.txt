@@ -1,0 +1,113 @@
+﻿bel163_designate_fingon = {
+ if = { limit = { game_start_date = 5118.3.20 is_alive = yes has_title = title:e_noldor character:lineoffingolfin1 ?= { is_alive = yes } }
+  set_designated_heir_unsafe = character:lineoffingolfin1
+ }
+}
+bel163_company = {
+ character:lineofingwe2 ?= { if = { limit = { is_alive = yes has_character_flag = bel163_company } $DO$ } }
+ character:lineoffinwe3 ?= { if = { limit = { is_alive = yes has_character_flag = bel163_company } $DO$ } }
+ character:lineoffinwe5 ?= { if = { limit = { is_alive = yes has_character_flag = bel163_company } $DO$ } }
+ character:lineoffinwe8 ?= { if = { limit = { is_alive = yes has_character_flag = bel163_company } $DO$ } }
+ character:lineoffeanor1 ?= { if = { limit = { is_alive = yes has_character_flag = bel163_company } $DO$ } }
+}
+bel163_depart = {
+ set_global_variable = bel163_march
+ add_character_flag = bel163_company
+ add_character_flag = bel_harvest_playable
+ remove_trait = sailed_west
+ every_courtier = {
+  limit = { NOT = { this = character:lineofingwe6 } is_imprisoned = no
+   OR = { is_child_of = root is_spouse_of = root
+    AND = { culture = culture:vanyar is_adult = yes NOT = { has_trait = craven } OR = { has_trait = brave has_trait = gregarious has_trait = ambitious has_relation_friend = root } } } }
+  add_to_list = bel163_followers
+ }
+ every_child = { limit = { is_alive = yes NOT = { this = character:lineofingwe6 } } add_to_list = bel163_family }
+ every_spouse = { limit = { is_alive = yes } add_to_list = bel163_family }
+ create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+ bel_exile21_camp_grant = { CAMP = d_laamp_bel163_ingwe }
+ title:k_valimar = { change_title_holder_include_vassals = { holder = character:lineofingwe6 change = scope:bel_exile21_titles } }
+ every_held_title = { limit = { tier >= tier_county NOR = { this = title:d_laamp_bel163_ingwe this = title:k_valimar } } change_title_holder = { holder = character:lineofingwe6 change = scope:bel_exile21_titles take_baronies = yes } }
+ resolve_title_and_vassal_change = scope:bel_exile21_titles
+ character:lineofingwe6 = { set_primary_title_to = title:k_valimar set_realm_capital = title:c_valinor_2 bel118_sworn_to = { LIEGE = character:lineofmanwe } }
+ bel_exile21_open_camp = { CAMP = d_laamp_bel163_ingwe COUNTY = c_valinor_2 }
+ title:d_laamp_bel163_ingwe = { set_coa = character:lineofingwe2.house }
+ every_in_list = { list = bel163_followers bel163_join = yes }
+ every_in_list = { list = bel163_family bel163_join = yes }
+ every_courtier = { limit = { NOT = { this = character:lineofingwe6 } has_trait = sailed_west } remove_trait = sailed_west }
+ wotgj_va_restore_tirion = yes
+ bel34_sail = { DEST = title:c_valinor_3.title_province }
+}
+bel163_join = {
+ if = { limit = { is_ruler = no is_imprisoned = no NOT = { wotgj_va_tirion_resident = yes } } bel_exile21_join = { LEADER = character:lineofingwe2 } remove_trait = sailed_west }
+}
+bel163_muster = {
+ bel34_land = { DEST = title:c_valinor_3.title_province }
+ character:lineoffinwe5 ?= { if = { limit = { is_alive = yes } bel27_recruit_fingolfin = yes add_character_flag = bel163_company } }
+ character:lineoffinwe8 ?= { if = { limit = { is_alive = yes } bel27_recruit_finarfin = yes add_character_flag = bel163_company } }
+ if = { limit = { character:lineoffinwe3 ?= { is_alive = yes } }
+  character:lineoffinwe3 = { add_character_flag = bel163_company }
+  set_relation_rival = character:lineoffinwe3
+ }
+ else = { character:lineoffeanor1 ?= { add_character_flag = bel163_company } }
+ if = { limit = { character:lineoffinwe3 ?= { is_allied_to = character:lineoffinwe5 } } set_global_variable = bel165_pact_3_5 }
+ if = { limit = { character:lineoffinwe3 ?= { is_allied_to = character:lineoffinwe8 } } set_global_variable = bel165_pact_3_8 }
+ if = { limit = { character:lineoffinwe5 ?= { is_allied_to = character:lineoffinwe8 } } set_global_variable = bel165_pact_5_8 }
+ bel163_company = { DO = "bel34_sail = { DEST = title:c_valinor_3.title_province }" }
+}
+bel165_track_marcher_regiment = {
+ if = { limit = { is_event_maa_regiment = yes }
+  save_scope_as = bel165_regiment
+  scope:bel165_lord = {
+   if = { limit = { NOT = { is_target_in_variable_list = { name = bel165_march_units target = scope:bel165_regiment } } }
+    add_to_variable_list = { name = bel165_march_units target = scope:bel165_regiment }
+   }
+  }
+ }
+}
+bel165_roll_call = {
+ save_scope_as = bel165_lord
+ if = { limit = { has_variable_list = bel34_host } every_in_list = { variable = bel34_host limit = { regiment_owner ?= scope:bel165_lord } bel165_track_marcher_regiment = yes } }
+ every_maa_regiment = { bel165_track_marcher_regiment = yes }
+ every_army = { every_army_maa_regiment = { bel165_track_marcher_regiment = yes } }
+ every_province = { every_army_in_location = { limit = { army_owner = scope:bel165_lord } every_army_maa_regiment = { bel165_track_marcher_regiment = yes } } }
+}
+bel163_ice_loss = {
+ if = { limit = { NOT = { has_character_flag = bel163_crossed } }
+  bel124_host_loss = yes
+  add_character_flag = bel163_crossed
+  remove_trait = sailed_west
+  bel36_disembark = { DEST = province:8173 }
+ }
+}
+bel163_settle = {
+ province:8842 = { set_holding_type = elven_holding }
+ create_title_and_vassal_change = { type = granted save_scope_as = bel163_grant add_claim_on_loss = no }
+ title:c_bel_0549 = { change_title_holder = { holder = root change = scope:bel163_grant take_baronies = yes } set_county_culture = root.culture set_county_faith = root.faith }
+ title:d_bel_amon_ereb = { change_title_holder = { holder = root change = scope:bel163_grant } }
+ resolve_title_and_vassal_change = scope:bel163_grant
+ bel134_close_at_home = { COUNTY = title:c_bel_0549 }
+ bel42_close = { CAMP = d_laamp_bel163_ingwe }
+ set_primary_title_to = title:d_bel_amon_ereb
+ bel134_finish_settlement = { COUNTY = title:c_bel_0549 }
+ bel34_land = { DEST = province:8842 }
+}
+
+bel163_last_audience = {
+ add_character_flag = bel163_last_audience
+ if = { limit = { has_global_variable = belalpha36_return_announced } trigger_event = belalpha36.91 }
+ else = { belalpha36_announce_return = yes }
+}
+
+bel165_report = {
+ save_scope_value_as = { name = bel165_departed_one value = var:bel165_before }
+ save_scope_value_as = { name = bel165_arrived_one value = var:bel165_after }
+ scope:bel165_recipient = {
+  change_variable = { name = bel165_total_before add = scope:bel165_departed_one }
+  change_variable = { name = bel165_total_after add = scope:bel165_arrived_one }
+ }
+}
+bel165_restore_pacts = {
+ if = { limit = { has_global_variable = bel165_pact_3_5 character:lineoffinwe3 ?= { is_alive = yes is_ruler = yes } character:lineoffinwe5 ?= { is_alive = yes is_ruler = yes } } character:lineoffinwe3 = { bel42_ally = { WHO = character:lineoffinwe5 } } }
+ if = { limit = { has_global_variable = bel165_pact_3_8 character:lineoffinwe3 ?= { is_alive = yes is_ruler = yes } character:lineoffinwe8 ?= { is_alive = yes is_ruler = yes } } character:lineoffinwe3 = { bel42_ally = { WHO = character:lineoffinwe8 } } }
+ if = { limit = { has_global_variable = bel165_pact_5_8 character:lineoffinwe5 ?= { is_alive = yes is_ruler = yes } character:lineoffinwe8 ?= { is_alive = yes is_ruler = yes } } character:lineoffinwe5 = { bel42_ally = { WHO = character:lineoffinwe8 } } }
+}

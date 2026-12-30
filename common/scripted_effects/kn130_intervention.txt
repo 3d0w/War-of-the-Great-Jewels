@@ -1,0 +1,99 @@
+﻿# Character scope, always Manwe. Select the legal war opponent independently
+# from the domain which crossed the threshold, keeping the latter on the war.
+kn130_begin_intervention = {
+ save_scope_as = kn130_manwe
+ scope:kn130_enemy = {
+  if = {
+   limit = { exists = liege }
+   top_liege = { save_scope_as = kn130_opponent }
+  }
+  else = { save_scope_as = kn130_opponent }
+ }
+ if = {
+  limit = {
+   scope:kn130_opponent ?= {
+    is_alive = yes
+    is_landed = yes
+    NOT = { this = scope:kn130_manwe }
+    NOT = { is_at_war_with = scope:kn130_manwe }
+   }
+   NOT = { has_global_variable = spawned_sunset_invasion }
+  }
+  add_character_flag = kn130_west_authorized
+  start_war = { cb = kn130_war_of_the_west target = scope:kn130_opponent }
+  remove_character_flag = kn130_west_authorized
+  random_character_war = {
+   limit = {
+    using_cb = kn130_war_of_the_west
+    primary_attacker = scope:kn130_manwe
+    primary_defender = scope:kn130_opponent
+   }
+   save_scope_as = kn130_war
+  }
+  if = {
+   limit = { exists = scope:kn130_war }
+   set_global_variable = spawned_sunset_invasion
+   scope:kn130_war = {
+    if = {
+     limit = { NOT = { scope:kn130_enemy = scope:kn130_opponent } }
+     set_variable = { name = kn130_vassal_target value = scope:kn130_enemy }
+     if = {
+      limit = { NOT = { is_defender = scope:kn130_enemy } }
+      add_defender = scope:kn130_enemy
+     }
+    }
+   }
+   kn130_land_hosts = yes
+   trigger_event = { id = kn130_west.2 days = 2 }
+   every_player = { trigger_event = kn130_west.1 }
+  }
+ }
+}
+
+# CB scope. Snapshot the enemy's actual holdings in the de jure Falas at peace.
+# A third-party liege may defend the war, but his other vassals keep their land.
+kn130_falas_victory = {
+ # An inherited defensive war still targets the current enemy domain.
+ # When the invader attacked a vassal, never extend the award to his liege.
+ if = {
+  limit = { scope:war = { has_variable = kn130_vassal_target } }
+  scope:war.var:kn130_vassal_target ?= {
+   if = {
+    limit = { is_alive = yes kn130_in_dark_realm = { LORD = scope:defender } }
+    save_scope_as = kn130_loser
+   }
+  }
+ }
+ else = { scope:defender = { save_scope_as = kn130_loser } }
+ if = {
+  limit = {
+   scope:attacker = character:lineofmanwe
+   exists = scope:kn130_loser
+  }
+  title:k_bel_falas = {
+   every_de_jure_county = {
+    limit = {
+     exists = title_province
+     holder ?= {
+      is_wastelands = no
+      kn130_in_dark_realm = { LORD = scope:kn130_loser }
+     }
+    }
+    add_to_list = kn130_falas_conquests
+   }
+  }
+  if = {
+   limit = { any_in_list = { list = kn130_falas_conquests always = yes } }
+   create_title_and_vassal_change = {
+    type = conquest
+    save_scope_as = kn130_change
+    add_claim_on_loss = yes
+   }
+   every_in_list = {
+    list = kn130_falas_conquests
+    change_title_holder = { holder = scope:attacker change = scope:kn130_change take_baronies = yes }
+   }
+   resolve_title_and_vassal_change = scope:kn130_change
+  }
+ }
+}

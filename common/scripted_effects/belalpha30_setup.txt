@@ -1,0 +1,17 @@
+﻿belalpha30_cuind_host = {
+ character:lineofmeglasul1 = {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha29_cuind NOT = { has_character_flag = belalpha30_cuind_host } }
+   clear_saved_scope = bel34_new_host
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_cuind_wanderers value = { value = 1000 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel126_issue_cuind_skirmishers value = { value = 1000 multiply = bel33_good_host_factor round = yes } }
+   spawn_army = { save_scope_as = bel34_new_host name = belalpha30_cuind_host location = province:2600 origin = province:2600 inheritable = yes uses_supply = no
+    men_at_arms = { type = cuind_wanderers men = var:bel126_issue_cuind_wanderers }
+    men_at_arms = { type = cuind_skirmishers men = var:bel126_issue_cuind_skirmishers }
+   }
+   bel34_remember_host = yes
+   clear_saved_scope = bel34_new_host
+   add_character_flag = belalpha30_cuind_host
+  }
+ }
+}

@@ -1,0 +1,2 @@
+﻿l_simp_chinese:
+ kn_129_colonise_underground: "开拓此伯爵领所需费用 [GetPlayer.MakeScope.ScriptValue('colonise_cost_val')][gold_i]\n[GetPlayer.MakeScope.GetScriptValueDesc('colonise_cost_val')]\n\n除堕落的埃尔达外，精灵可以建立地下庇护所。开拓地需达到三级，发展度至少为3，且所有障碍均已清除。"

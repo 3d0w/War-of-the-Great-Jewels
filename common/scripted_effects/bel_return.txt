@@ -1,0 +1,661 @@
+﻿bel_return_interrupt_feast = {
+ if = {
+  limit = { involved_activity ?= { activity_host = character:lineofmanwe OR = { has_variable = bel_harvest_of_eldamar bel_harvest_eldamar_feast = yes } } }
+  invalidate_activity = involved_activity
+ }
+ else_if = {
+  limit = { global_var:bel_harvest_current_feast ?= { has_variable = bel_harvest_of_eldamar } }
+  invalidate_activity = global_var:bel_harvest_current_feast
+ }
+}
+
+# Character scope. All stage changes precede scheduling, notifications or title transfers.
+bel_return_start_leg = {
+ set_variable = { name = bel_return_stage value = flag:$LEG$ }
+ commanding_army ?= { remove_commander = yes }
+ if = {
+  limit = { is_landless_adventurer = yes exists = domicile }
+  bel110_start_ice = yes
+ }
+ else = { trigger_event = { on_action = $WATCH$ days = 1 } }
+}
+
+bel_return_move_escort = {
+ every_army = {
+  limit = { is_army_in_combat = no any_army_maa_regiment = {
+   OR = { is_maa_type = bel_dark_ungoliant is_maa_type = bel1497_balrog is_maa_type = belalpha10_gothmog }
+  } }
+  set_army_location = $DEST$
+ }
+}
+
+bel_return_land_at = {
+ if = { limit = { exists = domicile NOT = { domicile.domicile_location = $DEST$ } } domicile = { move_domicile = $DEST$ } }
+ if = { limit = { bel133_story_camp = yes } bel133_camp_arrival = yes }
+ else = { set_location = $DEST$ }
+ bel_return_move_escort = { DEST = $DEST$ }
+}
+
+bel_return_ice_arrival = {
+ if = {
+  limit = {
+   var:bel_return_stage ?= flag:to_ice
+   is_landless_adventurer = yes
+   exists = domicile
+   NOT = { bel136_at_destination = { DEST = province:1086 } }
+  }
+  bel110_start_ice = yes
+ }
+ else_if = {
+  limit = { var:bel_return_stage ?= flag:to_ice }
+  bel115_complete_ice_arrival = yes
+ }
+}
+
+# One definitive landing callback for either a normal journey or the short AI escape.
+bel115_complete_ice_arrival = {
+ if = {
+  limit = { this = character:bel26_melkor is_alive = yes var:bel_return_stage ?= flag:to_ice }
+  bel136_new_leg = yes
+  remove_character_flag = bel110_ice_active
+  remove_variable = bel110_ice_idle
+  set_variable = { name = bel_return_stage value = flag:hunger }
+  bel_return_land_at = { DEST = province:1086 }
+  set_global_variable = bel115_morgoth_reached_ice
+  bel109_apply_morgoth_travel = yes
+  trigger_event = { on_action = bel116_escort_deadline days = 1 }
+  trigger_event = bel_return.2
+ }
+}
+
+# Try the native journey first, but the AI escape from Formenos must take at most
+# three days in the Maedhros branch. Do not cut the later march to Angband short.
+bel115_ai_morgoth_leave = {
+ if = {
+  limit = { this = character:bel26_melkor is_alive = yes is_ai = yes has_global_variable = bel_formenos_feanor_fell }
+  bel109_apply_morgoth_travel = yes
+  current_travel_plan ?= { abort_travel_plan = yes }
+  set_variable = { name = bel_return_stage value = flag:to_ice }
+  if = { limit = { exists = domicile } bel110_start_ice = yes }
+  trigger_event = { on_action = bel115_morgoth_ice_deadline days = 3 }
+ }
+}
+
+bel115_force_morgoth_ice = {
+ if = {
+  limit = {
+   this = character:bel26_melkor is_alive = yes is_ai = yes
+   has_global_variable = bel_formenos_feanor_fell
+   NOT = { has_global_variable = bel115_morgoth_reached_ice }
+   NOR = {
+    var:bel_return_stage ?= flag:hunger var:bel_return_stage ?= flag:balrogs
+    var:bel_return_stage ?= flag:depart_angband var:bel_return_stage ?= flag:to_angband
+    var:bel_return_stage ?= flag:at_gates var:bel_return_stage ?= flag:finished
+   }
+   NOT = { has_title = title:k_bel_angband }
+  }
+  bel109_apply_morgoth_travel = yes
+  bel_return_keep_provisions = yes
+  current_travel_plan ?= { abort_travel_plan = yes }
+  set_variable = { name = bel_return_stage value = flag:to_ice }
+  bel115_complete_ice_arrival = yes
+ }
+}
+
+bel_return_keep_provisions = {
+ if = { limit = { this = character:bel26_melkor } remove_variable = bel_return_food }
+}
+
+# Called on the option that actually grants both kinds of troops.
+bel_return_join_balrogs = {
+ spawn_army = {
+  name = bel_return_fire_host
+  location = province:1086
+  inheritable = no
+  uses_supply = no
+  men_at_arms = { type = bel1497_balrog men = bel34_balrogs }
+  men_at_arms = { type = belalpha10_gothmog stacks = 1 }
+ }
+}
+
+bel_return_dismiss_spider = {
+ if = {
+  limit = { has_character_flag = bel_return_personal_spider }
+  every_maa_regiment = {
+   limit = { is_maa_type = bel_dark_ungoliant }
+   destroy_maa_regiment = yes
+  }
+ }
+ else = {
+  # The legacy camp's sole starting special force is Ungoliant.
+  # Apply this before the Balrogs enter the camp.
+  destroy_all_event_troops = yes
+ }
+}
+
+bel_return_end_hunger = {
+ set_variable = { name = bel_return_stage value = flag:balrogs }
+ add_character_flag = bel_return_balrogs_due
+ trigger_event = bel_return.3
+}
+
+# Shared by the player and the AI, including callbacks already queued in older saves.
+bel109_apply_morgoth_travel = {
+ if = { limit = { this = character:bel26_melkor }
+  if = { limit = { var:bel_return_stage ?= flag:to_formenos }
+   if = { limit = { NOT = { has_character_modifier = bel109_morgoth_travel } } add_character_modifier = bel109_morgoth_travel }
+  }
+  else = { remove_character_modifier = bel109_morgoth_travel }
+  remove_character_modifier = bel_return_free_march
+  remove_character_modifier = bel113_ice_march
+  remove_variable = bel_return_food
+  belalpha31_ice_travel = yes
+ }
+}
+
+bel109_angband_march = {
+ bel109_apply_morgoth_travel = yes
+ if = { limit = { this = character:bel26_melkor OR = { var:bel_return_stage ?= flag:balrogs var:bel_return_stage ?= flag:depart_angband var:bel_return_stage ?= flag:to_angband } NOT = { has_character_flag = bel116_escorted_angband } }
+  trigger_event = { on_action = bel116_escort_deadline days = 1 }
+ }
+}
+
+bel_return_route_angband = {
+ if = {
+  limit = { var:bel_return_stage ?= flag:depart_angband }
+  bel109_angband_march = yes
+ }
+}
+
+bel_return_angband_arrival = {
+ # Do not let a legacy arrival event skip the actual camp journey.
+ if = {
+  limit = {
+   var:bel_return_stage ?= flag:to_angband
+   NOT = { has_character_flag = bel116_escorted_angband }
+   is_landless_adventurer = yes
+   OR = { exists = current_travel_plan NOT = { domicile.domicile_location ?= province:8077 } }
+  }
+  bel109_angband_march = yes
+ }
+ else_if = {
+  limit = { var:bel_return_stage ?= flag:to_angband }
+  if = { limit = { is_landless_adventurer = no } current_travel_plan ?= { abort_travel_plan = yes } }
+  remove_character_flag = bel173_route_active
+  remove_variable = bel173_idle_days
+  if = { limit = { NOT = { has_global_variable = bel19_introductions_dispatched } } character:lineofsauron ?= { bel27_raise_angband_host = yes } }
+  bel19_morgoth_difficulty = yes
+  bel20_check_legacy_camp = yes
+  set_variable = { name = bel_return_stage value = flag:at_gates }
+  bel_return_keep_provisions = yes
+  remove_character_modifier = bel_return_free_march
+  remove_variable = bel_return_food
+  bel_return_land_at = { DEST = province:8077 }
+  bel_return_decide_seat = yes
+ }
+}
+
+bel_return_decide_seat = {
+ if = {
+  limit = { bel_return_sauron_holds_angband = yes }
+  if = {
+   limit = { character:lineofsauron = { is_ai = no } }
+   character:lineofsauron = { trigger_event = bel_return.6 }
+  }
+  else = { bel_return_surrender = yes }
+ }
+ else_if = {
+  limit = { title:c_bel_0470 = { bel_return_free_seat = yes } }
+  # An abandoned higher-tier title can be restored; an existing king keeps his crown.
+  create_title_and_vassal_change = { type = created save_scope_as = bel_return_empty_titles add_claim_on_loss = no }
+  title:d_bel_angband = {
+   if = {
+    limit = { OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } } }
+    change_title_holder = { holder = character:bel26_melkor change = scope:bel_return_empty_titles }
+   }
+  }
+  title:k_bel_angband = {
+   if = {
+    limit = { OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } } }
+    change_title_holder = { holder = character:bel26_melkor change = scope:bel_return_empty_titles }
+   }
+  }
+  # Grant these titles together with the land below, before resolving the change.
+  title:c_bel_0470 = { change_title_holder = { holder = character:bel26_melkor change = scope:bel_return_empty_titles take_baronies = yes } }
+  resolve_title_and_vassal_change = scope:bel_return_empty_titles
+  set_variable = { name = bel_return_stage value = flag:finished }
+  title:c_bel_0470 = {
+   set_county_culture = culture:angband_orcs
+   set_county_faith = faith:dark_worship
+   title_province = {
+    if = { limit = { has_holding_type = dwarven_holding } set_holding_type = wastelands_holding }
+    set_holding_type = dwarven_holding
+   }
+  }
+  bel_return_become_landed = { COUNTY = c_bel_0470 }
+  bel_exile21_angband = yes
+  trigger_event = bel_return.7
+ }
+ else = { trigger_event = bel_return.8 }
+}
+
+bel_return_found_seat = {
+ set_variable = { name = bel_return_stage value = flag:finished }
+ show_as_tooltip = { get_title = title:$COUNTY$ }
+ hidden_effect = {
+  create_title_and_vassal_change = { type = conquest save_scope_as = bel_return_grant add_claim_on_loss = no }
+  title:$COUNTY$ = { change_title_holder = { holder = character:bel26_melkor change = scope:bel_return_grant take_baronies = yes } }
+  resolve_title_and_vassal_change = scope:bel_return_grant
+ }
+ title:$COUNTY$ = {
+  set_county_culture = culture:angband_orcs
+  set_county_faith = faith:dark_worship
+  title_province = { set_holding_type = $HOLDING$ }
+ }
+ bel_return_become_landed = { COUNTY = $COUNTY$ }
+}
+
+bel_return_become_landed = {
+ bel134_close_at_home = { COUNTY = title:$COUNTY$ }
+ if = {
+  limit = { any_held_title = { has_variable = adventurer_creation_reason } }
+  hidden_effect = { destroy_laamp_effect = { ADVENTURER = character:bel26_melkor } }
+ }
+ change_government = feudal_government
+ if = {
+  limit = { exists = liege }
+  create_title_and_vassal_change = { type = independency save_scope_as = bel_return_freedom add_claim_on_loss = no }
+  becomes_independent = { change = scope:bel_return_freedom }
+  resolve_title_and_vassal_change = scope:bel_return_freedom
+ }
+ bel134_finish_settlement = { COUNTY = title:$COUNTY$ }
+ bel_return_land_at = { DEST = title:$COUNTY$.title_province }
+}
+
+# Snapshot before Sauron loses land. Use the actual number of living soldiers,
+# not the size or maximum capacity of the regiment.
+bel_return_record_division = {
+ add_to_list = bel_$PASS$_units
+ character:bel26_melkor = { set_variable = { name = bel20_seen_$ID$ value = yes } }
+ save_temporary_scope_value_as = { name = bel_return_counted_strength value = maa_current_troops_count }
+ character:bel26_melkor = {
+  change_variable = { name = bel_return_muster_$ID$ add = scope:bel_return_counted_strength }
+ }
+}
+
+# Dedicated types identify the 1490 host independently of its owner’s other troops.
+# Older event hosts used ordinary orc type IDs; accept those only as historical event regiments.
+bel_return_record_regiment = {
+ if = {
+  limit = {
+   NOT = { is_in_list = bel_$PASS$_units }
+   OR = {
+    bel19_angband_host_type = yes
+    AND = {
+     is_event_maa_regiment = yes
+     character:lineofsauron = {
+      has_character_flag = bel11_angband_army_initialized
+      NOT = { has_character_flag = bel_return_dedicated_host }
+      OR = {
+       NOT = { has_variable_list = bel_return_host_ids }
+       is_target_in_variable_list = { name = bel_return_host_ids target = prev }
+      }
+     }
+    }
+   }
+  }
+  if = {
+   limit = { OR = { is_maa_type = bel_ost_orc_rabble is_maa_type = belalpha16_orc_rabble } }
+   bel_return_record_division = { PASS = $PASS$ ID = orc_rabble }
+  }
+  else_if = {
+   limit = { OR = { is_maa_type = bel_ost_orc_warriors is_maa_type = belalpha16_orc_warriors } }
+   bel_return_record_division = { PASS = $PASS$ ID = orc_warriors }
+  }
+  else_if = {
+   limit = { OR = { is_maa_type = bel_ost_orc_archers is_maa_type = belalpha16_orc_archers } }
+   bel_return_record_division = { PASS = $PASS$ ID = orc_archers }
+  }
+  else_if = {
+   limit = { OR = { is_maa_type = bel_ost_orc_pikemen is_maa_type = belalpha16_orc_pikemen } }
+   bel_return_record_division = { PASS = $PASS$ ID = orc_pikemen }
+  }
+  else_if = {
+   limit = { OR = { is_maa_type = bel_ost_orc_trackers is_maa_type = belalpha16_orc_trackers } }
+   bel_return_record_division = { PASS = $PASS$ ID = orc_trackers }
+  }
+  else_if = {
+   limit = { OR = { is_maa_type = bel_ost_wargrider_scouts is_maa_type = belalpha16_wargrider_scouts } }
+   bel_return_record_division = { PASS = $PASS$ ID = wargrider_scouts }
+  }
+  else_if = {
+   limit = { OR = { is_maa_type = bel_ost_angband_trolls is_maa_type = belalpha16_angband_trolls } }
+   bel_return_record_division = { PASS = $PASS$ ID = angband_trolls }
+  }
+ }
+}
+
+bel_return_measure_host = {
+ character:bel26_melkor = {
+  remove_variable = bel20_seen_orc_rabble
+  remove_variable = bel20_seen_orc_warriors
+  remove_variable = bel20_seen_orc_archers
+  remove_variable = bel20_seen_orc_pikemen
+  remove_variable = bel20_seen_orc_trackers
+  remove_variable = bel20_seen_wargrider_scouts
+  remove_variable = bel20_seen_angband_trolls
+  set_variable = { name = bel_return_muster_orc_rabble value = 0 }
+  set_variable = { name = bel_return_muster_orc_warriors value = 0 }
+  set_variable = { name = bel_return_muster_orc_archers value = 0 }
+  set_variable = { name = bel_return_muster_orc_pikemen value = 0 }
+  set_variable = { name = bel_return_muster_orc_trackers value = 0 }
+  set_variable = { name = bel_return_muster_wargrider_scouts value = 0 }
+  set_variable = { name = bel_return_muster_angband_trolls value = 0 }
+ }
+ # An already-running campaign may first encounter this fix at the gates.
+ # In this one case the original grant never happened: deliver it directly.
+ if = {
+  limit = { bel19_angband_host_never_issued = yes }
+  character:bel26_melkor = {
+   set_variable = { name = bel_return_muster_orc_rabble value = bel19_initial_orc_rabble }
+   set_variable = { name = bel_return_muster_orc_warriors value = bel19_initial_orc_warriors }
+   set_variable = { name = bel_return_muster_orc_archers value = bel19_initial_orc_archers }
+   set_variable = { name = bel_return_muster_orc_pikemen value = bel19_initial_orc_pikemen }
+   set_variable = { name = bel_return_muster_orc_trackers value = bel19_initial_orc_trackers }
+   set_variable = { name = bel_return_muster_wargrider_scouts value = bel19_initial_wargrider_scouts }
+   set_variable = { name = bel_return_muster_angband_trolls value = bel19_initial_angband_trolls }
+  }
+ }
+ else = {
+  every_maa_regiment = {
+   limit = { is_title_maa_regiment = no }
+   bel_return_record_regiment = { PASS = $PASS$ }
+  }
+  if = {
+   limit = { has_title = title:k_bel_angband }
+   title:k_bel_angband = { every_owned_title_maa_regiment = { bel_return_record_regiment = { PASS = $PASS$ } } }
+  }
+  every_army = {
+   limit = { army_owner = character:lineofsauron }
+   every_army_maa_regiment = {
+    limit = { is_title_maa_regiment = no regiment_owner ?= character:lineofsauron }
+    bel_return_record_regiment = { PASS = $PASS$ }
+   }
+  }
+  # Old event hosts may retain direct regiment references while unraised.
+  if = {
+   limit = { has_variable_list = bel_return_host_ids }
+   every_in_list = {
+    variable = bel_return_host_ids
+    limit = { regiment_owner ?= character:lineofsauron }
+    bel_return_record_regiment = { PASS = $PASS$ }
+   }
+  }
+ }
+ # An unraised native event army can have no character regiment handles at all.
+ # Take live observations first, then resolve only the inaccessible divisions.
+ if = {
+  limit = {
+   has_character_flag = bel_return_dedicated_host
+   NOT = { has_character_flag = bel_return_host_secured }
+  }
+  bel20_resolve_strength = { ID = orc_rabble }
+  bel20_resolve_strength = { ID = orc_warriors }
+  bel20_resolve_strength = { ID = orc_archers }
+  bel20_resolve_strength = { ID = orc_pikemen }
+  bel20_resolve_strength = { ID = orc_trackers }
+  bel20_resolve_strength = { ID = wargrider_scouts }
+  bel20_resolve_strength = { ID = angband_trolls }
+ }
+}
+
+bel_return_capture_host = {
+ bel_return_measure_host = { PASS = actual }
+ if = { limit = { bel19_angband_host_never_issued = yes } add_character_flag = bel11_angband_army_initialized }
+ add_character_flag = bel_return_host_secured
+ character:bel26_melkor = { add_character_flag = bel_return_host_counted_live }
+ every_in_list = { list = bel_actual_units destroy_maa_regiment = yes }
+ clear_variable_list = bel_return_host_ids
+}
+
+# Versions through 1.2.1.17 kept the already secured balance on Sauron.
+bel_return_recover_division = {
+ if = {
+  limit = { has_variable = bel_return_muster_$ID$ }
+  save_temporary_scope_value_as = { name = bel_return_old_count value = var:bel_return_muster_$ID$ }
+  character:bel26_melkor = {
+   change_variable = { name = bel_return_muster_$ID$ add = scope:bel_return_old_count }
+  }
+  remove_variable = bel_return_muster_$ID$
+ }
+}
+
+bel_return_secure_host = {
+ if = {
+  limit = { NOT = { has_character_flag = bel_return_host_secured } }
+  bel_return_capture_host = yes
+ }
+ else_if = {
+  limit = { character:bel26_melkor = { NOT = { has_character_flag = bel_return_host_counted_live } } }
+  bel_return_capture_host = yes
+  bel_return_recover_division = { ID = orc_rabble }
+  bel_return_recover_division = { ID = orc_warriors }
+  bel_return_recover_division = { ID = orc_archers }
+  bel_return_recover_division = { ID = orc_pikemen }
+  bel_return_recover_division = { ID = orc_trackers }
+  bel_return_recover_division = { ID = wargrider_scouts }
+  bel_return_recover_division = { ID = angband_trolls }
+ }
+}
+
+# Character scope is Morgoth, both for the native preview and the actual delivery.
+bel_return_install_host = {
+ if = {
+  limit = { OR = {
+   var:bel_return_muster_orc_rabble > 0
+   var:bel_return_muster_orc_warriors > 0
+   var:bel_return_muster_orc_archers > 0
+   var:bel_return_muster_orc_pikemen > 0
+   var:bel_return_muster_orc_trackers > 0
+   var:bel_return_muster_wargrider_scouts > 0
+   var:bel_return_muster_angband_trolls > 0
+  } }
+  spawn_army = {
+   name = bel12_angband_host
+   location = province:8077
+   inheritable = yes
+   uses_supply = no
+   men_at_arms = { type = bel_ost_orc_rabble men = character:bel26_melkor.var:bel_return_muster_orc_rabble }
+   men_at_arms = { type = bel_ost_orc_warriors men = character:bel26_melkor.var:bel_return_muster_orc_warriors }
+   men_at_arms = { type = bel_ost_orc_archers men = character:bel26_melkor.var:bel_return_muster_orc_archers }
+   men_at_arms = { type = bel_ost_orc_pikemen men = character:bel26_melkor.var:bel_return_muster_orc_pikemen }
+   men_at_arms = { type = bel_ost_orc_trackers men = character:bel26_melkor.var:bel_return_muster_orc_trackers }
+   men_at_arms = { type = bel_ost_wargrider_scouts men = character:bel26_melkor.var:bel_return_muster_wargrider_scouts }
+   men_at_arms = { type = bel_ost_angband_trolls men = character:bel26_melkor.var:bel_return_muster_angband_trolls }
+  }
+ }
+}
+
+bel_return_deliver_host = {
+ if = {
+  limit = {
+   this = character:bel26_melkor
+   has_character_flag = bel_return_host_due
+   has_global_variable = bel_return_surrendered
+  }
+  bel_return_install_host = yes
+  remove_character_flag = bel_return_host_due
+  remove_variable = bel20_seen_orc_rabble
+  remove_variable = bel20_seen_orc_warriors
+  remove_variable = bel20_seen_orc_archers
+  remove_variable = bel20_seen_orc_pikemen
+  remove_variable = bel20_seen_orc_trackers
+  remove_variable = bel20_seen_wargrider_scouts
+  remove_variable = bel20_seen_angband_trolls
+  remove_variable = bel_return_muster_orc_rabble
+  remove_variable = bel_return_muster_orc_warriors
+  remove_variable = bel_return_muster_orc_archers
+  remove_variable = bel_return_muster_orc_pikemen
+  remove_variable = bel_return_muster_orc_trackers
+  remove_variable = bel_return_muster_wargrider_scouts
+  remove_variable = bel_return_muster_angband_trolls
+  trigger_event = bel_return.5
+ }
+}
+
+# A player who keeps Sauron must retain one playable title throughout the transaction.
+bel_return_create_sauron_camp = {
+ create_adventurer_title = {
+  name = bel_return_sauron_camp article = DEFAULT_TITLE_NAME_ARTICLE
+  holder = character:lineofsauron save_scope_as = bel_return_new_camp
+ }
+ scope:bel_return_new_camp = {
+  set_variable = bel133_story_title
+  create_landless_adventurer_title_history_effect = yes
+  set_variable = { name = adventurer_creation_reason value = flag:historical }
+ }
+}
+
+bel_return_grant_angband_titles = {
+ create_title_and_vassal_change = { type = granted save_scope_as = bel_return_realm add_claim_on_loss = no }
+ every_held_title = {
+  limit = { NOT = { has_variable = adventurer_creation_reason } }
+  change_title_holder_include_vassals = { holder = character:bel26_melkor change = scope:bel_return_realm }
+ }
+ if = {
+  limit = { NOT = { has_title = title:c_bel_0470 } }
+  title:c_bel_0470 = { change_title_holder = { holder = character:bel26_melkor change = scope:bel_return_realm take_baronies = yes } }
+ }
+ resolve_title_and_vassal_change = scope:bel_return_realm
+}
+
+# Native effects for the terms common to all three replies. The UI can resolve
+# the muster taken when the event opened; the accepted option re-counts it.
+bel_return_surrender_terms = {
+ character:lineofsauron = {
+  every_held_title = {
+   limit = { tier >= tier_county NOT = { has_variable = adventurer_creation_reason } }
+   character:bel26_melkor = { get_title = prev }
+  }
+  if = {
+   limit = { NOT = { has_title = title:c_bel_0470 } }
+   character:bel26_melkor = { get_title = title:c_bel_0470 }
+  }
+ }
+ character:bel26_melkor = { bel_return_install_host = yes }
+}
+
+bel_return_surrender = {
+ if = {
+  limit = { var:bel_return_stage ?= flag:at_gates bel_return_sauron_holds_angband = yes }
+  set_variable = { name = bel_return_stage value = flag:finished }
+  character:lineofsauron = { hidden_effect = { bel_return_secure_host = yes } }
+  set_global_variable = bel_return_surrendered
+  character:lineofsauron = {
+   every_vassal = { limit = { highest_held_title_tier >= tier_county } add_to_list = bel_return_vassals }
+   every_courtier = { add_to_list = bel_return_court }
+   bel_return_grant_angband_titles = yes
+  }
+  if = {
+   limit = {
+    NOT = { exists = title:k_bel_angband.holder }
+    NOT = { has_title = title:k_bel_angband }
+   }
+   create_title_and_vassal_change = { type = created save_scope_as = bel_return_crown add_claim_on_loss = no }
+   title:k_bel_angband = { change_title_holder = { holder = character:bel26_melkor change = scope:bel_return_crown } }
+   resolve_title_and_vassal_change = scope:bel_return_crown
+  }
+  bel_return_become_landed = { COUNTY = c_bel_0470 }
+  if = { limit = { has_title = title:k_bel_angband highest_held_title_tier = tier_kingdom } set_primary_title_to = title:k_bel_angband }
+  every_in_list = {
+   list = bel_return_vassals
+   limit = { is_landed = yes NOT = { is_vassal_or_below_of = character:bel26_melkor } highest_held_title_tier < character:bel26_melkor.highest_held_title_tier }
+   bel118_sworn_to = { LIEGE = character:bel26_melkor }
+  }
+  every_in_list = {
+   list = bel_return_court
+   limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+   character:bel26_melkor = { add_courtier = prev }
+  }
+  character:lineofsauron = {
+   if = {
+    limit = { exists = scope:bel_return_new_camp }
+    set_primary_title_to = scope:bel_return_new_camp
+    change_government = landless_adventurer_government
+    bel20_retire_angband_host = yes
+    set_location = province:8077
+    domicile ?= { move_domicile = province:8077 change_provisions = starting_provisions_value }
+   }
+   else = { character:bel26_melkor = { add_courtier = character:lineofsauron } }
+  }
+  # Government, title and camp changes have finished before raising the transferred army.
+  add_character_flag = bel_return_host_due
+  bel_return_deliver_host = yes
+  bel_exile21_angband = yes
+ }
+}
+
+# Prefer the named ruler shown in the option. A later interaction can select anyone playable.
+bel_return_choose_other = {
+ if = {
+  limit = { scope:bel_return_other ?= { bel_return_playable_other = yes } }
+  scope:bel_return_other = { add_character_flag = bel_return_choose_ruler }
+  set_player_character = scope:bel_return_other
+  character:bel26_melkor = { bel_return_surrender = yes }
+  scope:bel_return_other = { trigger_event = bel_return.9 }
+ }
+ else = { trigger_event = bel_return.6 }
+}
+
+# A calibrated counter remains authoritative for a dormant, including destroyed, division.
+# A saved handle gives its live number even after the army stands down. An observed
+# division whose last handle has expired stays at zero. A never-raised division is intact.
+bel20_resolve_strength = {
+ save_temporary_scope_value_as = { name = bel20_aggregate value = "number_maa_soldiers_of_type(bel_ost_$ID$)" }
+ if = {
+  limit = {
+   character:bel26_melkor = { NOT = { has_variable = bel20_seen_$ID$ } }
+   NOT = { has_character_flag = bel20_observed_$ID$ }
+   OR = { has_character_flag = bel20_counter_$ID$ scope:bel20_aggregate > 0 }
+  }
+  character:bel26_melkor = { set_variable = { name = bel_return_muster_$ID$ value = scope:bel20_aggregate } }
+ }
+ else_if = {
+  limit = {
+   NOR = { has_character_flag = bel20_observed_$ID$ has_character_flag = bel20_counter_$ID$ }
+   character:bel26_melkor = { NOT = { has_variable = bel20_seen_$ID$ } }
+  }
+  character:bel26_melkor = { set_variable = { name = bel_return_muster_$ID$ value = bel19_initial_$ID$ } }
+ }
+}
+
+# Raised survivors of the old source force can become addressable again after a
+# landless transition. Only the seven exclusive historical types are subject to removal.
+bel20_retire_angband_host = {
+ every_maa_regiment = {
+  limit = { bel19_angband_host_type = yes }
+  destroy_maa_regiment = yes
+ }
+ every_army = {
+  limit = { army_owner = character:lineofsauron }
+  every_army_maa_regiment = {
+   limit = { bel19_angband_host_type = yes }
+   destroy_maa_regiment = yes
+  }
+ }
+}
+# A single deadline independent of the popup acknowledgement, for both player and AI.
+bel116_escort_morgoth = {
+ if = {
+  limit = { this = character:bel26_melkor is_alive = yes NOT = { has_character_flag = bel116_escorted_angband }
+   OR = { var:bel_return_stage ?= flag:hunger var:bel_return_stage ?= flag:balrogs var:bel_return_stage ?= flag:depart_angband var:bel_return_stage ?= flag:to_angband } }
+  if = { limit = { var:bel_return_stage ?= flag:hunger } bel_return_dismiss_spider = yes add_character_flag = bel_return_balrogs_due }
+  if = { limit = { has_character_flag = bel_return_balrogs_due } bel_return_join_balrogs = yes remove_character_flag = bel_return_balrogs_due }
+  add_character_flag = bel116_escorted_angband
+  bel109_apply_morgoth_travel = yes
+  current_travel_plan ?= { abort_travel_plan = yes }
+  set_variable = { name = bel_return_stage value = flag:to_angband }
+  bel_return_land_at = { DEST = province:8077 }
+  bel_return_angband_arrival = yes
+ }
+}

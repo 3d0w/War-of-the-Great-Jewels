@@ -1,0 +1,21 @@
+﻿bel138_corrupt_eldar_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds" }
+ desc = bel138_corrupt_eldar_decision_desc
+ selection_tooltip = bel138_corrupt_eldar_decision_tooltip
+ confirm_text = bel138_corrupt_eldar_decision_confirm
+ major = no
+ sort_order = 110
+ ai_check_interval = 12
+ is_shown = { this = character:bel26_melkor is_alive = yes is_adult = yes }
+ is_valid = {
+  is_imprisoned = no
+  custom_description = { text = bel139_ready NOT = { has_character_flag = bel138_corruption_cooldown } }
+  custom_description = { text = bel139_captive any_prisoner = { bel138_can_be_corrupted_trigger = yes } }
+ }
+ effect = {
+  bel138_build_prisoner_list_effect = yes
+  trigger_event = bel138.1
+ }
+ ai_potential = { always = yes }
+ ai_will_do = { base = 100 }
+}

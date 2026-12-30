@@ -1,0 +1,9 @@
+belalpha16_umaiar_court = {
+ if = { limit = { game_start_date = 4972.1.1 }
+ character:belalpha16_morthur = { if = { limit = { is_alive = yes } set_immortal_age = 35 if = { limit = { is_ruler = no } character:bel26_melkor = { add_courtier = prev } } } }
+ character:belalpha16_gorthul = { if = { limit = { is_alive = yes } set_immortal_age = 35 if = { limit = { is_ruler = no } character:bel26_melkor = { add_courtier = prev } } } }
+ character:belalpha16_hurath = { if = { limit = { is_alive = yes } set_immortal_age = 35 if = { limit = { is_ruler = no } character:bel26_melkor = { add_courtier = prev } } } }
+ character:belalpha16_durzag = { if = { limit = { is_alive = yes } set_immortal_age = 35 if = { limit = { is_ruler = no } character:bel26_melkor = { add_courtier = prev } } } }
+ character:belalpha16_narthur = { if = { limit = { is_alive = yes } set_immortal_age = 35 if = { limit = { is_ruler = no } character:bel26_melkor = { add_courtier = prev } } } }
+ }
+}

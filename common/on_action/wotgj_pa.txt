@@ -1,0 +1,68 @@
+﻿# Fallback for dead event recipients only. Never preempt an anniversary in its due year.
+yearly_global_pulse = { on_actions = { wotgj_pa_recover } }
+wotgj_pa_recover = {
+ trigger = { wotgj_pa_bookmarks = yes has_global_variable = wotgj_pa_found }
+ effect = {
+  wotgj_pa_resume_early_prologue = yes
+  if = { limit = { wotgj_pa_return_pending = yes current_year > global_var:wotgj_pa_return_year }
+   wotgj_pa_return = yes
+  }
+  else_if = { limit = { wotgj_pa_dru_pending = yes current_year > global_var:wotgj_pa_dru_year }
+   wotgj_pa_dru_departure = yes
+  }
+  # A dead event recipient cannot deliver the next-day confirmation.
+  if = { limit = { has_global_variable = wotgj_pa_checks NOT = { has_global_variable = wotgj_pa_announced } }
+   wotgj_pa_check_titles = yes
+  }
+  if = { limit = { has_global_variable = wotgj_pa_home NOT = { has_global_variable = wotgj_pa_ordered } }
+   wotgj_pa_dispatch_offer = yes
+  }
+  # Only an expedition that has reached the Halls with its own camp.
+  if = {
+   limit = {
+    has_global_variable = wotgj_pa_at_echo
+    has_global_variable = wotgj_pa_marching
+    character:bel_awake_fankil ?= {
+     is_alive = yes
+     has_variable = wotgj_pa_north_title
+     NOR = { has_variable = bel136_goal has_variable = bel136_arrival }
+    }
+   }
+   character:bel_awake_fankil = { wotgj_pa_echo_arrival = yes }
+  }
+ }
+}
+
+on_birthday = { on_actions = { wotgj_pa_heir_adult wotgj_pa_late_leader } }
+wotgj_pa_heir_adult = {
+ trigger = {
+  wotgj_pa_bookmarks = yes has_global_variable = wotgj_pa_home
+  age = 16 is_alive = yes is_ruler = no is_imprisoned = no
+  OR = { has_character_flag = wotgj_pa_born_ermon_child1 has_character_flag = wotgj_pa_born_elmir_child1 }
+  father ?= { is_alive = yes is_landless_adventurer = yes is_ai = yes }
+  is_courtier_of = father
+ }
+ effect = {
+  save_scope_as = wotgj_pa_adult_heir
+  father = { set_designated_heir_unsafe = scope:wotgj_pa_adult_heir }
+ }
+}
+
+wotgj_pa_late_leader = {
+ trigger = {
+  has_global_variable = wotgj_pa_disbanded
+  age = 16
+  wpc_pa_house_pending = yes
+  wotgj_pa_can_lead = yes
+  wpc_pa_after_victory = yes
+  OR = {
+   AND = { has_global_variable = wpc_pa_waiting_beor house ?= house:house_dynasty_beor }
+   AND = { has_global_variable = wpc_pa_waiting_haleth house ?= house:house_dynasty_haleth }
+   AND = { has_global_variable = wpc_pa_waiting_hador house ?= house:house_hador }
+   AND = { has_global_variable = wpc_pa_waiting_talathrim house ?= house:house_bel_awake_house_talathrim }
+   AND = { has_global_variable = wpc_pa_waiting_ulfang house ?= house:house_bel_awake_house_ulfang }
+   AND = { has_global_variable = wpc_pa_waiting_lorgan house ?= house:house_bel_awake_house_lorgan }
+  }
+ }
+ effect = { wotgj_pa_release_sons = yes }
+}

@@ -1,0 +1,32 @@
+﻿# The vows and combat rosters remain authoritative if CK3 cannot represent
+# a camp or if a signatory already belongs to someone else's confederation.
+wpc_confederations_running = {
+ has_global_variable = wpc_active
+ has_global_variable = wpc_confederations_started
+ wotgj_pa_bookmarks = yes
+}
+
+wpc_confederations_candidate = {
+ is_alive = yes
+ OR = { is_ruler = yes is_landless_adventurer = yes }
+ is_wastelands = no
+ has_character_flag = wpc_$SIDE$_member
+ NOT = { has_character_flag = wpc_$OTHER$_member }
+ is_confederation_member = no
+ OR = {
+  AND = { is_landed = yes is_independent_ruler = yes }
+  is_landless_adventurer = yes
+ }
+}
+
+# Character. Match the RiE join callback. Tribute to an external ruler
+# (e.g. Fankil's tribute to Morgoth) is not an internal hierarchy.
+wpc_confederations_incompatible = {
+ OR = {
+  this = $CANDIDATE$
+  any_liege_or_above = { this = $CANDIDATE$ }
+  any_tributary = { this = $CANDIDATE$ }
+  is_tributary_of_suzerain_or_above = $CANDIDATE$
+  is_at_war_with = $CANDIDATE$
+ }
+}

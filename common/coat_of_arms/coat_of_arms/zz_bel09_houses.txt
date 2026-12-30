@@ -1,0 +1,51 @@
+﻿house_bel09_denethor = {
+	pattern = "pattern_solid.dds"
+	color1 = white
+	color2 = yellow
+	color3 = black
+	colored_emblem = {
+		color1 = white
+		texture = "ce_cc_edain_border_09.dds"
+		instance = {
+			depth = 1.010000
+		}
+	}
+	colored_emblem = {
+		color1 = green
+		color2 = black
+		texture = "ce_dol_tinereb.dds"
+		instance = {
+			scale = {
+				0.86
+				0.86
+			}
+		}
+	}
+}
+house_bel09_bornmir = {
+	pattern = "pattern__solid_designer.dds"
+	color1 = rgb {
+		6
+		95
+		78
+	}
+	color2 = white
+	color3 = black
+	colored_emblem = {
+		color1 = white
+		texture = "ce__empty_designer.dds"
+		instance = {
+			scale = {
+				0.860000
+				0.860000
+			}
+			depth = 1.010000
+			rotation = 135
+		}
+	}
+	colored_emblem = {
+		color1 = grey
+		color2 = white
+		texture = "ce_dol_tinereb.dds"
+	}
+}

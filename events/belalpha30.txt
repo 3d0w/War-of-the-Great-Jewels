@@ -1,0 +1,58 @@
+namespace = belalpha30
+belalpha30.1 = {
+ type = character_event theme = elven title = belalpha30.1.t desc = belalpha30.1.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = character:lineofnestraden1 }
+ lower_left_portrait = { character = character:lineofmeglasul2 }
+ trigger = { this = character:lineofmeglasul1 is_alive = yes has_title = title:d_laamp_belalpha29_cuind OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } NOT = { has_character_flag = belalpha30_cuind_intro_seen } }
+ immediate = { add_character_flag = belalpha30_cuind_intro_seen }
+ option = { name = belalpha30.1.a  hidden_effect = { trigger_event = { id = belalpha37.14 days = 1 } } }
+}
+belalpha30.10 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe3 is_alive = yes NOT = { has_character_flag = belalpha30_scouts_reported } }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha30.10 days = 1 } }
+  else = {
+   add_character_flag = belalpha30_scouts_reported
+   if = { limit = { character:bel26_melkor = { is_alive = yes } }
+    character:bel26_melkor = { add_character_flag = belalpha30_exiles_spotted trigger_event = { id = belalpha30.11 days = 1 } }
+   }
+   else = { trigger_event = belalpha30.13 }
+  }
+ }
+}
+belalpha30.11 = {
+ type = character_event theme = orcs title = belalpha30.11.t desc = belalpha30.11.desc
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:lineofsauron }
+ lower_left_portrait = { character = character:lineoffinwe3 }
+ trigger = { this = character:bel26_melkor is_alive = yes has_character_flag = belalpha30_exiles_spotted NOT = { has_character_flag = belalpha30_assault_decided } NOT = { has_character_flag = belalpha30_assault_window_open } character:lineoffinwe3 = { is_alive = yes } }
+ immediate = { add_character_flag = belalpha30_assault_window_open }
+ option = {
+  name = belalpha30.11.a ai_chance = { base = 100 }
+  hidden_effect = { remove_character_flag = belalpha30_assault_window_open add_character_flag = belalpha30_assault_decided add_character_flag = belalpha30_send_raiders }
+  start_war = { cb = belalpha23_linhithui_ambush target = character:lineoffinwe3 }
+  show_as_tooltip = {
+   spawn_army = { name = belalpha23_raiders location = province:8207 origin = province:8077 uses_supply = no inheritable = no
+    men_at_arms = { type = belalpha23_ambush_rabble men = { value = 50000 multiply = bel33_evil_host_factor round = yes } }
+   }
+  }
+  hidden_effect = { character:lineoffinwe3 = { trigger_event = belalpha24.1 } }
+ }
+ option = {
+  name = belalpha30.11.b ai_chance = { base = 0 }
+  hidden_effect = { remove_character_flag = belalpha30_assault_window_open add_character_flag = belalpha30_assault_decided add_character_flag = belalpha30_declined_assault character:lineoffinwe3 = { trigger_event = { id = belalpha30.13 days = 1 } } }
+ }
+}
+belalpha30.13 = {
+ type = character_event theme = elven title = belalpha30.13.t desc = belalpha30.13.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = character:lineoffeanor1 }
+ trigger = { this = character:lineoffinwe3 is_alive = yes NOT = { has_character_flag = belalpha30_peaceful_choice } }
+ immediate = { bel1497_raise_feanor_host = yes }
+ option = { name = belalpha29.21.a ai_chance = { base = 0 } hidden_effect = { add_character_flag = belalpha30_peaceful_choice add_character_flag = belalpha34_arc_closed character:lineoffinwe5 = { trigger_event = { id = belalpha34.1 days = 1 } } } }
+ option = { name = belalpha29.initial_barad.a ai_chance = { base = 100 } hidden_effect = { add_character_flag = belalpha30_peaceful_choice } belalpha29_begin_barad = yes }
+}

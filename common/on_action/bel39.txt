@@ -1,0 +1,71 @@
+﻿on_game_start_after_lobby = { on_actions = { bel39_historical_doom } }
+yearly_global_pulse = { on_actions = { bel39_historical_doom } }
+bel39_historical_doom = {
+ trigger = { OR = { game_start_date = 4972.1.1 game_start_date = 5118.3.20 } NOT = { has_global_variable = bel39_historical_done } }
+ effect = {
+  set_global_variable = bel39_historical_done
+  # Preserve only the separate legacy start's roster.
+  if = { limit = { game_start_date = 4972.1.1 }
+   character:lineofmahtan1 ?= { bel39_historical_mark = yes }
+   character:lineofmahtan2 ?= { bel39_historical_mark = yes }
+  }
+  character:lineofnemcraft ?= { bel39_historical_mark = yes }
+  character:lineofrumil1 ?= { bel39_historical_mark = yes }
+  character:lineofrumil2 ?= { bel39_historical_mark = yes }
+  character:lineofrumil3 ?= { bel39_historical_mark = yes }
+
+  every_living_character = { limit = { OR = {
+    has_character_flag = belalpha18_noldor_exile
+    AND = { culture = culture:noldor has_character_modifier = valar_ban_modifier }
+    AND = { game_start_date = 5118.3.20 has_character_modifier = bel38_doom wotgj_va_aman_court = yes }
+   } }
+   bel39_historical_mark = yes
+  }
+  character:lineofainarion1 ?= { bel39_historical_mark = yes }
+  character:lineofamonnil1 ?= { bel39_historical_mark = yes }
+  character:lineofaranwe1 ?= { bel39_historical_mark = yes }
+  character:lineofecthelion ?= { bel39_historical_mark = yes }
+  character:lineofegalmoth ?= { bel39_historical_mark = yes }
+  character:lineoferestor ?= { bel39_historical_mark = yes }
+  character:lineoffaelivrin1 ?= { bel39_historical_mark = yes }
+  character:lineoffaelivrin2 ?= { bel39_historical_mark = yes }
+  character:lineoffaelivrin3 ?= { bel39_historical_mark = yes }
+  character:lineoffaelivrin5 ?= { bel39_historical_mark = yes }
+  character:lineoffaelivrin6 ?= { bel39_historical_mark = yes }
+  character:lineoffaelivrin7 ?= { bel39_historical_mark = yes }
+  character:lineoffeanor1 ?= { bel39_historical_mark = yes }
+  character:lineoffeanor10 ?= { bel39_historical_mark = yes }
+  character:lineoffeanor2 ?= { bel39_historical_mark = yes }
+  character:lineoffeanor3 ?= { bel39_historical_mark = yes }
+  character:lineoffeanor4 ?= { bel39_historical_mark = yes }
+  character:lineoffeanor6 ?= { bel39_historical_mark = yes }
+  character:lineoffeanor8 ?= { bel39_historical_mark = yes }
+  character:lineoffeanor9 ?= { bel39_historical_mark = yes }
+  character:lineoffinarfin1 ?= { bel39_historical_mark = yes }
+  character:lineoffinarfin2 ?= { bel39_historical_mark = yes }
+  character:lineoffinarfin3 ?= { bel39_historical_mark = yes }
+  character:lineoffinarfin4 ?= { bel39_historical_mark = yes }
+  character:lineoffinarfin5 ?= { bel39_historical_mark = yes }
+  character:lineoffingolfin1 ?= { bel39_historical_mark = yes }
+  character:lineoffingolfin2 ?= { bel39_historical_mark = yes }
+  character:lineoffingolfin3 ?= { bel39_historical_mark = yes }
+  character:lineoffingolfin4 ?= { bel39_historical_mark = yes }
+  character:lineoffingolfin5 ?= { bel39_historical_mark = yes }
+  character:lineoffinwe3 ?= { bel39_historical_mark = yes }
+  character:lineoffinwe5 ?= { bel39_historical_mark = yes }
+  character:lineoffinwe7 ?= { bel39_historical_mark = yes }
+  character:lineofgaldortree ?= { bel39_historical_mark = yes }
+  character:lineofgildor ?= { bel39_historical_mark = yes }
+  character:lineofglorfindel ?= { bel39_historical_mark = yes }
+  character:lineofguilin1 ?= { bel39_historical_mark = yes }
+  character:lineofinglor1 ?= { bel39_historical_mark = yes }
+  character:lineoflauriel ?= { bel39_historical_mark = yes }
+  character:lineofmalantur11 ?= { bel39_historical_mark = yes }
+  character:lineofmithrimion1 ?= { bel39_historical_mark = yes }
+  character:lineofnacilionvector ?= { bel39_historical_mark = yes }
+  character:lineoforodreth1 ?= { bel39_historical_mark = yes }
+  character:lineofpenlod1 ?= { bel39_historical_mark = yes }
+  character:lineofpenlod2 ?= { bel39_historical_mark = yes }
+  character:lineofrauggoth ?= { bel39_historical_mark = yes }
+ }
+}

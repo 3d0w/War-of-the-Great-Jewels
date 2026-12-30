@@ -1,0 +1,88 @@
+﻿# Both actions close at the end of the diplomatic struggle. The company
+# title, rather than a particular founder or an expiring character flag,
+# identifies a claimant and the territorial kingdom that furnished the host.
+wpc_arsenals_company = {
+ is_landless_adventurer = yes
+ primary_title ?= {
+  var:wpc_claimed_kingdom ?= {
+   OR = {
+    this = title:k_nargubraz
+    this = title:k_baraz_lagil
+    this = title:k_gamil_nala
+    this = title:k_kibilzahar
+   }
+  }
+ }
+}
+# Only the sworn king may open the arsenal. Ignore his titular kingdom
+# and all claimant camps. The lock travels with the territorial crown.
+wpc_arsenals_available_for = {
+ has_title = title:$CROWN$
+ NOT = { title:$CROWN$ = { has_variable = wpc_arsenals_committed } }
+ OR = {
+  AND = { has_character_flag = wpc_light_member title:$CROWN$ = { has_variable = wpc_sworn_light } }
+  AND = { has_character_flag = wpc_dark_member title:$CROWN$ = { has_variable = wpc_sworn_dark } }
+ }
+}
+wpc_arsenals_shown = {
+ wpc_defence_open = yes
+ is_dwarf = yes
+ is_landed = yes
+ is_landless_adventurer = no
+ OR = {
+  wpc_arsenals_available_for = { CROWN = k_nargubraz }
+  wpc_arsenals_available_for = { CROWN = k_baraz_lagil }
+  wpc_arsenals_available_for = { CROWN = k_gamil_nala }
+  wpc_arsenals_available_for = { CROWN = k_kibilzahar }
+ }
+}
+# Both the signatory and the receiving leader can have inherited since
+# the oath. The two leadership seats, never the two founders, are used.
+wpc_arsenals_recipient_exists = {
+ OR = {
+  AND = {
+   has_character_flag = wpc_light_member
+   NOT = { has_character_flag = wpc_dark_member }
+   wpc_dwarf_volunteer_light = yes
+   exists = title:k_pal_avari.holder.capital_province
+  }
+  AND = {
+   has_character_flag = wpc_dark_member
+   NOT = { has_character_flag = wpc_light_member }
+   wpc_dwarf_volunteer_dark = yes
+   exists = title:c_bel166_echo_01.holder.capital_province
+  }
+ }
+}
+wpc_arsenals_dissent_shown = {
+ wpc_defence_open = yes
+ is_dwarf = yes
+ wpc_arsenals_company = yes
+
+}
+wpc_arsenals_rival = {
+ exists = domicile.domicile_location
+ OR = {
+  AND = {
+   has_character_flag = wpc_light_member
+   NOT = { has_character_flag = wpc_dark_member }
+   primary_title.var:wpc_claimed_kingdom.holder ?= {
+    wpc_participant = yes
+    has_character_flag = wpc_dark_member
+    NOT = { has_character_flag = wpc_light_member }
+   }
+  }
+  AND = {
+   has_character_flag = wpc_dark_member
+   NOT = { has_character_flag = wpc_light_member }
+   primary_title.var:wpc_claimed_kingdom.holder ?= {
+    wpc_participant = yes
+    has_character_flag = wpc_light_member
+    NOT = { has_character_flag = wpc_dark_member }
+   }
+  }
+ }
+}
+wpc_arsenals_ready = {
+ primary_title ?= { NOT = { has_variable = wpc_arsenals_delay } }
+}

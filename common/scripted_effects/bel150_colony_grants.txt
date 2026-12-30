@@ -1,0 +1,71 @@
+﻿# County. Only replace technical placeholders, preserving any actual inhabitants.
+bel150_populate_colony = {
+	if = {
+		limit = { culture = culture:wastelands }
+		bel125_set_colony_population = { RULER = $FOUNDER$ }
+	}
+	if = {
+		limit = { faith = faith:faith_wastelands_pagan }
+		set_county_faith = $FOUNDER$.faith
+	}
+}
+
+# Character. Use the founder mappings, including Angband and the fallen Eldar.
+# For other restricted rulers prefer an existing, ordinary population.
+bel150_colony_grantee_culture = {
+	if = {
+		limit = { OR = { bel147_uses_angband_colonists = yes restricted_culture = no } }
+		bel125_colonist_culture = yes
+	}
+	else_if = {
+		limit = { $TITLE$.culture ?= { restricted_culture_culture = no } }
+		$TITLE$.culture = { save_scope_as = bel125_colonists }
+	}
+	else_if = {
+		limit = { OR = { is_maiar_fallen = yes is_nazgul = yes } }
+		culture:angband_orcs = { save_scope_as = bel125_colonists }
+	}
+	else = {
+		# Same non-Ainu population as the Valinor court template.
+		culture:vanyar = { save_scope_as = bel125_colonists }
+	}
+}
+
+# Character. CK3 can create a local grantee in engine code. Fix a placeholder
+# in place before native cleanup, without a second title transfer.
+bel150_fix_placeholder_grant = {
+	if = {
+		limit = {
+			OR = { is_wastelands = yes faith = faith:faith_wastelands_pagan }
+			bel130_bombadil_realm = no
+			exists = $GIVER$
+			exists = $TITLE$
+			$GIVER$ = { bel150_colony_character = yes }
+			$TITLE$ = {
+				tier <= tier_county
+				holder = prev
+				title_province ?= {
+					has_holding = yes
+					NOT = { has_holding_type = wastelands_holding }
+				}
+			}
+		}
+		if = {
+			limit = { is_wastelands = yes }
+			$GIVER$ = { bel150_colony_grantee_culture = { TITLE = $TITLE$ } }
+			set_culture = scope:bel125_colonists
+			if = { limit = { has_trait = wastelands } remove_trait = wastelands }
+			if = {
+				limit = { $TITLE$ = { tier = tier_county } }
+				lotr_character_template_age_traits_effect = { MAX = middle_age MIN = young_age }
+			}
+		}
+		set_character_faith = $GIVER$.faith
+		$TITLE$ = {
+			if = {
+				limit = { tier = tier_county }
+				bel150_populate_colony = { FOUNDER = $GIVER$ }
+			}
+		}
+	}
+}

@@ -1,0 +1,12 @@
+on_game_start_after_lobby = { on_actions = { belalpha44_exiles_at_start } }
+yearly_global_pulse = { on_actions = { belalpha44_exiles_at_start } }
+belalpha44_exiles_at_start = {
+ trigger = { game_start_date = 4972.1.1 NOT = { has_global_variable = belalpha44_valar_ban_initialized } }
+ effect = {
+  every_living_character = {
+   limit = { has_character_flag = belalpha18_noldor_exile }
+   belalpha44_apply_valar_ban = yes
+  }
+  set_global_variable = { name = belalpha44_valar_ban_initialized value = yes }
+ }
+}

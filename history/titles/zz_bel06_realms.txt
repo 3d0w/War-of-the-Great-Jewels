@@ -1,0 +1,252 @@
+d_bel_thangorodrim = {
+	4906.1.1 = {
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+d_west_bight = {
+	4906.1.1 = {
+		holder = lineofbelweg4
+		government = elven_government
+		liege = k_lothlorien
+	}
+
+	4972.1.1 = {
+		liege = k_lothlorien
+	
+		holder = lineofbelweg4
+		government = elven_government
+	}
+
+	5118.3.20 = {
+		liege = k_lothlorien
+	
+		holder = lineofbelweg4
+		government = elven_government
+	}
+
+	5593.1.1 = {
+		liege = k_anduin_vale
+	}
+}
+d_furuk_urd = {
+	4906.1.1 = {
+ holder = 0 liege = 0
+}
+
+ 4972.1.1 = {
+ holder = 0 liege = 0
+ }
+
+ 5003.1.1 = {
+		holder = lineofthrar0e
+		government = feudal_government
+		liege = k_barazimab_ul
+	}
+
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+	}
+}
+d_maibrik_zudnu = {
+	4906.1.1 = {
+ holder = 0 liege = 0
+}
+
+ 4972.1.1 = {
+ holder = 0 liege = 0
+ }
+
+ 5003.1.1 = {
+		holder = lineofthrar0e
+		government = feudal_government
+		liege = k_barazimab_ul
+	}
+
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+	}
+}
+
+d_bel_angband = {
+ 4906.1.1 = { holder = lineofsauron liege = k_bel_angband government = feudal_government }
+ 4972.1.1 = { holder = bel26_melkor liege = k_bel_angband government = feudal_government }
+}
+
+d_bel_thangorodrim_annun = {
+ 4906.1.1 = { holder = belalpha16_gorthul liege = k_bel_angband government = orcish_government }
+ 4972.1.1 = { holder = belalpha16_gorthul liege = k_bel_angband government = orcish_government }
+}
+
+d_bel_thangorodrim_rhun = {
+ 4906.1.1 = { holder = belalpha16_hurath liege = k_bel_angband government = orcish_government }
+ 4972.1.1 = { holder = belalpha16_hurath liege = k_bel_angband government = orcish_government }
+}
+
+d_bel_gate_angband = {
+ 4906.1.1 = { holder = belalpha16_durzag liege = k_bel_angband government = orcish_government }
+ 4972.1.1 = { holder = belalpha16_durzag liege = k_bel_angband government = orcish_government }
+}
+
+d_warnelath = {
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = k_lothlorien
+		government = elven_government
+	}
+	4906.1.1 = {
+		holder = lineofbelweg3
+		government = elven_government
+		liege = k_lothlorien
+	}
+	4972.1.1 = {
+		liege = k_lothlorien
+	
+		holder = lineofbelweg3
+		government = elven_government
+	}
+	5118.3.20 = {
+		liege = k_lothlorien
+	
+		holder = lineofbelweg3
+		government = elven_government
+	}
+	5593.1.1 = {
+		liege = k_anduin_vale
+	}
+	10890.1.1 = {
+		holder = linefram2
+		de_jure_liege = e_anduin_vale
+		government = feudal_government
+	}
+	10956.1.1 = {
+		holder = linefram3
+	}
+	10967.1.1 = {
+		holder = linefram4
+	}
+	11010.1.1 = {
+		holder = linefram5
+	}
+	11013.1.1 = {
+		holder = 0
+	}
+	11545.1.1 = {
+		holder = lineleofring1
+		government = tribal_government
+	}
+	11556.10.22 = {
+		holder = lineleofring2
+	}
+	11575.9.17 = {
+		holder = lineleofring3
+	}
+	11580.1.1 = {
+		holder = 0
+	}
+	11940.1.1 = {
+		holder = lineofherimundi1
+		government = tribal_government
+	}
+	11980.4.26 = {
+		holder = lineofherimundi2
+	}
+	12010.8.5 = {
+		holder = lineofherimundi4
+	}
+	12029.10.27 = {
+		holder = lineofherimundi6
+	}
+	12084.3.8 = {
+		holder = lineofherimundi14
+		liege = k_anduin_vale
+	}
+	12128.5.28 = {
+		holder = lineofherimundi16
+	}
+	12160.6.13 = {
+		holder = lineofherimundi18
+	}
+}
+
+d_drownholt = {
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = k_lothlorien
+		government = elven_government
+	}
+	4906.1.1 = {
+		holder = lineofbelweg3
+		government = elven_government
+		liege = k_lothlorien
+	}
+	4972.1.1 = {
+		liege = k_lothlorien
+	
+		holder = lineofbelweg3
+		government = elven_government
+	}
+	5118.3.20 = {
+		liege = k_lothlorien
+	
+		holder = lineofbelweg3
+		government = elven_government
+	}
+	5593.1.1 = {
+		liege = k_anduin_vale
+	}
+	11754.11.14 = {
+		holder = linewistaning5
+	}
+	11783.11.26 = {
+		holder = linewistaning6
+	}
+	11835.3.10 = {
+		holder = linewistaning7
+	}
+	11861.11.26 = {
+		holder = linehardingas1
+	}
+	11874.3.24 = {
+		holder = linehardingas3
+	}
+	11912.11.4 = {
+		holder = linehardingas5
+	}
+	11936.6.2 = {
+		holder = linehardingas7
+	}
+	11977.2.13 = {
+		holder = linehardingas9
+	}
+	12016.10.15 = {
+		holder = linehardingas11
+	}
+	12027.7.12 = {
+		holder = linehardingas14
+	}
+	12052.3.28 = {
+		holder = linehardingas15
+	}
+	12052.4.6 = {
+		holder = lineofguthmunding7
+	}
+	12066.10.3 = {
+		holder = lineofguthmunding28
+	}
+	12074.6.2 = {
+		holder = lineofguthmunding30
+	}
+	12144.3.16 = {
+		holder = lineofguthmunding32
+	}
+}

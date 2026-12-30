@@ -1,0 +1,118 @@
+﻿namespace = bel121_exodus
+bel121_exodus.1 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes has_character_flag = bel121_route_watch }
+ immediate = { bel121_native_route_tick = yes }
+}
+bel121_exodus.2 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes has_character_flag = bel121_sea_pending has_variable = bel34_destination }
+ immediate = { bel121_land_sea = yes }
+}
+bel121_exodus.3 = { type = character_event hidden = yes immediate = { bel121_feanor_sea_end = yes } }
+bel121_exodus.4 = { type = character_event hidden = yes immediate = { bel121_feanor_ice_end = yes } }
+bel121_exodus.5 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel121_feanor_company_travelling = yes } trigger_event = { id = bel121_exodus.5 days = 2 } }
+  else = {
+   bel34_company = { DO = "bel121_ice_route = yes" }
+   trigger_event = { id = bel121_exodus.4 days = 2 }
+  }
+ }
+}
+bel121_exodus.6 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { OR = { bel34_en_route = yes AND = { has_global_variable = bel40_younger character:lineoffinwe8 ?= { is_alive = yes bel34_en_route = yes } } } } trigger_event = { id = bel121_exodus.6 days = 2 } }
+  else = {
+   bel40_company = { DO = "bel135_mithrim_landing = yes" }
+   belalpha36_announce_return = yes
+   if = { limit = { has_global_variable = bel41_finarfin character:lineoffinwe8 ?= { is_alive = yes exists = domicile } } character:lineoffinwe8 = { trigger_event = bel41.11 } }
+   else = { trigger_event = bel40.11 }
+  }
+ }
+}
+bel121_exodus.7 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { OR = { bel34_en_route = yes AND = { has_global_variable = bel41_ice character:lineoffinwe8 ?= { is_alive = yes bel34_en_route = yes } } AND = { has_global_variable = bel42_with_fingolfin character:elewen_himring ?= { is_alive = yes bel34_en_route = yes } } } } trigger_event = { id = bel121_exodus.7 days = 2 } }
+  else = { bel36_disembark = { DEST = province:8173 } if = { limit = { bel_pre_exile_bookmark = yes } bel121_noldor_ice_loss = yes if = { limit = { has_global_variable = bel41_ice } character:lineoffinwe8 ?= { bel121_noldor_ice_loss = yes } } } trigger_event = belalpha36.1 }
+ }
+}
+bel121_exodus.8 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { OR = { bel34_en_route = yes AND = { has_global_variable = bel41_ice character:lineoffinwe8 ?= { is_alive = yes bel34_en_route = yes } } AND = { has_global_variable = bel42_with_fingolfin character:elewen_himring ?= { is_alive = yes bel34_en_route = yes } } } } trigger_event = { id = bel121_exodus.8 days = 2 } }
+  else = { trigger_event = belalpha31.61 }
+ }
+}
+bel121_exodus.9 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel121_exodus.9 days = 2 } }
+  else = { bel36_disembark = { DEST = province:8207 } trigger_event = belalpha22.2 }
+ }
+}
+bel121_exodus.10 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel121_exodus.10 days = 2 } }
+  else = { bel36_disembark = { DEST = province:9682 } trigger_event = belalpha29.30 }
+ }
+}
+bel121_exodus.11 = {
+ type = character_event theme = elven title = bel23.8.t desc = bel121_choice_d left_portrait = root
+ trigger = { is_alive = yes bel121_group_member = yes NOT = { has_character_flag = bel121_choice_done } }
+ option = { name = bel23.8.a ai_chance = { base = 100 } hidden_effect = { add_character_flag = bel121_choice_done character:lineoffinwe3 ?= { if = { limit = { has_character_flag = bel36_choice_pending } remove_character_flag = bel36_choice_pending add_character_flag = bel36_decided } } bel121_settle_group = { SELF = yes } set_global_variable = bel_aman_arc_ended belalpha36_announce_return = yes } }
+ option = { name = bel23.8.b ai_chance = { base = 0 } hidden_effect = { character:lineoffinwe3 ?= { if = { limit = { has_character_flag = bel36_choice_pending } remove_character_flag = bel36_choice_pending add_character_flag = bel36_decided } } bel121_choose_adventure = yes set_global_variable = bel_aman_arc_ended belalpha36_announce_return = yes } }
+}
+bel121_exodus.12 = {
+ type = character_event theme = elven title = bel121_union_t desc = bel121_union_d left_portrait = root
+ trigger = { is_alive = yes is_ai = no has_character_flag = bel120_union_completed }
+ option = { name = bel120_union_a }
+}
+bel121_exodus.13 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel121_exodus.13 days = 2 } }
+  else = { remove_variable = bel34_destination bel121_return_finarfin_finish = yes remove_character_flag = bel121_returning_home }
+ }
+}
+bel121_exodus.14 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel121_ingwe_travelling = yes } trigger_event = { id = bel121_exodus.14 days = 2 } }
+  else = { bel163_company = { DO = "bel121_ice_route = yes" } trigger_event = { id = bel121_exodus.15 days = 2 } }
+ }
+}
+bel121_exodus.15 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel121_ingwe_travelling = yes } trigger_event = { id = bel121_exodus.15 days = 2 } }
+  else = { bel163_company = { DO = "bel36_disembark = { DEST = province:8173 } bel163_ice_loss = yes" } trigger_event = bel163.5 }
+ }
+}
+bel121_exodus.16 = {
+ type = character_event hidden = yes
+ immediate = { if = { limit = { bel121_manwe_travelling = yes } trigger_event = { id = bel121_exodus.16 days = 2 } } else = { trigger_event = bel166.4 } }
+}
+bel121_exodus.17 = {
+ type = character_event hidden = yes
+ immediate = { if = { limit = { bel121_manwe_travelling = yes } trigger_event = { id = bel121_exodus.17 days = 2 } } else = { trigger_event = bel166.3 } }
+}
+bel121_exodus.18 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { OR = { bel34_en_route = yes AND = { NOT = { has_global_variable = bel42_refused } character:lineoffinwe3 ?= { bel121_feanor_company_travelling = yes } } } } trigger_event = { id = bel121_exodus.18 days = 2 } }
+  else = { trigger_event = bel42.2 }
+ }
+}
+
+bel121_exodus.19 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel121_feanor_company_travelling = yes } trigger_event = { id = bel121_exodus.19 days = 2 } }
+  else = { bel34_company = { DO = "bel135_mithrim_landing = yes" } bel36_feanor_arrival = yes }
+ }
+}

@@ -1,0 +1,10 @@
+bel128_116_landmarks = {
+ if = {
+  limit = { title:c_caras_torn.holder ?= { this = character:lineoflanthir1 is_alive = yes } }
+  province:3911 = {
+   if = { limit = { NOT = { has_holding_type = elven_holding } } set_holding_type = elven_holding }
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = wonder_quartz_hall }
+   if = { limit = { NOT = { has_building = wonder_quartz_hall } } add_special_building = wonder_quartz_hall }
+  }
+ }
+}

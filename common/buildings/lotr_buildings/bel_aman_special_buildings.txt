@@ -1,0 +1,84 @@
+﻿bel_two_trees = {
+	type = special
+	type_icon = "icon_wonder_thranduil_hall.dds"
+	asset = {
+		type = pdxmesh
+		name = "bel_two_trees_mesh"
+	}
+	construction_time = very_slow_construction_time
+	cost_gold = 1000
+	can_construct_potential = {
+		always = no
+	}
+	province_modifier = {
+		monthly_income = 3
+		defender_holding_advantage = 10
+	}
+	ai_value = {
+		base = 100
+	}
+	county_modifier = {
+		development_growth_factor = 0.4
+		tax_mult = 0.2
+	}
+	character_modifier = {
+		monthly_piety = 2
+		monthly_prestige = 1
+		monthly_learning_lifestyle_xp_gain_mult = 0.2
+		learning = 2
+	}
+}
+bel_formenos = {
+	type = special
+	type_icon = "icon_wonder_numenorean_tower.dds"
+	construction_time = very_slow_construction_time
+	cost_gold = 1000
+	can_construct_potential = {
+		always = no
+	}
+	province_modifier = {
+		fort_level = 6
+		defender_holding_advantage = 15
+		monthly_income = 2
+	}
+	max_garrison = 1500
+	ai_value = {
+		base = 100
+	}
+	county_modifier = {
+		development_growth_factor = 0.2
+		supply_limit_mult = 0.3
+	}
+	character_modifier = {
+		monthly_prestige = 1
+		martial = 1
+		monthly_crafting_lifestyle_xp_gain_mult = 0.3
+	}
+}
+bel_ring_of_doom = {
+	type = special
+	type_icon = "icon_wonder_thranduil_hall.dds"
+	construction_time = very_slow_construction_time
+	cost_gold = 1000
+	can_construct_potential = {
+		always = no
+	}
+	province_modifier = {
+		monthly_income = 2
+		defender_holding_advantage = 20
+	}
+	ai_value = {
+		base = 100
+	}
+	county_modifier = {
+		development_growth_factor = 0.3
+		county_opinion_add = 20
+	}
+	character_modifier = {
+		monthly_prestige = 2
+		monthly_piety = 2
+		diplomacy = 3
+		vassal_opinion = 10
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.2
+	}
+}

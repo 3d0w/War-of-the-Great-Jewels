@@ -1,0 +1,642 @@
+﻿# Read event soldiers separately from the paid men-at-arms. A visible, empty
+# regiment is evidence of zero, not a reason to resurrect the initial host.
+bel120_read_story_type = {
+ set_variable = { name = bel120_story_$KIND$ value = 0 }
+ set_variable = { name = bel120_paid_$KIND$ value = 0 }
+ set_variable = { name = bel120_seen_$KIND$ value = 0 }
+ every_in_list = {
+  variable = bel119_census_refs
+  limit = { regiment_owner ?= scope:bel119_census_owner is_maa_type = $UNIT$ }
+  save_scope_value_as = { name = bel120_live_men value = maa_current_troops_count }
+  if = { limit = { is_event_maa_regiment = yes }
+   scope:bel119_census_owner = { change_variable = { name = bel120_story_$KIND$ add = scope:bel120_live_men } change_variable = { name = bel120_seen_$KIND$ add = 1 } }
+  }
+  else = { scope:bel119_census_owner = { change_variable = { name = bel120_paid_$KIND$ add = scope:bel120_live_men } } }
+ }
+ if = { limit = { var:bel120_seen_$KIND$ = 0 }
+  set_variable = { name = bel120_native_count value = { value = "number_maa_soldiers_of_type($UNIT$)" subtract = var:bel120_paid_$KIND$ } }
+  if = { limit = { var:bel120_native_count > 0 } set_variable = { name = bel120_story_$KIND$ value = var:bel120_native_count } }
+  else_if = { limit = { has_character_flag = bel120_capture_lammoth has_character_flag = bel120_fielded_$KIND$ }
+   # The division was on the battlefield but no survivors remain visible.
+   set_variable = { name = bel120_story_$KIND$ value = 0 }
+  }
+  else_if = { limit = { bel121_noldor_leader = yes has_variable = bel120_lammoth_$KIND$ }
+   set_variable = { name = bel120_story_$KIND$ value = var:bel120_lammoth_$KIND$ }
+  }
+  else_if = { limit = { bel121_noldor_leader = yes has_variable = bel41_$KIND$ }
+   # The dormant host can be invisible to ALL native counters at peace.
+   # The recorded issue is already reduced by the ice crossing, if applicable.
+   set_variable = { name = bel120_story_$KIND$ value = var:bel41_$KIND$ }
+  }
+  else_if = { limit = { bel121_noldor_leader = yes has_variable = belalpha38_host_$OLD$ }
+   set_variable = { name = bel120_story_$KIND$ value = var:belalpha38_host_$OLD$ }
+  }
+  else_if = { limit = { this = character:lineoffeanor1 has_variable = bel116_inherit_$INHERIT$ NOT = { has_character_flag = bel111_ice_loss_applied } }
+   set_variable = { name = bel120_story_$KIND$ value = var:bel116_inherit_$INHERIT$ }
+  }
+  remove_variable = bel120_native_count
+ }
+}
+bel120_read_story = {
+ bel119_census_register_all = yes
+ bel120_read_story_type = { KIND = swords UNIT = noldor_swordsmen OLD = swords INHERIT = foot }
+ bel120_read_story_type = { KIND = horses UNIT = noldor_cavalry OLD = cavalry INHERIT = horse }
+ clear_variable_list = bel119_census_refs
+}
+# Mark troops found on the map before the Lammoth battle, rather than relying
+# on whether the game can read an unraised special host after the peace.
+bel120_mark_fielded = {
+ if = { limit = { is_alive = yes has_character_flag = bel117_lammoth_participant }
+  every_army = {
+   limit = { location = province:8173 }
+   every_army_maa_regiment = {
+    limit = { is_event_maa_regiment = yes maa_current_troops_count > 0 }
+    if = { limit = { is_maa_type = noldor_swordsmen } regiment_owner = { add_character_flag = bel120_fielded_swords } }
+    else_if = { limit = { is_maa_type = noldor_cavalry } regiment_owner = { add_character_flag = bel120_fielded_horses } }
+   }
+  }
+ }
+}
+bel120_mark_fielded_company = {
+ character:lineoffeanor1 ?= { bel120_mark_fielded = yes }
+ character:lineoffinwe5 ?= { bel120_mark_fielded = yes }
+ character:lineoffinwe8 ?= { bel120_mark_fielded = yes }
+}
+bel120_capture_survivors = {
+ if = { limit = { is_alive = yes has_character_flag = bel117_lammoth_participant }
+  add_character_flag = bel120_capture_lammoth
+  bel120_read_story = yes
+  remove_character_flag = bel120_capture_lammoth
+  set_variable = { name = bel120_lammoth_swords value = var:bel120_story_swords }
+  set_variable = { name = bel120_lammoth_horses value = var:bel120_story_horses }
+  # Refresh the persistent issue used by other travel/host routines as well.
+  set_variable = { name = bel41_swords value = var:bel120_story_swords }
+  set_variable = { name = bel41_horses value = var:bel120_story_horses }
+  add_character_flag = bel126_issued_host
+  set_variable = { name = bel126_issue_noldor_swordsmen value = var:bel41_swords }
+  set_variable = { name = bel126_issue_noldor_cavalry value = var:bel41_horses }
+ }
+}
+bel120_capture_surviving_company = {
+ character:lineoffeanor1 ?= { bel120_capture_survivors = yes }
+ character:lineoffinwe5 ?= { bel120_capture_survivors = yes }
+ character:lineoffinwe8 ?= { bel120_capture_survivors = yes }
+}
+bel120_begin_union = {
+ bel120_read_story = yes
+ set_variable = { name = bel120_union_swords value = var:bel120_story_swords }
+ set_variable = { name = bel120_union_horses value = var:bel120_story_horses }
+ set_variable = { name = bel120_union_before value = { value = var:bel120_story_swords add = var:bel120_story_horses } }
+ set_variable = { name = bel120_union_incoming value = 0 }
+ add_character_flag = bel120_union_pending
+}
+# The two normal Noldor types are handled by the dedicated story ledger above.
+# Record other incoming regiment types from the V119 census, but do not spawn any
+# of them until the donor no longer has a camp.
+bel120_record_other_type = {
+ if = { limit = { var:bel119_count_$UNIT$ > 0 }
+  save_scope_value_as = { name = bel120_other_men value = var:bel119_count_$UNIT$ }
+  scope:bel117_merge_receiver = {
+   if = { limit = { NOT = { has_variable = bel120_other_$UNIT$ } } set_variable = { name = bel120_other_$UNIT$ value = 0 } }
+   change_variable = { name = bel120_other_$UNIT$ add = scope:bel120_other_men }
+  }
+ }
+}
+bel120_record_donor = {
+ bel120_read_story = yes
+ # Both special troops and paying Noldor MAA from the closing camp are conserved.
+ save_scope_value_as = { name = bel120_donor_swords value = { value = var:bel120_story_swords add = var:bel120_paid_swords } }
+ save_scope_value_as = { name = bel120_donor_horses value = { value = var:bel120_story_horses add = var:bel120_paid_horses } }
+ scope:bel117_merge_receiver = {
+  change_variable = { name = bel120_union_swords add = scope:bel120_donor_swords }
+  change_variable = { name = bel120_union_horses add = scope:bel120_donor_horses }
+  change_variable = { name = bel120_union_incoming add = { value = scope:bel120_donor_swords add = scope:bel120_donor_horses } }
+ }
+ bel119_census_all = yes
+ bel121_recover_other_hosts = yes
+ bel120_record_other_type = { UNIT = abrazanim_legion }
+ bel120_record_other_type = { UNIT = abrazanim_warbows }
+ bel120_record_other_type = { UNIT = accolade_maa_archers }
+ bel120_record_other_type = { UNIT = accolade_maa_lancers }
+ bel120_record_other_type = { UNIT = accolade_maa_vanguards }
+ bel120_record_other_type = { UNIT = adunaim_armsmen }
+ bel120_record_other_type = { UNIT = angmar_ironclaws }
+ bel120_record_other_type = { UNIT = annammon_kin }
+ bel120_record_other_type = { UNIT = armored_footmen }
+ bel120_record_other_type = { UNIT = armored_greenwood_archers }
+ bel120_record_other_type = { UNIT = armored_horsemen }
+ bel120_record_other_type = { UNIT = avarin_archers }
+ bel120_record_other_type = { UNIT = avarin_heavy_cavalry }
+ bel120_record_other_type = { UNIT = avarin_heavy_infantry }
+ bel120_record_other_type = { UNIT = avarin_light_cavalry }
+ bel120_record_other_type = { UNIT = avarin_pikemen }
+ bel120_record_other_type = { UNIT = avarin_skirmishers }
+ bel120_record_other_type = { UNIT = ballista }
+ bel120_record_other_type = { UNIT = bel1111_helcaraxe_guard }
+ bel120_record_other_type = { UNIT = bel1113_angband_siege_tower }
+ bel120_record_other_type = { UNIT = bel1113_crossing_column }
+ bel120_record_other_type = { UNIT = bel116_dragon_hunters }
+ bel120_record_other_type = { UNIT = bel118_baradhrim_maa }
+ bel120_record_other_type = { UNIT = bel1497_balrog }
+ bel120_record_other_type = { UNIT = bel_awake_first_men }
+ bel120_record_other_type = { UNIT = bel_awake_first_men_remainder }
+ bel120_record_other_type = { UNIT = bel_dark_ungoliant }
+ bel120_record_other_type = { UNIT = bel_manwe_great_eagle }
+ bel120_record_other_type = { UNIT = bel_manwe_thorondor }
+ bel120_record_other_type = { UNIT = bel_ost_angband_trolls }
+ bel120_record_other_type = { UNIT = bel_ost_orc_archers }
+ bel120_record_other_type = { UNIT = bel_ost_orc_pikemen }
+ bel120_record_other_type = { UNIT = bel_ost_orc_rabble }
+ bel120_record_other_type = { UNIT = bel_ost_orc_trackers }
+ bel120_record_other_type = { UNIT = bel_ost_orc_warriors }
+ bel120_record_other_type = { UNIT = bel_ost_wargrider_scouts }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_ahava }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_akanali }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_ambason }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_drenim }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_eriadorim }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_ganim }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_geshani }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_inkamakil }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_khailuza }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_kirani }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_lynerian }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_mumakanil }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_sare }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_sekak }
+ bel120_record_other_type = { UNIT = bel_palisor_maa_talathrim }
+ bel120_record_other_type = { UNIT = belalpha10_gothmog }
+ bel120_record_other_type = { UNIT = belalpha16_angband_trolls }
+ bel120_record_other_type = { UNIT = belalpha16_orc_archers }
+ bel120_record_other_type = { UNIT = belalpha16_orc_pikemen }
+ bel120_record_other_type = { UNIT = belalpha16_orc_rabble }
+ bel120_record_other_type = { UNIT = belalpha16_orc_trackers }
+ bel120_record_other_type = { UNIT = belalpha16_orc_warriors }
+ bel120_record_other_type = { UNIT = belalpha16_wargrider_scouts }
+ bel120_record_other_type = { UNIT = belalpha23_ambush_rabble }
+ bel120_record_other_type = { UNIT = belalpha36_lammoth_rabble }
+ bel120_record_other_type = { UNIT = belalpha40_ancalagon }
+ bel120_record_other_type = { UNIT = belalpha40_fire_drake }
+ bel120_record_other_type = { UNIT = belalpha40_glaurung }
+ bel120_record_other_type = { UNIT = belalpha40_winged_drake }
+ bel120_record_other_type = { UNIT = blacklock_engineers }
+ bel120_record_other_type = { UNIT = blacklock_mercenaries }
+ bel120_record_other_type = { UNIT = bombard }
+ bel120_record_other_type = { UNIT = bowmen }
+ bel120_record_other_type = { UNIT = broadbeam_crossbowmen }
+ bel120_record_other_type = { UNIT = broadbeam_heavy_infantry }
+ bel120_record_other_type = { UNIT = camel_rider }
+ bel120_record_other_type = { UNIT = caragor_pack }
+ bel120_record_other_type = { UNIT = chosen_of_the_flamesworn }
+ bel120_record_other_type = { UNIT = clan_swordsmen }
+ bel120_record_other_type = { UNIT = cloud_ladder }
+ bel120_record_other_type = { UNIT = corsair_warriors }
+ bel120_record_other_type = { UNIT = crossbowmen }
+ bel120_record_other_type = { UNIT = cuind_skirmishers }
+ bel120_record_other_type = { UNIT = cuind_wanderers }
+ bel120_record_other_type = { UNIT = deeproad_lurkers }
+ bel120_record_other_type = { UNIT = desert_screamers }
+ bel120_record_other_type = { UNIT = dragon_orc_berserkers }
+ bel120_record_other_type = { UNIT = dunedain_archers }
+ bel120_record_other_type = { UNIT = dunedain_outriders }
+ bel120_record_other_type = { UNIT = dunedain_rangers }
+ bel120_record_other_type = { UNIT = dunedain_soldiers }
+ bel120_record_other_type = { UNIT = easterling_kataphrakt }
+ bel120_record_other_type = { UNIT = easterling_pikemen }
+ bel120_record_other_type = { UNIT = easterling_swordsmen }
+ bel120_record_other_type = { UNIT = eorlingas_warriors }
+ bel120_record_other_type = { UNIT = eotheod_horse_archers }
+ bel120_record_other_type = { UNIT = eotheod_light_horsemen }
+ bel120_record_other_type = { UNIT = ephalzagar_an_adunai }
+ bel120_record_other_type = { UNIT = falathrim_haven_guard }
+ bel120_record_other_type = { UNIT = firebeard_heavy_infantry }
+ bel120_record_other_type = { UNIT = firebeard_skirmishers }
+ bel120_record_other_type = { UNIT = gaian_stalkers }
+ bel120_record_other_type = { UNIT = galadhrim_archers }
+ bel120_record_other_type = { UNIT = galadhrim_warriors }
+ bel120_record_other_type = { UNIT = giant_spiders }
+ bel120_record_other_type = { UNIT = gilded_guard }
+ bel120_record_other_type = { UNIT = goblin_poison_archers }
+ bel120_record_other_type = { UNIT = goblin_skirmishers }
+ bel120_record_other_type = { UNIT = goblin_spear_throwers }
+ bel120_record_other_type = { UNIT = goblin_underminers }
+ bel120_record_other_type = { UNIT = goblin_warg_riders }
+ bel120_record_other_type = { UNIT = gondorian_bowmen }
+ bel120_record_other_type = { UNIT = gondorian_footmen }
+ bel120_record_other_type = { UNIT = gondorian_marines }
+ bel120_record_other_type = { UNIT = great_beasts }
+ bel120_record_other_type = { UNIT = grey_company }
+ bel120_record_other_type = { UNIT = grey_elven_archers }
+ bel120_record_other_type = { UNIT = grey_elven_heavy_cavalry }
+ bel120_record_other_type = { UNIT = grey_elven_heavy_infantry }
+ bel120_record_other_type = { UNIT = grey_elven_light_cavalry }
+ bel120_record_other_type = { UNIT = grey_elven_pikemen }
+ bel120_record_other_type = { UNIT = grey_elven_skirmishers }
+ bel120_record_other_type = { UNIT = grond }
+ bel120_record_other_type = { UNIT = guard_of_the_citadel }
+ bel120_record_other_type = { UNIT = gundabad_blackshields }
+ bel120_record_other_type = { UNIT = gundabad_war_troll }
+ bel120_record_other_type = { UNIT = handgunners }
+ bel120_record_other_type = { UNIT = haradrim_raiders }
+ bel120_record_other_type = { UNIT = hasharin }
+ bel120_record_other_type = { UNIT = hathorim_archers }
+ bel120_record_other_type = { UNIT = heavy_horse_archers }
+ bel120_record_other_type = { UNIT = high_elven_archers }
+ bel120_record_other_type = { UNIT = high_elven_heavy_cavalry }
+ bel120_record_other_type = { UNIT = high_elven_heavy_infantry }
+ bel120_record_other_type = { UNIT = high_elven_light_cavalry }
+ bel120_record_other_type = { UNIT = high_elven_pikemen }
+ bel120_record_other_type = { UNIT = high_elven_skirmishers }
+ bel120_record_other_type = { UNIT = hill_troll }
+ bel120_record_other_type = { UNIT = hillmen_heavy_infantry }
+ bel120_record_other_type = { UNIT = hir_hathol }
+ bel120_record_other_type = { UNIT = horse_archers }
+ bel120_record_other_type = { UNIT = house_guard }
+ bel120_record_other_type = { UNIT = hunter_orcs_on_fell_wargs }
+ bel120_record_other_type = { UNIT = indentured_conscripts }
+ bel120_record_other_type = { UNIT = isengard_dunlending_axemen }
+ bel120_record_other_type = { UNIT = isengard_dunlending_huntsmen }
+ bel120_record_other_type = { UNIT = kinnlai_skirmishers }
+ bel120_record_other_type = { UNIT = knights_of_kharadune }
+ bel120_record_other_type = { UNIT = laamp_settler_maa }
+ bel120_record_other_type = { UNIT = laiquendi_scouts }
+ bel120_record_other_type = { UNIT = light_footmen }
+ bel120_record_other_type = { UNIT = light_horsemen }
+ bel120_record_other_type = { UNIT = logath_horsearchers }
+ bel120_record_other_type = { UNIT = loke_innas_rim }
+ bel120_record_other_type = { UNIT = longbeard_cavalry }
+ bel120_record_other_type = { UNIT = mangonel }
+ bel120_record_other_type = { UNIT = marchwardens }
+ bel120_record_other_type = { UNIT = mardrukan_pikemen }
+ bel120_record_other_type = { UNIT = mordorrim_archers }
+ bel120_record_other_type = { UNIT = mordorrim_pikemen }
+ bel120_record_other_type = { UNIT = morgul_riders }
+ bel120_record_other_type = { UNIT = moria_archers }
+ bel120_record_other_type = { UNIT = mountain_troll }
+ bel120_record_other_type = { UNIT = mountainorc_warriors }
+ bel120_record_other_type = { UNIT = mubadar_berserkers }
+ bel120_record_other_type = { UNIT = mumakani_skirmishers }
+ bel120_record_other_type = { UNIT = mumakani_spears }
+ bel120_record_other_type = { UNIT = narunaru_royal_guard }
+ bel120_record_other_type = { UNIT = neldoreth_borderwardens }
+ bel120_record_other_type = { UNIT = net_raiders }
+ bel120_record_other_type = { UNIT = nimrodel_rangers }
+ bel120_record_other_type = { UNIT = nomad_lancers }
+ bel120_record_other_type = { UNIT = nomadic_riders }
+ bel120_record_other_type = { UNIT = nuinevari }
+ bel120_record_other_type = { UNIT = obsidian_warriors }
+ bel120_record_other_type = { UNIT = olog_hai }
+ bel120_record_other_type = { UNIT = onager }
+ bel120_record_other_type = { UNIT = orc_archers }
+ bel120_record_other_type = { UNIT = orc_pikemen }
+ bel120_record_other_type = { UNIT = orc_rabble }
+ bel120_record_other_type = { UNIT = orc_siege_tower }
+ bel120_record_other_type = { UNIT = orc_trackers }
+ bel120_record_other_type = { UNIT = orc_warriors }
+ bel120_record_other_type = { UNIT = ossiriand_rangers }
+ bel120_record_other_type = { UNIT = pikemen_militia }
+ bel120_record_other_type = { UNIT = pikemen_unit }
+ bel120_record_other_type = { UNIT = rangers_of_ithilien }
+ bel120_record_other_type = { UNIT = rhovanion_freemen }
+ bel120_record_other_type = { UNIT = rhovanion_heavy_cavalry }
+ bel120_record_other_type = { UNIT = rhovanion_light_cavalry }
+ bel120_record_other_type = { UNIT = riders_of_rohan }
+ bel120_record_other_type = { UNIT = royal_elk_riders }
+ bel120_record_other_type = { UNIT = royal_mumakil }
+ bel120_record_other_type = { UNIT = rukhashai_raiders }
+ bel120_record_other_type = { UNIT = siege_tower }
+ bel120_record_other_type = { UNIT = sirrandrai_riders }
+ bel120_record_other_type = { UNIT = song_smiths }
+ bel120_record_other_type = { UNIT = steppe_raiders }
+ bel120_record_other_type = { UNIT = stiffbeard_heavy_infantry }
+ bel120_record_other_type = { UNIT = swan_knights }
+ bel120_record_other_type = { UNIT = talon_knights }
+ bel120_record_other_type = { UNIT = tayb_hasharin }
+ bel120_record_other_type = { UNIT = tedjin_camel_archers }
+ bel120_record_other_type = { UNIT = tedjin_khatajani }
+ bel120_record_other_type = { UNIT = teleri_archers }
+ bel120_record_other_type = { UNIT = teleri_light_infantry }
+ bel120_record_other_type = { UNIT = theladagnyr }
+ bel120_record_other_type = { UNIT = trebuchet }
+ bel120_record_other_type = { UNIT = tulwangi_cliffwardens }
+ bel120_record_other_type = { UNIT = tulwangi_junglewalkers }
+ bel120_record_other_type = { UNIT = tyari_tollkeepers }
+ bel120_record_other_type = { UNIT = unburied_wights }
+ bel120_record_other_type = { UNIT = urukhai_archers }
+ bel120_record_other_type = { UNIT = urukhai_berserker }
+ bel120_record_other_type = { UNIT = urukhai_crossbowmen }
+ bel120_record_other_type = { UNIT = urukhai_fighting }
+ bel120_record_other_type = { UNIT = urukhai_monstrosity }
+ bel120_record_other_type = { UNIT = urukhai_pikemen }
+ bel120_record_other_type = { UNIT = urukhai_sappers }
+ bel120_record_other_type = { UNIT = urukhai_skirmishers }
+ bel120_record_other_type = { UNIT = urukhai_spearmen }
+ bel120_record_other_type = { UNIT = urukhai_warg_riders }
+ bel120_record_other_type = { UNIT = vanyar_cavalry }
+ bel120_record_other_type = { UNIT = vanyar_pikemen }
+ bel120_record_other_type = { UNIT = vigmen }
+ bel120_record_other_type = { UNIT = vulmaw_venturers }
+ bel120_record_other_type = { UNIT = war_elephant }
+ bel120_record_other_type = { UNIT = war_mumak }
+ bel120_record_other_type = { UNIT = wardens_of_sirgala }
+ bel120_record_other_type = { UNIT = wargrider_scouts }
+ bel120_record_other_type = { UNIT = waw_pirates }
+ bel120_record_other_type = { UNIT = westfolders }
+ bel120_record_other_type = { UNIT = wood_trolls }
+ bel120_record_other_type = { UNIT = zagar_an_adunai }
+ bel119_census_clear = yes
+}
+bel120_spawn_other_type = {
+ if = { limit = { has_variable = bel120_other_$UNIT$ }
+  if = { limit = { var:bel120_other_$UNIT$ > 0 }
+   clear_saved_scope = bel34_new_host
+   bel126_add_inherited_issue = { UNIT = $UNIT$ MEN = var:bel120_other_$UNIT$ }
+   spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location
+    uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = $UNIT$ men = var:bel120_other_$UNIT$ }
+   }
+   bel34_remember_host = yes
+   clear_saved_scope = bel34_new_host
+  }
+  remove_variable = bel120_other_$UNIT$
+ }
+}
+# Rebuild the old Noldor event host as a single army. If there are other special
+# regiments in Maedhros' camp, leave them alone and delete only his Noldor event
+# regiments. Otherwise clear dormant special regiments too. Paid MAA are untouched.
+bel120_clear_receiver_story = {
+ bel119_census_register_all = yes
+ if = { limit = { bel121_noldor_leader = yes NOT = { any_in_list = { variable = bel119_census_refs is_event_maa_regiment = yes NOR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } } } }
+  destroy_all_event_troops = yes
+ }
+ else = {
+  every_in_list = { variable = bel119_census_refs limit = { regiment_owner ?= scope:bel119_census_owner is_event_maa_regiment = yes OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } } destroy_maa_regiment = yes }
+ }
+ clear_variable_list = bel119_census_refs
+}
+bel120_rebuild_union = {
+ bel120_clear_receiver_story = yes
+ clear_saved_scope = bel34_new_host
+ if = { limit = { var:bel120_union_swords > 0 var:bel120_union_horses > 0 }
+  spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host
+   men_at_arms = { type = noldor_swordsmen men = var:bel120_union_swords }
+   men_at_arms = { type = noldor_cavalry men = var:bel120_union_horses }
+  }
+ }
+ else_if = { limit = { var:bel120_union_swords > 0 }
+  spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = noldor_swordsmen men = var:bel120_union_swords } }
+ }
+ else_if = { limit = { var:bel120_union_horses > 0 }
+  spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = noldor_cavalry men = var:bel120_union_horses } }
+ }
+ bel34_remember_host = yes
+ clear_saved_scope = bel34_new_host
+ set_variable = { name = bel41_swords value = var:bel120_union_swords }
+ set_variable = { name = bel41_horses value = var:bel120_union_horses }
+ add_character_flag = bel126_issued_host
+ set_variable = { name = bel126_issue_noldor_swordsmen value = var:bel41_swords }
+ set_variable = { name = bel126_issue_noldor_cavalry value = var:bel41_horses }
+ set_variable = { name = belalpha38_host_swords value = var:bel120_union_swords }
+ set_variable = { name = belalpha38_host_cavalry value = var:bel120_union_horses }
+ set_variable = { name = bel120_lammoth_swords value = var:bel120_union_swords }
+ set_variable = { name = bel120_lammoth_horses value = var:bel120_union_horses }
+ add_character_flag = belalpha38_host_tracked
+}
+bel120_finish_union = {
+ # This is deliberately deferred until BOTH donor titles/domiciles have ceased to exist.
+ if = { limit = { OR = { bel121_noldor_leader = yes var:bel120_union_swords > 0 var:bel120_union_horses > 0 } } bel120_rebuild_union = yes }
+ bel120_spawn_other_type = { UNIT = abrazanim_legion }
+ bel120_spawn_other_type = { UNIT = abrazanim_warbows }
+ bel120_spawn_other_type = { UNIT = accolade_maa_archers }
+ bel120_spawn_other_type = { UNIT = accolade_maa_lancers }
+ bel120_spawn_other_type = { UNIT = accolade_maa_vanguards }
+ bel120_spawn_other_type = { UNIT = adunaim_armsmen }
+ bel120_spawn_other_type = { UNIT = angmar_ironclaws }
+ bel120_spawn_other_type = { UNIT = annammon_kin }
+ bel120_spawn_other_type = { UNIT = armored_footmen }
+ bel120_spawn_other_type = { UNIT = armored_greenwood_archers }
+ bel120_spawn_other_type = { UNIT = armored_horsemen }
+ bel120_spawn_other_type = { UNIT = avarin_archers }
+ bel120_spawn_other_type = { UNIT = avarin_heavy_cavalry }
+ bel120_spawn_other_type = { UNIT = avarin_heavy_infantry }
+ bel120_spawn_other_type = { UNIT = avarin_light_cavalry }
+ bel120_spawn_other_type = { UNIT = avarin_pikemen }
+ bel120_spawn_other_type = { UNIT = avarin_skirmishers }
+ bel120_spawn_other_type = { UNIT = ballista }
+ bel120_spawn_other_type = { UNIT = bel1111_helcaraxe_guard }
+ bel120_spawn_other_type = { UNIT = bel1113_angband_siege_tower }
+ bel120_spawn_other_type = { UNIT = bel1113_crossing_column }
+ bel120_spawn_other_type = { UNIT = bel116_dragon_hunters }
+ bel120_spawn_other_type = { UNIT = bel118_baradhrim_maa }
+ bel120_spawn_other_type = { UNIT = bel1497_balrog }
+ bel120_spawn_other_type = { UNIT = bel_awake_first_men }
+ bel120_spawn_other_type = { UNIT = bel_awake_first_men_remainder }
+ bel120_spawn_other_type = { UNIT = bel_dark_ungoliant }
+ bel120_spawn_other_type = { UNIT = bel_manwe_great_eagle }
+ bel120_spawn_other_type = { UNIT = bel_manwe_thorondor }
+ bel120_spawn_other_type = { UNIT = bel_ost_angband_trolls }
+ bel120_spawn_other_type = { UNIT = bel_ost_orc_archers }
+ bel120_spawn_other_type = { UNIT = bel_ost_orc_pikemen }
+ bel120_spawn_other_type = { UNIT = bel_ost_orc_rabble }
+ bel120_spawn_other_type = { UNIT = bel_ost_orc_trackers }
+ bel120_spawn_other_type = { UNIT = bel_ost_orc_warriors }
+ bel120_spawn_other_type = { UNIT = bel_ost_wargrider_scouts }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_ahava }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_akanali }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_ambason }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_drenim }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_eriadorim }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_ganim }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_geshani }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_inkamakil }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_khailuza }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_kirani }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_lynerian }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_mumakanil }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_sare }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_sekak }
+ bel120_spawn_other_type = { UNIT = bel_palisor_maa_talathrim }
+ bel120_spawn_other_type = { UNIT = belalpha10_gothmog }
+ bel120_spawn_other_type = { UNIT = belalpha16_angband_trolls }
+ bel120_spawn_other_type = { UNIT = belalpha16_orc_archers }
+ bel120_spawn_other_type = { UNIT = belalpha16_orc_pikemen }
+ bel120_spawn_other_type = { UNIT = belalpha16_orc_rabble }
+ bel120_spawn_other_type = { UNIT = belalpha16_orc_trackers }
+ bel120_spawn_other_type = { UNIT = belalpha16_orc_warriors }
+ bel120_spawn_other_type = { UNIT = belalpha16_wargrider_scouts }
+ bel120_spawn_other_type = { UNIT = belalpha23_ambush_rabble }
+ bel120_spawn_other_type = { UNIT = belalpha36_lammoth_rabble }
+ bel120_spawn_other_type = { UNIT = belalpha40_ancalagon }
+ bel120_spawn_other_type = { UNIT = belalpha40_fire_drake }
+ bel120_spawn_other_type = { UNIT = belalpha40_glaurung }
+ bel120_spawn_other_type = { UNIT = belalpha40_winged_drake }
+ bel120_spawn_other_type = { UNIT = blacklock_engineers }
+ bel120_spawn_other_type = { UNIT = blacklock_mercenaries }
+ bel120_spawn_other_type = { UNIT = bombard }
+ bel120_spawn_other_type = { UNIT = bowmen }
+ bel120_spawn_other_type = { UNIT = broadbeam_crossbowmen }
+ bel120_spawn_other_type = { UNIT = broadbeam_heavy_infantry }
+ bel120_spawn_other_type = { UNIT = camel_rider }
+ bel120_spawn_other_type = { UNIT = caragor_pack }
+ bel120_spawn_other_type = { UNIT = chosen_of_the_flamesworn }
+ bel120_spawn_other_type = { UNIT = clan_swordsmen }
+ bel120_spawn_other_type = { UNIT = cloud_ladder }
+ bel120_spawn_other_type = { UNIT = corsair_warriors }
+ bel120_spawn_other_type = { UNIT = crossbowmen }
+ bel120_spawn_other_type = { UNIT = cuind_skirmishers }
+ bel120_spawn_other_type = { UNIT = cuind_wanderers }
+ bel120_spawn_other_type = { UNIT = deeproad_lurkers }
+ bel120_spawn_other_type = { UNIT = desert_screamers }
+ bel120_spawn_other_type = { UNIT = dragon_orc_berserkers }
+ bel120_spawn_other_type = { UNIT = dunedain_archers }
+ bel120_spawn_other_type = { UNIT = dunedain_outriders }
+ bel120_spawn_other_type = { UNIT = dunedain_rangers }
+ bel120_spawn_other_type = { UNIT = dunedain_soldiers }
+ bel120_spawn_other_type = { UNIT = easterling_kataphrakt }
+ bel120_spawn_other_type = { UNIT = easterling_pikemen }
+ bel120_spawn_other_type = { UNIT = easterling_swordsmen }
+ bel120_spawn_other_type = { UNIT = eorlingas_warriors }
+ bel120_spawn_other_type = { UNIT = eotheod_horse_archers }
+ bel120_spawn_other_type = { UNIT = eotheod_light_horsemen }
+ bel120_spawn_other_type = { UNIT = ephalzagar_an_adunai }
+ bel120_spawn_other_type = { UNIT = falathrim_haven_guard }
+ bel120_spawn_other_type = { UNIT = firebeard_heavy_infantry }
+ bel120_spawn_other_type = { UNIT = firebeard_skirmishers }
+ bel120_spawn_other_type = { UNIT = gaian_stalkers }
+ bel120_spawn_other_type = { UNIT = galadhrim_archers }
+ bel120_spawn_other_type = { UNIT = galadhrim_warriors }
+ bel120_spawn_other_type = { UNIT = giant_spiders }
+ bel120_spawn_other_type = { UNIT = gilded_guard }
+ bel120_spawn_other_type = { UNIT = goblin_poison_archers }
+ bel120_spawn_other_type = { UNIT = goblin_skirmishers }
+ bel120_spawn_other_type = { UNIT = goblin_spear_throwers }
+ bel120_spawn_other_type = { UNIT = goblin_underminers }
+ bel120_spawn_other_type = { UNIT = goblin_warg_riders }
+ bel120_spawn_other_type = { UNIT = gondorian_bowmen }
+ bel120_spawn_other_type = { UNIT = gondorian_footmen }
+ bel120_spawn_other_type = { UNIT = gondorian_marines }
+ bel120_spawn_other_type = { UNIT = great_beasts }
+ bel120_spawn_other_type = { UNIT = grey_company }
+ bel120_spawn_other_type = { UNIT = grey_elven_archers }
+ bel120_spawn_other_type = { UNIT = grey_elven_heavy_cavalry }
+ bel120_spawn_other_type = { UNIT = grey_elven_heavy_infantry }
+ bel120_spawn_other_type = { UNIT = grey_elven_light_cavalry }
+ bel120_spawn_other_type = { UNIT = grey_elven_pikemen }
+ bel120_spawn_other_type = { UNIT = grey_elven_skirmishers }
+ bel120_spawn_other_type = { UNIT = grond }
+ bel120_spawn_other_type = { UNIT = guard_of_the_citadel }
+ bel120_spawn_other_type = { UNIT = gundabad_blackshields }
+ bel120_spawn_other_type = { UNIT = gundabad_war_troll }
+ bel120_spawn_other_type = { UNIT = handgunners }
+ bel120_spawn_other_type = { UNIT = haradrim_raiders }
+ bel120_spawn_other_type = { UNIT = hasharin }
+ bel120_spawn_other_type = { UNIT = hathorim_archers }
+ bel120_spawn_other_type = { UNIT = heavy_horse_archers }
+ bel120_spawn_other_type = { UNIT = high_elven_archers }
+ bel120_spawn_other_type = { UNIT = high_elven_heavy_cavalry }
+ bel120_spawn_other_type = { UNIT = high_elven_heavy_infantry }
+ bel120_spawn_other_type = { UNIT = high_elven_light_cavalry }
+ bel120_spawn_other_type = { UNIT = high_elven_pikemen }
+ bel120_spawn_other_type = { UNIT = high_elven_skirmishers }
+ bel120_spawn_other_type = { UNIT = hill_troll }
+ bel120_spawn_other_type = { UNIT = hillmen_heavy_infantry }
+ bel120_spawn_other_type = { UNIT = hir_hathol }
+ bel120_spawn_other_type = { UNIT = horse_archers }
+ bel120_spawn_other_type = { UNIT = house_guard }
+ bel120_spawn_other_type = { UNIT = hunter_orcs_on_fell_wargs }
+ bel120_spawn_other_type = { UNIT = indentured_conscripts }
+ bel120_spawn_other_type = { UNIT = isengard_dunlending_axemen }
+ bel120_spawn_other_type = { UNIT = isengard_dunlending_huntsmen }
+ bel120_spawn_other_type = { UNIT = kinnlai_skirmishers }
+ bel120_spawn_other_type = { UNIT = knights_of_kharadune }
+ bel120_spawn_other_type = { UNIT = laamp_settler_maa }
+ bel120_spawn_other_type = { UNIT = laiquendi_scouts }
+ bel120_spawn_other_type = { UNIT = light_footmen }
+ bel120_spawn_other_type = { UNIT = light_horsemen }
+ bel120_spawn_other_type = { UNIT = logath_horsearchers }
+ bel120_spawn_other_type = { UNIT = loke_innas_rim }
+ bel120_spawn_other_type = { UNIT = longbeard_cavalry }
+ bel120_spawn_other_type = { UNIT = mangonel }
+ bel120_spawn_other_type = { UNIT = marchwardens }
+ bel120_spawn_other_type = { UNIT = mardrukan_pikemen }
+ bel120_spawn_other_type = { UNIT = mordorrim_archers }
+ bel120_spawn_other_type = { UNIT = mordorrim_pikemen }
+ bel120_spawn_other_type = { UNIT = morgul_riders }
+ bel120_spawn_other_type = { UNIT = moria_archers }
+ bel120_spawn_other_type = { UNIT = mountain_troll }
+ bel120_spawn_other_type = { UNIT = mountainorc_warriors }
+ bel120_spawn_other_type = { UNIT = mubadar_berserkers }
+ bel120_spawn_other_type = { UNIT = mumakani_skirmishers }
+ bel120_spawn_other_type = { UNIT = mumakani_spears }
+ bel120_spawn_other_type = { UNIT = narunaru_royal_guard }
+ bel120_spawn_other_type = { UNIT = neldoreth_borderwardens }
+ bel120_spawn_other_type = { UNIT = net_raiders }
+ bel120_spawn_other_type = { UNIT = nimrodel_rangers }
+ bel120_spawn_other_type = { UNIT = nomad_lancers }
+ bel120_spawn_other_type = { UNIT = nomadic_riders }
+ bel120_spawn_other_type = { UNIT = nuinevari }
+ bel120_spawn_other_type = { UNIT = obsidian_warriors }
+ bel120_spawn_other_type = { UNIT = olog_hai }
+ bel120_spawn_other_type = { UNIT = onager }
+ bel120_spawn_other_type = { UNIT = orc_archers }
+ bel120_spawn_other_type = { UNIT = orc_pikemen }
+ bel120_spawn_other_type = { UNIT = orc_rabble }
+ bel120_spawn_other_type = { UNIT = orc_siege_tower }
+ bel120_spawn_other_type = { UNIT = orc_trackers }
+ bel120_spawn_other_type = { UNIT = orc_warriors }
+ bel120_spawn_other_type = { UNIT = ossiriand_rangers }
+ bel120_spawn_other_type = { UNIT = pikemen_militia }
+ bel120_spawn_other_type = { UNIT = pikemen_unit }
+ bel120_spawn_other_type = { UNIT = rangers_of_ithilien }
+ bel120_spawn_other_type = { UNIT = rhovanion_freemen }
+ bel120_spawn_other_type = { UNIT = rhovanion_heavy_cavalry }
+ bel120_spawn_other_type = { UNIT = rhovanion_light_cavalry }
+ bel120_spawn_other_type = { UNIT = riders_of_rohan }
+ bel120_spawn_other_type = { UNIT = royal_elk_riders }
+ bel120_spawn_other_type = { UNIT = royal_mumakil }
+ bel120_spawn_other_type = { UNIT = rukhashai_raiders }
+ bel120_spawn_other_type = { UNIT = siege_tower }
+ bel120_spawn_other_type = { UNIT = sirrandrai_riders }
+ bel120_spawn_other_type = { UNIT = song_smiths }
+ bel120_spawn_other_type = { UNIT = steppe_raiders }
+ bel120_spawn_other_type = { UNIT = stiffbeard_heavy_infantry }
+ bel120_spawn_other_type = { UNIT = swan_knights }
+ bel120_spawn_other_type = { UNIT = talon_knights }
+ bel120_spawn_other_type = { UNIT = tayb_hasharin }
+ bel120_spawn_other_type = { UNIT = tedjin_camel_archers }
+ bel120_spawn_other_type = { UNIT = tedjin_khatajani }
+ bel120_spawn_other_type = { UNIT = teleri_archers }
+ bel120_spawn_other_type = { UNIT = teleri_light_infantry }
+ bel120_spawn_other_type = { UNIT = theladagnyr }
+ bel120_spawn_other_type = { UNIT = trebuchet }
+ bel120_spawn_other_type = { UNIT = tulwangi_cliffwardens }
+ bel120_spawn_other_type = { UNIT = tulwangi_junglewalkers }
+ bel120_spawn_other_type = { UNIT = tyari_tollkeepers }
+ bel120_spawn_other_type = { UNIT = unburied_wights }
+ bel120_spawn_other_type = { UNIT = urukhai_archers }
+ bel120_spawn_other_type = { UNIT = urukhai_berserker }
+ bel120_spawn_other_type = { UNIT = urukhai_crossbowmen }
+ bel120_spawn_other_type = { UNIT = urukhai_fighting }
+ bel120_spawn_other_type = { UNIT = urukhai_monstrosity }
+ bel120_spawn_other_type = { UNIT = urukhai_pikemen }
+ bel120_spawn_other_type = { UNIT = urukhai_sappers }
+ bel120_spawn_other_type = { UNIT = urukhai_skirmishers }
+ bel120_spawn_other_type = { UNIT = urukhai_spearmen }
+ bel120_spawn_other_type = { UNIT = urukhai_warg_riders }
+ bel120_spawn_other_type = { UNIT = vanyar_cavalry }
+ bel120_spawn_other_type = { UNIT = vanyar_pikemen }
+ bel120_spawn_other_type = { UNIT = vigmen }
+ bel120_spawn_other_type = { UNIT = vulmaw_venturers }
+ bel120_spawn_other_type = { UNIT = war_elephant }
+ bel120_spawn_other_type = { UNIT = war_mumak }
+ bel120_spawn_other_type = { UNIT = wardens_of_sirgala }
+ bel120_spawn_other_type = { UNIT = wargrider_scouts }
+ bel120_spawn_other_type = { UNIT = waw_pirates }
+ bel120_spawn_other_type = { UNIT = westfolders }
+ bel120_spawn_other_type = { UNIT = wood_trolls }
+ bel120_spawn_other_type = { UNIT = zagar_an_adunai }
+ set_variable = { name = bel120_union_total value = { value = var:bel120_union_swords add = var:bel120_union_horses } }
+ remove_character_flag = bel120_union_pending
+ add_character_flag = bel120_union_completed
+ if = { limit = { is_ai = no this = character:lineoffeanor1 NOT = { has_character_flag = bel121_generic_union } } trigger_event = { id = bel120_camp_union.2 days = 1 } }
+ else_if = { limit = { is_ai = no } trigger_event = { id = bel121_exodus.12 days = 1 } }
+}

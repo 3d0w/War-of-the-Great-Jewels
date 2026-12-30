@@ -1,0 +1,8 @@
+﻿# Succession uses wpc_after_partition. Initial enrolment also needs a second pass.
+wpc_confederations_recheck = {
+ trigger = { wpc_confederations_running = yes }
+ effect = {
+  wpc_confederations_light = yes
+  wpc_confederations_dark = yes
+ }
+}

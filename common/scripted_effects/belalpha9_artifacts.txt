@@ -1,0 +1,28 @@
+# Preserve the native pearl, visuals, modifiers and artifact history.
+belalpha9_belegost_nimphelos = {
+ if = { limit = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+  title:k_belegost.holder = {
+   save_scope_as = belalpha9_belegost_owner
+   if = { limit = { NOT = { any_character_artifact = { has_variable = nimphelos } } }
+    every_living_character = {
+     every_character_artifact = {
+      limit = { has_variable = nimphelos }
+      set_owner = { target = scope:belalpha9_belegost_owner generate_history = yes }
+     }
+    }
+    if = { limit = { NOT = { any_character_artifact = { has_variable = nimphelos } } }
+     create_artifact_nimphelos_effect = { OWNER = this }
+     scope:newly_created_artifact = {
+      set_owner = { target = scope:belalpha9_belegost_owner generate_history = yes }
+      set_variable = ai_ungiftable
+     }
+    }
+   }
+   every_character_artifact = {
+    limit = { has_variable = nimphelos }
+    set_variable = ai_ungiftable
+    equip_artifact_to_owner_replace = yes
+   }
+  }
+ }
+}

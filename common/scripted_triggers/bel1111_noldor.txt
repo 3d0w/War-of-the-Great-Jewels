@@ -1,0 +1,24 @@
+bel1111_is_sworn_feanorian = {
+ # The older Valinor pact uses title flags. In 116 they may be stale
+ # after a conquest and must never lock a different ruler's contract.
+ OR = {
+  AND = {
+   NOT = { game_start_date = 5118.3.20 }
+   bel150_116_oath_elf = yes
+   primary_title ?= { has_variable = bel1111_oath_tributary }
+  }
+  AND = {
+   bel123_116_oath_holder = yes
+   title:e_noldor.holder ?= { bel150_116_oath_elf = yes }
+  }
+ }
+ is_tributary_of = title:e_noldor.holder
+}
+
+bel1112_is_maedhros_pact_pair = {
+ has_global_variable = bel1112_maedhros_pact
+ OR = {
+  AND = { this = character:lineoffeanor1 $OTHER$ = character:lineoffinwe5 }
+  AND = { this = character:lineoffinwe5 $OTHER$ = character:lineoffeanor1 }
+ }
+}

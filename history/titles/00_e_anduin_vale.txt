@@ -1,0 +1,3025 @@
+﻿k_eotheod = {
+	10890.1.1 = {
+		holder = linefram2
+		de_jure_liege = e_anduin_vale
+		government = feudal_government
+	}
+	10956.1.1 = {
+		holder = linefram3
+	}
+	10967.1.1 = {
+		holder = linefram4
+	}
+	11010.1.1 = {
+		holder = linefram5
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11257.1.1 = {
+		holder = linefram11
+	}
+	11301.1.1 = {
+		holder = linefram12
+	}
+	11350.1.1 = {
+		holder = linefram13
+	}
+	11390.1.1 = {
+		holder = linefram14
+	}
+	11419.1.1 = {
+		holder = linefram15
+	}
+	11451.1.1 = {
+		holder = linefram16
+	}
+	11495.1.1 = {
+		holder = linefram17
+	}
+	11534.1.1 = {
+		holder = lineofeorl1
+	}
+	11543.7.15 = {
+		holder = 0
+	}
+}
+k_anduin_vale = {
+	5600.8.13 = {
+		holder = lineofgundemar1
+	}
+	5635.4.27 = {
+		holder = lineofgundemar3
+	}
+	5678.10.12 = {
+		holder = lineofgundemar5
+	}
+	5707.9.5 = {
+		holder = lineofgundemar7
+	}
+	5725.1.10 = {
+		holder = lineofgundemar9
+	}
+	5761.9.25 = {
+		holder = lineofgundemar11
+	}
+	5777.5.9 = {
+		holder = 0
+	}
+	7091.9.6 = {
+		holder = lineofolmondo1
+	}
+	7181.1.2 = {
+		holder = lineofolmondo3
+	}
+	7216.5.3 = {
+		holder = lineofolmondo5
+	}
+	7250.5.8 = {
+		holder = lineofolmondo7
+	}
+	7279.6.9 = {
+		holder = lineofolmondo9
+	}
+	7290.2.15 = {
+		holder = 0
+	}
+	12052.4.6 = {
+		holder = lineofbeorn2
+		government = tribal_government
+	}
+	12078.3.15 = {
+		holder = lineofbeorn4
+	}
+	12123.9.25 = {
+		holder = lineofbeorn9
+	}
+	12164.2.25 = {
+		holder = lineofbeorn10
+	}
+	4906.1.1 = {
+		holder = 0
+		government = elven_government
+	
+		liege = 0
+	}
+
+	4972.1.1 = {
+		holder = 0
+		liege = 0
+		government = elven_government
+	}
+
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+		government = elven_government
+	}
+
+	5593.1.1 = {
+		holder = lineoflenwe1
+		liege = 0
+		government = elven_government
+	}
+}
+d_carrock_vale = {
+	10353.6.6 = {
+		holder = linegermund5
+		government = tribal_government
+	}
+	10356.10.10 = {
+		holder = linegermund7
+	}
+	10414.3.23 = {
+		holder = linegermund10
+	}
+	11013.1.1 = {
+		holder = linefram5
+		government = feudal_government
+		liege = k_eotheod
+		de_jure_liege = k_eotheod
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11241.6.14 = {
+		holder = lineetheodmar1
+		government = feudal_government
+		liege = k_eotheod
+	}
+	11319.12.12 = {
+		holder = lineetheodmar3
+	}
+	11371.7.16 = {
+		holder = lineetheodmar5
+	}
+	11393.8.23 = {
+		holder = lineetheodmar7
+	}
+	11428.9.21 = {
+		holder = lineetheodmar9
+	}
+	11432.1.1 = {
+		holder = lineetheodmar11
+	}
+	11512.3.2 = {
+		holder = lineetheodmar13
+	}
+	11535.9.17 = {
+		holder = lineetheodmar15
+	}
+	11543.7.15 = {
+		holder = 0
+		liege = 0
+		de_jure_liege = k_anduin_vale
+	}
+	11980.1.1 = {
+		holder = lineofbeorn1
+		government = tribal_government
+	}
+	12025.3.15 = {
+		holder = lineofbeorn2
+	}
+	12078.3.15 = {
+		holder = lineofbeorn4
+	}
+	12123.9.25 = {
+		holder = lineofbeorn9
+	}
+	12164.2.25 = {
+		holder = lineofbeorn10
+	}
+	4906.1.1 = {
+		holder = 0
+		government = elven_government
+		liege = 0
+	}
+
+	4972.1.1 = {
+		liege = 0
+	
+		holder = 0
+	}
+
+	5118.3.20 = {
+		liege = 0
+	
+		holder = 0
+	}
+
+	5593.1.1 = {
+		liege = k_anduin_vale
+	
+		holder = lineoflenwe1
+		government = elven_government
+	}
+}
+c_beornsele = {
+	7292.1.1 = {
+		government = tribal_government
+	}
+	10234.7.7 = {
+		holder = linesherkoz1
+		government = tribal_government
+		change_development_level = 4
+		name = EALDWADE
+	}
+	10293.9.16 = {
+		holder = linesherkoz3
+	}
+	10340.2.27 = {
+		holder = linesherkoz5
+	}
+	10363.5.13 = {
+		holder = linesherkoz7
+	}
+	10381.12.4 = {
+		holder = linesherkoz9
+	}
+	10429.3.14 = {
+		holder = linesherkoz11
+	}
+	11013.1.1 = {
+		holder = linefram5
+		government = feudal_government
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11241.6.14 = {
+		holder = lineetheodmar1
+	}
+	11319.12.12 = {
+		holder = lineetheodmar3
+	}
+	11371.7.16 = {
+		holder = lineetheodmar5
+	}
+	11393.8.23 = {
+		holder = lineetheodmar7
+	}
+	11428.9.21 = {
+		holder = lineetheodmar9
+	}
+	11432.1.1 = {
+		holder = lineetheodmar11
+	}
+	11512.3.2 = {
+		holder = lineetheodmar13
+	}
+	11535.9.17 = {
+		holder = lineetheodmar15
+	}
+	11650.6.20 = {
+		holder = linejarnrik1
+		government = tribal_government
+	}
+	11723.8.24 = {
+		holder = linejarnrik3
+	}
+	11754.1.15 = {
+		holder = linejarnrik5
+	}
+	11800.3.9 = {
+		holder = linejarnrik7
+	}
+	11821.10.20 = {
+		holder = linejarnrik9
+	}
+	11862.2.25 = {
+		holder = linejarnrik11
+	}
+	11950.1.1 = {
+		holder = lineofbeorn1
+		change_development_level = 8
+		name = c_beornsele
+	}
+	12025.3.15 = {
+		holder = lineofbeorn2
+	}
+	12078.3.15 = {
+		holder = lineofbeorn4
+	}
+	12123.9.25 = {
+		holder = lineofbeorn9
+	}
+	12164.2.25 = {
+		holder = lineofbeorn10
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5593.1.1 = {
+		holder = lineoflenwe1
+		liege = d_carrock_vale
+		government = elven_government
+	}
+}
+b_carrock = {
+	11950.1.1 = {
+		holder = lineofbeorn1
+	}
+	12025.3.15 = {
+		holder = lineofbeorn2
+	}
+	12078.3.15 = {
+		holder = lineofbeorn4
+	}
+	12123.9.25 = {
+		holder = lineofbeorn9
+	}
+	12164.2.25 = {
+		holder = lineofbeorn10
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+c_aldford = {
+	5600.1.1 = {
+		government = tribal_government
+	}
+	10261.1.6 = {
+		holder = lineeurik1
+		change_development_level = 5
+		government = tribal_government
+	}
+	10262.2.19 = {
+		holder = lineeurik3
+	}
+	10320.6.16 = {
+		holder = lineeurik5
+	}
+	10325.8.14 = {
+		holder = lineeurik7
+	}
+	10353.6.6 = {
+		liege = d_carrock_vale
+	}
+	10360.5.1 = {
+		holder = lineeurik9
+	}
+	10380.7.6 = {
+		holder = lineeurik11
+	}
+	10412.5.8 = {
+		holder = lineeurik13
+	}
+	10417.8.12 = {
+		holder = lineeurik17
+	}
+	11013.1.1 = {
+		holder = linefram5
+		government = feudal_government
+		change_development_level = 5
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11257.1.1 = {
+		holder = linefram11
+	}
+	11301.1.1 = {
+		holder = linefram12
+	}
+	11350.1.1 = {
+		holder = linefram13
+	}
+	11390.1.1 = {
+		holder = linefram14
+	}
+	11419.1.1 = {
+		holder = linefram15
+	}
+	11451.1.1 = {
+		holder = linefram16
+	}
+	11495.1.1 = {
+		holder = linefram17
+	}
+	11543.7.15 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11980.1.1 = {
+		holder = lineofbeorn1
+		change_development_level = 7
+		government = tribal_government
+	}
+	12025.3.15 = {
+		holder = lineofbeorn2
+	}
+	12078.3.15 = {
+		holder = lineofbeorn4
+	}
+	12123.9.25 = {
+		holder = lineofbeorn9
+	}
+	12164.2.25 = {
+		holder = lineofbeorn10
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5593.1.1 = {
+		holder = lineoflenwe1
+		liege = d_carrock_vale
+		government = elven_government
+	}
+}
+c_cirneford = {
+	5600.1.1 = {
+		government = tribal_government
+	}
+	10264.1.6 = {
+		holder = linerikmar1
+		government = tribal_government
+		change_development_level = 3
+	}
+	10308.6.18 = {
+		holder = linerikmar3
+	}
+	10353.6.6 = {
+		liege = d_carrock_vale
+	}
+	10355.10.25 = {
+		holder = linerikmar5
+	}
+	10358.5.26 = {
+		holder = linerikmar7
+	}
+	10419.7.28 = {
+		holder = linerikmar9
+	}
+	10890.1.1 = {
+		government = feudal_government
+	}
+	11543.7.15 = {
+		government = wastelands_government
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+	11980.1.1 = {
+		holder = lineofbeorn1
+		change_development_level = 7
+		government = tribal_government
+	}
+	12025.3.15 = {
+		holder = lineofbeorn2
+	}
+	12078.3.15 = {
+		holder = lineofbeorn4
+	}
+	12123.9.25 = {
+		holder = lineofbeorn9
+	}
+	12164.2.25 = {
+		holder = lineofbeorn10
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5593.1.1 = {
+		holder = lineoflenwe1
+		liege = d_carrock_vale
+		government = elven_government
+	}
+}
+c_melburg = {
+	10235.1.4 = {
+		holder = lineveremund1
+		government = tribal_government
+		change_development_level = 5
+	}
+	10283.5.8 = {
+		holder = lineveremund3
+	}
+	10341.3.28 = {
+		holder = lineveremund5
+	}
+	10380.4.11 = {
+		holder = lineveremund7
+	}
+	10410.7.9 = {
+		holder = lineveremund9
+	}
+	10433.7.16 = {
+		holder = lineveremund11
+	}
+	11013.1.1 = {
+		holder = linefram5
+		government = feudal_government
+		change_development_level = 6
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11241.6.14 = {
+		holder = lineetheodmar1
+		government = feudal_government
+	}
+	11319.12.12 = {
+		holder = lineetheodmar3
+	}
+	11371.7.16 = {
+		holder = lineetheodmar5
+	}
+	11393.8.23 = {
+		holder = lineetheodmar7
+	}
+	11428.9.21 = {
+		holder = lineetheodmar9
+	}
+	11432.1.1 = {
+		holder = lineetheodmar11
+	}
+	11504.1.1 = {
+		holder = lineleofring1
+		liege = d_carrock_vale
+	}
+	11543.7.15 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11954.1.24 = {
+		holder = lineofmelburg1
+		change_development_level = 8
+		government = tribal_government
+	}
+	12000.1.1 = {
+		holder = lineofmelburg3
+		liege = d_carrock_vale
+		change_development_level = 8
+		government = tribal_government
+	}
+	12031.6.14 = {
+		holder = lineofmelburg5
+	}
+	12065.9.20 = {
+		holder = lineofmelburg12
+	}
+	12110.4.17 = {
+		holder = lineofmelburg14
+	}
+	12136.4.18 = {
+		holder = lineofmelburg16
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5593.1.1 = {
+		holder = lineoflenwe1
+		liege = d_carrock_vale
+		government = elven_government
+	}
+}
+c_holtwic = {
+	7292.1.1 = {
+		government = tribal_government
+	}
+	10222.11.17 = {
+		holder = linegermund1
+		government = tribal_government
+		change_development_level = 4
+	}
+	10313.7.22 = {
+		holder = linegermund3
+	}
+	10353.6.6 = {
+		holder = linegermund5
+		liege = d_carrock_vale
+	}
+	10356.10.10 = {
+		holder = linegermund7
+	}
+	10414.3.23 = {
+		holder = linegermund9
+	}
+	11013.1.1 = {
+		holder = linefram5
+		government = feudal_government
+		change_development_level = 3
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11241.6.14 = {
+		holder = lineetheodmar1
+		government = feudal_government
+	}
+	11319.12.12 = {
+		holder = lineetheodmar3
+	}
+	11371.7.16 = {
+		holder = lineetheodmar5
+	}
+	11393.8.23 = {
+		holder = lineetheodmar7
+	}
+	11428.9.21 = {
+		holder = lineetheodmar9
+	}
+	11432.1.1 = {
+		holder = lineetheodmar11
+	}
+	11512.3.2 = {
+		holder = lineetheodmar13
+	}
+	11535.9.17 = {
+		holder = lineetheodmar15
+	}
+	11543.7.15 = {
+		holder = lineleofring1
+		change_development_level = 3
+		government = tribal_government
+	}
+	11556.10.22 = {
+		holder = lineleofring2
+	}
+	11575.9.17 = {
+		holder = lineleofring3
+	}
+	11580.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11954.1.24 = {
+		holder = lineofmelburg1
+		change_development_level = 6
+		government = tribal_government
+	}
+	12006.6.30 = {
+		holder = lineofmelburg3
+	}
+	12031.6.14 = {
+		holder = lineofmelburg5
+		liege = d_carrock_vale
+	}
+	12065.9.20 = {
+		holder = lineofmelburg12
+	}
+	12110.4.17 = {
+		holder = lineofmelburg14
+	}
+	12136.4.18 = {
+		holder = lineofmelburg16
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5593.1.1 = {
+		holder = lineoflenwe1
+		liege = d_carrock_vale
+		government = elven_government
+	}
+}
+c_astberg = {
+	5100.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11755.4.7 = {
+		holder = linetollcollector1
+		change_development_level = 3
+		government = orcish_government
+	}
+	11792.3.25 = {
+		holder = lineofazog1
+	}
+	11815.3.25 = {
+		holder = lineofazog4e
+		liege = k_high_pass
+	}
+	11832.12.11 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12140.9.18 = {
+		holder = lineofmelburg16
+		change_development_level = 3
+		government = tribal_government
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+
+	5593.1.1 = {
+		holder = k_wastelands_holder
+		liege = d_carrock_vale
+		government = wastelands_government
+	}
+}
+c_ramban = {
+	500.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11543.11.8 = {
+		holder = linecyneric1
+		government = tribal_government
+		change_development_level = 6
+	}
+	11608.10.5 = {
+		holder = linecyneric3
+	}
+	11625.12.4 = {
+		holder = linecyneric5
+	}
+	11676.7.15 = {
+		holder = linecyneric7
+	}
+	11716.12.3 = {
+		holder = linecyneric9
+	}
+	11734.6.3 = {
+		holder = linecyneric11
+	}
+	11789.11.6 = {
+		holder = linecyneric13
+	}
+	11802.3.5 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11940.1.1 = {
+		holder = lineofherimundi1
+		change_development_level = 4
+		government = tribal_government
+	}
+	11980.4.26 = {
+		holder = lineofherimundi2
+	}
+	12010.8.5 = {
+		holder = lineofherimundi4
+	}
+	12029.10.27 = {
+		holder = lineofherimundi6
+	}
+	12084.3.8 = {
+		holder = lineofherimundi14
+	}
+	12128.5.28 = {
+		holder = lineofherimundi16
+	}
+	12160.6.13 = {
+		holder = lineofherimundi18
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg3
+		government = elven_government
+		liege = d_warnelath
+	}
+
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = d_warnelath
+		government = elven_government
+	}
+}
+c_eorcan = {
+	5600.1.1 = {
+		government = tribal_government
+	}
+	9750.4.4 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10890.1.1 = {
+		change_development_level = 6
+		government = feudal_government
+	}
+	11013.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11545.1.1 = {
+		government = tribal_government
+		holder = lineleofring1
+		change_development_level = 6
+	}
+	11556.10.22 = {
+		holder = lineleofring2
+	}
+	11575.9.17 = {
+		holder = lineleofring3
+	}
+	11580.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11940.1.1 = {
+		holder = lineofherimundi1
+		change_development_level = 6
+		government = tribal_government
+	}
+	11980.4.26 = {
+		holder = lineofherimundi2
+	}
+	12010.8.5 = {
+		holder = lineofherimundi4
+	}
+	12029.10.27 = {
+		holder = lineofherimundi6
+	}
+	12084.3.8 = {
+		holder = lineofherimundi14
+	}
+	12128.5.28 = {
+		holder = lineofherimundi16
+	}
+	12160.6.13 = {
+		holder = lineofherimundi18
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg3
+		government = elven_government
+		liege = d_warnelath
+	}
+
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = d_warnelath
+		government = elven_government
+	}
+}
+c_odarthalla = {
+	5400.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10890.1.1 = {
+		change_development_level = 6
+		government = feudal_government
+	}
+	11013.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11545.1.1 = {
+		government = tribal_government
+		holder = lineleofring1
+		change_development_level = 5
+	}
+	11556.10.22 = {
+		holder = lineleofring2
+	}
+	11575.9.17 = {
+		holder = lineleofring3
+	}
+	11608.10.5 = {
+		holder = linecyneric3
+	}
+	11625.12.4 = {
+		holder = linecyneric5
+	}
+	11676.7.15 = {
+		holder = linecyneric7
+	}
+	11716.12.3 = {
+		holder = linecyneric9
+	}
+	11734.6.3 = {
+		holder = linecyneric11
+	}
+	11789.11.6 = {
+		holder = linecyneric13
+	}
+	11800.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11999.9.9 = {
+		holder = lineofgailavira1
+		liege = d_warnelath
+		government = tribal_government
+		change_development_level = 4
+	}
+	12059.6.9 = {
+		holder = lineofherimundi6
+	}
+	12084.3.8 = {
+		holder = lineofherimundi14
+	}
+	12128.5.28 = {
+		holder = lineofherimundi16
+	}
+	12160.6.13 = {
+		holder = lineofherimundi18
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg3
+		government = elven_government
+		liege = d_warnelath
+	}
+
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = d_warnelath
+		government = elven_government
+	}
+}
+c_gladden_fields = {
+	5400.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10389.1.1 = {
+		holder = lineharvestgain5
+		change_development_level = 6
+		government = hobbit_government
+	}
+	10399.9.18 = {
+		holder = lineharvestgain7
+	}
+	10446.7.10 = {
+		holder = lineharvestgain9
+	}
+	10450.7.7 = {
+		holder = lineharvestgain11
+	}
+	11702.7.2 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11940.1.1 = {
+		government = tribal_government
+		holder = lineofherimundi1
+		change_development_level = 4
+	}
+	11980.4.26 = {
+		holder = lineofherimundi2
+	}
+	12010.8.5 = {
+		holder = lineofherimundi4
+	}
+	12029.10.27 = {
+		holder = lineofherimundi7
+		liege = d_carrock_vale
+	}
+	12081.5.19 = {
+		holder = lineofherimundi14
+	}
+	12128.5.28 = {
+		holder = lineofherimundi16
+	}
+	12160.6.13 = {
+		holder = lineofherimundi18
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg3
+		government = elven_government
+		liege = d_warnelath
+	}
+
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = d_warnelath
+		government = elven_government
+	}
+}
+c_vinweald = {
+	5400.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10890.1.1 = {
+		change_development_level = 5
+		government = feudal_government
+	}
+	11013.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11940.1.1 = {
+		government = tribal_government
+		holder = lineofherimundi1
+		change_development_level = 4
+	}
+	11980.4.26 = {
+		holder = lineofherimundi2
+	}
+	12010.8.5 = {
+		holder = lineofherimundi4
+	}
+	12029.10.27 = {
+		holder = lineofherimundi7
+		liege = d_carrock_vale
+	}
+	12081.5.19 = {
+		holder = lineofherimundi14
+	}
+	12084.3.8 = {
+		holder = lineoftheudis1
+		liege = d_warnelath
+	}
+	12123.3.21 = {
+		holder = lineoftheudis3
+	}
+	12165.2.20 = {
+		holder = lineoftheudis8
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg3
+		government = elven_government
+		liege = d_warnelath
+	}
+
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = d_warnelath
+		government = elven_government
+	}
+}
+c_rhosghobel = {
+	10199.3.10 = {
+		holder = lineodulf1
+		change_development_level = 3
+		government = tribal_government
+	}
+	10285.12.18 = {
+		holder = lineodulf3
+	}
+	10314.5.2 = {
+		holder = lineodulf5
+	}
+	10338.11.21 = {
+		holder = lineodulf7
+	}
+	10358.12.12 = {
+		holder = lineodulf10
+	}
+	10407.1.20 = {
+		holder = lineodulf12
+	}
+	10433.1.1 = {
+		holder = lineofradagast
+		change_development_level = 7
+		government = theocracy_government
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg4
+		government = elven_government
+		liege = d_west_bight
+	}
+}
+c_wenoburga = {
+	10199.3.10 = {
+		holder = lineodulf1
+		change_development_level = 5
+		government = tribal_government
+	}
+	10285.12.18 = {
+		holder = lineodulf3
+	}
+	10314.5.2 = {
+		holder = lineodulf5
+	}
+	10338.11.21 = {
+		holder = lineodulf7
+	}
+	10358.12.12 = {
+		holder = lineodulf10
+	}
+	10407.1.20 = {
+		holder = lineodulf12
+	}
+	10890.1.1 = {
+		change_development_level = 6
+		government = feudal_government
+	}
+	11013.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11650.3.15 = {
+		holder = linerigukind1
+		change_development_level = 4
+		government = tribal_government
+	}
+	11725.8.4 = {
+		holder = linerigukind3
+	}
+	11766.4.26 = {
+		holder = linerigukind5
+	}
+	11785.5.20 = {
+		holder = linerigukind7
+	}
+	11827.10.2 = {
+		holder = linerigukind9
+	}
+	11849.3.26 = {
+		holder = linerigukind11
+	}
+	12030.3.15 = {
+		holder = lineofgatoning1
+		liege = d_carrock_vale
+		change_development_level = 6
+	}
+	12069.7.12 = {
+		holder = lineofgatoning3
+	}
+	12104.7.11 = {
+		holder = lineofgatoning5
+	}
+	12141.8.23 = {
+		holder = lineofgatoning7
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg4
+		government = elven_government
+		liege = d_west_bight
+	}
+}
+c_sarn_lothduin = {
+	9750.7.5 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10890.1.1 = {
+		change_development_level = 6
+		government = feudal_government
+	}
+	11013.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11935.6.2 = {
+		holder = lineofsairthiuda1
+		government = tribal_government
+	}
+	11986.2.25 = {
+		holder = lineofsairthiuda4
+	}
+	12005.11.13 = {
+		holder = lineofsairthiuda6
+	}
+	12030.3.15 = {
+		change_development_level = 4
+		holder = lineofsairthiuda13
+		liege = d_gwath_anglennol
+	}
+	12060.6.15 = {
+		holder = lineofsairthiuda15
+	}
+	12079.5.17 = {
+		holder = lineofsairthiuda33
+	}
+	12097.10.28 = {
+		holder = lineofsairthiuda35
+	}
+	12133.1.10 = {
+		holder = lineofsairthiuda37
+	}
+	12157.12.27 = {
+		holder = lineofsairthiuda39
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg4
+		government = elven_government
+		liege = d_west_bight
+	}
+}
+c_audaghaim = {
+	9750.7.5 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10890.1.1 = {
+		change_development_level = 7
+		government = feudal_government
+	}
+	11013.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11545.1.1 = {
+		government = tribal_government
+		holder = lineleofring1
+	}
+	11556.10.22 = {
+		holder = lineleofring2
+	}
+	11575.9.17 = {
+		holder = lineleofring3
+	}
+	11619.1.1 = {
+		holder = linewistaning1
+	}
+	11656.4.11 = {
+		holder = linewistaning2
+	}
+	11680.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11980.1.1 = {
+		holder = lineofherimundi8
+		government = tribal_government
+		liege = d_warnelath
+		change_development_level = 5
+	}
+	12015.5.1 = {
+		holder = lineofherimundi10
+		liege = d_warnelath
+	}
+	12072.1.6 = {
+		holder = lineofherimundi11
+	}
+	12102.11.1 = {
+		holder = lineofmatagundi1
+	}
+	12112.7.14 = {
+		holder = lineofmatagundi3
+	}
+	12125.12.24 = {
+		holder = lineofmatagundi5
+	}
+	12157.8.18 = {
+		holder = lineofmatagundi7
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg4
+		government = elven_government
+		liege = d_west_bight
+	}
+}
+c_feldlaes = {
+	10188.2.14 = {
+		holder = linewuldmar1
+	}
+	10273.9.9 = {
+		holder = linewuldmar3
+	}
+	10296.8.8 = {
+		holder = linewuldmar5
+	}
+	10299.11.8 = {
+		holder = linewuldmar7
+	}
+	10355.5.8 = {
+		holder = linewuldmar11
+	}
+	10381.10.9 = {
+		holder = linewuldmar13
+		change_development_level = 4
+	}
+	10550.7.5 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	10890.1.1 = {
+		government = feudal_government
+		change_development_level = 7
+	}
+	11013.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11935.6.2 = {
+		holder = lineofsairthiuda1
+		government = tribal_government
+	}
+	11986.2.25 = {
+		holder = lineofsairthiuda4
+	}
+	12005.11.13 = {
+		holder = lineofsairthiuda6
+	}
+	12030.3.15 = {
+		holder = lineofsairthiuda17
+		liege = d_carrock_vale
+		change_development_level = 5
+	}
+	12037.4.19 = {
+		holder = lineofgatoning1
+	}
+	12069.7.12 = {
+		holder = lineofgatoning3
+	}
+	12104.7.11 = {
+		holder = lineofgatoning5
+	}
+	12141.8.23 = {
+		holder = lineofgatoning7
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg4
+		government = elven_government
+		liege = d_west_bight
+	}
+}
+c_hudesfell = {
+	5188.2.14 = {
+		holder = linewuldmar1
+	}
+	10273.9.9 = {
+		holder = linewuldmar3
+	}
+	10296.8.8 = {
+		holder = linewuldmar5
+	}
+	10299.11.8 = {
+		holder = linewuldmar7
+	}
+	10355.5.8 = {
+		holder = linewuldmar11
+	}
+	10381.10.9 = {
+		holder = linewuldmar13
+		change_development_level = 3
+	}
+	10389.1.1 = {
+		holder = lineferryman7
+		government = hobbit_government
+		change_development_level = 5
+	}
+	10405.5.27 = {
+		holder = lineferryman9
+	}
+	10423.4.4 = {
+		holder = lineferryman11
+	}
+	10400.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	10882.1.1 = {
+		government = feudal_government
+		change_development_level = 5
+	}
+	11013.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11545.1.1 = {
+		holder = lineleofring1
+		government = tribal_government
+		change_development_level = 4
+	}
+	11556.10.22 = {
+		holder = lineleofring2
+	}
+	11575.9.17 = {
+		holder = lineleofring3
+	}
+	11650.12.24 = {
+		holder = linehundigar1
+		change_development_level = 3
+	}
+	11725.12.24 = {
+		holder = linehundigar3
+	}
+	11757.2.8 = {
+		holder = linehundigar5
+	}
+	11799.7.9 = {
+		holder = linehundigar7
+	}
+	11828.3.12 = {
+		holder = linehundigar9
+	}
+	11834.9.26 = {
+		holder = linehundigar11
+	}
+	11940.1.1 = {
+		holder = lineofherimundi1
+		change_development_level = 6
+	}
+	11980.4.26 = {
+		holder = lineofherimundi2
+	}
+	12010.8.5 = {
+		holder = lineofherimundi4
+	}
+	12029.10.27 = {
+		holder = lineofherimundi7
+		liege = d_carrock_vale
+	}
+	12081.5.19 = {
+		holder = lineofherimundi14
+	}
+	12084.3.8 = {
+		holder = lineofherimundi11
+		liege = d_warnelath
+	}
+	12102.11.1 = {
+		holder = lineofmatagundi1
+	}
+	12112.7.14 = {
+		holder = lineofmatagundi3
+	}
+	12125.12.24 = {
+		holder = lineofmatagundi5
+	}
+	12157.8.18 = {
+		holder = lineofmatagundi7
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg4
+		government = elven_government
+		liege = d_west_bight
+	}
+}
+c_thorlorien = {
+	10033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11600.1.1 = {
+		government = tribal_government
+		change_development_level = 6
+	}
+	11619.1.1 = {
+		holder = linewistaning1
+	}
+	11656.4.11 = {
+		holder = linewistaning2
+	}
+	11703.4.8 = {
+		holder = linewistaning3
+	}
+	11750.2.19 = {
+		holder = linewistaning4
+	}
+	11754.11.14 = {
+		holder = linewistaning5
+	}
+	11783.11.26 = {
+		holder = linewistaning6
+	}
+	11835.3.10 = {
+		holder = linewistaning7
+	}
+	11841.12.2 = {
+		holder = linewistaning9
+	}
+	11861.11.26 = {
+		holder = linehardingas1
+	}
+	11874.3.24 = {
+		holder = linehardingas3
+	}
+	11912.11.4 = {
+		holder = linehardingas5
+	}
+	11936.6.2 = {
+		holder = linehardingas7
+	}
+	11977.2.13 = {
+		holder = linehardingas9
+	}
+	12016.10.15 = {
+		holder = linehardingas11
+	}
+	12027.7.12 = {
+		holder = linehardingas14
+	}
+	12052.3.28 = {
+		holder = linehardingas15
+	}
+	12052.4.6 = {
+		holder = lineofguthmunding7
+		change_development_level = 7
+	}
+	12066.10.3 = {
+		holder = lineofguthmunding28
+	}
+	12074.6.2 = {
+		holder = lineofguthmunding30
+	}
+	12144.3.16 = {
+		holder = lineofguthmunding32
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg3
+		government = elven_government
+		liege = d_drownholt
+	}
+
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = d_drownholt
+		government = elven_government
+	}
+}
+c_mernael = {
+	10033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11821.3.10 = {
+		holder = linewistaning7
+		government = tribal_government
+		change_development_level = 4
+	}
+	11841.12.2 = {
+		holder = linewistaning9
+	}
+	11861.11.26 = {
+		holder = linehardingas1
+	}
+	11874.3.24 = {
+		holder = linehardingas3
+	}
+	11912.11.4 = {
+		holder = linehardingas5
+	}
+	11936.6.2 = {
+		holder = linehardingas7
+	}
+	11977.2.13 = {
+		holder = linehardingas9
+	}
+	12016.10.15 = {
+		holder = linehardingas11
+	}
+	12027.7.12 = {
+		holder = linehardingas14
+	}
+	12052.3.28 = {
+		holder = linehardingas15
+	}
+	12052.4.6 = {
+		liege = d_drownholt
+	}
+	12105.6.27 = {
+		holder = linehardingas17
+	}
+	12110.3.27 = {
+		holder = linehardingas19
+	}
+	12166.7.27 = {
+		holder = linehardingas21
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg3
+		government = elven_government
+		liege = d_drownholt
+	}
+
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = d_drownholt
+		government = elven_government
+	}
+}
+c_rochir = {
+	500.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11689.11.27 = {
+		holder = lineaelfwarding1
+		government = tribal_government
+		change_development_level = 3
+		liege = d_drownholt
+	}
+	11763.7.12 = {
+		holder = lineaelfwarding3
+	}
+	11792.3.19 = {
+		holder = lineaelfwarding5
+	}
+	11829.1.7 = {
+		holder = lineaelfwarding7
+	}
+	11860.10.20 = {
+		holder = lineaelfwarding9
+	}
+	11915.2.3 = {
+		holder = lineaelfwarding11
+	}
+	11938.1.1 = {
+		holder = linemorcargas2
+	}
+	11964.2.1 = {
+		holder = linemorcargas4
+	}
+	12005.1.1 = {
+		holder = linehardingas9
+	}
+	12016.10.15 = {
+		holder = linehardingas11
+	}
+	12027.7.12 = {
+		holder = linehardingas14
+	}
+	12052.4.6 = {
+		holder = lineofguthmunding7
+	}
+	12066.10.3 = {
+		holder = lineofguthmunding28
+	}
+	12074.6.2 = {
+		holder = lineofguthmunding30
+	}
+	12082.4.12 = {
+		holder = linemorcargas7
+		change_development_level = 4
+	}
+	12087.1.12 = {
+		holder = linemorcargas11
+	}
+	12133.7.6 = {
+		holder = linemorcargas15
+	}
+	12169.8.14 = {
+		holder = linemorcargas20
+	}
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbelweg3
+		government = elven_government
+		liege = d_drownholt
+	}
+
+	4905.12.1 = {
+		holder = lineofbelweg3
+		liege = d_drownholt
+		government = elven_government
+	}
+}
+k_langwell = {
+	10405.1.1 = {
+		holder = lineurgal5
+		liege = e_angmar
+		government = feudal_government
+	}
+	10414.11.7 = {
+		holder = lineurgal7
+	}
+	10440.7.18 = {
+		holder = lineurgal9
+	}
+	10461.7.1 = {
+		holder = lineurgal11
+	}
+	10498.2.5 = {
+		holder = 0
+	}
+	11008.1.1 = {
+		liege = 0
+	}
+	12048.3.2 = {
+		holder = linefram33
+	}
+	12061.1.1 = {
+		holder = linefram47
+	}
+	12091.1.1 = {
+		holder = linefram48
+	}
+	12119.6.2 = {
+		holder = linefram50
+	}
+}
+d_ronen_in_anduin = {
+	10405.1.1 = {
+		holder = lineurgal5
+		government = feudal_government
+	}
+	10414.11.7 = {
+		holder = lineurgal7
+	}
+	10440.7.18 = {
+		holder = lineurgal9
+	}
+	10461.7.1 = {
+		holder = lineurgal11
+	}
+	10498.2.5 = {
+		holder = 0
+	}
+	11013.1.1 = {
+		holder = linefram5
+		de_jure_liege = k_eotheod
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11257.1.1 = {
+		holder = linefram11
+	}
+	11301.1.1 = {
+		holder = linefram12
+	}
+	11350.1.1 = {
+		holder = linefram13
+	}
+	11390.1.1 = {
+		holder = linefram14
+	}
+	11419.1.1 = {
+		holder = linefram15
+	}
+	11451.1.1 = {
+		holder = linefram16
+	}
+	11495.1.1 = {
+		holder = linefram17
+	}
+	11534.1.1 = {
+		holder = lineofeorl1
+	}
+	11543.7.15 = {
+		holder = linefram19
+		de_jure_liege = k_langwell
+	}
+	11572.1.1 = {
+		holder = linefram20
+		government = tribal_government
+	}
+	11588.1.1 = {
+		holder = linefram21
+	}
+	11612.1.1 = {
+		holder = linefram22
+	}
+	11675.1.1 = {
+		holder = linefram23
+	}
+	11700.1.1 = {
+		holder = linefram24
+	}
+	11744.1.1 = {
+		holder = linefram25
+	}
+	11777.1.1 = {
+		holder = linefram26
+	}
+	11820.1.1 = {
+		holder = linefram27
+	}
+	11855.1.1 = {
+		holder = linefram28
+	}
+	11900.1.1 = {
+		holder = linefram29
+	}
+	11940.1.1 = {
+		holder = linefram30
+	}
+	11957.1.1 = {
+		holder = linefram31
+	}
+	11996.1.1 = {
+		holder = linefram32
+	}
+	12030.1.1 = {
+		holder = linefram33
+	}
+	12061.1.1 = {
+		holder = linefram47
+	}
+	12091.1.1 = {
+		holder = linefram48
+	}
+	12119.6.2 = {
+		holder = linefram50
+	}
+
+	5118.3.20 = {
+		holder = bel125_116_dwergwine
+		liege = 0
+		government = tribal_government
+	}
+}
+c_framsburg = {
+	9500.1.1 = {
+		government = tribal_government
+	}
+	10225.4.26 = {
+		holder = linegarsind1
+		government = tribal_government
+		change_development_level = 6
+	}
+	10315.3.12 = {
+		holder = linegarsind3
+	}
+	10350.7.22 = {
+		holder = linegarsind5
+	}
+	10367.10.10 = {
+		holder = linegarsind7
+	}
+	10405.1.1 = {
+		holder = lineurgal5
+		government = feudal_government
+	}
+	10414.11.7 = {
+		holder = lineurgal7
+	}
+	10440.7.18 = {
+		holder = lineurgal9
+	}
+	10461.7.1 = {
+		holder = lineurgal11
+	}
+	11013.1.1 = {
+		holder = linefram5
+		government = feudal_government
+		liege = d_ronen_in_anduin
+		change_development_level = 9
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11257.1.1 = {
+		holder = linefram11
+	}
+	11301.1.1 = {
+		holder = linefram12
+	}
+	11350.1.1 = {
+		holder = linefram13
+	}
+	11390.1.1 = {
+		holder = linefram14
+	}
+	11419.1.1 = {
+		holder = linefram15
+	}
+	11451.1.1 = {
+		holder = linefram16
+	}
+	11495.1.1 = {
+		holder = linefram17
+	}
+	11534.1.1 = {
+		holder = lineofeorl1
+	}
+	11543.7.15 = {
+		holder = linefram19
+	}
+	11572.1.1 = {
+		holder = linefram20
+		government = tribal_government
+	}
+	11588.1.1 = {
+		holder = linefram21
+	}
+	11612.1.1 = {
+		holder = linefram22
+	}
+	11675.1.1 = {
+		holder = linefram23
+	}
+	11700.1.1 = {
+		holder = linefram24
+	}
+	11744.1.1 = {
+		holder = linefram25
+	}
+	11777.1.1 = {
+		holder = linefram26
+	}
+	11820.1.1 = {
+		holder = linefram27
+	}
+	11855.1.1 = {
+		holder = linefram28
+	}
+	11900.1.1 = {
+		holder = linefram29
+	}
+	11940.1.1 = {
+		holder = linefram30
+	}
+	11957.1.1 = {
+		holder = linefram31
+	}
+	11996.1.1 = {
+		holder = linefram32
+	}
+	12030.1.1 = {
+		holder = linefram33
+	}
+	12061.1.1 = {
+		holder = linefram47
+	}
+	12091.1.1 = {
+		holder = linefram48
+	}
+	12119.6.2 = {
+		holder = linefram50
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = {
+		holder = bel125_116_dwergwine
+		liege = d_ronen_in_anduin
+		government = tribal_government
+	}
+}
+c_mithlin_vale = {
+	9500.1.1 = {
+		government = tribal_government
+	}
+	10200.10.11 = {
+		holder = linegerdulf1
+		government = tribal_government
+		change_development_level = 4
+	}
+	10286.3.5 = {
+		holder = linegerdulf3
+	}
+	10309.9.13 = {
+		holder = linegerdulf5
+	}
+	10354.6.5 = {
+		holder = linegerdulf7
+	}
+	10368.2.22 = {
+		holder = linegerdulf9
+	}
+	10413.1.20 = {
+		holder = linegerdulf11
+	}
+	11013.1.1 = {
+		holder = linefram5
+		change_development_level = 7
+		government = feudal_government
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11257.1.1 = {
+		holder = linefram11
+	}
+	11301.1.1 = {
+		holder = linefram12
+	}
+	11350.1.1 = {
+		holder = linefram13
+	}
+	11390.1.1 = {
+		holder = linefram14
+	}
+	11419.1.1 = {
+		holder = linefram15
+	}
+	11451.1.1 = {
+		holder = linefram16
+	}
+	11495.1.1 = {
+		holder = linefram17
+	}
+	11534.1.1 = {
+		holder = lineofeorl1
+	}
+	11543.7.15 = {
+		holder = linefram19
+	}
+	11572.1.1 = {
+		holder = linefram20
+		government = tribal_government
+	}
+	11588.1.1 = {
+		holder = linefram21
+	}
+	11612.1.1 = {
+		holder = linefram22
+	}
+	11675.1.1 = {
+		holder = linefram23
+	}
+	11700.1.1 = {
+		holder = linefram24
+	}
+	11744.1.1 = {
+		holder = linefram25
+	}
+	11777.1.1 = {
+		holder = linefram26
+	}
+	11820.1.1 = {
+		holder = linefram27
+	}
+	11855.1.1 = {
+		holder = linefram28
+	}
+	11900.1.1 = {
+		holder = linefram29
+	}
+	11940.1.1 = {
+		holder = linefram30
+	}
+	11957.1.1 = {
+		holder = linefram31
+	}
+	11996.1.1 = {
+		holder = linefram32
+	}
+	12030.1.1 = {
+		holder = linefram33
+	}
+	12061.1.1 = {
+		holder = linefram47
+	}
+	12091.1.1 = {
+		holder = linefram48
+	}
+	12119.6.2 = {
+		holder = linefram50
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = {
+		holder = bel125_116_dwergwine
+		liege = d_ronen_in_anduin
+		government = tribal_government
+	}
+}
+c_feorlond = {
+	9500.1.1 = {
+		government = tribal_government
+	}
+	10211.5.1 = {
+		holder = lineylgar1
+		government = tribal_government
+		change_development_level = 5
+	}
+	10289.4.5 = {
+		holder = lineylgar3
+	}
+	10320.4.26 = {
+		holder = lineylgar5
+	}
+	10327.5.5 = {
+		holder = lineylgar7
+	}
+	10381.10.2 = {
+		holder = lineylgar9
+	}
+	10405.1.1 = {
+		holder = lineurgal5
+		liege = e_angmar
+	}
+	10414.11.7 = {
+		holder = lineurgal7
+	}
+	10440.7.18 = {
+		holder = lineurgal9
+	}
+	10461.7.1 = {
+		holder = lineurgal11
+	}
+	11013.1.1 = {
+		holder = linefram5
+		liege = d_ronen_in_anduin
+		government = feudal_government
+		change_development_level = 6
+	}
+	11039.1.1 = {
+		holder = linefram6
+	}
+	11043.1.1 = {
+		holder = linefram7
+	}
+	11113.1.1 = {
+		holder = linefram8
+	}
+	11170.1.1 = {
+		holder = linefram9
+	}
+	11221.1.1 = {
+		holder = linefram10
+	}
+	11257.1.1 = {
+		holder = linefram11
+	}
+	11301.1.1 = {
+		holder = linefram12
+	}
+	11350.1.1 = {
+		holder = linefram13
+	}
+	11390.1.1 = {
+		holder = linefram14
+	}
+	11419.1.1 = {
+		holder = linefram15
+	}
+	11451.1.1 = {
+		holder = linefram16
+	}
+	11495.1.1 = {
+		holder = linefram17
+	}
+	11534.1.1 = {
+		holder = linefram19
+	}
+	11572.1.1 = {
+		holder = linefram20
+		government = tribal_government
+	}
+	11588.1.1 = {
+		holder = linefram21
+	}
+	11612.1.1 = {
+		holder = linefram22
+	}
+	11675.1.1 = {
+		holder = linefram23
+	}
+	11700.1.1 = {
+		holder = linefram24
+	}
+	11744.1.1 = {
+		holder = linefram25
+	}
+	11777.1.1 = {
+		holder = linefram26
+	}
+	11820.1.1 = {
+		holder = linefram27
+	}
+	11855.1.1 = {
+		holder = linefram28
+	}
+	11900.1.1 = {
+		holder = linefram29
+	}
+	11940.1.1 = {
+		holder = linefram30
+	}
+	11957.1.1 = {
+		holder = linefram31
+	}
+	11996.1.1 = {
+		holder = linefram32
+	}
+	12030.1.1 = {
+		holder = linefram33
+	}
+	12061.1.1 = {
+		holder = linefram47
+	}
+	12091.1.1 = {
+		holder = linefram48
+	}
+	12119.6.2 = {
+		holder = linefram50
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = {
+		holder = bel125_116_dwergwine
+		liege = d_ronen_in_anduin
+		government = tribal_government
+	}
+}
+d_suflond = {
+	11444.2.11 = {
+		holder = linefeorthwine1
+		government = feudal_government
+		liege = k_eotheod
+		de_jure_liege = k_eotheod
+	}
+	11506.4.21 = {
+		holder = linefeorthwine3
+	}
+	11543.7.15 = {
+		holder = 0
+		liege = 0
+		de_jure_liege = k_langwell
+	}
+	12010.1.1 = {
+		holder = lineofmelburg10
+		government = tribal_government
+	}
+	12052.4.6 = {
+		liege = k_anduin_vale
+	}
+	12067.4.23 = {
+		holder = lineofegico1
+	}
+	12100.9.12 = {
+		holder = lineofegico3
+	}
+	12158.10.23 = {
+		holder = lineofegico5
+	}
+}
+c_marsham = {
+	5100.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	7292.1.1 = {
+		change_development_level = 3
+		government = tribal_government
+	}
+	10230.5.14 = {
+		holder = linegisilher1
+		government = tribal_government
+		change_development_level = 5
+	}
+	10310.11.27 = {
+		holder = linegisilher3
+	}
+	10341.1.18 = {
+		holder = linegisilher5
+	}
+	10377.2.17 = {
+		holder = linegisilher7
+	}
+	10435.5.27 = {
+		holder = linegisilher9
+	}
+	10449.11.19 = {
+		holder = linegisilher12
+	}
+	11013.1.1 = {
+		government = feudal_government
+		change_development_level = 9
+	}
+	11444.2.11 = {
+		holder = linefeorthwine1
+		government = feudal_government
+	}
+	11506.4.21 = {
+		holder = linefeorthwine3
+	}
+	11543.7.15 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11982.1.1 = {
+		holder = lineofmelburg8
+		government = tribal_government
+		change_development_level = 6
+	}
+	12010.11.19 = {
+		holder = lineofmelburg10
+	}
+	12067.4.23 = {
+		holder = lineofegico1
+	}
+	12100.9.12 = {
+		holder = lineofegico3
+	}
+	12158.10.23 = {
+		holder = lineofegico5
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_hengibryg = {
+	5100.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	7292.1.1 = {
+		change_development_level = 3
+		government = tribal_government
+	}
+	10230.5.14 = {
+		holder = linegisilher1
+		change_development_level = 6
+	}
+	10310.11.27 = {
+		holder = linegisilher3
+	}
+	10341.1.18 = {
+		holder = linegisilher5
+	}
+	10377.2.17 = {
+		holder = linegisilher7
+	}
+	10435.5.27 = {
+		holder = linegisilher9
+	}
+	10449.11.19 = {
+		holder = linegisilher12
+	}
+	11013.1.1 = {
+		government = feudal_government
+		change_development_level = 8
+	}
+	11444.2.11 = {
+		holder = linefeorthwine1
+		government = feudal_government
+	}
+	11506.4.21 = {
+		holder = linefeorthwine3
+	}
+	11512.3.2 = {
+		liege = d_suflond
+	}
+	11543.7.15 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+		liege = 0
+	}
+	11950.1.1 = {
+		holder = lineofgudamar1
+		change_development_level = 5
+		government = tribal_government
+	}
+	11990.5.24 = {
+		holder = lineofgudamar3
+	}
+	12028.6.1 = {
+		holder = lineofgudamar5
+		liege = d_nivrim
+	}
+	12052.4.6 = {
+		holder = lineofmelburg10
+		liege = d_suflond
+	}
+	12067.4.23 = {
+		holder = lineofegico1
+	}
+	12100.9.12 = {
+		holder = lineofegico3
+	}
+	12158.10.23 = {
+		holder = lineofegico5
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_dunafell = {
+	5100.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11444.2.11 = {
+		holder = linefeorthwine1
+		government = feudal_government
+		change_development_level = 5
+	}
+	11506.4.21 = {
+		holder = linefeorthwine3
+	}
+	11543.7.15 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12010.1.1 = {
+		holder = lineofmelburg10
+		government = tribal_government
+		change_development_level = 4
+	}
+	12048.3.2 = {
+		holder = lineoftauring3
+		liege = k_langwell
+	}
+	12078.4.28 = {
+		holder = lineoftauring5
+	}
+	12101.8.9 = {
+		holder = lineoftauring7
+	}
+	12139.2.14 = {
+		holder = lineoftauring9
+	}
+	12159.6.4 = {
+		holder = lineoftauring11
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_sceadholt = {
+	5100.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11444.2.11 = {
+		holder = linefeorthwine1
+		government = feudal_government
+		change_development_level = 5
+	}
+	11506.4.21 = {
+		holder = linefeorthwine3
+	}
+	11543.7.15 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12070.2.18 = {
+		holder = lineoftauring3
+		change_development_level = 4
+		liege = k_langwell
+		government = tribal_government
+	}
+	12078.4.28 = {
+		holder = lineoftauring5
+	}
+	12101.8.9 = {
+		holder = lineoftauring7
+	}
+	12139.2.14 = {
+		holder = lineoftauring9
+	}
+	12159.6.4 = {
+		holder = lineoftauring11
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_dweorad = {
+	10345.4.12 = {
+		holder = lineurgal3
+		liege = k_angmar
+		government = feudal_government
+	}
+	10389.1.1 = {
+		liege = k_angmar
+	}
+	10367.9.9 = {
+		holder = lineurgal5
+	}
+	10395.2.1 = {
+		holder = lineurgal5
+	}
+	10414.11.7 = {
+		holder = lineurgal7
+	}
+	10440.7.18 = {
+		holder = lineurgal9
+	}
+	10461.7.1 = {
+		holder = lineurgal11
+	}
+	10498.2.5 = {
+		holder = 0
+	}
+	11008.1.1 = {
+		liege = 0
+	}
+	11509.2.5 = {
+		holder = lineofgyrthing4
+		government = feudal_government
+		liege = k_eotheod
+		de_jure_liege = k_eotheod
+	}
+	11536.2.6 = {
+		holder = lineofgyrthing5
+	}
+	11543.7.15 = {
+		holder = 0
+		de_jure_liege = k_langwell
+	}
+}
+c_langburg = {
+	9500.1.1 = {
+		government = tribal_government
+	}
+	10200.10.8 = {
+		holder = linelangmund1
+		government = tribal_government
+		change_development_level = 4
+	}
+	10279.12.18 = {
+		holder = linelangmund3
+	}
+	10312.10.3 = {
+		holder = linelangmund5
+	}
+	10352.6.28 = {
+		holder = linelangmund7
+	}
+	10372.2.9 = {
+		holder = linelangmund10
+	}
+	10395.2.1 = {
+		holder = lineurgal5
+		government = feudal_government
+		liege = e_angmar
+	}
+	10414.11.7 = {
+		holder = lineurgal7
+	}
+	10440.7.18 = {
+		holder = lineurgal9
+	}
+	10461.7.1 = {
+		holder = lineurgal11
+	}
+	11008.1.1 = {
+		liege = 0
+	}
+	11010.1.1 = {
+		change_development_level = 4
+	}
+	11460.1.1 = {
+		holder = lineofgyrthing1
+	}
+	11497.8.1 = {
+		holder = lineofgyrthing2
+	}
+	11502.8.12 = {
+		holder = lineofgyrthing3
+	}
+	11509.2.5 = {
+		holder = lineofgyrthing4
+	}
+	11536.2.6 = {
+		holder = lineofgyrthing5
+	}
+	11550.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11750.2.18 = {
+		holder = linelangburging1
+		government = tribal_government
+		change_development_level = 8
+	}
+	11816.7.27 = {
+		holder = linelangburging3
+	}
+	11858.1.19 = {
+		holder = linelangburging5
+		government = tribal_government
+		change_development_level = 9
+	}
+	11871.2.20 = {
+		holder = linelangburging7
+	}
+	11917.11.15 = {
+		holder = linelangburging9
+	}
+	11933.6.10 = {
+		holder = linelangburging11
+	}
+	11977.5.9 = {
+		holder = linelangburging13
+	}
+	12004.9.4 = {
+		holder = linelangburging15
+	}
+	12020.2.24 = {
+		holder = linelangburging17
+	}
+	12048.3.2 = {
+		liege = k_langwell
+	}
+	12078.4.28 = {
+		holder = linelangburging19
+	}
+	12107.12.28 = {
+		holder = linelangburging21
+	}
+	12138.1.20 = {
+		holder = linelangburging23
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_dweorgang = {
+	500.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	9500.1.1 = {
+		government = tribal_government
+	}
+	10345.4.12 = {
+		holder = lineurgal3
+		liege = k_angmar
+		government = feudal_government
+	}
+	10367.9.9 = {
+		holder = lineurgal5
+		change_development_level = 6
+	}
+	10395.2.1 = {
+		liege = e_angmar
+	}
+	10414.11.7 = {
+		holder = lineurgal7
+	}
+	10440.7.18 = {
+		holder = lineurgal9
+	}
+	10461.7.1 = {
+		holder = lineurgal11
+	}
+	10498.2.5 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11699.2.27 = {
+		holder = lineulkhul1
+		government = orcish_government
+		change_development_level = 6
+	}
+	11768.3.3 = {
+		holder = lineulkhul3
+	}
+	11804.9.18 = {
+		holder = lineulkhul5
+		liege = k_gundabad
+	}
+	11974.11.30 = {
+		holder = k_wastelands_holder
+		liege = 0
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_taurau = {
+	500.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	9500.1.1 = {
+		government = tribal_government
+	}
+	10188.4.8 = {
+		holder = lineedelgar1
+		government = tribal_government
+		change_development_level = 5
+	}
+	10255.1.9 = {
+		holder = lineedelgar3
+	}
+	10306.4.7 = {
+		holder = lineedelgar5
+	}
+	10330.9.7 = {
+		holder = lineedelgar7
+	}
+	10381.10.25 = {
+		holder = lineedelgar9
+	}
+	10395.2.1 = {
+		government = feudal_government
+		holder = lineurgal5
+		liege = k_angmar
+	}
+	10414.11.7 = {
+		holder = lineurgal7
+	}
+	10440.7.18 = {
+		holder = lineurgal9
+	}
+	10461.7.1 = {
+		holder = lineurgal11
+	}
+	11008.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11010.1.1 = {
+		change_development_level = 5
+	}
+	11460.1.1 = {
+		holder = lineofgyrthing1
+	}
+	11497.8.1 = {
+		holder = lineofgyrthing2
+	}
+	11502.8.12 = {
+		holder = lineofgyrthing3
+	}
+	11509.2.5 = {
+		holder = lineofgyrthing4
+	}
+	11536.2.6 = {
+		holder = lineofgyrthing5
+	}
+	11550.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11980.1.1 = {
+		holder = lineoftauring1
+	}
+	12024.1.18 = {
+		holder = lineoftauring3
+		government = tribal_government
+	}
+	12048.3.2 = {
+		holder = linelangburging17
+		liege = k_langwell
+	}
+	12078.4.28 = {
+		holder = linelangburging19
+	}
+	12107.12.28 = {
+		holder = linelangburging21
+	}
+	12138.1.20 = {
+		holder = linelangburging23
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_woodmen_faith_head = {
+	10433.1.1 = {
+		holder = lineofradagast
+		government = theocracy_government
+	}
+}

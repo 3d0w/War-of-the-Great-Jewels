@@ -1,0 +1,25 @@
+belalpha3_relocate_exiles = {
+ character:lineofglorfindel ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofecthelion ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofegalmoth ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofgaldortree ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofrauggoth ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofpenlod1 ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofpenlod2 ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofguilin1 ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofaranwe1 ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofamonnil1 ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineoffinwe7 ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineoferestor ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofgildor ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineofainarion1 ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineoflauriel ?= { if = { limit = { is_alive = yes is_ruler = no } remove_trait = sailed_west character:lineoffinwe5 = { add_courtier = prev } } }
+ character:lineoffinwe8 = { if = { limit = { character:lineofmahtan3 = { is_alive = yes is_ruler = no } } add_courtier = character:lineofmahtan3 } }
+ character:lineoffinwe3 = {
+ if = {
+  limit = { is_alive = yes character:lineoffeanor1 = { is_alive = yes is_ruler = no } }
+  add_courtier = character:lineoffeanor1
+  set_designated_heir_unsafe = character:lineoffeanor1
+ }
+}
+}

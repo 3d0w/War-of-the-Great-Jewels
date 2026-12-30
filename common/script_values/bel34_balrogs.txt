@@ -1,0 +1,5 @@
+﻿bel34_balrogs = {
+ value = 5
+ if = { limit = { has_game_rule = weakened_evil_strength } value = 4 }
+ else_if = { limit = { OR = { has_game_rule = apocalyptic_evil_strength has_game_rule = apocalyptic_conqueror_evil_strength } } value = 6 }
+}

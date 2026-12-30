@@ -1,0 +1,22 @@
+belalpha4_secular_government = {
+ if = { limit = { game_start_date = 4972.1.1 }
+  character:bel26_melkor = {
+   if = { limit = { has_title = title:h_bel_lord_of_darkness } set_primary_title_to = title:h_bel_lord_of_darkness }
+  else = { set_primary_title_to = title:k_bel_angband }
+   change_government = feudal_government
+  }
+ }
+ if = { limit = { bel_pre_exile_bookmark = yes }
+  character:lineofsauron = { change_government = feudal_government }
+ }
+}
+belalpha4_exiles_treeslight = {
+ if = { limit = { game_start_date = 4972.1.1 }
+  character:lineoffinwe3 = {
+   every_courtier = { limit = { NOT = { has_trait = twotreeslight } } add_trait = twotreeslight }
+  }
+  character:lineoffinwe5 = {
+   every_courtier = { limit = { NOT = { has_trait = twotreeslight } } add_trait = twotreeslight }
+  }
+ }
+}

@@ -1,0 +1,187 @@
+belalpha3_assign_artifacts = {
+ if = { limit = { OR = { game_start_date = 4972.1.1 game_start_date = 5118.3.20 } }
+ character:lineoffinwe5 = {
+ if = { limit = { is_alive = yes NOT = { any_character_artifact = { has_variable = belalpha7_ringil_weapon } } }
+
+ every_character_artifact = { limit = { has_variable = ringil NOT = { has_variable = belalpha7_ringil_weapon } } destroy_artifact = this }
+
+   save_scope_as = owner
+   set_artifact_rarity_illustrious = yes
+   create_artifact = {
+    name = ringil_name
+    description = belalpha3_ringil_desc
+    creator = character:lineoffinwe5
+    type = sword
+    visuals = belalpha3_ringil_weapon
+    wealth = scope:wealth
+    quality = scope:quality
+    template = general_unique_template
+    modifier = belalpha3_ringil_modifier
+    decaying = no
+    save_scope_as = newly_created_artifact
+    history = {
+     type = created
+     date = 4956.1.1
+     actor = character:lineoffinwe5
+     recipient = character:lineoffinwe5
+     location = province:3900
+    }
+   }
+   scope:newly_created_artifact = {
+    set_owner = { target = scope:owner generate_history = no }
+    set_variable = ringil
+    set_variable = belalpha7_ringil_weapon
+    set_variable = elven
+    set_variable = relic
+    set_variable = historical_unique_artifact
+    set_variable = ai_ungiftable
+    equip_artifact_to_owner_replace = yes
+   }
+  
+ }
+ 
+ every_character_artifact = { limit = { has_variable = belalpha7_ringil_weapon } equip_artifact_to_owner_replace = yes }
+}
+  bel147_equip_house_feanor = yes
+ }
+}
+
+# 1490 starts before the distribution of the swords. The legacy 1497
+# scenario and the siege of Angband call this via belalpha3_assign_artifacts.
+bel147_equip_house_feanor = {
+ if = {
+  limit = { OR = { game_start_date = 4954.1.1 game_start_date = 4972.1.1 game_start_date = 5118.3.20 } }
+  bel147_equip_sons_of_feanor = yes
+ }
+ if = {
+  limit = { game_start_date = 5118.3.20 }
+  character:lineoffeanor1 = { bel124_restore_nardring = yes }
+ }
+ else = { character:lineoffinwe3 = { bel124_restore_nardring = yes } }
+}
+
+bel147_equip_sons_of_feanor = {
+ character:lineoffeanor1 = {
+  if = { limit = { is_alive = yes NOT = { any_character_artifact = { has_variable = fated_heir } } }
+
+    save_scope_as = owner
+    set_artifact_rarity_illustrious = yes
+    create_artifact = {
+     name = fated_heir_name
+     description = belalpha3_martaryon_desc
+     creator = character:lineoffinwe3
+     type = sword
+     visuals = fated_heir
+     wealth = scope:wealth
+     quality = scope:quality
+     template = general_unique_template
+     modifier = fated_heir_modifier
+     decaying = no
+     save_scope_as = newly_created_artifact
+     history = {
+      type = created
+      date = 4954.1.1
+      actor = character:lineoffinwe3
+      recipient = character:lineoffeanor1
+      location = province:3900
+     }
+    }
+    scope:newly_created_artifact = {
+     set_owner = { target = scope:owner generate_history = no }
+     set_variable = fated_heir
+     set_variable = elven
+     set_variable = relic
+     set_variable = historical_unique_artifact
+     set_variable = ai_ungiftable
+    }
+
+  }
+
+  every_character_artifact = { limit = { has_variable = fated_heir } equip_artifact_to_owner_replace = yes }
+ }
+ character:lineoffeanor2 = {
+  if = { limit = { is_alive = yes NOT = { any_character_artifact = { has_variable = hyandolire } } }
+
+    save_scope_as = owner
+    set_artifact_rarity_illustrious = yes
+    create_artifact = {
+     name = hyandolire_name
+     description = belalpha3_hyandolire_desc
+     creator = character:lineoffinwe3
+     type = sword
+     visuals = hyandolire
+     wealth = scope:wealth
+     quality = scope:quality
+     template = general_unique_template
+     modifier = hyandolire_modifier
+     decaying = no
+     save_scope_as = newly_created_artifact
+     history = {
+      type = created
+      date = 4954.1.1
+      actor = character:lineoffinwe3
+      recipient = character:lineoffeanor2
+      location = province:3900
+     }
+    }
+    scope:newly_created_artifact = {
+     set_owner = { target = scope:owner generate_history = no }
+     set_variable = hyandolire
+     set_variable = elven
+     set_variable = relic
+     set_variable = historical_unique_artifact
+     set_variable = ai_ungiftable
+    }
+
+  }
+
+  every_character_artifact = { limit = { has_variable = hyandolire } equip_artifact_to_owner_replace = yes }
+ }
+}
+
+# The smithing hammer stayed in the House of Fëanor.
+bel124_restore_nardring = {
+ if = { limit = { is_alive = yes NOT = { any_character_artifact = { has_variable = nardring } } }
+
+   save_scope_as = owner
+   set_artifact_rarity_illustrious = yes
+   create_artifact = {
+    name = nardring_name
+    description = belalpha3_nardring_desc
+    creator = character:lineoffinwe3
+    type = crafting_tools
+    visuals = nardring
+    wealth = scope:wealth
+    quality = scope:quality
+    template = general_unique_template
+    modifier = nardring_modifier
+    decaying = no
+    save_scope_as = newly_created_artifact
+    history = {
+     type = created
+     date = 4906.1.1
+     actor = character:lineoffinwe3
+     recipient = character:lineoffinwe3
+     location = province:3900
+    }
+   }
+   scope:newly_created_artifact = {
+    set_owner = { target = scope:owner generate_history = no }
+    set_variable = nardring
+    set_variable = elven
+    set_variable = relic
+    set_variable = historical_unique_artifact
+    set_variable = ai_ungiftable
+    # First Age 116 starts after Feanor's death on 4973.1.1.
+    lotr_add_artifact_history = {
+     ARTIFACT = this
+     TYPE = inherited
+     DATE = 4973.1.1
+     RECIPIENT = character:lineoffeanor1
+    }
+   }
+  
+ }
+ 
+ every_character_artifact = { limit = { has_variable = nardring } equip_artifact_to_owner_replace = yes }
+}

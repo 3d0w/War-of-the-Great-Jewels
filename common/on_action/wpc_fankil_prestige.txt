@@ -1,0 +1,22 @@
+﻿# Personal prestige at campaign start. The march and coronation keep the
+# current balance, including any prestige spent or earned since departure.
+on_game_start_after_lobby = { on_actions = { wpc_fankil_starting_prestige } }
+
+wpc_fankil_starting_prestige = {
+ trigger = {
+  OR = {
+   bel_pre_exile_bookmark = yes
+   AND = { game_start_date = 5118.3.20 has_game_rule = bel167_fankil_alive }
+  }
+  character:bel_awake_fankil ?= {
+   is_alive = yes
+   NOT = { has_character_flag = wpc_fankil_prestige_received }
+  }
+ }
+ effect = {
+  character:bel_awake_fankil = {
+   add_character_flag = wpc_fankil_prestige_received
+   add_prestige = 1000
+  }
+ }
+}

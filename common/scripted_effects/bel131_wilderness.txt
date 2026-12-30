@@ -1,0 +1,38 @@
+﻿# Tom is the native technical holder of colonisable wilderness.
+bel131_restore_wilderness = {
+ if = {
+  limit = { bel130_early_bookmark = yes }
+  character:k_wastelands_holder ?= {
+   every_sub_realm_county = {
+    limit = {
+     holder ?= { bel130_bombadil_realm = yes }
+     OR = {
+      holder != character:k_wastelands_holder
+      NOT = { culture = culture:wastelands }
+      NOT = { faith = faith:faith_wastelands_pagan }
+      has_county_modifier = block_settlement_ability
+      NOT = { title_province ?= { has_holding_type = wastelands_holding } }
+      any_county_province = { is_county_capital = no has_holding = yes }
+     }
+    }
+    save_scope_as = bel131_wild_county
+    if = {
+     limit = {
+      OR = {
+       holder != character:k_wastelands_holder
+       NOT = { title_province ?= { has_holding_type = wastelands_holding } }
+       any_county_province = { is_county_capital = no has_holding = yes }
+      }
+     }
+     make_settlement_county_wilderness = { COUNTY = scope:bel131_wild_county }
+     title_province ?= {
+      if = { limit = { has_holding = no } set_holding_type = wastelands_holding }
+     }
+    }
+    if = { limit = { NOT = { culture = culture:wastelands } } set_county_culture = culture:wastelands }
+    if = { limit = { NOT = { faith = faith:faith_wastelands_pagan } } set_county_faith = faith:faith_wastelands_pagan }
+    if = { limit = { has_county_modifier = block_settlement_ability } remove_county_modifier = block_settlement_ability }
+   }
+  }
+ }
+}

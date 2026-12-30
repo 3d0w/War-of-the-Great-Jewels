@@ -1,0 +1,4 @@
+on_game_start_after_lobby = { on_actions = { belalpha7_after_lobby } }
+belalpha7_after_lobby = { trigger = { bel1497_early_start_trigger = yes } effect = {
+ character:lineofelwe1 = { trigger_event = { id = belalpha7_setup.1 days = 2 } }
+} }

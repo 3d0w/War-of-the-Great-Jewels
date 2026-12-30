@@ -1,0 +1,8 @@
+﻿bel130_vinyandor = {
+	county = c_pal_010
+	barony = b_pal_0035
+	character_modifier = {
+		dread_baseline_add = 5
+		monthly_piety_gain_per_dread_add = 0.01 # At 100 dread should give +1 piety per month
+	}
+}

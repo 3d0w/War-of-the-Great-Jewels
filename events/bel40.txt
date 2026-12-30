@@ -1,0 +1,151 @@
+﻿namespace = bel40
+bel40.1 = {
+ type = character_event
+ theme = elven title = bel40.vengeance desc = bel40.vow
+ left_portrait = root right_portrait = character:lineoffinwe3
+ option = { name = bel40.march
+  bel27_recruit_fingolfin = yes
+  if = { limit = { OR = { title:k_tirion.holder ?= character:lineoffinwe4 title:c_valinor_1.holder ?= character:lineoffinwe4 } }
+   create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+   bel31_transfer_tirion = { FROM = lineoffinwe4 TO = lineoffinwe8 }
+   resolve_title_and_vassal_change = scope:bel_exile21_titles
+   character:lineoffinwe8 = { bel31_seat_tirion = yes }
+  }
+  if = { limit = { has_global_variable = bel41_finarfin }
+   character:lineoffinwe8 = { bel27_recruit_finarfin = yes }
+   create_alliance = character:lineoffinwe8
+   set_global_variable = bel40_younger bel31_divide_host = yes
+   bel41_witness = { EVENT = bel41.6 }
+   bel40_port = yes
+  }
+  else = { trigger_event = bel40.2 }
+ }
+}
+bel40.2 = {
+ type = character_event
+ theme = elven title = bel23.12.t desc = bel40.appeal
+ left_portrait = root right_portrait = character:lineoffinwe8
+ option = { name = bel40.ask
+  duel = { skill = diplomacy target = character:lineoffinwe8
+   50 = { min = 1 compare_modifier = { value = scope:duel_value multiplier = 1 } desc = bel27.fin.yes
+    character:lineoffinwe8 = { bel27_recruit_finarfin = yes }
+    create_alliance = character:lineoffinwe8
+    set_global_variable = bel40_younger
+    bel31_divide_host = yes
+    trigger_event = bel40.3 }
+   50 = { desc = bel27.fin.no bel31_divide_host = yes bel137_divide_household = yes trigger_event = bel40.4 }
+  }
+ }
+}
+bel40.3 = {
+ type = character_event
+ theme = elven title = bel23.13.t desc = bel40.accept
+ left_portrait = root right_portrait = character:lineoffinwe8
+ option = { name = bel23.13.a
+  bel40_port = yes
+ }
+}
+bel40.4 = {
+ type = character_event
+ theme = elven title = bel23.14.t desc = bel40.decline
+ left_portrait = root right_portrait = character:lineoffinwe8
+ option = { name = bel23.14.a
+  bel40_port = yes
+ }
+}
+bel40.5 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = { limit = { OR = { bel34_en_route = yes AND = { has_global_variable = bel40_younger character:lineoffinwe8 = { bel34_en_route = yes } } } } trigger_event = { id = bel40.5 days = 3 } }
+  else = { bel40_company = { DO = "bel34_land = { DEST = title:c_valinor_3.title_province } remove_variable = bel34_destination" } trigger_event = bel40.6 }
+ }
+}
+bel40.6 = {
+ type = character_event
+ theme = elven title = bel23.5.t desc = bel23.5.desc
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel23.5.a
+  duel = { skill = diplomacy target = character:lineofolwe1
+   25 = { min = 1 compare_modifier = { value = scope:duel_value multiplier = 1 } desc = bel23.port.yes trigger_event = bel40.7 }
+   75 = { desc = bel23.port.no trigger_event = bel40.8 }
+  }
+ }
+}
+bel40.7 = {
+ type = character_event
+ theme = elven title = bel23.15.t desc = bel23.15.desc
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel23.15.a
+  if = { limit = { has_global_variable = bel41_finarfin } character:lineoffinwe8 = { trigger_event = bel41.7 } }
+  bel40_company = { DO = "bel121_sea = { DEST = province:8173 }" } trigger_event = { id = bel40.10 days = 2 }
+ }
+}
+bel40.8 = {
+ type = character_event
+ theme = elven title = bel23.16.t desc = bel23.16.desc
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel23.16.a
+  if = { limit = { has_global_variable = bel41_finarfin } character:lineoffinwe8 = { trigger_event = bel41.8 } }
+  set_global_variable = bel121_brothers_ice
+  bel40_company = { DO = "bel121_sea = { DEST = province:1086 }" } trigger_event = { id = bel40.9 days = 2 }
+ }
+}
+bel40.9 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = { limit = { OR = { bel34_en_route = yes AND = { has_global_variable = bel40_younger character:lineoffinwe8 = { bel34_en_route = yes } } } } trigger_event = { id = bel40.9 days = 3 } }
+  else = { bel40_company = { DO = "bel121_ice_route = yes" } trigger_event = { id = bel40.10 days = 2 } }
+ }
+}
+bel40.10 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = { limit = { OR = { bel34_en_route = yes AND = { has_global_variable = bel40_younger character:lineoffinwe8 = { bel34_en_route = yes } } } } trigger_event = { id = bel40.10 days = 3 } }
+  else = { bel40_company = { DO = "bel36_disembark = { DEST = province:8173 } if = { limit = { has_global_variable = bel121_brothers_ice } bel121_noldor_ice_loss = yes }" } bel40_company = { DO = "bel34_sail = { DEST = title:c_bel_0049.title_province }" } trigger_event = { id = bel121_exodus.6 days = 2 } }
+ }
+}
+bel40.11 = {
+ type = character_event
+ theme = elven title = bel23.8.t desc = bel40.arrived left_portrait = root
+ option = { name = bel23.8.a
+  show_as_tooltip = { get_title = title:e_bel40_fingolfin }
+  hidden_effect = { set_global_variable = bel40_founding bel39_settle_allies = yes belalpha33_households = yes remove_global_variable = bel40_founding }
+ }
+ option = { name = bel23.8.b hidden_effect = { bel121_mark_brothers = yes bel121_choose_adventure = yes } }
+
+}
+bel40.20 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel40.20 days = 3 } }
+  else = { bel121_ice_route = yes trigger_event = { id = bel40.21 days = 2 } }
+ }
+}
+bel40.21 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel40.21 days = 3 } }
+  else = { bel36_disembark = { DEST = province:8173 } bel121_noldor_ice_loss = yes bel36_settle = yes }
+ }
+}
+bel40.30 = {
+ type = character_event
+ theme = elven title = bel34.7.t desc = bel40.quay
+ left_portrait = root right_portrait = character:lineoffinwe3
+ option = { name = bel40.north
+  
+ }
+}
+bel40.31 = {
+ type = character_event
+ theme = elven title = bel40.fire desc = bel40.ships
+ left_portrait = root right_portrait = character:lineoffinwe3
+ option = { name = bel23.16.a
+  
+ }
+}

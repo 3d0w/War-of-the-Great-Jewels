@@ -1,0 +1,82 @@
+﻿# Hildórien, the East Sea coast
+10846 = { # Rómenfalas
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding special_building_slot = bel_palisor_human_awakening special_building = bel_palisor_human_awakening }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding special_building_slot = bel_palisor_human_awakening special_building = bel_palisor_human_awakening }
+
+	5118.3.20 = {
+		culture = bel_hildorien
+		religion = dark_worship
+		holding = tribal_holding
+		special_building_slot = bel_palisor_human_awakening
+		special_building = bel_palisor_human_awakening
+		buildings = { tribe_01 palisades_01 }
+	}
+
+	5078.1.1 = {
+		holding = tribal_holding
+		special_building_slot = bel_palisor_human_awakening
+		special_building = bel_palisor_human_awakening
+		culture = bel_hildorien
+		religion = dark_worship
+		buildings = { tribe_01 palisades_01 }
+	}
+}
+10847 = { # Lindirion
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+}
+10848 = { # Aurëmar
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+}
+10849 = { # Eärondë
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = wastelands_holding }
+}
+10850 = { # Eärambar
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+}
+10851 = { # Súrondo
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+}
+10852 = { # Nandolë
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+}
+10853 = { # Sírassë
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+}
+10854 = { # Lómelindë
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+	4972.1.1 = { culture = wastelands religion = faith_wastelands_pagan holding = none }
+}

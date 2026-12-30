@@ -1,0 +1,120 @@
+﻿# The eight halls flanking Nargothrond.
+c_ng_01 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 30 65 96 }
+ color2 = rgb { 30 65 96 }
+ color3 = rgb { 226 228 242 }
+ colored_emblem = {
+  texture = "ce_cc_mountains_01.dds"
+  color1 = rgb { 226 228 242 }
+  color2 = rgb { 187 192 208 }
+  color3 = rgb { 232 195 130 }
+  instance = { position = { 0.50 0.47 } scale = { 0.58 0.58 } }
+ }
+}
+c_ng_02 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 41 57 87 }
+ color2 = rgb { 41 57 87 }
+ color3 = rgb { 226 228 242 }
+ colored_emblem = {
+  texture = "ce_gem_diamond_cut_01.dds"
+  color1 = rgb { 226 228 242 }
+  color2 = rgb { 187 192 208 }
+  color3 = rgb { 232 195 130 }
+  instance = { position = { 0.50 0.47 } scale = { 0.58 0.58 } }
+ }
+}
+c_ng_03 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 42 33 67 }
+ color2 = rgb { 42 33 67 }
+ color3 = rgb { 226 228 242 }
+ colored_emblem = {
+  texture = "ce_cc_moon_crescent.dds"
+  color1 = rgb { 226 228 242 }
+  color2 = rgb { 187 192 208 }
+  color3 = rgb { 232 195 130 }
+  instance = { position = { 0.50 0.56 } scale = { 0.58 0.58 } }
+ }
+ colored_emblem = {
+  texture = "ce_star_06.dds"
+  color1 = rgb { 247 238 195 }
+  instance = { position = { 0.50 0.20 } scale = { 0.15 0.15 } }
+ }
+}
+c_ng_04 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 27 77 57 }
+ color2 = rgb { 27 77 57 }
+ color3 = rgb { 246 208 136 }
+ colored_emblem = {
+  texture = "ce_cc_mountains_04.dds"
+  color1 = rgb { 246 208 136 }
+  color2 = rgb { 187 192 208 }
+  color3 = rgb { 232 195 130 }
+  instance = { position = { 0.50 0.56 } scale = { 0.58 0.58 } }
+ }
+ colored_emblem = {
+  texture = "ce_star_06.dds"
+  color1 = rgb { 247 238 195 }
+  instance = { position = { 0.50 0.20 } scale = { 0.15 0.15 } }
+ }
+}
+c_ng_05 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 52 75 40 }
+ color2 = rgb { 52 75 40 }
+ color3 = rgb { 246 208 136 }
+ colored_emblem = {
+  texture = "ce_star_06.dds"
+  color1 = rgb { 246 208 136 }
+  color2 = rgb { 187 192 208 }
+  color3 = rgb { 232 195 130 }
+  instance = { position = { 0.50 0.47 } scale = { 0.58 0.58 } }
+ }
+}
+c_ng_06 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 20 82 75 }
+ color2 = rgb { 20 82 75 }
+ color3 = rgb { 246 208 136 }
+ colored_emblem = {
+  texture = "ce_gem_diamond_cut_01.dds"
+  color1 = rgb { 246 208 136 }
+  color2 = rgb { 187 192 208 }
+  color3 = rgb { 232 195 130 }
+  instance = { position = { 0.50 0.47 } scale = { 0.58 0.58 } }
+ }
+}
+c_ng_07 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 40 81 51 }
+ color2 = rgb { 40 81 51 }
+ color3 = rgb { 246 208 136 }
+ colored_emblem = {
+  texture = "ce_cc_mountains_03.dds"
+  color1 = rgb { 246 208 136 }
+  color2 = rgb { 187 192 208 }
+  color3 = rgb { 232 195 130 }
+  instance = { position = { 0.50 0.47 } scale = { 0.58 0.58 } }
+ }
+}
+c_ng_08 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 29 66 66 }
+ color2 = rgb { 29 66 66 }
+ color3 = rgb { 246 208 136 }
+ colored_emblem = {
+  texture = "ce_star_07.dds"
+  color1 = rgb { 246 208 136 }
+  color2 = rgb { 187 192 208 }
+  color3 = rgb { 232 195 130 }
+  instance = { position = { 0.50 0.56 } scale = { 0.58 0.58 } }
+ }
+ colored_emblem = {
+  texture = "ce_star_06.dds"
+  color1 = rgb { 247 238 195 }
+  instance = { position = { 0.50 0.20 } scale = { 0.15 0.15 } }
+ }
+}

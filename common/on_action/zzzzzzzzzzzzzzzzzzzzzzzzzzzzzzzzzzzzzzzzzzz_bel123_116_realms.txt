@@ -1,0 +1,129 @@
+quarterly_playable_pulse = { on_actions = { bel123_116_oath_pulse ng134_116_saved_seat } }
+on_title_gain = { on_actions = { bel123_116_oath_succession bel150_clear_conquered_oath } }
+
+# Pre-116 exiles use a title flag. A conquered or recreated crown conveys no oath.
+bel150_clear_conquered_oath = {
+ trigger = {
+  bel1497_early_start_trigger = yes
+  scope:title ?= { has_variable = bel1111_oath_tributary }
+  NOT = {
+   AND = {
+    bel150_116_oath_elf = yes
+    OR = {
+     scope:transfer_type = flag:inheritance
+     scope:transfer_type = flag:election
+     scope:transfer_type = flag:abdication
+     scope:transfer_type = flag:stepped_down
+    }
+   }
+  }
+ }
+ effect = { scope:title = { remove_variable = bel1111_oath_tributary } }
+}
+on_title_destroyed = { on_actions = { bel150_116_oath_destroyed } }
+
+bel123_116_oath_pulse = {
+ trigger = {
+  game_start_date = 5118.3.20
+  OR = {
+   bel123_116_oath_holder = yes
+   has_variable = bel150_116_oath_suzerain
+  }
+ }
+ effect = {
+  bel150_116_check_lost_oath = yes
+  bel123_116_bind_oath = yes
+ }
+}
+
+# on_title_gain exposes the actual transfer reason, including usurpations
+# and claims. Store the successor, not a hereditary flag for any conqueror.
+bel123_116_oath_succession = {
+ trigger = {
+  game_start_date = 5118.3.20
+  scope:title ?= {
+   OR = {
+    this = title:e_noldor
+    this = title:k_bel_himring
+    this = title:k_nargothrond
+   }
+  }
+ }
+ effect = {
+  if = {
+   limit = { NOT = { scope:title = title:e_noldor } }
+   if = {
+    limit = {
+     OR = {
+      scope:transfer_type = flag:inheritance
+      scope:transfer_type = flag:election
+      scope:transfer_type = flag:abdication
+      scope:transfer_type = flag:stepped_down
+     }
+     exists = scope:previous_holder
+     OR = {
+      AND = { scope:title = title:k_bel_himring scope:previous_holder = character:lineoffeanor1 }
+      AND = { scope:title = title:k_nargothrond scope:previous_holder = character:lineoffinarfin1 }
+      scope:title = { var:bel150_116_successor ?= scope:previous_holder }
+     }
+     bel150_116_oath_elf = yes
+    }
+    scope:title = { set_variable = { name = bel150_116_successor value = root } }
+   }
+   else = { scope:title = { remove_variable = bel150_116_successor } }
+   scope:title = { remove_variable = bel1111_oath_tributary }
+   scope:previous_holder ?= { bel150_116_check_lost_oath = yes }
+  }
+  bel123_116_renew_oaths = yes
+ }
+}
+
+bel150_116_oath_destroyed = {
+ trigger = {
+  game_start_date = 5118.3.20
+  scope:landed_title ?= { OR = { this = title:k_bel_himring this = title:k_nargothrond } }
+ }
+ effect = {
+  scope:landed_title = {
+   remove_variable = bel150_116_successor
+   remove_variable = bel1111_oath_tributary
+  }
+  bel150_116_check_lost_oath = yes
+ }
+}
+
+# A v133 save has the Gate on the surface and the Halls below. Inspect
+# Finrod only once. If land or capitals have since changed, leave them alone.
+monthly_playable_pulse = { on_actions = { ng134_116_saved_seat } }
+ng134_116_saved_seat = {
+ trigger = {
+  this = character:lineoffinarfin1
+  game_start_date = 5118.3.20
+  NOT = { has_variable = ng134_seat_checked }
+ }
+ effect = {
+  set_variable = ng134_seat_checked
+  if = {
+   limit = {
+    is_alive = yes
+    primary_title = title:k_nargothrond
+    has_title = title:d_bel_nargothrond
+    has_title = title:c_bel_0548
+    has_title = title:c_ng_04
+    title:c_bel_0548.duchy = title:d_bel_nargothrond
+    province:8659 = { has_building = ng133_nargothrond_gate }
+    province:10513 = { has_building = bel1112_nargothrond_halls }
+    OR = { capital_county = title:c_bel_0548 capital_county = title:c_ng_04 }
+    OR = {
+     title:k_nargothrond.title_capital_county = title:c_bel_0548
+     title:k_nargothrond.title_capital_county = title:c_ng_04
+    }
+    OR = {
+     title:d_bel_nargothrond.title_capital_county = title:c_bel_0548
+     title:d_bel_nargothrond.title_capital_county = title:c_ng_04
+    }
+   }
+   ng134_finrod_seat = yes
+  }
+ }
+}

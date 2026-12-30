@@ -1,0 +1,44 @@
+﻿angband_orcs = {
+	ethos = ethos_bellicose
+	heritage = heritage_orc
+	language = language_orcish
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_orcish_society
+		tradition_strength_in_numbers
+		tradition_spartan
+		tradition_mountain_homes
+		tradition_bel_thangorodrim_dwellers
+	}
+	name_list = name_list_orc
+	coa_gfx = {
+		orc_coa_gfx
+	}
+	building_gfx = {
+		orc_building_gfx
+		western_building_gfx
+	}
+	clothing_gfx = {
+		mordor_uruk_clothing_gfx
+	}
+	unit_gfx = {
+		acg_utumno_orcs_unit_gfx
+		orc_unit_gfx
+	}
+	house_coa_frame = house_frame_16
+	dynasty_coa_frame = house_frame_16
+	ethnicities = {
+		1 = utumno_orc_ethnicity
+	}
+	created = 4800.1.1
+	parents = {
+		utumno_orcs
+	}
+	color = {
+		72
+		24
+		28
+	}
+	history_loc_override = angband_orcs_history_loc
+}

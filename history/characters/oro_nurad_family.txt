@@ -1,0 +1,48 @@
+
+oro_nurad_wife = {
+ name = "Dís"
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ dynasty = dynasty_hevdrok
+ female = yes
+
+ 4864.3.12 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family } }
+ 4965.6.18 = { employer = lineofthulin0e }
+ 5030.1.1 = { employer = belalpha17_5_grandson }
+ 5188.1.1 = { death = yes }
+}
+
+oro_nurad_daughter = {
+ name = "Rúna"
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ dynasty = dynasty_thulin
+ female = yes
+
+ father = belalpha17_5_grandson
+ mother = oro_nurad_wife
+ disallow_random_traits = yes
+ trait = calm
+ trait = patient
+ trait = ambitious
+ 5055.3.12 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family } }
+ 5055.3.12 = { employer = belalpha17_5_grandson }
+ 5378.1.1 = { death = yes }
+}
+
+oro_nurad_son = {
+ name = "Búrin"
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ dynasty = dynasty_thulin
+
+ father = belalpha17_5_grandson
+ mother = oro_nurad_wife
+ disallow_random_traits = yes
+ trait = brave
+ trait = generous
+ trait = stubborn
+ 5075.3.12 = { birth = yes effect = { add_character_flag = do_not_generate_starting_family } }
+ 5075.3.12 = { employer = belalpha17_5_grandson }
+ 5391.1.1 = { death = yes }
+}

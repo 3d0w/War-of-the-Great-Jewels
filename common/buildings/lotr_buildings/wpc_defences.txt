@@ -1,0 +1,23 @@
+﻿# Hildomar or the county the founder actually received. A dedicated slot, never the Awakening.
+wpc_ford_post_01 = {
+ type = special
+ type_icon = "icon_building_garrison_tower.dds"
+ flag = fully_upgraded
+ construction_time = 180
+ cost_gold = 250
+ can_construct_potential = {
+  exists = global_var:wpc_ermon_seat
+  this = global_var:wpc_ermon_seat.title_province
+ }
+ can_construct = { custom_tooltip = { text = wpc_ford_order_only always = no } }
+ is_enabled = {
+  scope:holder = { wpc_ford_human = yes }
+ }
+ max_garrison = 250
+ province_modifier = {
+  fort_level = 2
+  defender_holding_advantage = 4
+  stationed_archers_toughness_mult = 0.10
+ }
+ ai_value = { base = 0 }
+}

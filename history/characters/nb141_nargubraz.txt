@@ -1,0 +1,261 @@
+﻿# Blacklock lords of Nargubraz.
+nb141_zirak = {
+ name = Azra_a_d
+ dynasty = dynasty_zirak
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = just
+ trait = education_martial_3
+ diplomacy = 9
+ martial = 13
+ stewardship = 7
+ intrigue = 13
+ learning = 13
+ prowess = 10
+ 4814.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5147.1.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_oldur = {
+ name = Bhorhu_u_m
+ dynasty = dynasty_oldur
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = temperate
+ trait = diligent
+ trait = education_stewardship_2
+ diplomacy = 10
+ martial = 10
+ stewardship = 14
+ intrigue = 11
+ learning = 13
+ prowess = 14
+ 4817.2.8 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5156.2.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_misrak = {
+ name = Hauldin
+ dynasty = dynasty_misrak
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = patient
+ trait = stubborn
+ trait = education_learning_2
+ diplomacy = 8
+ martial = 8
+ stewardship = 9
+ intrigue = 9
+ learning = 15
+ prowess = 13
+ 4818.3.15 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5154.3.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_ozren = {
+ name = Dalri_i_m
+ dynasty = dynasty_ozren
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = diligent
+ trait = education_diplomacy_3
+ diplomacy = 16
+ martial = 8
+ stewardship = 10
+ intrigue = 9
+ learning = 12
+ prowess = 10
+ 4821.4.22 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5160.4.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_balauryut = {
+ name = Galdin
+ dynasty = dynasty_balauryut
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = zealous
+ trait = brave
+ trait = education_martial_2
+ diplomacy = 11
+ martial = 16
+ stewardship = 11
+ intrigue = 12
+ learning = 7
+ prowess = 17
+ 4826.5.2 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5174.5.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_tharan = {
+ name = Ghu_u_r
+ dynasty = dynasty_tharan
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = just
+ trait = ambitious
+ trait = education_stewardship_2
+ diplomacy = 7
+ martial = 8
+ stewardship = 13
+ intrigue = 13
+ learning = 11
+ prowess = 13
+ 4827.6.9 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5161.6.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_khodul = {
+ name = Doyzu_u_r
+ dynasty = dynasty_khodul
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = diligent
+ trait = calm
+ trait = education_learning_3
+ diplomacy = 10
+ martial = 7
+ stewardship = 6
+ intrigue = 10
+ learning = 15
+ prowess = 10
+ 4829.7.16 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5174.7.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_bohur = {
+ name = Ghazra_a_l
+ dynasty = dynasty_bohur
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = honest
+ trait = zealous
+ trait = education_martial_3
+ diplomacy = 10
+ martial = 14
+ stewardship = 11
+ intrigue = 13
+ learning = 7
+ prowess = 11
+ 4835.8.23 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5178.8.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_bhalrim = {
+ name = Ika_a_rn
+ dynasty = dynasty_bhalrim
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = ambitious
+ trait = stubborn
+ trait = education_stewardship_3
+ diplomacy = 11
+ martial = 13
+ stewardship = 13
+ intrigue = 6
+ learning = 7
+ prowess = 10
+ 4836.9.3 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5186.9.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_delir = {
+ name = Bali_i_k
+ dynasty = dynasty_delir
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = impatient
+ trait = education_diplomacy_2
+ diplomacy = 16
+ martial = 10
+ stewardship = 9
+ intrigue = 8
+ learning = 8
+ prowess = 10
+ 4839.10.10 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5186.10.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_varakh = {
+ name = Bhuri_i_n
+ dynasty = dynasty_varakh
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = compassionate
+ trait = education_martial_3
+ diplomacy = 10
+ martial = 16
+ stewardship = 11
+ intrigue = 11
+ learning = 10
+ prowess = 14
+ 4843.11.17 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5182.11.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_dhral = {
+ name = Farhu_u_m
+ dynasty = dynasty_dhral
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = patient
+ trait = greedy
+ trait = education_intrigue_3
+ diplomacy = 7
+ martial = 6
+ stewardship = 9
+ intrigue = 16
+ learning = 13
+ prowess = 13
+ 4845.12.24 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5190.12.13 = { death = { death_reason = death_natural_causes } }
+}
+
+nb141_dhuram = {
+ name = Barka_a_d
+ dynasty = dynasty_dhuram
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = arrogant
+ trait = generous
+ trait = education_stewardship_2
+ diplomacy = 8
+ martial = 6
+ stewardship = 15
+ intrigue = 10
+ learning = 11
+ prowess = 11
+ 4849.1.4 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5199.1.13 = { death = { death_reason = death_natural_causes } }
+}
+

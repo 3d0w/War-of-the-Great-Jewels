@@ -1,0 +1,397 @@
+﻿# Character, on joining Fankil only. The territorial scope is de facto.
+# A claim, a tributary link or an alliance gives no right to change a third party's faith.
+wpc_dwarf_shadow_faith = {
+ set_character_faith = faith:dark_worship
+ wpc_convert_sworn_court = yes
+ every_vassal_or_below = {
+  set_character_faith = faith:dark_worship
+  wpc_convert_sworn_court = yes
+ }
+ every_sub_realm_county = { set_county_faith = faith:dark_worship }
+}
+
+# Five-year clocks are independent per sender and kingdom, even on succession.
+# A short lock also prevents two unresolved offers to a single multiplayer ruler.
+wpc_dwarf_ask = {
+ save_scope_as = wpc_sender
+ title:$CROWN$ = {
+  save_scope_as = wpc_crown
+  set_variable = { name = wpc_current_mission value = scope:wpc_sender months = 6 }
+  if = {
+   limit = { scope:wpc_sender = { wpc_is_light_leader = yes } }
+   set_variable = { name = wpc_light_embassy value = yes years = 5 }
+  }
+  else = { set_variable = { name = wpc_dark_embassy value = yes years = 5 } }
+  holder = {
+   save_scope_as = wpc_monarch
+   if = { limit = { is_ai = no } trigger_event = wpc_dwarves.1 }
+   else_if = {
+    limit = { scope:wpc_sender = { wpc_is_light_leader = yes } }
+    random_list = {
+     75 = { wpc_dwarf_accept = yes }
+     25 = { wpc_dwarf_refuse = yes }
+    }
+   }
+   else = {
+    random_list = {
+     10 = { wpc_dwarf_accept = yes }
+     90 = { wpc_dwarf_refuse = yes }
+    }
+   }
+  }
+ }
+}
+# Common commitment for invitations and direct player oaths. A single
+# sovereign may hold more than one territorial crown. Record each once,
+# but enlist a character and raise the score only once for the whole oath.
+wpc_dwarf_bind_crown = {
+ if = {
+  limit = { wpc_dwarf_free_crown = { CROWN = $CROWN$ } }
+  title:$CROWN$ = {
+   if = { limit = { has_variable = wpc_current_mission } remove_variable = wpc_current_mission }
+   set_variable = wpc_sworn_$SIDE$
+  }
+ }
+}
+wpc_dwarf_bind_crowns = {
+ wpc_dwarf_bind_crown = { CROWN = k_nargubraz SIDE = $SIDE$ }
+ wpc_dwarf_bind_crown = { CROWN = k_baraz_lagil SIDE = $SIDE$ }
+ wpc_dwarf_bind_crown = { CROWN = k_gamil_nala SIDE = $SIDE$ }
+ wpc_dwarf_bind_crown = { CROWN = k_kibilzahar SIDE = $SIDE$ }
+}
+wpc_dwarf_commit = {
+ if = {
+  limit = {
+   wpc_dwarf_unbound = yes
+   wpc_dwarf_has_open_crown = yes
+   scope:wpc_sender ?= { wpc_dwarf_coalition_leader = yes }
+   exists = scope:wpc_crown
+   has_title = scope:wpc_crown
+  }
+  if = {
+   limit = { scope:wpc_sender = { wpc_is_light_leader = yes } }
+   if = {
+    limit = { wpc_dwarf_free_crown = { CROWN = k_baraz_lagil } }
+    set_global_variable = wpc_bavor_light
+   }
+   wpc_dwarf_bind_crowns = { SIDE = light }
+   wpc_join_light = yes
+   set_global_variable = wpc_light_dwarves
+   title:c_bel166_echo_01.holder ?= {
+    if = { limit = { is_ai = no wpc_is_dark_leader = yes } wpc_dwarf_new_foe = yes }
+   }
+  }
+  else = {
+   wpc_dwarf_bind_crowns = { SIDE = dark }
+   # Both accepted embassies and voluntary oaths pass through here.
+   wpc_dwarf_shadow_faith = yes
+   wpc_join_dark = yes
+   title:k_pal_avari.holder ?= {
+    if = { limit = { is_ai = no wpc_is_light_leader = yes } wpc_dwarf_new_foe = yes }
+   }
+  }
+  # Credit whoever initiated the oath. The leader always receives the notice.
+  scope:$INITIATOR$ = { wpc_record_move = { KIND = oath POINTS = 5 } }
+  scope:wpc_sender = {
+   if = {
+    limit = { is_ai = no }
+    send_interface_toast = {
+     type = event_toast_effect_neutral
+     title = wpc_dwarf_accept_title
+     left_icon = scope:wpc_monarch
+     custom_tooltip = wpc_dwarf_accept_body
+    }
+   }
+  }
+ }
+}
+wpc_dwarf_accept = {
+ if = { limit = { wpc_dwarf_can_answer = yes } wpc_dwarf_commit = { INITIATOR = wpc_sender } }
+}
+# A human ruler can act even while the envoys are abroad. The common effect
+# clears all pending offers and the old events' guards then reject late replies.
+wpc_dwarf_volunteer = {
+ if = {
+  limit = {
+   is_ai = no
+   is_imprisoned = no
+   wpc_dwarf_can_volunteer = yes
+   wpc_dwarf_volunteer_$SIDE$ = yes
+  }
+  save_scope_as = wpc_monarch
+  title:$SEAT$.holder = { save_scope_as = wpc_sender }
+  if = {
+   limit = { wpc_dwarf_free_crown = { CROWN = k_nargubraz } }
+   title:k_nargubraz = { save_scope_as = wpc_crown }
+  }
+  else_if = {
+   limit = { wpc_dwarf_free_crown = { CROWN = k_baraz_lagil } }
+   title:k_baraz_lagil = { save_scope_as = wpc_crown }
+  }
+  else_if = {
+   limit = { wpc_dwarf_free_crown = { CROWN = k_gamil_nala } }
+   title:k_gamil_nala = { save_scope_as = wpc_crown }
+  }
+  else = { title:k_kibilzahar = { save_scope_as = wpc_crown } }
+  wpc_dwarf_commit = { INITIATOR = wpc_monarch }
+ }
+}
+wpc_dwarf_new_foe = {
+ send_interface_toast = {
+  type = event_toast_effect_neutral
+  title = wpc_dwarf_foe_title
+  left_icon = scope:wpc_monarch
+  custom_tooltip = wpc_dwarf_foe_body
+ }
+}
+wpc_dwarf_refuse = {
+ if = {
+  limit = { wpc_dwarf_can_answer = yes }
+  scope:wpc_crown = { remove_variable = wpc_current_mission }
+  scope:wpc_sender = {
+   wpc_record_move = { KIND = refusal POINTS = 2 }
+   if = {
+    limit = { is_ai = no }
+    send_interface_toast = {
+     type = event_toast_effect_neutral
+     title = wpc_dwarf_refuse_title
+     left_icon = scope:wpc_monarch
+     custom_tooltip = wpc_dwarf_refuse_body
+    }
+   }
+  }
+ }
+}
+
+# Character scope = sponsor. Recruit an adventurer, not an additional feudal
+# vassal. A collateral line of the historical house supplies the captain.
+wpc_dwarf_rally = {
+ save_scope_as = wpc_patron
+ title:$CROWN$ = { save_scope_as = wpc_crown }
+ create_character = {
+  location = scope:wpc_patron.capital_province
+  culture = culture:$CULTURE$
+  faith = faith:faith_eastern_khazad
+  dynasty_house = character:$ROYAL$.house
+  age = wpc_kin_age
+  gender_female_chance = 0
+  random_traits = no
+  trait = education_martial_3
+  trait = brave
+  trait = ambitious
+  trait = stubborn
+  save_scope_as = wpc_pretender
+  # The house is still known in campaigns predating the new ancestors.
+  # Never take a living prince or attach the captain to a foreign usurper.
+  after_creation = {
+   if = { limit = { exists = character:$ANCESTOR$ } set_father = character:$ANCESTOR$ }
+  }
+ }
+ scope:wpc_pretender ?= {
+  add_character_flag = do_not_prune
+  if = {
+   limit = { scope:wpc_patron = { wpc_is_light_leader = yes } }
+   create_adventurer_title = {
+    name = $LOYALISTS$ holder = scope:wpc_pretender
+    article = DEFAULT_TITLE_NAME_ARTICLE save_scope_as = wpc_dwarf_company
+   }
+  }
+  else = {
+   create_adventurer_title = {
+    name = $OUTCASTS$ holder = scope:wpc_pretender
+    article = DEFAULT_TITLE_NAME_ARTICLE save_scope_as = wpc_dwarf_company
+   }
+  }
+  if = {
+   limit = { exists = scope:wpc_dwarf_company has_title = scope:wpc_dwarf_company }
+   if = {
+    limit = { NOT = { has_government = landless_adventurer_government } }
+    change_government = landless_adventurer_government
+   }
+   set_primary_title_to = scope:wpc_dwarf_company
+   scope:wpc_dwarf_company = {
+    create_landless_adventurer_title_history_effect = yes
+    set_variable = { name = adventurer_creation_reason value = flag:wanderer }
+    set_variable = { name = wpc_claimed_kingdom value = scope:wpc_crown }
+    set_variable = wpc_dynastic_company
+    set_coa = scope:wpc_pretender.house
+   }
+   domicile ?= {
+    move_domicile = scope:wpc_patron.capital_province
+    change_provisions = max_provisions
+   }
+   # Keep a non-expiring marker independent of a mortal character reference.
+   scope:wpc_crown = {
+    set_variable = wpc_rival_camp
+    set_variable = { name = wpc_claimant value = scope:wpc_pretender }
+   }
+   wpc_exclude_from_royal_succession = { CROWN = scope:wpc_crown }
+   add_pressed_claim = scope:wpc_crown
+   add_character_flag = wpc_dwarf_claimant
+   if = {
+    limit = { scope:wpc_patron = { wpc_is_light_leader = yes } }
+    wpc_join_light = yes
+    set_global_variable = wpc_light_dwarves
+   }
+   else = {
+    # An unlanded captain does not control his claimed kingdom.
+    wpc_dwarf_shadow_faith = yes
+    wpc_join_dark = yes
+   }
+   # Generate the household after the captain has chosen his faith.
+   wpc_found_claimant_household = yes
+   # Only the surviving regiments pass to the heir. Do not recruit a second host.
+   spawn_army = {
+    name = $HOST$
+    location = scope:wpc_patron.capital_province
+    origin = scope:wpc_patron.capital_province
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = $HEAVY$ men = $NHEAVY$ }
+    men_at_arms = { type = $PIKES$ men = $NPIKES$ }
+    men_at_arms = { type = $BOWS$ men = $NBOWS$ }
+    men_at_arms = { type = $OTHER$ men = $NOTHER$ }
+   }
+   scope:wpc_patron = {
+    wpc_record_move = { KIND = claimant POINTS = 6 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_toast = {
+      type = event_toast_effect_neutral
+      title = wpc_dwarf_raised_title
+      left_icon = scope:wpc_pretender
+      custom_tooltip = wpc_dwarf_raised_body
+     }
+    }
+   }
+   scope:wpc_crown.holder ?= {
+    if = {
+     limit = { is_ai = no }
+     send_interface_toast = {
+      type = event_toast_effect_bad
+      title = wpc_dwarf_challenger_title
+      left_icon = scope:wpc_pretender
+      custom_tooltip = wpc_dwarf_challenger_body
+     }
+    }
+   }
+  }
+ }
+}
+
+# Only the foundation of a successful loyalist or outcast company reaches
+# this effect. Renewal of a claim never recreates a family or its troops.
+wpc_found_claimant_household = {
+ if = {
+  limit = {
+   has_title = scope:wpc_dwarf_company
+   scope:wpc_dwarf_company = { NOT = { has_variable = wpc_household_founded } }
+  }
+  scope:wpc_dwarf_company = {
+   set_variable = wpc_household_founded
+   set_destroy_if_invalid_heir = no
+   if = {
+    limit = { NOT = { has_title_law = landless_adventurer_succession_law } }
+    add_title_law = landless_adventurer_succession_law
+   }
+  }
+  if = {
+   limit = { NOT = { has_realm_law = landless_adventurer_succession_law } }
+   add_realm_law = landless_adventurer_succession_law
+  }
+  create_character = {
+   location = scope:wpc_patron.capital_province
+   employer = scope:wpc_pretender
+   culture = scope:wpc_pretender.culture
+   faith = scope:wpc_pretender.faith
+   gender_female_chance = 100
+   age = { 90 110 }
+   dynasty = generate
+   random_traits = no
+   trait = education_stewardship_3
+   trait = diligent
+   trait = patient
+   trait = stubborn
+   save_scope_as = wpc_company_wife
+   after_creation = { add_character_flag = do_not_prune }
+  }
+  marry = scope:wpc_company_wife
+  wpc_create_claimant_child = {
+   AGE = 42 FEMALE = 0 EDUCATION = education_martial_3
+   FIRST = brave SECOND = ambitious THIRD = diligent
+  }
+  wpc_create_claimant_child = {
+   AGE = 36 FEMALE = 0 EDUCATION = education_stewardship_2
+   FIRST = temperate SECOND = patient THIRD = stubborn
+  }
+  wpc_create_claimant_child = {
+   AGE = 30 FEMALE = 100 EDUCATION = education_diplomacy_3
+   FIRST = gregarious SECOND = ambitious THIRD = calm
+  }
+  wpc_select_claimant_child = yes
+ }
+}
+
+wpc_create_claimant_child = {
+ create_character = {
+  location = scope:wpc_patron.capital_province
+  employer = scope:wpc_pretender
+  culture = scope:wpc_pretender.culture
+  faith = scope:wpc_pretender.faith
+  father = scope:wpc_pretender
+  mother = scope:wpc_company_wife
+  dynasty_house = scope:wpc_pretender.house
+  gender_female_chance = $FEMALE$
+  age = $AGE$
+  random_traits = no
+  trait = $EDUCATION$
+  trait = $FIRST$
+  trait = $SECOND$
+  trait = $THIRD$
+  after_creation = { add_character_flag = do_not_prune }
+ }
+}
+
+# Keep the leader's own choice among eligible children. Otherwise select
+# the eldest free adult child in the camp. Native succession applies when
+# the company has no eligible child. Do not conscript another ruler.
+wpc_select_claimant_child = {
+ save_temporary_scope_as = wpc_parent_captain
+ if = {
+  limit = {
+   NOT = {
+    designated_heir ?= {
+     is_child_of = scope:wpc_parent_captain
+     is_alive = yes is_adult = yes is_ruler = no is_imprisoned = no
+     is_courtier_of = scope:wpc_parent_captain
+     NOT = { this = root }
+    }
+   }
+  }
+  ordered_child = {
+   limit = {
+    is_alive = yes is_adult = yes is_ruler = no is_imprisoned = no
+    is_courtier_of = scope:wpc_parent_captain
+    NOT = { this = root }
+   }
+   order_by = age
+   max = 1
+   save_temporary_scope_as = wpc_chosen_child
+   scope:wpc_parent_captain = { set_designated_heir_unsafe = scope:wpc_chosen_child }
+  }
+ }
+}
+
+# This is a personal bar to inheriting dynastic titles, not a renunciation
+# of the backed territorial claim. The former captain's children do not
+# take it until one of them has actually succeeded to the company.
+wpc_exclude_from_royal_succession = {
+ if = {
+  limit = { NOT = { has_title = $CROWN$ } }
+  set_variable = { name = wpc_banished_crown value = $CROWN$ }
+  if = {
+   limit = { NOT = { has_trait = wpc_banished_claimant } }
+   add_trait = wpc_banished_claimant
+  }
+ }
+}

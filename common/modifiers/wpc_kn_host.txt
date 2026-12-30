@@ -1,0 +1,7 @@
+﻿# The three melee infantry types include all the units raised by the muster.
+wpc_kn_legions_training = {
+ icon = martial_positive
+ skirmishers_damage_mult = 0.15
+ heavy_infantry_damage_mult = 0.15
+ pikemen_damage_mult = 0.15
+}

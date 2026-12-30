@@ -1,0 +1,7 @@
+﻿on_game_start_after_lobby = { on_actions = { bel133_manwe_age_check } }
+yearly_global_pulse = { on_actions = { bel133_manwe_age_check } }
+
+bel133_manwe_age_check = {
+  trigger = { bel130_early_bookmark = yes }
+  effect = { bel133_align_manwe_age = yes }
+}

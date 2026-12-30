@@ -1,0 +1,143 @@
+﻿# All WotGJ camp routes use the relocation view from window_county_view.gui.
+# Each route validates arrival independently of the view.
+# Open it once per leg. A closed or unavailable view must not block the story.
+bel136_new_leg = {
+ if = { limit = { this = character:lineoffinwe5 has_global_variable = bel137_house_divided NOT = { has_global_variable = belalpha36_return_announced } }
+  bel137_check_children = yes
+ }
+ remove_character_flag = bel135_planner_grace
+ remove_character_flag = bel136_move_offered
+ remove_character_flag = bel136_move_grace
+}
+
+bel136_watched_move = {
+ if = {
+  limit = {
+   is_ai = no
+   exists = domicile
+   is_travelling = no
+   NOT = { exists = current_travel_plan }
+   NOT = { domicile.domicile_location ?= $DEST$ }
+   bel133_story_camp = yes
+   NOT = { has_character_flag = bel136_move_offered }
+  }
+  add_character_flag = bel136_move_offered
+  add_character_flag = { flag = bel136_move_grace days = 4 }
+  save_scope_as = bel136_mover
+  $DEST$ = {
+   open_view_data = { view = move_domicile_planner player = scope:bel136_mover }
+  }
+ }
+ else_if = {
+  limit = {
+   OR = { is_ai = yes NOT = { has_character_flag = bel136_move_grace } }
+   is_travelling = no
+   NOT = { exists = current_travel_plan }
+   exists = domicile
+   NOT = { domicile.domicile_location = $DEST$ }
+  }
+  # The automatic fallback shares its arrival check with the native view.
+  start_travel_plan = {
+   destination = $DEST$
+   on_start_on_action = bel133_camp_departure
+   on_arrival_on_action = on_travel_relocation_end
+   on_arrival_destinations = last
+   return_trip = no
+   travel_with_domicile = yes
+   players_use_planner = no
+  }
+ }
+}
+
+# Snapshot a province, including a secondary barony, before caller scopes expire.
+# Never abort another journey. One queued check per owner survives a save/reload.
+bel136_journey = {
+ if = {
+  limit = { NOT = { has_variable = bel136_goal } }
+  bel136_new_leg = yes
+  set_variable = { name = bel136_goal value = $DEST$ }
+  set_variable = { name = bel136_arrival value = flag:$ROUTE$ }
+  trigger_event = { on_action = bel136_journey_check days = 1 }
+ }
+}
+
+bel136_clear_journey = {
+ remove_variable = bel136_goal
+ remove_variable = bel136_arrival
+ bel136_new_leg = yes
+}
+
+# Release the route before starting the event. An offer, a delayed settlement
+# or an immediately chained trip can then start without a duplicate callback.
+bel136_finish_journey = {
+ bel133_camp_arrival = yes
+ switch = {
+  trigger = var:bel136_arrival
+  flag:dorthonion = { bel136_clear_journey = yes trigger_event = belalpha33.23 }
+  flag:wotgj_va_barad = {
+   bel136_clear_journey = yes
+   if = { limit = { wotgj_va_barad_free = yes } trigger_event = belalpha33.25 }
+   else = { bel136_journey = { DEST = province:8243 ROUTE = dorthonion } }
+  }
+  flag:cuind = { bel136_clear_journey = yes trigger_event = belalpha37.34 }
+  flag:tareg = { bel136_clear_journey = yes trigger_event = belalpha37.35 }
+  flag:thingol = { bel136_clear_journey = yes trigger_event = belalpha37.51 }
+  flag:tareg_west = { bel136_clear_journey = yes trigger_event = bel126.2 }
+  flag:edain = { bel136_clear_journey = yes trigger_event = bel118.21 }
+  flag:palisor = { bel136_clear_journey = yes trigger_event = bel_palisor.11 }
+  flag:wotgj_pa_echo = { bel136_clear_journey = yes wotgj_pa_echo_arrival = yes }
+  fallback = { bel136_clear_journey = yes }
+ }
+}
+
+bel136_journey_tick = {
+ if = { limit = { var:bel136_arrival = flag:wotgj_pa_echo } wotgj_pa_column = yes }
+ if = {
+  limit = {
+   OR = {
+    NOT = { domicile ?= { is_domicile_type = camp } }
+    AND = { is_landless_adventurer = no NOT = { has_government = landless_adventurer_government } }
+   }
+  }
+  bel136_clear_journey = yes
+ }
+ else = {
+  if = {
+   limit = {
+    is_travelling = no NOT = { exists = current_travel_plan }
+    is_imprisoned = no NOT = { has_character_flag = bel136_move_grace }
+   }
+   if = {
+    limit = { NOT = { domicile.domicile_location = var:bel136_goal } }
+    commanding_army ?= { remove_commander = yes }
+    bel133_sync_home = yes
+    bel136_watched_move = { DEST = var:bel136_goal }
+   }
+   else = { bel133_sync_home = yes }
+  }
+  if = {
+   limit = { bel136_at_destination = { DEST = var:bel136_goal } }
+   bel136_finish_journey = yes
+  }
+  else = { trigger_event = { on_action = bel136_journey_check days = 2 } }
+ }
+}
+
+# New trips point at the occupied capital of Mithrim. A v134 party can
+# legitimately finish its old route in a different barony of the county.
+# Do not move an arrived domicile, cancel its route or replay the last leg.
+bel135_mithrim_landing = {
+ if = {
+  limit = {
+   is_travelling = no NOT = { exists = current_travel_plan }
+   domicile.domicile_location.county ?= title:c_bel_0049
+  }
+  domicile.domicile_location = { save_scope_as = bel135_mithrim_site }
+  remove_variable = bel34_destination
+  remove_variable = bel36_landing
+  remove_character_flag = bel121_route_watch
+  bel136_new_leg = yes
+  bel121_end_ice = yes
+  bel34_land = { DEST = scope:bel135_mithrim_site }
+ }
+}

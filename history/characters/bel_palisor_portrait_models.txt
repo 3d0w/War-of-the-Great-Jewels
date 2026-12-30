@@ -1,0 +1,798 @@
+# Portrait donors; not alive in supported scenarios.
+bel_palisor_person_ermon = {
+ name = "Ermon"
+ culture = bel_hildorien
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_ermon
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ermon_spouse = {
+ name = "Míra"
+ culture = bel_hildorien
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_ermon_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ermon_child1 = {
+ name = "Ermonan"
+ culture = bel_hildorien
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_ermon_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ermon_child2 = {
+ name = "Ermonel"
+ culture = bel_hildorien
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_ermon_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_elmir = {
+ name = "Elmir"
+ culture = bel_hildorien
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_elmirfounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_elmir_spouse = {
+ name = "Nára"
+ culture = bel_hildorien
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_elmir_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_elmir_child1 = {
+ name = "Elmiran"
+ culture = bel_hildorien
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_elmir_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_elmir_child2 = {
+ name = "Elmirel"
+ culture = bel_hildorien
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_elmir_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_beor = {
+ name = "Baldan"
+ culture = beorian
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_beorfounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_beor_spouse = {
+ name = "Belwen"
+ culture = beorian
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_beor_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_beor_child1 = {
+ name = "Baldanan"
+ culture = beorian
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_beor_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_beor_child2 = {
+ name = "Baldanel"
+ culture = beorian
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_beor_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_haleth = {
+ name = "Haladan"
+ culture = haladin
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_halethfounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_haleth_spouse = {
+ name = "Harelda"
+ culture = haladin
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_haleth_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_haleth_child1 = {
+ name = "Haladanan"
+ culture = haladin
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_haleth_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_haleth_child2 = {
+ name = "Haladanel"
+ culture = haladin
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_halethdaughter
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_hador = {
+ name = "Malrach"
+ culture = hadorim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_hador
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_hador_spouse = {
+ name = "Malwen"
+ culture = hadorim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_hador_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_hador_child1 = {
+ name = "Malrachan"
+ culture = hadorim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_hador_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_hador_child2 = {
+ name = "Malrachel"
+ culture = hadorim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_hador_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_dru = {
+ name = "Agath"
+ culture = druedain
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_drufounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_dru_spouse = {
+ name = "Agan"
+ culture = druedain
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_druwife
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_dru_child1 = {
+ name = "Agathan"
+ culture = druedain
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_druson
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_dru_child2 = {
+ name = "Agathel"
+ culture = druedain
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_drudaughter
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_bor = {
+ name = "Bóran"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_bor
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_bor_spouse = {
+ name = "Béla"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_bor_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_bor_child1 = {
+ name = "Bóranan"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_bor_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_bor_child2 = {
+ name = "Bóranel"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_bor_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_daen = {
+ name = "Dagan"
+ culture = daen
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_daenfounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_daen_spouse = {
+ name = "Dagana"
+ culture = daen
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_daen_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_daen_child1 = {
+ name = "Daganin"
+ culture = daen
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_daen_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_daen_child2 = {
+ name = "Daganel"
+ culture = daen
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_daen_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_northron = {
+ name = "Ardan"
+ culture = northron
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_northronfounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_northron_spouse = {
+ name = "Ardana"
+ culture = northron
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_northron_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_northron_child1 = {
+ name = "Ardanin"
+ culture = northron
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_northron_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_northron_child2 = {
+ name = "Ardanel"
+ culture = northron
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_northron_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_dwergwine = {
+ name = "Widar"
+ culture = dwergwine
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_dwergwinefounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_dwergwine_spouse = {
+ name = "Widara"
+ culture = dwergwine
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_dwergwine_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_dwergwine_child1 = {
+ name = "Widarin"
+ culture = dwergwine
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_dwergwine_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_dwergwine_child2 = {
+ name = "Widarel"
+ culture = dwergwine
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_dwergwine_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_hithaeglirim = {
+ name = "Hathar"
+ culture = hithaeglirim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_hithaeglirim
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_hithaeglirim_spouse = {
+ name = "Hathara"
+ culture = hithaeglirim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_hithaeglirim_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_hithaeglirim_child1 = {
+ name = "Hatharin"
+ culture = hithaeglirim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_hithaeglirim_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_hithaeglirim_child2 = {
+ name = "Hatharel"
+ culture = hithaeglirim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_hithaeglirim_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_eriadorim = {
+ name = "Beradan"
+ culture = eriadorim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_eriadorim
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_eriadorim_spouse = {
+ name = "Beradana"
+ culture = eriadorim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_eriadorim_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_eriadorim_child1 = {
+ name = "Beradanin"
+ culture = eriadorim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_eriadorim_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_eriadorim_child2 = {
+ name = "Beradanel"
+ culture = eriadorim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_eriadorim_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_khailuza = {
+ name = "Khayar"
+ culture = khailuza
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_khailuzafounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_khailuza_spouse = {
+ name = "Khayara"
+ culture = khailuza
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_khailuzawife
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_khailuza_child1 = {
+ name = "Khayarin"
+ culture = khailuza
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_khailuza_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_khailuza_child2 = {
+ name = "Khayarel"
+ culture = khailuza
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_khailuza_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_sare = {
+ name = "Anári"
+ culture = sare
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_sarefounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_sare_spouse = {
+ name = "Anária"
+ culture = sare
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_sare_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_sare_child1 = {
+ name = "Anáriin"
+ culture = sare
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_sare_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_sare_child2 = {
+ name = "Anáriel"
+ culture = sare
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_saredaughter
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_akanali = {
+ name = "Akál"
+ culture = akanali
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_akanalifounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_akanali_spouse = {
+ name = "Akála"
+ culture = akanali
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_akanaliwife
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_akanali_child1 = {
+ name = "Akálin"
+ culture = akanali
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_akanali_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_akanali_child2 = {
+ name = "Akálel"
+ culture = akanali
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_akanalidaughter
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ambason = {
+ name = "Ambar"
+ culture = ambason
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_ambasonfounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ambason_spouse = {
+ name = "Ambara"
+ culture = ambason
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_ambasonwife
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ambason_child1 = {
+ name = "Ambarin"
+ culture = ambason
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_ambasonson
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ambason_child2 = {
+ name = "Ambarel"
+ culture = ambason
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_ambasondaughter
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_talathrim = {
+ name = "Tálan"
+ culture = talathrim
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_talathrimfounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_talathrim_spouse = {
+ name = "Tálana"
+ culture = talathrim
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_talathrimwife
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_talathrim_child1 = {
+ name = "Tálanin"
+ culture = talathrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_talathrim_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_talathrim_child2 = {
+ name = "Tálanel"
+ culture = talathrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_talathrim_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ulfang = {
+ name = "Uldar"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_ulfang
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ulfang_spouse = {
+ name = "Uldwen"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_ulfang_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ulfang_child1 = {
+ name = "Uldaran"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_ulfang_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_ulfang_child2 = {
+ name = "Uldarel"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_ulfang_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_lorgan = {
+ name = "Lorgar"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_lorganfounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_lorgan_spouse = {
+ name = "Lara"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_lorgan_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_lorgan_child1 = {
+ name = "Lorgaran"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_lorgan_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_lorgan_child2 = {
+ name = "Lorgarel"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_lorgandaughter
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_brodda = {
+ name = "Brodar"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_broddafounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_brodda_spouse = {
+ name = "Khara"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_broddawife
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_brodda_child1 = {
+ name = "Brodaran"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_brodda_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_brodda_child2 = {
+ name = "Brodarel"
+ culture = baradhrim
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_broddadaughter
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_koronandi = {
+ name = "Koronar"
+ culture = koronandi
+ religion = bel_faith_first_light
+ dna = bel_palisor_dna_koronandifounder
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_koronandi_spouse = {
+ name = "Koronara"
+ culture = koronandi
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_koronandi_spouse
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_koronandi_child1 = {
+ name = "Koronarin"
+ culture = koronandi
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_koronandi_child1
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}
+
+bel_palisor_person_koronandi_child2 = {
+ name = "Koronarel"
+ culture = koronandi
+ religion = bel_faith_first_light
+ dna = wotgj_pa_dna_koronandi_child2
+ female = yes
+ 3700.1.1 = { birth = yes effect = { add_character_flag = do_not_prune add_character_flag = has_scripted_appearance } }
+ 3732.1.1 = { death = yes }
+}

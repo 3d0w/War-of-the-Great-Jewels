@@ -1,0 +1,97 @@
+﻿# The five delvings of the Blacklocks.
+d_nb_01 = {
+ 4906.1.1 = { holder = nb141_zirak liege = k_thrars_folk government = feudal_government }
+}
+c_nb_03 = {
+ 4906.1.1 = { holder = nb141_zirak liege = k_thrars_folk government = feudal_government change_development_level = 11 }
+}
+c_nb_01 = {
+ 4906.1.1 = { holder = nb141_oldur liege = d_nb_01 government = feudal_government change_development_level = 8 }
+}
+c_nb_02 = {
+ 4906.1.1 = { holder = nb141_oldur liege = d_nb_01 government = feudal_government change_development_level = 6 }
+}
+c_nb_04 = {
+ 4906.1.1 = { holder = nb141_zirak liege = k_thrars_folk government = feudal_government change_development_level = 6 }
+}
+c_nb_05 = {
+ 4906.1.1 = { holder = nb141_zirak liege = k_thrars_folk government = feudal_government change_development_level = 6 }
+}
+c_nb_06 = {
+ 4906.1.1 = { holder = nb141_misrak liege = d_nb_01 government = feudal_government change_development_level = 6 }
+}
+d_nb_02 = {
+ 4906.1.1 = { holder = nb141_ozren liege = k_thrars_folk government = feudal_government }
+}
+c_nb_09 = {
+ 4906.1.1 = { holder = nb141_ozren liege = k_thrars_folk government = feudal_government change_development_level = 11 }
+}
+c_nb_07 = {
+ 4906.1.1 = { holder = nb141_balauryut liege = d_nb_02 government = feudal_government change_development_level = 8 }
+}
+c_nb_08 = {
+ 4906.1.1 = { holder = nb141_balauryut liege = d_nb_02 government = feudal_government change_development_level = 6 }
+}
+c_nb_10 = {
+ 4906.1.1 = { holder = nb141_ozren liege = k_thrars_folk government = feudal_government change_development_level = 8 }
+}
+c_nb_11 = {
+ 4906.1.1 = { holder = nb141_tharan liege = d_nb_02 government = feudal_government change_development_level = 6 }
+}
+d_nb_03 = {
+ 4906.1.1 = { holder = lineofthrar0e liege = 0 government = feudal_government }
+}
+c_nb_15 = {
+ 4906.1.1 = { holder = lineofthrar0e liege = 0 government = feudal_government change_development_level = 17 }
+}
+c_nb_12 = {
+ 4906.1.1 = { holder = nb141_khodul liege = k_thrars_folk government = feudal_government change_development_level = 6 }
+}
+c_nb_13 = {
+ 4906.1.1 = { holder = lineofthrar0e liege = 0 government = feudal_government change_development_level = 8 }
+}
+c_nb_14 = {
+ 4906.1.1 = { holder = lineofthrar0e liege = 0 government = feudal_government change_development_level = 8 }
+}
+c_nb_16 = {
+ 4906.1.1 = { holder = nb141_bohur liege = k_thrars_folk government = feudal_government change_development_level = 6 }
+}
+c_nb_17 = {
+ 4906.1.1 = { holder = nb141_bohur liege = k_thrars_folk government = feudal_government change_development_level = 6 }
+}
+d_nb_04 = {
+ 4906.1.1 = { holder = nb141_bhalrim liege = k_thrars_folk government = feudal_government }
+}
+c_nb_20 = {
+ 4906.1.1 = { holder = nb141_bhalrim liege = k_thrars_folk government = feudal_government change_development_level = 11 }
+}
+c_nb_18 = {
+ 4906.1.1 = { holder = nb141_delir liege = d_nb_04 government = feudal_government change_development_level = 6 }
+}
+c_nb_19 = {
+ 4906.1.1 = { holder = nb141_delir liege = d_nb_04 government = feudal_government change_development_level = 8 }
+}
+c_nb_21 = {
+ 4906.1.1 = { holder = nb141_bhalrim liege = k_thrars_folk government = feudal_government change_development_level = 6 }
+}
+c_nb_22 = {
+ 4906.1.1 = { holder = nb141_bhalrim liege = k_thrars_folk government = feudal_government change_development_level = 8 }
+}
+d_nb_05 = {
+ 4906.1.1 = { holder = nb141_varakh liege = k_thrars_folk government = feudal_government }
+}
+c_nb_24 = {
+ 4906.1.1 = { holder = nb141_varakh liege = k_thrars_folk government = feudal_government change_development_level = 11 }
+}
+c_nb_23 = {
+ 4906.1.1 = { holder = nb141_dhral liege = d_nb_05 government = feudal_government change_development_level = 8 }
+}
+c_nb_25 = {
+ 4906.1.1 = { holder = nb141_varakh liege = k_thrars_folk government = feudal_government change_development_level = 6 }
+}
+c_nb_26 = {
+ 4906.1.1 = { holder = nb141_dhuram liege = d_nb_05 government = feudal_government change_development_level = 6 }
+}
+c_nb_27 = {
+ 4906.1.1 = { holder = nb141_dhuram liege = d_nb_05 government = feudal_government change_development_level = 6 }
+}

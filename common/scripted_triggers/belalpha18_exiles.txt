@@ -1,0 +1,7 @@
+belalpha18_protected_exile = {
+ game_start_date = 4972.1.1
+ has_character_flag = belalpha18_noldor_exile
+ NOT = { has_trait = sailed_west }
+
+ NOT = { this = character:lineoffinwe6 }
+}

@@ -1,0 +1,29 @@
+﻿# The pledge follows the seat, including an alternate county and a successor.
+wpc_ermon_actions_open = {
+ wpc_defence_open = yes
+ wpc_is_faithful = yes
+ wpc_ford_human = yes
+}
+wpc_ermon_clear_seat = {
+ global_var:wpc_ermon_seat.title_province ?= {
+  has_holding = yes
+  is_occupied = no
+  barony_controller = barony.holder
+  county.holder = barony.holder
+ }
+}
+# The latest hunt opens a single opportunity. No stockpile of older waves.
+# The shared counter exists in campaigns begun before these decisions.
+wpc_ermon_families_waiting = {
+ has_global_variable = wpc_moves_hunt
+ global_var:wpc_moves_hunt > 0
+ trigger_if = {
+  limit = { has_global_variable = wpc_last_welcome }
+  global_var:wpc_moves_hunt > global_var:wpc_last_welcome
+ }
+}
+wpc_ermon_can_act = {
+ wpc_ermon_actions_open = yes
+ wpc_defence_free = yes
+ wpc_ermon_clear_seat = yes
+}

@@ -1,0 +1,37 @@
+﻿bel31_rebuild_elf_homelands = {
+ every_county = {
+  if = {
+   limit = { has_county_modifier = elven_homeland_county_modifier }
+   remove_county_modifier = elven_homeland_county_modifier
+  }
+  if = {
+   limit = {
+    culture ?= { is_elf_culture = yes }
+    holder ?= { is_wastelands = no }
+    title_province ?= {
+     has_holding = yes
+     NOT = { has_holding_type = wastelands_holding }
+    }
+   }
+   add_county_modifier = elven_homeland_county_modifier
+  }
+ }
+}
+
+bel31_bornmir_denethor = {
+ character:lineofbornmir1 ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    character:lineoflenwe3 ?= { is_alive = yes is_landed = yes }
+    NOT = { is_allied_to = character:lineoflenwe3 }
+   }
+   create_alliance = {
+    target = character:lineoflenwe3
+    allied_through_owner = this
+    allied_through_target = character:lineoflenwe3
+   }
+  }
+ }
+}

@@ -1,0 +1,135 @@
+﻿# One timer per actual booking. Personal replies can be open in multiplayer.
+bel_dark_watch_feast = {
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  NOT = { has_global_variable = bel_dark_trees_fallen }
+  OR = { exists = global_var:bel_harvest_current_feast has_global_variable = bel_dark_meal_begun }
+  character:bel26_melkor = { is_alive = yes }
+ }
+ effect = {
+  if = {
+   limit = {
+    NOT = { has_global_variable = bel_dark_meal_begun }
+    global_var:bel_harvest_current_feast ?= { has_current_phase = feast_phase_meal is_current_phase_active = yes }
+   }
+   set_global_variable = bel_dark_meal_begun
+  }
+  bel_dark_progress = yes
+  if = {
+   limit = { NOT = { has_global_variable = bel_dark_trees_fallen } }
+   trigger_event = { on_action = bel_dark_watch_feast days = 1 }
+  }
+ }
+}
+
+
+# Some landless titles receive their domicile after the creation tick.
+bel_dark_place_camp = {
+ trigger = {
+  this = character:bel26_melkor is_alive = yes is_landless_adventurer = yes
+  NOR = { has_character_flag = bel_dark_left_helcaraxe has_character_flag = bel_dark_arrived_formenos }
+ }
+ effect = {
+  if = {
+   limit = { exists = domicile }
+   if = {
+    limit = { bel110_feanor_refused = yes }
+    if = { limit = { NOT = { domicile.domicile_location = province:10398 } } domicile = { move_domicile = province:10398 } }
+   }
+   else = { if = { limit = { NOT = { domicile.domicile_location = province:1086 } } domicile = { move_domicile = province:1086 } } }
+  }
+  else = { trigger_event = { on_action = bel_dark_place_camp days = 1 } }
+ }
+}
+
+bel_dark_go_to_formenos = {
+ trigger = { this = character:bel26_melkor is_alive = yes NOT = { has_variable = bel_return_stage } }
+ effect = { trigger_event = { on_action = bel_return_leave_formenos } }
+}
+bel_dark_check_route = {
+ trigger = { this = character:bel26_melkor is_alive = yes NOT = { has_variable = bel_return_stage } }
+ effect = { trigger_event = { on_action = bel_return_leave_formenos } }
+}
+
+on_domicile_moved = { on_actions = { bel_dark_spider_follows } }
+bel_dark_spider_follows = {
+ trigger = {
+  scope:owner ?= character:bel26_melkor
+  has_global_variable = bel_dark_trees_fallen
+  character:bel26_melkor = { NOT = { has_character_flag = bel_dark_arrived_formenos } }
+ }
+ effect = { scope:owner = { bel_dark_move_spider = { DEST = character:bel26_melkor.domicile.domicile_location } } }
+}
+
+on_join_court = { on_actions = { bel_dark_seclusion bel_dark_solitary_camp } }
+bel_dark_seclusion = {
+ trigger = { this = character:bel26_melkor has_character_flag = bel1490_morgoth_disappeared }
+ effect = { move_to_pool_at = province:10398 }
+}
+bel_dark_solitary_camp = {
+ trigger = {
+  scope:new_employer ?= character:bel26_melkor
+  has_global_variable = bel_dark_trees_fallen
+  character:bel26_melkor = { NOT = { has_character_flag = bel_dark_arrived_formenos } }
+ }
+ effect = { move_to_pool_at = province:1086 }
+}
+
+# Same-tick death hooks can precede the native combat's follow-up event. Rescue
+# the actual artifacts before the normal inventory succession handles them.
+on_death = { on_actions = { bel_formenos_guard_jewels } }
+bel_formenos_guard_jewels = {
+ trigger = {
+  this = character:lineoffinwe3
+  has_global_variable = bel_formenos_duel_running
+  character:bel26_melkor = { is_alive = yes }
+  killer ?= character:bel26_melkor
+ }
+ effect = { bel_formenos_take_gems = yes }
+}
+
+bel_formenos_after_world = {
+ trigger = {
+  this = character:lineofmanwe
+  has_global_variable = bel_dark_trees_fallen
+  NOT = { any_player = { has_character_flag = bel_dark_return_choice } }
+ }
+ effect = {
+  if = {
+   limit = { has_global_variable = bel_formenos_done NOT = { has_global_variable = bel_formenos_news_sent } }
+   set_global_variable = bel_formenos_news_sent
+   every_player = {
+    limit = {
+     OR = {
+      has_global_variable = bel_formenos_feanor_victory
+      this = character:lineofmanwe
+      this = character:lineoffinwe5
+      bel_harvest_lord = yes
+     }
+    }
+    trigger_event = bel_dark.7
+   }
+   if = { limit = { is_ai = yes } trigger_event = bel_dark.7 }
+   every_ruler = {
+    limit = {
+     is_ai = yes
+     NOT = { this = character:lineofmanwe }
+     OR = { bel_harvest_lord = yes AND = { has_global_variable = bel_formenos_feanor_victory is_wastelands = no } }
+    }
+    trigger_event = bel_dark.7
+   }
+  }
+  else_if = {
+   limit = { NOR = { has_global_variable = bel_formenos_done has_global_variable = bel_formenos_duel_running } }
+   if = { limit = { character:bel26_melkor = { has_character_flag = bel171_march } }
+    if = { limit = { character:bel26_melkor = { var:bel_return_stage ?= flag:challenge_accepted } }
+     bel171_resolve_formenos = yes
+    }
+   }
+   else_if = { limit = { OR = { character:bel26_melkor = { is_ai = no } bel110_feanor_refused = yes } }
+    character:bel26_melkor = { bel171_begin_route = yes }
+   }
+   else = { bel171_resolve_formenos = yes }
+  }
+ }
+}

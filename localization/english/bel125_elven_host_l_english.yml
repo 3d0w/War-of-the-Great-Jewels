@@ -1,0 +1,6 @@
+﻿l_english:
+ bel125_inherited_elven_host: "Inherited Elven Host"
+ bel125_host_succession_desc: "\n\nThe [SCOPE.GetValue('bel125_ost_survivors')|0] survivors of the Elven host remain loyal to [SCOPE.sC('bel125_ost_heir').GetFirstName], who inherits their command."
+ bel126_court_follows: "\n\nThe free courtiers follow [SCOPE.sC('bel126_successor').GetFirstName]. If the heir has no court or camp yet, they wander until they can join the heir."
+ bel126_court_leaves: "\n\nWith no living heir, the free courtiers leave their lord and become wanderers."
+ bel126_court_dispersed: "\n\nWith no heir to lead them, all [SCOPE.GetValue('bel125_ost_survivors')|0] troops of the host disperse."

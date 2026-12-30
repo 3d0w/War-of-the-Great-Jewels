@@ -1,0 +1,7 @@
+belalpha3_world = {
+ character:lineofelwe1 = { add_pressed_claim = title:k_bel_brethil }
+ title:c_bel_9002 = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0097 = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0363 = { make_settlement_county_wilderness = { COUNTY = this } }
+ character:lineofelwe1 = { if = { limit = { character:lineofeol = { is_alive = yes is_ruler = no } } add_courtier = character:lineofeol } }
+}

@@ -1,0 +1,56 @@
+﻿# Whomâr holds a territorial kingdom together with the traditional folk title.
+on_game_start = { on_actions = { sf145_crown } }
+on_game_start_after_lobby = { on_actions = { sf145_vassals } }
+sf145_crown = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = {
+  character:lineofbavor0e ?= {
+   if = {
+    limit = { is_alive = yes has_title = title:c_sf_15 }
+    if = { limit = { NOT = { exists = title:k_baraz_lagil.holder } } get_title = title:k_baraz_lagil }
+    if = { limit = { NOT = { exists = title:k_bavors_folk.holder } } get_title = title:k_bavors_folk }
+    if = { limit = { NOT = { has_government = feudal_government } } change_government = feudal_government }
+    if = { limit = { has_title = title:k_bavors_folk primary_title.tier = tier_kingdom } set_primary_title_to = title:k_bavors_folk }
+    if = { limit = { NOT = { capital_county = title:c_sf_15 } } set_realm_capital = title:c_sf_15 }
+   }
+  }
+  if = {
+   limit = { exists = dynasty:dynasty_bavor.dynasty_founder.house }
+   title:k_bavors_folk = { set_coa = dynasty:dynasty_bavor.dynasty_founder.house }
+   title:k_baraz_lagil = { set_coa = dynasty:dynasty_bavor.dynasty_founder.house }
+   title:d_sf_03 = { set_coa = dynasty:dynasty_bavor.dynasty_founder.house }
+  }
+ }
+}
+sf145_vassals = {
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  exists = title:k_baraz_lagil.holder
+  title:k_baraz_lagil.holder = { has_title = title:c_sf_15 has_title = title:k_bavors_folk }
+ }
+ effect = {
+  title:k_baraz_lagil.holder = {
+   if = { limit = { primary_title.tier = tier_kingdom } set_primary_title_to = title:k_bavors_folk }
+   if = { limit = { NOT = { capital_county = title:c_sf_15 } } set_realm_capital = title:c_sf_15 }
+   # The two earlier starts use bel27_dispatch_introductions.
+   if = {
+    limit = { OR = { game_start_date = 5118.3.20 game_start_date = 4972.1.1 } is_ai = no this = character:lineofbavor0e }
+    trigger_event = { id = bel27_intro.13 days = 1 }
+   }
+  }
+  title:d_sf_01.holder ?= { if = { limit = { NOT = { this = title:k_bavors_folk.holder } } bel118_sworn_to = { LIEGE = title:k_bavors_folk.holder } } }
+  title:c_sf_01.holder ?= { if = { limit = { NOT = { this = title:d_sf_01.holder } } bel118_sworn_to = { LIEGE = title:d_sf_01.holder } } }
+  title:c_sf_06.holder ?= { if = { limit = { NOT = { this = title:d_sf_01.holder } } bel118_sworn_to = { LIEGE = title:d_sf_01.holder } } }
+  title:d_sf_02.holder ?= { if = { limit = { NOT = { this = title:k_bavors_folk.holder } } bel118_sworn_to = { LIEGE = title:k_bavors_folk.holder } } }
+  title:c_sf_07.holder ?= { if = { limit = { NOT = { this = title:d_sf_02.holder } } bel118_sworn_to = { LIEGE = title:d_sf_02.holder } } }
+  title:c_sf_11.holder ?= { if = { limit = { NOT = { this = title:d_sf_02.holder } } bel118_sworn_to = { LIEGE = title:d_sf_02.holder } } }
+  title:c_sf_12.holder ?= { if = { limit = { NOT = { this = title:k_bavors_folk.holder } } bel118_sworn_to = { LIEGE = title:k_bavors_folk.holder } } }
+  title:c_sf_16.holder ?= { if = { limit = { NOT = { this = title:k_bavors_folk.holder } } bel118_sworn_to = { LIEGE = title:k_bavors_folk.holder } } }
+  title:d_sf_04.holder ?= { if = { limit = { NOT = { this = title:k_bavors_folk.holder } } bel118_sworn_to = { LIEGE = title:k_bavors_folk.holder } } }
+  title:c_sf_18.holder ?= { if = { limit = { NOT = { this = title:d_sf_04.holder } } bel118_sworn_to = { LIEGE = title:d_sf_04.holder } } }
+  title:c_sf_30.holder ?= { if = { limit = { NOT = { this = title:d_sf_04.holder } } bel118_sworn_to = { LIEGE = title:d_sf_04.holder } } }
+  title:d_sf_05.holder ?= { if = { limit = { NOT = { this = title:k_bavors_folk.holder } } bel118_sworn_to = { LIEGE = title:k_bavors_folk.holder } } }
+  title:c_sf_23.holder ?= { if = { limit = { NOT = { this = title:d_sf_05.holder } } bel118_sworn_to = { LIEGE = title:d_sf_05.holder } } }
+  title:c_sf_26.holder ?= { if = { limit = { NOT = { this = title:d_sf_05.holder } } bel118_sworn_to = { LIEGE = title:d_sf_05.holder } } }
+ }
+}

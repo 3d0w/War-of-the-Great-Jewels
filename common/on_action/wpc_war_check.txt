@@ -1,0 +1,49 @@
+﻿# The normal path is direct in wpc_score_threshold. Also accept an old
+# scheduled check after loading a pre-update campaign at the threshold.
+wpc_war_check = {
+ trigger = {
+  has_global_variable = wpc_active
+  has_global_variable = wpc_pending_war
+  has_title = title:d_bel_hildorien
+  global_var:wpc_tension >= 500
+ }
+ effect = {
+  remove_global_variable = wpc_pending_war
+  wpc_score_threshold = yes
+ }
+}
+yearly_global_pulse = { on_actions = { wpc_war_recover } }
+on_game_start_after_lobby = { on_actions = { wpc_war_recover } }
+wpc_war_recover = {
+ trigger = { has_global_variable = wpc_active }
+ effect = {
+  wpc_reconcile_score = yes
+  if = {
+   limit = { has_global_variable = wpc_active global_var:wpc_tension < 500 }
+   wpc_review_sworn_courts = yes
+   wpc_prioritise_first_temple = yes
+  }
+ }
+}
+# Allow the title and coalition hooks to finish if either leader changed
+# during a failed attempt. No additional score or player decision is needed.
+on_title_gain = { on_actions = { wpc_war_successor } }
+wpc_war_successor = {
+ trigger = {
+  has_global_variable = wpc_active
+  OR = { scope:title ?= title:d_bel_hildorien scope:title ?= title:k_pal_avari }
+  global_var:wpc_tension >= 500
+ }
+ effect = {
+  # Only the previous duke's pending timer has lost its recipient.
+  if = {
+   limit = { scope:title ?= title:d_bel_hildorien has_global_variable = wpc_pending_war }
+   remove_global_variable = wpc_pending_war
+  }
+  trigger_event = { on_action = wpc_war_follow_transfer days = 1 }
+ }
+}
+wpc_war_follow_transfer = {
+ trigger = { has_global_variable = wpc_active global_var:wpc_tension >= 500 }
+ effect = { wpc_score_threshold = yes }
+}

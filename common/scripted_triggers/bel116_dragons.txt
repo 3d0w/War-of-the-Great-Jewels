@@ -1,0 +1,11 @@
+bel116_dragons_exist = {
+ OR = { has_global_variable = bel116_dragons_bred character:bel26_melkor ?= { OR = { has_character_flag = belalpha40_dragons_created has_character_flag = belalpha40_winged_dragons_created } } }
+}
+bel116_dwarf_seller = {
+ is_dwarf = yes is_ruler = yes is_alive = yes is_wastelands = no this != root
+ exists = capital_province
+ OR = { has_relation_friend = root is_allied_to = root root = { has_hook = prev } }
+}
+bel116_has_anti_dragon_artifact = {
+ any_character_artifact = { OR = { has_variable = black_arrow has_variable = windlance_bolt has_artifact_modifier = black_arrow_modifier has_artifact_modifier = windlance_bolt_modifier } }
+}

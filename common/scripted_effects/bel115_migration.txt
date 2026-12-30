@@ -1,0 +1,107 @@
+bel116_register_camp = {
+ save_scope_as = bel116_camp_leader
+ primary_title = {
+  save_scope_as = bel115_journey_camp
+  set_variable = bel116_inheritable_camp
+  set_destroy_if_invalid_heir = no
+  add_title_law = landless_adventurer_succession_law
+ }
+ add_realm_law = landless_adventurer_succession_law
+ bel115_prepare_migration_heir = yes
+ bel118_refresh_named_camp_leader = yes
+}
+
+bel115_prepare_migration_heir = {
+ save_scope_as = bel116_camp_leader
+ if = {
+  limit = { designated_heir ?= { is_alive = yes is_adult = yes is_ruler = no is_courtier_of = scope:bel116_camp_leader is_imprisoned = no } }
+  designated_heir = { save_scope_as = bel116_camp_heir }
+ }
+ else_if = {
+  limit = { primary_heir ?= { is_alive = yes is_adult = yes is_ruler = no is_courtier_of = scope:bel116_camp_leader is_imprisoned = no } }
+  primary_heir = { save_scope_as = bel116_camp_heir }
+ }
+ else_if = {
+  limit = { any_courtier = { is_alive = yes is_adult = yes is_ruler = no is_imprisoned = no same_race = { TARGET = scope:bel116_camp_leader } } }
+  ordered_courtier = {
+   order_by = prowess
+   max = 1
+   limit = { is_alive = yes is_adult = yes is_ruler = no is_imprisoned = no same_race = { TARGET = scope:bel116_camp_leader } }
+   save_scope_as = bel116_camp_heir
+  }
+ }
+ else = {
+  create_character = {
+   employer = scope:bel116_camp_leader
+   culture = scope:bel116_camp_leader.culture faith = scope:bel116_camp_leader.faith age = 36
+   random_traits = no trait = brave trait = diligent trait = loyal
+   save_scope_as = bel116_camp_heir
+  }
+ }
+ scope:bel116_camp_heir ?= {
+  scope:bel116_camp_leader = { set_designated_heir_unsafe = scope:bel116_camp_heir }
+ }
+}
+
+bel115_resume_camp = {
+ save_scope_as = bel115_resuming_heir
+ if = {
+  limit = { scope:bel115_journey_camp ?= { holder = scope:bel115_resuming_heir has_variable = bel115_human_camp } }
+  set_variable = { name = bel_palisor_camp value = scope:bel115_journey_camp }
+  scope:bel115_journey_camp.var:bel_palisor_home ?= {
+   save_scope_as = bel115_inherited_home
+   scope:bel115_resuming_heir = { set_variable = { name = bel_palisor_home value = scope:bel115_inherited_home } }
+  }
+ }
+ if = {
+  limit = { scope:bel115_journey_camp ?= { holder = scope:bel115_resuming_heir has_variable = bel115_route } is_travelling = no }
+  switch = {
+   trigger = scope:bel115_journey_camp.var:bel115_route
+   flag:bel118_edain = { bel118_start_edain_journey = yes }
+   flag:human = {
+    if = { limit = { bel_palisor_migration_available = yes } bel_palisor_migrate = yes }
+    else = { scope:bel115_journey_camp = { remove_variable = bel115_route } trigger_event = bel_palisor.12 }
+   }
+   flag:thulin = { belalpha37_thulin_journey = yes }
+   flag:thrar = { belalpha37_thrar_journey = yes }
+   flag:sindri = { belalpha37_sindri_journey = yes }
+   flag:bavor = { belalpha37_bavor_journey = yes }
+   flag:cuind = { belalpha37_cuind_journey = yes }
+   flag:tareg = { belalpha37_tareg_journey = yes }
+
+   flag:tareg_beleriand = { belalpha37_tareg_beleriand = yes }
+   flag:bel126_tareg_west = { bel126_116_tareg_travel = yes }
+  }
+ }
+ else_if = {
+  limit = { scope:bel115_journey_camp ?= { has_variable = bel115_migration_offer_pending } }
+  trigger_event = { id = bel_palisor.10 days = 2 }
+ }
+}
+
+# Preserve the story title and the route independently of the primary title.
+bel118_queue_dwarf_successor = {
+ title:$CAMP$ = {
+  save_scope_as = bel118_dwarf_title
+  set_destroy_if_invalid_heir = no
+  if = { limit = { has_variable = bel115_route } save_scope_value_as = { name = bel118_dwarf_route value = var:bel115_route } }
+ }
+ domicile.domicile_location ?= { save_scope_as = bel118_dwarf_site }
+ every_courtier_or_guest = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } add_to_list = bel118_dwarf_company }
+ bel115_prepare_migration_heir = yes
+ scope:bel116_camp_heir ?= {
+  save_scope_as = bel118_dwarf_heir
+  trigger_event = { id = bel118.1 days = 2 }
+ }
+}
+
+
+bel118_refresh_named_camp_leader = {
+ if = { limit = { exists = global_var:bel_awake_ermon_camp has_title = global_var:bel_awake_ermon_camp } set_global_variable = { name = bel_awake_ermon value = this } }
+ else_if = { limit = { exists = global_var:bel_awake_elmir_camp has_title = global_var:bel_awake_elmir_camp } set_global_variable = { name = bel_awake_elmir value = this } }
+ else_if = { limit = { primary_title.var:bel_palisor_home ?= { this = title:c_bel_0057 } } set_global_variable = { name = bel_awake_hador value = this } }
+ else_if = { limit = { primary_title.var:bel_palisor_home ?= { this = title:c_ladros } } set_global_variable = { name = bel_awake_beor value = this } }
+ else_if = { limit = { primary_title.var:bel_palisor_home ?= { this = title:c_bel_9002 } } set_global_variable = { name = bel_awake_haleth value = this } }
+ else_if = { limit = { primary_title.var:bel_palisor_home ?= { this = title:c_bel_0030 } } set_global_variable = { name = bel_awake_ulfang value = this } }
+ else_if = { limit = { primary_title.var:bel_palisor_home ?= { this = title:c_bel_0034 } } set_global_variable = { name = bel_awake_bor value = this } }
+}

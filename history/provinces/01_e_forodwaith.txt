@@ -1,0 +1,2363 @@
+﻿4736 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5120 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	5500.1.1 = {
+		special_building_slot = wonder_carn_dum_01
+	}
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+		special_building = wonder_carn_dum_01
+		buildings = {
+			castle_04
+			hill_forts_08
+			furnaces_08
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building = wonder_carn_dum_ruin_02
+		buildings = {
+			shadow_of_mordor
+			ghosts
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_carn_dum_01
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		
+		holding = wastelands_holding
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		buildings = { }
+		
+	}
+}
+5121 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5122 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5123 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5124 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+		buildings = {
+			castle_02
+			hill_forts_04
+			pastures_04
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			ghosts
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5125 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5126 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5127 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9200.1.1 = {
+		culture = balsharim
+		religion = faith_angmar_balsha
+		holding = tribal_holding
+	}
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+		buildings = {
+			castle_01
+			hill_forts_02
+			barracks_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bandits
+			frozen_ground
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5128 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5129 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9200.1.1 = {
+		culture = balsharim
+		religion = faith_angmar_balsha
+		holding = tribal_holding
+	}
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+		buildings = {
+			castle_01
+			hill_forts_02
+			barracks_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			frozen_ground
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5130 = {
+	culture = angmarrim
+	religion = faith_angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5131 = {
+	culture = angmarrim
+	religion = faith_angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5132 = {
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+			slave_mines_04
+			furnaces_04
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			strange_creatures
+			ghosts
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 furnaces_02 slave_mines_02 warg_pits_02 }
+	}
+}
+5133 = {
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_03
+			furnaces_04
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			strange_creatures
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 uruk_pits_02 warg_pits_02 slave_mines_02 }
+	}
+}
+5134 = {
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_03
+			furnaces_04
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			stale_air
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 furnaces_02 uruk_pits_02 warg_pits_02 }
+	}
+}
+5135 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_05
+			furnaces_03
+			slave_mines_03
+			uruk_pits_03
+			warg_pits_02
+		}
+		duchy_capital_building = orc_barracks_02
+	}
+	culture = worauthai_madur
+	religion = cult_of_the_ulukai
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_03
+			furnaces_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_tunnels
+		}
+	}
+	11544.4.4 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+	}
+	11830.9.9 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_tunnels
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		duchy_capital_building = orc_barracks_02
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_05 slave_mines_03 uruk_pits_03 furnaces_03 warg_pits_02 }
+	}
+}
+5136 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = cult_of_the_ulukai
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			warg_pits_02
+			raiding_camps_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_tunnels
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 warg_pits_02 furnaces_02 uruk_pits_02 }
+	}
+}
+5137 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			raiding_camps_03
+			furnaces_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 slave_mines_02 uruk_pits_02 furnaces_02 }
+	}
+}
+5138 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = cult_of_the_ulukai
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			hunting_outposts_02
+			furnaces_01
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+		}
+	}
+	11544.4.4 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+	}
+	11830.9.9 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 uruk_pits_02 furnaces_02 warg_pits_02 }
+	}
+}
+5139 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = cult_of_the_ulukai
+	holding = castle_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	11000.1.1 = {
+		culture = worauthai_madur
+		religion = cult_of_the_ulukai
+		holding = dwarven_holding
+	}
+	11899.9.9 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 warg_pits_02 slave_mines_02 furnaces_02 }
+	}
+}
+5140 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = castle_holding
+	10330.1.1 = {
+		culture = worauthai_madur
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			raiding_camps_02
+			scouting_posts_02
+		}
+	}
+	11000.1.1 = {
+		culture = bonesnapper_goblin
+		religion = cult_of_the_ulukai
+		holding = dwarven_holding
+	}
+	11877.7.7 = {
+		culture = worauthai_madur
+		religion = cult_of_the_ulukai
+		holding = dwarven_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 furnaces_02 slave_mines_02 warg_pits_02 }
+	}
+}
+5141 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = castle_holding
+		buildings = {
+			castle_01
+			raiding_camps_02
+			slave_mines_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5142 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5143 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5144 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = castle_holding
+		buildings = {
+			castle_01
+			slave_mines_03
+			raiding_camps_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bandits
+			frozen_ground
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5145 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5146 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5147 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9200.1.1 = {
+		culture = balsharim
+		religion = faith_angmar_balsha
+		holding = tribal_holding
+	}
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = castle_holding
+		buildings = {
+			castle_01
+			pastures_02
+			hill_farms_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			flooded_lands
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5148 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5149 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5150 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = castle_holding
+		buildings = {
+			castle_01
+			hill_forts_02
+			quarries_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			ghosts
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5151 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5152 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5153 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = castle_holding
+		buildings = {
+			castle_01
+			hill_forts_01
+			hill_farms_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bandits
+			flooded_lands
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5154 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5155 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = castle_holding
+		buildings = {
+			castle_01
+			quarries_02
+			slave_mines_03
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			ghosts
+			flooded_lands
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5156 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5157 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_05
+			furnaces_03
+			slave_mines_03
+			uruk_pits_03
+			warg_pits_02
+		}
+		duchy_capital_building = orc_barracks_02
+		special_building_slot = wonder_mtgram
+		special_building = wonder_mtgram
+	}
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = tribal_holding
+	special_building_slot = wonder_mtgram
+	special_building = wonder_mtgram
+	10330.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_04
+			slave_mines_04
+			orc_siege_works_02
+		}
+	}
+	10400.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			flooded_tunnels
+		}
+	}
+	11700.1.1 = {
+		culture = bonesnapper_goblin
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_03
+			orc_siege_works_01
+		}
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		duchy_capital_building = orc_barracks_02
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_05 slave_mines_03 uruk_pits_03 furnaces_03 warg_pits_02 }
+		special_building = none
+	}
+
+	12033.1.1 = {
+		special_building = wonder_mtgram
+	}
+}
+5158 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = tribal_holding
+	10330.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			raiding_camps_01
+			furnaces_02
+		}
+	}
+	10400.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			collapsed_ceiling
+			stale_air
+		}
+	}
+	11700.1.1 = {
+		culture = bonesnapper_goblin
+		religion = way_of_strength
+		holding = dwarven_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 slave_mines_02 warg_pits_02 furnaces_02 }
+	}
+}
+5159 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = tribal_holding
+	10330.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_02
+			slave_mines_01
+			furnaces_02
+		}
+	}
+	10400.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			stale_air
+			wild_orcs
+		}
+	}
+	11700.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 uruk_pits_02 furnaces_02 slave_mines_02 }
+	}
+}
+5160 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+	}
+	10400.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+		}
+	}
+	11700.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+	}
+	11855.5.5 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 uruk_pits_02 furnaces_02 warg_pits_02 }
+	}
+}
+5161 = {
+	4906.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+		buildings = {
+			dwarven_depths_03
+			slave_mines_02
+			uruk_pits_02
+		}
+	}
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = dwarven_holding
+	10330.1.1 = {
+		culture = worauthai_madur
+		religion = way_of_strength
+		holding = dwarven_holding
+	}
+	10400.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = dwarven_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			stale_air
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holding = dwarven_holding
+		culture = worauthai_madur
+		religion = way_of_strength
+		buildings = { dwarven_depths_03 slave_mines_02 furnaces_02 warg_pits_02 }
+	}
+}
+5162 = {
+	culture = worauthai_madur
+	religion = way_of_strength
+	holding = castle_holding
+	10330.1.1 = {
+		culture = uruk_ongmair
+		religion = faith_angmar_evil
+		holding = castle_holding
+		buildings = {
+			castle_01
+			hill_forts_02
+			slave_mines_01
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bandits
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5163 = {
+	culture = angmarrim
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5164 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = castle_holding
+		buildings = {
+			castle_01
+			curtain_walls_02
+			barracks_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			troll_cave
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5165 = {
+	culture = angmarrim
+	religion = angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5166 = {
+	culture = angmarrim
+	religion = angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5167 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = castle_holding
+		buildings = {
+			castle_01
+			hill_forts_02
+			barracks_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bandits
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5168 = {
+	culture = angmarrim
+	religion = angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5169 = {
+	culture = angmarrim
+	religion = angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5170 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = castle_holding
+		buildings = {
+			castle_01
+			ramparts_02
+			outposts_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5171 = {
+	culture = angmarrim
+	religion = angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5172 = {
+	culture = angmarrim
+	religion = angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5173 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = castle_holding
+		buildings = {
+			castle_01
+			curtain_walls_02
+			military_camps_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			frozen_ground
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5174 = {
+	culture = angmarrim
+	religion = angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5175 = {
+	culture = angmarrim
+	religion = angmar_azira
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5176 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_02
+			palisades_02
+			market_villages_02
+		}
+	}
+	11007.1.1 = {
+		culture = lossoth
+		religion = faith_whale_cult
+		holding = tribal_holding
+		buildings = {
+			tribe_01
+			palisades_01
+			market_villages_01
+		}
+	}
+	11960.6.6 = {
+		religion = faith_lossoth
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5177 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5178 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5179 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	8500.1.1 = {
+		holding = castle_holding
+	}
+	9000.1.1 = {
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5180 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5182 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_02
+			palisades_02
+			war_camps_02
+		}
+	}
+	11007.1.1 = {
+		culture = lossoth
+		religion = faith_whale_cult
+		holding = tribal_holding
+		buildings = {
+			tribe_02
+			palisades_02
+			market_villages_01
+		}
+		special_building_slot = wonder_lodge_forochel_01
+		special_building = wonder_lodge_forochel_01
+	}
+	11960.6.6 = {
+		religion = faith_lossoth
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		special_building_slot = wonder_lodge_forochel_01
+	}
+}
+5181 = {
+	culture = lossoth
+	religion = faith_whale_cult
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5183 = {
+	culture = lossoth
+	religion = faith_whale_cult
+	holding = none
+	11807.1.1 = {
+		religion = faith_lossoth
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5184 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			pirate_remnants
+			frozen_ground
+		}
+	}
+	11888.8.8 = {
+		culture = lossoth
+		religion = faith_lossoth
+		holding = tribal_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5185 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5186 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5187 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bear_den
+			frozen_ground
+		}
+	}
+	12174.1.1 = {
+		culture = lossoth
+		religion = faith_lossoth
+		holding = tribal_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5188 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5189 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5190 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_02
+			palisades_02
+			war_camps_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			frozen_ground
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5191 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5192 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_02
+			palisades_02
+			war_camps_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wolf_den
+			frozen_ground
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5193 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5194 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5195 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	8911.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_lands
+		}
+	}
+	9000.1.1 = {
+		culture = lossoth
+		religion = faith_lossoth
+		holding = tribal_holding
+	}
+	10300.1.1 = {
+		buildings = {
+			tribe_01
+			palisades_01
+			longhouses_01
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5196 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5197 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5198 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	8911.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_lands
+		}
+	}
+	11000.1.1 = {
+		culture = lossoth
+		religion = faith_lossoth
+		holding = tribal_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5199 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5200 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5201 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_01
+			war_camps_01
+			market_villages_01
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5202 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5203 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5207 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5204 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = tribal_holding
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wolf_den
+			bandits
+		}
+	}
+	11888.8.8 = {
+		culture = lossoth
+		religion = faith_lossoth
+		holding = tribal_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5205 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5206 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5208 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = lossoth
+		religion = faith_lossoth
+		holding = tribal_holding
+	}
+	10300.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			flooded_lands
+			bandits
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5209 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	9000.1.1 = {
+		culture = lossoth
+		religion = faith_lossoth
+		holding = tribal_holding
+	}
+	10300.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			frozen_ground
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5210 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5211 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5212 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_02
+			palisades_02
+			war_camps_02
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = tribal_holding
+		buildings = {
+			tribe_01
+			palisades_02
+			war_camps_01
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wolf_den
+			flooded_lands
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5213 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = none
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5214 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = none
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5215 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_01
+			palisades_02
+			war_camps_01
+		}
+	}
+	10600.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_evil
+		holding = tribal_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			bandits
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5216 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = none
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5217 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = none
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5218 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_02
+			palisades_02
+			war_camps_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+			frozen_ground
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5219 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = none
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5220 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5221 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5222 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5223 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5224 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = none
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5225 = {
+	culture = balsharim
+	religion = faith_angmar_balsha
+	holding = tribal_holding
+	10300.1.1 = {
+		buildings = {
+			tribe_01
+			palisades_01
+			war_camps_02
+		}
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			frozen_ground
+			bear_den
+		}
+	}
+	12174.1.1 = {
+		culture = lossoth
+		religion = faith_lossoth
+		holding = tribal_holding
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5226 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	10600.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5227 = {
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	10203.11.23 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+		holding = tribal_holding
+	}
+	10300.1.1 = {
+		buildings = {
+			tribe_01
+			palisades_01
+			war_camps_01
+		}
+	}
+	10395.2.4 = {
+		holding = castle_holding
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+		buildings = {
+			wild_orcs
+		}
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+5228 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}
+5229 = {
+	culture = lossoth
+	religion = faith_lossoth
+	holding = none
+	10330.1.1 = {
+		culture = angmarrim
+		religion = faith_angmar_azira
+	}
+	11007.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+	}
+	4906.1.1 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = none
+	}
+}

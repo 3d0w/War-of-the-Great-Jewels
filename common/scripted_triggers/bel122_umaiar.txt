@@ -1,0 +1,49 @@
+# In the prologue Melkor is still in Aman; on later bookmarks require him to hold Angband.
+bel122_morgoth_present = {
+ character:bel26_melkor ?= {
+  is_alive = yes
+  OR = { bel1497_early_start_trigger = yes has_title = title:k_bel_angband }
+ }
+}
+
+# Character scope. The named Umaiar serve him even while on a mission outside his realm.
+bel122_is_bound_umaiar = {
+ is_alive = yes
+ this != character:bel26_melkor
+ OR = {
+  has_character_flag = bel122_bound_to_morgoth
+  this = character:lineofsauron
+  this = character:bel_awake_fankil
+  this = character:belalpha16_morthur
+  this = character:belalpha16_gorthul
+  this = character:belalpha16_hurath
+  this = character:belalpha16_durzag
+  this = character:belalpha16_narthur
+  AND = {
+   has_trait = maiar
+   is_maiar_fallen = yes
+   OR = {
+    is_vassal_or_below_of = character:bel26_melkor
+    is_tributary_of_suzerain_or_above = character:bel26_melkor
+    court_owner ?= {
+     OR = {
+      this = character:bel26_melkor
+      is_vassal_or_below_of = character:bel26_melkor
+      is_tributary_of_suzerain_or_above = character:bel26_melkor
+     }
+    }
+   }
+  }
+ }
+}
+
+bel122_can_oppose_morgoth = {
+ custom_tooltip = {
+  text = bel122_morgoth_oath_blocks_hostility_tt
+  NAND = {
+   $TARGET$ = character:bel26_melkor
+   bel122_morgoth_present = yes
+   bel122_is_bound_umaiar = yes
+  }
+ }
+}

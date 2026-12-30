@@ -1,0 +1,31 @@
+namespace = bel_switch_noldor
+
+bel_switch_noldor.1 = {
+ type = character_event
+ theme = elven
+ title = bel_switch_noldor.title
+ desc = bel_switch_noldor.desc
+ trigger = { is_ai = no OR = { character:lineoffingolfin2 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffingolfin1 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffinarfin1 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffinarfin2 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffinarfin4 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } }
+ option = { name = bel_switch_noldor.stay }
+ option = { name = bel_switch_noldor.lineoffingolfin2 trigger = { character:lineoffingolfin2 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffingolfin2 }
+ option = { name = bel_switch_noldor.lineoffingolfin1 trigger = { character:lineoffingolfin1 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffingolfin1 }
+ option = { name = bel_switch_noldor.lineoffinarfin1 trigger = { character:lineoffinarfin1 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffinarfin1 }
+ option = { name = bel_switch_noldor.lineoffinarfin2 trigger = { character:lineoffinarfin2 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffinarfin2 }
+ option = { name = bel_switch_noldor.lineoffinarfin4 trigger = { character:lineoffinarfin4 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffinarfin4 }
+}
+
+bel_switch_noldor.2 = {
+ type = character_event
+ theme = elven
+ title = bel_switch_noldor.title
+ desc = bel_switch_noldor.desc
+ trigger = { is_ai = no OR = { character:lineoffeanor1 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffeanor2 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffeanor3 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffeanor4 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffeanor6 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffeanor8 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } character:lineoffeanor9 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } }
+ option = { name = bel_switch_noldor.stay }
+ option = { name = bel_switch_noldor.lineoffeanor1 trigger = { character:lineoffeanor1 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor1 }
+ option = { name = bel_switch_noldor.lineoffeanor2 trigger = { character:lineoffeanor2 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor2 }
+ option = { name = bel_switch_noldor.lineoffeanor3 trigger = { character:lineoffeanor3 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor3 }
+ option = { name = bel_switch_noldor.lineoffeanor4 trigger = { character:lineoffeanor4 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor4 }
+ option = { name = bel_switch_noldor.lineoffeanor6 trigger = { character:lineoffeanor6 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor6 }
+ option = { name = bel_switch_noldor.lineoffeanor8 trigger = { character:lineoffeanor8 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor8 }
+ option = { name = bel_switch_noldor.lineoffeanor9 trigger = { character:lineoffeanor9 ?= { is_alive = yes is_landed = yes is_ai = yes has_character_flag = belalpha33_settled } } set_player_character = character:lineoffeanor9 }
+}

@@ -1,0 +1,15 @@
+belalpha23_dark_lord_faith = {
+ type = character gender = male special = head_of_faith priority = 5000
+ titles = { d_belalpha2_dark_cult } cultures = { valar_fallen }
+ flavourization_rules = { top_liege = no only_holder = yes }
+}
+belalpha23_dark_lord_angband = {
+ type = character gender = male special = holder priority = 5000
+ titles = { k_bel_angband h_bel_lord_of_darkness } cultures = { valar_fallen }
+ flavourization_rules = { top_liege = no only_holder = yes }
+}
+belalpha23_noldor_camp_high_king = {
+ type = character gender = male special = holder priority = 4000 tier = duchy
+ titles = { d_laamp_bel1497_feanor d_laamp_bel_exile21_feanor }
+ flavourization_rules = { top_liege = no only_holder = yes }
+}

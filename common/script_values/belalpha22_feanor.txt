@@ -1,0 +1,2 @@
+belalpha22_duel_success = { value = 20 add = { value = prowess multiply = 0.1 } min = 20 max = 40 }
+belalpha22_duel_failure = { value = 100 subtract = belalpha22_duel_success }

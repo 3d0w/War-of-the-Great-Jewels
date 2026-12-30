@@ -1,0 +1,44 @@
+﻿# Character scope. Ownership and the two campaign gates precede all work.
+wpc_fankil_in_halls = {
+ has_global_variable = wpc_active
+ has_global_variable = wpc_returned
+ has_title = title:c_bel166_echo_01
+ has_title = title:b_bel166_echo_01
+ wotgj_pa_bookmarks = yes
+ wpc_is_dark_leader = yes
+}
+wpc_fankil_available = {
+ is_imprisoned = no
+ is_adult = yes
+ is_travelling = no
+}
+wpc_fankil_can_open = {
+ wpc_fankil_in_halls = yes
+ wpc_fankil_available = yes
+ NOT = { has_global_variable = wpc_works }
+}
+wpc_fankil_can_choose = {
+ wpc_fankil_in_halls = yes
+ wpc_fankil_available = yes
+ has_global_variable = wpc_pits
+ province:10885 = { has_building = bel166_pits_of_fankil_01 }
+ NOR = {
+  has_global_variable = wpc_sappers
+  has_global_variable = wpc_trackers
+  has_global_variable = wpc_wolves
+ }
+}
+# This is institutional access. The end of the diplomatic phase does not
+# retire the recruited regiments. An unrelated conqueror gets no doctrine.
+wpc_fankil_recruitment = {
+ has_global_variable = $UNLOCK$
+ has_global_variable = wpc_pits
+ has_title = title:c_bel166_echo_01
+ has_title = title:b_bel166_echo_01
+ OR = {
+  this = character:bel_awake_fankil
+  bel1217_orc_or_boldog = yes
+  has_character_flag = wpc_dark_member
+ }
+ province:10885 = { has_building = bel166_pits_of_fankil_01 }
+}

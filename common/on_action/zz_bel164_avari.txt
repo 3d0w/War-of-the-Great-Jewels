@@ -1,0 +1,53 @@
+﻿# Keep Lothwen under Hríventa at character selection and at the end of lobby setup.
+# Fealty only at setup. Do not change kinship, house or the duchy’s laws.
+on_game_start = { on_actions = { bel164_avari_lothwen_fealty } }
+on_game_start_after_lobby = { on_actions = { bel164_avari_lothwen_fealty } }
+
+bel164_avari_lothwen_fealty = {
+ trigger = {
+  bel130_early_bookmark = yes
+  character:lineofmorwe1 ?= { is_alive = yes has_title = title:d_pal_04 }
+ }
+ effect = {
+  character:bel_awake_lothwen ?= {
+   if = {
+    limit = {
+     is_alive = yes
+     bel164_holds_lothwen_seat = yes
+     highest_held_title_tier = tier_county
+    }
+    bel118_sworn_to = { LIEGE = character:lineofmorwe1 }
+   }
+  }
+
+  # Resolve fealty first. Neither a relative abroad nor a second house is created.
+  character:lineofmorwe1 = {
+   if = {
+    limit = { NOT = { has_character_flag = bel164_hriventa_succession } }
+    add_character_flag = bel164_hriventa_succession
+   }
+   bel164_update_hriventa_heir = yes
+  }
+ }
+}
+
+# Release our fallback on the birth of a living child, even between annual checks.
+on_birth_father = { on_actions = { bel164_morwe_new_child } }
+bel164_morwe_new_child = {
+ trigger = {
+  scope:father ?= character:lineofmorwe1
+  scope:father = { has_character_flag = bel164_hriventa_succession }
+  scope:child ?= { is_alive = yes }
+ }
+ effect = { scope:father = { bel164_release_local_heir = yes } }
+}
+
+# One fixed lookup per year covers adoption, loss of a child, or a change of liege.
+# Only this campaign's Morwe can have the flag. Never reimpose fealty here.
+yearly_global_pulse = { on_actions = { bel164_hriventa_review } }
+bel164_hriventa_review = {
+ trigger = {
+  character:lineofmorwe1 ?= { is_alive = yes has_character_flag = bel164_hriventa_succession }
+ }
+ effect = { character:lineofmorwe1 = { bel164_update_hriventa_heir = yes } }
+}

@@ -1,0 +1,11 @@
+﻿niluzagar = {
+	set_tags = "bel_hand_primary_right,bel_hand_moved_handle" # Dornish Sabre AGOT Asset by Swordsman
+	entity = {	required_tags = "bel_maedhros_left_handed"        node = "bn_l_prop"		entity = "portrait_prop_SabreDornish_entity" }
+	entity = {	required_tags = ""        node = "bn_r_prop"		entity = "portrait_prop_SabreDornish_entity" }
+}
+
+niluzagar_left_hand = {
+	set_tags = "bel_hand_primary_left" # Dornish Sabre AGOT Asset by Swordsman
+	entity = { required_tags = "bel_maedhros_left_handed,bel_hand_primary_right" shared_pose_entity = torso }
+	entity = {	required_tags = ""        node = "bn_l_prop"		entity = "portrait_prop_SabreDornish_entity" }
+}

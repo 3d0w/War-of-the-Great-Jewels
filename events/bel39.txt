@@ -1,0 +1,62 @@
+﻿namespace = bel39
+bel39.1 = {
+ type = character_event hidden = yes
+ trigger = { has_global_variable = bel39_haven_won NOT = { has_global_variable = bel39_fleet_decided } }
+ immediate = {
+  if = { limit = { OR = { has_global_variable = bel43_balar_pending has_global_variable = bel42_family_pending has_global_variable = bel42_sailing_ice bel121_feanor_company_travelling = yes } }
+   trigger_event = { id = bel39.1 days = 2 }
+  }
+  else = {
+  set_global_variable = bel39_fleet_decided
+  if = { limit = { has_global_variable = bel34_united character:lineoffinwe5 ?= { is_alive = yes has_title = title:d_laamp_bel_exile21_fingolfin } }
+   if = { limit = { OR = { has_global_variable = bel40_canon AND = { is_ai = yes has_global_variable = bel42_waiting } } }
+    bel41_witness = { EVENT = bel40.31 }
+    bel39_betray = yes
+   }
+   else_if = { limit = { has_global_variable = bel43_olwe_settled }
+    bel34_company = { DO = "bel121_sea = { DEST = province:8173 }" }
+    set_global_variable = bel39_joint_crossing trigger_event = { id = bel39.4 days = 2 }
+   }
+   else = { trigger_event = bel39.2 }
+  }
+  else = { bel121_sea = { DEST = province:8173 } trigger_event = { id = bel121_exodus.3 days = 2 } }
+  }
+ }
+}
+bel39.2 = {
+ type = character_event theme = elven title = bel39.2.t desc = bel39.2.desc
+ left_portrait = root right_portrait = character:lineoffinwe5
+ option = { name = bel39.2.betray bel41_witness = { EVENT = bel40.31 } bel39_betray = yes }
+ option = { name = bel39.2.together
+  bel34_company = { DO = "bel121_sea = { DEST = province:8173 }" }
+  hidden_effect = { set_global_variable = bel39_joint_crossing trigger_event = { id = bel39.4 days = 2 } }
+ }
+}
+bel39.3 = {
+ type = character_event hidden = yes
+ trigger = { has_global_variable = bel39_betrayed NOT = { has_character_flag = belalpha22_story_started } }
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel39.3 days = 3 } }
+  else = {
+   bel34_land = { DEST = province:8173 }
+   remove_variable = bel34_destination
+   add_character_flag = belalpha22_story_started
+   belalpha22_start_journey = yes
+  }
+ }
+}
+
+bel39.4 = {
+ type = character_event hidden = yes
+ trigger = { has_global_variable = bel39_joint_crossing }
+ immediate = {
+  if = { limit = { OR = { bel121_feanor_company_travelling = yes } }
+   trigger_event = { id = bel39.4 days = 3 }
+  }
+  else = {
+   remove_global_variable = bel39_joint_crossing
+   bel34_company = { DO = "bel39_pay = { N = 3000 } bel36_disembark = { DEST = province:8173 }" }
+   bel121_feanor_mithrim = yes
+  }
+ }
+}

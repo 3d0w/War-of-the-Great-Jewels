@@ -1,0 +1,17 @@
+﻿namespace = belalpha32
+belalpha32.10 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe5 is_alive = yes OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } }
+ immediate = { belalpha32_fingolfin_followers = yes }
+}
+belalpha32.20 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe3 is_alive = yes is_imprisoned = no is_travelling = no has_title = title:d_laamp_bel1497_feanor has_character_flag = belalpha22_story_started NOT = { has_character_flag = belalpha22_arrived } }
+ immediate = {
+  if = { limit = { NOT = { has_variable = belalpha32_journey_retries } } set_variable = { name = belalpha32_journey_retries value = 0 } }
+  if = { limit = { var:belalpha32_journey_retries < 3 }
+   change_variable = { name = belalpha32_journey_retries add = 1 }
+   belalpha22_start_journey = yes
+  }
+ }
+}

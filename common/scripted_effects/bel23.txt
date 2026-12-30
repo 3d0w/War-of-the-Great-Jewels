@@ -1,0 +1,676 @@
+﻿bel23_arms = {
+ title:d_laamp_bel_exile21_fingolfin = { set_coa = character:lineoffinwe5.house }
+ title:d_laamp_bel_exile21_finarfin = { set_coa = character:lineoffinwe8.house }
+}
+bel23_begin = {
+ if = { limit = { NOT = { has_global_variable = bel166_manwe_path } bel_pre_exile_bookmark = yes NOT = { has_global_variable = bel23_started }
+  OR = { has_global_variable = bel_formenos_feanor_fell has_global_variable = bel_formenos_feanor_victory } }
+  set_global_variable = bel23_started
+  if = { limit = { has_global_variable = bel_formenos_feanor_victory }
+   character:lineoffinwe3 = { trigger_event = { id = bel23.1 days = 1 } }
+  }
+  else = { character:lineoffeanor1 ?= { if = { limit = { is_alive = yes } trigger_event = { id = bel23.2 days = 2 } } } }
+ }
+}
+bel23_grant = {
+ create_title_and_vassal_change = { type = granted save_scope_as = bel23_grant add_claim_on_loss = no }
+ title:$TITLE$ = { change_title_holder = { holder = $WHO$ change = scope:bel23_grant take_baronies = yes } }
+ resolve_title_and_vassal_change = scope:bel23_grant
+}
+bel23_formenos = {
+ bel23_grant = { TITLE = c_formenos WHO = $WHO$ }
+ $WHO$ = {
+  bel134_close_at_home = { COUNTY = title:c_formenos }
+  if = { limit = { exists = domicile } destroy_laamp_effect = { ADVENTURER = $WHO$ } }
+   bel40_close_camp = yes
+  change_government = elven_government
+  if = { limit = { has_title = title:$CAMP$ } destroy_title = title:$CAMP$ }
+  bel134_finish_settlement = { COUNTY = title:c_formenos }
+ }
+}
+bel23_stay = {
+ remove_character_flag = bel23_selecting
+ if = { limit = { NOT = { has_title = title:c_formenos } has_title = title:d_laamp_bel_exile21_feanor } 
+  bel23_formenos = { WHO = character:lineoffinwe3 CAMP = d_laamp_bel_exile21_feanor }
+ }
+ if = { limit = { has_title = title:e_noldor NOT = { has_title = title:d_laamp_bel_exile21_feanor } } destroy_title = title:e_noldor }
+ set_global_variable = bel_aman_arc_ended
+  belalpha36_announce_return = yes
+ add_character_flag = bel23_stays_in_aman
+}
+bel23_leave = {
+ if = { limit = { NOT = { has_title = title:d_laamp_bel_exile21_feanor } }
+  create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+  bel_exile21_camp_grant = { CAMP = d_laamp_bel_exile21_feanor }
+  title:c_formenos = { change_title_holder = { holder = character:lineoffinwe5 change = scope:bel_exile21_titles take_baronies = yes } }
+  resolve_title_and_vassal_change = scope:bel_exile21_titles
+  bel_exile21_open_camp = { CAMP = d_laamp_bel_exile21_feanor COUNTY = c_formenos }
+ }
+ else = { bel23_formenos = { WHO = character:lineoffinwe5 CAMP = d_laamp_bel_exile21_fingolfin } }
+ every_child = { limit = { is_male = yes } bel_exile21_join = { LEADER = character:lineoffinwe3 } }
+ domicile ?= { move_domicile = province:1086 }
+ bel25_camp_crown = yes
+ bel133_camp_arrival = yes
+ wotgj_va_restore_tirion = yes
+}
+bel23_heir = {
+ bel26_prepare_camp = yes
+ bel116_restore_maedhros_host = yes
+ bel25_camp_crown = yes
+ character:lineoffinwe3 = { every_child = { limit = { is_male = yes } bel_exile21_join = { LEADER = character:lineoffeanor1 } } }
+}
+# Establish the initial camp before launching the journey, not on the same tick.
+bel111_formenos_origin = {
+ if = {
+  limit = { this = character:lineoffeanor1 NOT = { has_character_flag = bel111_origin_set } }
+  if = { limit = { exists = domicile NOT = { exists = current_travel_plan } }
+   if = { limit = { NOT = { domicile.domicile_location = province:10397 } } domicile = { move_domicile = province:10397 } }
+   bel133_camp_arrival = yes
+   if = {
+    limit = { domicile.domicile_location = province:10397 }
+    add_character_flag = bel111_origin_set
+    remove_character_flag = bel111_origin_pending
+   }
+   else = { add_character_flag = bel111_origin_pending }
+  }
+  else = { add_character_flag = bel111_origin_pending }
+ }
+}
+
+# The native camp can be blocked if the titular imperial crown becomes the primary
+# title. Preserve it in normal play; defer it only if the engine repeatedly refuses
+# to start the move. Restore the crown when Maedhros settles in Beleriand.
+bel112_prepare_maedhros_camp = {
+ if = {
+  limit = { this = character:lineoffeanor1 }
+  if = { limit = { has_title = title:c_formenos } bel28_exchange_formenos = yes }
+  if = {
+   limit = {
+    var:bel111_leg_idle >= 3
+    has_title = title:e_noldor
+    NOT = { has_character_flag = bel112_crown_deferred }
+    OR = { primary_title ?= title:e_noldor is_landless_adventurer = no }
+    OR = {
+     has_title = title:d_laamp_bel_exile21_feanor
+     has_title = var:bel26_exile_camp
+     any_held_title = { has_variable = bel40_camp_title }
+    }
+   }
+   add_character_flag = bel112_crown_deferred
+   destroy_title = title:e_noldor
+   bel26_prepare_camp = yes
+  }
+  if = { limit = { OR = { NOT = { exists = domicile } NOT = { is_landless_adventurer = yes } } } bel26_prepare_camp = yes }
+  if = { limit = { var:bel23_leg ?= flag:tirion has_character_flag = bel111_origin_pending } bel111_formenos_origin = yes }
+ }
+}
+
+# These four legs advance through bel111_camp_leg_tick. bel23.19 is a no-op.
+# The first attempt is delayed until the previous event closes.
+bel112_start_camp_plan = {
+ if = {
+  limit = {
+   exists = domicile
+   NOT = { exists = current_travel_plan }
+   NOT = { domicile.domicile_location = $DEST$ }
+   NOT = { has_character_flag = bel111_origin_pending }
+  }
+  commanding_army ?= { remove_commander = yes }
+  bel133_sync_home = yes
+  bel136_watched_move = { DEST = $DEST$ }
+ }
+}
+
+bel23_travel = {
+ current_travel_plan ?= { abort_travel_plan = yes }
+ commanding_army ?= { remove_commander = yes }
+ bel136_new_leg = yes
+ set_variable = { name = bel23_destination value = $DEST$ }
+ set_variable = { name = bel23_leg value = flag:$LEG$ }
+ set_variable = { name = bel111_leg_idle value = 0 }
+ remove_character_flag = bel112_planner_offered
+ remove_character_flag = bel112_route_notice
+ # Explicit watcher names (also used by in-progress v111 saves).
+ if = { limit = { var:bel23_leg ?= flag:tirion } trigger_event = { on_action = bel23_watch_tirion days = 2 } }
+ else_if = { limit = { var:bel23_leg ?= flag:harbour } trigger_event = { on_action = bel23_watch_harbour days = 2 } }
+ else_if = { limit = { var:bel23_leg ?= flag:ice_lammoth } trigger_event = { on_action = bel23_watch_ice_lammoth days = 2 } }
+ else_if = { limit = { var:bel23_leg ?= flag:mithrim } trigger_event = { on_action = bel116_watch_mithrim days = 2 } }
+ else = { trigger_event = { id = $EVENT$ days = 2 } }
+}
+
+# Meetings are dispatched only after the actual camp is there and native travel
+# has ended. Never teleport to the meeting, even if the native path is rejected.
+bel111_camp_leg_tick = {
+ if = {
+  limit = { is_travelling = no NOT = { exists = current_travel_plan } }
+  if = {
+   limit = {
+    exists = domicile
+    domicile.domicile_location = $DEST$
+    NOT = { has_character_flag = bel111_origin_pending }
+   }
+   bel133_camp_arrival = yes
+   if = {
+    limit = { bel136_at_destination = { DEST = $DEST$ } }
+    bel136_new_leg = yes
+    remove_variable = bel111_leg_idle
+    trigger_event = $EVENT$
+   }
+  }
+  else_if = {
+   limit = { OR = { is_ai = yes NOT = { has_character_flag = bel136_move_grace } } }
+   if = { limit = { NOT = { has_variable = bel111_leg_idle } } set_variable = { name = bel111_leg_idle value = 0 } }
+   change_variable = { name = bel111_leg_idle add = 1 }
+   bel112_prepare_maedhros_camp = yes
+   if = {
+    limit = { var:bel111_leg_idle >= 12 is_ai = no NOT = { has_character_flag = bel112_route_notice } }
+    add_character_flag = bel112_route_notice
+    trigger_event = bel23.20
+   }
+   bel112_start_camp_plan = { DEST = $DEST$ }
+  }
+ }
+ if = {
+  limit = { var:bel23_leg ?= flag:$LEG$ }
+  if = { limit = { var:bel23_leg ?= flag:ice_lammoth } trigger_event = { on_action = $WATCH$ days = 1 } }
+  else = { trigger_event = { on_action = $WATCH$ days = 2 } }
+ }
+}
+bel23_company = {
+ bel23_travel = { DEST = $DEST$ EVENT = $EVENT$ LEG = $LEG$ }
+ if = { limit = { has_global_variable = bel23_allies }
+  character:lineoffinwe5 = { bel23_travel = { DEST = $DEST$ EVENT = $EVENT$ LEG = $LEG$ } }
+ }
+ if = { limit = { has_global_variable = bel27_finarfin_joined }
+  character:lineoffinwe8 = { bel23_travel = { DEST = $DEST$ EVENT = $EVENT$ LEG = $LEG$ } }
+ }
+}
+bel23_meet = {
+ add_character_flag = bel23_$LEG$
+ if = { limit = {
+  character:lineoffeanor1 = { has_character_flag = bel23_$LEG$ }
+  OR = { NOT = { has_global_variable = bel23_allies } character:lineoffinwe5 = { has_character_flag = bel23_$LEG$ } }
+  OR = { NOT = { has_global_variable = bel27_finarfin_joined } character:lineoffinwe8 = { has_character_flag = bel23_$LEG$ } }
+  NOT = { has_global_variable = bel23_met_$LEG$ }
+ }
+ set_global_variable = bel23_met_$LEG$
+ character:lineoffeanor1 = { trigger_event = $EVENT$ }
+ }
+}
+bel23_settle = {
+ character:lineoffeanor1 = { every_courtier = { set_variable = { name = belalpha18_exile_host value = character:lineoffeanor1 } } }
+ if = { limit = { has_global_variable = bel23_allies }
+  character:lineoffinwe5 = { every_courtier = { set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 } } }
+  bel23_grant = { TITLE = k_belalpha33_fingolfin WHO = character:lineoffinwe5 }
+ }
+ if = { limit = { always = yes } belalpha33_settle = { ACTOR = lineoffeanor1 DUCHY = d_bel_himring COUNTY = c_himring PROVINCE = 8457 COUNTIES = "title:c_himring = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0555 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8457 = { set_holding_type = elven_holding } " LIEGE = "" } }
+ character:lineoffeanor1 ?= { wotgj_va_secure_feanorian_rank = yes }
+ if = { limit = { has_global_variable = bel23_allies } belalpha33_settle = { ACTOR = lineoffinwe5 DUCHY = d_bel_barad_eithel COUNTY = c_bel_barad_eithel PROVINCE = 9682 COUNTIES = "title:c_bel_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:9682 = { set_holding_type = elven_holding } " LIEGE = "" } }
+ belalpha33_settle = { ACTOR = lineoffeanor2 DUCHY = d_belalpha33_maglor_gap COUNTY = c_bel_0069 PROVINCE = 4244 COUNTIES = "title:c_bel_0069 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0573 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:4244 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffeanor1 }" }
+ if = { limit = { always = yes } belalpha33_settle = { ACTOR = lineoffeanor3 DUCHY = d_bel_aglon COUNTY = c_bel_0065 PROVINCE = 4327 COUNTIES = "title:c_bel_0065 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0353 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:4327 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffeanor1 }" } }
+ if = { limit = { always = yes } belalpha33_settle = { ACTOR = lineoffeanor4 DUCHY = d_bel_helevorn COUNTY = c_bel_0085 PROVINCE = 4247 COUNTIES = "title:c_bel_0085 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0578 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:4247 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffeanor1 }" } }
+ if = { limit = { always = yes } belalpha33_settle = { ACTOR = lineoffeanor6 DUCHY = d_bel_dor_dinen COUNTY = c_bel_0078 PROVINCE = 4335 COUNTIES = "title:c_bel_0078 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0532 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:4335 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffeanor1 }" } }
+ if = { limit = { always = yes } belalpha33_settle = { ACTOR = lineoffeanor8 DUCHY = d_estolad COUNTY = c_bel_0123 PROVINCE = 8590 COUNTIES = "title:c_bel_0123 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0707 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8590 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffeanor1 }" } }
+ if = { limit = { always = yes } belalpha33_settle = { ACTOR = lineoffeanor9 DUCHY = d_bel_himlad COUNTY = c_bel_0110 PROVINCE = 8591 COUNTIES = "title:c_bel_0110 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0708 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8591 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffeanor1 }" } }
+ if = { limit = { has_global_variable = bel23_allies } belalpha33_settle = { ACTOR = lineoffingolfin1 DUCHY = d_dor_lomin COUNTY = c_bel_0057 PROVINCE = 8199 COUNTIES = "title:c_bel_0057 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0270 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8199 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe5 }" } }
+ if = { limit = { has_global_variable = bel23_allies } belalpha33_settle = { ACTOR = lineoffingolfin2 DUCHY = d_vinyamar COUNTY = c_bel_0094 PROVINCE = 8355 COUNTIES = "title:c_bel_0094 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0444 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8355 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe5 }" } }
+ character:lineoffeanor1 ?= { if = { limit = { has_title = title:c_himring has_title = title:d_laamp_bel_exile21_feanor } destroy_title = title:d_laamp_bel_exile21_feanor } }
+ character:lineoffeanor1 ?= { wotgj_va_schedule_feanorians = yes }
+ character:lineoffinwe5 ?= { if = { limit = { has_title = title:c_bel_barad_eithel has_title = title:d_laamp_bel_exile21_fingolfin } destroy_title = title:d_laamp_bel_exile21_fingolfin } }
+ if = { limit = { has_global_variable = bel27_finarfin_joined }
+  belalpha33_settle = { ACTOR = lineoffinwe8 DUCHY = d_bel_nargothrond COUNTY = c_bel_0548 PROVINCE = 8659 COUNTIES = "title:c_bel_0548 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0812 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8659 = { set_holding_type = elven_holding }" LIEGE = "" }
+  character:lineoffinwe8 = { bel32_crown_nargothrond = yes }
+  bel30_family_camp = { HOST = lineoffinwe8 }
+  bel30_finarfin_lands = yes
+  character:lineoffinwe8 = { bel30_tribute_to_maedhros = yes }
+ }
+ else_if = { limit = { NOT = { has_global_variable = bel27_finarfin_joined } has_global_variable = bel23_allies character:lineoffinwe5 ?= { has_title = title:c_bel_barad_eithel } }
+  bel30_family_camp = { HOST = lineoffinwe5 }
+  bel30_finarfin_lands = yes
+ }
+ if = { limit = { has_global_variable = bel23_allies character:lineoffinwe5 ?= { has_title = title:c_bel_barad_eithel } }
+  character:lineoffinwe5 = { bel30_tribute_to_maedhros = yes }
+ }
+ belalpha33_households = yes
+ bel31_bind_sons = yes
+ trigger_event = { on_action = bel31_check_sons days = 2 }
+}
+bel23_losses = {
+ set_variable = { name = bel23_owed value = 5000 }
+ every_maa_regiment = { bel23_debit = yes }
+ every_army = { every_army_maa_regiment = { bel23_debit = yes } }
+}
+bel23_debit = {
+ if = { limit = { is_event_maa_regiment = yes OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry }
+  regiment_owner ?= { var:bel23_owed > 0 } }
+  save_scope_value_as = { name = bel23_n value = { value = maa_current_troops_count max = regiment_owner.var:bel23_owed } }
+  change_maa_troops_count = { value = 0 subtract = scope:bel23_n }
+  regiment_owner = { change_variable = { name = bel23_owed subtract = scope:bel23_n } }
+ }
+}
+
+bel25_camp_crown = {
+ if = {
+  limit = { is_alive = yes OR = { has_title = title:d_laamp_bel_exile21_feanor has_title = var:bel26_exile_camp }
+   NOT = { has_title = title:e_noldor }
+   NOT = { has_character_flag = bel112_crown_deferred }
+   OR = { this = character:lineoffinwe3 this = character:lineoffeanor1 }
+  }
+  save_scope_as = bel25_new_king
+  bel23_grant = { TITLE = e_noldor WHO = scope:bel25_new_king }
+  if = { limit = { has_title = var:bel26_exile_camp } set_primary_title_to = var:bel26_exile_camp }
+  else = { set_primary_title_to = title:d_laamp_bel_exile21_feanor }
+  domicile.domicile_location.county ?= { save_scope_as = bel25_seat }
+  if = { limit = { exists = scope:bel25_seat } title:e_noldor = { set_capital_county = scope:bel25_seat } }
+ }
+}
+bel25_switch_other = {
+ if = { limit = { character:lineofelwe1 ?= { bel_return_playable_other = yes } }
+  character:lineofelwe1 = { save_scope_as = bel25_other }
+ }
+ else = { random_independent_ruler = { limit = { bel_return_playable_other = yes } save_scope_as = bel25_other } }
+ if = { limit = { exists = scope:bel25_other }
+  scope:bel25_other = { add_character_flag = bel_return_choose_ruler }
+  set_player_character = scope:bel25_other
+  scope:bel25_other = { trigger_event = bel_return.9 }
+ }
+}
+
+# Activate an owned camp. Re-entering this effect cannot create a title.
+bel26_prepare_camp = {
+ add_character_flag = bel_harvest_playable
+ if = { limit = { has_title = title:d_laamp_bel_exile21_feanor }
+  set_variable = { name = bel26_exile_camp value = title:d_laamp_bel_exile21_feanor }
+ }
+ if = { limit = { has_title = var:bel26_exile_camp }
+  if = { limit = { NOT = { has_government = landless_adventurer_government } }
+   change_government = landless_adventurer_government
+  }
+  if = { limit = { NOT = { primary_title ?= var:bel26_exile_camp } }
+   set_primary_title_to = var:bel26_exile_camp
+  }
+  bel38_camp = yes
+  if = { limit = { exists = domicile NOT = { has_character_flag = bel26_camp_provisioned } }
+   domicile = { change_provisions = starting_provisions_value }
+   add_character_flag = bel26_camp_provisioned
+  }
+ }
+}
+
+# Only after the succession tick: exchange inherited land and the camp together.
+bel28_exchange_formenos = {
+ # Adopt a previously generated camp even if the old reference was lost.
+ if = { limit = { NOT = { has_title = var:bel26_exile_camp } NOT = { has_title = title:d_laamp_bel_exile21_feanor } }
+  random_held_title = {
+   limit = { has_variable = adventurer_creation_reason tier = tier_duchy }
+   save_scope_as = bel29_existing_camp
+  }
+  if = { limit = { exists = scope:bel29_existing_camp }
+   set_variable = { name = bel26_exile_camp value = scope:bel29_existing_camp }
+  }
+ }
+ if = { limit = { OR = { has_title = title:c_formenos
+    NOR = { has_title = title:d_laamp_bel_exile21_feanor has_title = var:bel26_exile_camp }
+  } }
+  create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+  if = { limit = { NOR = { has_title = var:bel26_exile_camp has_title = title:d_laamp_bel_exile21_feanor } }
+   bel_exile21_camp_grant = { CAMP = d_laamp_bel_exile21_feanor }
+  }
+  if = { limit = { has_title = title:c_formenos character:lineoffinwe4 ?= { is_alive = yes } }
+   title:c_formenos = { change_title_holder = { holder = character:lineoffinwe4 change = scope:bel_exile21_titles take_baronies = yes } }
+  }
+  resolve_title_and_vassal_change = scope:bel_exile21_titles
+ }
+ if = { limit = { has_title = title:d_laamp_bel_exile21_feanor }
+  title:d_laamp_bel_exile21_feanor = {
+   if = { limit = { NOT = { has_variable = adventurer_creation_reason } }
+    create_landless_adventurer_title_history_effect = yes
+    set_variable = { name = adventurer_creation_reason value = flag:historical }
+    add_title_law = landless_adventurer_succession_law
+    set_coa = character:lineoffeanor1.house
+   }
+  }
+ }
+ bel26_prepare_camp = yes
+ wotgj_va_restore_tirion = yes
+}
+
+bel30_family_camp = {
+ character:lineoffinarfin1 ?= { bel30_join_household = { HOST = $HOST$ } }
+ character:lineoffinarfin2 ?= { bel30_join_household = { HOST = $HOST$ } }
+ character:lineoffinarfin3 ?= { bel30_join_household = { HOST = $HOST$ } }
+ character:lineoffinarfin4 ?= { bel30_join_household = { HOST = $HOST$ } }
+ character:lineoffinarfin5 ?= { bel30_join_household = { HOST = $HOST$ } }
+ character:lineoforodreth1 ?= { bel30_join_household = { HOST = $HOST$ } }
+}
+bel30_join_household = {
+ if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+  bel_exile21_join = { LEADER = character:$HOST$ }
+  set_variable = { name = belalpha18_exile_host value = character:$HOST$ }
+ }
+}
+bel30_finarfin_lands = {
+ wotgj_va_grant_finrod = yes
+ wotgj_va_grant_angrod = yes
+ wotgj_va_grant_aegnor = yes
+}
+
+wotgj_va_grant_finrod = {
+ belalpha33_settle = { ACTOR = lineoffinarfin1 DUCHY = d_bel_eithel_sirion COUNTY = c_bel_0515 PROVINCE = 8221 COUNTIES = "title:c_bel_0515 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0292 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8221 = { set_holding_type = elven_holding } " LIEGE = "" }
+}
+
+wotgj_va_grant_angrod = {
+ belalpha33_settle = { ACTOR = lineoffinarfin2 DUCHY = d_dorthonion COUNTY = c_bel_0349 PROVINCE = 8243 COUNTIES = "title:c_bel_0349 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0314 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8243 = { set_holding_type = elven_holding } " LIEGE = "" }
+}
+
+wotgj_va_grant_aegnor = {
+ belalpha33_settle = { ACTOR = lineoffinarfin4 DUCHY = d_ladros COUNTY = c_ladros PROVINCE = 8262 COUNTIES = "title:c_ladros = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0333 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8262 = { set_holding_type = elven_holding } " LIEGE = "" }
+}
+bel30_tribute_to_maedhros = {
+ if = { limit = { is_independent_ruler = yes is_landed = yes
+   character:lineoffeanor1 ?= { is_alive = yes is_landed = yes }
+   NOT = { is_tributary_of = character:lineoffeanor1 }
+  }
+  if = { limit = { is_tributary = yes } end_tributary = yes }
+  start_tributary = { contract_group = tributary_subjugated suzerain = character:lineoffeanor1 }
+ }
+}
+
+bel31_bind_sons = {
+ if = { limit = { has_global_variable = bel27_finarfin_joined character:lineoffinwe8 ?= { has_title = title:k_nargothrond } }
+  character:lineoffinwe8 = { save_scope_as = bel31_family_king }
+ }
+ else_if = { limit = { has_global_variable = bel23_allies NOT = { has_global_variable = bel27_finarfin_joined }
+    character:lineoffinwe5 ?= { has_title = title:c_bel_barad_eithel } }
+  character:lineoffinwe5 = {
+   if = { limit = { NOT = { has_title = title:k_belalpha33_fingolfin } NOT = { exists = title:k_belalpha33_fingolfin.holder } }
+    bel23_grant = { TITLE = k_belalpha33_fingolfin WHO = character:lineoffinwe5 }
+   }
+   save_scope_as = bel31_family_king
+  }
+ }
+ if = { limit = { exists = scope:bel31_family_king }
+  character:lineoffinarfin1 ?= {
+   if = { limit = { has_title = title:d_bel_eithel_sirion NOT = { liege ?= scope:bel31_family_king } }
+    if = { limit = { is_tributary = yes } end_tributary = yes }
+    bel118_sworn_to = { LIEGE = scope:bel31_family_king }
+   }
+  }
+  character:lineoffinarfin2 ?= {
+   if = { limit = { has_title = title:d_dorthonion NOT = { liege ?= scope:bel31_family_king } }
+    if = { limit = { is_tributary = yes } end_tributary = yes }
+    bel118_sworn_to = { LIEGE = scope:bel31_family_king }
+   }
+  }
+  character:lineoffinarfin4 ?= {
+   if = { limit = { has_title = title:d_ladros NOT = { liege ?= scope:bel31_family_king } }
+    if = { limit = { is_tributary = yes } end_tributary = yes }
+    bel118_sworn_to = { LIEGE = scope:bel31_family_king }
+   }
+  }
+ }
+}
+
+# Crown the settled duke only after his adventurer camp has been closed.
+bel32_crown_nargothrond = {
+ if = { limit = { is_alive = yes has_title = title:c_bel_0548 }
+  set_realm_capital = title:c_bel_0548
+  if = { limit = { has_title = title:d_laamp_bel_exile21_finarfin }
+   destroy_title = title:d_laamp_bel_exile21_finarfin
+  }
+  if = { limit = { NOT = { has_title = title:k_nargothrond } }
+   bel23_grant = { TITLE = k_nargothrond WHO = character:lineoffinwe8 }
+  }
+  if = { limit = { has_title = title:k_nargothrond }
+   set_primary_title_to = title:k_nargothrond
+  }
+ }
+}
+
+# Shared, read-only regiment discovery for the departure popup and final attrition.
+bel114_ice_roll_call = {
+  save_scope_as = bel165_lord
+  clear_variable_list = bel165_march_units
+  if = {
+   limit = { this = character:lineoffeanor1 }
+   character:lineoffinwe3 = {
+    if = { limit = { has_variable_list = bel34_host }
+     every_in_list = { variable = bel34_host limit = { regiment_owner ?= scope:bel165_lord } bel165_track_marcher_regiment = yes }
+    }
+    if = { limit = { has_variable = bel41_swords } save_scope_value_as = { name = bel111_inherited_foot value = var:bel41_swords } }
+    if = { limit = { has_variable = bel41_horses } save_scope_value_as = { name = bel111_inherited_horse value = var:bel41_horses } }
+   }
+   if = { limit = { NOT = { has_variable = bel41_swords } exists = scope:bel111_inherited_foot } set_variable = { name = bel41_swords value = scope:bel111_inherited_foot } }
+   if = { limit = { NOT = { has_variable = bel41_horses } exists = scope:bel111_inherited_horse } set_variable = { name = bel41_horses value = scope:bel111_inherited_horse } }
+  }
+  bel165_roll_call = yes
+  every_held_title = {
+   every_owned_title_maa_regiment = { limit = { regiment_owner ?= scope:bel165_lord } bel165_track_marcher_regiment = yes }
+  }
+}
+
+# The 50% penalty is permanent, based on the actual surviving Noldor story regiments.
+# Reuse the roll-call and reconstruction used by the Vanyar crossing, including disbanded hosts.
+bel111_ice_loss = {
+ if = { limit = { is_alive = yes exists = domicile NOT = { has_character_flag = bel111_ice_loss_applied } }
+  if = { limit = { this = character:lineoffeanor1 } bel116_restore_maedhros_host = yes }
+  bel120_read_story = yes
+  if = {
+   limit = { this = character:lineoffeanor1 var:bel120_seen_swords = 0 var:bel120_seen_horses = 0 var:bel120_story_swords = 0 var:bel120_story_horses = 0 has_variable = bel116_inherit_foot has_variable = bel116_inherit_horse }
+   set_variable = { name = bel120_story_swords value = var:bel116_inherit_foot }
+   set_variable = { name = bel120_story_horses value = var:bel116_inherit_horse }
+  }
+  set_variable = { name = bel165_before value = { value = var:bel120_story_swords add = var:bel120_story_horses } }
+  set_variable = { name = bel120_union_swords value = { value = var:bel120_story_swords divide = 2 floor = yes } }
+  set_variable = { name = bel120_union_horses value = { value = var:bel165_before divide = 2 floor = yes subtract = var:bel120_union_swords } }
+  set_variable = { name = bel165_after value = { value = var:bel120_union_swords add = var:bel120_union_horses } }
+  add_character_flag = bel111_ice_loss_applied
+  bel120_rebuild_union = yes
+ }
+}
+
+bel111_ice_loss_company = {
+ bel111_ice_loss = yes
+ if = { limit = { has_global_variable = bel23_allies } character:lineoffinwe5 = { bel111_ice_loss = yes } }
+ if = { limit = { has_global_variable = bel27_finarfin_joined } character:lineoffinwe8 = { bel111_ice_loss = yes } }
+}
+
+bel111_ice_report = {
+ set_variable = { name = bel165_total_before value = 0 }
+ set_variable = { name = bel165_total_after value = 0 }
+ save_scope_as = bel165_recipient
+ bel165_report = yes
+ if = { limit = { has_global_variable = bel23_allies character:lineoffinwe5 ?= { has_character_flag = bel111_ice_loss_applied } } character:lineoffinwe5 = { bel165_report = yes } }
+ if = { limit = { has_global_variable = bel27_finarfin_joined character:lineoffinwe8 ?= { has_character_flag = bel111_ice_loss_applied } } character:lineoffinwe8 = { bel165_report = yes } }
+ save_scope_value_as = { name = bel165_departed value = var:bel165_total_before }
+ save_scope_value_as = { name = bel165_arrived value = var:bel165_total_after }
+}
+
+# Preserve the actual provisions of this camp; the modifier prevents ordinary
+# consumption and the daily check also refunds scripted travel losses.
+bel113_keep_ice_food = {
+ if = {
+  limit = {
+   exists = domicile has_character_flag = bel113_ice_party_member
+   var:bel23_leg ?= flag:ice_lammoth
+   NOT = { has_character_flag = bel113_ice_arrived }
+   OR = { this = character:lineoffeanor1 this = character:lineoffinwe5 this = character:lineoffinwe8 }
+  }
+  if = { limit = { NOT = { has_character_modifier = bel113_ice_march } } add_character_modifier = bel113_ice_march }
+  if = { limit = { NOT = { has_variable = bel113_ice_food } } set_variable = { name = bel113_ice_food value = domicile.provisions } }
+  else_if = {
+   limit = { domicile.provisions < var:bel113_ice_food }
+   save_scope_value_as = { name = bel113_ice_food_refund value = { value = var:bel113_ice_food subtract = domicile.provisions } }
+   domicile = { change_provisions = scope:bel113_ice_food_refund }
+  }
+  else = { set_variable = { name = bel113_ice_food value = domicile.provisions } }
+ }
+}
+
+# First land on the Helcaraxë, WITHOUT applying any casualties or starting
+# the Lammoth route until Maedhros has seen the muster report.
+bel114_stage_ice_camp = {
+ if = {
+  limit = {
+   is_alive = yes
+   NOT = { has_character_flag = bel113_ice_party_member }
+   OR = { this = character:lineoffeanor1 this = character:lineoffinwe5 this = character:lineoffinwe8 }
+  }
+  add_character_flag = bel113_ice_party_member
+  bel36_disembark = { DEST = province:1086 }
+ }
+}
+
+bel113_begin_ice_company = {
+ if = {
+  limit = { this = character:lineoffeanor1 NOT = { has_global_variable = bel113_ice_route } }
+  set_global_variable = bel113_ice_route
+  bel114_stage_ice_camp = yes
+  if = { limit = { has_global_variable = bel23_allies } character:lineoffinwe5 ?= { bel114_stage_ice_camp = yes } }
+  if = { limit = { has_global_variable = bel27_finarfin_joined } character:lineoffinwe8 ?= { bel114_stage_ice_camp = yes } }
+  trigger_event = { id = bel23.25 days = 2 }
+ }
+}
+
+# Estimate from the current host, including dormant event regiments and the
+# bounded fallback already shared with the loss script. No casualties here.
+bel114_ice_snapshot = {
+ bel114_ice_roll_call = yes
+ bel166_count_host = { FOOT = noldor_swordsmen HORSE = noldor_cavalry }
+ set_variable = { name = bel114_ice_departure_strength value = { value = var:bel166_foot add = var:bel166_horse } }
+ clear_variable_list = bel165_march_units
+}
+
+bel114_ice_departure_report = {
+ save_scope_as = bel114_report_recipient
+ bel114_ice_snapshot = yes
+ save_scope_value_as = { name = bel114_own_strength value = var:bel114_ice_departure_strength }
+ set_variable = { name = bel114_ice_total value = var:bel114_ice_departure_strength }
+ if = {
+  limit = { character:lineoffinwe5 ?= { is_alive = yes has_character_flag = bel113_ice_party_member } }
+  character:lineoffinwe5 = {
+   bel114_ice_snapshot = yes
+   save_scope_value_as = { name = bel114_ally_strength value = var:bel114_ice_departure_strength }
+   scope:bel114_report_recipient = { change_variable = { name = bel114_ice_total add = scope:bel114_ally_strength } }
+  }
+ }
+ if = {
+  limit = { character:lineoffinwe8 ?= { is_alive = yes has_character_flag = bel113_ice_party_member } }
+  character:lineoffinwe8 = {
+   bel114_ice_snapshot = yes
+   save_scope_value_as = { name = bel114_ally_strength value = var:bel114_ice_departure_strength }
+   scope:bel114_report_recipient = { change_variable = { name = bel114_ice_total add = scope:bel114_ally_strength } }
+  }
+ }
+ save_scope_value_as = { name = bel114_company_strength value = var:bel114_ice_total }
+}
+
+# Every participating prince starts the same actual native camp relocation,
+# only after the player (or AI) has dismissed the arrival report.
+bel113_start_ice_leg = {
+ if = {
+  limit = {
+   is_alive = yes has_character_flag = bel113_ice_party_member
+   NOT = { has_character_flag = bel114_ice_leg_started }
+   OR = { this = character:lineoffeanor1 this = character:lineoffinwe5 this = character:lineoffinwe8 }
+  }
+  add_character_flag = bel114_ice_leg_started
+  # The initial landing was already handled, wait for the real relocation.
+  bel23_travel = { DEST = province:8173 EVENT = bel23.21 LEG = ice_lammoth }
+  add_character_modifier = bel113_ice_march
+  bel113_keep_ice_food = yes
+ }
+}
+
+bel114_depart_ice_company = {
+ if = {
+  limit = { this = character:lineoffeanor1 has_global_variable = bel113_ice_route NOT = { has_global_variable = bel114_ice_departed } }
+  set_global_variable = bel114_ice_departed
+  bel116_repair_zero_ice_host = yes
+  bel116_remember_crossing_company = yes
+  bel113_start_ice_leg = yes
+  if = { limit = { has_global_variable = bel23_allies } character:lineoffinwe5 ?= { bel113_start_ice_leg = yes } }
+  if = { limit = { has_global_variable = bel27_finarfin_joined } character:lineoffinwe8 ?= { bel113_start_ice_leg = yes } }
+  trigger_event = { id = bel23.23 days = 3 }
+ }
+}
+
+# Called only by the genuine arrival event, after the camp has reached Lammoth.
+bel113_finish_ice_leg = {
+ bel113_keep_ice_food = yes
+ # Refresh title seat and escort at the ACTUAL arrival province, never as a bypass.
+ bel36_disembark = { DEST = province:8173 }
+ if = { limit = { this = character:lineoffeanor1 } bel116_repair_zero_ice_host = yes }
+ bel111_ice_loss = yes
+ remove_character_modifier = bel113_ice_march
+ remove_variable = bel113_ice_food
+ remove_variable = bel23_destination
+ remove_variable = bel23_leg
+ remove_variable = bel111_leg_idle
+ remove_character_flag = bel112_planner_offered
+ remove_character_flag = bel112_route_notice
+ add_character_flag = bel113_ice_arrived
+}
+
+# Wait for the living companions, rather than completing the story in mid-crossing.
+bel113_finish_ice_company = {
+ if = {
+  limit = {
+   this = character:lineoffeanor1
+   has_character_flag = bel113_ice_arrived
+   OR = {
+    NOT = { character:lineoffinwe5 ?= { is_alive = yes has_character_flag = bel113_ice_party_member } }
+    character:lineoffinwe5 ?= { has_character_flag = bel113_ice_arrived }
+   }
+   OR = {
+    NOT = { character:lineoffinwe8 ?= { is_alive = yes has_character_flag = bel113_ice_party_member } }
+    character:lineoffinwe8 ?= { has_character_flag = bel113_ice_arrived }
+   }
+   NOT = { has_global_variable = bel23_met_crossing }
+  }
+  set_global_variable = bel23_met_crossing
+  bel116_ice_character_losses = yes
+  if = { limit = { character:lineofmalantur11 ?= { has_character_flag = bel116_ice_deceased } } trigger_event = { id = bel116_maedhros.1 days = 1 } }
+  else = { trigger_event = { id = bel116_maedhros.12 days = 1 } }
+ }
+ else_if = {
+  limit = { NOT = { has_global_variable = bel23_met_crossing } }
+  trigger_event = { id = bel23.23 days = 2 }
+ }
+}
+
+bel115_queue_olwe_transit = {
+ if = {
+  limit = { this = character:lineoffeanor1 NOT = { has_character_flag = bel115_olwe_transit_queued } }
+  add_character_flag = bel115_olwe_transit_queued
+  set_variable = { name = bel115_olwe_route value = flag:$ROUTE$ }
+  trigger_event = { id = bel23.26 days = 7 }
+ }
+}
+
+# Before the departure from the harbour, mend a stalled older AI Morgoth route.
+# The seven-day sailing/staging delay remains in force even if he arrived early.
+bel115_olwe_transit_tick = {
+ if = {
+  limit = {
+   has_global_variable = bel_formenos_feanor_fell
+   NOT = { has_global_variable = bel115_morgoth_reached_ice }
+   character:bel26_melkor ?= {
+    is_alive = yes is_ai = yes
+    NOT = { has_title = title:k_bel_angband }
+    NOR = {
+     var:bel_return_stage ?= flag:hunger var:bel_return_stage ?= flag:balrogs
+     var:bel_return_stage ?= flag:depart_angband var:bel_return_stage ?= flag:to_angband
+     var:bel_return_stage ?= flag:at_gates var:bel_return_stage ?= flag:finished
+    }
+   }
+  }
+  character:bel26_melkor = { bel115_force_morgoth_ice = yes }
+  trigger_event = { id = bel23.26 days = 1 }
+ }
+ else = {
+  if = { limit = { var:bel115_olwe_route ?= flag:ships } bel36_maedhros_cross = { DEST = province:8173 } }
+  else_if = { limit = { var:bel115_olwe_route ?= flag:ice } bel113_begin_ice_company = yes }
+  remove_variable = bel115_olwe_route
+ }
+}

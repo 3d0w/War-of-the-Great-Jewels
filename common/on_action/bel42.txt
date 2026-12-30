@@ -1,0 +1,36 @@
+﻿on_game_start_after_lobby = { on_actions = { bel42_pardon } }
+quarterly_playable_pulse = { on_actions = { bel42_fix_exiles } }
+yearly_global_pulse = { on_actions = { bel42_pardon } }
+bel42_pardon = { effect = { character:elewen_himring ?= { bel42_remove_marks = yes } } }
+bel42_fix_exiles = { trigger = { this = character:elewen_himring } effect = { bel42_remove_marks = yes } }
+bel42_follow_up = {
+ trigger = { OR = { has_global_variable = bel42_waiting has_global_variable = bel42_with_fingolfin } }
+ effect = {
+  if = { limit = { has_global_variable = bel42_waiting OR = {
+    NOT = { character:lineoffinwe5 ?= { is_alive = yes } }
+    AND = { has_global_variable = bel39_fleet_decided NOT = { has_global_variable = bel39_betrayed } }
+   } } character:elewen_himring = { bel42_other_departure = yes } }
+  else_if = {
+   limit = {
+    has_global_variable = bel42_with_fingolfin
+    NOT = { character:elewen_himring = { has_character_flag = bel42_break_seen } }
+   }
+   if = { limit = { NOT = { character:lineoffinwe5 ?= { is_alive = yes } } }
+    character:elewen_himring = { bel42_other_departure = yes }
+   }
+   else_if = { limit = { character:lineoffinwe5 = { has_character_flag = belalpha33_reconciled } }
+    character:elewen_himring = {
+     add_character_flag = bel42_break_seen
+     if = { limit = { is_allied_to = character:lineoffinwe5 } break_alliance = character:lineoffinwe5 }
+     trigger_event = bel42.8
+    }
+   }
+   else_if = { limit = { OR = {
+    character:elewen_himring = { has_character_flag = bel44_ice_pact }
+    character:lineoffinwe5 = { has_character_flag = belalpha36_lammoth_started }
+   } }
+    character:elewen_himring = { bel42_ally = { WHO = character:lineoffinwe5 } }
+   }
+  }
+ }
+}

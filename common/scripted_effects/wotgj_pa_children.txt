@@ -1,0 +1,334 @@
+﻿# RiE's Eldarion pattern. A short pregnancy precedes each scripted delivery.
+# A camp successor never replaces the biological father. Abort cleanly on separation.
+wotgj_pa_end_births = {
+ if = { limit = { has_character_flag = wotgj_pa_scripted_pregnancy }
+  remove_character_flag = wotgj_pa_scripted_pregnancy
+  if = { limit = { has_trait = pregnant NOT = { exists = pregnancy_real_father } } remove_trait = pregnant }
+ }
+ if = { limit = { has_character_modifier = wotgj_pa_awaiting } remove_character_modifier = wotgj_pa_awaiting }
+ remove_variable = wotgj_pa_birth_step
+}
+wotgj_pa_expect = {
+ if = { limit = { NOT = { has_character_flag = wotgj_pa_scripted_pregnancy } }
+  if = { limit = { is_pregnant = yes } trigger_event = { id = wotgj_pa.10 days = 180 } }
+  else = {
+   add_character_flag = wotgj_pa_scripted_pregnancy
+   add_trait = pregnant
+   trigger_event = { id = wotgj_pa.11 days = 270 }
+  }
+ }
+}
+
+wotgj_pa_start_ermon_births = {
+ global_var:wotgj_pa_mother_ermon ?= {
+  if = { limit = { wotgj_pa_couple = yes NOT = { has_character_flag = wotgj_pa_line_started } }
+   add_character_flag = wotgj_pa_line_started
+   set_variable = { name = wotgj_pa_birth_step value = 1 }
+   add_character_modifier = { modifier = wotgj_pa_awaiting years = 10 }
+   wotgj_pa_expect = yes
+  }
+ }
+}
+
+wotgj_pa_birth_ermon_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Ermonan" culture = culture:bel_hildorien faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_bel_awake_house_ermon
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_bel_awake_house_ermon
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_ermon_child1
+   set_global_variable = { name = wotgj_pa_scion_ermon_child1 value = this }
+
+   copy_inheritable_appearance_from = character:bel_palisor_person_ermon_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ermon_child1
+  }
+ }
+}
+
+wotgj_pa_birth_beor = {
+ create_character = {
+  random_traits = no
+  name = "Baldan" culture = culture:beorian faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_dynasty_beor
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_dynasty_beor
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_beor
+   set_global_variable = { name = wotgj_pa_scion_beor value = this }
+
+   copy_inheritable_appearance_from = character:bel_palisor_person_beor
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_beor
+  }
+ }
+}
+
+wotgj_pa_birth_haleth = {
+ create_character = {
+  random_traits = no
+  name = "Haladan" culture = culture:haladin faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_dynasty_haleth
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_dynasty_haleth
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_haleth
+   set_global_variable = { name = wotgj_pa_scion_haleth value = this }
+
+   copy_inheritable_appearance_from = character:bel_palisor_person_haleth
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_haleth
+  }
+ }
+}
+
+wotgj_pa_birth_hador = {
+ create_character = {
+  random_traits = no
+  name = "Malrach" culture = culture:hadorim faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_hador
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_hador
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_hador
+   set_global_variable = { name = wotgj_pa_scion_hador value = this }
+
+   copy_inheritable_appearance_from = character:bel_palisor_person_hador
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_hador
+  }
+ }
+}
+
+wotgj_pa_birth_ermon_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Ermonel" culture = culture:bel_hildorien faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 100 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_bel_awake_house_ermon
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_bel_awake_house_ermon
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_ermon_child2
+   set_global_variable = { name = wotgj_pa_scion_ermon_child2 value = this }
+
+   copy_inheritable_appearance_from = character:bel_palisor_person_ermon_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ermon_child2
+  }
+ }
+}
+
+wotgj_pa_ermon_delivery = {
+ global_var:wotgj_pa_father_ermon = { save_scope_as = wotgj_pa_dad }
+ switch = {
+  trigger = var:wotgj_pa_birth_step
+  1 = { wotgj_pa_birth_ermon_child1 = yes }
+  2 = { wotgj_pa_birth_beor = yes }
+  3 = { wotgj_pa_birth_haleth = yes }
+  4 = { wotgj_pa_birth_hador = yes }
+  5 = { wotgj_pa_birth_ermon_child2 = yes }
+ }
+ scope:wotgj_pa_baby ?= { wotgj_fa_sync_opinion = yes }
+ scope:wotgj_pa_dad = {
+  if = { limit = { is_ai = no } trigger_event = wotgj_pa.9 }
+ }
+ if = { limit = { var:wotgj_pa_birth_step < 5 }
+  change_variable = { name = wotgj_pa_birth_step add = 1 }
+  trigger_event = { id = wotgj_pa.10 days = 460 }
+ }
+ else = { wotgj_pa_end_births = yes }
+}
+
+wotgj_pa_start_elmir_births = {
+ global_var:wotgj_pa_mother_elmir ?= {
+  if = { limit = { wotgj_pa_couple = yes NOT = { has_character_flag = wotgj_pa_line_started } }
+   add_character_flag = wotgj_pa_line_started
+   set_variable = { name = wotgj_pa_birth_step value = 1 }
+   add_character_modifier = { modifier = wotgj_pa_awaiting years = 12 }
+   wotgj_pa_expect = yes
+  }
+ }
+}
+
+wotgj_pa_birth_elmir_child1 = {
+ create_character = {
+  random_traits = no
+  name = "Elmiran" culture = culture:bel_hildorien faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_bel_awake_house_elmir
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_bel_awake_house_elmir
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_elmir_child1
+   set_global_variable = { name = wotgj_pa_scion_elmir_child1 value = this }
+
+   copy_inheritable_appearance_from = character:bel_palisor_person_elmir_child1
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_elmir_child1
+  }
+ }
+}
+
+wotgj_pa_birth_talathrim = {
+ create_character = {
+  random_traits = no
+  name = "Tálan" culture = culture:talathrim faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_bel_awake_house_talathrim
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_bel_awake_house_talathrim
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_talathrim
+   set_global_variable = { name = wotgj_pa_scion_talathrim value = this }
+   copy_inheritable_appearance_from = character:bel_palisor_person_talathrim
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_talathrim
+  }
+ }
+}
+
+wotgj_pa_birth_ulfang = {
+ create_character = {
+  random_traits = no
+  name = "Uldar" culture = culture:baradhrim faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_bel_awake_house_ulfang
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_bel_awake_house_ulfang
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_ulfang
+   set_global_variable = { name = wotgj_pa_scion_ulfang value = this }
+   copy_inheritable_appearance_from = character:bel_palisor_person_ulfang
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_ulfang
+  }
+ }
+}
+
+wotgj_pa_birth_lorgan = {
+ create_character = {
+  random_traits = no
+  name = "Lorgar" culture = culture:baradhrim faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_bel_awake_house_lorgan
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_bel_awake_house_lorgan
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_lorgan
+   set_global_variable = { name = wotgj_pa_scion_lorgan value = this }
+   copy_inheritable_appearance_from = character:bel_palisor_person_lorgan
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_lorgan
+  }
+ }
+}
+
+wotgj_pa_birth_brodda = {
+ create_character = {
+  random_traits = no
+  name = "Brodar" culture = culture:baradhrim faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 0 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_bel_awake_house_brodda
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_bel_awake_house_brodda
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_brodda
+   set_global_variable = { name = wotgj_pa_scion_brodda value = this }
+   copy_inheritable_appearance_from = character:bel_palisor_person_brodda
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_brodda
+  }
+ }
+}
+
+wotgj_pa_birth_elmir_child2 = {
+ create_character = {
+  random_traits = no
+  name = "Elmirel" culture = culture:bel_hildorien faith = scope:wotgj_pa_dad.faith
+  gender_female_chance = 100 age = 0
+  father = scope:wotgj_pa_dad
+  mother = scope:wotgj_pa_mum
+  employer = scope:wotgj_pa_dad
+  dynasty_house = house:house_bel_awake_house_elmir
+  save_scope_as = wotgj_pa_baby
+  after_creation = {
+   set_house = house:house_bel_awake_house_elmir
+   add_character_flag = do_not_prune
+   add_character_flag = wotgj_pa_born_elmir_child2
+   set_global_variable = { name = wotgj_pa_scion_elmir_child2 value = this }
+
+   copy_inheritable_appearance_from = character:bel_palisor_person_elmir_child2
+   add_character_flag = has_scripted_appearance
+   add_character_flag = wotgj_pa_face_elmir_child2
+  }
+ }
+}
+
+wotgj_pa_elmir_delivery = {
+ global_var:wotgj_pa_father_elmir = { save_scope_as = wotgj_pa_dad }
+ switch = {
+  trigger = var:wotgj_pa_birth_step
+  1 = { wotgj_pa_birth_elmir_child1 = yes }
+  2 = { wotgj_pa_birth_talathrim = yes }
+  3 = { wotgj_pa_birth_ulfang = yes }
+  4 = { wotgj_pa_birth_lorgan = yes }
+  5 = { wotgj_pa_birth_brodda = yes }
+  6 = { wotgj_pa_birth_elmir_child2 = yes }
+ }
+ scope:wotgj_pa_baby ?= { wotgj_fa_sync_opinion = yes }
+ scope:wotgj_pa_dad = {
+  if = { limit = { is_ai = no } trigger_event = wotgj_pa.9 }
+ }
+ if = { limit = { var:wotgj_pa_birth_step < 6 }
+  change_variable = { name = wotgj_pa_birth_step add = 1 }
+  trigger_event = { id = wotgj_pa.10 days = 460 }
+ }
+ else = { wotgj_pa_end_births = yes }
+}

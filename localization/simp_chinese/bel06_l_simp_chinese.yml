@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+ DISPLAY_CURRENT_BELERIAND_HOPE_VALUE: "$elven_hope_situation_sub_region_beleriand$ (#high [Situation.GetSubRegionByKey( 'beleriand' ).MakeScope.Var('beleriand_hope_value').GetValue]#! [hope|E])"
+ elven_subregion_beleriand: "#V #L Beleriand#!#!"
+ angband_orcs: "安格班奥克"
+ angband_orcs_collective_noun: "安格班奥克"
+ angband_orcs_prefix: "Angband"
+ angband_orcs_desc: "#size:15 [utumno|E]陷落后，安格班的奥克在[sauroncharacter|E]的统领下，于[angband|E]深处繁衍壮大，等待主人[morgothcharacter|E]归来。#!"
+ angband_orcs_history_loc: "[utumno|E]陷落之后，于[yearofthetreesage|E]中由[CULTURE.GetName]的后裔繁衍而来。"
+ bel_first_age_beleriand: "Beleriand"
+ elven_hope_situation_sub_region_beleriand: "Beleriand"
+ elven_hope_situation_sub_region_beleriand_desc: "星空下的贝烈瑞安德诸国，满怀着光明终将重返的希望。"

@@ -1,0 +1,79 @@
+﻿# Blason de Nienna (dynastie Heskil) : valide
+dynasty_bel_heskil = {
+	pattern="pattern_solid.dds"
+	color1=rgb { 24 22 34 }
+	color2=rgb { 62 62 76 }
+	color3=white
+	colored_emblem={
+		color1=rgb { 205 208 222 }
+		color2=rgb { 205 208 222 }
+		texture="ce_cc_edain_border_31.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 205 208 222 }
+		color2=rgb { 205 208 222 }
+		texture="ce_cc_tree_moon_crescent_01.dds"
+		instance={
+			position={ 0.500000 0.500000 }
+			scale={ 0.700000 0.700000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 205 208 222 }
+		color2=rgb { 205 208 222 }
+		texture="ce_star_20.dds"
+		instance={
+			position={ 0.150000 0.150000 }
+			scale={ 0.130000 0.130000 }
+			depth=3.010000
+		}
+		instance={
+			position={ 0.850000 0.150000 }
+			scale={ 0.130000 0.130000 }
+			depth=4.010000
+		}
+	}
+}
+house_bel_heskil = {
+	pattern="pattern_solid.dds"
+	color1=rgb { 24 22 34 }
+	color2=rgb { 62 62 76 }
+	color3=white
+	colored_emblem={
+		color1=rgb { 205 208 222 }
+		color2=rgb { 205 208 222 }
+		texture="ce_cc_edain_border_31.dds"
+		instance={
+			depth=1.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 205 208 222 }
+		color2=rgb { 205 208 222 }
+		texture="ce_cc_tree_moon_crescent_01.dds"
+		instance={
+			position={ 0.500000 0.500000 }
+			scale={ 0.700000 0.700000 }
+			depth=2.010000
+		}
+	}
+	colored_emblem={
+		color1=rgb { 205 208 222 }
+		color2=rgb { 205 208 222 }
+		texture="ce_star_20.dds"
+		instance={
+			position={ 0.150000 0.150000 }
+			scale={ 0.130000 0.130000 }
+			depth=3.010000
+		}
+		instance={
+			position={ 0.850000 0.150000 }
+			scale={ 0.130000 0.130000 }
+			depth=4.010000
+		}
+	}
+}

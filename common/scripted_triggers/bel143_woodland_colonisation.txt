@@ -1,0 +1,8 @@
+﻿# County title. Only bypass cultural, homeland and terrain preferences.
+bel143_open_woodland_surface = {
+	OR = {
+		empire = title:e_laurelindorenan
+		empire = title:e_greenwood
+	}
+	is_underground_county = no
+}

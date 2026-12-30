@@ -1,0 +1,25 @@
+﻿bel170_feanorian_succession = {
+ this = character:lineoffeanor1
+ is_alive = yes
+ has_dlc_feature = roads_to_power
+ OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed }
+ OR = {
+  has_global_variable = bel47_gothmog_killed_feanor
+  character:lineoffinwe3 ?= { is_alive = no death_reason = death_gothmog }
+ }
+ NOR = {
+  any_held_title = { tier = tier_county }
+  has_character_flag = belalpha29_barad_settled
+  has_character_flag = bel138_corrupted_by_morgoth
+  has_global_variable = belalpha33_noldor_settlement
+  has_global_variable = belalpha33_camps_merged
+  AND = {
+   has_global_variable = belalpha34_meeting_resolved
+   NOT = { wotgj_fin_pending = yes }
+  }
+  AND = {
+   has_character_flag = wotgj_fin_mission
+   NOT = { wotgj_fin_pending = yes }
+  }
+ }
+}

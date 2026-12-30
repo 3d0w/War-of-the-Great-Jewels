@@ -1,0 +1,12 @@
+﻿namespace = wpc_kn
+
+wpc_kn.1 = {
+ type = character_event
+ theme = realm
+ title = wpc_kn.1.t
+ desc = wpc_kn.1.desc
+ override_background = { reference = fp3_cave }
+ left_portrait = { character = character:bel_awake_fankil }
+ right_portrait = { character = scope:wpc_kn_duke }
+ option = { name = wpc_kn.1.a }
+}

@@ -1,0 +1,24 @@
+# Les innovations culturelles de depart sont donnees AVANT le choix du personnage (on_game_start),
+# et non plus apres le lobby.
+on_game_start = { on_actions = { bel_early_innovations_before_lobby } }
+
+bel_early_innovations_before_lobby = {
+ effect = {
+  # Depart 116 : avance culturelle (jusque-la donnee apres le choix du personnage)
+  if = {
+   limit = { game_start_date = 5118.3.20 }
+   bel125_116_cultural_headstart = yes
+  }
+  # Departs 1490 / 1497 : innovations des Hildorien et du Pays Perdu (jusque-la apres le choix)
+  if = {
+   limit = { bel1497_early_start_trigger = yes }
+   bel_awake_hildorien_tech = yes
+   culture:maiar_fallen ?= {
+    if = { limit = { NOT = { has_innovation = innovation_belalpha16_angband_pits } } add_innovation = innovation_belalpha16_angband_pits }
+   }
+   culture:valar_fallen ?= {
+    if = { limit = { NOT = { has_innovation = innovation_belalpha16_angband_pits } } add_innovation = innovation_belalpha16_angband_pits }
+   }
+  }
+ }
+}

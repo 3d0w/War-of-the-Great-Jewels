@@ -1,0 +1,16 @@
+﻿innovation_belalpha16_angband_pits = {
+ skill = martial
+ group = culture_group_regional
+ culture_era = culture_era_tribal
+ icon = "gfx/interface/icons/culture_innovations/innovation_maa_01.dds"
+ potential = { OR = { this = culture:valar_fallen this = culture:maiar_fallen this = culture:bel138_fallen_eldar } }
+ custom = unlock_belalpha16_orc_rabble
+ custom = unlock_belalpha16_orc_warriors
+ custom = unlock_belalpha16_orc_archers
+ custom = unlock_belalpha16_orc_pikemen
+ custom = unlock_belalpha16_orc_trackers
+ custom = unlock_belalpha16_wargrider_scouts
+ custom = unlock_belalpha16_angband_trolls
+ custom = unlock_bel113_angband_siege_tower
+ flag = global_maa
+}

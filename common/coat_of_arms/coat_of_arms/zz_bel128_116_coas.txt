@@ -1,0 +1,84 @@
+e_bel_east_beleriand = {
+ pattern = "pattern_solid.dds"
+ color1 = white
+ color2 = navy_blue
+ color3 = orange
+ color4 = mint_green
+ colored_emblem = { color1 = navy_blue color2 = white texture = "ce_cc_edain_border_30.dds" }
+ colored_emblem = { color1 = mint_green texture = "ce_cc_edain_border_32.dds" }
+ colored_emblem = {
+  color1 = navy_blue color2 = light_gold texture = "ce_empty.dds"
+  instance = { scale = { 0.975000 0.975000 } }
+ }
+ colored_emblem = { color1 = mint_green texture = "ce_cc_edain_border_34.dds" }
+ colored_emblem = {
+  color1 = mint_green color2 = orange color3 = frost_blue texture = "ce_elven_oropher_05.dds"
+  instance = { scale = { 0.800000 0.800000 } }
+ }
+ colored_emblem = {
+  color1 = mint_green color2 = orange texture = "ce_star_06.dds"
+  instance = { position = { 0.500000 0.100000 } scale = { 0.100000 0.100000 } }
+  instance = { position = { 0.900000 0.500000 } scale = { 0.100000 0.100000 } rotation = 90 }
+  instance = { position = { 0.500000 0.900000 } scale = { 0.100000 0.100000 } rotation = 180 }
+  instance = { position = { 0.100000 0.500000 } scale = { 0.100000 0.100000 } rotation = 270 }
+ }
+}
+
+e_palisor = {
+ pattern = "pattern_solid.dds"
+ color1 = black
+ color2 = anbaluk_red
+ color3 = white
+ color4 = white
+ colored_emblem = { color1 = black texture = "ce_texture_uruk_1.dds" }
+ colored_emblem = { color1 = red color2 = black texture = "ce_empty.dds" }
+ colored_emblem = { color1 = anbaluk_red color2 = pitch_black color3 = white texture = "ce_pattern_uruk_2.dds" }
+ colored_emblem = { color1 = anbaluk_red color2 = pitch_black color3 = white texture = "ce_pattern_uruk_4.dds" }
+ colored_emblem = {
+  color1 = white color2 = bone_white color3 = red texture = "ce_mordor_01.dds"
+  instance = { position = { 0.500000 0.450000 } scale = { 0.500000 0.500000 } }
+ }
+}
+
+d_bel_hildorien = {
+ pattern = "pattern_solid.dds"
+ color1 = evil_brown_1
+ color2 = evil_gold
+ colored_emblem = { color1 = evil_gold texture = "ce_cc_gurzyul_34.dds" }
+}
+
+bel128_lossore = {
+ pattern = "pattern_solid.dds"
+ color1 = erebor_red
+ color2 = pitch_black
+ color3 = white
+ color4 = white
+ colored_emblem = { color1 = erebor_red texture = "ce_texture_uruk_1.dds" }
+ colored_emblem = { color1 = pitch_black color2 = maroon texture = "ce_uruk_mess_3.dds" }
+ colored_emblem = {
+  color1 = pitch_black color2 = erebor_red color3 = white texture = "ce_pattern_uruk_3.dds"
+  instance = { rotation = 45 }
+ }
+ colored_emblem = {
+  color1 = white color2 = bone_white color3 = red texture = "ce_mordor_eye_02.dds"
+  instance = { position = { 0.500000 0.450000 } scale = { 0.500000 0.500000 } }
+ }
+}
+
+house_bel128_lossore = {
+ pattern = "pattern_solid.dds"
+ color1 = erebor_red
+ color2 = pitch_black
+ color3 = white
+ color4 = white
+ colored_emblem = { color1 = erebor_red texture = "ce_texture_uruk_1.dds" }
+ colored_emblem = { color1 = pitch_black color2 = maroon texture = "ce_uruk_mess_3.dds" }
+ colored_emblem = {
+  color1 = pitch_black color2 = erebor_red color3 = white texture = "ce_pattern_uruk_3.dds"
+  instance = { rotation = 45 }
+ }
+ colored_emblem = {
+  color1 = white color2 = bone_white color3 = red texture = "ce_mordor_eye_02.dds"
+  instance = { position = { 0.500000 0.450000 } scale = { 0.500000 0.500000 } }
+ }
+}

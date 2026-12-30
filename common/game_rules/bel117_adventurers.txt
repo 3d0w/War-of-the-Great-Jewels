@@ -1,0 +1,8 @@
+﻿
+bel117_adventurer_companions = {
+ default = bel117_settle_companions
+ categories = { realms historicity }
+ bel117_settle_companions = { flag = lotr_game_rule }
+ bel117_merge_companions = { flag = lotr_game_rule }
+ bel117_keep_companions = { flag = lotr_game_rule }
+}

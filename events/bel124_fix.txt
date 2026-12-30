@@ -1,0 +1,31 @@
+﻿namespace = bel124_fix
+bel124_fix.1 = {
+ type = character_event theme = elven title = bel114_ice_departure_t desc = { first_valid = { triggered_desc = { trigger = { has_global_variable = bel163_march has_character_flag = bel163_company } desc = bel115_ice_departure_d } desc = bel124_ice_report_desc } } left_portrait = root
+ trigger = { is_alive = yes has_character_flag = bel124_ice_report_pending }
+ immediate = {
+  add_character_flag = bel111_ice_reported
+  save_scope_value_as = { name = bel115_own_before value = var:bel165_before }
+  save_scope_value_as = { name = bel115_own_after value = var:bel165_after }
+  if = { limit = { has_global_variable = bel163_march has_character_flag = bel163_company }
+   set_variable = { name = bel165_total_before value = 0 }
+   set_variable = { name = bel165_total_after value = 0 }
+   save_scope_as = bel165_recipient
+   bel163_company = { DO = "if = { limit = { has_character_flag = bel111_ice_loss_applied has_variable = bel165_before has_variable = bel165_after } bel165_report = yes }" }
+   save_scope_value_as = { name = bel165_departed value = var:bel165_total_before }
+   save_scope_value_as = { name = bel165_arrived value = var:bel165_total_after }
+  }
+ }
+ option = { name = bel114_ice_departure_a hidden_effect = { bel124_start_crossing = yes } }
+}
+bel124_fix.2 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes has_character_flag = bel124_ice_approach }
+ immediate = {
+  if = { limit = { bel136_at_destination = { DEST = province:1086 } NOR = { has_character_flag = bel121_sea_pending has_character_flag = bel121_route_watch } } bel124_ice_muster = yes }
+  else = { trigger_event = { id = bel124_fix.2 days = 1 } }
+ }
+}
+bel124_fix.3 = {
+ type = character_event hidden = yes
+ immediate = { bel124_restore_ossiriand = yes }
+}

@@ -1,0 +1,7 @@
+﻿wpc_deliver_battle_news = {
+ trigger = {
+  has_global_variable = wpc_battle_news_settled
+  NOT = { has_global_variable = wpc_battle_news_sent }
+ }
+ effect = { wpc_publish_battle_news = yes }
+}

@@ -1,0 +1,89 @@
+﻿# On the actual restoration war, before changing any titles.
+wpc_claimwars_partner = {
+ var:wpc_cw_backer ?= scope:wpc_cw_realm.var:wpc_cw_sponsor
+ is_attacker = scope:wpc_cw_realm.var:wpc_cw_sponsor
+}
+
+# The surviving company of a claimant, including an inherited company.
+# The king who opened the arsenals is not a claimant for his own realm.
+wpc_claimwars_participant = {
+ is_alive = yes
+ is_dwarf = yes
+ wpc_arsenals_company = yes
+ primary_title = {
+  has_variable = wpc_dynastic_company
+  var:wpc_claimed_kingdom = {
+   has_variable = wpc_rival_camp
+   has_variable = wpc_sworn_$OTHER$
+   NOT = { has_variable = wpc_cw_restored }
+  }
+ }
+}
+
+# The right attaches to the winning patron personally and the claimant's
+# camp title, not a possibly obsolete pointer to the camp's dead founder.
+wpc_claimwars_shown = {
+ wotgj_pa_bookmarks = yes
+ has_global_variable = wpc_battle_concluded
+ is_landed = yes
+ is_alive = yes
+ OR = {
+  has_global_variable = wpc_attacker_won
+  AND = { has_global_variable = wpc_defender_won has_title = title:e_palisor }
+ }
+ title:$CROWN$ = {
+  var:wpc_cw_sponsor ?= root
+  NOT = { has_variable = wpc_cw_restored }
+  var:wpc_cw_company ?= {
+   var:wpc_claimed_kingdom ?= title:$CROWN$
+   holder ?= {
+    is_alive = yes
+    is_landless_adventurer = yes
+    is_dwarf = yes
+    has_claim_on = title:$CROWN$
+    NOT = { has_title = title:$CROWN$ }
+   }
+  }
+ }
+}
+
+# No war against the sponsor's own realm or the winning coalition.
+# The head of the opposing realm defends an externally held kingdom.
+wpc_claimwars_enemy = {
+ is_alive = yes
+ is_wastelands = no
+ is_landed = yes
+ NOR = {
+  this = root
+  top_liege = root.top_liege
+  AND = { has_global_variable = wpc_attacker_won has_character_flag = wpc_light_member }
+  AND = { has_global_variable = wpc_defender_won has_character_flag = wpc_dark_member }
+ }
+}
+
+wpc_claimwars_free = {
+ NOR = {
+  has_truce = title:$CROWN$.holder
+  has_truce = title:$CROWN$.holder.top_liege
+  is_at_war_with = title:$CROWN$.holder.top_liege
+  is_allied_in_war = title:$CROWN$.holder.top_liege
+ }
+}
+
+wpc_claimwars_ready = {
+ is_imprisoned = no
+ title:$CROWN$.holder ?= { wpc_claimwars_enemy = yes }
+ title:$CROWN$.holder.top_liege ?= {
+  wpc_claimwars_enemy = yes
+  NOT = { any_character_war = { casus_belli = { any_target_title = { this = title:$CROWN$ } } } }
+ }
+ wpc_claimwars_free = { CROWN = $CROWN$ }
+ title:$CROWN$.var:wpc_cw_company.holder ?= {
+  is_imprisoned = no
+  wpc_claimwars_free = { CROWN = $CROWN$ }
+  NOR = {
+   is_at_war_with = root
+   any_character_war = { using_cb = wpc_claimwars_cb }
+  }
+ }
+}

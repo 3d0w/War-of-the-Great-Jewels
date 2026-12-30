@@ -1,0 +1,98 @@
+﻿# Character scope. A ruler need not volunteer. A mandate belongs to a territorial
+# crown, never to its holder's second, titular kingdom or to a dynasty.
+wpc_dwarf_coalition_leader = {
+ has_global_variable = wpc_active
+ wotgj_pa_bookmarks = yes
+ is_alive = yes
+ is_landed = yes
+ OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes }
+}
+wpc_dwarf_diplomacy_open = {
+ has_global_variable = wpc_returned
+ wpc_dwarf_coalition_leader = yes
+}
+wpc_dwarf_unbound = {
+ is_ruler = yes
+ is_wastelands = no
+ is_alive = yes
+ is_independent_ruler = yes
+ is_dwarf = yes
+ NOR = { has_character_flag = wpc_light_member has_character_flag = wpc_dark_member }
+}
+wpc_dwarf_invitation_shown = {
+ wpc_dwarf_diplomacy_open = yes
+ title:$CROWN$ = {
+  NOR = { has_variable = wpc_sworn_light has_variable = wpc_sworn_dark }
+  holder ?= { wpc_dwarf_unbound = yes }
+ }
+}
+wpc_dwarf_invitation_ready = {
+ custom_tooltip = {
+  text = wpc_dwarf_audience_free
+  title:$CROWN$ = { NOT = { has_variable = wpc_current_mission } }
+ }
+ custom_tooltip = {
+  text = wpc_dwarf_embassy_delay
+  OR = {
+   AND = { wpc_is_light_leader = yes title:$CROWN$ = { NOT = { has_variable = wpc_light_embassy } } }
+   AND = { wpc_is_dark_leader = yes title:$CROWN$ = { NOT = { has_variable = wpc_dark_embassy } } }
+  }
+ }
+}
+# Re-check the recipient, invitation and author before acting on an open MP event.
+wpc_dwarf_can_answer = {
+ wpc_dwarf_unbound = yes
+ exists = scope:wpc_crown
+ has_title = scope:wpc_crown
+ scope:wpc_crown = {
+  var:wpc_current_mission ?= scope:wpc_sender
+  NOR = { has_variable = wpc_sworn_light has_variable = wpc_sworn_dark }
+ }
+ scope:wpc_sender ?= { wpc_dwarf_diplomacy_open = yes }
+}
+wpc_dwarf_patron = {
+ wpc_dwarf_coalition_leader = yes
+ title:$CROWN$ = { NOT = { has_variable = wpc_rival_camp } }
+ OR = {
+  AND = { wpc_is_light_leader = yes title:$CROWN$ = { has_variable = wpc_sworn_dark } }
+  AND = { wpc_is_dark_leader = yes title:$CROWN$ = { has_variable = wpc_sworn_light } }
+ }
+}
+
+# Territorial crowns only. A house's titular kingdom cannot open a second oath.
+wpc_dwarf_free_crown = {
+ has_title = title:$CROWN$
+ title:$CROWN$ = {
+  NOR = { has_variable = wpc_sworn_light has_variable = wpc_sworn_dark }
+ }
+}
+wpc_dwarf_has_open_crown = {
+ OR = {
+  wpc_dwarf_free_crown = { CROWN = k_nargubraz }
+  wpc_dwarf_free_crown = { CROWN = k_baraz_lagil }
+  wpc_dwarf_free_crown = { CROWN = k_gamil_nala }
+  wpc_dwarf_free_crown = { CROWN = k_kibilzahar }
+ }
+}
+wpc_dwarf_volunteer_light = {
+ title:k_pal_avari.holder ?= {
+  is_alive = yes
+  is_landed = yes
+  wpc_is_light_leader = yes
+ }
+}
+wpc_dwarf_volunteer_dark = {
+ title:c_bel166_echo_01.holder ?= {
+  is_alive = yes
+  is_landed = yes
+  wpc_is_dark_leader = yes
+ }
+}
+wpc_dwarf_can_volunteer = {
+ is_ai = no
+ has_global_variable = wpc_active
+ wotgj_pa_bookmarks = yes
+ wpc_dwarf_unbound = yes
+ wpc_dwarf_has_open_crown = yes
+ OR = { wpc_dwarf_volunteer_light = yes wpc_dwarf_volunteer_dark = yes }
+}

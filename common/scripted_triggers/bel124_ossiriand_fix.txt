@@ -1,0 +1,52 @@
+﻿bel124_ossiriand_victory_no_child = {
+ has_global_variable = bel117_triple_finished
+ global_var:bel117_raid_ossiriand_result ?= flag:won
+ character:lineoflenwe3 ?= { is_alive = no NOT = { any_child = { is_alive = yes } } }
+ character:belalpha7_nimriel ?= { is_alive = yes }
+ NOT = { has_global_variable = bel124_ossiriand_repaired }
+ NOT = { has_global_variable = bel124_ossiriand_child_preserved }
+ # The unmarked case is exclusively for older saves with the reported succession.
+ OR = {
+  has_global_variable = bel124_ossiriand_no_child
+  title:c_bel_0240.holder ?= character:lineoflenwe1
+  title:d_bel_tol_galen.holder ?= character:lineoflenwe1
+ }
+}
+bel124_ossiriand_repairable_title = {
+ OR = {
+  NOT = { exists = holder }
+  holder ?= character:lineoflenwe1
+  holder ?= character:lineoflenwe3
+  holder ?= character:belalpha7_nimriel
+ }
+}
+
+# Title scope. Ordinary single-front realms keep all de facto acquisitions.
+wotgj_raid_in_scope = {
+ OR = {
+  NOT = { has_global_variable = wotgj_raid_shared_$FRONT$ }
+  this = title:$AREA$
+  title:$AREA$ = { is_de_jure_liege_or_above_target = prev }
+ }
+}
+# For the delayed succession check the roll is already retired. Then only
+# an actual Ossiriand vassal with no outside counties may be released.
+wotgj_raid_green_title = {
+ OR = {
+  is_target_in_global_variable_list = { name = wotgj_raid_titles_ossiriand target = this }
+  AND = {
+   NOT = { has_global_variable = wotgj_raid_roll_ossiriand }
+   title:k_ossiriand = { is_de_jure_liege_or_above_target = prev }
+  }
+ }
+}
+wotgj_raid_green_vassal = {
+ highest_held_title_tier >= tier_county
+ primary_title ?= { wotgj_raid_green_title = yes }
+ NOT = {
+  any_held_title = {
+   tier >= tier_county
+   NOT = { wotgj_raid_green_title = yes }
+  }
+ }
+}

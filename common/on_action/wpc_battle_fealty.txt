@@ -1,0 +1,17 @@
+﻿# One check for the specific sworn ruler after RiE has downgraded his
+# imperial clan title. No polling and no later enforcement of the pledge.
+wpc_dwarf_fealty_check = {
+ trigger = {
+  wotgj_pa_bookmarks = yes
+  has_global_variable = wpc_defender_won
+  is_alive = yes is_landed = yes is_dwarf = yes
+  highest_held_title_tier = tier_kingdom
+  var:wpc_palisor_overlord ?= { is_alive = yes has_title = title:e_palisor }
+  NOT = { liege ?= var:wpc_palisor_overlord }
+ }
+ effect = {
+  var:wpc_palisor_overlord = { save_scope_as = wpc_victor_fankil }
+  wpc_palisor_subject = yes
+  remove_variable = wpc_palisor_overlord
+ }
+}

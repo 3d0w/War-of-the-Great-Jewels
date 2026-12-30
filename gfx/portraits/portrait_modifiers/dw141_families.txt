@@ -1,0 +1,544 @@
+﻿# Fixed hair and beard choices. Clothes, crowns and cloaks follow the current office.
+dw141_durin_1_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_15 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_northern_03 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_durin_1_son }
+  }
+ }
+}
+
+dw141_durin_1_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_western_01 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_durin_1_daughter }
+  }
+ }
+}
+
+dw141_durin_2_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_northern_02 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_durin_2_son }
+  }
+ }
+}
+
+dw141_durin_2_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_11 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_northern_02 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_durin_2_daughter }
+  }
+ }
+}
+
+dw141_uri_1_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_western_09 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_uri_1_son }
+  }
+ }
+}
+
+dw141_uri_1_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_23 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_fp1_02 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_uri_1_daughter }
+  }
+ }
+}
+
+dw141_uri_2_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_18 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_04 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_uri_2_son }
+  }
+ }
+}
+
+dw141_uri_2_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_12 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_western_03 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_uri_2_daughter }
+  }
+ }
+}
+
+dw141_dwalin_1_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_08 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_western_06 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_dwalin_1_son }
+  }
+ }
+}
+
+dw141_dwalin_1_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_26 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_northern_03 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_dwalin_1_daughter }
+  }
+ }
+}
+
+dw141_dwalin_2_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_17 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_03 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_dwalin_2_son }
+  }
+ }
+}
+
+dw141_dwalin_2_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_western_02 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_dwalin_2_daughter }
+  }
+ }
+}
+
+dw141_sindri_1_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_07 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_fp1_01 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_sindri_1_son }
+  }
+ }
+}
+
+dw141_sindri_1_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_24 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_sindri_1_daughter }
+  }
+ }
+}
+
+dw141_sindri_2_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_20 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_sindri_2_son }
+  }
+ }
+}
+
+dw141_sindri_2_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_07 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_sindri_2_daughter }
+  }
+ }
+}
+
+dw141_thulin_1_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_mena_02 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thulin_1_son }
+  }
+ }
+}
+
+dw141_thulin_1_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_21 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thulin_1_daughter }
+  }
+ }
+}
+
+dw141_thulin_2_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_11 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_03 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thulin_2_son }
+  }
+ }
+}
+
+dw141_thulin_2_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_15 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thulin_2_daughter }
+  }
+ }
+}
+
+dw141_thulin_3_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_09 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_western_09 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thulin_3_son }
+  }
+ }
+}
+
+dw141_thulin_3_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_19 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thulin_3_daughter }
+  }
+ }
+}
+
+dw141_thrar_1_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_22 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_western_09 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thrar_1_son }
+  }
+ }
+}
+
+dw141_thrar_1_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_08 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thrar_1_daughter }
+  }
+ }
+}
+
+dw141_thrar_2_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_19 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_fp1_01 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thrar_2_son }
+  }
+ }
+}
+
+dw141_thrar_2_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_05 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_thrar_2_daughter }
+  }
+ }
+}
+
+dw141_bavor_1_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_23 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_indian_02 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_bavor_1_son }
+  }
+ }
+}
+
+dw141_bavor_1_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_06 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_bavor_1_daughter }
+  }
+ }
+}
+
+dw141_bavor_2_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_21 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = male_beard_mena_02 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_bavor_2_son }
+  }
+ }
+}
+
+dw141_bavor_2_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_03 }
+   accessory = { mode = add gene = beards template = dwarven_beards_eastern accessory = empty }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_bavor_2_daughter }
+  }
+ }
+}
+
+dw141_eldran_1_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_northern_01 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_eldran_1_son }
+  }
+ }
+}
+
+dw141_eldran_1_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_02 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_fp1_01 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_eldran_1_daughter }
+  }
+ }
+}
+
+dw141_eldran_2_son = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_17 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = male_beard_fp1_01 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_eldran_2_son }
+  }
+ }
+}
+
+dw141_eldran_2_daughter = {
+ usage = game
+ selection_behavior = max
+ priority = 20000
+ fixed = {
+  dna_modifiers = {
+   accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_01 }
+   accessory = { mode = add gene = beards template = dwarven_beards accessory = female_beard_northern_01 }
+  }
+  weight = {
+   base = 0
+   modifier = { add = 100 exists = this this = character:dw141_eldran_2_daughter }
+  }
+ }
+}

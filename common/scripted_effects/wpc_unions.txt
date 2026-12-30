@@ -1,0 +1,119 @@
+﻿# Reuse the seven named wives, not the young-family helper that also creates a baby.
+wpc_union_named_bride = {
+ bel115_create_$LINE$_spouse = { AGE = 18 }
+ scope:bel115_person_$LINE$_spouse = {
+  bel_palisor_adult_traits = { PROFILE = $LINE$_spouse }
+  save_scope_as = wpc_bride
+ }
+}
+# The two firstborns have no spouse templates. Use only the appearance of an
+# existing portrait donor, never its parentage, house, faith or history.
+wpc_union_elder_bride = {
+ create_character = {
+  name = "$NAME$"
+  culture = scope:wpc_groom.culture
+  faith = scope:wpc_groom.faith
+  gender_female_chance = 100
+  age = 18
+  random_traits = no
+  dynasty = generate
+  trait = $EDUCATION$
+  trait = $FIRST$
+  trait = $SECOND$
+  trait = $THIRD$
+  save_scope_as = wpc_bride
+  after_creation = {
+   copy_inheritable_appearance_from = character:$MODEL$
+   add_character_flag = has_scripted_appearance
+  }
+ }
+}
+wpc_find_bride = {
+ save_scope_as = wpc_groom
+ if = { limit = { is_ruler = yes } save_scope_as = wpc_union_host }
+ else = { employer = { save_scope_as = wpc_union_host } }
+ if = {
+  limit = { has_character_flag = wotgj_pa_born_beor }
+  wpc_union_named_bride = { LINE = beor }
+ }
+ else_if = {
+  limit = { has_character_flag = wotgj_pa_born_haleth }
+  wpc_union_named_bride = { LINE = haleth }
+ }
+ else_if = {
+  limit = { has_character_flag = wotgj_pa_born_hador }
+  wpc_union_named_bride = { LINE = hador }
+ }
+ else_if = {
+  limit = { has_character_flag = wotgj_pa_born_talathrim }
+  wpc_union_named_bride = { LINE = talathrim }
+ }
+ else_if = {
+  limit = { has_character_flag = wotgj_pa_born_ulfang }
+  wpc_union_named_bride = { LINE = ulfang }
+ }
+ else_if = {
+  limit = { has_character_flag = wotgj_pa_born_lorgan }
+  wpc_union_named_bride = { LINE = lorgan }
+ }
+ else_if = {
+  limit = { has_character_flag = wotgj_pa_born_brodda }
+  wpc_union_named_bride = { LINE = brodda }
+ }
+ else_if = {
+  limit = { has_character_flag = wotgj_pa_born_ermon_child1 }
+  wpc_union_elder_bride = {
+   NAME = Líra MODEL = bel_palisor_person_beor_child2
+   EDUCATION = education_stewardship_2 FIRST = patient SECOND = diligent THIRD = compassionate
+  }
+ }
+ else_if = {
+  limit = { has_character_flag = wotgj_pa_born_elmir_child1 }
+  wpc_union_elder_bride = {
+   NAME = Néla MODEL = bel_palisor_person_talathrim_child2
+   EDUCATION = education_diplomacy_2 FIRST = ambitious SECOND = gregarious THIRD = brave
+  }
+ }
+ else = {
+  # Sons born naturally after the sequence, with no predefined bride.
+  create_character = {
+   culture = scope:wpc_groom.culture
+   faith = scope:wpc_groom.faith
+   gender_female_chance = 100
+   age = { 18 23 }
+   dynasty = generate
+   random_traits = no
+   trait = education_diplomacy_2
+   trait = diligent
+   trait = calm
+   trait = honest
+   save_scope_as = wpc_bride
+  }
+ }
+ if = {
+  limit = { scope:wpc_bride ?= { is_alive = yes } }
+  # Only one arrival per son. Declining an offer never generates a replacement.
+  add_character_flag = wpc_union_offered
+  scope:wpc_bride = {
+   if = { limit = { NOT = { culture = scope:wpc_groom.culture } } set_culture = scope:wpc_groom.culture }
+   if = { limit = { NOT = { faith = scope:wpc_groom.faith } } set_character_faith = scope:wpc_groom.faith }
+  }
+  scope:wpc_union_host = { add_courtier = scope:wpc_bride }
+  if = {
+   limit = { wpc_union_valid = yes }
+   if = {
+    limit = { is_ai = no }
+    trigger_event = wpc_unions.1
+   }
+   else_if = {
+    limit = { matchmaker ?= { is_ai = no } }
+    matchmaker = { trigger_event = wpc_unions.1 }
+   }
+   else_if = {
+    limit = { scope:wpc_union_host = { is_ai = no } }
+    scope:wpc_union_host = { trigger_event = wpc_unions.1 }
+   }
+   else = { marry = scope:wpc_bride }
+  }
+ }
+}

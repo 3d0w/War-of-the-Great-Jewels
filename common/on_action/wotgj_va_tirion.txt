@@ -1,0 +1,35 @@
+﻿# No periodic scan. Resolve a pending household transfer only once.
+wotgj_va_recheck_tirion = {
+ effect = {
+  remove_character_flag = wotgj_va_check_pending
+  title:c_valinor_1.holder ?= { wotgj_va_tirion_household = yes }
+ }
+}
+
+# A spouse can be auto-assigned to a new camp after the title transaction.
+# Defer until CK3 has finished its move. Do not recall unrelated courtiers.
+on_join_court = { on_actions = { wotgj_va_joined_camp } }
+wotgj_va_joined_camp = {
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  has_global_variable = bel_dark_trees_fallen
+  NOR = { has_global_variable = bel_aman_arc_ended has_global_variable = bel_first_sunrise_year }
+  wotgj_va_tirion_resident = yes
+  scope:new_employer ?= { wotgj_va_departing_lord = yes }
+ }
+ effect = { trigger_event = { on_action = wotgj_va_check_spouse days = 1 } }
+}
+wotgj_va_check_spouse = {
+ trigger = {
+  is_alive = yes is_ruler = no is_imprisoned = no
+  employer ?= { wotgj_va_departing_lord = yes }
+ }
+ effect = {
+  title:c_valinor_1.holder ?= {
+   if = { limit = { is_alive = yes is_landed = yes is_landless_adventurer = no }
+    save_scope_as = wotgj_va_host
+    root = { wotgj_va_stay_in_tirion = yes }
+   }
+  }
+ }
+}

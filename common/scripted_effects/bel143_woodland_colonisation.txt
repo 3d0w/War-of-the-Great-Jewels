@@ -1,0 +1,22 @@
+﻿# Character scope. Supplement the conqueror list, or supply a list for peoples
+# without a dedicated AI profile. Use the existing ranking and settlement effect.
+bel143_add_woodland_frontier = {
+	every_sub_realm_county = {
+		every_title_to_title_neighboring_and_across_water_county = {
+			limit = {
+				is_wastelands = yes
+				bel143_open_woodland_surface = yes
+				NOR = {
+					holder = $RULER$
+					has_county_modifier = block_settlement_ability
+					is_in_list = adjacent_wastelands
+				}
+				trigger_if = {
+					limit = { title:c_throne_of_erebor.title_province = { has_building = smaug } }
+					NOT = { title_province = { has_building = smaug_desolation } }
+				}
+			}
+			add_to_list = adjacent_wastelands
+		}
+	}
+}

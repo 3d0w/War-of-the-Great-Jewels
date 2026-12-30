@@ -1,0 +1,18 @@
+﻿# One short delay leaves the 16th-birthday oath and any court transfer intact.
+# The same hook on a later birthday covers an existing save or an unavailable son.
+on_birthday = { on_actions = { wpc_unions_birthday } }
+wpc_unions_birthday = {
+ trigger = {
+  has_global_variable = wotgj_pa_home
+  age >= 16
+  is_female = no
+  is_married = no
+  NOT = { has_character_flag = wpc_union_offered }
+  wpc_union_son = yes
+ }
+ effect = { trigger_event = { on_action = wpc_unions_visit days = 10 } }
+}
+wpc_unions_visit = {
+ trigger = { wpc_union_ready = yes }
+ effect = { wpc_find_bride = yes }
+}

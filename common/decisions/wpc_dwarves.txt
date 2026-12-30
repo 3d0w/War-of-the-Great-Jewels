@@ -1,0 +1,593 @@
+﻿wpc_thrar_embassy_decision = {
+ title = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_thrar_embassy_light
+   }
+   desc = wpc_thrar_embassy_dark
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_thrar_embassy_desc_light
+   }
+   desc = wpc_thrar_embassy_desc_dark
+  }
+ }
+ selection_tooltip = wpc_thrar_embassy_tooltip
+ confirm_text = wpc_dwarf_send
+ picture = {
+  trigger = { wpc_is_light_leader = yes }
+  reference = "gfx/interface/illustrations/decisions/decision_elves_dwarves_03.dds"
+ }
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_03.dds" }
+ decision_group_type = realms_in_exile_minor
+ is_shown = { wpc_dwarf_invitation_shown = { CROWN = k_nargubraz } }
+ is_valid = {
+  is_imprisoned = no
+  wpc_dwarf_invitation_ready = { CROWN = k_nargubraz }
+ }
+ cost = {
+  gold = {
+   value = 150
+   if = { limit = { wpc_is_light_leader = yes } add = 150 }
+  }
+  prestige = {
+   value = 200
+   if = { limit = { wpc_is_light_leader = yes } add = 100 }
+  }
+ }
+ cooldown = { years = 5 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  if = { limit = { wpc_is_light_leader = yes } custom_tooltip = wpc_dwarf_offer_light }
+  else = { custom_tooltip = wpc_dwarf_offer_dark }
+  custom_tooltip = wpc_dwarf_offer_terms
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_dwarf_invitation_shown = { CROWN = k_nargubraz }
+     wpc_dwarf_invitation_ready = { CROWN = k_nargubraz }
+    }
+    wpc_dwarf_ask = { CROWN = k_nargubraz }
+   }
+  }
+ }
+ ai_check_interval = 12
+ ai_potential = { has_global_variable = wpc_active OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes } }
+ ai_will_do = {
+  base = 22
+  # Leave the sender at least 25 gold after the embassy departs.
+  modifier = {
+   factor = 0
+   OR = {
+    gold < 175
+    prestige < 200
+    AND = {
+     wpc_is_light_leader = yes
+     OR = { gold < 325 prestige < 300 }
+    }
+   }
+  }
+ }
+}
+
+wpc_thrar_rally_decision = {
+ title = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_thrar_rally_light
+   }
+   desc = wpc_thrar_rally_dark
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_thrar_rally_desc_light
+   }
+   desc = wpc_thrar_rally_desc_dark
+  }
+ }
+ selection_tooltip = wpc_thrar_rally_tooltip
+ confirm_text = wpc_dwarf_rally_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_04.dds" }
+ decision_group_type = realms_in_exile_minor
+ is_shown = { wpc_dwarf_patron = { CROWN = k_nargubraz } }
+ is_valid = { is_imprisoned = no exists = capital_province }
+ cost = { gold = 100 prestige = wpc_dwarf_rally_prestige_cost }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_thrar_rally_details
+  custom_tooltip = wpc_cadet_blood_tt
+  custom_tooltip = wpc_dwarf_rally_once
+  if = { limit = { wpc_is_dark_leader = yes } custom_tooltip = wpc_outcast_faith_tt }
+  hidden_effect = {
+   if = {
+    limit = { wpc_dwarf_patron = { CROWN = k_nargubraz } exists = capital_province }
+    wpc_dwarf_rally = {
+     CROWN = k_nargubraz
+     CULTURE = blacklocks
+     ANCESTOR = wpc_thrar_cousin
+     ROYAL = lineofthrar0e
+     LOYALISTS = wpc_thrar_loyalists
+     OUTCASTS = wpc_thrar_outcasts
+     HOST = wpc_thrar_host
+     HEAVY = blacklock_heavy_infantry NHEAVY = 600
+     PIKES = blacklock_pikemen NPIKES = 400
+     BOWS = blacklock_crossbowmen NBOWS = 300
+     OTHER = blacklock_engineers NOTHER = 200
+    }
+   }
+   if = {
+    limit = { NOT = { exists = scope:wpc_dwarf_company } }
+    add_gold = 100
+    add_prestige_no_experience = wpc_dwarf_rally_prestige_cost
+   }
+  }
+ }
+ ai_check_interval = 6
+ ai_potential = { has_global_variable = wpc_active OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes } }
+ ai_will_do = {
+  base = 35
+  modifier = { factor = 0 OR = { gold < 125 prestige < wpc_dwarf_rally_prestige_cost } }
+ }
+}
+
+wpc_bavor_embassy_decision = {
+ title = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_bavor_embassy_light
+   }
+   desc = wpc_bavor_embassy_dark
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_bavor_embassy_desc_light
+   }
+   desc = wpc_bavor_embassy_desc_dark
+  }
+ }
+ selection_tooltip = wpc_bavor_embassy_tooltip
+ confirm_text = wpc_dwarf_send
+ picture = {
+  trigger = { wpc_is_light_leader = yes }
+  reference = "gfx/interface/illustrations/decisions/decision_defensive_alliance_elf_dwarf.dds"
+ }
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_02.dds" }
+ decision_group_type = realms_in_exile_minor
+ is_shown = { wpc_dwarf_invitation_shown = { CROWN = k_baraz_lagil } }
+ is_valid = {
+  is_imprisoned = no
+  wpc_dwarf_invitation_ready = { CROWN = k_baraz_lagil }
+ }
+ cost = {
+  gold = {
+   value = 150
+   if = { limit = { wpc_is_light_leader = yes } add = 150 }
+  }
+  prestige = {
+   value = 200
+   if = { limit = { wpc_is_light_leader = yes } add = 100 }
+  }
+ }
+ cooldown = { years = 5 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  if = { limit = { wpc_is_light_leader = yes } custom_tooltip = wpc_dwarf_offer_light }
+  else = { custom_tooltip = wpc_dwarf_offer_dark }
+  custom_tooltip = wpc_dwarf_offer_terms
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_dwarf_invitation_shown = { CROWN = k_baraz_lagil }
+     wpc_dwarf_invitation_ready = { CROWN = k_baraz_lagil }
+    }
+    wpc_dwarf_ask = { CROWN = k_baraz_lagil }
+   }
+  }
+ }
+ ai_check_interval = 12
+ ai_potential = { has_global_variable = wpc_active OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes } }
+ ai_will_do = {
+  base = 22
+  # Leave the sender at least 25 gold after the embassy departs.
+  modifier = {
+   factor = 0
+   OR = {
+    gold < 175
+    prestige < 200
+    AND = {
+     wpc_is_light_leader = yes
+     OR = { gold < 325 prestige < 300 }
+    }
+   }
+  }
+ }
+}
+
+wpc_bavor_rally_decision = {
+ title = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_bavor_rally_light
+   }
+   desc = wpc_bavor_rally_dark
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_bavor_rally_desc_light
+   }
+   desc = wpc_bavor_rally_desc_dark
+  }
+ }
+ selection_tooltip = wpc_bavor_rally_tooltip
+ confirm_text = wpc_dwarf_rally_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_05.dds" }
+ decision_group_type = realms_in_exile_minor
+ is_shown = { wpc_dwarf_patron = { CROWN = k_baraz_lagil } }
+ is_valid = { is_imprisoned = no exists = capital_province }
+ cost = { gold = 100 prestige = wpc_dwarf_rally_prestige_cost }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_bavor_rally_details
+  custom_tooltip = wpc_cadet_blood_tt
+  custom_tooltip = wpc_dwarf_rally_once
+  if = { limit = { wpc_is_dark_leader = yes } custom_tooltip = wpc_outcast_faith_tt }
+  hidden_effect = {
+   if = {
+    limit = { wpc_dwarf_patron = { CROWN = k_baraz_lagil } exists = capital_province }
+    wpc_dwarf_rally = {
+     CROWN = k_baraz_lagil
+     CULTURE = stonefoots
+     ANCESTOR = wpc_bavor_cousin
+     ROYAL = lineofbavor0e
+     LOYALISTS = wpc_bavor_loyalists
+     OUTCASTS = wpc_bavor_outcasts
+     HOST = wpc_bavor_host
+     HEAVY = stonefoot_heavy_infantry NHEAVY = 500
+     PIKES = stonefoot_pikemen NPIKES = 400
+     BOWS = stonefoot_crossbowmen NBOWS = 400
+     OTHER = stonefoot_skirmishers NOTHER = 200
+    }
+   }
+   if = {
+    limit = { NOT = { exists = scope:wpc_dwarf_company } }
+    add_gold = 100
+    add_prestige_no_experience = wpc_dwarf_rally_prestige_cost
+   }
+  }
+ }
+ ai_check_interval = 6
+ ai_potential = { has_global_variable = wpc_active OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes } }
+ ai_will_do = {
+  base = 35
+  modifier = { factor = 0 OR = { gold < 125 prestige < wpc_dwarf_rally_prestige_cost } }
+ }
+}
+
+wpc_sindri_embassy_decision = {
+ title = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_sindri_embassy_light
+   }
+   desc = wpc_sindri_embassy_dark
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_sindri_embassy_desc_light
+   }
+   desc = wpc_sindri_embassy_desc_dark
+  }
+ }
+ selection_tooltip = wpc_sindri_embassy_tooltip
+ confirm_text = wpc_dwarf_send
+ picture = {
+  trigger = { wpc_is_light_leader = yes }
+  reference = "gfx/interface/illustrations/decisions/decision_elves_dwarves_05.dds"
+ }
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_gundabad_ignite_the_forges.dds" }
+ decision_group_type = realms_in_exile_minor
+ is_shown = { wpc_dwarf_invitation_shown = { CROWN = k_gamil_nala } }
+ is_valid = {
+  is_imprisoned = no
+  wpc_dwarf_invitation_ready = { CROWN = k_gamil_nala }
+ }
+ cost = {
+  gold = {
+   value = 150
+   if = { limit = { wpc_is_light_leader = yes } add = 150 }
+  }
+  prestige = {
+   value = 200
+   if = { limit = { wpc_is_light_leader = yes } add = 100 }
+  }
+ }
+ cooldown = { years = 5 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  if = { limit = { wpc_is_light_leader = yes } custom_tooltip = wpc_dwarf_offer_light }
+  else = { custom_tooltip = wpc_dwarf_offer_dark }
+  custom_tooltip = wpc_dwarf_offer_terms
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_dwarf_invitation_shown = { CROWN = k_gamil_nala }
+     wpc_dwarf_invitation_ready = { CROWN = k_gamil_nala }
+    }
+    wpc_dwarf_ask = { CROWN = k_gamil_nala }
+   }
+  }
+ }
+ ai_check_interval = 12
+ ai_potential = { has_global_variable = wpc_active OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes } }
+ ai_will_do = {
+  base = 22
+  # Leave the sender at least 25 gold after the embassy departs.
+  modifier = {
+   factor = 0
+   OR = {
+    gold < 175
+    prestige < 200
+    AND = {
+     wpc_is_light_leader = yes
+     OR = { gold < 325 prestige < 300 }
+    }
+   }
+  }
+ }
+}
+
+wpc_sindri_rally_decision = {
+ title = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_sindri_rally_light
+   }
+   desc = wpc_sindri_rally_dark
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_sindri_rally_desc_light
+   }
+   desc = wpc_sindri_rally_desc_dark
+  }
+ }
+ selection_tooltip = wpc_sindri_rally_tooltip
+ confirm_text = wpc_dwarf_rally_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_02.dds" }
+ decision_group_type = realms_in_exile_minor
+ is_shown = { wpc_dwarf_patron = { CROWN = k_gamil_nala } }
+ is_valid = { is_imprisoned = no exists = capital_province }
+ cost = { gold = 100 prestige = wpc_dwarf_rally_prestige_cost }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_sindri_rally_details
+  custom_tooltip = wpc_cadet_blood_tt
+  custom_tooltip = wpc_dwarf_rally_once
+  if = { limit = { wpc_is_dark_leader = yes } custom_tooltip = wpc_outcast_faith_tt }
+  hidden_effect = {
+   if = {
+    limit = { wpc_dwarf_patron = { CROWN = k_gamil_nala } exists = capital_province }
+    wpc_dwarf_rally = {
+     CROWN = k_gamil_nala
+     CULTURE = ironfists
+     ANCESTOR = wpc_sindri_cousin
+     ROYAL = lineofsindri0e
+     LOYALISTS = wpc_sindri_loyalists
+     OUTCASTS = wpc_sindri_outcasts
+     HOST = wpc_sindri_host
+     HEAVY = ironfist_heavy_infantry NHEAVY = 600
+     PIKES = ironfist_pikemen NPIKES = 300
+     BOWS = ironfist_crossbowmen NBOWS = 300
+     OTHER = ironfist_skirmishers NOTHER = 300
+    }
+   }
+   if = {
+    limit = { NOT = { exists = scope:wpc_dwarf_company } }
+    add_gold = 100
+    add_prestige_no_experience = wpc_dwarf_rally_prestige_cost
+   }
+  }
+ }
+ ai_check_interval = 6
+ ai_potential = { has_global_variable = wpc_active OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes } }
+ ai_will_do = {
+  base = 35
+  modifier = { factor = 0 OR = { gold < 125 prestige < wpc_dwarf_rally_prestige_cost } }
+ }
+}
+
+wpc_thulin_embassy_decision = {
+ title = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_thulin_embassy_light
+   }
+   desc = wpc_thulin_embassy_dark
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_thulin_embassy_desc_light
+   }
+   desc = wpc_thulin_embassy_desc_dark
+  }
+ }
+ selection_tooltip = wpc_thulin_embassy_tooltip
+ confirm_text = wpc_dwarf_send
+ picture = {
+  trigger = { wpc_is_light_leader = yes }
+  reference = "gfx/interface/illustrations/decisions/decision_dwarves_07.dds"
+ }
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_04.dds" }
+ decision_group_type = realms_in_exile_minor
+ is_shown = { wpc_dwarf_invitation_shown = { CROWN = k_kibilzahar } }
+ is_valid = {
+  is_imprisoned = no
+  wpc_dwarf_invitation_ready = { CROWN = k_kibilzahar }
+ }
+ cost = {
+  gold = {
+   value = 150
+   if = { limit = { wpc_is_light_leader = yes } add = 150 }
+  }
+  prestige = {
+   value = 200
+   if = { limit = { wpc_is_light_leader = yes } add = 100 }
+  }
+ }
+ cooldown = { years = 5 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  if = { limit = { wpc_is_light_leader = yes } custom_tooltip = wpc_dwarf_offer_light }
+  else = { custom_tooltip = wpc_dwarf_offer_dark }
+  custom_tooltip = wpc_dwarf_offer_terms
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_dwarf_invitation_shown = { CROWN = k_kibilzahar }
+     wpc_dwarf_invitation_ready = { CROWN = k_kibilzahar }
+    }
+    wpc_dwarf_ask = { CROWN = k_kibilzahar }
+   }
+  }
+ }
+ ai_check_interval = 12
+ ai_potential = { has_global_variable = wpc_active OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes } }
+ ai_will_do = {
+  base = 22
+  # Leave the sender at least 25 gold after the embassy departs.
+  modifier = {
+   factor = 0
+   OR = {
+    gold < 175
+    prestige < 200
+    AND = {
+     wpc_is_light_leader = yes
+     OR = { gold < 325 prestige < 300 }
+    }
+   }
+  }
+ }
+}
+
+wpc_thulin_rally_decision = {
+ title = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_thulin_rally_light
+   }
+   desc = wpc_thulin_rally_dark
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { wpc_is_light_leader = yes }
+    desc = wpc_thulin_rally_desc_light
+   }
+   desc = wpc_thulin_rally_desc_dark
+  }
+ }
+ selection_tooltip = wpc_thulin_rally_tooltip
+ confirm_text = wpc_dwarf_rally_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_08.dds" }
+ decision_group_type = realms_in_exile_minor
+ is_shown = { wpc_dwarf_patron = { CROWN = k_kibilzahar } }
+ is_valid = { is_imprisoned = no exists = capital_province }
+ cost = { gold = 100 prestige = wpc_dwarf_rally_prestige_cost }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_thulin_rally_details
+  custom_tooltip = wpc_cadet_blood_tt
+  custom_tooltip = wpc_dwarf_rally_once
+  if = { limit = { wpc_is_dark_leader = yes } custom_tooltip = wpc_outcast_faith_tt }
+  hidden_effect = {
+   if = {
+    limit = { wpc_dwarf_patron = { CROWN = k_kibilzahar } exists = capital_province }
+    wpc_dwarf_rally = {
+     CROWN = k_kibilzahar
+     CULTURE = stiffbeards
+     ANCESTOR = wpc_thulin_cousin
+     ROYAL = lineofthulin0e
+     LOYALISTS = wpc_thulin_loyalists
+     OUTCASTS = wpc_thulin_outcasts
+     HOST = wpc_thulin_host
+     HEAVY = stiffbeard_heavy_infantry NHEAVY = 500
+     PIKES = stiffbeard_pikemen NPIKES = 500
+     BOWS = stiffbeard_crossbowmen NBOWS = 300
+     OTHER = stiffbeard_skirmishers NOTHER = 200
+    }
+   }
+   if = {
+    limit = { NOT = { exists = scope:wpc_dwarf_company } }
+    add_gold = 100
+    add_prestige_no_experience = wpc_dwarf_rally_prestige_cost
+   }
+  }
+ }
+ ai_check_interval = 6
+ ai_potential = { has_global_variable = wpc_active OR = { wpc_is_light_leader = yes wpc_is_dark_leader = yes } }
+ ai_will_do = {
+  base = 35
+  modifier = { factor = 0 OR = { gold < 125 prestige < wpc_dwarf_rally_prestige_cost } }
+ }
+}
+
+# Only the player can volunteer. An AI crown must receive a formal invitation.
+wpc_dwarf_pledge_decision = {
+ title = wpc_dwarf_pledge_decision
+ desc = wpc_dwarf_pledge_decision_desc
+ selection_tooltip = wpc_dwarf_pledge_select
+ confirm_text = wpc_dwarf_pledge_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_07.dds" }
+ decision_group_type = realms_in_exile_major
+ is_shown = {
+  is_ai = no
+  wpc_dwarf_can_volunteer = yes
+ }
+ is_valid = {
+  is_ai = no
+  is_imprisoned = no
+ }
+ effect = {
+  custom_tooltip = wpc_dwarf_pledge_tt
+  hidden_effect = {
+   if = {
+    limit = { is_ai = no is_imprisoned = no wpc_dwarf_can_volunteer = yes }
+    trigger_event = wpc_dwarves.2
+   }
+  }
+ }
+ ai_check_interval = 0
+ ai_potential = { always = no }
+ ai_will_do = { base = 0 }
+}

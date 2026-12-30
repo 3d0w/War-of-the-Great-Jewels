@@ -1,0 +1,17 @@
+bel126_tareg_pledge_pair = {
+ game_start_date = 5118.3.20
+ title:d_laamp_belalpha28_tareg = { has_variable = bel126_barad_eithel_pledge }
+ title:d_laamp_belalpha28_tareg.holder ?= { is_tributary_of = character:lineoffinwe5 }
+ OR = {
+  AND = { this = title:d_laamp_belalpha28_tareg.holder $OTHER$ = character:lineoffinwe5 }
+  AND = { this = character:lineoffinwe5 $OTHER$ = title:d_laamp_belalpha28_tareg.holder }
+ }
+}
+
+bel126_tareg_journey_available = {
+ game_start_date = 5118.3.20
+ is_alive = yes
+ is_landless_adventurer = yes
+ has_title = title:d_laamp_belalpha28_tareg
+ character:lineoffinwe5 ?= { is_alive = yes is_landed = yes }
+}

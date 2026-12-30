@@ -1,0 +1,59 @@
+﻿# Province scope. Callers verify the character's eligibility. Never demote an existing refuge.
+kn_set_elven_holding_type = {
+	if = {
+		limit = { terrain = halls }
+		if = {
+			limit = {
+				barony = { is_capital_barony = yes }
+				NOT = { has_holding_type = kn_elven_halls_holding }
+			}
+			set_holding_type = kn_elven_halls_holding
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_holding_type = elven_holding } }
+		set_holding_type = elven_holding
+	}
+}
+
+# Character scope after an actual county transfer, with the title in scope:title.
+# Elf-to-elf transfers never touch the buildings. Underground conquerors can use
+# the same kind of delving they use elsewhere, instead of inheriting a surface castle.
+kn_on_halls_transfer = {
+	if = {
+		limit = {
+			scope:title ?= {
+				tier = tier_county
+				holder = root
+				title_province = {
+					terrain = halls
+					has_holding_type = kn_elven_halls_holding
+				}
+			}
+		}
+		if = {
+			limit = { kn_can_hold_elven_halls = yes }
+			if = {
+				limit = {
+					is_landless_adventurer = no
+					NOR = {
+						government_has_flag = government_is_elven
+						has_government = holy_order_government
+						has_government = mercenary_government
+					}
+				}
+				change_government = elven_government
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					is_underground_race = yes
+					is_nazgul = yes
+					is_maiar_fallen = yes
+				}
+			}
+			scope:title.title_province = { set_holding_type = dwarven_holding }
+		}
+	}
+}

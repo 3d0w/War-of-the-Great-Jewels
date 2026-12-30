@@ -1,0 +1,54 @@
+﻿# Birth fathers, independent of the current ruler or the son's chosen camp.
+wpc_union_son = {
+ wotgj_pa_bookmarks = yes
+ has_global_variable = wotgj_pa_home
+ is_female = no
+ exists = father
+ OR = {
+  AND = { exists = global_var:wotgj_pa_father_ermon father = global_var:wotgj_pa_father_ermon }
+  AND = { exists = global_var:wotgj_pa_father_elmir father = global_var:wotgj_pa_father_elmir }
+ }
+}
+wpc_union_free = {
+ is_alive = yes
+ is_adult = yes
+ age >= 16
+ is_human = yes
+ is_married = no
+ is_betrothed = no
+ is_concubine = no
+ is_imprisoned = no
+ is_travelling = no
+ NOR = { has_trait = cannot_marry has_trait = celibate }
+ can_marry_trigger = yes
+}
+wpc_union_ready = {
+ wpc_union_son = yes
+ wpc_union_free = yes
+ NOR = {
+  has_character_flag = wpc_union_offered
+  has_character_flag = wpc_ducal_answer_pending
+  AND = { has_global_variable = wpc_active wpc_child_uncommitted = yes }
+ }
+ OR = {
+  is_ruler = yes
+  employer ?= { is_alive = yes is_ruler = yes is_wastelands = no }
+ }
+}
+# Check both parties again when the human accepts, including a change of courts.
+wpc_union_valid = {
+ scope:wpc_groom ?= {
+  wpc_union_son = yes
+  wpc_union_free = yes
+  OR = {
+   this = scope:wpc_union_host
+   is_courtier_of = scope:wpc_union_host
+  }
+ }
+ scope:wpc_bride ?= {
+  is_female = yes
+  wpc_union_free = yes
+  is_courtier_of = scope:wpc_union_host
+  can_marry_character_trigger = { CHARACTER = scope:wpc_groom }
+ }
+}

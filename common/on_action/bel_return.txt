@@ -1,0 +1,187 @@
+﻿bel_return_check_feast = {
+ trigger = { has_global_variable = bel_dark_trees_fallen }
+ effect = { bel_return_interrupt_feast = yes }
+}
+
+# A save made after the arrival in v1.2.1.13 can enter the new chapter.
+quarterly_playable_pulse = { on_actions = { bel_return_resume } }
+bel_return_resume = {
+ trigger = {
+  this = character:lineofmanwe bel_pre_exile_bookmark = yes
+  has_global_variable = bel_formenos_done
+  NOT = { has_global_variable = bel_formenos_feanor_victory }
+  character:bel26_melkor = { is_alive = yes NOT = { has_variable = bel_return_stage } }
+ }
+ effect = { character:bel26_melkor = { trigger_event = { on_action = bel_return_leave_formenos } } }
+}
+
+bel_return_leave_formenos = {
+ trigger = {
+  this = character:bel26_melkor is_alive = yes has_global_variable = bel_formenos_done
+  NOR = { has_variable = bel_return_stage has_global_variable = bel_formenos_feanor_victory }
+ }
+ effect = {
+  # Only an outbound plan left over from 1.2.1.14 is cancelled.
+  if = {
+   limit = { has_character_flag = bel_dark_left_helcaraxe current_travel_plan.final_destination_province ?= title:b_formenos.title_province }
+   current_travel_plan = { abort_travel_plan = yes }
+  }
+  if = {
+   limit = { OR = { any_player = { has_character_flag = bel_dark_return_choice } exists = current_travel_plan } }
+   trigger_event = { on_action = bel_return_leave_formenos days = 1 }
+  }
+  else = {
+   add_character_flag = bel_dark_arrived_formenos
+   if = {
+    limit = { OR = { domicile.domicile_location ?= province:1086 AND = { NOT = { exists = domicile } location = province:1086 } } }
+    set_variable = { name = bel_return_stage value = flag:to_ice }
+    bel_return_ice_arrival = yes
+   }
+   else = { bel_return_start_leg = { LEG = to_ice WATCH = bel_return_watch_ice } }
+  }
+ }
+}
+bel_return_watch_ice = {
+ trigger = { is_alive = yes var:bel_return_stage ?= flag:to_ice }
+ effect = {
+  if = { limit = { is_landless_adventurer = yes exists = domicile } bel110_start_ice = yes }
+  else_if = { limit = { exists = current_travel_plan } trigger_event = { on_action = bel_return_watch_ice days = 3 } }
+  else = { trigger_event = { id = bel_return.1 days = 12 } }
+ }
+}
+bel_return_leave_ice = {
+ trigger = { is_alive = yes var:bel_return_stage ?= flag:depart_angband }
+ effect = {
+  if = { limit = { exists = current_travel_plan } trigger_event = { on_action = bel_return_leave_ice days = 1 } }
+  else = { bel_return_route_angband = yes }
+ }
+}
+bel_return_watch_angband = {
+ trigger = { this = character:bel26_melkor is_alive = yes var:bel_return_stage ?= flag:to_angband }
+ effect = { bel116_escort_morgoth = yes }
+}
+
+on_domicile_moved = { on_actions = { bel_return_escort_follows } }
+bel_return_escort_follows = {
+ trigger = {
+  scope:owner ?= character:bel26_melkor
+  scope:owner = { OR = { var:bel_return_stage ?= flag:to_ice var:bel_return_stage ?= flag:to_angband } exists = domicile }
+ }
+ effect = { scope:owner = { bel_return_move_escort = { DEST = character:bel26_melkor.domicile.domicile_location } } }
+}
+
+on_death = { on_actions = { bel_return_pending_surrender } }
+bel_return_pending_surrender = {
+ trigger = { this = character:lineofsauron character:bel26_melkor = { is_alive = yes var:bel_return_stage ?= flag:at_gates } }
+ effect = { character:bel26_melkor = { trigger_event = { on_action = bel_return_after_sauron days = 1 } } }
+}
+bel_return_after_sauron = {
+ trigger = { is_alive = yes var:bel_return_stage ?= flag:at_gates }
+ effect = { bel_return_decide_seat = yes }
+}
+
+# Resume a 1490 campaign saved under a build which omitted the intro dispatch.
+quarterly_playable_pulse = { on_actions = { bel19_resume_1490 } }
+bel19_resume_1490 = {
+ trigger = { is_ai = no bel_pre_exile_bookmark = yes NOT = { has_global_variable = bel19_introductions_dispatched } }
+ effect = {
+  set_global_variable = bel19_introductions_dispatched
+  character:bel26_melkor ?= { bel19_morgoth_difficulty = yes }
+  if = {
+   limit = { NOT = { has_global_variable = bel_dark_trees_fallen } }
+   bel27_dispatch_introductions = yes
+  }
+  character:lineofsauron ?= { bel27_raise_angband_host = yes }
+ }
+}
+
+# Keep the regiment handles even if Sauron later splits or stands down an army.
+on_army_enter_province = { on_actions = { bel19_track_angband_host bel20_retire_moving_host } }
+bel19_track_angband_host = {
+ trigger = {
+  this = character:lineofsauron
+  has_character_flag = bel_return_dedicated_host
+  NOT = { has_character_flag = bel_return_host_secured }
+  exists = scope:army
+ }
+ effect = { scope:army = { every_army_maa_regiment = { bel19_remember_angband_regiment = yes } } }
+}
+
+# At combat start grab the live regiment handles before any can be wiped, including
+# armies attacked without crossing a province. The same applies to reinforcements.
+on_combat_start = { on_actions = { bel20_track_combat_start } }
+bel20_track_combat_start = {
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  character:lineofsauron ?= {
+   has_character_flag = bel_return_dedicated_host
+   any_army = { is_army_in_combat = yes }
+  }
+ }
+ effect = {
+  character:lineofsauron = {
+   if = { limit = { has_character_flag = bel_return_host_secured } bel20_retire_angband_host = yes }
+   else = { every_army = {
+    limit = { is_army_in_combat = yes army_owner = character:lineofsauron }
+    every_army_maa_regiment = { bel19_remember_angband_regiment = yes }
+   } }
+  }
+ }
+}
+on_combat_unit_join_side = { on_actions = { bel20_track_reinforcements } }
+bel20_track_reinforcements = {
+ trigger = {
+  scope:army.army_owner ?= character:lineofsauron
+  character:lineofsauron = { has_character_flag = bel_return_dedicated_host }
+ }
+ effect = {
+  if = {
+   limit = { character:lineofsauron = { has_character_flag = bel_return_host_secured } }
+   scope:army = { every_army_maa_regiment = { limit = { bel19_angband_host_type = yes } destroy_maa_regiment = yes } }
+  }
+  else = { scope:army = { every_army_maa_regiment = { bel19_remember_angband_regiment = yes } } }
+ }
+}
+
+# Restore the geographical pass once, including existing campaigns with an empty slot.
+on_game_start_after_lobby = { on_actions = { bel20_caradhras } }
+quarterly_playable_pulse = { on_actions = { bel20_caradhras_save } }
+bel20_caradhras_save = {
+ trigger = { is_ai = no NOT = { has_global_variable = bel20_caradhras_checked } }
+ effect = { trigger_event = { on_action = bel20_caradhras } }
+}
+bel20_caradhras = {
+ trigger = { NOT = { has_global_variable = bel20_caradhras_checked } }
+ effect = {
+  province:4928 = {
+   if = {
+    limit = { has_holding = yes has_special_building = no }
+    if = { limit = { has_special_building_slot = no } add_special_building_slot = mountain_pass_01 }
+    add_special_building = mountain_pass_01
+   }
+  }
+  set_global_variable = bel20_caradhras_checked
+ }
+}
+
+bel20_retire_moving_host = {
+ trigger = {
+  this = character:lineofsauron
+  has_character_flag = bel_return_host_secured
+  has_global_variable = bel_return_surrendered
+  scope:army.army_owner ?= character:lineofsauron
+ }
+ effect = {
+  scope:army = { every_army_maa_regiment = { limit = { bel19_angband_host_type = yes } destroy_maa_regiment = yes } }
+ }
+}
+
+quarterly_playable_pulse = { on_actions = { bel109_resume_travel_bonus } }
+bel109_resume_travel_bonus = {
+ trigger = { is_ai = no character:bel26_melkor ?= { is_alive = yes } }
+ effect = { character:bel26_melkor = { bel109_apply_morgoth_travel = yes
+  if = { limit = { OR = { var:bel_return_stage ?= flag:hunger var:bel_return_stage ?= flag:balrogs var:bel_return_stage ?= flag:depart_angband var:bel_return_stage ?= flag:to_angband } } bel116_escort_morgoth = yes }
+ } }
+}
+on_game_start_after_lobby = { on_actions = { bel116_remove_old_morgoth_bonuses } }
+bel116_remove_old_morgoth_bonuses = { effect = { character:bel26_melkor ?= { bel109_apply_morgoth_travel = yes if = { limit = { OR = { var:bel_return_stage ?= flag:hunger var:bel_return_stage ?= flag:balrogs var:bel_return_stage ?= flag:depart_angband var:bel_return_stage ?= flag:to_angband } } trigger_event = { on_action = bel116_escort_deadline days = 1 } } } } }

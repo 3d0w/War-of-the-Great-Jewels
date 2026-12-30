@@ -1,0 +1,31 @@
+﻿bel_dark_choices_settled = {
+ NOT = { any_player = { OR = { has_character_flag = bel_harvest_choosing has_character_flag = bel_harvest_intro_due } } }
+ character:lineoffinwe3 = {
+  OR = { is_alive = no has_character_flag = bel_harvest_feanor_silent has_character_flag = bel_harvest_feanor_accepted }
+ }
+}
+
+bel_dark_reunion_possible = {
+ character:lineoffinwe3 = { is_alive = yes is_imprisoned = no has_character_flag = bel_harvest_feanor_accepted }
+ character:lineoffinwe5 = { is_alive = yes is_imprisoned = no }
+}
+
+# Activity scope, including a feast that was still open in an earlier save.
+bel_dark_feast_interrupted = {
+ has_variable = bel_harvest_of_eldamar
+ has_global_variable = bel_dark_trees_fallen
+}
+
+# The duel at Formenos must never be launched from the Helcaraxe or mid-travel.
+bel110_formenos_arrived = {
+ is_alive = yes
+ location = province:10397
+ NOT = { exists = current_travel_plan }
+ trigger_if = {
+  limit = { is_landless_adventurer = yes }
+  domicile.domicile_location ?= province:10397
+ }
+}
+bel110_feanor_refused = {
+ character:lineoffinwe3 ?= { is_alive = yes has_character_flag = bel_harvest_feanor_silent }
+}

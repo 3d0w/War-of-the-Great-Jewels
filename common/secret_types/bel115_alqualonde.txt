@@ -1,0 +1,12 @@
+secret_bel115_alqualonde = {
+ category = bel115_alqualonde
+ is_valid = {
+  NOT = { has_global_variable = bel115_alqualonde_exposed }
+  scope:secret_owner = { is_alive = yes }
+ }
+ is_shunned = { always = yes }
+ is_criminal = { always = no }
+ on_expose = {
+  scope:secret_owner = { bel115_expose_alqualonde = yes }
+ }
+}

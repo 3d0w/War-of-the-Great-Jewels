@@ -1,0 +1,46 @@
+# Eöl kept Anguirel; Thingol received Anglachel as the price of Nan Elmoth.
+bel124_116_eol_blades = {
+ character:lineofeol ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_bel_nan_elmoth }
+   bel124_116_meteoric_sword = { TAG = anguirel NAME = anguirel_name DESC = bel124_anguirel_early_desc }
+   every_character_artifact = { limit = { has_variable = anguirel } equip_artifact_to_owner_replace = yes }
+  }
+ }
+ character:lineofelwe1 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:e_bel_doriath }
+   bel124_116_meteoric_sword = { TAG = anglachel NAME = bel124_anglachel_name DESC = bel124_anglachel_desc }
+  }
+ }
+}
+
+bel124_116_meteoric_sword = {
+ save_scope_as = bel124_blade_owner
+ if = {
+  limit = { NOT = { any_character_artifact = { has_variable = $TAG$ } } }
+  set_artifact_rarity_illustrious = yes
+  create_artifact = {
+   name = $NAME$
+   description = $DESC$
+   creator = character:lineofeol
+   type = sword
+   visuals = anguirel
+   template = anguirel_template
+   wealth = scope:wealth
+   quality = scope:quality
+   modifier = anguirel_modifier
+   decaying = no
+   history = { type = created actor = character:lineofeol recipient = character:lineofeol }
+   save_scope_as = bel124_meteoric_blade
+  }
+  scope:bel124_meteoric_blade ?= {
+   set_owner = { target = scope:bel124_blade_owner generate_history = yes }
+   set_variable = $TAG$
+   set_variable = elven
+   set_variable = relic
+   set_variable = historical_unique_artifact
+   set_variable = ai_ungiftable
+  }
+ }
+}

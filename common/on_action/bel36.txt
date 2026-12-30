@@ -1,0 +1,9 @@
+﻿quarterly_playable_pulse = { on_actions = { bel36_resume_solo } }
+bel36_resume_solo = {
+ trigger = { this = character:lineoffinwe3 bel_pre_exile_bookmark = yes has_global_variable = bel34_sworn
+  is_landless_adventurer = yes NOT = { has_global_variable = bel34_united }
+  NOR = { has_character_flag = bel36_decided has_character_flag = bel36_choice_pending has_variable = bel34_destination exists = current_travel_plan }
+  OR = { domicile.domicile_location ?= province:8173 domicile.domicile_location ?= province:1086 }
+ }
+ effect = { bel36_feanor_arrival = yes }
+}

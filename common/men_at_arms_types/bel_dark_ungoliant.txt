@@ -1,0 +1,22 @@
+﻿bel_dark_ungoliant = {
+ type = belalpha16_balrog_base
+ special_recruit_only = yes
+ max_sub_regiments = 1
+ stack = 1
+ damage = 200000
+ toughness = 315000
+ pursuit = 25000
+ screen = 750
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ counters = { heavy_infantry = 5 archers = 5 pikemen = 5 heavy_cavalry = 5 light_cavalry = 5 skirmishers = 5 monster = 5 }
+ allowed_in_hired_troops = no
+ icon = bel_dark_ungoliant
+ illustration = { reference = bel_dark_ungoliant }
+ terrain_bonus = {
+  halls = { damage = 80000 toughness = 126000 }
+  caverns = { damage = 80000 toughness = 126000 }
+ }
+}

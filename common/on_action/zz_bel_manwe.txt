@@ -1,0 +1,86 @@
+﻿on_game_start = { on_actions = { bel_manwe_legendary_dynasty } }
+on_game_start_after_lobby = { on_actions = { bel_valinor_1490_treeslight bel_manwe_capital_after_lobby bel_valinor_cultures bel_valinor_contracts } }
+
+# Dynastie de Manwë légendaire, à toutes les dates de départ
+bel_manwe_legendary_dynasty = {
+ effect = {
+  character:lineofmanwe ?= {
+   if = {
+    limit = { is_alive = yes has_title = title:c_eldamar }
+    set_capital_county = title:c_eldamar
+   }
+  }
+  dynasty:dynasty_bel_manwe ?= {
+   if = {
+    limit = { dynasty_prestige_level < 10 }
+    add_dynasty_prestige_level = 10
+   }
+  }
+ }
+}
+
+# 1490 : tous les elfes de Valinor reçoivent la Lumière des Deux Arbres (sauf Valar et Maiar)
+bel_valinor_1490_treeslight = {
+ trigger = { bel_pre_exile_bookmark = yes }
+ effect = {
+  every_living_character = {
+   limit = {
+    is_elf = yes
+    exists = location
+    location.county.duchy = title:d_valinor
+    NOT = { has_trait = twotreeslight }
+    NOT = { has_trait = valar }
+    NOT = { has_trait = maiar }
+    NOT = { this = character:lineofmanwe }
+    NOR = {
+     culture = culture:valar
+     culture = culture:maiar
+     culture = culture:valar_fallen
+     culture = culture:maiar_fallen
+     culture = culture:istari
+    }
+   }
+   add_trait = twotreeslight
+  }
+ }
+}
+
+# Capitale de Manwë et de l'empire de Valinor : Eldamar (réappliquée après le lobby)
+bel_manwe_capital_after_lobby = {
+ effect = {
+  character:lineofmanwe ?= {
+   if = {
+    limit = { is_alive = yes has_title = title:c_eldamar }
+    set_capital_county = title:c_eldamar
+   }
+  }
+ }
+}
+
+bel_valinor_cultures = {
+ effect = {
+  culture:valar = {
+   change_cultural_acceptance = { target = culture:vanyar value = -100 }
+   change_cultural_acceptance = { target = culture:vanyar value = 95 }
+   change_cultural_acceptance = { target = culture:maiar value = -100 }
+   change_cultural_acceptance = { target = culture:maiar value = 100 }
+   change_cultural_acceptance = { target = culture:teleri value = -100 }
+   change_cultural_acceptance = { target = culture:teleri value = 90 }
+   change_cultural_acceptance = { target = culture:noldor value = -100 }
+   change_cultural_acceptance = { target = culture:noldor value = 75 }
+  }
+ }
+}
+
+bel_valinor_contracts = {
+ trigger = { character:lineofmanwe ?= { is_alive = yes has_title = title:e_valinor } }
+ effect = {
+  character:lineofmanwe ?= {
+   every_vassal = {
+    limit = { highest_held_title_tier = tier_kingdom }
+    vassal_contract_set_obligation_level = { type = religious_rights level = 1 }
+    vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+   }
+  }
+ }
+}

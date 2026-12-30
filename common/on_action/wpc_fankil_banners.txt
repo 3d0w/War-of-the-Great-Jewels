@@ -1,0 +1,57 @@
+﻿# Called only from the settlement of the Halls of Echoes and the 116 survivor setup.
+# Let the government change, the new court and the startup artifacts resolve first.
+wpc_fankil_banners = {
+ trigger = {
+  this = character:bel_awake_fankil
+  is_alive = yes
+  has_dlc_feature = royal_court
+  has_title = title:k_bel166_palisor_depths
+  NOT = { has_character_flag = wpc_fankil_banners_checked }
+ }
+ effect = {
+  if = {
+   limit = {
+    has_royal_court = yes
+    exists = capital_province
+    exists = house
+    exists = dynasty
+    OR = { exists = dynasty.dynast has_character_flag = wpc_fankil_banners_deferred }
+   }
+   save_scope_as = banner_ruler
+   # Use the same two RiE templates as historical_artifacts.0023. In 116
+   # either object may already have been granted by the lobby setup.
+   if = {
+    limit = {
+     NOT = { any_character_artifact = { var:banner_house ?= scope:banner_ruler.house } }
+    }
+    set_variable = banner_from_house
+    set_variable = startup_banner
+    create_artifact_wall_banner_effect = {
+     OWNER = scope:banner_ruler
+     CREATOR = scope:banner_ruler
+     TARGET = scope:banner_ruler.house
+    }
+   }
+   if = {
+    limit = {
+     dynasty.dynast ?= this
+     NOT = { any_character_artifact = { var:banner_dynasty ?= scope:banner_ruler.dynasty } }
+    }
+    set_variable = banner_from_dynasty
+    set_variable = startup_banner
+    create_artifact_wall_banner_effect = {
+     OWNER = scope:banner_ruler
+     CREATOR = scope:banner_ruler
+     TARGET = scope:banner_ruler.dynasty
+    }
+   }
+   add_character_flag = wpc_fankil_banners_checked
+  }
+  else_if = {
+   # Only one retry if CK3 still needs to initialise the court or dynasty.
+   limit = { NOT = { has_character_flag = wpc_fankil_banners_deferred } }
+   add_character_flag = wpc_fankil_banners_deferred
+   trigger_event = { on_action = wpc_fankil_banners days = 30 }
+  }
+ }
+}

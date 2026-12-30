@@ -1,0 +1,121 @@
+﻿belalpha39_call_coalition = {
+ hidden_effect = {
+  save_scope_as = belalpha39_coalition_leader
+  every_ruler = { limit = { belalpha40_regional_ruler_for = { LEADER = scope:belalpha39_coalition_leader } } add_to_list = belalpha39_coalition_members }
+ }
+ hidden_effect = { title:k_bel_angband.holder = { save_scope_as = belalpha40_enemy } }
+ start_war = { cb = belalpha39_defy_angband target = title:k_bel_angband.holder target_title = title:c_bel_naur_dur target_title = title:c_bel_0464 target_title = title:c_bel_0471 target_title = title:c_bel_0479 target_title = title:c_bel_0470 }
+ custom_tooltip = belalpha47_coalition_host_tt
+ hidden_effect = {
+  random_character_war = { limit = { using_cb = belalpha39_defy_angband primary_attacker = scope:belalpha39_coalition_leader } save_scope_as = belalpha39_coalition_war }
+  if = { limit = { is_ai = no } trigger_event = { id = belalpha40.1 days = 1 } }
+  scope:belalpha40_enemy = { if = { limit = { is_ai = no } trigger_event = { id = belalpha40.2 days = 1 } } }
+  if = { limit = { exists = scope:belalpha39_coalition_war }
+   scope:belalpha39_coalition_war = { every_war_defender = { limit = { is_ai = no NOT = { this = scope:belalpha40_enemy } } trigger_event = { id = belalpha40.3 days = 1 } } }
+   every_in_list = {
+    list = belalpha39_coalition_members
+    save_scope_as = belalpha39_coalition_member
+    if = {
+     limit = {
+      belalpha40_regional_ruler_for = { LEADER = scope:belalpha39_coalition_leader }
+      scope:belalpha39_coalition_war = {
+       NOR = {
+        any_war_defender = { this = scope:belalpha39_coalition_member }
+        any_war_attacker = { this = scope:belalpha39_coalition_member }
+       }
+      }
+     }
+     if = { limit = { bel132_receives_coalition_choice = no } scope:belalpha39_coalition_war = { add_attacker = scope:belalpha39_coalition_member } }
+     else = { trigger_event = { id = belalpha40.4 days = 1 } }
+    }
+   }
+  }
+ }
+}
+
+belalpha47_muster_coalition_host = {
+ if = {
+  limit = { is_landless_adventurer = yes exists = domicile }
+  domicile.domicile_location = { save_scope_as = bel107_coalition_muster_location }
+ }
+ else = { capital_province = { save_scope_as = bel107_coalition_muster_location } }
+ clear_saved_scope = bel126_temporary_host
+ spawn_army = { save_scope_as = bel126_temporary_host name = belalpha39_free_peoples_host location = scope:bel107_coalition_muster_location origin = scope:bel107_coalition_muster_location inheritable = no war = scope:war uses_supply = no
+  men_at_arms = { type = broadbeam_heavy_infantry men = { value = 1000 multiply = bel33_good_host_factor round = yes } }
+  men_at_arms = { type = firebeard_heavy_infantry men = { value = 1000 multiply = bel33_good_host_factor round = yes } }
+  men_at_arms = { type = falathrim_haven_guard men = { value = 750 multiply = bel33_good_host_factor round = yes } }
+  men_at_arms = { type = laiquendi_scouts men = { value = 750 multiply = bel33_good_host_factor round = yes } }
+  men_at_arms = { type = marchwardens men = { value = 1500 multiply = bel33_good_host_factor round = yes } }
+ }
+ bel126_tag_temporaries = yes
+}
+belalpha39_destroy_angband = {
+ scope:defender = {
+  every_maa_regiment = { destroy_maa_regiment = yes }
+  every_army = { every_army_maa_regiment = { destroy_maa_regiment = yes } }
+ }
+ # Confine devastation to Angband's own de-jure territory, preserving distant lands.
+ title:k_bel_angband = { every_de_jure_county = {
+  if = { limit = { holder.top_liege = scope:defender } add_to_list = belalpha39_angband_counties }
+ } }
+ scope:defender = {
+  every_held_title = { limit = { tier > tier_county OR = { this = title:k_bel_angband this = title:e_bel_angband kingdom = title:k_bel_angband } } add_to_list = belalpha39_angband_titles }
+  every_vassal_or_below = { every_held_title = { limit = { tier > tier_county kingdom = title:k_bel_angband } add_to_list = belalpha39_angband_titles } }
+ }
+ every_in_list = { list = belalpha39_angband_counties
+  every_county_province = {
+   remove_province_modifier = bel15_thangorodrim_defences
+   if = { limit = { has_building = bel09_throne_angband } remove_building = bel09_throne_angband }
+   if = { limit = { has_building = bel15_great_gate_angband } remove_building = bel15_great_gate_angband }
+   if = { limit = { has_building = bel08_thangorodrim_west } remove_building = bel08_thangorodrim_west }
+   if = { limit = { has_building = bel08_thangorodrim_central } remove_building = bel08_thangorodrim_central }
+   if = { limit = { has_building = bel08_thangorodrim_east } remove_building = bel08_thangorodrim_east }
+  }
+  make_settlement_county_wilderness = { COUNTY = this }
+ }
+ every_in_list = { list = belalpha39_angband_titles if = { limit = { exists = holder } holder = { destroy_title = prev } } }
+ scope:defender = { if = { limit = { this = character:bel26_melkor is_alive = yes } death = { death_reason = death_execution killer = scope:attacker } } }
+ character:lineofsauron = { if = { limit = { is_alive = yes } death = { death_reason = death_execution killer = scope:attacker } } }
+}
+
+belalpha44_angband_vassals = {
+ scope:defender = {
+  every_vassal_or_below = {
+   limit = { is_alive = yes is_ruler = yes is_wastelands = no NOT = { this = scope:attacker } }
+   save_temporary_scope_as = belalpha44_angband_vassal
+   scope:war = {
+    if = {
+     limit = {
+      NOT = { any_war_attacker = { this = scope:belalpha44_angband_vassal } }
+      NOT = { any_war_defender = { this = scope:belalpha44_angband_vassal } }
+     }
+     add_defender = scope:belalpha44_angband_vassal
+    }
+   }
+  }
+ }
+}
+
+# Global, title-independent recovery prevents the next king (or a new Angband
+# holder) from immediately launching another coalition when the last war ends.
+bel107_coalition_global_cooldown = {
+ set_global_variable = { name = bel107_coalition_recovery value = yes days = 1825 }
+}
+
+bel107_join_coalition = {
+ save_scope_as = bel107_coalition_joiner
+ if = {
+  limit = { bel107_can_join_coalition = yes }
+  title:k_bel_angband.holder = {
+   random_character_war = {
+    limit = { bel107_joinable_coalition_war = { MEMBER = scope:bel107_coalition_joiner } }
+    add_attacker = scope:bel107_coalition_joiner
+    hidden_effect = { bel119_enforce_ulfang_war_side = yes }
+    scope:bel107_coalition_joiner = {
+     add_prestige = medium_prestige_gain
+     add_legitimacy = minor_legitimacy_gain
+    }
+   }
+  }
+ }
+}

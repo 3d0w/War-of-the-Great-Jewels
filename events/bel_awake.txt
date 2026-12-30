@@ -1,0 +1,174 @@
+﻿namespace = bel_awake
+
+bel_awake.1 = { type = character_event hidden = yes immediate = { bel_awake_fire = yes } }
+bel_awake.2 = {
+ type = character_event window = fullscreen_event theme = court title = bel_awake.2.t desc = bel_awake.2.desc
+ override_background = { reference = wood_elves }
+ trigger = { is_ai = no }
+ option = { name = bel_awake.keep }
+ option = { name = bel_palisor.choose_other trigger = { has_dlc_feature = roads_to_power } trigger_event = bel_palisor.1 }
+ option = { name = bel_awake.play_ermon trigger = { global_var:bel_awake_ermon ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_ermon }
+ option = { name = bel_awake.play_elmir trigger = { global_var:bel_awake_elmir ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_elmir }
+}
+bel_awake.10 = {
+ type = character_event theme = intrigue title = bel_awake.10.t desc = bel_awake.10.desc
+ left_portrait = { character = root } right_portrait = { character = character:bel_awake_fankil }
+ trigger = { bel137_fankil_ready = yes NOT = { has_global_variable = bel117_morgoth_offer_seen } }
+ immediate = {
+  set_global_variable = bel117_morgoth_offer_seen
+  character:bel_awake_fankil = { set_age = character:lineofsauron.age bel_exile21_join = { LEADER = character:bel26_melkor } }
+ }
+ option = { name = bel_awake.send_fankil ai_chance = { base = 100 } set_global_variable = bel137_levy_pending trigger_event = bel_awake.18 }
+ option = { name = bel_awake.decline ai_chance = { base = 0 } }
+}
+bel_awake.11 = { type = character_event hidden = yes trigger = { bel_palisor_battle_enabled = yes } immediate = {
+ global_var:bel_awake_elmir ?= {
+  if = { limit = { is_alive = yes exists = global_var:bel_awake_elmir_camp has_title = global_var:bel_awake_elmir_camp NOT = { has_global_variable = bel117_elmir_audience } }
+   set_global_variable = bel117_elmir_audience
+   trigger_event = bel_awake.12
+  }
+ }
+} }
+bel_awake.19 = { type = character_event hidden = yes
+ trigger = { bel_palisor_battle_enabled = yes NOT = { has_global_variable = bel117_elmir_audience } is_alive = yes is_ruler = no }
+ immediate = {
+  if = { limit = { NOT = { bel137_envoy_free = yes } } trigger_event = { id = bel_awake.19 days = 30 } }
+  else = {
+   global_var:bel_awake_elmir ?= { if = { limit = { is_alive = yes exists = domicile } domicile.domicile_location = { save_scope_as = bel117_camp_location } } }
+   scope:bel117_camp_location ?= { root = { set_location = scope:bel117_camp_location trigger_event = bel_awake.11 } }
+  }
+ }
+}
+bel_awake.12 = {
+ type = character_event theme = intrigue title = bel_awake.12.t desc = bel_awake.12.desc
+ trigger = { bel_palisor_battle_enabled = yes }
+ left_portrait = { character = root } right_portrait = { character = character:bel_awake_fankil }
+ option = { name = bel_awake.accept_shadow ai_chance = { base = 100 } trigger = { bel_awake_can_settle = yes }
+  character:bel_awake_fankil = { current_travel_plan ?= { cancel_travel_plan = yes } }
+  bel_awake_settle = yes
+ }
+ option = { name = bel_awake.refuse_shadow ai_chance = { base = 1 modifier = { factor = 0 bel_awake_can_settle = yes } }
+  character:bel_awake_fankil = { trigger_event = { id = bel_awake.16 days = 1 } }
+  character:bel26_melkor = { trigger_event = bel_awake.13 }
+ }
+}
+bel_awake.13 = { type = character_event theme = intrigue title = bel_awake.13.t desc = bel_awake.13.desc
+ left_portrait = { character = root } option = { name = bel_awake.ack }
+}
+bel_awake.14 = {
+ type = character_event theme = intrigue
+ title = bel_awake.14.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { global_var:bel117_orcs_requested = 50000 } desc = bel120_host_50000_news }
+   triggered_desc = { trigger = { global_var:bel117_orcs_requested = 25000 } desc = bel120_host_25000_news }
+   desc = bel120_host_0_news
+  }
+ }
+ left_portrait = { character = root }
+ right_portrait = { character = character:bel_awake_fankil }
+ option = { name = bel_awake.ack }
+}
+bel_awake.15 = {
+ type = character_event theme = realm title = bel_awake.15.t desc = bel_awake.15.desc
+ left_portrait = { character = root }
+ trigger = { is_ai = no }
+ option = { name = bel_awake.play_elmir }
+ option = { name = bel118_play_fankil trigger = { character:bel_awake_fankil = { is_alive = yes is_landed = yes is_ai = yes } } set_player_character = character:bel_awake_fankil }
+
+}
+bel_awake.16 = {
+ type = character_event hidden = yes trigger = { bel_palisor_battle_enabled = yes }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = bel_awake.16 days = 2 } }
+  else_if = { limit = { character:bel26_melkor ?= { is_alive = yes is_landed = yes } }
+   start_travel_plan = { destination = character:bel26_melkor.capital_province on_arrival_event = bel_awake.17 on_arrival_destinations = last return_trip = no players_use_planner = no }
+  }
+ }
+}
+bel_awake.17 = { type = character_event hidden = yes trigger = { bel_palisor_battle_enabled = yes } immediate = {
+ save_scope_as = bel_awake_returning
+ character:bel26_melkor ?= { if = { limit = { is_alive = yes scope:bel_awake_returning = { is_ruler = no } } add_courtier = scope:bel_awake_returning } }
+} }
+bel_awake.18 = {
+ type = character_event theme = martial title = bel117_palisor_levy_title desc = bel117_palisor_levy_desc
+ left_portrait = { character = root } right_portrait = { character = character:bel_awake_fankil }
+ trigger = { bel137_fankil_ready = yes has_global_variable = bel137_levy_pending }
+ immediate = { remove_global_variable = bel137_levy_pending }
+ option = { name = bel117_palisor_levy_50000 ai_chance = { base = 100 } remove_short_term_gold = 10000 custom_tooltip = bel120_host_50000_tt hidden_effect = { bel117_send_envoy = { COUNT = 50000 } } }
+ option = { name = bel117_palisor_levy_25000 ai_chance = { base = 0 } remove_short_term_gold = 5000 custom_tooltip = bel120_host_25000_tt hidden_effect = { bel117_send_envoy = { COUNT = 25000 } } }
+ option = { name = bel117_palisor_levy_0 ai_chance = { base = 0 } custom_tooltip = bel120_host_0_tt hidden_effect = { bel117_send_envoy = { COUNT = 0 } } }
+}
+bel_awake.20 = {
+ type = character_event theme = elven title = bel_awake.20.t desc = bel_awake.20.desc
+ left_portrait = { character = root } right_portrait = { character = character:bel_palisor_nuin }
+ trigger = { bel137_nuin_ready = yes }
+ immediate = { remove_global_variable = bel137_nuin_offer_pending }
+ option = { name = bel_awake.send_nuin ai_chance = { base = 100 }
+  global_var:bel_awake_ermon.domicile.domicile_location = { save_scope_as = bel137_ermon_site }
+  character:bel_palisor_nuin = {
+   set_global_variable = bel137_nuin_on_mission
+   start_travel_plan = { destination = scope:bel137_ermon_site on_arrival_event = bel_awake.21 on_arrival_destinations = last return_trip = no players_use_planner = no }
+   trigger_event = { id = bel_awake.26 days = 90 }
+  }
+ }
+ option = { name = bel_awake.decline ai_chance = { base = 0 } }
+}
+bel_awake.21 = {
+ type = character_event hidden = yes
+ trigger = { this = character:bel_palisor_nuin is_alive = yes NOT = { has_global_variable = bel137_ermon_audience } }
+ immediate = {
+  remove_global_variable = bel137_nuin_on_mission
+  set_global_variable = bel137_ermon_audience
+  if = { limit = { global_var:bel_awake_ermon ?= { is_alive = yes is_ruler = yes } } global_var:bel_awake_ermon = { trigger_event = bel_awake.22 } }
+  else = { trigger_event = { id = bel_awake.23 days = 1 } }
+ }
+}
+# Same delayed arrival check as Fankil. A normal arrival cancels this callback.
+bel_awake.26 = {
+ type = character_event hidden = yes
+ trigger = {
+  this = character:bel_palisor_nuin is_alive = yes is_ruler = no
+  has_global_variable = bel137_nuin_on_mission NOT = { has_global_variable = bel137_ermon_audience }
+ }
+ immediate = {
+  if = { limit = { NOT = { bel137_envoy_free = yes } } trigger_event = { id = bel_awake.26 days = 30 } }
+  else = {
+   if = { limit = { global_var:bel_awake_ermon ?= { is_alive = yes exists = domicile.domicile_location } }
+    set_location = global_var:bel_awake_ermon.domicile.domicile_location
+   }
+   trigger_event = bel_awake.21
+  }
+ }
+}
+bel_awake.22 = {
+ type = character_event theme = elven title = bel_awake.22.t desc = bel_awake.22.desc
+ left_portrait = { character = root } right_portrait = { character = character:bel_palisor_nuin }
+ after = { character:bel_palisor_nuin = { trigger_event = { id = bel_awake.23 days = 1 } } }
+ option = { name = bel_awake.accept_friends ai_chance = { base = 100 }
+  set_relation_friend = character:bel_palisor_nuin
+  character:lineofnurwe2 ?= {
+   if = { limit = { is_alive = yes }
+    root = { set_relation_friend = character:lineofnurwe2
+     if = { limit = { character:lineofnurwe2 = { is_ruler = yes } }
+      set_global_variable = { name = bel_awake_ermon_pact value = yes }
+      bel_awake_ermon_pact = yes
+     }
+    }
+   }
+  }
+ }
+ option = { name = bel_awake.refuse_friends ai_chance = { base = 0 } }
+}
+bel_awake.23 = { type = character_event hidden = yes immediate = {
+ if = { limit = { is_travelling = yes } trigger_event = { id = bel_awake.23 days = 2 } }
+ else_if = { limit = { title:k_pal_avari.holder ?= { is_alive = yes } }
+  start_travel_plan = { destination = title:k_pal_avari.holder.capital_province on_arrival_event = bel_awake.24 on_arrival_destinations = last return_trip = no players_use_planner = no }
+ }
+} }
+bel_awake.24 = { type = character_event hidden = yes immediate = {
+ save_scope_as = bel_awake_returning_nuin
+ title:k_pal_avari.holder ?= { if = { limit = { is_alive = yes scope:bel_awake_returning_nuin = { is_ruler = no } } add_courtier = scope:bel_awake_returning_nuin } }
+} }
+
+bel_awake.25 = { type = character_event hidden = yes immediate = { bel_awake_finalize_settlement = yes } }

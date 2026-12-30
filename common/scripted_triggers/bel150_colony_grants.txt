@@ -1,0 +1,39 @@
+﻿# Character. Tom and his realm are managed by the native wilderness scripts.
+bel150_colony_character = {
+	is_alive = yes
+	bel130_bombadil_realm = no
+	exists = culture
+	exists = faith
+	is_wastelands = no
+	NOT = { faith = faith:faith_wastelands_pagan }
+}
+
+# Character. Use the same checks for a new ruler and an existing neighbouring vassal.
+bel150_can_receive_colony = {
+	bel150_colony_character = yes
+	trigger_if = {
+		limit = {
+			$TITLE$.title_province = {
+				OR = { has_holding_type = elven_holding has_holding_type = kn_elven_halls_holding }
+			}
+		}
+		bel124_uses_elven_holdings = yes
+	}
+	trigger_else = {
+		bel124_uses_elven_holdings = no
+		trigger_if = {
+			limit = { $TITLE$.title_province = { terrain = halls } }
+			bel147_can_hold_delving = yes
+		}
+	}
+}
+
+# Title. The general and special transfer hooks can run for the same title.
+# A local ruler requires an actual local population and a title still held by the giver.
+bel150_can_generate_local_ruler = {
+	holder = root
+	exists = culture
+	exists = faith
+	NOT = { culture = culture:wastelands }
+	NOT = { faith = faith:faith_wastelands_pagan }
+}

@@ -1,0 +1,11 @@
+﻿l_english:
+ DISPLAY_CURRENT_BELERIAND_HOPE_VALUE: "$elven_hope_situation_sub_region_beleriand$ (#high [Situation.GetSubRegionByKey( 'beleriand' ).MakeScope.Var('beleriand_hope_value').GetValue]#! [hope|E])" 
+ elven_subregion_beleriand: "#V #L Beleriand#!#!"
+ angband_orcs: "Angband Orcs"
+ angband_orcs_collective_noun: "Angband Orcs"
+ angband_orcs_prefix: "Angband"
+ angband_orcs_desc: "#size:15 After the fall of [utumno|E], the Orcs of Angband prospered in the depths of [angband|E] under [sauroncharacter|E], awaiting the return of their master, [morgothcharacter|E].#!"
+ angband_orcs_history_loc: "Descended from the spawn of the [CULTURE.GetName] after the fall of [utumno|E], in the [yearofthetreesage|E]."
+ bel_first_age_beleriand: "Beleriand"
+ elven_hope_situation_sub_region_beleriand: "Beleriand"
+ elven_hope_situation_sub_region_beleriand_desc: "The realms of Beleriand beneath the stars, filled with hope for the return of light."

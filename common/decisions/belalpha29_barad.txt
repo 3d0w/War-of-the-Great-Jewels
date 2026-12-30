@@ -1,0 +1,8 @@
+belalpha29_resume_barad = {
+ picture = { reference = gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds }
+ desc = belalpha29_resume_barad_desc selection_tooltip = belalpha29_resume_barad_tooltip confirm_text = belalpha29_resume_barad_confirm
+ is_shown = { game_start_date = 4972.1.1 has_character_flag = belalpha29_barad_journey NOT = { has_character_flag = belalpha29_barad_settled } }
+ is_valid = { is_travelling = no is_in_army = no is_imprisoned = no belalpha29_barad_available = yes }
+ effect = { belalpha29_begin_barad = yes }
+ ai_check_interval = 7 ai_will_do = { base = 100 }
+}

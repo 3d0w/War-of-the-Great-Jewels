@@ -1,0 +1,7 @@
+﻿bel118_triple_waiting = {
+ OR = {
+  AND = { NOT = { has_global_variable = bel117_raid_falas_result } NOT = { has_global_variable = bel118_raid_falas_engaged } }
+  AND = { NOT = { has_global_variable = bel117_raid_doriath_result } NOT = { has_global_variable = bel118_raid_doriath_engaged } }
+  AND = { NOT = { has_global_variable = bel117_raid_ossiriand_result } NOT = { has_global_variable = bel118_raid_ossiriand_engaged } }
+ }
+}

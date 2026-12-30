@@ -1,0 +1,16 @@
+namespace = belalpha36
+# All army creation runs with the receiving character as event ROOT. At peace
+# CK3 creates unraised event troops; totals must include those, not just map armies.
+belalpha36.80 = { type = character_event hidden = yes immediate = { belalpha38_begin_merge = { DONOR = character:lineoffinwe5 RECIPIENT = root } } }
+belalpha36.81 = { type = character_event hidden = yes immediate = { } }
+belalpha36.82 = { type = character_event hidden = yes immediate = { } }
+belalpha36.84 = { type = character_event theme = elven title = belalpha36.84.t desc = belalpha36.84.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineoffinwe5 }
+ option = { name = belalpha36.84.a }
+}
+belalpha36.85 = { type = character_event hidden = yes immediate = {
+ # Preserve both original camps if native troop creation has not completed.
+ # A later retry can proceed without erasing Fingolfin's surviving host.
+ remove_global_variable = belalpha36_merge_pending
+ character:lineoffinwe5 = { remove_character_flag = belalpha35_acceptance_pending }
+} }

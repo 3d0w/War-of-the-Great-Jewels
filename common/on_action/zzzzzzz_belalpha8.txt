@@ -1,0 +1,7 @@
+on_game_start = { on_actions = { belalpha8_startup } }
+on_game_start_after_lobby = { on_actions = { belalpha8_after_lobby } }
+belalpha8_startup = { trigger = { bel1497_early_start_trigger = yes } effect = { belalpha8_family_appearance = yes belalpha8_early_artifacts = yes belalpha9_belegost_nimphelos = yes belalpha11_grond = yes belalpha11_dolmed = yes belalpha12_startup = yes belalpha16_umaiar_court = yes belalpha17_dwarven_families = yes belalpha18_unique_vala_global = yes } }
+belalpha8_after_lobby = { trigger = { bel1497_early_start_trigger = yes } effect = {
+ belalpha8_family_appearance = yes belalpha8_early_artifacts = yes belalpha9_belegost_nimphelos = yes belalpha11_grond = yes belalpha11_dolmed = yes belalpha12_startup = yes belalpha16_umaiar_court = yes belalpha17_dwarven_families = yes belalpha18_unique_vala_global = yes belalpha12_trade_initial = yes
+ character:lineofelwe1 = { trigger_event = { id = belalpha8_setup.1 days = 3 } }
+} }

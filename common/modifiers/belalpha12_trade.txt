@@ -1,0 +1,26 @@
+belalpha12_trade_doriath = {
+ icon = economy_positive
+ development_growth_factor = small_development_growth_gain
+ monthly_income_mult = 0.1
+ stewardship = 1
+ diplomacy = 1
+}
+belalpha12_trade_belegost = {
+ icon = economy_positive
+ development_growth_factor = small_development_growth_gain
+ monthly_income_mult = 0.1
+ stewardship = 1
+ build_gold_cost = -0.2
+ build_speed = -0.2
+}
+belalpha12_trade_nogrod = {
+ icon = economy_positive
+ development_growth_factor = small_development_growth_gain
+ monthly_income_mult = 0.1
+ martial = 1
+ maa_damage_mult = 0.2
+ maa_toughness_mult = 0.2
+ maa_pursuit_mult = 0.2
+ maa_screen_mult = 0.2
+ maa_siege_value_mult = 0.2
+}

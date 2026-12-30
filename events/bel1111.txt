@@ -1,0 +1,52 @@
+﻿namespace = bel1111
+
+bel1111.1 = {
+ type = character_event
+ theme = elven
+ title = bel1111.1.t
+ desc = bel1111.1.desc
+ left_portrait = { character = character:lineoffingolfin2 animation = sadness }
+ right_portrait = character:lineofmalantur11
+ immediate = {
+  add_character_flag = bel1111_crossing_resolved
+  remove_character_flag = bel1111_crossing_draft
+  if = { limit = { has_global_variable = bel42_with_fingolfin } character:elewen_himring = { trigger_event = bel41.9 } }
+  if = { limit = { has_global_variable = bel41_ice } character:lineoffinwe8 = { trigger_event = bel41.9 } }
+  custom_tooltip = bel1113_crossing_losses_tt
+  hidden_effect = { if = { limit = { has_global_variable = bel39_betrayed NOT = { has_character_flag = bel111_ice_loss_applied } } bel39_pay = { N = 6000 } } bel1112_remove_crossing_guard = yes }
+  character:lineofmalantur11 ?= {
+   if = { limit = { is_alive = yes is_courtier_of = character:lineoffinwe5 } death = { death_reason = death_drowned } }
+  }
+ }
+ option = { name = bel1111.1.a hidden_effect = { trigger_event = { id = bel1111.3 days = 1 } } }
+}
+
+bel1111.2 = {
+ type = character_event hidden = yes
+ trigger = { has_title = title:e_noldor }
+ immediate = { bel1111_noldor_throne = yes bel1111_renew_feanorian_oaths = yes }
+}
+
+bel1111.3 = {
+ type = character_event hidden = yes
+ immediate = { bel1112_remove_crossing_guard = yes trigger_event = belalpha36.1 }
+}
+
+bel1111.4 = {
+ type = character_event hidden = yes
+ immediate = { bel1112_elewen_finrod = yes }
+}
+
+# Scripted renewal also covers an engine recalculation after tribute is established.
+bel1111.5 = {
+ type = character_event hidden = yes
+ trigger = {
+  this = character:lineoffeanor1 has_global_variable = bel1112_maedhros_pact
+  is_alive = yes character:lineoffinwe5 = { is_alive = yes }
+ }
+ immediate = {
+  bel1112_maintain_maedhros_pact = yes
+  trigger_event = { id = bel1111.5 days = 7 }
+ }
+}
+

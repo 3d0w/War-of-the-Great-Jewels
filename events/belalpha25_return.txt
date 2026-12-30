@@ -1,0 +1,19 @@
+﻿namespace = belalpha25
+belalpha25.1 = {
+ type = character_event hidden = yes
+ trigger = { this = character:lineoffinwe3 is_alive = yes has_character_flag = belalpha25_returning }
+ immediate = {
+  if = { limit = { OR = { any_army = { is_army_in_combat = yes } exists = current_travel_plan is_travelling = yes } }
+   trigger_event = { id = belalpha25.1 days = 1 }
+  }
+  else = {
+   every_army = { set_army_location = province:8207 }
+   if = { limit = { exists = domicile NOT = { domicile.domicile_location = province:8207 } }
+    domicile = { move_domicile = province:8207 }
+   }
+   bel133_camp_arrival = yes
+   remove_character_flag = belalpha25_returning
+   add_character_flag = belalpha25_returned
+  }
+ }
+}

@@ -1,0 +1,64 @@
+﻿# Scope: Túvo. Preserve his last county until the engine has processed the death.
+# Both the choice and on_death can run on the same day. One request suffices.
+bel160_abandon_halls_effect = {
+ if = {
+  limit = {
+   game_start_date = 5118.3.20
+   this = character:lineofnurwe2
+   title:c_tz_15 = {
+    NOR = { has_variable = bel160_burial_pending has_variable = bel160_tomb_site }
+    OR = {
+     holder = character:lineofnurwe2
+     AND = { has_variable = bel160_halls_inheritor var:bel160_halls_inheritor = holder }
+    }
+   }
+  }
+  title:c_tz_15 = { set_variable = { name = bel160_burial_pending value = yes days = 3 } }
+ }
+}
+
+# Scope: c_tz_15. The Halls are a single barony, not a colony on the heir's
+# upkeep roll. Use the wilderness transfer without deducting an unrelated colony.
+bel160_return_halls_to_wilderness = {
+ remove_variable = bel160_burial_pending
+ if = { limit = { has_variable = bel160_halls_inheritor } remove_variable = bel160_halls_inheritor }
+ if = {
+  limit = { NOT = { holder = character:k_wastelands_holder } }
+  create_title_and_vassal_change = { type = returned save_scope_as = bel160_halls_return }
+  change_title_holder = { holder = character:k_wastelands_holder change = scope:bel160_halls_return take_baronies = yes }
+  resolve_title_and_vassal_change = scope:bel160_halls_return
+ }
+ if = {
+  limit = { holder = character:k_wastelands_holder }
+  set_county_culture = culture:wastelands
+  set_county_faith = faith:faith_wastelands_pagan
+  lotr_reset_or_generate_coa = yes
+  title_province = {
+   if = {
+    limit = { NOT = { has_holding_type = wastelands_holding } }
+    set_holding_type = wastelands_holding
+   }
+  }
+  change_development_level = -100
+  if = { limit = { has_county_modifier = block_settlement_ability } remove_county_modifier = block_settlement_ability }
+ }
+}
+
+# Never replace a different landmark or change ownership on recolonisation.
+bel160_preserve_tomb = {
+ if = {
+  limit = {
+   character:lineofnurwe2 = { is_alive = no }
+   title:c_tz_15 = { has_variable = bel160_tomb_site }
+   province:10734 = {
+    has_holding = yes
+    has_special_building = no
+    NOT = { has_building = bel160_tuvo_tomb }
+   }
+  }
+  province:10734 = {
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = bel160_tuvo_tomb }
+   add_special_building = bel160_tuvo_tomb
+  }
+ }
+}

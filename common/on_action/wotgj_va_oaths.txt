@@ -1,0 +1,31 @@
+﻿# Scheduled only by an actual settlement. No yearly or game-start hooks.
+
+wotgj_va_check_feanorians = {
+ trigger = {
+  is_alive = yes is_landed = yes highest_held_title_tier >= tier_kingdom
+  has_character_flag = wotgj_va_pending_feanorians
+ }
+ effect = {
+  save_scope_as = wotgj_va_lord
+  if = { limit = { this = character:lineoffinwe3 } wotgj_va_recheck_duke = { SON = lineoffeanor1 DUCHY = d_bel_himring } }
+  wotgj_va_recheck_duke = { SON = lineoffeanor2 DUCHY = d_belalpha33_maglor_gap }
+  wotgj_va_recheck_duke = { SON = lineoffeanor3 DUCHY = d_bel_aglon }
+  wotgj_va_recheck_duke = { SON = lineoffeanor4 DUCHY = d_bel_helevorn }
+  wotgj_va_recheck_duke = { SON = lineoffeanor6 DUCHY = d_bel_dor_dinen }
+  wotgj_va_recheck_duke = { SON = lineoffeanor8 DUCHY = d_estolad }
+  wotgj_va_recheck_duke = { SON = lineoffeanor9 DUCHY = d_bel_himlad }
+ }
+}
+
+wotgj_va_check_finarfin = {
+ trigger = {
+  is_alive = yes is_landed = yes highest_held_title_tier >= tier_kingdom
+  has_character_flag = wotgj_va_pending_finarfin
+ }
+ effect = {
+  save_scope_as = wotgj_va_lord
+  wotgj_va_recheck_duke = { SON = lineoffinarfin1 DUCHY = d_bel_eithel_sirion }
+  wotgj_va_recheck_duke = { SON = lineoffinarfin2 DUCHY = d_dorthonion }
+  wotgj_va_recheck_duke = { SON = lineoffinarfin4 DUCHY = d_ladros }
+ }
+}

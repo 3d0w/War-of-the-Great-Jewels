@@ -1,0 +1,54 @@
+﻿# This army is paid for at the audience. It does not use any of Morgoth’s regiments.
+bel120_raise_fankil_host = {
+ if = {
+  limit = { has_title = title:d_bel_hildorien has_title = title:c_bel_hildorien NOT = { has_character_flag = bel120_fankil_host_raised } }
+  add_character_flag = bel120_fankil_host_raised
+  belalpha38_evil_difficulty = yes
+  if = {
+   limit = { global_var:bel117_orcs_requested = 50000 }
+   spawn_army = {
+    name = bel_palisor_orc_host location = province:10754 origin = province:10754
+    uses_supply = no inheritable = yes
+    men_at_arms = { type = belalpha16_orc_rabble men = { value = 16000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_warriors men = { value = 12000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_archers men = { value = 10000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_pikemen men = { value = 4800 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_trackers men = { value = 3200 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_wargrider_scouts men = { value = 2800 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_angband_trolls men = { value = 1080 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = bel1113_angband_siege_tower men = { value = 120 multiply = bel33_evil_host_factor round = yes } }
+   }
+  }
+  else_if = {
+   limit = { global_var:bel117_orcs_requested = 25000 }
+   spawn_army = {
+    name = bel_palisor_orc_host location = province:10754 origin = province:10754
+    uses_supply = no inheritable = yes
+    men_at_arms = { type = belalpha16_orc_rabble men = { value = 8000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_warriors men = { value = 6000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_archers men = { value = 5000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_pikemen men = { value = 2400 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_trackers men = { value = 1600 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_wargrider_scouts men = { value = 1400 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_angband_trolls men = { value = 540 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = bel1113_angband_siege_tower men = { value = 60 multiply = bel33_evil_host_factor round = yes } }
+   }
+  }
+ }
+}
+
+bel120_nerdanel_stays_in_aman = {
+ if = {
+  limit = {
+   bel1497_early_start_trigger = yes
+   character:lineofmahtan3 = { is_alive = yes is_ruler = no is_imprisoned = no }
+   title:k_tirion.holder ?= { is_alive = yes }
+  }
+  title:k_tirion.holder = {
+   save_temporary_scope_as = bel120_tirion_court
+   if = { limit = { character:lineofmahtan3 = { NOT = { is_courtier_of = scope:bel120_tirion_court } } }
+    add_courtier = character:lineofmahtan3
+   }
+  }
+ }
+}

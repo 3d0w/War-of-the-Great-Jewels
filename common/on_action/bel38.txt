@@ -1,0 +1,11 @@
+﻿on_game_start_after_lobby = { on_actions = { bel38_repair } }
+quarterly_playable_pulse = { on_actions = { bel38_repair_camp } }
+bel38_repair_camp = { trigger = { bel_pre_exile_bookmark = yes OR = { this = character:lineofolwe1 this = character:elewen_himring this = character:lineoffinwe3 this = character:lineoffeanor1 this = character:lineoffinwe5 this = character:lineoffinwe8 this = character:bel26_melkor this = character:lineofsauron } } effect = { bel38_camp = yes } }
+bel38_repair = { trigger = { bel_pre_exile_bookmark = yes } effect = {
+ character:lineoffinwe3 ?= { bel38_camp = yes }
+ character:lineoffeanor1 ?= { bel38_camp = yes }
+ character:lineoffinwe5 ?= { bel38_camp = yes }
+ character:lineoffinwe8 ?= { bel38_camp = yes }
+ character:bel26_melkor ?= { bel38_camp = yes }
+ character:lineofsauron ?= { bel38_camp = yes }
+} }

@@ -1,0 +1,219 @@
+﻿namespace = bel132_gondolin
+
+bel132_gondolin.1 = {
+ type = character_event
+ title = bel132_gondolin.1.t
+ desc = bel132_gondolin.1.desc
+ theme = intrigue
+ left_portrait = { character = root animation = scheme }
+ trigger = { has_character_flag = bel132_gondolin_choosing bel132_gondolin_can_search = yes }
+
+ immediate = {
+  save_scope_as = bel132_gondolin_patron
+  save_scope_value_as = { name = bel132_gondolin_slot_1 value = no }
+  ordered_in_list = {
+   variable = bel132_gondolin_candidates
+   limit = { bel132_gondolin_agent_eligible = yes }
+   order_by = intrigue
+   max = 1
+   check_range_bounds = no
+   save_scope_as = bel132_gondolin_candidate_1
+   root = { save_scope_value_as = { name = bel132_gondolin_slot_1 value = yes } }
+  }
+  if = {
+   limit = { scope:bel132_gondolin_slot_1 = yes }
+   remove_list_variable = { name = bel132_gondolin_candidates target = scope:bel132_gondolin_candidate_1 }
+  }
+  save_scope_value_as = { name = bel132_gondolin_slot_2 value = no }
+  ordered_in_list = {
+   variable = bel132_gondolin_candidates
+   limit = { bel132_gondolin_agent_eligible = yes }
+   order_by = intrigue
+   max = 1
+   check_range_bounds = no
+   save_scope_as = bel132_gondolin_candidate_2
+   root = { save_scope_value_as = { name = bel132_gondolin_slot_2 value = yes } }
+  }
+  if = {
+   limit = { scope:bel132_gondolin_slot_2 = yes }
+   remove_list_variable = { name = bel132_gondolin_candidates target = scope:bel132_gondolin_candidate_2 }
+  }
+  save_scope_value_as = { name = bel132_gondolin_slot_3 value = no }
+  ordered_in_list = {
+   variable = bel132_gondolin_candidates
+   limit = { bel132_gondolin_agent_eligible = yes }
+   order_by = intrigue
+   max = 1
+   check_range_bounds = no
+   save_scope_as = bel132_gondolin_candidate_3
+   root = { save_scope_value_as = { name = bel132_gondolin_slot_3 value = yes } }
+  }
+  if = {
+   limit = { scope:bel132_gondolin_slot_3 = yes }
+   remove_list_variable = { name = bel132_gondolin_candidates target = scope:bel132_gondolin_candidate_3 }
+  }
+  save_scope_value_as = { name = bel132_gondolin_slot_4 value = no }
+  ordered_in_list = {
+   variable = bel132_gondolin_candidates
+   limit = { bel132_gondolin_agent_eligible = yes }
+   order_by = intrigue
+   max = 1
+   check_range_bounds = no
+   save_scope_as = bel132_gondolin_candidate_4
+   root = { save_scope_value_as = { name = bel132_gondolin_slot_4 value = yes } }
+  }
+  if = {
+   limit = { scope:bel132_gondolin_slot_4 = yes }
+   remove_list_variable = { name = bel132_gondolin_candidates target = scope:bel132_gondolin_candidate_4 }
+  }
+ }
+ option = {
+  name = bel132_gondolin.1.pick_1
+  trigger = {
+   scope:bel132_gondolin_slot_1 = yes
+   scope:bel132_gondolin_candidate_1 ?= { bel132_gondolin_agent_eligible = yes }
+  }
+  show_as_tooltip = {
+   scope:bel132_gondolin_candidate_1 = { add_character_modifier = { modifier = bel132_gondolin_searching_modifier days = 366 } }
+  }
+  hidden_effect = {
+   scope:bel132_gondolin_candidate_1 = { save_scope_as = bel132_gondolin_agent }
+   bel132_gondolin_dispatch_agent = yes
+  }
+ }
+ option = {
+  name = bel132_gondolin.1.pick_2
+  trigger = {
+   scope:bel132_gondolin_slot_2 = yes
+   scope:bel132_gondolin_candidate_2 ?= { bel132_gondolin_agent_eligible = yes }
+  }
+  show_as_tooltip = {
+   scope:bel132_gondolin_candidate_2 = { add_character_modifier = { modifier = bel132_gondolin_searching_modifier days = 366 } }
+  }
+  hidden_effect = {
+   scope:bel132_gondolin_candidate_2 = { save_scope_as = bel132_gondolin_agent }
+   bel132_gondolin_dispatch_agent = yes
+  }
+ }
+ option = {
+  name = bel132_gondolin.1.pick_3
+  trigger = {
+   scope:bel132_gondolin_slot_3 = yes
+   scope:bel132_gondolin_candidate_3 ?= { bel132_gondolin_agent_eligible = yes }
+  }
+  show_as_tooltip = {
+   scope:bel132_gondolin_candidate_3 = { add_character_modifier = { modifier = bel132_gondolin_searching_modifier days = 366 } }
+  }
+  hidden_effect = {
+   scope:bel132_gondolin_candidate_3 = { save_scope_as = bel132_gondolin_agent }
+   bel132_gondolin_dispatch_agent = yes
+  }
+ }
+ option = {
+  name = bel132_gondolin.1.pick_4
+  trigger = {
+   scope:bel132_gondolin_slot_4 = yes
+   scope:bel132_gondolin_candidate_4 ?= { bel132_gondolin_agent_eligible = yes }
+  }
+  show_as_tooltip = {
+   scope:bel132_gondolin_candidate_4 = { add_character_modifier = { modifier = bel132_gondolin_searching_modifier days = 366 } }
+  }
+  hidden_effect = {
+   scope:bel132_gondolin_candidate_4 = { save_scope_as = bel132_gondolin_agent }
+   bel132_gondolin_dispatch_agent = yes
+  }
+ }
+ option = {
+  name = bel132_gondolin.1.next
+  trigger = { any_in_list = { variable = bel132_gondolin_candidates bel132_gondolin_agent_eligible = yes } }
+  trigger_event = bel132_gondolin.1
+ }
+ option = {
+  name = bel132_gondolin.1.cancel
+  remove_character_flag = bel132_gondolin_choosing
+  clear_variable_list = bel132_gondolin_candidates
+ }
+}
+
+bel132_gondolin.2 = {
+ type = character_event
+ hidden = yes
+ immediate = { bel132_gondolin_finish_search = yes }
+}
+
+bel132_gondolin.6 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_variable = bel132_gondolin_active_patron }
+ immediate = {
+  var:bel132_gondolin_active_patron ?= { bel132_gondolin_finish_search = yes }
+  bel132_gondolin_release_agent = yes
+ }
+}
+
+bel132_gondolin.3 = {
+ type = character_event
+ title = bel132_gondolin.3.t
+ desc = bel132_gondolin.3.desc
+ theme = intrigue
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:bel132_gondolin_agent animation = personality_rational }
+ option = { name = bel132_gondolin.3.a }
+}
+
+bel132_gondolin.4 = {
+ type = character_event
+ title = bel132_gondolin.4.t
+ desc = bel132_gondolin.4.desc
+ theme = intrigue
+ left_portrait = { character = root animation = personality_rational }
+ option = { name = bel132_gondolin.4.a }
+}
+
+bel132_gondolin.5 = {
+ type = character_event
+ title = bel132_gondolin.5.t
+ desc = bel132_gondolin.5.desc
+ theme = intrigue
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:bel132_gondolin_agent animation = personality_rational }
+ option = { name = bel132_gondolin.5.a }
+}
+
+bel132_gondolin.7 = {
+ type = character_event
+ title = bel132_gondolin.7.t
+ desc = bel132_gondolin.7.desc
+ theme = war
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = character:bel26_melkor animation = personality_bold }
+ option = { name = bel132_gondolin.7.a }
+}
+
+bel132_gondolin.8 = {
+ type = character_event
+ title = bel132_gondolin.8.t
+ desc = bel132_gondolin.8.desc
+ theme = war
+ left_portrait = { character = root animation = personality_rational }
+ option = { name = bel132_gondolin.8.a }
+}
+
+bel132_gondolin.9 = {
+ type = character_event
+ title = bel132_gondolin.9.t
+ desc = bel132_gondolin.9.desc
+ theme = intrigue
+ left_portrait = { character = root animation = personality_rational }
+ option = { name = bel132_gondolin.9.a }
+}
+
+bel132_gondolin.10 = {
+ type = character_event
+ title = bel130_morgoth_title
+ desc = bel130_morgoth_desc
+ theme = intrigue
+ left_portrait = { character = root }
+ right_portrait = { character = character:lineoffingolfin2 }
+ option = { name = bel130_morgoth_ack }
+}

@@ -1,0 +1,12 @@
+﻿namespace = bel_exile21
+
+bel_exile21.1 = {
+ type = character_event
+ window = fullscreen_event
+ theme = dread
+ title = bel_exile21.1.t
+ desc = bel_exile21.1.desc
+ 
+ override_background = { reference = wilderness_volcanic }
+ option = { name = bel_exile21.1.a }
+}

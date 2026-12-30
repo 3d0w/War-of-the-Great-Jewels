@@ -1,0 +1,8 @@
+﻿# Soldiers in the seven divisions of the 1490 introduction.
+bel19_initial_orc_rabble = { value = 40000 if = { limit = { has_global_variable = bel33_scaled_angband } multiply = bel33_evil_host_factor } }
+bel19_initial_orc_warriors = { value = 40000 if = { limit = { has_global_variable = bel33_scaled_angband } multiply = bel33_evil_host_factor } }
+bel19_initial_orc_archers = { value = 30000 if = { limit = { has_global_variable = bel33_scaled_angband } multiply = bel33_evil_host_factor } }
+bel19_initial_orc_pikemen = { value = 20000 if = { limit = { has_global_variable = bel33_scaled_angband } multiply = bel33_evil_host_factor } }
+bel19_initial_orc_trackers = { value = 10000 if = { limit = { has_global_variable = bel33_scaled_angband } multiply = bel33_evil_host_factor } }
+bel19_initial_wargrider_scouts = { value = 9100 if = { limit = { has_global_variable = bel33_scaled_angband } multiply = bel33_evil_host_factor } }
+bel19_initial_angband_trolls = { value = 900 if = { limit = { has_global_variable = bel33_scaled_angband } multiply = bel33_evil_host_factor } }

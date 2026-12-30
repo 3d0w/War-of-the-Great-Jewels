@@ -1,0 +1,56 @@
+﻿wpc_kn_sappers_decision = {
+ title = wpc_kn_sappers_decision
+ desc = wpc_kn_sappers_decision_desc
+ selection_tooltip = wpc_kn_sappers_tt
+ confirm_text = wpc_kn_sappers_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_orcs_02.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 89
+ is_shown = { wpc_kn_sappers_open = yes }
+ is_valid = {
+  wpc_defence_free = yes
+  custom_tooltip = { text = wpc_kn_sappers_recipient_tt wpc_kn_sappers_recipient = yes }
+ }
+ cost = { gold = 200 prestige = 150 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_kn_sappers_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_kn_sappers_open = yes
+     wpc_defence_free = yes
+     wpc_kn_sappers_recipient = yes
+    }
+    title:d_wpc_kn_01 = { set_variable = wpc_kn_sappers_sent }
+    save_scope_as = wpc_kn_sappers_sender
+    # A special contingent. This does not grant the Pit doctrine or unlock recruitment.
+    title:c_bel166_echo_01.holder = {
+     spawn_army = {
+      name = wpc_kn_sappers_army
+      location = capital_province
+      origin = capital_province
+      uses_supply = no
+      inheritable = yes
+      men_at_arms = { type = goblin_underminers men = 400 }
+     }
+     if = {
+      limit = { is_ai = no }
+      send_interface_toast = {
+       type = event_toast_effect_neutral
+       title = wpc_kn_sappers_arrival
+       left_icon = scope:wpc_kn_sappers_sender
+       custom_tooltip = wpc_kn_sappers_arrival_tt
+      }
+     }
+    }
+    # The donor earns the points. This can start the war immediately.
+    wpc_record_move = { KIND = underminers POINTS = 8 }
+   }
+   else = { add_gold = 200 add_prestige = 150 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active wpc_kn_sappers_open = yes }
+ ai_will_do = { base = 100 modifier = { factor = 0 OR = { gold < 200 prestige < 150 } } }
+}

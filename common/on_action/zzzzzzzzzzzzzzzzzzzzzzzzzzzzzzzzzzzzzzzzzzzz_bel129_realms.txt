@@ -1,0 +1,98 @@
+﻿on_game_start_after_lobby = { on_actions = { bel129_early_realms_setup } }
+quarterly_playable_pulse = { on_actions = { bel129_renew_forest_alliance } }
+
+bel129_early_realms_setup = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = {
+  character:lineoflenwe1 ?= {
+   if = { limit = { has_title = title:k_lothlorien has_title = title:c_caras_galadhon }
+    set_primary_title_to = title:k_lothlorien
+    set_capital_county = title:c_caras_galadhon
+   }
+  }
+  character:lineofbelweg4 ?= {
+   if = { limit = { is_alive = yes has_title = title:d_west_bight }
+    bel118_sworn_to = { LIEGE = character:lineoflenwe1 }
+   }
+  }
+  bel131_prepare_carrock = yes
+  bel131_seed_amon_ereb = yes
+  character:bel129_elinel ?= {
+   if = {
+    limit = { is_alive = yes }
+    set_immortal_age = 32
+    if = { limit = { bel1497_early_start_trigger = yes is_ruler = no NOT = { employer = character:lineoflenwe1 } }
+     character:lineoflenwe1 = { add_courtier = character:bel129_elinel }
+    }
+   }
+  }
+character:bel129_tiriel ?= {
+   if = {
+    limit = { is_alive = yes }
+    set_immortal_age = 28
+    if = { limit = { bel1497_early_start_trigger = yes is_ruler = no NOT = { employer = character:lineoflenwe1 } }
+     character:lineoflenwe1 = { add_courtier = character:bel129_tiriel }
+    }
+   }
+  }
+  character:bel129_calandor ?= {
+   if = {
+    limit = { is_alive = yes }
+    set_immortal_age = 30
+    if = { limit = { bel1497_early_start_trigger = yes is_ruler = no NOT = { employer = character:lineoflenwe1 } }
+     character:lineoflenwe1 = { add_courtier = character:bel129_calandor }
+    }
+   }
+  }
+  character:bel129_faelwen ?= {
+   if = {
+    limit = { is_alive = yes }
+    set_immortal_age = 27
+    if = { limit = { bel1497_early_start_trigger = yes is_ruler = no NOT = { employer = character:lineoflenwe1 } }
+     character:lineoflenwe1 = { add_courtier = character:bel129_faelwen }
+    }
+   }
+  }
+   
+  if = { limit = { game_start_date = 5118.3.20 }
+   character:bel129_elinel ?= {
+    if = { limit = { is_alive = yes has_title = title:d_emyn_i_firith has_title = title:c_amarthrynd }
+     set_primary_title_to = title:d_emyn_i_firith
+     set_capital_county = title:c_amarthrynd
+    }
+   }
+character:bel129_tiriel ?= {
+    if = { limit = { is_alive = yes has_title = title:c_beraland }
+     set_primary_title_to = title:c_beraland
+     set_capital_county = title:c_beraland
+    }
+   }
+   character:bel129_calandor ?= {
+    if = { limit = { is_alive = yes has_title = title:c_linnathon }
+     set_primary_title_to = title:c_linnathon
+     set_capital_county = title:c_linnathon
+    }
+   }
+   character:bel129_faelwen ?= {
+    if = { limit = { is_alive = yes has_title = title:c_forbardh }
+     set_primary_title_to = title:c_forbardh
+     set_capital_county = title:c_forbardh
+    }
+   }
+   
+   character:bel129_bregan ?= {
+    if = { limit = { is_alive = yes has_title = title:d_hairavercien has_title = title:c_cirith_nimrais }
+     set_primary_title_to = title:d_hairavercien
+     set_capital_county = title:c_cirith_nimrais
+    }
+   }
+   lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:bel129_elinel }
+   bel129_keep_angaladh_alliance = yes
+  }
+ }
+}
+
+bel129_renew_forest_alliance = {
+ trigger = { game_start_date = 5118.3.20 OR = { this = character:bel129_elinel this = character:lineoflenwe1 } }
+ effect = { bel129_keep_angaladh_alliance = yes }
+}

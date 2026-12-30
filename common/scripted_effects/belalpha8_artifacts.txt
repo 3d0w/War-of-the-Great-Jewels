@@ -1,0 +1,68 @@
+belalpha8_early_artifacts = {
+ if = { limit = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+  # Cleanup is limited to explicitly tagged invented blades, not native weapons.
+  every_living_character = {
+   every_character_artifact = { limit = { has_variable = belalpha3_feanorian_sword } destroy_artifact = this }
+   if = { limit = { NOT = { this = character:lineoffinarfin1 } } every_character_artifact = { limit = { has_variable = ring_barahir } destroy_artifact = this } }
+   if = { limit = { NOT = { this = character:lineoffeanor2 } } every_character_artifact = { limit = { has_variable = silver_harp } destroy_artifact = this } }
+  }
+ character:lineoffinarfin1 = { if = { limit = { is_alive = yes }
+  every_character_artifact = { limit = { has_variable = ring_barahir NOT = { has_variable = belalpha8_current_form } } destroy_artifact = this }
+  if = { limit = { NOT = { any_character_artifact = { has_variable = ring_barahir has_variable = belalpha8_current_form } } }
+   save_scope_as = owner
+   set_artifact_rarity_illustrious = yes
+   create_artifact = { 
+		name = belalpha8_finrod_ring_name
+		description = belalpha8_finrod_ring_desc
+		type = miscellaneous
+		template = belalpha8_finrod_ring_template
+		visuals = ring_barahir
+		wealth = scope:wealth
+		quality = scope:quality
+		
+		modifier = ring_barahir_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	
+ history = { type = created actor = character:lineoffinarfin1 recipient = character:lineoffinarfin1 }
+ }
+   scope:newly_created_artifact = {
+    set_owner = { target = scope:owner generate_history = no }
+    set_variable = ring_barahir set_variable = belalpha8_current_form
+    set_variable = elven set_variable = historical_unique_artifact set_variable = ai_ungiftable
+    equip_artifact_to_owner_replace = yes
+   }
+  }
+  every_character_artifact = { limit = { has_variable = ring_barahir } set_artifact_name = belalpha8_finrod_ring_name set_artifact_description = belalpha8_finrod_ring_desc equip_artifact_to_owner_replace = yes }
+ } }
+ character:lineoffeanor2 = { if = { limit = { is_alive = yes }
+  every_character_artifact = { limit = { has_variable = silver_harp NOT = { has_variable = belalpha8_current_form } } destroy_artifact = this }
+  if = { limit = { NOT = { any_character_artifact = { has_variable = silver_harp has_variable = belalpha8_current_form } } }
+   save_scope_as = owner
+   set_artifact_rarity_illustrious = yes
+   create_artifact = { 
+		name = silver_harp_name
+		description = belalpha8_maglor_harp_desc
+		type = miscellaneous
+		visuals = belalpha8_silver_harp_trinket
+		template = silver_harp_template
+		wealth = scope:wealth
+		quality = scope:quality
+		
+		modifier = silver_harp_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	
+ history = { type = created actor = character:lineoffeanor2 recipient = character:lineoffeanor2 }
+ }
+   scope:newly_created_artifact = {
+    set_owner = { target = scope:owner generate_history = no }
+    set_variable = silver_harp set_variable = belalpha8_current_form
+    set_variable = elven set_variable = historical_unique_artifact set_variable = ai_ungiftable
+    equip_artifact_to_owner_replace = yes
+   }
+  }
+  every_character_artifact = { limit = { has_variable = silver_harp } set_artifact_name = silver_harp_name set_artifact_description = belalpha8_maglor_harp_desc equip_artifact_to_owner_replace = yes }
+ } }
+ }
+}

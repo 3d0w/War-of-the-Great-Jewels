@@ -1,0 +1,56 @@
+﻿on_game_start = { on_actions = { bel1216_angband_start } }
+on_game_start_after_lobby = { on_actions = { bel1216_angband_start } }
+
+bel1216_angband_start = {
+ trigger = {
+  OR = {
+   bel_pre_exile_bookmark = yes
+   game_start_date = 4972.1.1
+   game_start_date = 5118.3.20
+  }
+ }
+ effect = {
+  if = {
+   limit = { bel_pre_exile_bookmark = yes }
+   character:lineofsauron = { save_scope_as = bel1216_angband_liege }
+  }
+  else = {
+   character:bel26_melkor = { save_scope_as = bel1216_angband_liege }
+  }
+  character:belalpha16_morthur ?= {
+   bel1216_boldog_start_traits = yes
+   if = {
+    limit = { is_landed = yes }
+    bel118_sworn_to = { LIEGE = scope:bel1216_angband_liege }
+   }
+  }
+  character:belalpha16_gorthul ?= {
+   bel1216_boldog_start_traits = yes
+   if = {
+    limit = { is_landed = yes }
+    bel118_sworn_to = { LIEGE = scope:bel1216_angband_liege }
+   }
+  }
+  character:belalpha16_hurath ?= {
+   bel1216_boldog_start_traits = yes
+   if = {
+    limit = { is_landed = yes }
+    bel118_sworn_to = { LIEGE = scope:bel1216_angband_liege }
+   }
+  }
+  character:belalpha16_durzag ?= {
+   bel1216_boldog_start_traits = yes
+   if = {
+    limit = { is_landed = yes }
+    bel118_sworn_to = { LIEGE = scope:bel1216_angband_liege }
+   }
+  }
+  character:belalpha16_narthur ?= {
+   bel1216_boldog_start_traits = yes
+   if = {
+    limit = { is_alive = yes is_ruler = no NOT = { is_courtier_of = scope:bel1216_angband_liege } }
+    scope:bel1216_angband_liege = { add_courtier = character:belalpha16_narthur }
+   }
+  }
+ }
+}

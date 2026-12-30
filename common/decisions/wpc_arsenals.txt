@@ -1,0 +1,80 @@
+﻿wpc_arsenals_decision = {
+ title = wpc_arsenals_decision
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { wpc_arsenals_available_for = { CROWN = k_nargubraz } } desc = wpc_arsenals_desc_k_nargubraz }
+   triggered_desc = { trigger = { wpc_arsenals_available_for = { CROWN = k_baraz_lagil } } desc = wpc_arsenals_desc_k_baraz_lagil }
+   triggered_desc = { trigger = { wpc_arsenals_available_for = { CROWN = k_gamil_nala } } desc = wpc_arsenals_desc_k_gamil_nala }
+   triggered_desc = { trigger = { wpc_arsenals_available_for = { CROWN = k_kibilzahar } } desc = wpc_arsenals_desc_k_kibilzahar }
+   desc = wpc_arsenals_decision_desc
+  }
+ }
+ selection_tooltip = wpc_arsenals_tt
+ confirm_text = wpc_arsenals_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_05.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 91
+ is_shown = { wpc_arsenals_shown = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_arsenals_leader_tt wpc_arsenals_recipient_exists = yes }
+ }
+ cost = { gold = 400 prestige = 200 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_arsenals_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_arsenals_shown = yes
+     wpc_defence_free = yes
+     wpc_arsenals_recipient_exists = yes
+    }
+    wpc_arsenals_send = yes
+   }
+   else = { add_gold = 400 add_prestige = 200 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active wpc_arsenals_shown = yes }
+ ai_will_do = { base = 85 modifier = { factor = 0 OR = { gold < 400 prestige < 200 } } }
+}
+
+wpc_arsenals_dissent_decision = {
+ title = wpc_arsenals_dissent_decision
+ desc = wpc_arsenals_dissent_decision_desc
+ selection_tooltip = wpc_arsenals_dissent_tt
+ confirm_text = wpc_arsenals_dissent_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_08.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 90
+ is_shown = { wpc_arsenals_dissent_shown = yes }
+ is_valid = {
+  is_adult = yes
+  is_imprisoned = no
+  custom_tooltip = { text = wpc_arsenals_rival_tt wpc_arsenals_rival = yes }
+  custom_tooltip = { text = wpc_arsenals_delay_tt wpc_arsenals_ready = yes }
+ }
+ cost = { gold = 100 prestige = 300 }
+ cooldown = { years = 10 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_arsenals_dissent_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_arsenals_dissent_shown = yes
+     wpc_defence_free = yes
+     wpc_arsenals_rival = yes
+     wpc_arsenals_ready = yes
+    }
+    wpc_arsenals_call = yes
+   }
+   else = { add_gold = 100 add_prestige = 300 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active wpc_arsenals_dissent_shown = yes }
+ ai_will_do = { base = 80 modifier = { factor = 0 OR = { gold < 100 prestige < 300 } } }
+}

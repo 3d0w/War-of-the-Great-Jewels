@@ -1,0 +1,139 @@
+belalpha37_unify_seven = {
+ title = belalpha37_unify_seven
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_dwarves_02.dds" }
+ desc = belalpha37_unify_seven_desc selection_tooltip = belalpha37_unify_seven_tooltip confirm_text = belalpha37_unify_seven_confirm
+ decision_group_type = realms_in_exile_major sort_order = 100
+ is_shown = { is_dwarf = yes is_dwarven_dynast = yes NOT = { has_global_variable = belalpha37_dwarves_unified } title:h_mountains = { NOT = { exists = holder } } OR = { game_start_date = 5118.3.20 belalpha38_strongest_dwarf = yes } }
+ is_valid = { prestige_level >= 5 is_independent_ruler = yes
+ trigger_if = {
+ limit = { exists = dynasty:dynasty_durin.dynast dynasty:dynasty_durin.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } }
+ dynasty:dynasty_durin.dynast = {
+  current_military_strength < root.current_military_strength
+  custom_tooltip = { text = bel115_dwarf_support_tt bel115_friend_or_hook_for = { CLAIMANT = root } }
+  OR = { is_independent_ruler = yes top_liege = root }
+ }
+ }
+ trigger_if = {
+ limit = { exists = dynasty:dynasty_uri.dynast dynasty:dynasty_uri.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } }
+ dynasty:dynasty_uri.dynast = {
+  current_military_strength < root.current_military_strength
+  custom_tooltip = { text = bel115_dwarf_support_tt bel115_friend_or_hook_for = { CLAIMANT = root } }
+  OR = { is_independent_ruler = yes top_liege = root }
+ }
+ }
+ trigger_if = {
+ limit = { exists = dynasty:dynasty_dwalin.dynast dynasty:dynasty_dwalin.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } }
+ dynasty:dynasty_dwalin.dynast = {
+  current_military_strength < root.current_military_strength
+  custom_tooltip = { text = bel115_dwarf_support_tt bel115_friend_or_hook_for = { CLAIMANT = root } }
+  OR = { is_independent_ruler = yes top_liege = root }
+ }
+ }
+ trigger_if = {
+ limit = { exists = dynasty:dynasty_sindri.dynast dynasty:dynasty_sindri.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } }
+ dynasty:dynasty_sindri.dynast = {
+  current_military_strength < root.current_military_strength
+  custom_tooltip = { text = bel115_dwarf_support_tt bel115_friend_or_hook_for = { CLAIMANT = root } }
+  OR = { is_independent_ruler = yes top_liege = root }
+ }
+ }
+ trigger_if = {
+ limit = { exists = dynasty:dynasty_thulin.dynast dynasty:dynasty_thulin.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } }
+ dynasty:dynasty_thulin.dynast = {
+  current_military_strength < root.current_military_strength
+  custom_tooltip = { text = bel115_dwarf_support_tt bel115_friend_or_hook_for = { CLAIMANT = root } }
+  OR = { is_independent_ruler = yes top_liege = root }
+ }
+ }
+ trigger_if = {
+ limit = { exists = dynasty:dynasty_bavor.dynast dynasty:dynasty_bavor.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } }
+ dynasty:dynasty_bavor.dynast = {
+  current_military_strength < root.current_military_strength
+  custom_tooltip = { text = bel115_dwarf_support_tt bel115_friend_or_hook_for = { CLAIMANT = root } }
+  OR = { is_independent_ruler = yes top_liege = root }
+ }
+ }
+ trigger_if = {
+ limit = { exists = dynasty:dynasty_thrar.dynast dynasty:dynasty_thrar.dynast = { is_alive = yes is_ruler = yes NOT = { this = root } } }
+ dynasty:dynasty_thrar.dynast = {
+  current_military_strength < root.current_military_strength
+  custom_tooltip = { text = bel115_dwarf_support_tt bel115_friend_or_hook_for = { CLAIMANT = root } }
+  OR = { is_independent_ruler = yes top_liege = root }
+ }
+ }
+ }
+ is_valid_showing_failures_only = { is_imprisoned = no is_available_adult = yes is_at_war = no }
+ effect = {
+ save_scope_as = belalpha37_unifier
+ if = { limit = { government_has_flag = government_is_landless_adventurer } primary_title = { save_scope_as = belalpha37_original_camp } }
+ create_title_and_vassal_change = { type = created save_scope_as = belalpha37_hegemony add_claim_on_loss = no }
+ title:h_mountains = { change_title_holder = { holder = scope:belalpha37_unifier change = scope:belalpha37_hegemony } }
+ resolve_title_and_vassal_change = scope:belalpha37_hegemony
+ if = { limit = { exists = scope:belalpha37_original_camp }
+  change_government = landless_adventurer_government
+  set_primary_title_to = scope:belalpha37_original_camp
+ }
+ else = { set_primary_title_to = title:h_mountains }
+ if = { limit = { is_landed = yes } title:h_mountains = { set_capital_county = root.capital_county } }
+ else_if = { limit = { exists = domicile } title:h_mountains = { set_capital_county = root.domicile.domicile_location.county } }
+ title:h_mountains = { add_title_law = dwarven_hegemonic_elective_succession_law }
+ title:e_yellow_mountains = { set_de_jure_liege_title = title:h_mountains }
+ title:e_blue_mountains = { set_de_jure_liege_title = title:h_mountains }
+ title:e_white_mountains = { set_de_jure_liege_title = title:h_mountains }
+ title:e_iron_mountains = { set_de_jure_liege_title = title:h_mountains }
+ title:e_misty_mountains = { set_de_jure_liege_title = title:h_mountains }
+ title:e_western_yellow_mountains = { set_de_jure_liege_title = title:h_mountains }
+ title:e_durins_folk = { set_de_jure_liege_title = title:h_mountains }
+ title:e_uris_folk = { set_de_jure_liege_title = title:h_mountains }
+ title:e_dwalins_folk = { set_de_jure_liege_title = title:h_mountains }
+ title:e_thrars_folk = { set_de_jure_liege_title = title:h_mountains }
+ title:e_sindris_folk = { set_de_jure_liege_title = title:h_mountains }
+ title:e_bavors_folk = { set_de_jure_liege_title = title:h_mountains }
+ title:e_thulins_folk = { set_de_jure_liege_title = title:h_mountains }
+ dynasty:dynasty_durin.dynast ?= { if = { limit = { is_alive = yes is_ruler = yes NOT = { this = scope:belalpha37_unifier } is_independent_ruler = yes }
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha37_house_fealty add_claim_on_loss = no }
+ change_liege = { liege = scope:belalpha37_unifier change = scope:belalpha37_house_fealty }
+ resolve_title_and_vassal_change = scope:belalpha37_house_fealty
+ } }
+ dynasty:dynasty_uri.dynast ?= { if = { limit = { is_alive = yes is_ruler = yes NOT = { this = scope:belalpha37_unifier } is_independent_ruler = yes }
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha37_house_fealty add_claim_on_loss = no }
+ change_liege = { liege = scope:belalpha37_unifier change = scope:belalpha37_house_fealty }
+ resolve_title_and_vassal_change = scope:belalpha37_house_fealty
+ } }
+ dynasty:dynasty_dwalin.dynast ?= { if = { limit = { is_alive = yes is_ruler = yes NOT = { this = scope:belalpha37_unifier } is_independent_ruler = yes }
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha37_house_fealty add_claim_on_loss = no }
+ change_liege = { liege = scope:belalpha37_unifier change = scope:belalpha37_house_fealty }
+ resolve_title_and_vassal_change = scope:belalpha37_house_fealty
+ } }
+ dynasty:dynasty_sindri.dynast ?= { if = { limit = { is_alive = yes is_ruler = yes NOT = { this = scope:belalpha37_unifier } is_independent_ruler = yes }
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha37_house_fealty add_claim_on_loss = no }
+ change_liege = { liege = scope:belalpha37_unifier change = scope:belalpha37_house_fealty }
+ resolve_title_and_vassal_change = scope:belalpha37_house_fealty
+ } }
+ dynasty:dynasty_thulin.dynast ?= { if = { limit = { is_alive = yes is_ruler = yes NOT = { this = scope:belalpha37_unifier } is_independent_ruler = yes }
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha37_house_fealty add_claim_on_loss = no }
+ change_liege = { liege = scope:belalpha37_unifier change = scope:belalpha37_house_fealty }
+ resolve_title_and_vassal_change = scope:belalpha37_house_fealty
+ } }
+ dynasty:dynasty_bavor.dynast ?= { if = { limit = { is_alive = yes is_ruler = yes NOT = { this = scope:belalpha37_unifier } is_independent_ruler = yes }
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha37_house_fealty add_claim_on_loss = no }
+ change_liege = { liege = scope:belalpha37_unifier change = scope:belalpha37_house_fealty }
+ resolve_title_and_vassal_change = scope:belalpha37_house_fealty
+ } }
+ dynasty:dynasty_thrar.dynast ?= { if = { limit = { is_alive = yes is_ruler = yes NOT = { this = scope:belalpha37_unifier } is_independent_ruler = yes }
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha37_house_fealty add_claim_on_loss = no }
+ change_liege = { liege = scope:belalpha37_unifier change = scope:belalpha37_house_fealty }
+ resolve_title_and_vassal_change = scope:belalpha37_house_fealty
+ } }
+ hidden_effect = {
+ every_culture_global = { limit = { is_dwarf_culture = yes } add_to_list = belalpha37_dwarf_cultures }
+ every_in_list = { list = belalpha37_dwarf_cultures save_scope_as = belalpha37_dwarf_culture
+  every_in_list = { list = belalpha37_dwarf_cultures limit = { NOT = { this = scope:belalpha37_dwarf_culture } } get_all_innovations_from = scope:belalpha37_dwarf_culture }
+ }
+ set_global_variable = { name = belalpha37_dwarves_unified value = yes }
+ add_to_global_variable_list = { name = unavailable_unique_decisions target = flag:decision_king_under_the_mountains }
+ }
+ trigger_event = belalpha37.60
+ }
+ ai_check_interval = 12 ai_potential = { always = yes } ai_will_do = { base = 100 }
+}

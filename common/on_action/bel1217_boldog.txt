@@ -1,0 +1,48 @@
+﻿on_game_start = { on_actions = { bel1217_boldog_pact } }
+on_game_start_after_lobby = { on_actions = { bel1217_boldog_pact } }
+yearly_global_pulse = { on_actions = { bel1217_boldog_pact } }
+on_war_started = { on_actions = { bel1217_stop_boldog_war } }
+
+bel1217_boldog_pact = {
+ trigger = { OR = { bel_pre_exile_bookmark = yes game_start_date = 4972.1.1 game_start_date = 5118.3.20 } }
+ effect = {
+  bel1217_restore_boldog_alliances = yes
+  if = {
+   limit = { NOT = { has_global_variable = bel1217_angband_governments_checked } }
+   set_global_variable = bel1217_angband_governments_checked
+   character:belalpha16_morthur ?= { bel1217_restore_orc_government = yes }
+   character:belalpha16_gorthul ?= { bel1217_restore_orc_government = yes }
+   character:belalpha16_hurath ?= { bel1217_restore_orc_government = yes }
+   character:belalpha16_durzag ?= { bel1217_restore_orc_government = yes }
+   character:belalpha16_narthur ?= { bel1217_restore_orc_government = yes }
+  }
+ }
+}
+
+bel1217_stop_boldog_war = {
+ trigger = { scope:attacker ?= { bel1217_boldog_pair = { OTHER = scope:defender } } }
+ effect = {
+  scope:war = { end_war = invalidated }
+  bel1217_restore_boldog_alliances = yes
+ }
+}
+
+# RiE can reassign a non-Orc ruler after war or settlement. Wait for the
+# transaction to finish. Returning to Orcish government cannot queue a new check.
+on_government_change = { on_actions = { bel1217_watch_government } }
+bel1217_watch_government = {
+ trigger = {
+  bel1217_needs_orc_government = yes
+  NOT = { has_character_flag = bel1217_government_pending }
+ }
+ effect = {
+  add_character_flag = { flag = bel1217_government_pending days = 2 }
+  trigger_event = { on_action = bel1217_check_government days = 1 }
+ }
+}
+bel1217_check_government = {
+ effect = {
+  remove_character_flag = bel1217_government_pending
+  bel1217_restore_orc_government = yes
+ }
+}

@@ -1,0 +1,11 @@
+on_war_won_attacker = { on_actions = { belalpha41_victory_news } }
+belalpha41_victory_news = {
+ trigger = { bel1497_early_start_trigger = yes exists = scope:war scope:war = { using_cb = belalpha39_defy_angband } scope:attacker = { faith_is_good = yes } }
+ effect = { scope:attacker = { belalpha40_thangorodrim_falls = yes } }
+}
+# Repair delivery in an alpha40 save where the reward was committed but the delayed news was lost.
+quarterly_playable_pulse = { on_actions = { belalpha41_fall_catchup } }
+belalpha41_fall_catchup = {
+ trigger = { bel1497_early_start_trigger = yes is_ai = no has_global_variable = belalpha40_thangorodrim_fallen NOT = { has_global_variable = belalpha41_fall_dispatched } NOT = { has_character_flag = belalpha41_fall_notified } }
+ effect = { belalpha40_thangorodrim_falls = yes }
+}

@@ -1,0 +1,185 @@
+﻿bel27_install_bornmir = {
+	character:lineofbornmir1 = {
+		set_house = house:house_bel09_bornmir
+		if = {
+			limit = {
+				NOT = {
+					has_title = title:k_sirgala
+				}
+			}
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = bel10_sirgala_change
+				add_claim_on_loss = yes
+			}
+			title:k_sirgala = {
+				change_title_holder = {
+					holder = character:lineofbornmir1
+					change = scope:bel10_sirgala_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:bel10_sirgala_change
+		}
+		if = {
+			limit = {
+				has_title = title:k_sirgala
+			}
+			set_primary_title_to = title:k_sirgala
+			set_capital_county = title:c_edhelas
+            bel1112_bornmir_vassals = yes
+		}
+	}
+}
+
+bel19_remember_angband_regiment = {
+ if = {
+  limit = { bel19_angband_host_type = yes }
+  save_temporary_scope_as = bel19_regiment
+  if = { limit = { is_maa_type = bel_ost_orc_rabble } character:lineofsauron = { add_character_flag = bel20_observed_orc_rabble } }
+  else_if = { limit = { is_maa_type = bel_ost_orc_warriors } character:lineofsauron = { add_character_flag = bel20_observed_orc_warriors } }
+  else_if = { limit = { is_maa_type = bel_ost_orc_archers } character:lineofsauron = { add_character_flag = bel20_observed_orc_archers } }
+  else_if = { limit = { is_maa_type = bel_ost_orc_pikemen } character:lineofsauron = { add_character_flag = bel20_observed_orc_pikemen } }
+  else_if = { limit = { is_maa_type = bel_ost_orc_trackers } character:lineofsauron = { add_character_flag = bel20_observed_orc_trackers } }
+  else_if = { limit = { is_maa_type = bel_ost_wargrider_scouts } character:lineofsauron = { add_character_flag = bel20_observed_wargrider_scouts } }
+  else_if = { limit = { is_maa_type = bel_ost_angband_trolls } character:lineofsauron = { add_character_flag = bel20_observed_angband_trolls } }
+  character:lineofsauron = {
+   if = {
+    limit = { NOT = { is_target_in_variable_list = { name = bel_return_host_ids target = scope:bel19_regiment } } }
+    add_to_variable_list = { name = bel_return_host_ids target = scope:bel19_regiment }
+   }
+  }
+ }
+}
+
+bel27_raise_angband_host = {
+ if = {
+  limit = { bel19_angband_host_never_issued = yes }
+  set_global_variable = bel33_scaled_angband
+  add_character_flag = bel11_angband_army_initialized
+  add_character_flag = bel_return_dedicated_host
+  spawn_army = {
+   location = province:8077
+   name = bel12_angband_host
+   uses_supply = no
+   inheritable = yes
+   save_scope_as = bel19_angband_army
+   men_at_arms = { type = bel_ost_orc_rabble men = bel19_initial_orc_rabble }
+   men_at_arms = { type = bel_ost_orc_warriors men = bel19_initial_orc_warriors }
+   men_at_arms = { type = bel_ost_orc_archers men = bel19_initial_orc_archers }
+   men_at_arms = { type = bel_ost_orc_pikemen men = bel19_initial_orc_pikemen }
+   men_at_arms = { type = bel_ost_orc_trackers men = bel19_initial_orc_trackers }
+   men_at_arms = { type = bel_ost_wargrider_scouts men = bel19_initial_wargrider_scouts }
+   men_at_arms = { type = bel_ost_angband_trolls men = bel19_initial_angband_trolls }
+  }
+  bel20_probe_initial_division = { ID = orc_rabble }
+  bel20_probe_initial_division = { ID = orc_warriors }
+  bel20_probe_initial_division = { ID = orc_archers }
+  bel20_probe_initial_division = { ID = orc_pikemen }
+  bel20_probe_initial_division = { ID = orc_trackers }
+  bel20_probe_initial_division = { ID = wargrider_scouts }
+  bel20_probe_initial_division = { ID = angband_trolls }
+  every_maa_regiment = { bel19_remember_angband_regiment = yes }
+  scope:bel19_angband_army ?= { every_army_maa_regiment = { bel19_remember_angband_regiment = yes } }
+ }
+}
+
+bel27_dispatch_introductions = {
+ character:lineofsauron ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.1
+  }
+  else_if = { limit = { is_alive = yes } bel27_raise_angband_host = yes }
+ }
+ character:lineofcirdan ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.2
+  }
+ }
+ character:lineofelwe1 ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.3
+  }
+ }
+ character:lineoflenwe3 ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.4
+  }
+ }
+ character:lineofbornmir1 ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.5
+  }
+ }
+ character:lineoflenwe1 ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.6
+  }
+ }
+ character:lineoftainalann1 ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.7
+  }
+ }
+ character:lineofdurinI ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.8
+  }
+ }
+ character:lineofuri0e ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.9
+  }
+ }
+ character:lineofdwalin1 ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.10
+  }
+ }
+ character:lineofthrar0e ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.11
+  }
+ }
+ character:lineofthulin0e ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.12
+  }
+ }
+ character:lineofbavor0e ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.13
+  }
+ }
+ character:lineofsindri0e ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.14
+  }
+ }
+ character:bel08_annael ?= {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = bel27_intro.15
+  }
+ }
+}
+
+bel20_probe_initial_division = {
+ if = {
+  limit = { is_at_war = no "number_maa_soldiers_of_type(bel_ost_$ID$)" = bel19_initial_$ID$ }
+  add_character_flag = bel20_counter_$ID$
+ }
+}

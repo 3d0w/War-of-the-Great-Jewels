@@ -1,0 +1,10 @@
+﻿bel163_returned = {
+ is_alive = yes
+ OR = {
+  has_character_flag = bel163_crossed
+  AND = {
+   OR = { is_ruler = yes has_character_flag = bel36_decided }
+   OR = { capital_province ?= { geographical_region = bel_first_age_beleriand } location ?= { geographical_region = bel_first_age_beleriand } }
+  }
+ }
+}

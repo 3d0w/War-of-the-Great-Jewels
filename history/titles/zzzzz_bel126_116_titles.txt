@@ -1,0 +1,253 @@
+# History used by the 116 First Age scenario.
+
+b_pal_0001 = {
+	5078.1.1 = {
+		holder = bel_awake_maethir
+		liege = c_pal_001
+		government = elven_government
+	}
+}
+
+b_pal_0005 = {
+	5078.1.1 = {
+		holder = bel_awake_maethir
+		liege = c_pal_002
+		government = elven_government
+	}
+}
+
+b_pal_0006 = {
+	5078.1.1 = {
+		holder = bel_awake_maethir
+		liege = c_pal_003
+		government = elven_government
+	}
+}
+
+b_pal_0008 = {
+	5078.1.1 = {
+		holder = lineofnurwe1
+		liege = c_pal_004
+		government = elven_government
+	}
+}
+
+b_pal_0013 = {
+	5078.1.1 = {
+		holder = lineofnurwe1
+		liege = c_pal_005
+		government = elven_government
+	}
+}
+
+b_pal_0018 = {
+	5078.1.1 = {
+		holder = lineofnurwe1
+		liege = c_pal_006
+		government = elven_government
+	}
+}
+
+b_pal_0022 = {
+	5078.1.1 = {
+		holder = lineofnurwe1
+		liege = c_pal_007
+		government = elven_government
+	}
+}
+
+b_pal_0026 = {
+	5078.1.1 = {
+		holder = lineofnurwe1
+		liege = c_pal_008
+		government = elven_government
+	}
+}
+
+b_pal_0032 = {
+	5078.1.1 = {
+		holder = lineofnurwe3
+		liege = c_pal_009
+		government = elven_government
+	}
+}
+
+b_pal_0035 = {
+	5078.1.1 = {
+		holder = lineofnurwe3
+		liege = c_pal_010
+		government = elven_government
+	}
+}
+
+b_pal_0039 = {
+	5078.1.1 = {
+		holder = lineofnurwe3
+		liege = c_pal_011
+		government = elven_government
+	}
+}
+
+b_pal_0043 = {
+	5078.1.1 = {
+		holder = lineofnurwe3
+		liege = c_pal_012
+		government = elven_government
+	}
+}
+
+b_pal_0045 = {
+	5078.1.1 = {
+		holder = lineofmorwe1
+		liege = c_pal_013
+		government = elven_government
+	}
+	5118.3.20 = { holder = bel_awake_lothwen liege = c_pal_013 government = elven_government }
+}
+
+b_pal_0051 = {
+	5078.1.1 = {
+		holder = lineofmorwe1
+		liege = c_pal_014
+		government = elven_government
+	}
+}
+
+b_pal_0054 = {
+	5078.1.1 = {
+		holder = lineofmorwe1
+		liege = c_pal_015
+		government = elven_government
+	}
+	5118.3.20 = { holder = k_wastelands_holder liege = c_pal_015 government = wastelands_government }
+}
+
+b_pal_0059 = {
+	5078.1.1 = {
+		holder = lineofmorwe1
+		liege = c_pal_016
+		government = elven_government
+	}
+}
+
+b_pal_0063 = {
+	5078.1.1 = {
+		holder = lineofmorwe1
+		liege = c_pal_017
+		government = elven_government
+	}
+}
+
+b_pal_0068 = {
+	5078.1.1 = {
+		holder = lineofmorwe1
+		liege = c_pal_018
+		government = elven_government
+	}
+	5118.3.20 = { holder = k_wastelands_holder liege = c_pal_018 government = wastelands_government }
+}
+
+b_pal_0072 = {
+	5078.1.1 = {
+		holder = bel_awake_lothwen
+		liege = c_pal_019
+		government = elven_government
+	}
+	5118.3.20 = { holder = k_wastelands_holder liege = c_pal_019 government = wastelands_government }
+}
+
+b_caras_torn = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_caras_torn
+		government = elven_government
+	}
+}
+
+b_nimbrethil = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_nimbrethil
+		government = elven_government
+	}
+}
+
+b_lant_glawar = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_lant_glawar
+		government = elven_government
+	}
+}
+
+b_eryn_laeg = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_eryn_laeg
+		government = elven_government
+	}
+}
+
+b_nen_gweleb = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_nen_gweleb
+		government = elven_government
+	}
+}
+
+b_caras_edel = {
+	5118.3.20 = {
+		holder = lineofsargon1
+		liege = c_caras_edel
+		government = elven_government
+	}
+}
+
+b_eryn_tirnen = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_eryn_tirnen
+		government = elven_government
+	}
+}
+
+b_padrand = {
+	5118.3.20 = {
+		holder = lineofsargon1
+		liege = c_padrand
+		government = elven_government
+	}
+}
+
+b_rhond_gwanwen = {
+	5118.3.20 = {
+		holder = lineofsargon1
+		liege = c_rhond_gwanwen
+		government = elven_government
+	}
+}
+
+b_lant_naergurth = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_lant_naergurth
+		government = elven_government
+	}
+}
+
+b_midilhad = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_midilhad
+		government = elven_government
+	}
+}
+
+b_lind_gelir = {
+	5118.3.20 = {
+		holder = lineoflanthir1
+		liege = c_lind_gelir
+		government = elven_government
+	}
+}

@@ -1,0 +1,3319 @@
+﻿height_genetic_conditions = {
+	dwarfism = {
+		traits = { dwarf }
+		trigger = {#LOTR - so elves don't get normal trait
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_head_top_width
+					template = head_top_width_pos
+					value = 0.5
+				}
+				morph = {
+					mode = modify
+					gene = gene_bs_forehead_brow_forward
+					template = forehead_brow_forward_pos
+					value = 0.6
+				}
+				morph = {
+					mode = modify
+					gene = gene_forehead_height
+					template = forehead_height_pos
+					value = 0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_forehead_width
+					template = forehead_width_pos
+					value = 0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_mouth_height
+					template = mouth_height_pos
+					value = 0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_bs_nose_ridge_width
+					template = nose_ridge_width_pos
+					value = 0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_bs_nose_height
+					template = nose_height_pos
+					value = 0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_bs_nose_tip_width
+					template = nose_tip_width_pos
+					value = 0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_bs_nose_ridge_angle
+					template = nose_ridge_angle_pos
+					value = 0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_height
+					template = dwarf_height
+					value = 0
+				}
+			}
+		}
+	}
+
+	dwarfism_elves = {#LOTR elves with dwarfism show no effects
+		traits = { dwarf }
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_height
+					template = normal_height
+					value = 0
+				}
+			}
+		}
+	}
+	
+	gigantism = {
+		traits = { giant }
+		trigger = {#LOTR certain races use other gigantism
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_druedain = yes
+                    is_dwarf = yes
+                    is_hobbit = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {#LOTR - values are modified from vanilla to be somewhat less giant
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_chin_forward
+					template = chin_forward_pos
+					value = 0.3
+				}
+				morph = {
+					mode = modify
+					gene = gene_bs_forehead_brow_forward
+					template = forehead_brow_forward_pos
+					value = 0.35
+				}
+				morph = {
+					mode = modify
+					gene = gene_forehead_height
+					template = forehead_height_neg
+					value = -0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_head_height
+					template = head_height_pos
+					value = 0.15
+				}
+				morph = {
+					mode = modify
+					gene = gene_jaw_height
+					template = jaw_height_pos
+					value = 0.3
+				}
+				morph = {
+					mode = modify
+					gene = gene_jaw_forward
+					template = jaw_forward_pos
+					value = 0.2
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_height
+					template = giant_height
+					value = 0
+				}
+			}
+		}
+	}
+
+	gigantism_elves = {#LOTR makes elves taller but no other effects
+		traits = { giant }
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_height
+					template = normal_height
+					value = 0.2
+				}
+			}
+		}
+	}
+	
+	gigantism_little_people = {#LOTR makes them giant compared to their race
+		traits = { giant }
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					is_druedain = yes
+					is_dwarf = yes
+					is_hobbit = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				#morph = {
+				#	mode = modify
+				#	gene = gene_chin_forward
+				#	template = chin_forward_pos
+				#	value = 0.5
+				#}
+				morph = {
+					mode = modify
+					gene = gene_bs_forehead_brow_forward
+					template = forehead_brow_forward_pos
+					value = 0.25
+				}
+				morph = {
+					mode = modify
+					gene = gene_forehead_height
+					template = forehead_height_neg
+					value = -0.12
+				}
+				morph = {
+					mode = modify
+					gene = gene_head_height
+					template = head_height_pos
+					value = 0.12
+				}
+				#morph = {
+				#	mode = modify
+				#	gene = gene_jaw_height
+				#	template = jaw_height_pos
+				#	value = 0.5
+				#}
+				#morph = {
+				#	mode = modify
+				#	gene = gene_jaw_forward
+				#	template = jaw_forward_pos
+				#	value = 0.25
+				#}
+				morph = {
+					mode = modify
+					gene = gene_height
+					template = normal_height
+					value = 0.15
+				}
+			}
+		}
+	}
+}
+
+beauty = {
+	beauty = {
+		traits = {
+			beauty_good_1
+			beauty_good_2
+			beauty_good_3
+		}
+		trigger = {#LOTR related trigger
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					culture = { has_cultural_pillar = heritage_orc }
+					culture = { has_cultural_pillar = heritage_goblin }
+
+					# Special Character Exceptions
+					this = character:lineofcuilebeth
+					this = character:lineofroquendil18daughter
+					this = character:lineofroquendil20
+					this = character:lineofroquendil21twin
+				}
+			}
+		}
+		# LOTR Edited
+		# dna_modifiers = {
+		# 	human = {
+		# 		morph = {
+		# 			# LotR Edited
+		# 			mode = modify
+		# 			gene = complexion
+		# 			template = complexion_46
+		# 			range = { 0.4 0.9 }
+		# 		}
+		# 	}
+		# }
+	}
+
+	ugly = {
+		traits = {
+			beauty_bad_1
+			beauty_bad_2
+			beauty_bad_3
+		}
+		trigger = {#LOTR don't want to change complexion on orcs and goblins
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					culture = { has_cultural_pillar = heritage_orc }
+					culture = { has_cultural_pillar = heritage_goblin }
+				}
+			}
+		}
+		# LOTR Edited
+		# dna_modifiers = {
+		# 	human = {
+		# 		morph = {
+		# 			mode = replace
+		# 			gene = complexion
+		# 			template = complexion_ugly_1
+		# 			range = { 0.1 1.0 }
+		# 		}
+		# 	}
+		# }
+	}
+}
+
+albino = {
+	albino = {
+		traits = { albino }
+
+		dna_modifiers = {
+			human = {
+				color = {
+					gene = skin_color
+					mode = modify
+
+					x = -1.0
+					y = -1.0
+				}
+				color = {
+					gene = hair_color
+					mode = modify
+
+					x = -1.0
+					y = -1.0
+				}
+				color = {
+					gene = eye_color
+					mode = modify
+
+					x = -1.0
+					y = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_eyebrows_shape
+					value = 0.3
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_eyebrows_fullness
+					value = 0.3
+				}
+			}
+		}
+	}
+}
+
+bloodshot_eyes = {#LOTR made this a separate trait to exclude from some races
+	bloodshot_eyes = {
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_goblin = yes
+					is_elf = yes
+					is_orc = yes
+				}
+			}
+		}
+		traits = {
+			ill
+			bubonic_plague
+			leper
+			smallpox
+			great_pox
+			lovers_pox
+			measles
+			consumption
+			pneumonic
+			possessed_1
+			drunkard
+		}		
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = modify
+					gene = eye_accessory
+					template = bloodshot_eyes
+					value = 0.5
+				}
+			}
+		}
+	}
+
+}
+
+illness = {
+	illness = {
+		traits = {
+			pneumonic
+			ill
+			possessed_1
+		}
+		trigger = {#LOTR does weird things to orc skin
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_goblin = yes
+					is_orc = yes					
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_illness
+					value = 1.0
+					template = illness
+				}
+				color = {
+					gene = skin_color
+					mode = modify
+					x = 0.0
+					y = -0.025 #LOTR edited to reduce paleness somewhat
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				
+			}
+		}
+	}
+	replace_non_distrubing_traits = {
+		base = illness
+		trigger = {
+			should_show_disturbing_portrait_modifiers = no
+		}
+		traits = {
+			bubonic_plague
+			smallpox
+			great_pox
+			lovers_pox
+			beardless_plague #LotR
+		}
+	}
+}
+
+illness_other = {#LOTR separated trait for orcs and goblins
+	illness = {
+		traits = {
+			pneumonic
+			ill
+			possessed_1
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					is_orc = yes
+					is_goblin = yes					
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_illness
+					value = 1.0
+					template = illness
+				}
+			}
+		}
+	}
+	replace_non_distrubing_traits = {
+		base = illness
+		trigger = {
+			should_show_disturbing_portrait_modifiers = no
+		}
+		traits = {
+			bubonic_plague
+			smallpox
+			great_pox
+			lovers_pox
+		}
+	}
+}
+
+bubonic_plague = {
+	bubonic_plague = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			bubonic_plague
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_bubonic_plague
+					value = 1.0
+					template = bubonic_plague
+				}
+				morph = { # Creating a redness on the scalp and replacing hairstyles with disease versions where they are available 
+					mode = add
+					gene = gene_hair_disease
+					value = 1.0
+					template = hair_disease
+				}
+				color = {
+					gene = skin_color
+					mode = modify
+
+					x = 0.0
+					y = -0.025#LOTR reduced paleness
+#LOTR removed bloodshot_eyes from this because made a separate trait	 
+				}
+			}
+		}
+	}
+}
+
+great_pox = {
+	mild = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			early_great_pox
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_great_pox
+					value = 0.2
+					template = great_pox
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				 
+			}
+		}
+	}
+	severe = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			great_pox
+			beardless_plague #LotR
+		}
+		dna_modifiers = {
+			human = {
+				color = {
+					gene = skin_color
+					mode = modify
+					x = 0.0
+					y = -0.025 #LOTR edited paleness
+				}
+				morph = { # Creating a redness on the scalp and replacing hairstyles with disease versions where they are available 
+					mode = add
+					gene = gene_hair_disease
+					value = 1.0
+					template = hair_disease
+				}
+				morph = {
+					mode = add
+					gene = gene_great_pox
+					value = 1.0
+					template = great_pox
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				 
+			}
+		}
+	}
+}
+
+measles = {
+	mild = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			measles
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_measles
+					range = {0 1}
+					template = measles
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				 
+			}
+		}
+	}
+
+}
+leprosy = {
+	leprosy = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			leper
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_leprosy
+					value = 1.0
+					template = leprosy
+				}
+				#color = { #LOTR edit so darker skinned races don't look white
+				#	gene = skin_color
+				#	mode = modify
+				#	x = 0.0
+				#	y = -0.05 
+				#}
+				morph = { # Creating a redness on the scalp and replacing hairstyles with disease versions where they are available 
+					mode = add
+					gene = gene_hair_disease
+					value = 1.0
+					template = hair_disease
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				 
+				morph = {
+					mode = modify
+					gene = gene_eyebrows_shape
+					template = no_eyebrows
+					value = 0.5
+				}
+				morph = {
+					mode = modify
+					gene = gene_eyebrows_fullness
+					template = no_eyebrows
+					value = 0.5
+				}
+			}
+		}
+	}
+}
+
+lovers_pox = {
+	lovers_pox = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			lovers_pox
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_lovers_pox
+					value = 1.0
+					template = lovers_pox
+				}
+#LOTR removed skin color change because makes no sense, and bloodshot_eyes from this because made a separate trait			 
+				#color = {
+				#	gene = skin_color
+				#	mode = modify
+				#
+				#	x = 0.0
+				#	y = -0.1
+				#}
+			}
+		}
+	}
+}
+
+scaly = {
+	scaly = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			scaly
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scaly
+					value = 1.0
+					template = scaly
+				}
+				morph = { # Creating a redness on the scalp and replacing hairstyles with disease versions where they are available 
+					mode = add
+					gene = gene_hair_disease
+					value = 1.0
+					template = hair_disease
+				}
+				#color = {#LOTR removed skin color effects
+				#	gene = skin_color
+				#	mode = modify
+				#	x = 0.0
+				#	y = -0.1
+				#}
+				morph = {
+					mode = modify
+					gene = gene_eyebrows_shape
+					template = no_eyebrows
+					value = 0.5
+				}
+				morph = {
+					mode = modify
+					gene = gene_eyebrows_fullness
+					template = no_eyebrows
+					value = 0.5
+				}
+			}
+		}
+	}
+}
+
+scarred = {
+	scarred = {
+		trigger = {
+			scarred_trait_activation_1 = yes
+		}
+		traits = {
+			scarred
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_battle
+					value = 1.0
+					template = scars_battle
+				}
+			}
+		}
+	}
+	scarred_2 = {
+		trigger = {
+			scarred_trait_activation_2 = yes
+		}
+		traits = {
+			scarred
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_battle_2
+					value = 1.0
+					template = scars_battle_2
+				}
+			}
+		}
+	}
+	scarred_3 = {
+		trigger = {
+			scarred_trait_activation_3 = yes
+		}
+		traits = {
+			scarred
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_battle_3
+					value = 1.0
+					template = scars_battle_3
+				}
+			}
+		}
+	}
+}
+
+# scarred_disease = {
+# scarred_disease = {
+# traits = {
+# scarred
+# }
+# dna_modifiers = {
+# morph = {
+# mode = add
+# gene = gene_scars_disease
+# value = 1.0
+# template = scars_disease
+# }
+# }
+# }
+# }
+
+smallpox = {
+	smallpox = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			smallpox
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_smallpox
+					range = {0 1}
+					template = smallpox_01
+				}
+				morph = { # Creating a redness on the scalp and replacing hairstyles with disease versions where they are available 
+					mode = add
+					gene = gene_hair_disease
+					value = 1.0
+					template = hair_disease
+				}
+				color = {
+					gene = skin_color
+					mode = modify
+					
+					x = 0.0
+					y = -0.025 #LOTR reduced skin color effect
+				}
+			}
+		}
+	}
+}
+
+tuberculosis = {
+	tuberculosis = {
+		traits = {
+			consumption
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_tuberculosis
+					value = 1.0
+					template = tuberculosis
+				}
+				morph = { # Creating a redness on the scalp and replacing hairstyles with disease versions where they are available 
+					mode = add
+					gene = gene_hair_disease
+					value = 1.0
+					template = hair_disease
+				}
+				color = {
+					gene = skin_color
+					mode = modify
+					
+					x = 0.0
+					y = -0.025#LOTR reduced skin color effect
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait					
+			}
+		}
+	}
+}
+
+typhus = {
+	typhus = {
+		traits = {
+			typhus
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_type
+					value = -0.5
+					# template = bs_gaunt_1
+				}
+				morph = {
+					mode = add
+					gene = gene_typhus
+					value = 1.0
+					template = typhus
+				}
+				color = {
+					gene = skin_color
+					mode = modify
+					
+					x = 0.0
+					y = -0.025 #LOTR reduced skin color effect
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait
+			}
+		}
+	}
+}
+
+wounded = {
+	wounded_1 = {
+		traits = {
+			wounded_1
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_wounded
+					value = 1.0
+					template = wounded_1
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				 
+			}
+		}
+	}
+	wounded_distrubing_replace = {
+		base = wounded_1
+		traits = {
+			wounded_2
+			wounded_3
+		}
+	}
+	wounded_2 = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			wounded_2
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_wounded
+					value = 1.0
+					template = wounded_2
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				 
+			}
+		}
+	}
+	wounded_3 = {
+		trigger = {
+			should_show_disturbing_portrait_modifiers = yes
+		}
+		traits = {
+			wounded_3
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_wounded
+					value = 1.0
+					template = wounded_3
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				
+				accessory = {
+					mode = add				
+					gene = special_headgear_head_bandage
+					template = head_bandage
+					value = 0.5
+				}
+			}
+		}
+	}
+}
+
+maimed = {
+    maedhros_right_hand = {
+        traits = { maimed }
+        trigger = {
+            exists = root
+            this = character:lineoffeanor1
+        }
+        dna_modifiers = {
+            human = {
+                morph = {
+                    mode = add
+                    gene = gene_bel_maedhros_right_hand
+                    value = 1.0
+                    template = bel_missing_right_hand
+                }
+                accessory = {
+                    mode = add
+                    gene = bel_maedhros_handedness
+                    template = left_after_injury
+                    value = 1.0
+                }
+            }
+        }
+    }
+	maimed_left_arm = {
+		traits = {
+			maimed
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_maimed_left_arm
+					value = 1.0
+					template = maimed_left_arm
+				}
+			}
+		}
+	}
+}
+
+one_legged = {
+	no_left_leg = {
+		traits = {
+			one_legged
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_one_legged
+					value = 1.0
+					template = no_left_leg
+				}
+				accessory = {
+					mode = add				
+					gene = special_legwear
+					template = special_wooden_leg
+					value = 0.5
+				}
+			}
+		}
+	}
+}
+
+orc_hunchback = { #LotR add
+	hunchbacked = {
+		traits = {
+			arrogant lustful chaste gluttonous temperate greedy generous lazy diligent wrathful calm patient impatient humble deceitful honest craven brave shy gregarious ambitious content arbitrary just cynical zealous paranoid trusting compassionate callous sadistic stubborn fickle eccentric vengeful forgiving rowdy charming curious pensive bossy 
+		}
+		trigger = {
+			is_orc = yes
+			is_goblin = no
+			OR = {
+				portrait_mordor_uruk_clothing_trigger = yes
+				portrait_burgulhai_clothing_trigger = yes
+				portrait_dolguldur_orc_clothing_trigger = yes
+			}			
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_hunchbacked
+					range = { 0.002 0.010 }
+					template = hunchbacked
+				}
+			}
+		}
+	}
+}
+
+goblin_hunchback = { #LotR
+	hunchbacked_2 = {
+		traits = {
+			arrogant lustful chaste gluttonous temperate greedy generous lazy diligent wrathful calm patient impatient humble deceitful honest craven brave shy gregarious ambitious content arbitrary just cynical zealous paranoid trusting compassionate callous sadistic stubborn fickle eccentric vengeful forgiving rowdy charming curious pensive bossy 
+		}
+		trigger = {
+			is_goblin = yes
+			portrait_goblin_clothing_trigger = yes
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_hunchbacked
+					range = { 0.006 0.025 }
+					template = hunchbacked
+				}
+			}
+		}
+	}
+}
+
+mountain_orc_hunchback = { #LotR
+	hunchbacked_3 = {
+		traits = {
+			arrogant lustful chaste gluttonous temperate greedy generous lazy diligent wrathful calm patient impatient humble deceitful honest craven brave shy gregarious ambitious content arbitrary just cynical zealous paranoid trusting compassionate callous sadistic stubborn fickle eccentric vengeful forgiving rowdy charming curious pensive bossy 
+		}
+		trigger = {
+			is_orc = yes
+			portrait_mountain_orc_clothing_trigger = yes
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_hunchbacked
+					range = { 0.0 0.004 }
+					template = hunchbacked
+				}
+			}
+		}
+	}
+}
+
+moria_orc_hunchback = { #LotR
+	hunchbacked_4 = {
+		traits = {
+			arrogant lustful chaste gluttonous temperate greedy generous lazy diligent wrathful calm patient impatient humble deceitful honest craven brave shy gregarious ambitious content arbitrary just cynical zealous paranoid trusting compassionate callous sadistic stubborn fickle eccentric vengeful forgiving rowdy charming curious pensive bossy 
+		}
+		trigger = {
+			is_goblin = yes
+			portrait_moria_orc_clothing_trigger = yes
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_hunchbacked
+					range = { 0.004 0.015 }
+					template = hunchbacked
+				}
+			}
+		}
+	}
+}
+
+isengard_uruk_hunchback = { #LotR
+	hunchbacked_5 = {
+		traits = {
+			arrogant lustful chaste gluttonous temperate greedy generous lazy diligent wrathful calm patient impatient humble deceitful honest craven brave shy gregarious ambitious content arbitrary just cynical zealous paranoid trusting compassionate callous sadistic stubborn fickle eccentric vengeful forgiving rowdy charming curious pensive bossy 
+		}
+		trigger = {
+			is_orc = yes
+			portrait_isengard_uruk_clothing_trigger = yes
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_hunchbacked
+					range = { 0.0 0.0 }
+					template = hunchbacked
+				}
+			}
+		}
+	}
+}
+
+troll_hunchback = { #LotR
+	hunchbacked_6 = {
+		traits = {
+			arrogant lustful chaste gluttonous temperate greedy generous lazy diligent wrathful calm patient impatient humble deceitful honest craven brave shy gregarious ambitious content arbitrary just cynical zealous paranoid trusting compassionate callous sadistic stubborn fickle eccentric vengeful forgiving rowdy charming curious pensive bossy 
+		}
+		trigger = {
+			is_troll = yes
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_hunchbacked
+					range = { 0.10 0.40 }
+					template = hunchbacked
+				}
+			}
+		}
+	}
+}
+
+clubfooted = {
+	clubfooted = {
+		traits = {
+			clubfooted
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_clubfooted
+					range = { 0.75 1.0 }
+					template = clubfooted
+				}
+			}
+		}
+	}
+}
+
+disfigured = {
+	disfigured_ep3_golden_nose = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			age > 12
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					#LOTR Modified
+					# AND = {
+					# 	portrait_byzantine_clothing_trigger = yes
+					# 	has_ep3_dlc_trigger = yes
+					# }
+					has_inactive_trait = visible_disfigurement_5
+					OR = {
+						should_show_disturbing_portrait_modifiers = no
+						lotr_visible_disfigurement_partially_masked_trigger = yes
+					}
+					culture = {
+						NOR = {
+							has_cultural_pillar = heritage_orc
+							has_cultural_pillar = heritage_goblin
+						}
+					}
+					# AND = {
+					# 	has_ep3_dlc_trigger = yes
+					# 	OR = {
+					# 		portrait_low_nobles_trigger = {
+					# 			CULTURE_INPUT = byzantine_proxy
+					# 		}
+					# 		portrait_high_nobles_trigger = {
+					# 			CULTURE_INPUT = byzantine_proxy
+					# 		}
+					# 	}							
+					# }
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add				
+					gene = special_headgear_face_mask
+					template = ep3_golden_nose
+					value = 0.5
+				}
+				accessory = {
+					mode = add
+					gene = headgear
+					template = no_headgear
+					range = { 0 1 } # For the randomness to work correctly
+				}				
+				morph = {
+					mode = add
+					gene = gene_scars_battle_2
+					value = 1.0
+					template = scars_battle_2
+				}
+				morph = {
+					mode = add
+					gene = gene_bs_head_asymmetry_1
+					value = 1.0
+					template = head_asymmetry_7
+				}
+				morph = {
+					mode = add
+					gene = face_detail_cheek_fat
+					value = 1.0
+					template = cheek_fat_01_pos
+				}
+				morph = {
+					mode = add
+					gene = expression_other
+					range = { 0.75 1.0 } # For the randomness to work correctly
+					template = cheek_wrinkles_both_01
+				}
+				morph = {
+					mode = add
+					gene = expression_eye_wrinkles
+					range = { 0.65 1.0 } # For the randomness to work correctly
+					template = eye_wrinkles_03
+				}				
+				morph = {
+					mode = add
+					gene = face_detail_eye_socket
+					range = { 0.75 1.0 } # For the randomness to work correctly
+					template = eye_socket_color_03
+				}
+				morph = {
+					mode = add
+					gene = gene_bs_nose_swollen
+					range = { 0.75 1.0 } # For the randomness to work correctly
+					template = nose_swollen
+				}
+				morph = {
+					mode = add
+					gene = gene_bs_nose_forward
+					range = { 0.25 1.0 } # For the randomness to work correctly
+					template = nose_forward_neg
+				}				
+				morph = {
+					mode = add
+					gene = gene_mouth_upper_lip_size
+					range = { 0.65 1.0 } # For the randomness to work correctly
+					template = mouth_upper_lip_size_pos
+				}
+				morph = {
+					mode = add
+					gene = gene_mouth_lower_lip_size
+					range = { 0.65 1.0 } # For the randomness to work correctly
+					template = mouth_lower_lip_size_pos
+				}				
+				morph = {
+					mode = add
+					gene = gene_bs_eye_lower_lid_size
+					range = { 0.75 1.0 } # For the randomness to work correctly
+					template = eye_lower_lid_size
+				}				
+				morph = {
+					mode = add
+					gene = gene_mouth_open
+					range = { 0.6 1.0 } # For the randomness to work correctly
+					template = mouth_open_pos
+				}
+				morph = {
+					mode = add
+					gene = gene_eye_angle
+					range = { 0.25 0.45 } # For the randomness to work correctly
+					template = eye_angle_neg
+				}
+				morph = {
+					mode = add
+					gene = gene_eye_shut
+					range = { 0.55 0.90 } # For the randomness to work correctly
+					template = eye_shut_pos
+				}				
+			}
+		}
+	}
+	disfigured_tgp_chinese = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					portrait_chinese_clothing_trigger = yes
+					has_tgp_dlc_trigger = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add
+					gene = special_headgear_face_mask
+					template = tgp_chinese_face_mask
+					value = 0.5
+				}
+				accessory = {
+					mode = add
+					gene = beards
+					template = no_beard
+					value = 0.5
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_cheek_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_cheek_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_cheek_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_inner_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_bend
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_outward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_eye_corner_depth
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_eye_fold_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_eye_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_eye_upper_lid_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_curve
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_inner_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_outer_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_jaw_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_lower_lip_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_lower_lip_full
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_lower_lip_pad
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_lower_lip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_philtrum_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_philtrum_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_philtrum_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_upper_lip_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_upper_lip_full
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_upper_lip_profile
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_upper_lip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_length
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_nostril_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_nostril_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_profile
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_ridge_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_ridge_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_tip_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_tip_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_tip_width
+					value = 0.0
+				}
+			}
+		}
+	}
+	disfigured_tgp_japanese = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					portrait_japanese_clothing_trigger = yes
+					has_tgp_dlc_trigger = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add
+					gene = special_headgear_face_mask
+					template = tgp_japanese_face_mask
+					value = 0.5
+				}
+				accessory = {
+					mode = add
+					gene = beards
+					template = no_beard
+					value = 0.5
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_cheek_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_cheek_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_cheek_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_inner_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_bend
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_outward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_ear_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_eye_corner_depth
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_eye_fold_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_eye_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_eye_upper_lid_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_curve
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_inner_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_outer_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_forehead_brow_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_jaw_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_lower_lip_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_lower_lip_full
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_lower_lip_pad
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_lower_lip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_philtrum_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_philtrum_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_philtrum_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_upper_lip_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_upper_lip_full
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_upper_lip_profile
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_mouth_upper_lip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_length
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_nostril_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_nostril_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_profile
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_ridge_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_ridge_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_tip_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_tip_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_nose_tip_width
+					value = 0.0
+				}
+			}
+		}
+	}
+	disfigured = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			age > 12
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					#LOTR Added
+					lotr_visible_disfigurement_fully_masked_trigger = yes
+					OR = {
+						portrait_low_nobles_trigger = {
+							CULTURE_INPUT = byzantine_proxy
+						}
+						portrait_high_nobles_trigger = {
+							CULTURE_INPUT = byzantine_proxy
+						}
+						portrait_low_nobles_trigger = {
+							CULTURE_INPUT = western_proxy
+						}
+						portrait_high_nobles_trigger = {
+							CULTURE_INPUT = western_proxy
+						}
+						portrait_low_nobles_trigger = {
+							CULTURE_INPUT = mena_proxy
+						}
+						portrait_high_nobles_trigger = {
+							CULTURE_INPUT = mena_proxy
+						}
+						portrait_low_nobles_trigger = {
+							CULTURE_INPUT = indian_proxy
+						}
+						portrait_high_nobles_trigger = {
+							CULTURE_INPUT = indian_proxy
+						}
+						portrait_low_nobles_clothing_trigger = { 
+							CULTURE_INPUT = khailuza
+						}
+						portrait_high_nobles_clothing_trigger = {
+							CULTURE_INPUT = khailuza
+						}
+						portrait_low_nobles_clothing_trigger = { 
+							CULTURE_INPUT = steppe_proxy
+						}
+						portrait_high_nobles_clothing_trigger = {
+							CULTURE_INPUT = steppe_proxy
+						}											
+					}	
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add				
+					gene = special_headgear_face_mask
+					template = face_mask
+					value = 0.5
+				}
+				accessory = {#LOTR add
+					mode = add
+					gene = headgear
+					template = no_headgear
+					range = { 0 1 } # For the randomness to work correctly
+				}				
+				accessory = {
+					mode = add				
+					gene = beards
+					template = no_beard
+					value = 0.5
+				}
+				morph = {				
+					mode = modify_multiply				
+					gene = gene_bs_cheek_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_cheek_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_cheek_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_inner_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_bend
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_outward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_eye_corner_depth
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_eye_fold_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_eye_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_eye_upper_lid_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_curve
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_inner_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_outer_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_jaw_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_lower_lip_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_lower_lip_full
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_lower_lip_pad
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_lower_lip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_philtrum_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_philtrum_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_philtrum_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_upper_lip_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_upper_lip_full
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_upper_lip_profile
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_upper_lip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_length
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_nostril_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_nostril_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_profile
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_ridge_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_ridge_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_tip_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_tip_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_tip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_jaw_forward
+					value = 0.0
+				}					
+			}
+		}
+	}	
+	disfigured_fp3 = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			age > 12
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					AND = {
+						has_fp3_dlc_trigger = yes
+						#LOTR Added
+						lotr_visible_disfigurement_fully_masked_trigger = yes
+						culture = {
+							NOR = {
+								has_cultural_pillar = heritage_orc
+								has_cultural_pillar = heritage_goblin
+							}
+						}
+					}				
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add				
+					gene = special_headgear_face_mask
+					template = fp3_iranian_face_mask
+					range = { 0 1 } # For the randomness to work correctly
+				}
+				accessory = {
+					mode = add
+					gene = headgear
+					template = no_headgear
+					range = { 0 1 } # For the randomness to work correctly
+				}				
+				accessory = {
+					mode = add				
+					gene = beards
+					template = no_beard
+					value = 0.5
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_cheek_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_cheek_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_cheek_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_inner_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_bend
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_outward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_ear_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_eye_corner_depth
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_eye_fold_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_eye_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_eye_upper_lid_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_curve
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_inner_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_outer_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_forehead_brow_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_jaw_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_lower_lip_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_lower_lip_full
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_lower_lip_pad
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_lower_lip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_philtrum_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_philtrum_shape
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_philtrum_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_upper_lip_def
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_upper_lip_full
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_upper_lip_profile
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_mouth_upper_lip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_length
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_nostril_height
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_nostril_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_profile
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_ridge_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_ridge_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_size
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_tip_angle
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_tip_forward
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_bs_nose_tip_width
+					value = 0.0
+				}
+				morph = {
+					mode = modify_multiply				
+					gene = gene_jaw_forward
+					value = 0.0
+				}				
+			}
+		}
+	}
+	#LOTR Added
+	disfigured_bandage = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					lotr_visible_disfigurement_bandages_trigger = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add
+					gene = special_headgear_face_mask_lotr
+					template = lotr_disfigured_bandage
+					value = 1
+				}
+				accessory = {
+					mode = add
+					gene = headgear
+					template = no_headgear
+					range = { 0 1 }
+				}
+			}
+		}
+	}
+	#LOTR Added
+	lotr_disfigured_1_mask = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					has_inactive_trait = visible_disfigurement_1
+					OR = {
+						should_show_disturbing_portrait_modifiers = no
+						lotr_visible_disfigurement_partially_masked_trigger = yes
+					}
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add
+					gene = special_headgear_face_mask_lotr
+					template = lotr_disfigured_mask_1
+					value = 1
+				}
+			}
+		}
+	}
+	#Disfigured 2 Handled in disfigured_ep3_golden_nose
+	#LOTR Added
+	lotr_disfigured_3_mask = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					OR = {
+						has_inactive_trait = visible_disfigurement_2
+						has_inactive_trait = visible_disfigurement_3
+					}
+					OR = {
+						should_show_disturbing_portrait_modifiers = no
+						lotr_visible_disfigurement_partially_masked_trigger = yes
+					}
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add
+					gene = special_headgear_face_mask_lotr
+					template = lotr_disfigured_mask_3
+					value = 1
+				}
+			}
+		}
+	}
+	#LOTR Added
+	lotr_disfigured_4_mask = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					has_inactive_trait = visible_disfigurement_4
+					OR = {
+						should_show_disturbing_portrait_modifiers = no
+						lotr_visible_disfigurement_partially_masked_trigger = yes
+					}
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add
+					gene = special_headgear_face_mask_lotr
+					template = lotr_disfigured_mask_4
+					value = 1
+				}
+			}
+		}
+	}
+	#LOTR Added
+	disfigured_unmasked = {
+		traits = {
+			disfigured
+		}
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = root
+				}
+				root = {
+					lotr_has_visible_disfigurement_trigger = yes
+					should_show_disturbing_portrait_modifiers = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add
+					gene = special_headgear_face_mask_lotr
+					template = lotr_disfigured_no_mask
+					value = 1
+				}
+				# accessory = {
+				# 	mode = add
+				# 	gene = beards
+				# 	template = no_beard
+				# 	value = 0.5
+				# }
+			}
+		}
+	}
+
+	disfigured_replace_disturbing = {
+		base = disfigured
+		traits = {
+			leper
+			scaly
+		}
+		trigger = {
+			should_show_disturbing_portrait_modifiers = no
+		}
+	}
+}
+
+blind = { #LotR Added
+	blind = {
+		traits = {
+			blind
+		}
+		trigger = { #LotR
+			is_real_nazgul = no
+		}
+		dna_modifiers = {
+			human = {
+				accessory = {
+					mode = add				
+					gene = special_headgear_blindfold
+					template = blindfold
+					value = 0.5
+				}
+			}
+		}
+	}
+	temporarily_blind = {
+		base = blind
+		trigger = {
+			exists = root
+			has_character_flag = temporarily_blinded
+		}
+	}
+	one_eyed = {
+		traits = {
+			one_eyed
+		}
+		#LOTR Added
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOR = {
+					lotr_has_any_eye_patch_trigger = yes
+					has_character_flag = no_eyepatch
+					has_inactive_trait = no_eyepatch
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				# AGOT Modified
+				# accessory = {
+				# 	mode = add				
+				# 	gene = special_headgear_eye_patch
+				# 	template = eye_patch
+				# 	value = 0.5
+				# }
+				morph = {
+					mode = add
+					gene = gene_scars_eye
+					value = 1.0
+					template = scars_eye
+				}
+				accessory = {
+					mode = add
+					gene = special_headgear_spectacles
+					template = eye_bandage
+					value = 1.0
+				}
+			}
+		}
+	}
+	temporarily_one_eyed = {
+		base = one_eyed
+		trigger = {
+			exists = root
+			has_character_flag = wears_fake_eye_patch
+		}
+	}
+
+	#LOTR Added
+	beric_eyepatch = {
+		traits = {
+			one_eyed
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					has_character_flag = beric_eyepatch
+					has_inactive_trait = beric_eyepatch
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_eye
+					value = 1.0
+					template = scars_eye
+				}
+				accessory = {
+					mode = add
+					gene = special_headgear_spectacles
+					template = beric_eyepatch
+					value = 1.0
+				}
+			}
+		}
+	}
+	decorated_eyepatch = {
+		traits = {
+			one_eyed
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					has_character_flag = decorated_eyepatch
+					has_inactive_trait = decorated_eyepatch
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_eye
+					value = 1.0
+					template = scars_eye
+				}
+				accessory = {
+					mode = add
+					gene = special_headgear_spectacles
+					template = decorated_eyepatch
+					value = 1.0
+				}
+			}
+		}
+	}
+	standard_eyepatch = {
+		traits = {
+			one_eyed
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					has_character_flag = standard_eyepatch
+					has_inactive_trait = standard_eyepatch
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_eye
+					value = 1.0
+					template = scars_eye
+				}
+				accessory = {
+					mode = add
+					gene = special_headgear_spectacles
+					template = eye_patch
+					value = 0.5
+				}
+			}
+		}
+	}
+	round_eyepatch = {
+		traits = {
+			one_eyed
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					has_character_flag = round_eyepatch
+					has_inactive_trait = round_eyepatch
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_eye
+					value = 1.0
+					template = scars_eye
+				}
+				accessory = {
+					mode = add
+					gene = special_headgear_spectacles
+					template = round_eyepatch
+					value = 1.0
+				}
+			}
+		}
+	}
+	eye_bandage_clean = {
+		traits = {
+			one_eyed
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					has_character_flag = eye_bandage_clean
+					has_inactive_trait = eye_bandage_clean
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_eye
+					value = 1.0
+					template = scars_eye
+				}
+				accessory = {
+					mode = add
+					gene = special_headgear_spectacles
+					template = eye_bandage_clean
+					value = 1.0
+				}
+			}
+		}
+	}
+	triangle_eyepatch = {
+		traits = {
+			one_eyed
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					has_character_flag = triangle_eyepatch
+					has_inactive_trait = triangle_eyepatch
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_eye
+					value = 1.0
+					template = scars_eye
+				}
+				accessory = {
+					mode = add
+					gene = special_headgear_spectacles
+					template = triangle_eyepatch
+					value = 1.0
+				}
+			}
+		}
+	}
+	empty_socket = {
+		traits = {
+			one_eyed
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				OR = {
+					has_character_flag = no_eyepatch
+					has_inactive_trait = no_eyepatch
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_scars_eye
+					value = 1.0
+					template = scars_eye
+				}
+				accessory = {
+					mode = add
+					gene = heterochromia_eye
+					template = heterochromia_eye_wounded
+					value = 1.0
+				}
+			}
+		}
+	}
+}
+
+spindly = {
+	spindly = {
+		traits = {
+			spindly
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_spindly
+					value = 1.0
+					template = spindly
+				}
+				morph = {
+					mode = modify
+					gene = gene_neck_width
+					value = -0.5
+					# template = spindly
+				}
+				morph = {
+					mode = modify
+					gene = gene_height
+					value = 0.1
+					# template = spindly
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_body_type
+					value = 0.6
+					# template = spindly
+				}
+				morph = {
+					mode = modify_multiply
+					gene = gene_bs_body_shape
+					value = 0.5
+					# template = spindly
+				}
+			}
+		}
+	}
+}
+
+drunkard = {
+	drunkard = {
+		traits = {
+			drunkard
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { has_character_flag = no_drunkard_visual }
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = gene_drunkard
+					range = { 0.75 1.0 }
+					template = drunkard
+				}
+				morph = {
+					mode = modify
+					gene = gene_eye_shut
+					value = 0.2
+					template = eye_shut_pos
+				}
+#LOTR removed bloodshot_eyes from this because made a separate trait				 
+			}
+		}
+	}
+}
+
+##LOTR - from here down added traits that modify body_shape
+
+weak = {
+	weak = {
+		traits = {
+			weak
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = -0.4
+				}
+			}	
+		}
+	}
+}
+
+strong = {
+	strong = {
+		traits = {
+			strong
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.4
+				}
+			}	
+		}
+	}
+}
+
+physique_bad_1 = {
+	physique_bad_1 = {
+		traits = {
+			physique_bad_1
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = -0.1
+				}
+			}	
+		}
+	}
+}
+
+physique_bad_2 = {
+	physique_bad_2 = {
+		traits = {
+			physique_bad_2
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = -0.2
+				}
+			}	
+		}
+	}
+}
+
+physique_bad_3 = {
+	physique_bad_3 = {
+		traits = {
+			physique_bad_3
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = -0.3
+				}
+			}	
+		}
+	}
+}
+
+physique_good_1 = {
+	physique_good_1 = {
+		traits = {
+			physique_good_1
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.1
+				}
+			}	
+		}
+	}
+}
+
+physique_good_2 = {
+	physique_good_2 = {
+		traits = {
+			physique_good_2
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.2
+				}
+			}	
+		}
+	}
+}
+
+physique_good_3 = {
+	physique_good_3 = {
+		traits = {
+			physique_good_3
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.3
+				}
+			}	
+		}
+	}
+}
+
+athletic = {
+	athletic = {
+		traits = {
+			athletic
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}		
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.1
+				}
+				morph = {
+					mode = modify
+					gene = gene_bs_body_type
+					value = -0.05
+				}				
+			}	
+		}
+	}
+}
+
+lifestyle_blademaster = {
+	lifestyle_blademaster = {
+		traits = {
+			lifestyle_blademaster
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.15
+				}
+			}	
+		}
+	}
+}
+
+lifestyle_miner = {
+	lifestyle_miner = {
+		traits = {
+			lifestyle_miner
+		}
+		trigger = {
+			trigger_if = {
+				limit = { exists = root }
+				NOT = { 
+					is_maiar = yes
+					is_elf = yes
+				}
+			}
+		}		
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.1
+				}
+			}	
+		}
+	}
+}
+
+education_martial_prowess_1
+	education_martial_prowess_1 = {
+		traits = {
+			education_martial_prowess_1
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.03
+				}
+			}	
+		}
+	}
+}
+
+education_martial_prowess_2
+	education_martial_prowess_2 = {
+		traits = {
+			education_martial_prowess_2
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.06
+				}
+			}	
+		}
+	}
+}
+
+education_martial_prowess_3
+	education_martial_prowess_3 = {
+		traits = {
+			education_martial_prowess_3
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.09
+				}
+			}	
+		}
+	}
+}
+
+education_martial_prowess_4
+	education_martial_prowess_4 = {
+		traits = {
+			education_martial_prowess_4
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.12
+				}
+			}	
+		}
+	}
+}
+
+education_martial_prowess_5
+	education_martial_prowess_5 = {
+		traits = {
+			education_martial_prowess_5
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.15
+				}
+			}	
+		}
+	}
+}
+
+banner_orc
+	banner_orc = {
+		traits = {
+			banner_orc
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.2
+				}
+			}	
+		}
+	}
+}
+
+urukhai_berserker
+	urukhai_berserker = {
+		traits = {
+			urukhai_berserker
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.2
+				}
+			}	
+		}
+	}
+}
+
+skinchanger
+	skinchanger = {
+		traits = {
+			skinchanger
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.2
+				}
+			}	
+		}
+	}
+}
+
+shieldmaiden
+	shieldmaiden = {
+		traits = {
+			shieldmaiden
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_bs_body_shape
+					value = 0.1
+				}
+			}	
+		}
+	}
+}

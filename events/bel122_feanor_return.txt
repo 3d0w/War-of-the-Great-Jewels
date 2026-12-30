@@ -1,0 +1,49 @@
+﻿namespace = bel122_feanor_return
+# Wait until Manwe's activity has actually closed. Keep a native homeward plan if the engine made one.
+bel122_feanor_return.1 = {
+ type = character_event
+ hidden = yes
+ trigger = { this = character:lineoffinwe3 is_alive = yes has_character_flag = bel122_feanor_return_pending }
+ immediate = {
+  if = {
+   limit = { exists = involved_activity }
+   trigger_event = { id = bel122_feanor_return.1 days = 1 }
+  }
+  else_if = {
+   limit = { exists = current_travel_plan }
+   if = {
+    limit = { current_travel_plan.final_destination_province ?= title:b_formenos.title_province }
+    add_character_flag = bel122_feanor_return_observed
+   }
+   trigger_event = { id = bel122_feanor_return.1 days = 1 }
+  }
+  else_if = {
+   limit = { has_character_flag = bel122_feanor_return_observed location = title:b_formenos.title_province }
+   remove_character_flag = bel122_feanor_return_pending
+   remove_character_flag = bel122_feanor_return_observed
+   add_character_flag = bel122_feanor_return_complete
+   remove_variable = bel122_feanor_return_origin
+  }
+  else = {
+   # Invalidation sometimes returns a landed guest directly to his capital.
+   # Restore the recorded venue only in that case, then use an actual travel plan.
+   if = {
+    limit = { location = title:b_formenos.title_province NOT = { has_character_flag = bel122_feanor_return_observed } }
+    set_location = var:bel122_feanor_return_origin
+   }
+   if = {
+    limit = { NOT = { location = title:b_formenos.title_province } }
+    commanding_army ?= { remove_commander = yes }
+    start_travel_plan = {
+     destination = title:b_formenos.title_province
+     on_arrival_destinations = last
+     return_trip = no
+     travel_with_domicile = no
+     players_use_planner = no
+    }
+    if = { limit = { current_travel_plan.final_destination_province ?= title:b_formenos.title_province } add_character_flag = bel122_feanor_return_observed }
+   }
+   trigger_event = { id = bel122_feanor_return.1 days = 1 }
+  }
+ }
+}

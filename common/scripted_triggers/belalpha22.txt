@@ -1,0 +1,27 @@
+﻿belalpha22_has_silmaril = { any_character_artifact = { has_variable = silmaril } }
+belalpha22_realm_has_silmaril = {
+ OR = {
+  belalpha22_has_silmaril = yes
+  any_courtier_or_guest = { belalpha22_has_silmaril = yes }
+  any_vassal_or_below = { OR = { belalpha22_has_silmaril = yes any_courtier_or_guest = { belalpha22_has_silmaril = yes } } }
+ }
+}
+belalpha22_feanor_in_battle = {
+ OR = {
+  commanding_army ?= { is_army_in_combat = yes involved_combat_side.enemy_side.side_primary_participant = character:bel26_melkor }
+  knight_army ?= { is_army_in_combat = yes involved_combat_side.enemy_side.side_primary_participant = character:bel26_melkor }
+ }
+}
+belalpha22_linhithui_available = {
+ title:c_bel_0029 = { OR = { NOT = { exists = holder } holder = { is_wastelands = yes } holder = root } }
+}
+
+belalpha44_feanor_intro_pursuit = {
+ this = character:lineoffinwe3
+ OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed }
+ has_character_flag = belalpha22_pursuing
+}
+belalpha44_defending_silmaril = {
+ has_variable = silmaril
+ artifact_owner = { target_is_same_character_or_above = scope:defender }
+}

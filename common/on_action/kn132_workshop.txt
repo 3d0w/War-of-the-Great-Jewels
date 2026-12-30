@@ -1,0 +1,47 @@
+﻿# Native callbacks can run before timed variables expire on the last day.
+# Retry once on the next day if the slot has not been released yet.
+kn132_workshop_deliver = {
+ trigger = { scope:kn132_plot ?= { has_variable = kn132_plan } }
+ effect = {
+  if = {
+   limit = { scope:kn132_plot = { has_variable = kn132_work_time } }
+   trigger_event = { on_action = kn132_workshop_retry days = 1 }
+  }
+  else = { scope:kn132_plot = { kn132_workshop_resolve = yes } }
+ }
+}
+kn132_workshop_retry = {
+ trigger = { scope:kn132_plot ?= { has_variable = kn132_plan } }
+ effect = { scope:kn132_plot = { kn132_workshop_resolve = yes } }
+}
+
+# The patron follows the actual county succession, never a grant or conquest.
+on_title_gain_inheritance = { on_actions = { kn132_workshop_inherit } }
+kn132_workshop_inherit = {
+ trigger = {
+  exists = scope:previous_holder
+  scope:title ?= {
+   tier = tier_county
+   title_province = {
+    has_variable = kn132_plan
+    var:kn132_patron ?= scope:previous_holder
+   }
+  }
+ }
+ effect = {
+  scope:title.title_province = { set_variable = { name = kn132_patron value = root } }
+ }
+}
+
+# A dead character may lose their delayed callback. Inspect only the active worksites.
+yearly_global_pulse = { on_actions = { kn132_workshop_recover } }
+kn132_workshop_recover = {
+ trigger = { has_global_variable_list = kn132_worksites }
+ effect = {
+  every_in_global_list = {
+   variable = kn132_worksites
+   limit = { NOT = { has_variable = kn132_work_time } }
+   kn132_workshop_resolve = yes
+  }
+ }
+}

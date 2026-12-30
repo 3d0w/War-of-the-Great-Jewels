@@ -1,0 +1,84 @@
+﻿@cultural_maa_extra_ai_score = 60
+@provisions_cost_infantry_cheap = 3
+
+bel1111_helcaraxe_guard = {
+ 	type = heavy_infantry
+
+ 	buy_cost = { gold = 460 }
+ 	low_maintenance_cost = { gold = 0.41 }
+ 	high_maintenance_cost = { gold = 1.25 }
+
+	provision_cost = @provisions_cost_infantry_cheap
+
+	access_through_subject = { NOT = { culture = culture:bel138_fallen_eldar }  lotr_orc_can_recruit_from_subject = no } #For orcs
+
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+
+	stack = 25
+ 	damage = 375
+ 	toughness = 205
+ 	pursuit = 10
+ 	screen = 30
+
+ 	counters = {
+ 		pikemen = 1
+ 		monster = 2
+		peasant_militia = 2
+ 	}
+
+ 	terrain_bonus = {
+ 	}
+
+	winter_bonus = {
+		normal_winter = { damage = 57 toughness = 31 pursuit = 1 screen = 3 }
+		harsh_winter = { damage = 57 toughness = 31 pursuit = 1 screen = 3 }
+	}
+
+ 	ai_quality = {
+		value = @cultural_maa_extra_ai_score
+		#add = 400
+	}
+ 	icon = noldor_heavy_infantry
+ 	allowed_in_hired_troops = no
+ }
+
+bel1113_crossing_column = {
+ 	type = heavy_infantry
+
+ 	buy_cost = { gold = 0 }
+ 	low_maintenance_cost = { gold = 0 }
+ 	high_maintenance_cost = { gold = 0 }
+
+	provision_cost = 0
+
+	access_through_subject = { NOT = { culture = culture:bel138_fallen_eldar }  lotr_orc_can_recruit_from_subject = no } #For orcs
+
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+
+	stack = 6000
+ 	damage = 375
+ 	toughness = 205
+ 	pursuit = 10
+ 	screen = 30
+
+ 	counters = {
+ 		pikemen = 1
+ 		monster = 2
+		peasant_militia = 2
+ 	}
+
+ 	terrain_bonus = {
+ 	}
+
+	winter_bonus = {
+		normal_winter = { damage = 57 toughness = 31 pursuit = 1 screen = 3 }
+		harsh_winter = { damage = 57 toughness = 31 pursuit = 1 screen = 3 }
+	}
+
+ 	ai_quality = {
+		value = @cultural_maa_extra_ai_score
+		#add = 400
+	}
+ 	icon = noldor_heavy_infantry
+ 	allowed_in_hired_troops = no
+ }

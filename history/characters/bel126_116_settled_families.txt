@@ -1,0 +1,3072 @@
+bel125_116_dru_spouse = {
+ name = "Agan"
+ culture = druedain
+ religion = faith_druedain
+ dynasty_house = house_bel_awake_consort_dru
+ dna = bel_palisor_dna_druwife
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_dru }
+}
+
+bel125_116_dru_child1 = {
+ name = "Agathan"
+ culture = druedain
+ religion = faith_druedain
+ dynasty_house = house_dynasty_aghanghu
+ dna = bel_palisor_dna_druson
+ disallow_random_traits = yes
+ father = bel125_116_dru
+ mother = bel125_116_dru_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_dru }
+}
+
+bel125_116_dru_child2 = {
+ name = "Agathel"
+ culture = druedain
+ religion = faith_druedain
+ dynasty_house = house_dynasty_aghanghu
+ dna = bel_palisor_dna_drudaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_dru
+ mother = bel125_116_dru_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_dru }
+}
+
+bel125_116_daen_spouse = {
+ name = "Dagana"
+ culture = daen
+ religion = faith_daen_gaoth
+ dynasty_house = house_bel_awake_consort_daen
+ dna = bel_palisor_dna_daenwife
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_daen }
+}
+
+bel125_116_daen_child1 = {
+ name = "Daganin"
+ culture = daen
+ religion = faith_daen_gaoth
+ dynasty_house = house_bel_awake_house_daen
+ dna = bel_palisor_dna_daenson
+ disallow_random_traits = yes
+ father = bel125_116_daen
+ mother = bel125_116_daen_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_daen }
+}
+
+bel125_116_daen_child2 = {
+ name = "Daganel"
+ culture = daen
+ religion = faith_daen_gaoth
+ dynasty_house = house_bel_awake_house_daen
+ dna = bel_palisor_dna_daendaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_daen
+ mother = bel125_116_daen_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_daen }
+}
+
+bel125_116_northron_spouse = {
+ name = "Ardana"
+ culture = northron
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_consort_northron
+ dna = bel_palisor_dna_northronwife
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_northron }
+}
+
+bel125_116_northron_child1 = {
+ name = "Ardanin"
+ culture = northron
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_house_northron
+ dna = bel_palisor_dna_northronson
+ disallow_random_traits = yes
+ father = bel125_116_northron
+ mother = bel125_116_northron_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_northron }
+}
+
+bel125_116_northron_child2 = {
+ name = "Ardanel"
+ culture = northron
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_house_northron
+ dna = bel_palisor_dna_northrondaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_northron
+ mother = bel125_116_northron_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_northron }
+}
+
+bel126_northron_lord_1 = {
+ name = "Haldan"
+ culture = northron
+ religion = faith_northmen
+ dynasty_house = house_bel126_northron_1
+ dna = bel126_northron_lord_1_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5078.2.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_northron_lord_1_spouse }
+}
+
+bel126_northron_lord_1_spouse = {
+ name = "Wynfrid"
+ culture = northron
+ religion = faith_northmen
+ dynasty_house = house_bel126_northron_1_consort
+ dna = bel126_northron_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.7.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_northron_lord_1 }
+}
+
+bel126_northron_lord_1_child1 = {
+ name = "Beran"
+ culture = northron
+ religion = faith_northmen
+ dynasty_house = house_bel126_northron_1
+ dna = bel126_northron_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_northron_lord_1
+ mother = bel126_northron_lord_1_spouse
+ trait = bossy
+ 5112.10.24 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_northron_lord_1 }
+}
+
+bel126_northron_lord_1_child2 = {
+ name = "Gytha"
+ culture = northron
+ religion = faith_northmen
+ dynasty_house = house_bel126_northron_1
+ dna = bel126_northron_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_northron_lord_1
+ mother = bel126_northron_lord_1_spouse
+ trait = curious
+ 5113.4.7 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_northron_lord_1 }
+}
+
+bel125_116_dwergwine_spouse = {
+ name = "Widara"
+ culture = dwergwine
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_consort_dwergwine
+ dna = bel_palisor_dna_dwergwinewife
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_dwergwine }
+}
+
+bel125_116_dwergwine_child1 = {
+ name = "Widarin"
+ culture = dwergwine
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_house_dwergwine
+ dna = bel_palisor_dna_dwergwineson
+ disallow_random_traits = yes
+ father = bel125_116_dwergwine
+ mother = bel125_116_dwergwine_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_dwergwine }
+}
+
+bel125_116_dwergwine_child2 = {
+ name = "Widarel"
+ culture = dwergwine
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_house_dwergwine
+ dna = bel_palisor_dna_dwergwinedaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_dwergwine
+ mother = bel125_116_dwergwine_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_dwergwine }
+}
+
+bel125_116_hithaeglirim_spouse = {
+ name = "Hathara"
+ culture = hithaeglirim
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_consort_hithaeglirim
+ dna = bel_palisor_dna_hithaeglirimwife
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_hithaeglirim }
+}
+
+bel125_116_hithaeglirim_child1 = {
+ name = "Hatharin"
+ culture = hithaeglirim
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_house_hithaeglirim
+ dna = bel_palisor_dna_hithaeglirimson
+ disallow_random_traits = yes
+ father = bel125_116_hithaeglirim
+ mother = bel125_116_hithaeglirim_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_hithaeglirim }
+}
+
+bel125_116_hithaeglirim_child2 = {
+ name = "Hatharel"
+ culture = hithaeglirim
+ religion = faith_northmen
+ dynasty_house = house_bel_awake_house_hithaeglirim
+ dna = bel_palisor_dna_hithaeglirimdaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_hithaeglirim
+ mother = bel125_116_hithaeglirim_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_hithaeglirim }
+}
+
+bel125_116_eriadorim_spouse = {
+ name = "Beradana"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel_awake_consort_eriadorim
+ dna = bel_palisor_dna_eriadorimwife
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_eriadorim }
+}
+
+bel125_116_eriadorim_child1 = {
+ name = "Beradanin"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel_awake_house_eriadorim
+ dna = bel_palisor_dna_eriadorimson
+ disallow_random_traits = yes
+ father = bel125_116_eriadorim
+ mother = bel125_116_eriadorim_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_eriadorim }
+}
+
+bel125_116_eriadorim_child2 = {
+ name = "Beradanel"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel_awake_house_eriadorim
+ dna = bel_palisor_dna_eriadorimdaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_eriadorim
+ mother = bel125_116_eriadorim_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_eriadorim }
+}
+
+bel126_eriadorim_lord_1 = {
+ name = "Arnach"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_1
+ dna = bel126_eriadorim_lord_1_dna
+ disallow_random_traits = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5081.12.24 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_eriadorim_lord_1_spouse }
+}
+
+bel126_eriadorim_lord_1_spouse = {
+ name = "Silael"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_1_consort
+ dna = bel126_eriadorim_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5090.7.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_1 }
+}
+
+bel126_eriadorim_lord_1_child1 = {
+ name = "Arnach"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_1
+ dna = bel126_eriadorim_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_eriadorim_lord_1
+ mother = bel126_eriadorim_lord_1_spouse
+ trait = bossy
+ 5112.11.25 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_1 }
+}
+
+bel126_eriadorim_lord_1_child2 = {
+ name = "Lethrin"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_1
+ dna = bel126_eriadorim_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_eriadorim_lord_1
+ mother = bel126_eriadorim_lord_1_spouse
+ trait = curious
+ 5114.12.15 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_1 }
+}
+
+bel126_eriadorim_lord_2 = {
+ name = "Belegon"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_2
+ dna = bel126_eriadorim_lord_2_dna
+ disallow_random_traits = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.6.18 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_eriadorim_lord_2_spouse }
+}
+
+bel126_eriadorim_lord_2_spouse = {
+ name = "Malwen"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_2_consort
+ dna = bel126_eriadorim_lord_2_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.9.10 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_2 }
+}
+
+bel126_eriadorim_lord_2_child1 = {
+ name = "Belegon"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_2
+ dna = bel126_eriadorim_lord_2_child1_dna
+ disallow_random_traits = yes
+ father = bel126_eriadorim_lord_2
+ mother = bel126_eriadorim_lord_2_spouse
+ trait = bossy
+ 5109.8.22 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_2 }
+}
+
+bel126_eriadorim_lord_2_child2 = {
+ name = "Morwen"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_2
+ dna = bel126_eriadorim_lord_2_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_eriadorim_lord_2
+ mother = bel126_eriadorim_lord_2_spouse
+ trait = curious
+ 5114.10.13 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_2 }
+}
+
+bel126_eriadorim_lord_3 = {
+ name = "Edran"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_3
+ dna = bel126_eriadorim_lord_3_dna
+ disallow_random_traits = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5079.12.24 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_eriadorim_lord_3_spouse }
+}
+
+bel126_eriadorim_lord_3_spouse = {
+ name = "Lethrin"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_3_consort
+ dna = bel126_eriadorim_lord_3_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5090.9.10 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_3 }
+}
+
+bel126_eriadorim_lord_3_child1 = {
+ name = "Edran"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_3
+ dna = bel126_eriadorim_lord_3_child1_dna
+ disallow_random_traits = yes
+ father = bel126_eriadorim_lord_3
+ mother = bel126_eriadorim_lord_3_spouse
+ trait = bossy
+ 5110.6.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_3 }
+}
+
+bel126_eriadorim_lord_3_child2 = {
+ name = "Eryn"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_3
+ dna = bel126_eriadorim_lord_3_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_eriadorim_lord_3
+ mother = bel126_eriadorim_lord_3_spouse
+ trait = curious
+ 5115.5.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_3 }
+}
+
+bel126_eriadorim_lord_4 = {
+ name = "Berendir"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_4
+ dna = bel126_eriadorim_lord_4_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.10.22 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_eriadorim_lord_4_spouse }
+}
+
+bel126_eriadorim_lord_4_spouse = {
+ name = "Morwen"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_4_consort
+ dna = bel126_eriadorim_lord_4_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5086.5.18 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_4 }
+}
+
+bel126_eriadorim_lord_4_child1 = {
+ name = "Berendir"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_4
+ dna = bel126_eriadorim_lord_4_child1_dna
+ disallow_random_traits = yes
+ father = bel126_eriadorim_lord_4
+ mother = bel126_eriadorim_lord_4_spouse
+ trait = bossy
+ 5113.7.9 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_4 }
+}
+
+bel126_eriadorim_lord_4_child2 = {
+ name = "Hírwen"
+ culture = eriadorim
+ religion = faith_numenorean
+ dynasty_house = house_bel126_eriadorim_4
+ dna = bel126_eriadorim_lord_4_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_eriadorim_lord_4
+ mother = bel126_eriadorim_lord_4_spouse
+ trait = curious
+ 5115.6.21 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_eriadorim_lord_4 }
+}
+
+bel125_116_khailuza_spouse = {
+ name = "Khayara"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel_awake_consort_khailuza
+ dna = bel_palisor_dna_khailuzawife
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_khailuza }
+}
+
+bel125_116_khailuza_child1 = {
+ name = "Khayarin"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel_awake_house_khailuza
+ dna = bel_palisor_dna_khailuzason
+ disallow_random_traits = yes
+ father = bel125_116_khailuza
+ mother = bel125_116_khailuza_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_khailuza }
+}
+
+bel125_116_khailuza_child2 = {
+ name = "Khayarel"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel_awake_house_khailuza
+ dna = bel_palisor_dna_khailuzadaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_khailuza
+ mother = bel125_116_khailuza_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_khailuza }
+}
+
+bel126_khailuza_lord_1 = {
+ name = "Zarukh"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_1
+ dna = bel126_khailuza_lord_1_dna
+ disallow_random_traits = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.1.13 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_khailuza_lord_1_spouse }
+}
+
+bel126_khailuza_lord_1_spouse = {
+ name = "Khazira"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_1_consort
+ dna = bel126_khailuza_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.8.21 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_1 }
+}
+
+bel126_khailuza_lord_1_child1 = {
+ name = "Zarukh"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_1
+ dna = bel126_khailuza_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_khailuza_lord_1
+ mother = bel126_khailuza_lord_1_spouse
+ trait = bossy
+ 5113.9.11 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_1 }
+}
+
+bel126_khailuza_lord_1_child2 = {
+ name = "Amurik"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_1
+ dna = bel126_khailuza_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_khailuza_lord_1
+ mother = bel126_khailuza_lord_1_spouse
+ trait = curious
+ 5114.8.23 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_1 }
+}
+
+bel126_khailuza_lord_2 = {
+ name = "Khyumar"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_2
+ dna = bel126_khailuza_lord_2_dna
+ disallow_random_traits = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5081.3.3 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_khailuza_lord_2_spouse }
+}
+
+bel126_khailuza_lord_2_spouse = {
+ name = "Pelaya"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_2_consort
+ dna = bel126_khailuza_lord_2_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5089.10.11 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_2 }
+}
+
+bel126_khailuza_lord_2_child1 = {
+ name = "Khyumar"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_2
+ dna = bel126_khailuza_lord_2_child1_dna
+ disallow_random_traits = yes
+ father = bel126_khailuza_lord_2
+ mother = bel126_khailuza_lord_2_spouse
+ trait = bossy
+ 5112.5.19 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_2 }
+}
+
+bel126_khailuza_lord_2_child2 = {
+ name = "Ilaza"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_2
+ dna = bel126_khailuza_lord_2_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_khailuza_lord_2
+ mother = bel126_khailuza_lord_2_spouse
+ trait = curious
+ 5113.1.16 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_2 }
+}
+
+bel126_khailuza_lord_3 = {
+ name = "Tanrik"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_3
+ dna = bel126_khailuza_lord_3_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5081.8.8 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_khailuza_lord_3_spouse }
+}
+
+bel126_khailuza_lord_3_spouse = {
+ name = "Amurik"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_3_consort
+ dna = bel126_khailuza_lord_3_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.9.10 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_3 }
+}
+
+bel126_khailuza_lord_3_child1 = {
+ name = "Tanrik"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_3
+ dna = bel126_khailuza_lord_3_child1_dna
+ disallow_random_traits = yes
+ father = bel126_khailuza_lord_3
+ mother = bel126_khailuza_lord_3_spouse
+ trait = bossy
+ 5113.10.12 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_3 }
+}
+
+bel126_khailuza_lord_3_child2 = {
+ name = "Ralun"
+ culture = khailuza
+ religion = faith_legends_of_harwan
+ dynasty_house = house_bel126_khailuza_3
+ dna = bel126_khailuza_lord_3_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_khailuza_lord_3
+ mother = bel126_khailuza_lord_3_spouse
+ trait = curious
+ 5115.7.22 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_khailuza_lord_3 }
+}
+
+bel125_116_sare_spouse = {
+ name = "Anária"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel_awake_consort_sare
+ dna = bel_palisor_dna_sarewife
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_sare }
+}
+
+bel125_116_sare_child1 = {
+ name = "Anáriin"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel_awake_house_sare
+ dna = bel_palisor_dna_sareson
+ disallow_random_traits = yes
+ father = bel125_116_sare
+ mother = bel125_116_sare_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_sare }
+}
+
+bel125_116_sare_child2 = {
+ name = "Anáriel"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel_awake_house_sare
+ dna = bel_palisor_dna_saredaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_sare
+ mother = bel125_116_sare_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_sare }
+}
+
+bel126_sare_lord_1 = {
+ name = "Sáran"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_1
+ dna = bel126_sare_lord_1_dna
+ disallow_random_traits = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5078.3.3 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_sare_lord_1_spouse }
+}
+
+bel126_sare_lord_1_spouse = {
+ name = "Nurána"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_1_consort
+ dna = bel126_sare_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5087.11.24 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_1 }
+}
+
+bel126_sare_lord_1_child1 = {
+ name = "Sáran"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_1
+ dna = bel126_sare_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_sare_lord_1
+ mother = bel126_sare_lord_1_spouse
+ trait = bossy
+ 5111.9.11 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_1 }
+}
+
+bel126_sare_lord_1_child2 = {
+ name = "Arúnni"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_1
+ dna = bel126_sare_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_sare_lord_1
+ mother = bel126_sare_lord_1_spouse
+ trait = curious
+ 5112.10.25 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_1 }
+}
+
+bel126_sare_lord_2 = {
+ name = "Arudan"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_2
+ dna = bel126_sare_lord_2_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.8.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_sare_lord_2_spouse }
+}
+
+bel126_sare_lord_2_spouse = {
+ name = "Avilará"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_2_consort
+ dna = bel126_sare_lord_2_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5089.3.16 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_2 }
+}
+
+bel126_sare_lord_2_child1 = {
+ name = "Arudan"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_2
+ dna = bel126_sare_lord_2_child1_dna
+ disallow_random_traits = yes
+ father = bel126_sare_lord_2
+ mother = bel126_sare_lord_2_spouse
+ trait = bossy
+ 5113.10.12 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_2 }
+}
+
+bel126_sare_lord_2_child2 = {
+ name = "Tamaya"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_2
+ dna = bel126_sare_lord_2_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_sare_lord_2
+ mother = bel126_sare_lord_2_spouse
+ trait = curious
+ 5115.7.22 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_2 }
+}
+
+bel126_sare_lord_3 = {
+ name = "Tirákul"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_3
+ dna = bel126_sare_lord_3_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.9.9 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_sare_lord_3_spouse }
+}
+
+bel126_sare_lord_3_spouse = {
+ name = "Arúnni"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_3_consort
+ dna = bel126_sare_lord_3_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5086.1.2 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_3 }
+}
+
+bel126_sare_lord_3_child1 = {
+ name = "Tirákul"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_3
+ dna = bel126_sare_lord_3_child1_dna
+ disallow_random_traits = yes
+ father = bel126_sare_lord_3
+ mother = bel126_sare_lord_3_spouse
+ trait = bossy
+ 5110.2.4 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_3 }
+}
+
+bel126_sare_lord_3_child2 = {
+ name = "Inári"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_3
+ dna = bel126_sare_lord_3_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_sare_lord_3
+ mother = bel126_sare_lord_3_spouse
+ trait = curious
+ 5115.6.21 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_3 }
+}
+
+bel126_sare_lord_4 = {
+ name = "Aláriz"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_4
+ dna = bel126_sare_lord_4_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5079.2.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_sare_lord_4_spouse }
+}
+
+bel126_sare_lord_4_spouse = {
+ name = "Tamaya"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_4_consort
+ dna = bel126_sare_lord_4_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.11.12 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_4 }
+}
+
+bel126_sare_lord_4_child1 = {
+ name = "Aláriz"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_4
+ dna = bel126_sare_lord_4_child1_dna
+ disallow_random_traits = yes
+ father = bel126_sare_lord_4
+ mother = bel126_sare_lord_4_spouse
+ trait = bossy
+ 5110.2.4 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_4 }
+}
+
+bel126_sare_lord_4_child2 = {
+ name = "Nurána"
+ culture = sare
+ religion = faith_mumakil
+ dynasty_house = house_bel126_sare_4
+ dna = bel126_sare_lord_4_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_sare_lord_4
+ mother = bel126_sare_lord_4_spouse
+ trait = curious
+ 5114.12.15 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_sare_lord_4 }
+}
+
+bel125_116_akanali_spouse = {
+ name = "Akála"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel_awake_consort_akanali
+ dna = bel_palisor_dna_akanaliwife
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_akanali }
+}
+
+bel125_116_akanali_child1 = {
+ name = "Akálin"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel_awake_house_akanali
+ dna = bel_palisor_dna_akanalison
+ disallow_random_traits = yes
+ father = bel125_116_akanali
+ mother = bel125_116_akanali_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_akanali }
+}
+
+bel125_116_akanali_child2 = {
+ name = "Akálel"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel_awake_house_akanali
+ dna = bel_palisor_dna_akanalidaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_akanali
+ mother = bel125_116_akanali_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_akanali }
+}
+
+bel126_akanali_lord_1 = {
+ name = "Amvar"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_1
+ dna = bel126_akanali_lord_1_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.9.21 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_akanali_lord_1_spouse }
+}
+
+bel126_akanali_lord_1_spouse = {
+ name = "Amaya"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_1_consort
+ dna = bel126_akanali_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5086.7.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_1 }
+}
+
+bel126_akanali_lord_1_child1 = {
+ name = "Amvar"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_1
+ dna = bel126_akanali_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_akanali_lord_1
+ mother = bel126_akanali_lord_1_spouse
+ trait = bossy
+ 5111.4.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_1 }
+}
+
+bel126_akanali_lord_1_child2 = {
+ name = "Tarána"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_1
+ dna = bel126_akanali_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_akanali_lord_1
+ mother = bel126_akanali_lord_1_spouse
+ trait = curious
+ 5115.11.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_1 }
+}
+
+bel126_akanali_lord_2 = {
+ name = "Amarik"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_2
+ dna = bel126_akanali_lord_2_dna
+ disallow_random_traits = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5081.7.7 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_akanali_lord_2_spouse }
+}
+
+bel126_akanali_lord_2_spouse = {
+ name = "Akóri"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_2_consort
+ dna = bel126_akanali_lord_2_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5090.12.13 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_2 }
+}
+
+bel126_akanali_lord_2_child1 = {
+ name = "Amarik"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_2
+ dna = bel126_akanali_lord_2_child1_dna
+ disallow_random_traits = yes
+ father = bel126_akanali_lord_2
+ mother = bel126_akanali_lord_2_spouse
+ trait = bossy
+ 5113.1.3 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_2 }
+}
+
+bel126_akanali_lord_2_child2 = {
+ name = "Ináma"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_2
+ dna = bel126_akanali_lord_2_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_akanali_lord_2
+ mother = bel126_akanali_lord_2_spouse
+ trait = curious
+ 5113.3.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_2 }
+}
+
+bel126_akanali_lord_3 = {
+ name = "Nakatír"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_3
+ dna = bel126_akanali_lord_3_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.9.9 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_akanali_lord_3_spouse }
+}
+
+bel126_akanali_lord_3_spouse = {
+ name = "Tarána"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_3_consort
+ dna = bel126_akanali_lord_3_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.8.21 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_3 }
+}
+
+bel126_akanali_lord_3_child1 = {
+ name = "Nakatír"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_3
+ dna = bel126_akanali_lord_3_child1_dna
+ disallow_random_traits = yes
+ father = bel126_akanali_lord_3
+ mother = bel126_akanali_lord_3_spouse
+ trait = bossy
+ 5111.5.19 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_3 }
+}
+
+bel126_akanali_lord_3_child2 = {
+ name = "Aváli"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_3
+ dna = bel126_akanali_lord_3_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_akanali_lord_3
+ mother = bel126_akanali_lord_3_spouse
+ trait = curious
+ 5113.11.26 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_3 }
+}
+
+bel126_akanali_lord_4 = {
+ name = "Kiral"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_4
+ dna = bel126_akanali_lord_4_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5078.2.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_akanali_lord_4_spouse }
+}
+
+bel126_akanali_lord_4_spouse = {
+ name = "Ináma"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_4_consort
+ dna = bel126_akanali_lord_4_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5090.5.18 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_4 }
+}
+
+bel126_akanali_lord_4_child1 = {
+ name = "Kiral"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_4
+ dna = bel126_akanali_lord_4_child1_dna
+ disallow_random_traits = yes
+ father = bel126_akanali_lord_4
+ mother = bel126_akanali_lord_4_spouse
+ trait = bossy
+ 5110.10.12 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_4 }
+}
+
+bel126_akanali_lord_4_child2 = {
+ name = "Irúka"
+ culture = akanali
+ religion = faith_amav
+ dynasty_house = house_bel126_akanali_4
+ dna = bel126_akanali_lord_4_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_akanali_lord_4
+ mother = bel126_akanali_lord_4_spouse
+ trait = curious
+ 5114.3.18 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_akanali_lord_4 }
+}
+
+bel125_116_ambason_spouse = {
+ name = "Ambara"
+ culture = ambason
+ religion = faith_amba
+ dynasty_house = house_bel_awake_consort_ambason
+ dna = bel_palisor_dna_ambasonwife
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_ambason }
+}
+
+bel125_116_ambason_child1 = {
+ name = "Ambarin"
+ culture = ambason
+ religion = faith_amba
+ dynasty_house = house_bel_awake_house_ambason
+ dna = bel_palisor_dna_ambasonson
+ disallow_random_traits = yes
+ father = bel125_116_ambason
+ mother = bel125_116_ambason_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_ambason }
+}
+
+bel125_116_ambason_child2 = {
+ name = "Ambarel"
+ culture = ambason
+ religion = faith_amba
+ dynasty_house = house_bel_awake_house_ambason
+ dna = bel_palisor_dna_ambasondaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_ambason
+ mother = bel125_116_ambason_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_ambason }
+}
+
+bel126_ambason_lord_1 = {
+ name = "Amsu"
+ culture = ambason
+ religion = faith_amba
+ dynasty_house = house_bel126_ambason_1
+ dna = bel126_ambason_lord_1_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5082.4.16 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_ambason_lord_1_spouse }
+}
+
+bel126_ambason_lord_1_spouse = {
+ name = "Abaré"
+ culture = ambason
+ religion = faith_amba
+ dynasty_house = house_bel126_ambason_1_consort
+ dna = bel126_ambason_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5089.7.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_ambason_lord_1 }
+}
+
+bel126_ambason_lord_1_child1 = {
+ name = "Ambélon"
+ culture = ambason
+ religion = faith_amba
+ dynasty_house = house_bel126_ambason_1
+ dna = bel126_ambason_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_ambason_lord_1
+ mother = bel126_ambason_lord_1_spouse
+ trait = bossy
+ 5111.8.10 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_ambason_lord_1 }
+}
+
+bel126_ambason_lord_1_child2 = {
+ name = "Arana"
+ culture = ambason
+ religion = faith_amba
+ dynasty_house = house_bel126_ambason_1
+ dna = bel126_ambason_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_ambason_lord_1
+ mother = bel126_ambason_lord_1_spouse
+ trait = curious
+ 5114.11.26 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_ambason_lord_1 }
+}
+
+bel125_116_talathrim_spouse = {
+ name = "Tálana"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel_awake_consort_talathrim
+ dna = bel_palisor_dna_talathrimwife
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_talathrim }
+}
+
+bel125_116_talathrim_child1 = {
+ name = "Tálanin"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel_awake_house_talathrim
+ dna = bel_palisor_dna_talathrimson
+ disallow_random_traits = yes
+ father = bel125_116_talathrim
+ mother = bel125_116_talathrim_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_talathrim }
+}
+
+bel125_116_talathrim_child2 = {
+ name = "Tálanel"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel_awake_house_talathrim
+ dna = bel_palisor_dna_talathrimdaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_talathrim
+ mother = bel125_116_talathrim_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_talathrim }
+}
+
+bel126_talathrim_lord_1 = {
+ name = "Talamar"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_1
+ dna = bel126_talathrim_lord_1_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5081.5.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_talathrim_lord_1_spouse }
+}
+
+bel126_talathrim_lord_1_spouse = {
+ name = "Ismára"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_1_consort
+ dna = bel126_talathrim_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5087.1.2 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_1 }
+}
+
+bel126_talathrim_lord_1_child1 = {
+ name = "Talamar"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_1
+ dna = bel126_talathrim_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_talathrim_lord_1
+ mother = bel126_talathrim_lord_1_spouse
+ trait = bossy
+ 5112.1.3 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_1 }
+}
+
+bel126_talathrim_lord_1_child2 = {
+ name = "Tarámyl"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_1
+ dna = bel126_talathrim_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_talathrim_lord_1
+ mother = bel126_talathrim_lord_1_spouse
+ trait = curious
+ 5113.12.27 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_1 }
+}
+
+bel126_talathrim_lord_2 = {
+ name = "Nálru"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_2
+ dna = bel126_talathrim_lord_2_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.9.21 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_talathrim_lord_2_spouse }
+}
+
+bel126_talathrim_lord_2_spouse = {
+ name = "Uláthra"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_2_consort
+ dna = bel126_talathrim_lord_2_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.11.24 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_2 }
+}
+
+bel126_talathrim_lord_2_child1 = {
+ name = "Nálru"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_2
+ dna = bel126_talathrim_lord_2_child1_dna
+ disallow_random_traits = yes
+ father = bel126_talathrim_lord_2
+ mother = bel126_talathrim_lord_2_spouse
+ trait = bossy
+ 5112.3.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_2 }
+}
+
+bel126_talathrim_lord_2_child2 = {
+ name = "Nárdul"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_2
+ dna = bel126_talathrim_lord_2_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_talathrim_lord_2
+ mother = bel126_talathrim_lord_2_spouse
+ trait = curious
+ 5116.10.25 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_2 }
+}
+
+bel126_talathrim_lord_3 = {
+ name = "Istak"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_3
+ dna = bel126_talathrim_lord_3_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5082.12.12 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_talathrim_lord_3_spouse }
+}
+
+bel126_talathrim_lord_3_spouse = {
+ name = "Tarámyl"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_3_consort
+ dna = bel126_talathrim_lord_3_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5087.6.7 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_3 }
+}
+
+bel126_talathrim_lord_3_child1 = {
+ name = "Istak"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_3
+ dna = bel126_talathrim_lord_3_child1_dna
+ disallow_random_traits = yes
+ father = bel126_talathrim_lord_3
+ mother = bel126_talathrim_lord_3_spouse
+ trait = bossy
+ 5110.3.17 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_3 }
+}
+
+bel126_talathrim_lord_3_child2 = {
+ name = "Talamé"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_3
+ dna = bel126_talathrim_lord_3_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_talathrim_lord_3
+ mother = bel126_talathrim_lord_3_spouse
+ trait = curious
+ 5113.10.25 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_3 }
+}
+
+bel126_talathrim_lord_4 = {
+ name = "Hurnál"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_4
+ dna = bel126_talathrim_lord_4_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5081.6.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_talathrim_lord_4_spouse }
+}
+
+bel126_talathrim_lord_4_spouse = {
+ name = "Nárdul"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_4_consort
+ dna = bel126_talathrim_lord_4_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5086.12.25 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_4 }
+}
+
+bel126_talathrim_lord_4_child1 = {
+ name = "Hurnál"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_4
+ dna = bel126_talathrim_lord_4_child1_dna
+ disallow_random_traits = yes
+ father = bel126_talathrim_lord_4
+ mother = bel126_talathrim_lord_4_spouse
+ trait = bossy
+ 5111.5.7 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_4 }
+}
+
+bel126_talathrim_lord_4_child2 = {
+ name = "Harúin"
+ culture = talathrim
+ religion = dark_worship
+ dynasty_house = house_bel126_talathrim_4
+ dna = bel126_talathrim_lord_4_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_talathrim_lord_4
+ mother = bel126_talathrim_lord_4_spouse
+ trait = curious
+ 5112.6.21 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_talathrim_lord_4 }
+}
+
+bel125_116_koronandi_spouse = {
+ name = "Koronara"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel_awake_consort_koronandi
+ dna = bel_palisor_dna_koronandiwife
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.5.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_koronandi }
+}
+
+bel125_116_koronandi_child1 = {
+ name = "Koronarin"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel_awake_house_koronandi
+ dna = bel_palisor_dna_koronandison
+ disallow_random_traits = yes
+ father = bel125_116_koronandi
+ mother = bel125_116_koronandi_spouse
+ trait = bossy
+ 5111.3.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_koronandi }
+}
+
+bel125_116_koronandi_child2 = {
+ name = "Koronarel"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel_awake_house_koronandi
+ dna = bel_palisor_dna_koronandidaughter
+ disallow_random_traits = yes
+ female = yes
+ father = bel125_116_koronandi
+ mother = bel125_116_koronandi_spouse
+ trait = curious
+ 5114.9.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_koronandi }
+}
+
+bel126_koronandi_lord_1 = {
+ name = "Kôran"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel126_koronandi_1
+ dna = bel126_koronandi_lord_1_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.1.1 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_koronandi_lord_1_spouse }
+}
+
+bel126_koronandi_lord_1_spouse = {
+ name = "Kôrenni"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel126_koronandi_1_consort
+ dna = bel126_koronandi_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.11.24 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_koronandi_lord_1 }
+}
+
+bel126_koronandi_lord_1_child1 = {
+ name = "Amarut"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel126_koronandi_1
+ dna = bel126_koronandi_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_koronandi_lord_1
+ mother = bel126_koronandi_lord_1_spouse
+ trait = bossy
+ 5110.6.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_koronandi_lord_1 }
+}
+
+bel126_koronandi_lord_1_child2 = {
+ name = "Arûne"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel126_koronandi_1
+ dna = bel126_koronandi_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_koronandi_lord_1
+ mother = bel126_koronandi_lord_1_spouse
+ trait = curious
+ 5114.12.27 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_koronandi_lord_1 }
+}
+
+bel126_koronandi_lord_2 = {
+ name = "Amarut"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel126_koronandi_2
+ dna = bel126_koronandi_lord_2_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5079.5.5 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_koronandi_lord_2_spouse }
+}
+
+bel126_koronandi_lord_2_spouse = {
+ name = "Tâlani"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel126_koronandi_2_consort
+ dna = bel126_koronandi_lord_2_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5090.5.18 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_koronandi_lord_2 }
+}
+
+bel126_koronandi_lord_2_child1 = {
+ name = "Thônan"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel126_koronandi_2
+ dna = bel126_koronandi_lord_2_child1_dna
+ disallow_random_traits = yes
+ father = bel126_koronandi_lord_2
+ mother = bel126_koronandi_lord_2_spouse
+ trait = bossy
+ 5112.8.22 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_koronandi_lord_2 }
+}
+
+bel126_koronandi_lord_2_child2 = {
+ name = "Kôrel"
+ culture = koronandi
+ religion = faith_koronande
+ dynasty_house = house_bel126_koronandi_2
+ dna = bel126_koronandi_lord_2_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_koronandi_lord_2
+ mother = bel126_koronandi_lord_2_spouse
+ trait = curious
+ 5112.11.26 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_koronandi_lord_2 }
+}
+
+bel126_elmir_lord_1 = {
+ name = "Almár"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_1
+ dna = bel126_elmir_lord_1_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5078.2.2 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_elmir_lord_1_spouse }
+}
+
+bel126_elmir_lord_1_spouse = {
+ name = "Arrá"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_1_consort
+ dna = bel126_elmir_lord_1_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5086.6.19 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_1 }
+}
+
+bel126_elmir_lord_1_child1 = {
+ name = "Eldaro"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_1
+ dna = bel126_elmir_lord_1_child1_dna
+ disallow_random_traits = yes
+ father = bel126_elmir_lord_1
+ mother = bel126_elmir_lord_1_spouse
+ trait = bossy
+ 5111.3.17 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_1 }
+}
+
+bel126_elmir_lord_1_child2 = {
+ name = "Mírwen"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_1
+ dna = bel126_elmir_lord_1_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_elmir_lord_1
+ mother = bel126_elmir_lord_1_spouse
+ trait = curious
+ 5112.3.18 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_1 }
+}
+
+bel126_elmir_lord_2 = {
+ name = "Hildor"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_2
+ dna = bel126_elmir_lord_2_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.3.3 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_elmir_lord_2_spouse }
+}
+
+bel126_elmir_lord_2_spouse = {
+ name = "Návë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_2_consort
+ dna = bel126_elmir_lord_2_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5087.12.25 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_2 }
+}
+
+bel126_elmir_lord_2_child1 = {
+ name = "Narmir"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_2
+ dna = bel126_elmir_lord_2_child1_dna
+ disallow_random_traits = yes
+ father = bel126_elmir_lord_2
+ mother = bel126_elmir_lord_2_spouse
+ trait = bossy
+ 5113.10.24 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_2 }
+}
+
+bel126_elmir_lord_2_child2 = {
+ name = "Elmírë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_2
+ dna = bel126_elmir_lord_2_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_elmir_lord_2
+ mother = bel126_elmir_lord_2_spouse
+ trait = curious
+ 5115.10.25 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_2 }
+}
+
+
+bel126_elmir_lord_3_spouse = {
+ name = "Mírwen"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_3_consort
+ dna = bel126_elmir_lord_3_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5087.10.11 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+bel126_elmir_lord_3_child1 = {
+ name = "Isilmor"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_3
+ dna = bel126_elmir_lord_3_child1_dna
+ disallow_random_traits = yes
+ mother = bel126_elmir_lord_3_spouse
+ trait = bossy
+ 5113.8.10 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+bel126_elmir_lord_3_child2 = {
+ name = "Altara"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_3
+ dna = bel126_elmir_lord_3_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ mother = bel126_elmir_lord_3_spouse
+ trait = curious
+ 5113.4.7 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+bel126_elmir_lord_4 = {
+ name = "Ermandil"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_4
+ dna = bel126_elmir_lord_4_dna
+ disallow_random_traits = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5081.7.7 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_elmir_lord_4_spouse }
+}
+
+bel126_elmir_lord_4_spouse = {
+ name = "Elmírë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_4_consort
+ dna = bel126_elmir_lord_4_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.7.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_4 }
+}
+
+bel126_elmir_lord_4_child1 = {
+ name = "Ciryano"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_4
+ dna = bel126_elmir_lord_4_child1_dna
+ disallow_random_traits = yes
+ father = bel126_elmir_lord_4
+ mother = bel126_elmir_lord_4_spouse
+ trait = bossy
+ 5109.8.10 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_4 }
+}
+
+bel126_elmir_lord_4_child2 = {
+ name = "Hildari"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_4
+ dna = bel126_elmir_lord_4_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_elmir_lord_4
+ mother = bel126_elmir_lord_4_spouse
+ trait = curious
+ 5113.3.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_4 }
+}
+
+bel126_elmir_lord_5 = {
+ name = "Mornatar"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_5
+ dna = bel126_elmir_lord_5_dna
+ disallow_random_traits = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5079.8.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_elmir_lord_5_spouse }
+}
+
+bel126_elmir_lord_5_spouse = {
+ name = "Altara"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_5_consort
+ dna = bel126_elmir_lord_5_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = generous
+ trait = calm
+ trait = zealous
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.7.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_5 }
+}
+
+bel126_elmir_lord_5_child1 = {
+ name = "Arandur"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_5
+ dna = bel126_elmir_lord_5_child1_dna
+ disallow_random_traits = yes
+ father = bel126_elmir_lord_5
+ mother = bel126_elmir_lord_5_spouse
+ trait = bossy
+ 5109.5.19 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_5 }
+}
+
+bel126_elmir_lord_5_child2 = {
+ name = "Nárë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_5
+ dna = bel126_elmir_lord_5_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_elmir_lord_5
+ mother = bel126_elmir_lord_5_spouse
+ trait = curious
+ 5115.3.18 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_5 }
+}
+
+bel126_elmir_lord_6 = {
+ name = "Hildán"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_6
+ dna = bel126_elmir_lord_6_dna
+ disallow_random_traits = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5081.9.9 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_elmir_lord_6_spouse }
+}
+
+bel126_elmir_lord_6_spouse = {
+ name = "Hildari"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_6_consort
+ dna = bel126_elmir_lord_6_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5087.8.9 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_6 }
+}
+
+bel126_elmir_lord_6_child1 = {
+ name = "Melmír"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_6
+ dna = bel126_elmir_lord_6_child1_dna
+ disallow_random_traits = yes
+ father = bel126_elmir_lord_6
+ mother = bel126_elmir_lord_6_spouse
+ trait = bossy
+ 5109.2.16 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_6 }
+}
+
+bel126_elmir_lord_6_child2 = {
+ name = "Illúvien"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_6
+ dna = bel126_elmir_lord_6_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_elmir_lord_6
+ mother = bel126_elmir_lord_6_spouse
+ trait = curious
+ 5112.11.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_6 }
+}
+
+bel126_elmir_lord_7 = {
+ name = "Oronar"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_7
+ dna = bel126_elmir_lord_7_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5080.2.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_elmir_lord_7_spouse }
+}
+
+bel126_elmir_lord_7_spouse = {
+ name = "Nárë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_7_consort
+ dna = bel126_elmir_lord_7_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5090.6.7 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_7 }
+}
+
+bel126_elmir_lord_7_child1 = {
+ name = "Hísirion"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_7
+ dna = bel126_elmir_lord_7_child1_dna
+ disallow_random_traits = yes
+ father = bel126_elmir_lord_7
+ mother = bel126_elmir_lord_7_spouse
+ trait = bossy
+ 5112.1.15 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_7 }
+}
+
+bel126_elmir_lord_7_child2 = {
+ name = "Lírian"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_7
+ dna = bel126_elmir_lord_7_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_elmir_lord_7
+ mother = bel126_elmir_lord_7_spouse
+ trait = curious
+ 5115.10.13 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_7 }
+}
+
+
+
+bel126_elmir_lord_8_spouse = {
+ name = "Illúvien"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_8_consort
+ dna = bel126_elmir_lord_8_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5086.3.16 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+bel126_elmir_lord_8_child1 = {
+ name = "Taromir"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_8
+ dna = bel126_elmir_lord_8_child1_dna
+ disallow_random_traits = yes
+ mother = bel126_elmir_lord_8_spouse
+ trait = bossy
+ 5112.12.14 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+bel126_elmir_lord_8_child2 = {
+ name = "Silwë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_8
+ dna = bel126_elmir_lord_8_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ mother = bel126_elmir_lord_8_spouse
+ trait = curious
+ 5116.5.8 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+
+
+bel126_elmir_lord_9_spouse = {
+ name = "Lírian"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_9_consort
+ dna = bel126_elmir_lord_9_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5088.11.12 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+bel126_elmir_lord_9_child1 = {
+ name = "Núron"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_9
+ dna = bel126_elmir_lord_9_child1_dna
+ disallow_random_traits = yes
+ mother = bel126_elmir_lord_9_spouse
+ trait = bossy
+ 5112.5.7 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+bel126_elmir_lord_9_child2 = {
+ name = "Orwë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_9
+ dna = bel126_elmir_lord_9_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ mother = bel126_elmir_lord_9_spouse
+ trait = curious
+ 5113.6.9 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel125_116_elmir }
+}
+
+bel126_elmir_lord_10 = {
+ name = "Isilmor"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_10
+ dna = bel126_elmir_lord_10_dna
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5082.3.15 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_elmir_lord_10_spouse }
+}
+
+bel126_elmir_lord_10_spouse = {
+ name = "Silwë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_10_consort
+ dna = bel126_elmir_lord_10_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = just
+ trait = brave
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5086.11.24 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_10 }
+}
+
+bel126_elmir_lord_10_child1 = {
+ name = "Nendan"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_10
+ dna = bel126_elmir_lord_10_child1_dna
+ disallow_random_traits = yes
+ father = bel126_elmir_lord_10
+ mother = bel126_elmir_lord_10_spouse
+ trait = bossy
+ 5112.6.8 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_10 }
+}
+
+bel126_elmir_lord_10_child2 = {
+ name = "Narvë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_10
+ dna = bel126_elmir_lord_10_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_elmir_lord_10
+ mother = bel126_elmir_lord_10_spouse
+ trait = curious
+ 5113.3.6 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_10 }
+}
+
+bel126_elmir_lord_11 = {
+ name = "Ciryano"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_11
+ dna = bel126_elmir_lord_11_dna
+ disallow_random_traits = yes
+ trait = honest
+ trait = patient
+ trait = temperate
+ sexuality = heterosexual
+ trait = education_stewardship_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5078.8.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5107.5.3 = { add_spouse = bel126_elmir_lord_11_spouse }
+}
+
+bel126_elmir_lord_11_spouse = {
+ name = "Orwë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_11_consort
+ dna = bel126_elmir_lord_11_spouse_dna
+ disallow_random_traits = yes
+ female = yes
+ trait = diligent
+ trait = humble
+ trait = stubborn
+ sexuality = heterosexual
+ trait = education_diplomacy_3
+ diplomacy = 10
+ martial = 11
+ stewardship = 12
+ intrigue = 7
+ learning = 8
+ prowess = 10
+ 5087.4.17 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_11 }
+}
+
+bel126_elmir_lord_11_child1 = {
+ name = "Tarmen"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_11
+ dna = bel126_elmir_lord_11_child1_dna
+ disallow_random_traits = yes
+ father = bel126_elmir_lord_11
+ mother = bel126_elmir_lord_11_spouse
+ trait = bossy
+ 5111.6.20 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_11 }
+}
+
+bel126_elmir_lord_11_child2 = {
+ name = "Lómirë"
+ culture = bel_hildorien
+ religion = dark_worship
+ dynasty_house = house_bel126_elmir_11
+ dna = bel126_elmir_lord_11_child2_dna
+ disallow_random_traits = yes
+ female = yes
+ father = bel126_elmir_lord_11
+ mother = bel126_elmir_lord_11_spouse
+ trait = curious
+ 5114.1.16 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 5118.3.20 = { employer = bel126_elmir_lord_11 }
+}

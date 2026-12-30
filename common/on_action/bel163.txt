@@ -1,0 +1,8 @@
+﻿quarterly_playable_pulse = { on_actions = { bel163_116_heir } }
+bel163_116_heir = { trigger = { this = character:lineoffinwe5 game_start_date = 5118.3.20 has_title = title:e_noldor character:lineoffingolfin1 ?= { is_alive = yes } NOT = { primary_heir ?= character:lineoffingolfin1 } } effect = { bel163_designate_fingon = yes } }
+
+on_game_start_after_lobby = { on_actions = { bel166_load_pacts } }
+bel166_load_pacts = {
+ trigger = { NOT = { has_global_variable = bel166_pacts_loaded } OR = { has_global_variable = bel163_march character:lineofolwe1 ?= { has_character_flag = bel42_olwe_abroad } } }
+ effect = { set_global_variable = bel166_pacts_loaded character:lineofingwe2 ?= { trigger_event = { id = bel165.1 days = 32 } } }
+}

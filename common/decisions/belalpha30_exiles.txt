@@ -1,0 +1,8 @@
+belalpha30_attack_exiles = {
+ picture = { reference = gfx/interface/illustrations/decisions/decision_raiding.dds }
+ desc = belalpha30_attack_exiles_desc selection_tooltip = belalpha30_attack_exiles_tooltip confirm_text = belalpha30_attack_exiles_confirm
+ is_shown = { game_start_date = 4972.1.1 this = character:bel26_melkor has_character_flag = belalpha30_exiles_spotted NOT = { has_character_flag = belalpha30_assault_decided } NOT = { has_character_flag = belalpha30_assault_window_open } }
+ is_valid = { is_alive = yes character:lineoffinwe3 = { is_alive = yes } }
+ effect = { trigger_event = belalpha30.11 }
+ ai_check_interval = 1 ai_will_do = { base = 100 }
+}

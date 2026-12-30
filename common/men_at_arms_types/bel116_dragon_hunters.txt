@@ -1,0 +1,12 @@
+﻿bel116_dragon_hunters = {
+ type = archers
+ damage = 16 toughness = 10 pursuit = 0 screen = 0
+ stack = 100
+ counters = { belalpha40_dragon_base = 12 }
+ buy_cost = { gold = 100 }
+ low_maintenance_cost = { gold = 0.2 }
+ high_maintenance_cost = { gold = 0.7 }
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+ icon = archers
+ illustration = { reference = bowmen }
+}

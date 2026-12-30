@@ -1,0 +1,50 @@
+﻿namespace = bel166
+bel166.1 = {
+ type = character_event theme = elven title = bel166.1.t desc = bel166.1.d
+ left_portrait = root right_portrait = character:lineofingwe2
+ trigger = { this = character:lineofmanwe has_global_variable = bel166_manwe_path NOT = { has_global_variable = bel115_manwe_stayed } }
+ option = { name = bel166.1.a set_global_variable = bel166_summoned bel167_manwe_camp = yes trigger_event = { id = bel166.2 days = 1 } }
+ option = {
+  name = bel115_manwe_stay
+  ai_chance = { base = 100 }
+  hidden_effect = {
+   set_global_variable = bel115_manwe_stayed
+   remove_global_variable = bel166_manwe_path
+   remove_global_variable = bel166_summoned
+   # Resume the ordinary Noldorin departure, rather than suppressing it with a
+   # Manwë participation flag. The existing effect guards the unresolved duel.
+   bel_exile21_departure = yes
+   if = { limit = { has_global_variable = bel_formenos_feanor_fell } trigger_event = { on_action = bel26_after_succession days = 1 } }
+   else = { bel23_begin = yes }
+  }
+ }
+}
+bel166.2 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { NOT = { has_global_variable = bel166_departed } }
+   if = { limit = { OR = { has_global_variable = bel_formenos_duel_running AND = { has_global_variable = bel24_wait_for_duel NOR = { has_global_variable = bel_formenos_feanor_fell has_global_variable = bel_formenos_feanor_victory } } } } trigger_event = { id = bel166.2 days = 3 } }
+   else = {
+    bel167_manwe_camp = yes
+    if = { limit = { NOT = { has_title = title:e_valinor } any_held_title = { has_variable = bel40_camp_title } }
+     set_global_variable = bel166_departed bel166_depart = yes trigger_event = { id = bel121_exodus.16 days = 2 }
+    }
+    else = { trigger_event = { id = bel166.2 days = 1 } }
+   }
+  }
+ }
+}
+bel166.3 = {
+ type = character_event theme = elven title = bel166.3.t desc = bel166.3.d
+ left_portrait = root right_portrait = character:lineofolwe1
+ immediate = { bel167_manwe_camp = yes }
+ option = { name = bel166.3.a set_global_variable = bel168_settlement_chosen character:lineofmanwe = { bel166_settle = yes } }
+ option = { name = bel166.3.b set_global_variable = bel168_camp_chosen add_character_flag = bel121_group_member bel166_exiles = { DO = "add_character_flag = bel121_group_member" } bel121_choose_adventure = yes }
+ after = { bel166_exiles = { DO = "if = { limit = { is_ruler = yes } bel166_swear = yes }" } if = { limit = { has_global_variable = bel168_settlement_chosen character:lineofmanwe = { has_title = title:c_bel_0549 has_title = title:h_eonwe_host } } bel169_install_pacts = yes } set_global_variable = bel166_finished set_global_variable = bel_aman_arc_ended belalpha36_announce_return = yes }
+}
+bel166.9 = { type = character_event hidden = yes immediate = { bel163_restore_domain = yes clear_variable_list = bel163_personal_titles } }
+bel166.4 = {
+ type = character_event theme = elven title = bel166.4.t desc = bel166.4.d
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel166.4.a bel121_sea = { DEST = province:8173 } bel166_exiles = { DO = "bel121_sea = { DEST = province:8173 }" } trigger_event = { id = bel121_exodus.17 days = 2 } }
+}

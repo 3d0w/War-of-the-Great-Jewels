@@ -1,0 +1,5287 @@
+﻿d_bel_neldoreth = {
+	4906.1.1 = {
+		holder = lineofelmo1
+		government = elven_government
+		liege = k_doriath
+	}
+}
+c_bel_0354 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofelmo1
+		government = elven_government
+		liege = d_bel_neldoreth
+	}
+}
+c_bel_0353 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofelmo3
+		government = elven_government
+		liege = d_bel_neldoreth
+	}
+}
+c_bel_0356 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofelmo5
+		government = elven_government
+		liege = d_bel_neldoreth
+	}
+}
+c_bel_0358 = {
+	2500.1.2 = {
+		holder = lineofelwe1
+	}
+	4906.1.1 = {
+		change_development_level = 15
+		holder = lineofelwe1
+		government = elven_government
+		liege = d_menegroth
+	}
+	5504.5.4 = {
+		holder = lineofelwe3
+	}
+	5508.2.6 = {
+		holder = 0
+	}
+}
+c_bel_0355 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofamdir1
+		government = elven_government
+		liege = d_menegroth
+	}
+}
+c_bel_0357 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofmablung
+		government = elven_government
+		liege = d_menegroth
+	}
+}
+c_bel_0361 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineoforopher1
+		government = elven_government
+		liege = d_menegroth
+	}
+}
+c_bel_0360 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofelwe1
+		government = elven_government
+		liege = d_menegroth
+	}
+}
+d_bel_taur_orn = {
+	4906.1.1 = {
+		holder = lineofbeleg
+		government = elven_government
+		liege = k_doriath
+	}
+}
+c_bel_0362 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbeleg
+		government = elven_government
+		liege = d_bel_taur_orn
+	}
+}
+c_bel_9001 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbeleg
+		government = elven_government
+		liege = d_bel_taur_orn
+	}
+}
+c_bel_0364 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbeleg
+		government = elven_government
+		liege = d_bel_taur_orn
+	}
+}
+c_bel_0359 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbeleg
+		government = elven_government
+		liege = d_bel_taur_orn
+	}
+}
+c_bel_0365 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofbeleg
+		government = elven_government
+		liege = d_bel_taur_orn
+	}
+}
+k_bel_falas = {
+	4906.1.1 = {
+		holder = lineofcirdan
+		government = elven_government
+		liege = e_bel_doriath
+	}
+}
+d_bel_brithombar = {
+	4906.1.1 = {
+		holder = lineofurindo2
+		government = elven_government
+		liege = k_bel_falas
+	}
+}
+c_bel_0117 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = lineofurindo2
+		government = elven_government
+		liege = d_bel_brithombar
+	}
+}
+c_bel_0127 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofurindo2
+		government = elven_government
+		liege = d_bel_brithombar
+	}
+}
+c_bel_0107 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofurindo2
+		government = elven_government
+		liege = d_bel_brithombar
+	}
+}
+c_bel_0126 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofurindo2
+		government = elven_government
+		liege = d_bel_brithombar
+	}
+}
+c_bel_0109 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofurindo3
+		government = elven_government
+		liege = d_bel_brithombar
+	}
+}
+c_bel_0128 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofurindo3
+		government = elven_government
+		liege = d_bel_brithombar
+	}
+}
+c_bel_0103 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofurindo3
+		government = elven_government
+		liege = d_bel_brithombar
+	}
+}
+d_bel_eglarest = {
+	4906.1.1 = {
+		holder = lineofcirdan
+		government = elven_government
+		liege = k_bel_falas
+	}
+}
+c_bel_0166 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = lineofcirdan
+		government = elven_government
+		liege = d_bel_eglarest
+	}
+}
+c_bel_0148 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofcirdan
+		government = elven_government
+		liege = d_bel_eglarest
+	}
+}
+c_bel_0179 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofcirdan
+		government = elven_government
+		liege = d_bel_eglarest
+	}
+}
+d_bel_nenning = {
+	4906.1.1 = {
+		holder = lineofurindo4
+		government = elven_government
+		liege = k_bel_falas
+	}
+}
+c_bel_0134 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofurindo4
+		government = elven_government
+		liege = d_bel_nenning
+	}
+}
+c_bel_0105 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofurindo4
+		government = elven_government
+		liege = d_bel_nenning
+	}
+}
+d_bel_falasrhosg = {
+	4906.1.1 = {
+		holder = lineofcethlond
+		government = elven_government
+		liege = k_bel_falas
+	}
+}
+c_bel_0152 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofcethlond
+		government = elven_government
+		liege = d_bel_falasrhosg
+	}
+}
+c_bel_0154 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofcethlond
+		government = elven_government
+		liege = d_bel_falasrhosg
+	}
+}
+c_bel_0143 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofcethlond
+		government = elven_government
+		liege = d_bel_falasrhosg
+	}
+}
+c_bel_0169 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineofcethlond
+		government = elven_government
+		liege = d_bel_falasrhosg
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+c_bel_0131 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0108 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0121 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0111 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0136 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0140 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0174 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0159 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0162 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0177 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0260 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0245 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0252 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0267 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0269 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0266 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0293 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0277 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0287 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0281 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0291 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0300 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0297 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0294 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0257 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0246 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0256 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0263 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0233 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0227 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0244 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0420 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = belalpha17_2_son
+		government = feudal_government
+		liege = d_bel_ered_luin
+	}
+}
+c_bel_0419 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = belalpha17_2_son
+		government = feudal_government
+		liege = d_bel_ered_luin
+	}
+}
+c_bel_0418 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = belalpha17_2_son
+		government = feudal_government
+		liege = d_bel_ered_luin
+	}
+}
+c_bel_0422 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = belalpha17_2_son
+		government = feudal_government
+		liege = d_bel_ered_luin
+	}
+}
+c_bel_0417 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = belalpha17_2_son
+		government = feudal_government
+		liege = d_bel_ered_luin
+	}
+}
+c_bel_0416 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = belalpha17_2_son
+		government = feudal_government
+		liege = d_bel_ered_luin
+	}
+}
+c_bel_0421 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = belalpha17_2_son
+		government = feudal_government
+		liege = d_bel_ered_luin
+	}
+}
+c_bel_0295 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0284 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0289 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0290 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0299 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0301 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0302 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0298 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0279 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0271 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0268 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0288 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0292 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0309 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0316 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0304 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0312 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0310 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0305 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0314 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0307 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0318 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0313 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0317 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0322 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0321 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0319 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0324 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0323 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0320 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0326 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0306 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0296 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0303 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0311 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0308 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0315 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0524 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0523 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0525 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0045 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0539 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+ 4906.1.1 = { holder = belalpha33_gorgash liege = d_bel_ostgaer government = orcish_government }
+ 4972.1.1 = { holder = belalpha33_gorgash liege = d_bel_ostgaer government = orcish_government }
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_ostgaer
+		government = orcish_government
+	}
+}
+c_bel_0540 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+ 4906.1.1 = { holder = belalpha33_gorgash liege = d_bel_ostgaer government = orcish_government }
+ 4972.1.1 = { holder = belalpha33_gorgash liege = d_bel_ostgaer government = orcish_government }
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_ostgaer
+		government = orcish_government
+	}
+}
+c_bel_0537 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+ 4906.1.1 = { holder = belalpha33_gorgash liege = d_bel_ostgaer government = orcish_government }
+ 4972.1.1 = { holder = belalpha33_gorgash liege = d_bel_ostgaer government = orcish_government }
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_ostgaer
+		government = orcish_government
+	}
+}
+c_bel_0538 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+ 4906.1.1 = { holder = belalpha33_gorgash liege = d_bel_ostgaer government = orcish_government }
+ 4972.1.1 = { holder = belalpha33_gorgash liege = d_bel_ostgaer government = orcish_government }
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_ostgaer
+		government = orcish_government
+	}
+}
+c_bel_0510 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0508 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0509 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0511 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0512 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0050 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0061 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0062 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0037 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0052 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0519 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0513 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0514 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0516 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0517 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0518 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0520 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0521 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0522 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0043 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0531 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0527 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0526 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0528 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0529 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0530 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0533 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0535 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0532 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0534 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0536 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel123_urzgash_ostgaer
+		liege = d_bel_rasnimp
+		government = orcish_government
+	}
+}
+c_bel_0017 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5005.1.1 = {
+		holder = lineoffinwe5
+	}
+	5458.1.1 = {
+		holder = lineoffingolfin1
+	}
+	5474.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+	}
+}
+c_bel_0040 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+	}
+}
+c_bel_0012 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+	}
+}
+c_bel_0016 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+	}
+}
+c_bel_0031 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+	}
+}
+c_bel_0011 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+	}
+}
+c_bel_0026 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+	}
+}
+c_bel_0049 = {
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel08_annael
+		government = elven_government
+		liege = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel08_annael
+		liege = k_hithlum
+		government = elven_government
+	}
+}
+c_bel_0029 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = d_bel_mithrim
+		government = elven_government
+	}
+}
+c_bel_0020 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = d_bel_mithrim
+		government = elven_government
+	}
+}
+c_bel_0343 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = d_bel_mithrim
+		government = elven_government
+	}
+}
+c_bel_0041 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = d_bel_mithrim
+		government = elven_government
+	}
+}
+c_bel_0060 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = d_bel_mithrim
+		government = elven_government
+	}
+}
+c_bel_0057 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5005.1.1 = {
+		holder = lineoffingolfin1
+	}
+	5418.6.11 = {
+		holder = lineofhador1
+	}
+	5457.5.29 = {
+		holder = lineofhador3
+	}
+	5464.8.18 = {
+		holder = lineofhador5
+	}
+	5472.3.9 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin1
+		liege = d_dor_lomin
+		government = elven_government
+	}
+}
+c_bel_0067 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin1
+		liege = d_dor_lomin
+		government = elven_government
+	}
+}
+c_bel_0035 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin1
+		liege = d_dor_lomin
+		government = elven_government
+	}
+}
+c_bel_0024 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+		de_jure_liege = d_bel_hithlum
+	}
+}
+c_bel_0010 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = d_bel_hithlum
+		government = elven_government
+		de_jure_liege = d_bel_hithlum
+	}
+}
+c_bel_0094 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5003.1.1 = {
+		holder = lineoffingolfin2
+	}
+	5118.3.20 = {
+		holder = k_wastelands_holder
+	
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_bel_0072 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_bel_0082 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_bel_0080 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_bel_0088 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_bel_0047 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0008 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0015 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0023 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0028 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0038 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0058 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0066 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0074 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0004 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0002 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0005 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0003 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0007 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0006 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0019 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0349 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5005.1.1 = {
+		holder = lineoffinarfin2
+	}
+	5457.1.1 = {
+		holder = lineoffinarfin4
+	}
+	5457.1.2 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin2
+		liege = d_dorthonion
+		government = elven_government
+	}
+}
+c_bel_0344 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin2
+		liege = d_dorthonion
+		government = elven_government
+	}
+}
+c_bel_0347 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin2
+		liege = d_dorthonion
+		government = elven_government
+	}
+}
+c_bel_0345 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin2
+		liege = d_dorthonion
+		government = elven_government
+	}
+}
+c_bel_0352 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin2
+		liege = d_dorthonion
+		government = elven_government
+	}
+}
+c_bel_0351 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin2
+		liege = d_dorthonion
+		government = elven_government
+	}
+}
+c_bel_0033 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0048 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin4
+		liege = d_ladros
+		government = elven_government
+	}
+}
+c_bel_0063 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin4
+		liege = d_ladros
+		government = elven_government
+	}
+}
+c_bel_0350 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin4
+		liege = d_ladros
+		government = elven_government
+	}
+}
+c_bel_0064 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin4
+		liege = d_ladros
+		government = elven_government
+	}
+}
+c_bel_0077 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0083 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0068 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0087 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0078 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor6
+		liege = d_bel_dor_dinen
+		government = elven_government
+	}
+}
+c_bel_0084 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor6
+		liege = d_bel_dor_dinen
+		government = elven_government
+	}
+}
+c_bel_0036 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0054 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0333 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0471 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0464 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_gorthul
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_gorthul
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0332 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0339 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0328 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0336 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0330 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0009 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0327 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0338 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0342 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0334 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0340 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0479 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_hurath
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_hurath
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0331 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0329 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0337 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0341 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0335 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0325 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0470 = {
+	4906.1.1 = {
+		change_development_level = 20
+		holder = lineofsauron
+		government = feudal_government
+		liege = d_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = bel26_melkor
+  government = feudal_government
+  liege = d_bel_angband
+ }
+}
+c_bel_0407 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0405 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_gorthul
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_gorthul
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0406 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0408 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0466 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_gorthul
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_gorthul
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0409 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0410 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_hurath
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_hurath
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0474 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0476 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_hurath
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_hurath
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0469 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0472 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_morthur
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_morthur
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0475 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = lineofsauron
+		government = feudal_government
+		liege = d_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = bel26_melkor
+  government = feudal_government
+  liege = d_bel_angband
+ }
+}
+c_bel_0473 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = lineofsauron
+		government = feudal_government
+		liege = d_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = bel26_melkor
+  government = feudal_government
+  liege = d_bel_angband
+ }
+}
+c_bel_0404 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_gorthul
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_gorthul
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0462 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_gorthul
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_gorthul
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0467 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_gorthul
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_gorthul
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0463 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_gorthul
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_gorthul
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0411 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_hurath
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_hurath
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0480 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_hurath
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_hurath
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0478 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_hurath
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_hurath
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0477 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = belalpha16_hurath
+		government = orcish_government
+		liege = k_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = belalpha16_hurath
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_bel_0465 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = lineofsauron
+		government = feudal_government
+		liege = d_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = bel26_melkor
+  government = feudal_government
+  liege = d_bel_angband
+ }
+}
+c_bel_0468 = {
+	4906.1.1 = {
+		change_development_level = 15
+		holder = lineofsauron
+		government = feudal_government
+		liege = d_bel_angband
+	}
+
+ 4972.1.1 = {
+  holder = bel26_melkor
+  government = feudal_government
+  liege = d_bel_angband
+ }
+}
+c_bel_0452 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0450 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0451 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0453 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0454 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0461 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0458 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0459 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0460 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0481 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0482 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0483 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0455 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0456 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0457 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0414 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0412 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0413 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0415 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0423 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0428 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0426 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0427 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0429 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0430 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0431 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0425 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0424 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0435 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0432 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0433 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0434 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0436 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0437 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0441 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0438 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0439 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0440 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0442 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0443 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0444 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0447 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0445 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0446 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0448 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0449 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0487 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0484 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0485 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0486 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0488 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0489 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0490 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0493 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0491 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0492 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0494 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0495 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0499 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0496 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0497 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0498 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0500 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0501 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0502 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0503 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0507 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0504 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0505 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0506 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+
+
+
+c_bel_0059 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoforodreth1
+		liege = d_bel_eithel_sirion
+		government = elven_government
+	}
+}
+c_bel_0042 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoforodreth1
+		liege = d_bel_eithel_sirion
+		government = elven_government
+	}
+}
+c_bel_0515 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoforodreth1
+		liege = d_bel_eithel_sirion
+		government = elven_government
+	}
+}
+c_bel_0548 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5102.4.7 = {
+		holder = lineoffinarfin1
+	}
+	5467.1.1 = {
+		holder = lineoforodreth1
+	}
+	5497.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+}
+c_bel_0135 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+}
+c_bel_0144 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+}
+c_bel_0167 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_nargothrond
+		government = elven_government
+	}
+}
+c_bel_0122 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_talath_dirnen
+		government = elven_government
+	}
+}
+c_bel_0124 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_talath_dirnen
+		government = elven_government
+	}
+}
+c_bel_0547 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_talath_dirnen
+		government = elven_government
+	}
+}
+c_bel_0116 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_nivrost
+		government = elven_government
+	}
+}
+c_bel_0130 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_nivrost
+		government = elven_government
+	}
+}
+c_bel_0098 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_nivrost
+		government = elven_government
+	}
+}
+c_bel_0099 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_nivrost
+		government = elven_government
+	}
+}
+c_bel_0165 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofguilin1
+		liege = d_bel_taur_en_faroth
+		government = elven_government
+	}
+}
+c_bel_0150 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofguilin1
+		liege = d_bel_taur_en_faroth
+		government = elven_government
+	}
+}
+c_bel_0181 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofguilin1
+		liege = d_bel_taur_en_faroth
+		government = elven_government
+	}
+}
+c_bel_0091 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_ivrin
+		government = elven_government
+	}
+}
+c_bel_0095 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_ivrin
+		government = elven_government
+	}
+}
+c_bel_0115 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = d_bel_ivrin
+		government = elven_government
+	}
+}
+c_bel_0104 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofgildor
+		liege = d_bel_teiglin
+		government = elven_government
+	}
+}
+c_bel_0106 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofgildor
+		liege = d_bel_teiglin
+		government = elven_government
+	}
+}
+c_bel_0081 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofgildor
+		liege = d_bel_teiglin
+		government = elven_government
+	}
+}
+c_bel_0089 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofgildor
+		liege = d_bel_teiglin
+		government = elven_government
+	}
+}
+c_bel_0158 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofinglor1
+		liege = d_bel_aelin_uial
+		government = elven_government
+	}
+}
+c_bel_0120 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofinglor1
+		liege = d_bel_aelin_uial
+		government = elven_government
+	}
+}
+c_bel_0141 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofinglor1
+		liege = d_bel_aelin_uial
+		government = elven_government
+	}
+}
+c_bel_0139 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineofinglor1
+		liege = d_bel_aelin_uial
+		government = elven_government
+	}
+}
+c_bel_0544 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffingolfin2
+		liege = d_bel_gondolin
+		government = elven_government
+	}
+	5512.8.25 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_bel_0543 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofegalmoth
+		liege = d_bel_gond_arch
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_0542 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofgaldortree
+		liege = d_bel_gond_tree
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_0545 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofecthelion
+		liege = d_bel_gond_fountain
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_0541 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin2
+		liege = d_bel_orfalch_echor
+		government = elven_government
+		change_development_level = 3
+	}
+}
+c_bel_0250 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0255 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0220 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0210 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0221 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0206 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0172 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0188 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0200 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0211 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0217 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0180 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0191 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0366 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0225 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0222 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0187 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0195 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0197 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0175 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0051 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor3
+		liege = d_bel_aglon
+		government = elven_government
+	}
+}
+c_bel_0065 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor3
+		liege = d_bel_aglon
+		government = elven_government
+	}
+}
+c_bel_0079 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor3
+		liege = d_bel_aglon
+		government = elven_government
+	}
+}
+c_bel_0070 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor1
+		liege = d_bel_himring
+		government = elven_government
+	}
+}
+c_bel_0071 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor1
+		liege = d_bel_himring
+		government = elven_government
+	}
+}
+c_bel_0076 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor1
+		liege = d_bel_himring
+		government = elven_government
+	}
+}
+c_bel_0086 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor1
+		liege = d_bel_himring
+		government = elven_government
+	}
+}
+c_bel_0075 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor3
+		liege = d_bel_aglon
+		government = elven_government
+	}
+}
+c_bel_0069 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor2
+		liege = d_belalpha33_maglor_gap
+		government = elven_government
+	}
+}
+c_bel_0073 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor1
+		liege = d_bel_himring
+		government = elven_government
+	}
+}
+c_bel_0034 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0044 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0018 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0022 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0046 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0030 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0053 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0013 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0014 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0021 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0027 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0039 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0025 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0032 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0055 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0056 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+
+c_bel_0110 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor9
+		liege = d_bel_himlad
+		government = elven_government
+	}
+}
+c_bel_0090 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor9
+		liege = d_bel_himlad
+		government = elven_government
+	}
+}
+c_bel_0093 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor9
+		liege = d_bel_himlad
+		government = elven_government
+	}
+}
+c_bel_0113 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor9
+		liege = d_bel_himlad
+		government = elven_government
+	}
+}
+c_bel_0123 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5005.2.1 = {
+		holder = lineoffeanor8
+	}
+	5472.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor8
+		liege = d_estolad
+		government = elven_government
+	}
+}
+c_bel_0132 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor8
+		liege = d_estolad
+		government = elven_government
+	}
+}
+c_bel_0118 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor8
+		liege = d_estolad
+		government = elven_government
+	}
+}
+c_bel_0114 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	4972.1.1 = { holder = lineofithilbor3 liege = d_bel_arthorien government = elven_government }
+}
+c_bel_0102 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	
+		change_development_level = 0
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_bel_0133 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	
+		change_development_level = 0
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_bel_0112 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_thargelion
+		government = elven_government
+	}
+}
+c_bel_0129 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_thargelion
+		government = elven_government
+	}
+}
+c_bel_0092 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_thargelion
+		government = elven_government
+	}
+}
+c_bel_0096 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_thargelion
+		government = elven_government
+	}
+}
+c_bel_0100 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_helevorn
+		government = elven_government
+	}
+}
+c_bel_0085 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_helevorn
+		government = elven_government
+	}
+}
+c_bel_0101 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_helevorn
+		government = elven_government
+	}
+}
+c_bel_0119 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_helevorn
+		government = elven_government
+	}
+}
+c_bel_0149 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_sarn_athrad
+		government = elven_government
+	}
+}
+c_bel_0125 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_sarn_athrad
+		government = elven_government
+	}
+}
+c_bel_0138 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_sarn_athrad
+		government = elven_government
+	}
+}
+c_bel_0145 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_sarn_athrad
+		government = elven_government
+	}
+}
+c_bel_0155 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = d_bel_sarn_athrad
+		government = elven_government
+	}
+}
+c_bel_0549 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0164 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0173 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0182 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0205 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0196 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0184 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0163 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0170 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0204 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0147 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0189 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0183 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0198 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0178 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0367 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0208 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0160 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0137 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0153 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0146 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0142 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0151 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0156 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0161 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0157 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0185 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0203 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0193 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0389 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0383 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0387 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0385 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0392 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0378 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0403 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0397 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0401 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0276 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0398 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0280 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0283 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0261 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0275 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0219 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0231 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0213 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0374 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0377 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0379 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0375 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0382 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0381 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0372 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0218 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0380 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0402 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0399 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0395 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0278 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0274 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0400 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0270 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0371 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0370 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0376 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0368 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0373 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0369 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0391 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0384 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0394 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0239 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0388 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0390 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0386 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0243 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0393 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_0396 = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bel_naur_dur = {
+ 4906.1.1 = {
+  change_development_level = 20
+  holder = belalpha16_durzag
+  government = orcish_government
+  liege = k_bel_angband
+ }
+
+ 4972.1.1 = {
+  holder = belalpha16_durzag
+  government = orcish_government
+  liege = k_bel_angband
+ }
+}
+c_aeluin = {
+	4905.12.31 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5592.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin2
+		liege = d_dorthonion
+		government = elven_government
+	}
+}
+c_ladros = {
+	4905.12.31 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5410.5.12 = {
+		holder = lineofbeor4
+	}
+	5434.2.16 = {
+		holder = lineofbeor5
+	}
+	5450.4.5 = {
+		holder = lineofbeor21
+	}
+	5457.1.19 = {
+		holder = 0
+	}
+	5592.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin4
+		liege = d_ladros
+		government = elven_government
+	}
+}
+c_himring = {
+	4905.12.31 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5005.2.1 = {
+		holder = lineoffeanor1
+		government = elven_government
+		liege = d_bel_himring
+	}
+	5589.12.31 = {
+		holder = 0
+	}
+	5592.1.1 = {
+		holder = k_wastelands_holder
+	}
+	10021.3.21 = {
+		holder = lineoffeanor2
+		change_development_level = 3
+	}
+	12067.8.13 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor1
+		liege = d_bel_himring
+		government = elven_government
+	}
+}
+c_bel_barad_eithel = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5005.1.1 = {
+		holder = lineoffinwe5
+	}
+	5458.1.1 = {
+		holder = lineoffingolfin1
+	}
+	5474.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = d_bel_barad_eithel
+		government = elven_government
+	}
+}
+c_bel_gond_harp = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofsalgant
+		liege = d_bel_gond_harp
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_gond_swallow = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofduilin
+		liege = d_bel_gond_swallow
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_gond_wing = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffingolfin2
+		liege = d_bel_gond_wing
+		government = elven_government
+	}
+	5504.6.8 = { holder = lineofhador10 liege = d_bel_gond_wing }
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_gond_snow = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofpenlod1
+		liege = d_bel_gond_snow
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_gond_pillar = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofpenlod1
+		liege = d_bel_gond_pillar
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_gond_flower = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofglorfindel
+		liege = d_bel_gond_flower
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_gond_hammer = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineofrauggoth
+		liege = d_bel_gond_hammer
+		government = elven_government
+	}
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+c_bel_gond_mole = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffingolfin2
+		liege = d_bel_gond_mole
+		government = elven_government
+	}
+	5356.12.2 = { holder = lineoffingolfin6 liege = d_bel_gond_mole }
+	5512.8.25 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands }
+}
+
+d_bel_arthorien = {
+	4972.1.1 = { holder = lineofithilbor3 liege = k_doriath government = elven_government }
+}
+c_bel_annon_eithel = {
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = d_bel_barad_eithel
+		government = elven_government
+		change_development_level = 3
+	}
+	5474.1.1 = { holder = k_wastelands_holder government = wastelands_government liege = k_wastelands change_development_level = -100 }
+}

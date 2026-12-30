@@ -1,0 +1,337 @@
+bel120_palisor_fixed_hair = {
+ usage = game
+ selection_behavior = max
+ priority = 11000
+ penni_aelion = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 } accessory = { mode = add gene = beards template = no_beard accessory = empty } }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:bel119_penni_aelion } }
+ }
+ penni_durel = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 } accessory = { mode = add gene = beards template = no_beard accessory = empty } }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:bel119_penni_durel } }
+ }
+ penni_thalwen = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 } }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:bel119_penni_thalwen } }
+ }
+ penni_saelir = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01b } accessory = { mode = add gene = beards template = no_beard accessory = empty } }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:bel119_penni_saelir } }
+ }
+ penni_nimross = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 } accessory = { mode = add gene = beards template = no_beard accessory = empty } }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:bel119_penni_nimross } }
+ }
+ beor = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01b } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_beor is_adult = yes } }
+ }
+ beor_spouse = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_beor_spouse is_adult = yes } }
+ }
+ beor_child1 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01b } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_beor_child1 is_adult = yes } }
+ }
+ beor_child2 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_beor_child2 is_adult = yes } }
+ }
+ haleth = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_haleth is_adult = yes } }
+ }
+ haleth_spouse = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_haleth_spouse is_adult = yes } }
+ }
+ haleth_child1 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_haleth_child1 is_adult = yes } }
+ }
+ haleth_child2 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_haleth_child2 is_adult = yes } }
+ }
+ hador = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_hador is_adult = yes } }
+ }
+ hador_spouse = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_hador_spouse is_adult = yes } }
+ }
+ hador_child1 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_hador_child1 is_adult = yes } }
+ }
+ hador_child2 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_hador_child2 is_adult = yes } }
+ }
+ ermon = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_ermon is_adult = yes } }
+ }
+ ermon_spouse = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_ermon_spouse is_adult = yes } }
+ }
+ ermon_child1 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_ermon_child1 is_adult = yes } }
+ }
+ ermon_child2 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_ermon_child2 is_adult = yes } }
+ }
+ elmir = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_elmir is_adult = yes } }
+ }
+ elmir_spouse = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_elmir_spouse is_adult = yes } }
+ }
+ elmir_child1 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_elmir_child1 is_adult = yes } }
+ }
+ elmir_child2 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 } }
+  weight = { base = 0 modifier = { add = 100 exists = this has_character_flag = bel120_portrait_elmir_child2 is_adult = yes } }
+ }
+}
+
+# Prologue profiles only. Babies and toddlers use their native age-specific styling.
+wotgj_pa_hair = {
+ usage = game
+ selection_behavior = max
+ priority = 11000
+ hair_0 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_06 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_ermon has_character_flag = wotgj_pa_face_daen_child1 } } }
+ }
+ hair_1 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_ermon_spouse has_character_flag = wotgj_pa_face_haleth_spouse has_character_flag = wotgj_pa_face_hithaeglirim_child2 } } }
+ }
+ hair_2 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_19 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_ermon_child1 has_character_flag = wotgj_pa_face_dru_child1 has_character_flag = wotgj_pa_face_sare_child1 has_character_flag = wotgj_pa_face_ambason } } }
+ }
+ hair_3 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_11 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_ermon_child2 has_character_flag = wotgj_pa_face_hithaeglirim_spouse has_character_flag = wotgj_pa_face_ulfang_child2 } } }
+ }
+ hair_4 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_14 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_elmir has_character_flag = wotgj_pa_face_hador has_character_flag = wotgj_pa_face_lorgan_child1 } } }
+ }
+ hair_5 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_16 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_elmir_spouse has_character_flag = wotgj_pa_face_hador_spouse has_character_flag = wotgj_pa_face_eriadorim_child2 } } }
+ }
+ hair_6 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_08 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_elmir_child1 } }
+ }
+ hair_7 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_24 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_elmir_child2 has_character_flag = wotgj_pa_face_khailuza_child2 has_character_flag = wotgj_pa_face_lorgan_spouse } } }
+ }
+ hair_8 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01b } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_beor } }
+ }
+ hair_9 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_40 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_beor_spouse has_character_flag = wotgj_pa_face_dru_spouse has_character_flag = wotgj_pa_face_ambason_child2 } } }
+ }
+ hair_10 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_07 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_beor_child1 has_character_flag = wotgj_pa_face_northron_child1 has_character_flag = wotgj_pa_face_koronandi_child1 } } }
+ }
+ hair_11 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_05 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_beor_child2 has_character_flag = wotgj_pa_face_sare_spouse has_character_flag = wotgj_pa_face_akanali_child2 has_character_flag = wotgj_pa_face_koronandi_spouse } } }
+ }
+ hair_12 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_valyrian_braid_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_haleth } }
+ }
+ hair_13 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_12_no_dye } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_haleth_child1 has_character_flag = wotgj_pa_face_hithaeglirim } } }
+ }
+ hair_14 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_23 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_haleth_child2 has_character_flag = wotgj_pa_face_dru_child2 has_character_flag = wotgj_pa_face_akanali_spouse } } }
+ }
+ hair_15 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_18 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_hador_child1 has_character_flag = wotgj_pa_face_hithaeglirim_child1 has_character_flag = wotgj_pa_face_ulfang } } }
+ }
+ hair_16 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_21 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_hador_child2 has_character_flag = wotgj_pa_face_northron_spouse } } }
+ }
+ hair_17 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_20 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_dru has_character_flag = wotgj_pa_face_dwergwine_child1 has_character_flag = wotgj_pa_face_akanali has_character_flag = wotgj_pa_face_ambason_child1 } } }
+ }
+ hair_18 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_meso_steppe_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_bor has_character_flag = wotgj_pa_face_ulfang_child1 } } }
+ }
+ hair_19 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = am_femalehair_steppe_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_bor_spouse has_character_flag = wotgj_pa_face_lorgan_child2 } } }
+ }
+ hair_20 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_17 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_bor_child1 } }
+ }
+ hair_21 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_12 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_bor_child2 has_character_flag = wotgj_pa_face_northron_child2 has_character_flag = wotgj_pa_face_koronandi_child2 } } }
+ }
+ hair_22 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_11 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_daen } }
+ }
+ hair_23 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_22 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_daen_spouse has_character_flag = wotgj_pa_face_dwergwine_child2 } } }
+ }
+ hair_24 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_07 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_daen_child2 has_character_flag = wotgj_pa_face_dwergwine_spouse has_character_flag = wotgj_pa_face_brodda_child2 } } }
+ }
+ hair_25 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = mesohair_northern_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_northron } }
+ }
+ hair_26 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_mesonorthern_02 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_dwergwine } }
+ }
+ hair_27 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_16 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_eriadorim } }
+ }
+ hair_28 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_eriadorim_spouse } }
+ }
+ hair_29 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_15 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_eriadorim_child1 } }
+ }
+ hair_30 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_meso_steppe_03 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_khailuza has_character_flag = wotgj_pa_face_talathrim_child1 has_character_flag = wotgj_pa_face_lorgan } } }
+ }
+ hair_31 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = am_femalehair_steppe_02 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_khailuza_spouse has_character_flag = wotgj_pa_face_talathrim_child2 has_character_flag = wotgj_pa_face_ulfang_spouse } } }
+ }
+ hair_32 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_09 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_khailuza_child1 has_character_flag = wotgj_pa_face_talathrim } } }
+ }
+ hair_33 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_mesoindian_03 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_sare has_character_flag = wotgj_pa_face_akanali_child1 } } }
+ }
+ hair_34 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_06 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 OR = { has_character_flag = wotgj_pa_face_sare_child2 has_character_flag = wotgj_pa_face_ambason_spouse } } }
+ }
+ hair_35 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_02 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_talathrim_spouse } }
+ }
+ hair_36 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_03 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_brodda } }
+ }
+ hair_37 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = female_hair_custom_43 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_brodda_spouse } }
+ }
+ hair_38 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_custom_21 } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_brodda_child1 } }
+ }
+ hair_39 = {
+  dna_modifiers = { accessory = { mode = add gene = hairstyles template = barbershop_lotr_hairstyles accessory = male_hair_mesoindian_03b } }
+  weight = { base = 0 modifier = { add = 100 exists = this age >= 3 has_character_flag = wotgj_pa_face_koronandi } }
+ }
+}
+wotgj_pa_beard = {
+ usage = game
+ selection_behavior = max
+ priority = 11000
+ first_years = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = no_beard accessory = empty } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age < 20 OR = { has_character_flag = wotgj_pa_face_ermon has_character_flag = wotgj_pa_face_elmir_child1 has_character_flag = wotgj_pa_face_beor_child1 has_character_flag = wotgj_pa_face_haleth has_character_flag = wotgj_pa_face_daen_child1 has_character_flag = wotgj_pa_face_dwergwine_child1 has_character_flag = wotgj_pa_face_hithaeglirim_child1 has_character_flag = wotgj_pa_face_eriadorim has_character_flag = wotgj_pa_face_sare_child1 has_character_flag = wotgj_pa_face_ambason has_character_flag = wotgj_pa_face_brodda_child1 has_character_flag = wotgj_pa_face_ermon_child1 has_character_flag = wotgj_pa_face_haleth_child1 has_character_flag = wotgj_pa_face_dru has_character_flag = wotgj_pa_face_dru_child1 has_character_flag = wotgj_pa_face_eriadorim_child1 has_character_flag = wotgj_pa_face_akanali_child1 has_character_flag = wotgj_pa_face_ambason_child1 has_character_flag = wotgj_pa_face_elmir has_character_flag = wotgj_pa_face_bor_child1 has_character_flag = wotgj_pa_face_brodda has_character_flag = wotgj_pa_face_koronandi_child1 has_character_flag = wotgj_pa_face_beor has_character_flag = wotgj_pa_face_hador_child1 has_character_flag = wotgj_pa_face_hithaeglirim has_character_flag = wotgj_pa_face_hador has_character_flag = wotgj_pa_face_northron_child1 has_character_flag = wotgj_pa_face_bor has_character_flag = wotgj_pa_face_khailuza_child1 has_character_flag = wotgj_pa_face_talathrim has_character_flag = wotgj_pa_face_ulfang_child1 has_character_flag = wotgj_pa_face_daen has_character_flag = wotgj_pa_face_northron has_character_flag = wotgj_pa_face_dwergwine has_character_flag = wotgj_pa_face_khailuza has_character_flag = wotgj_pa_face_ulfang has_character_flag = wotgj_pa_face_lorgan_child1 has_character_flag = wotgj_pa_face_sare has_character_flag = wotgj_pa_face_akanali has_character_flag = wotgj_pa_face_talathrim_child1 has_character_flag = wotgj_pa_face_lorgan has_character_flag = wotgj_pa_face_koronandi } } }
+ }
+ beard_0 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_western_03 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 OR = { has_character_flag = wotgj_pa_face_ermon has_character_flag = wotgj_pa_face_elmir_child1 has_character_flag = wotgj_pa_face_beor_child1 has_character_flag = wotgj_pa_face_haleth has_character_flag = wotgj_pa_face_daen_child1 has_character_flag = wotgj_pa_face_dwergwine_child1 has_character_flag = wotgj_pa_face_hithaeglirim_child1 has_character_flag = wotgj_pa_face_eriadorim has_character_flag = wotgj_pa_face_sare_child1 has_character_flag = wotgj_pa_face_ambason has_character_flag = wotgj_pa_face_brodda_child1 } } }
+ }
+ beard_1 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = no_beard accessory = empty } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 OR = { has_character_flag = wotgj_pa_face_ermon_child1 has_character_flag = wotgj_pa_face_haleth_child1 has_character_flag = wotgj_pa_face_dru has_character_flag = wotgj_pa_face_dru_child1 has_character_flag = wotgj_pa_face_eriadorim_child1 has_character_flag = wotgj_pa_face_akanali_child1 has_character_flag = wotgj_pa_face_ambason_child1 } } }
+ }
+ beard_2 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_western_04 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 OR = { has_character_flag = wotgj_pa_face_elmir has_character_flag = wotgj_pa_face_bor_child1 has_character_flag = wotgj_pa_face_brodda has_character_flag = wotgj_pa_face_koronandi_child1 } } }
+ }
+ beard_3 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_western_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 OR = { has_character_flag = wotgj_pa_face_beor has_character_flag = wotgj_pa_face_hador_child1 has_character_flag = wotgj_pa_face_hithaeglirim } } }
+ }
+ beard_4 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_western_06 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 OR = { has_character_flag = wotgj_pa_face_hador has_character_flag = wotgj_pa_face_northron_child1 } } }
+ }
+ beard_5 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_steppe_02 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 OR = { has_character_flag = wotgj_pa_face_bor has_character_flag = wotgj_pa_face_khailuza_child1 has_character_flag = wotgj_pa_face_talathrim has_character_flag = wotgj_pa_face_ulfang_child1 } } }
+ }
+ beard_6 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_western_08 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 has_character_flag = wotgj_pa_face_daen } }
+ }
+ beard_7 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_northern_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 has_character_flag = wotgj_pa_face_northron } }
+ }
+ beard_8 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_northern_02 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 has_character_flag = wotgj_pa_face_dwergwine } }
+ }
+ beard_9 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_steppe_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 OR = { has_character_flag = wotgj_pa_face_khailuza has_character_flag = wotgj_pa_face_ulfang has_character_flag = wotgj_pa_face_lorgan_child1 } } }
+ }
+ beard_10 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_mena_04 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 has_character_flag = wotgj_pa_face_sare } }
+ }
+ beard_11 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_sub_saharan_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 has_character_flag = wotgj_pa_face_akanali } }
+ }
+ beard_12 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_western_05 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 OR = { has_character_flag = wotgj_pa_face_talathrim_child1 has_character_flag = wotgj_pa_face_lorgan } } }
+ }
+ beard_13 = {
+  dna_modifiers = { accessory = { mode = add gene = beards template = all_beards accessory = male_beard_indian_01 } }
+  weight = { base = 0 modifier = { add = 100 exists = this is_adult = yes age >= 20 has_character_flag = wotgj_pa_face_koronandi } }
+ }
+}

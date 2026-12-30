@@ -1,0 +1,72 @@
+﻿# Gamil-Nâla is the territorial crown. Sindri's Folk is the displayed title of the dynasty.
+on_game_start = { on_actions = { bel127_kn_initial_court } }
+on_game_start_after_lobby = { on_actions = { bel127_kn_after_lobby } }
+bel127_kn_initial_court = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = {
+  character:lineofsindri0e ?= {
+   if = { limit = { is_alive = yes has_claim_on = title:k_kheled_nala } remove_claim = title:k_kheled_nala }
+   if = {
+    limit = { is_alive = yes has_title = title:c_kn_08 }
+    if = { limit = { NOT = { exists = title:k_gamil_nala.holder } } get_title = title:k_gamil_nala }
+    if = { limit = { NOT = { exists = title:k_sindris_folk.holder } } get_title = title:k_sindris_folk }
+    if = { limit = { NOT = { has_government = feudal_government } } change_government = feudal_government }
+    if = { limit = { has_title = title:k_sindris_folk primary_title.tier = tier_kingdom } set_primary_title_to = title:k_sindris_folk }
+    if = { limit = { NOT = { capital_county = title:c_kn_08 } } set_realm_capital = title:c_kn_08 }
+   }
+  }
+  if = { limit = { exists = dynasty:dynasty_sindri.dynasty_founder.house }
+   title:k_sindris_folk = { set_coa = dynasty:dynasty_sindri.dynasty_founder.house }
+   title:k_gamil_nala = { set_coa = dynasty:dynasty_sindri.dynasty_founder.house }
+   title:d_kn_02 = { set_coa = dynasty:dynasty_sindri.dynasty_founder.house }
+  }
+ }
+}
+bel127_kn_after_lobby = {
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  exists = title:k_gamil_nala.holder
+  title:k_gamil_nala.holder = { has_title = title:c_kn_08 has_title = title:k_sindris_folk }
+ }
+ effect = {
+  title:k_gamil_nala.holder = {
+   if = { limit = { primary_title.tier = tier_kingdom } set_primary_title_to = title:k_sindris_folk }
+   if = { limit = { NOT = { capital_county = title:c_kn_08 } } set_realm_capital = title:c_kn_08 }
+   # The earlier dates use the existing global introduction dispatcher.
+   if = {
+    limit = { OR = { game_start_date = 5118.3.20 game_start_date = 4972.1.1 } is_ai = no this = character:lineofsindri0e }
+    trigger_event = { id = bel27_intro.14 days = 1 }
+   }
+  }
+  title:d_kn_01.holder ?= { if = { limit = { NOT = { this = title:k_sindris_folk.holder } } bel118_sworn_to = { LIEGE = title:k_sindris_folk.holder } } }
+  title:c_kn_01.holder ?= { if = { limit = { NOT = { this = title:d_kn_01.holder } } bel118_sworn_to = { LIEGE = title:d_kn_01.holder } } }
+  title:c_kn_05.holder ?= { if = { limit = { NOT = { this = title:d_kn_01.holder } } bel118_sworn_to = { LIEGE = title:d_kn_01.holder } } }
+  title:c_kn_06.holder ?= { if = { limit = { NOT = { this = title:k_sindris_folk.holder } } bel118_sworn_to = { LIEGE = title:k_sindris_folk.holder } } }
+  title:c_kn_10.holder ?= { if = { limit = { NOT = { this = title:k_sindris_folk.holder } } bel118_sworn_to = { LIEGE = title:k_sindris_folk.holder } } }
+  title:d_kn_03.holder ?= { if = { limit = { NOT = { this = title:k_sindris_folk.holder } } bel118_sworn_to = { LIEGE = title:k_sindris_folk.holder } } }
+  title:c_kn_11.holder ?= { if = { limit = { NOT = { this = title:d_kn_03.holder } } bel118_sworn_to = { LIEGE = title:d_kn_03.holder } } }
+  title:c_kn_14.holder ?= { if = { limit = { NOT = { this = title:d_kn_03.holder } } bel118_sworn_to = { LIEGE = title:d_kn_03.holder } } }
+  title:d_kn_04.holder ?= { if = { limit = { NOT = { this = title:k_sindris_folk.holder } } bel118_sworn_to = { LIEGE = title:k_sindris_folk.holder } } }
+  title:c_kn_16.holder ?= { if = { limit = { NOT = { this = title:d_kn_04.holder } } bel118_sworn_to = { LIEGE = title:d_kn_04.holder } } }
+  title:c_kn_20.holder ?= { if = { limit = { NOT = { this = title:d_kn_04.holder } } bel118_sworn_to = { LIEGE = title:d_kn_04.holder } } }
+  title:d_kn_05.holder ?= { if = { limit = { NOT = { this = title:k_sindris_folk.holder } } bel118_sworn_to = { LIEGE = title:k_sindris_folk.holder } } }
+  title:c_kn_22.holder ?= { if = { limit = { NOT = { this = title:d_kn_05.holder } } bel118_sworn_to = { LIEGE = title:d_kn_05.holder } } }
+  title:c_kn_24.holder ?= { if = { limit = { NOT = { this = title:d_kn_05.holder } } bel118_sworn_to = { LIEGE = title:d_kn_05.holder } } }
+  title:c_kn_27.holder ?= { if = { limit = { NOT = { this = title:d_kn_05.holder } } bel118_sworn_to = { LIEGE = title:d_kn_05.holder } } }
+ }
+}
+
+on_primary_title_change = { on_actions = { bel127_kn_royal_primary } }
+on_title_gain = { on_actions = { bel127_kn_royal_primary } }
+bel127_kn_royal_primary = {
+ trigger = {
+  primary_title.tier = tier_kingdom
+  has_title = title:k_sindris_folk
+  has_title = title:k_gamil_nala
+  NOR = {
+   primary_title = title:k_sindris_folk
+   has_title = title:k_thulins_folk
+  }
+ }
+ effect = { set_primary_title_to = title:k_sindris_folk }
+}

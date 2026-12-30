@@ -1,0 +1,36 @@
+﻿# Character scope. The existing Halls trigger requires an active cold war,
+# Fankil's return to the Halls and a live 1490 or 1495 campaign.
+wpc_kn_can_propose = {
+ this = character:bel_awake_fankil
+ wpc_fankil_in_halls = yes
+ has_global_variable = wpc_pits
+ province:10885 = { has_building = bel166_pits_of_fankil_01 }
+ NOT = { has_global_variable = wpc_kn_founded }
+}
+
+# Only the Vaults of Glass matter. The rest of the mountains can already
+# have inhabitants. Keep the occupation, wilderness and holder checks separate.
+wpc_kn_empty = {
+ title:d_wpc_kn_01 = { bel_awake_empty_title = yes }
+ title:c_wpc_kn_01 = { bel_return_free_seat = yes is_wastelands = yes }
+ title:b_wpc_kn_01 = { bel_awake_empty_title = yes }
+ province:10888 = { has_holding_type = wastelands_holding }
+ title:c_wpc_kn_02 = { bel_return_free_seat = yes is_wastelands = yes }
+ title:b_wpc_kn_02 = { bel_awake_empty_title = yes }
+ province:10889 = { has_holding_type = wastelands_holding }
+ title:c_wpc_kn_03 = { bel_return_free_seat = yes is_wastelands = yes }
+ title:b_wpc_kn_03 = { bel_awake_empty_title = yes }
+ province:10890 = { has_holding_type = wastelands_holding }
+}
+
+# Character. Do not populate, reward or pledge a partial grant.
+wpc_kn_holds_vaults = {
+ is_alive = yes
+ has_title = title:d_wpc_kn_01
+ has_title = title:c_wpc_kn_01
+ has_title = title:b_wpc_kn_01
+ has_title = title:c_wpc_kn_02
+ has_title = title:b_wpc_kn_02
+ has_title = title:c_wpc_kn_03
+ has_title = title:b_wpc_kn_03
+}

@@ -1,0 +1,11 @@
+﻿bel06_young_maiar_hair = {
+ usage = game selection_behavior = max priority = 10000
+ young_maiar = {
+  dna_modifiers = {
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+   accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+   accessory = { mode = add gene = hairstyles template = all_hairstyles accessory = male_hair_indian_03 }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this OR = { this = character:lineofgandalf this = character:lineofsaruman this = character:lineofradagast this = character:lineofalatar this = character:lineofpallando  } } }
+ }
+}

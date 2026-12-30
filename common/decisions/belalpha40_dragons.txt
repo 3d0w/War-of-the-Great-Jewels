@@ -1,0 +1,24 @@
+belalpha40_create_dragons = {
+ title = belalpha40_create_dragons desc = belalpha40_create_dragons_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/belalpha40_dragons.dds" }
+ selection_tooltip = belalpha40_create_dragons_tt confirm_text = belalpha40_create_dragons_confirm
+ decision_group_type = realms_in_exile_major sort_order = 115
+ is_shown = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } this = character:bel26_melkor is_alive = yes NOT = { has_character_flag = belalpha40_dragons_created } }
+ is_valid = { is_ruler = yes has_title = title:k_bel_angband }
+ is_valid_showing_failures_only = { is_imprisoned = no }
+ cost = { prestige = 5000 piety = 5000 }
+ effect = { belalpha40_breed_dragons = yes }
+ ai_check_interval = 12 ai_potential = { always = yes } ai_will_do = { base = 100 }
+}
+belalpha40_create_winged_dragons = {
+ title = belalpha40_create_winged_dragons desc = belalpha40_create_winged_dragons_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/belalpha40_winged_dragons.dds" }
+ selection_tooltip = belalpha40_create_winged_dragons_tt confirm_text = belalpha40_create_winged_dragons_confirm
+ decision_group_type = realms_in_exile_major sort_order = 116
+ is_shown = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } this = character:bel26_melkor is_alive = yes has_character_flag = belalpha40_dragons_created NOT = { has_character_flag = belalpha40_winged_dragons_created } }
+ is_valid = { is_ruler = yes has_title = title:k_bel_angband NOT = { has_character_modifier = belalpha40_spent_power } culture = { has_innovation = innovation_belalpha40_fire_drakes } }
+ is_valid_showing_failures_only = { is_imprisoned = no }
+ cost = { prestige = 10000 piety = 10000 }
+ effect = { belalpha40_breed_winged_dragons = yes }
+ ai_check_interval = 12 ai_potential = { always = yes } ai_will_do = { base = 100 }
+}

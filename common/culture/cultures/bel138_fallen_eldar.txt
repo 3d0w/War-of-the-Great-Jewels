@@ -1,0 +1,26 @@
+﻿bel138_fallen_eldar = {
+ color = { 65 78 74 }
+ created = 1.1.1
+ # A separate, non-spreading culture; no inherited racial warfare innovations.
+ history_loc_override = bel138_fallen_eldar_history_loc
+ ethos = ethos_bellicose
+ heritage = heritage_bel138_fallen_eldar
+ language = language_sindarin
+ martial_custom = martial_custom_equal
+ head_determination = head_determination_domain
+ traditions = {
+  tradition_quarrelsome
+  tradition_only_the_strong
+  tradition_by_the_sword
+  tradition_legendary_artisans
+  tradition_rule_of_the_shadows
+ }
+ name_list = name_list_sindarin
+ coa_gfx = { elven_group_coa_gfx }
+ building_gfx = { orc_building_gfx western_building_gfx }
+ clothing_gfx = { sindar_clothing_gfx }
+ unit_gfx = { acg_maiar_fallen_unit_gfx orc_unit_gfx }
+ house_coa_frame = house_frame_04
+ dynasty_coa_frame = house_frame_04
+ ethnicities = { 1 = sindar_ethnicity }
+}

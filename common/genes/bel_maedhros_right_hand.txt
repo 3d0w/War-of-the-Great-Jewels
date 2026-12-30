@@ -1,0 +1,27 @@
+﻿special_genes = {
+    accessory_genes = {
+        bel_maedhros_handedness = {
+            left_after_injury = {
+                index = 0
+                male = { 1 = bel_maedhros_left_handed_marker }
+                female = {}
+                boy = male
+                girl = female
+            }
+        }
+    }
+    morph_genes = {
+        gene_bel_maedhros_right_hand = {
+            bel_missing_right_hand = {
+                index = 0
+                male = {
+                    setting = { attribute = "bel_maedhros_missing_right_hand" value = { min = 1.0 max = 1.0 } }
+                    setting = { required_tags = "bel_hand_moved_handle" attribute = "bel_maedhros_left_grip" value = { min = 1.0 max = 1.0 } }
+                }
+                boy = male
+                female = {}
+                girl = {}
+            }
+        }
+    }
+}

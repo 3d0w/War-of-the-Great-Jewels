@@ -1,0 +1,21 @@
+﻿# Protect only settlements held in the Avari realm. No change to a
+# building slot, construction project, existing talan or foreign holding.
+wpc_watch_raise_shelters = {
+ if = {
+  limit = { wpc_watch_border_county = yes }
+  every_county_province = {
+   limit = {
+    has_holding = yes is_occupied = no
+    barony.holder ?= {
+     is_alive = yes is_wastelands = no
+     NOT = { has_character_flag = wpc_dark_member }
+     OR = {
+      this = title:k_pal_avari.holder
+      is_vassal_or_below_of = title:k_pal_avari.holder
+     }
+    }
+   }
+   add_province_modifier = { modifier = wpc_watch_refuges years = 30 }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+﻿# Only intercept *new* local wars. Leave uprisings, previous wars, raids,
+# wilderness colonisation and the defence of Palisor against foreigners alone.
+on_war_started = { on_actions = { wpc_stop_local_war } }
+on_join_war_as_secondary = { on_actions = { wpc_check_secondary } }
+
+wpc_stop_local_war = {
+ trigger = {
+  wpc_regional_peace = yes
+  scope:war ?= {
+   NOT = { using_cb = wpc_temple_cb }
+   is_civil_war = no
+   using_civil_war_cb_trigger = no
+  }
+  scope:attacker ?= { wpc_in_palisor = yes }
+  scope:defender ?= { wpc_in_palisor = yes }
+ }
+ effect = { scope:war = { end_war = invalidated } }
+}
+
+# Fallback for scripted calls, automatic suzerain support and invitations
+# accepted after the oath. Never invalidate the underlying foreign war.
+wpc_check_secondary = {
+ trigger = {
+  wpc_regional_peace = yes
+  exists = scope:war
+  scope:war = {
+   NOT = { is_war_leader = root }
+   OR = { is_attacker = root is_defender = root }
+   NOT = { wpc_side_open = { LEADER = root JOINER = root } }
+  }
+ }
+ effect = { scope:war = { remove_participant = root } }
+}
+
+# Resolves the title holders again when the passes open. No delayed army
+# can appear once the battle ends.
+wpc_reopen_passes = {
+ trigger = {
+  exists = global_var:wpc_war
+  has_global_variable = wpc_forest
+  NOT = { has_global_variable = wpc_forest_ready }
+ }
+ effect = { wpc_muster_forest = yes }
+}

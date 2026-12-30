@@ -1,0 +1,103 @@
+﻿# Use the host and the intended pool culture before template benefits are assigned.
+# The alternative branches also work in events which create a recruit for another ruler.
+bel126_prepare_fallen_recruit = {
+ if = {
+  limit = { wotgj_pa_fankil_recruit_target = yes }
+  wotgj_pa_prepare_fankil_recruit = yes
+ }
+ else_if = {
+  limit = {
+   OR = {
+    bel125_fallen_eldar_recruit_pool = yes
+    employer.culture ?= culture:bel138_fallen_eldar
+    scope:host.culture ?= culture:bel138_fallen_eldar
+   }
+   NOT = { culture = culture:angband_orcs }
+   bel125_unlisted_fallen_recruit = yes
+  }
+  bel125_fix_orc_recruit = yes
+ }
+}
+
+# The regular pool already supplies an Orc name and portrait. Use RiE's
+# name/appearance conversion only for templates with a non-Orc name list.
+wotgj_pa_prepare_fankil_recruit = {
+ if = {
+  limit = {
+   character:bel_awake_fankil ?= { is_alive = yes }
+   NAND = { culture ?= culture:angband_orcs faith ?= character:bel_awake_fankil.faith }
+   wotgj_pa_fankil_new_recruit = yes
+  }
+  # The submod gives Umaiar and Angband Orcs the same Orc names and ethnicity.
+  # Morlughai also use Orc names, so neither needs a temporary name lender.
+  if = {
+   limit = { culture ?= culture:maiar_fallen }
+   set_culture = culture:angband_orcs
+   if = { limit = { age >= old_age } set_age = { young_age middle_age } }
+  }
+  else_if = {
+   limit = { culture ?= culture:morlughai }
+   set_culture = culture:angband_orcs
+   set_ethnicity = utumno_orc_ethnicity
+  }
+  else_if = {
+   limit = { NOT = { culture ?= culture:angband_orcs } }
+   bel125_fix_orc_recruit = yes
+  }
+  if = {
+   limit = { NOT = { faith ?= character:bel_awake_fankil.faith } }
+   set_character_faith = character:bel_awake_fankil.faith
+  }
+ }
+}
+
+# One migration per Fankil, scoped to his own existing lowborn adult courtiers.
+# Their name, portrait, skills, posts and ties all survive the culture fix.
+wotgj_pa_repair_fankil_recruits = {
+ if = {
+  limit = {
+   this = character:bel_awake_fankil
+   is_alive = yes
+   is_ruler = yes
+   NOT = { has_character_flag = wotgj_pa_fankil_recruits_updated }
+  }
+  every_courtier = {
+   limit = {
+    culture = culture:morlughai
+    faith = character:bel_awake_fankil.faith
+    is_courtier_of = character:bel_awake_fankil
+    is_lowborn = yes
+    is_adult = yes
+    is_landed = no
+    wotgj_pa_fankil_new_recruit = yes
+   }
+   set_culture = culture:angband_orcs
+  }
+  add_character_flag = wotgj_pa_fankil_recruits_updated
+ }
+}
+
+# Generated courtiers skip on_join_court. This also repairs incorrect copies in old saves.
+# The scope is confined to this ruler's own court and never extends to the heir's household.
+bel126_sync_fallen_court = {
+ save_temporary_scope_as = bel126_corrupt_employer
+ every_courtier_or_guest = {
+  limit = { bel126_bad_court_recruit = yes }
+  bel125_fix_orc_recruit = yes
+  if = { limit = { NOT = { faith = scope:bel126_corrupt_employer.faith } }
+   set_character_faith = scope:bel126_corrupt_employer.faith
+  }
+ }
+}
+
+# This is called after the original courtiers have been recorded for succession.
+bel126_watch_fallen_court = {
+ if = {
+  limit = { bel126_is_fallen_court = yes }
+  bel126_sync_fallen_court = yes
+  if = {
+   limit = { NOT = { any_owned_story = { story_type = bel126_fallen_court_patrol } } }
+   create_story = bel126_fallen_court_patrol
+  }
+ }
+}

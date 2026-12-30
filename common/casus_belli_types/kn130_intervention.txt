@@ -1,0 +1,69 @@
+﻿# The landing is a military expedition. Eglarest can be neutral, friendly,
+# hostile or wilderness. A third party never has to own a particular war goal.
+kn130_war_of_the_west = {
+ icon = county_conquest_cb
+ group = event
+ ai = no
+ allowed_for_character = { this = character:lineofmanwe has_character_flag = kn130_west_authorized }
+ allowed_against_character = { is_landed = yes is_wastelands = no }
+ cost = { prestige = { value = 0 } }
+ allow_hostages = no
+ white_peace_possible = no
+ landless_attacker_needs_armies = no
+ war_name = kn130_war_name
+ cb_name = kn130_war_of_the_west
+ cb_name_no_target = kn130_war_of_the_west
+ on_primary_attacker_death = invalidate
+ on_primary_defender_death = inherit
+ attacker_allies_inherit = yes
+ defender_allies_inherit = yes
+ max_attacker_score_from_battles = 150
+ max_defender_score_from_battles = 100
+ attacker_score_from_battles_scale = 25
+ defender_score_from_battles_scale = 10
+ defender_score_from_occupation_scale = 20
+ defender_ticking_warscore = 0.05
+ defender_ticking_warscore_delay = { months = 24 }
+ full_occupation_by_attacker_gives_victory = yes
+ full_occupation_by_defender_gives_victory = no
+ on_declaration = { on_declared_war = yes }
+ on_victory_desc = { desc = kn130_victory }
+ on_victory = {
+  hidden_effect = { kn130_falas_victory = yes }
+  add_legitimacy_attacker_victory_effect = yes
+  scope:attacker = { show_pow_release_message_effect = yes }
+  modify_all_participants_fame_values = {
+   WINNER = scope:attacker
+   LOSER = scope:defender
+   FAME_BASE = 1
+   IS_RELIGIOUS_WAR = no
+   WINNER_FAME_SCALE = 10
+   LOSER_FAME_SCALE = -10
+   WINNER_ALLY_FAME_SCALE = 10
+   LOSER_ALLY_FAME_SCALE = 10
+  }
+  add_truce_attacker_victory_effect = yes
+ }
+ on_white_peace_desc = { desc = WHITE_PEACE_DISABLED }
+ on_white_peace = { add_truce_white_peace_effect = yes }
+ on_defeat_desc = { desc = kn130_defeat }
+ on_defeat = {
+  add_legitimacy_attacker_defeat_effect = yes
+  scope:attacker = {
+   show_pow_release_message_effect = yes
+   pay_short_term_gold_reparations_effect = { GOLD_VALUE = 3 }
+   add_prestige = { value = major_prestige_value multiply = -1 }
+  }
+  scope:defender = { add_prestige_war_defender_effect = { PRESTIGE_VALUE = 2500 } }
+  modify_allies_of_participants_fame_values = {
+   WINNER = scope:defender
+   LOSER = scope:attacker
+   FAME_BASE = 1250
+   IS_RELIGIOUS_WAR = no
+   WINNER_ALLY_FAME_SCALE = 1
+   LOSER_ALLY_FAME_SCALE = 1
+  }
+  add_truce_attacker_defeat_effect = yes
+ }
+ on_invalidated = { }
+}

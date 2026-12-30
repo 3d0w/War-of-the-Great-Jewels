@@ -1,0 +1,27 @@
+on_game_start = { on_actions = { belalpha3_before_lobby } }
+belalpha3_before_lobby = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = {
+  belalpha3_unlock_early_technologies = yes
+  belalpha4_secular_government = yes
+  if = { limit = { game_start_date = 4972.1.1 }
+   belalpha3_assign_artifacts = yes
+  belalpha3_relocate_exiles = yes
+   belalpha3_world = yes
+   belalpha4_exiles_treeslight = yes
+  }
+ }
+}
+on_game_start_after_lobby = { on_actions = { belalpha3_after_lobby } }
+belalpha3_after_lobby = {
+ trigger = { game_start_date = 4972.1.1 }
+ effect = {
+  belalpha3_assign_artifacts = yes
+  belalpha3_relocate_exiles = yes
+  belalpha3_world = yes
+  belalpha4_exiles_treeslight = yes
+  belalpha4_secular_government = yes
+  character:lineofelwe1 = { if = { limit = { is_ai = no } trigger_event = { id = belalpha3_intro.1 days = 1 } } }
+  character:bel26_melkor = { trigger_event = { id = belalpha3_setup.1 days = 2 } }
+ }
+}

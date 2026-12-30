@@ -1,0 +1,46 @@
+﻿# Holy sites of the Arimaitelië Creed on the First Age map.
+bel131_rerir = {
+	county = c_bel_0085
+	barony = b_bel_0578
+	character_modifier = {
+		tax_mult = 0.1
+		vassal_tax_mult = 0.05
+	}
+}
+
+bel131_amon_ereb = {
+	county = c_bel_0549
+	barony = b_bel_1040
+	character_modifier = {
+		knight_effectiveness_mult = 0.1
+		monthly_piety = 0.3
+	}
+}
+
+bel131_aglon = {
+	county = c_bel_0065
+	barony = b_bel_0353
+	character_modifier = {
+		build_gold_cost = -0.05
+		build_speed = -0.05
+	}
+}
+
+bel131_maglor_gap = {
+	county = c_bel_0069
+	barony = b_bel_0573
+	character_modifier = {
+		stewardship_per_piety_level = 1
+		direct_vassal_opinion = 5
+	}
+}
+
+bel131_himring = {
+	county = c_himring
+	barony = b_bel_0555
+	character_modifier = {
+		defender_advantage = 5
+		prowess_per_piety_level = 1
+	}
+}
+

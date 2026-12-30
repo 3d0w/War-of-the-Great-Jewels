@@ -1,0 +1,99 @@
+﻿namespace = wpc_fankil
+
+wpc_fankil.1 = {
+ type = character_event
+ theme = realm
+ title = wpc_fankil.1.t
+ desc = wpc_fankil.1.desc
+ override_background = { reference = fp3_cave }
+ left_portrait = { character = root }
+ trigger = { wpc_fankil_can_open = yes }
+ option = {
+  name = wpc_fankil.1.take
+  custom_tooltip = wpc_fankil.1.take_tt
+  ai_chance = { base = 70 }
+  hidden_effect = {
+   if = {
+    limit = { wpc_fankil_can_open = yes }
+    title:c_bel166_echo_01 = { add_county_modifier = { modifier = wpc_fankil_tools_taken years = 2 } }
+    wpc_fankil_open_works = { DAYS = 180 GAIN = 10 }
+   }
+  }
+ }
+ option = {
+  name = wpc_fankil.1.pay
+  trigger = { gold >= 100 }
+  custom_tooltip = wpc_fankil.1.pay_tt
+  ai_chance = {
+   base = 30
+   modifier = { factor = 0 gold < 175 }
+  }
+  hidden_effect = {
+   if = {
+    limit = { wpc_fankil_can_open = yes gold >= 100 }
+    remove_short_term_gold = 100
+    wpc_fankil_open_works = { DAYS = 365 GAIN = 2 }
+   }
+  }
+ }
+ option = {
+  name = wpc_fankil.not_yet
+  ai_chance = { base = 0 }
+ }
+}
+
+wpc_fankil.2 = {
+ type = character_event
+ theme = martial
+ title = wpc_fankil.2.t
+ desc = wpc_fankil.2.desc
+ override_background = { reference = fp3_cave }
+ left_portrait = { character = scope:wpc_foreman }
+ right_portrait = { character = scope:wpc_marshal }
+ option = { name = wpc_fankil.2.a }
+}
+
+wpc_fankil.3 = {
+ type = character_event
+ theme = martial
+ title = wpc_fankil.3.t
+ desc = wpc_fankil.3.desc
+ override_background = { reference = orc_camp }
+ left_portrait = { character = root }
+ trigger = { wpc_fankil_can_choose = yes }
+ option = {
+  name = wpc_fankil.3.sappers
+  custom_tooltip = wpc_fankil.3.sappers_tt
+  ai_chance = { base = 35 }
+  hidden_effect = { wpc_fankil_choose_doctrine = { DOCTRINE = wpc_sappers GAIN = 10 } }
+ }
+ option = {
+  name = wpc_fankil.3.trackers
+  custom_tooltip = wpc_fankil.3.trackers_tt
+  ai_chance = { base = 35 }
+  hidden_effect = { wpc_fankil_choose_doctrine = { DOCTRINE = wpc_trackers GAIN = 10 } }
+ }
+ option = {
+  name = wpc_fankil.3.wolves
+  custom_tooltip = wpc_fankil.3.wolves_tt
+  ai_chance = {
+   base = 30
+   modifier = { factor = 0.3 has_global_variable = wpc_bavor_light }
+  }
+  hidden_effect = { wpc_fankil_choose_doctrine = { DOCTRINE = wpc_wolves GAIN = 12 } }
+ }
+ option = {
+  name = wpc_fankil.not_yet
+  ai_chance = { base = 0 }
+ }
+}
+
+wpc_fankil.4 = {
+ type = character_event
+ theme = martial
+ title = wpc_fankil.4.t
+ desc = wpc_fankil.4.desc
+ override_background = { reference = throne_room_orc }
+ left_portrait = { character = scope:wpc_new_captain }
+ option = { name = wpc_fankil.4.a }
+}

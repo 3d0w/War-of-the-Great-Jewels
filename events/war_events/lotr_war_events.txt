@@ -1,0 +1,266 @@
+﻿namespace = lotr_war_events
+
+lotr_war_events.0001 = {
+	content_source = realms_dlc
+	type = letter_event
+	opening = lotr_war_events.0001.t
+	desc = lotr_war_events.0001.desc
+	sender = scope:defender
+
+    trigger = {
+        exists = scope:defender
+    }
+
+    immediate = {
+        scope:defender = {
+            random_character_war = {
+                limit = { primary_attacker = scope:attacker }
+                save_scope_as = interested_war
+            }
+        }
+    }
+
+    option = { # Join the war on the side of the defender
+        name = {
+			text = {
+				first_valid = {
+					triggered_desc ={
+						trigger = { scope:interested_war ?= { using_cb = peasant_war } }
+						desc = lotr_war_events.0001.a.peasant_war
+					}
+					triggered_desc ={
+						trigger = {
+                            OR = {
+                                scope:interested_war ?= { using_cb = independence_faction_war }
+                                scope:interested_war ?= { using_cb = nation_fracturing_faction_war }
+                            }
+                        }
+						desc = lotr_war_events.0001.a.independence_faction_war
+					}
+					triggered_desc ={
+						trigger = {
+                            OR = {
+                                scope:interested_war ?= { using_cb = liberty_faction_war }
+                                scope:interested_war ?= { using_cb = depose_war }
+                                scope:interested_war ?= { using_cb = refused_liege_demand_war }
+                            }
+                        }
+						desc = lotr_war_events.0001.a.liberty_faction_war
+					}
+					triggered_desc ={
+						trigger = { scope:interested_war ?= { using_cb = populist_war } }
+						desc = lotr_war_events.0001.a.populist_war
+					}
+                    desc = lotr_war_events.0001.a
+                }
+            }
+        }
+        trigger = { exists = scope:interested_war }
+
+        scope:interested_war = {
+			hidden_effect = { set_called_to = root }
+            add_defender = root
+        }
+
+		ai_chance = {
+			base = 0
+            modifier = { # Willingness to join changes depending on the struggle phase
+                scope:defender = {
+                    any_character_struggle = { 
+                        is_struggle_type = thani_hazad_struggle 
+                        involvement = involved
+                        is_struggle_phase = struggle_thani_hazad_phase_unification
+                    } 
+                }
+                add = 90
+            }
+            modifier = { # Willingness to join changes depending on the struggle phase
+                scope:defender = {
+                    any_character_struggle = { 
+                        is_struggle_type = thani_hazad_struggle 
+                        involvement = involved
+                        is_struggle_phase = struggle_thani_hazad_phase_confederation
+                    } 
+                }
+                add = 70
+            }
+            modifier = { # Willingness to join changes depending on the struggle phase
+                scope:defender = {
+                    any_character_struggle = { 
+                        is_struggle_type = thani_hazad_struggle 
+                        involvement = involved
+                        is_struggle_phase = struggle_thani_hazad_phase_disintegration
+                    } 
+                }
+                add = 50
+            }
+            modifier = { # If you're allied with the attackers, don't join
+                OR = {
+                    is_allied_to = scope:attacker
+                    is_defensive_allied_to = { RECIPIENT = scope:attacker }
+                    scope:interested_war = { any_war_attacker = { this = root } }
+                    is_tributary_of = scope:attacker
+                }
+                factor = 0
+            }
+
+            modifier = { # If the defender is an involved ruler and their troops already outweigh the attacker
+                scope:interested_war = {
+                    war_attacker_total_strength_value < war_defender_total_strength_value
+                }
+                factor = 0.5
+            }
+
+            modifier = { # If the defender is an involved ruler and their troops already outweigh the attacker
+                scope:interested_war = {
+                    war_attacker_total_strength_value < war_defender_total_strength_value.mult2
+                }
+                factor = 0.5
+            }
+
+            modifier = { # Defender is my rival?
+                scope:defender ?= { has_relation_rival = root }
+                add = -20
+            }
+
+            modifier = { # Attacker is my rival?
+                scope:attacker ?= { has_relation_rival = root }
+                add = 20
+            }
+
+			opinion_modifier = { # -25 to +25 based on Opinion
+				opinion_target = scope:defender
+				multiplier = 0.25
+			}
+		}
+    }
+
+    option = { # Don't join the war of the defender
+        name = lotr_war_events.0001.b
+		reverse_add_opinion = {
+			target = scope:defender
+			modifier = upset_opinion
+			opinion = -20
+		}
+		ai_chance = { 
+            base = 10
+        }
+    }
+}
+
+# Hidden event to stop defensive allies from raiding each other
+lotr_war_events.0002 = { 
+	hidden = yes
+	scope = army
+
+    trigger = {
+		exists = scope:barony
+        scope:raider = { is_defensive_allied_to = { RECIPIENT = scope:county.holder } }
+    }
+
+    immediate = {
+		scope:raider = {
+			add_truce_both_ways = {
+				character = scope:county.holder.top_liege
+				years = 10
+				name = TRUCE_TRADE_DEAL
+			}
+		}
+    }
+}
+
+# Mispir pleads for aid from Balan-Lai rulers
+lotr_war_events.0003 = { 
+    type = letter_event
+	sender = scope:recipient
+
+	opening = {
+		desc = lotr_war_events.0003.opening
+	}
+
+	desc = lotr_war_events.0003.desc
+ 
+    immediate = {
+        scope:defender = {
+            random_character_war = {
+                limit = { primary_attacker = scope:attacker }
+                save_scope_as = interested_war
+            }
+        }
+    }
+
+	on_trigger_fail = { #Trigger invitation again if it was blocked because the character was handling another invitation
+		trigger_event = {
+			id = lotr_war_events.0003
+			days = 1
+		}
+	}
+
+	option = { # Join war as DEFENDER
+		name = lotr_war_events.0003.a
+
+        scope:interested_war = {
+			hidden_effect = { set_called_to = root }
+            add_defender = root
+        }
+        
+		ai_chance = { base = 100 }
+	}
+
+	option = { # Can't help, sorry
+		name = lotr_war_events.0003.b
+        
+		ai_chance = { base = 0 }
+	}
+}
+
+###############################
+### Valinor Invasion Events ###
+###############################
+
+# WotGJ. Even a stale request for the previous invader must pass the same check.
+lotr_war_events.0004 = {
+ hidden = yes
+ immediate = { character:lineofmanwe ?= { trigger_event = lotr_war_events.0006 } }
+}
+
+lotr_war_events.0005 = {
+ hidden = yes
+ immediate = { set_global_variable = spawned_sunset_invasion }
+}
+
+lotr_war_events.0006 = {
+ hidden = yes
+ trigger = {
+  kn130_manwe_in_aman = yes
+  is_landed = yes
+  NOT = { has_game_rule = no_intervention }
+  NOT = { has_global_variable = spawned_sunset_invasion }
+  NOT = { has_character_flag = kn130_west_pending }
+ }
+ immediate = {
+  kn130_find_dark_lord = yes
+  if = {
+   limit = { exists = scope:kn130_enemy }
+   if = {
+    limit = {
+     OR = {
+      is_imprisoned = yes
+      exists = current_travel_plan
+      exists = involved_activity
+      commanding_army ?= { is_army_in_combat = yes }
+     }
+    }
+    # Recount after the delay, even if the former candidate is still alive.
+    add_character_flag = { flag = kn130_west_pending days = 32 }
+    trigger_event = { id = kn130_west.3 days = 30 }
+   }
+   else = { kn130_begin_intervention = yes }
+  }
+ }
+}
+
+lotr_war_events.0007 = {
+ hidden = yes
+ immediate = { character:lineofmanwe ?= { trigger_event = lotr_war_events.0006 } }
+}

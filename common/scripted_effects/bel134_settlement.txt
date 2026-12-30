@@ -1,0 +1,67 @@
+﻿# After a successful grant, align a surviving domicile with the acquired
+# county before the LAAMP title is destroyed. Never interrupt a route.
+bel134_close_at_home = {
+ if = {
+  limit = {
+   has_title = $COUNTY$
+   domicile ?= { is_domicile_type = camp }
+   is_travelling = no
+   NOT = { exists = current_travel_plan }
+   exists = $COUNTY$.title_province
+  }
+  remove_variable = bel134_arrival_site
+  $COUNTY$.title_province = { save_scope_as = bel133_here }
+  bel134_anchor_titles = yes
+  if = {
+   limit = { NOT = { domicile.domicile_location ?= scope:bel133_here } }
+   domicile = { move_domicile = scope:bel133_here }
+  }
+ }
+}
+
+# Character capital only after the actual transfer and government change.
+# The separate title capital is used solely for itinerant crowns and camps.
+bel134_commit_realm_seat = {
+ if = {
+  limit = {
+   is_alive = yes is_landed = yes
+   has_title = $COUNTY$
+   NOT = { has_government = landless_adventurer_government }
+   NOT = { domicile ?= { is_domicile_type = camp } }
+   exists = $COUNTY$.title_province
+  }
+  if = { limit = { NOT = { capital_county ?= $COUNTY$ } } set_realm_capital = $COUNTY$ }
+  $COUNTY$.title_province = { save_scope_as = bel133_here }
+  bel134_anchor_titles = yes
+  if = {
+   limit = { bel133_available_at_camp = yes NOT = { location ?= scope:bel133_here } }
+   set_location_to_default = yes
+  }
+  every_courtier_or_guest = {
+   limit = {
+    is_ruler = no bel133_available_at_camp = yes
+    NOT = { location ?= scope:bel133_here }
+   }
+   set_location_to_default = yes
+  }
+  remove_variable = bel133_camp_site
+  remove_variable = bel134_bound_site
+  remove_variable = bel135_last_camp
+  remove_character_flag = bel135_waiting_for_camp
+  remove_variable = bel134_arrival_site
+  remove_character_flag = bel134_rebind
+  remove_character_flag = bel134_returning
+  remove_character_flag = bel133_camp_arrived
+ }
+}
+
+# A hard-coded title grant or primary-title change can run later in the same
+# chain. The following day reconcile only the recipient's own final county.
+bel134_finish_settlement = {
+ if = {
+  limit = { is_alive = yes has_title = $COUNTY$ }
+  bel134_commit_realm_seat = { COUNTY = $COUNTY$ }
+  set_variable = { name = bel134_settled_county value = $COUNTY$ days = 3 }
+  trigger_event = { on_action = bel134_after_settlement days = 1 }
+ }
+}

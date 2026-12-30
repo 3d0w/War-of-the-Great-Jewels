@@ -1,0 +1,21 @@
+belalpha40_breed_dragons = {
+ if = { limit = { NOT = { has_character_flag = belalpha40_dragons_created } }
+  hidden_effect = { add_character_flag = belalpha40_dragons_created set_global_variable = bel116_dragons_bred }
+  culture = { set_variable = { name = belalpha40_fire_drakes_unlocked value = yes } add_innovation = innovation_belalpha40_fire_drakes }
+  add_character_modifier = { modifier = belalpha40_spent_power years = 20 }
+  spawn_army = { name = belalpha40_glaurung_host location = capital_province origin = capital_province inheritable = yes uses_supply = no
+   men_at_arms = { type = belalpha40_glaurung men = 1 }
+  }
+  hidden_effect = { trigger_event = belalpha40.20 }
+ }
+}
+belalpha40_breed_winged_dragons = {
+ if = { limit = { has_character_flag = belalpha40_dragons_created NOT = { has_character_modifier = belalpha40_spent_power } NOT = { has_character_flag = belalpha40_winged_dragons_created } }
+  hidden_effect = { add_character_flag = belalpha40_winged_dragons_created set_global_variable = bel116_dragons_bred }
+  culture = { set_variable = { name = belalpha40_winged_drakes_unlocked value = yes } add_innovation = innovation_belalpha40_winged_drakes }
+  spawn_army = { name = belalpha40_ancalagon_host location = capital_province origin = capital_province inheritable = yes uses_supply = no
+   men_at_arms = { type = belalpha40_ancalagon men = 1 }
+  }
+  hidden_effect = { trigger_event = belalpha40.21 }
+ }
+}

@@ -1,0 +1,78 @@
+﻿# Character scope throughout. Terrain, autonomy and population are
+# separate decisions: a vassal does not inherit the liege's colonists.
+bel147_boldog = {
+	dynasty = dynasty:belalpha18_boldog
+}
+
+bel147_angband_founder = {
+	OR = {
+		this = character:bel26_melkor
+		this = character:bel_awake_fankil
+		bel147_boldog = yes
+	}
+}
+
+bel147_uses_angband_colonists = {
+	OR = {
+		bel147_angband_founder = yes
+		bel138_is_fallen_eldar_trigger = yes
+	}
+}
+
+# Both Umaiar and fallen Valar use heritage_fallen_ainur.
+bel147_fallen_coloniser = {
+	OR = {
+		is_maiar_fallen = yes
+		bel147_angband_founder = yes
+	}
+}
+
+# Non-elven hall recipients. Elven refuges have their own expedition rules.
+bel147_can_hold_delving = {
+	OR = {
+		is_dwarf = yes
+		is_orc = yes
+		is_nazgul = yes
+		bel147_fallen_coloniser = yes
+	}
+}
+
+bel147_fankil_human_vassal = {
+	is_human = yes
+	is_vassal_or_below_of = character:bel_awake_fankil
+}
+
+bel147_autonomous_vassal = {
+	is_landed = yes
+	exists = liege
+	OR = {
+		bel147_boldog = yes
+		is_orc = yes
+		bel147_fankil_human_vassal = yes
+	}
+}
+
+# Native yearly founding thresholds. Reuse for autonomous upgrades.
+bel147_colonisation_finances = {
+	trigger_if = { # If count
+		limit = { highest_held_title_tier = tier_county }
+		gold >= 50
+		monthly_character_income >= 2
+	}
+	trigger_else_if = { # If duke
+		limit = { highest_held_title_tier = tier_duchy }
+		gold >= 75
+		monthly_character_income >= 1.75
+	}
+	trigger_else_if = { # If king
+		limit = { highest_held_title_tier = tier_kingdom }
+		gold >= 100
+		monthly_character_income >= 1.75
+	}
+	trigger_else_if = { # If emperor
+		limit = { highest_held_title_tier = tier_empire }
+		gold >= 125
+		monthly_character_income >= 1.5
+	}
+	trigger_else = { gold >= 150 } # Fallback
+}

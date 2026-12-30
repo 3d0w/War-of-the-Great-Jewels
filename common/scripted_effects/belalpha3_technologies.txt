@@ -1,0 +1,568 @@
+belalpha3_unlock_early_technologies = {
+ every_culture_global = {
+  if = { limit = { NOR = { this = culture:wastelands this = culture:palisor_goblin } }
+   if = { limit = { bel112_eligible_innovation_dunlending_warriors = yes  
+		has_cultural_pillar = heritage_daen_lintis
+	 NOT = { has_innovation = innovation_dunlending_warriors } } add_innovation = innovation_dunlending_warriors }
+   if = { limit = { bel112_eligible_innovation_hillmen_warfare = yes  
+		has_cultural_pillar = heritage_hillmen
+	 NOT = { has_innovation = innovation_hillmen_warfare } } add_innovation = innovation_hillmen_warfare }
+   if = { limit = { bel112_eligible_innovation_lossoth_hunters = yes  
+		this = culture:lossoth
+	 NOT = { has_innovation = innovation_lossoth_hunters } } add_innovation = innovation_lossoth_hunters }
+   if = { limit = { bel112_eligible_innovation_angmar_warriors = yes  
+		OR = {
+			this = culture:angmarrim
+			any_parent_culture_or_above = { this = culture:angmarrim }
+			# is_undead_culture = yes 
+		}
+	 NOT = { has_innovation = innovation_angmar_warriors } } add_innovation = innovation_angmar_warriors }
+   if = { limit = { bel112_eligible_innovation_donan_warfare = yes  
+		OR = {
+			this = culture:donan
+			any_parent_culture_or_above = { this = culture:donan }
+		}
+	 NOT = { has_innovation = innovation_donan_warfare } } add_innovation = innovation_donan_warfare }
+   if = { limit = { bel112_eligible_innovation_sederi_warfare = yes  
+		OR = {
+			this = culture:sederi
+			any_parent_culture_or_above = { this = culture:sederi }
+		}
+	 NOT = { has_innovation = innovation_sederi_warfare } } add_innovation = innovation_sederi_warfare }
+   if = { limit = { bel112_eligible_innovation_usakani_warfare = yes  
+		OR = {
+			this = culture:usakani
+			any_parent_culture_or_above = { this = culture:usakani }
+			this = culture:lomchy
+			any_parent_culture_or_above = { this = culture:lomchy }
+		}
+	 NOT = { has_innovation = innovation_usakani_warfare } } add_innovation = innovation_usakani_warfare }
+   if = { limit = { bel112_eligible_innovation_adena_warfare = yes  
+		OR = {
+			this = culture:adena
+			any_parent_culture_or_above = { this = culture:adena }
+		}
+	 NOT = { has_innovation = innovation_adena_warfare } } add_innovation = innovation_adena_warfare }
+   if = { limit = { bel112_eligible_innovation_drel_warfare = yes  
+		OR = {
+			this = culture:drel
+			any_parent_culture_or_above = { this = culture:drel }
+		}
+	 NOT = { has_innovation = innovation_drel_warfare } } add_innovation = innovation_drel_warfare }
+   if = { limit = { bel112_eligible_innovation_pel_warfare = yes  
+		OR = {
+			this = culture:pel
+			any_parent_culture_or_above = { this = culture:pel }
+		}
+	 NOT = { has_innovation = innovation_pel_warfare } } add_innovation = innovation_pel_warfare }
+   if = { limit = { bel112_eligible_innovation_chaialla_warfare = yes  
+		OR = {
+			this = culture:chaialla
+			any_parent_culture_or_above = { this = culture:chaialla }
+		}
+	 NOT = { has_innovation = innovation_chaialla_warfare } } add_innovation = innovation_chaialla_warfare }
+   if = { limit = { bel112_eligible_innovation_mag_warfare = yes  
+		OR = {
+			this = culture:mag
+			any_parent_culture_or_above = { this = culture:mag }
+		}
+	 NOT = { has_innovation = innovation_mag_warfare } } add_innovation = innovation_mag_warfare }
+   if = { limit = { bel112_eligible_innovation_logath_warfare = yes  
+		OR = {
+			this = culture:logath
+			any_parent_culture_or_above = { this = culture:logath }
+		}
+	 NOT = { has_innovation = innovation_logath_warfare } } add_innovation = innovation_logath_warfare }
+   if = { limit = { bel112_eligible_innovation_vulmaw_warfare = yes  
+		OR = {
+			this = culture:vulmaw
+			any_parent_culture_or_above = { this = culture:vulmaw }
+		}
+	 NOT = { has_innovation = innovation_vulmaw_warfare } } add_innovation = innovation_vulmaw_warfare }
+   if = { limit = { bel112_eligible_innovation_bellakari_warfare = yes  
+		has_cultural_pillar = heritage_bellakari
+	 NOT = { has_innovation = innovation_bellakari_warfare } } add_innovation = innovation_bellakari_warfare }
+   if = { limit = { bel112_eligible_innovation_dune_sea_warfare = yes  
+		has_cultural_pillar = heritage_middle_apysaic
+	 NOT = { has_innovation = innovation_dune_sea_warfare } } add_innovation = innovation_dune_sea_warfare }
+   if = { limit = { bel112_eligible_innovation_qarsa_warfare = yes  
+		OR = {
+			this = culture:qarsag
+			any_parent_culture_or_above = { this = culture:qarsag }
+		}
+	 NOT = { has_innovation = innovation_qarsa_warfare } } add_innovation = innovation_qarsa_warfare }
+   if = { limit = { bel112_eligible_innovation_daen_warfare = yes  
+		OR = {
+			has_cultural_pillar = heritage_daen_coentis
+			# this = culture:nurnoth
+			# any_parent_culture_or_above = { this = culture:nurnoth }
+		}
+	 NOT = { has_innovation = innovation_daen_warfare } } add_innovation = innovation_daen_warfare }
+   if = { limit = { bel112_eligible_innovation_hobbit_warfare = yes  
+		has_cultural_pillar = heritage_periannath
+	 NOT = { has_innovation = innovation_hobbit_warfare } } add_innovation = innovation_hobbit_warfare }
+   if = { limit = { bel112_eligible_innovation_eotheod_warfare = yes  
+		has_cultural_pillar = heritage_eotheod
+	 NOT = { has_innovation = innovation_eotheod_warfare } } add_innovation = innovation_eotheod_warfare }
+   if = { limit = { bel112_eligible_innovation_mardrukan_warfare = yes  
+		OR = {
+			this = culture:mardrukan
+			any_parent_culture_or_above = { this = culture:mardrukan }
+		}
+	 NOT = { has_innovation = innovation_mardrukan_warfare } } add_innovation = innovation_mardrukan_warfare }
+   if = { limit = { bel112_eligible_innovation_breemen_warfare = yes  
+		OR = {
+			this = culture:breemen
+			any_parent_culture_or_above = { this = culture:breemen }
+		}
+	 NOT = { has_innovation = innovation_breemen_warfare } } add_innovation = innovation_breemen_warfare }
+   if = { limit = { bel112_eligible_innovation_dalemen_warfare = yes  
+		OR = {
+			this = culture:dalemen
+			any_parent_culture_or_above = { this = culture:dalemen }
+		}
+	 NOT = { has_innovation = innovation_dalemen_warfare } } add_innovation = innovation_dalemen_warfare }
+   if = { limit = { bel112_eligible_innovation_dorwinionrim_warfare = yes  
+		OR = {
+			this = culture:dorwinionrim
+			any_parent_culture_or_above = { this = culture:dorwinionrim }
+		}
+	 NOT = { has_innovation = innovation_dorwinionrim_warfare } } add_innovation = innovation_dorwinionrim_warfare }
+   if = { limit = { bel112_eligible_innovation_slavers_nurn = yes  
+		OR = {
+			this = culture:nurniag
+			any_parent_culture_or_above = { this = culture:nurniag }
+		}
+	 NOT = { has_innovation = innovation_slavers_nurn } } add_innovation = innovation_slavers_nurn }
+   if = { limit = { bel112_eligible_innovation_mumakani_warfare = yes  
+		has_cultural_pillar = heritage_mumakani
+	 NOT = { has_innovation = innovation_mumakani_warfare } } add_innovation = innovation_mumakani_warfare }
+   if = { limit = { bel112_eligible_innovation_geshani_warfare = yes  
+		has_cultural_pillar = heritage_geshan
+	 NOT = { has_innovation = innovation_geshani_warfare } } add_innovation = innovation_geshani_warfare }
+   if = { limit = { bel112_eligible_innovation_hathorim_warfare = yes  
+		has_cultural_pillar = heritage_hathorim
+	 NOT = { has_innovation = innovation_hathorim_warfare } } add_innovation = innovation_hathorim_warfare }
+   if = { limit = { bel112_eligible_innovation_koronandi_warfare = yes  
+		OR = {
+			this = culture:koronandi
+			this = { any_parent_culture_or_above = { this = culture:koronandi } }
+		}
+	 NOT = { has_innovation = innovation_koronandi_warfare } } add_innovation = innovation_koronandi_warfare }
+   if = { limit = { bel112_eligible_innovation_shayn_warfare = yes  
+		has_cultural_pillar = heritage_shayn
+		NOT = { this = culture:lynerian }
+	 NOT = { has_innovation = innovation_shayn_warfare } } add_innovation = innovation_shayn_warfare }
+   if = { limit = { bel112_eligible_innovation_ambason_warfare = yes  
+		OR = {
+			this = culture:ambason
+			any_parent_culture_or_above = { this = culture:ambason }
+		}
+	 NOT = { has_innovation = innovation_ambason_warfare } } add_innovation = innovation_ambason_warfare }
+   if = { limit = { bel112_eligible_innovation_numenorean_warriors = yes  
+		this = culture:numenorean
+	 NOT = { has_innovation = innovation_numenorean_warriors } } add_innovation = innovation_numenorean_warriors }
+   if = { limit = { bel112_eligible_innovation_dunedain_warriors = yes  
+		OR = { 
+			this = culture:new_dunedain
+			this = culture:dunedain
+		}
+	 NOT = { has_innovation = innovation_dunedain_warriors } } add_innovation = innovation_dunedain_warriors }
+   if = { limit = { has_cultural_pillar = heritage_dunedain
+		OR = {
+			this = culture:arnorian
+			this = { any_parent_culture_or_above = { this = culture:arnorian } }
+		}
+		
+		NOT = { this = culture:new_dunedain }
+  NOR = { has_innovation = innovation_dunedain_ranger_warfare has_innovation = innovation_gondorian_soldiers }  
+		has_cultural_pillar = heritage_dunedain
+		OR = {
+			this = culture:arnorian
+			this = { any_parent_culture_or_above = { this = culture:arnorian } }
+		}
+		##Quonton
+		NOT = { this = culture:new_dunedain }
+	 NOT = { has_innovation = innovation_arnorian_soldiers } } add_innovation = innovation_arnorian_soldiers }
+   if = { limit = { has_cultural_pillar = heritage_dunedain
+		OR = {
+			this = culture:gondorian
+			this = { any_parent_culture_or_above = { this = culture:gondorian } }
+			this = culture:belfalathrim
+			this = { any_parent_culture_or_above = { this = culture:belfalathrim } }
+		}
+		
+		NOT = { this = culture:new_dunedain }
+  NOR = { has_innovation = innovation_dunedain_ranger_warfare has_innovation = innovation_arnorian_soldiers }  
+		has_cultural_pillar = heritage_dunedain
+		OR = {
+			this = culture:gondorian
+			this = { any_parent_culture_or_above = { this = culture:gondorian } }
+			this = culture:belfalathrim
+			this = { any_parent_culture_or_above = { this = culture:belfalathrim } }
+		}
+		##Quonton
+		NOT = { this = culture:new_dunedain }
+	 NOT = { has_innovation = innovation_gondorian_soldiers } } add_innovation = innovation_gondorian_soldiers }
+   if = { limit = { bel112_eligible_innovation_caledhrim_soldiers = yes  
+		this = culture:caledhrim
+	 NOT = { has_innovation = innovation_caledhrim_soldiers } } add_innovation = innovation_caledhrim_soldiers }
+   if = { limit = { bel112_eligible_innovation_umbaredain_warfare = yes  
+		this = culture:umbaredain
+	 NOT = { has_innovation = innovation_umbaredain_warfare } } add_innovation = innovation_umbaredain_warfare }
+   if = { limit = { bel112_eligible_innovation_dunedain_ranger_warfare = yes  
+		OR = {
+			this = culture:dunedain_ranger
+			this = culture:uialedain
+		}
+	 NOT = { has_innovation = innovation_dunedain_ranger_warfare } } add_innovation = innovation_dunedain_ranger_warfare }
+   if = { limit = { bel112_eligible_innovation_harondorim_warfare = yes  
+		OR = {
+			this = culture:harondorim
+			any_parent_culture_or_above = { this = culture:harondorim }
+		}
+	 NOT = { has_innovation = innovation_harondorim_warfare } } add_innovation = innovation_harondorim_warfare }
+   if = { limit = { bel112_eligible_innovation_orc_pits = yes  
+		OR = {
+			is_orc_culture = yes
+
+			is_undead_culture = yes
+			this = culture:mordorrim
+		}
+		NOT = { this = culture:isengard_urukhai }
+	 NOT = { this = culture:valar_fallen } NOT = { has_innovation = innovation_orc_pits } } add_innovation = innovation_orc_pits }
+   if = { limit = { bel112_eligible_innovation_uruks = yes  
+		OR = {
+			this = culture:maiar_fallen
+			is_undead_culture = yes
+			is_orc_culture = yes
+		}
+		NOT = { this = culture:isengard_urukhai }
+	 NOT = { has_innovation = innovation_uruks } } add_innovation = innovation_uruks }
+   if = { limit = { bel112_eligible_innovation_caragor = yes  
+		OR = {
+			this = culture:maiar_fallen
+			is_undead_culture = yes
+			is_orc_culture = yes
+		}
+		NOT = { this = culture:isengard_urukhai }
+	 NOT = { has_innovation = innovation_caragor } } add_innovation = innovation_caragor }
+   if = { limit = { bel112_eligible_innovation_olog_hai = yes  
+		OR = {
+			this = culture:maiar_fallen
+			is_undead_culture = yes
+			is_orc_culture = yes
+		}
+		NOT = { this = culture:isengard_urukhai }
+	 NOT = { has_innovation = innovation_olog_hai } } add_innovation = innovation_olog_hai }
+   if = { limit = { bel112_eligible_innovation_goblin_warfare = yes  
+		has_cultural_pillar = heritage_goblin
+		NOR = {
+			this = culture:echomaker_goblin	#They get their own innovation
+			any_parent_culture_or_above = { this = culture:echomaker_goblin }
+		}
+	 NOT = { has_innovation = innovation_goblin_warfare } } add_innovation = innovation_goblin_warfare }
+   if = { limit = { bel112_eligible_innovation_goblin_warg_riders = yes  
+		is_orc_culture = yes
+	 NOT = { has_innovation = innovation_goblin_warg_riders } } add_innovation = innovation_goblin_warg_riders }
+   if = { limit = { bel112_eligible_innovation_great_beasts = yes  
+		is_orc_culture = yes
+	 NOT = { has_innovation = innovation_great_beasts } } add_innovation = innovation_great_beasts }
+   if = { limit = { bel112_eligible_innovation_moria_warfare = yes  
+		is_orc_culture = yes
+	 NOT = { has_innovation = innovation_moria_warfare } } add_innovation = innovation_moria_warfare }
+   if = { limit = { bel112_eligible_innovation_raiders_of_the_north = yes  
+		is_orc_culture = yes
+	 NOT = { has_innovation = innovation_raiders_of_the_north } } add_innovation = innovation_raiders_of_the_north }
+   if = { limit = { bel112_eligible_innovation_wood_trolls = yes  
+		is_orc_culture = yes
+	 NOT = { has_innovation = innovation_wood_trolls } } add_innovation = innovation_wood_trolls }
+   if = { limit = { bel112_eligible_innovation_draconic_warriors = yes  
+		is_orc_culture = yes
+	 NOT = { has_innovation = innovation_draconic_warriors } } add_innovation = innovation_draconic_warriors }
+   if = { limit = { bel112_eligible_innovation_shadow_arts = yes  
+		is_orc_culture = yes
+	 NOT = { has_innovation = innovation_shadow_arts } } add_innovation = innovation_shadow_arts }
+   if = { limit = { bel112_eligible_innovation_volcanic_metallurgy = yes  
+		always = no
+	 NOT = { has_innovation = innovation_volcanic_metallurgy } } add_innovation = innovation_volcanic_metallurgy }
+   if = { limit = { bel112_eligible_innovation_yellow_mountain_warfare = yes  
+		OR = {
+			this = culture:echomaker_goblin
+			any_parent_culture_or_above = { this = culture:echomaker_goblin }
+		}
+	 NOT = { has_innovation = innovation_yellow_mountain_warfare } } add_innovation = innovation_yellow_mountain_warfare }
+   if = { limit = { bel112_eligible_innovation_rukhashai_warfare = yes  
+		OR = {
+			this = culture:rukhashai
+			any_parent_culture_or_above = { this = culture:rukhashai }
+		}
+	 NOT = { has_innovation = innovation_rukhashai_warfare } } add_innovation = innovation_rukhashai_warfare }
+   if = { limit = { bel112_eligible_innovation_haradrim_tradition = yes  
+		OR = { # Haruwe or Haruze-descendant
+			has_cultural_pillar = heritage_northern_apysaic
+			this = culture:jelut
+			any_parent_culture_or_above = { this = culture:jelut }
+		}
+	 NOT = { has_innovation = innovation_haradrim_tradition } } add_innovation = innovation_haradrim_tradition }
+   if = { limit = { bel112_eligible_innovation_tedjin_warfare = yes  
+		has_cultural_pillar = heritage_tedjin
+	 NOT = { has_innovation = innovation_tedjin_warfare } } add_innovation = innovation_tedjin_warfare }
+   if = { limit = { bel112_eligible_innovation_rayan_warfare = yes  
+		OR = {
+			has_cultural_pillar = heritage_southern_apysaic
+			this = culture:kindilar
+		}
+	 NOT = { has_innovation = innovation_rayan_warfare } } add_innovation = innovation_rayan_warfare }
+   if = { limit = { bel112_eligible_innovation_tulwangi_warfare = yes  
+		OR = {
+			#has_cultural_pillar = heritage_thani_native
+			has_cultural_pillar = heritage_tulwangi
+		}
+	 NOT = { has_innovation = innovation_tulwangi_warfare } } add_innovation = innovation_tulwangi_warfare }
+   if = { limit = { bel112_eligible_innovation_northern_adunai_warfare = yes  
+		OR = {
+			has_cultural_pillar = heritage_northern_adunaic
+			this = culture:umbarean
+		}
+	 NOT = { has_innovation = innovation_northern_adunai_warfare } } add_innovation = innovation_northern_adunai_warfare }
+   if = { limit = { bel112_eligible_innovation_southern_adunai_warfare = yes  
+		has_cultural_pillar = heritage_southern_adunaic
+	 NOT = { has_innovation = innovation_southern_adunai_warfare } } add_innovation = innovation_southern_adunai_warfare }
+   if = { limit = { bel112_eligible_innovation_knights_of_kharadune_warfare = yes  
+		has_cultural_pillar = heritage_southern_adunaic
+		OR = {
+			this = culture:kharadunaim
+			any_parent_culture_or_above = { this = culture:kharadunaim }
+		}
+	 NOT = { has_innovation = innovation_knights_of_kharadune_warfare } } add_innovation = innovation_knights_of_kharadune_warfare }
+   if = { limit = { bel112_eligible_innovation_eastern_adunai_warfare = yes  
+		has_cultural_pillar = heritage_eastern_adunaic
+	 NOT = { has_innovation = innovation_eastern_adunai_warfare } } add_innovation = innovation_eastern_adunai_warfare }
+   if = { limit = { bel112_eligible_innovation_druedain_warfare = yes  
+		has_cultural_pillar = heritage_druedain
+		NOR = {
+			this = culture:chaialla
+			this = culture:beffraen
+		}
+	 NOT = { has_innovation = innovation_druedain_warfare } } add_innovation = innovation_druedain_warfare }
+   if = { limit = { bel112_eligible_innovation_honin_warfare = yes  
+		this = culture:honnin
+	 NOT = { has_innovation = innovation_honin_warfare } } add_innovation = innovation_honin_warfare }
+   if = { limit = { bel112_eligible_innovation_beffraen_warfare = yes  
+		this = culture:beffraen
+	 NOT = { has_innovation = innovation_beffraen_warfare } } add_innovation = innovation_beffraen_warfare }
+   if = { limit = { bel112_eligible_innovation_valemen_warfare = yes  
+		OR = {
+			this = culture:valemen
+			any_parent_culture_or_above = { this = culture:valemen }
+		}
+	 NOT = { has_innovation = innovation_valemen_warfare } } add_innovation = innovation_valemen_warfare }
+   if = { limit = { bel112_eligible_innovation_woodmen_warfare = yes  
+		OR = {
+			this = culture:woodmen
+			any_parent_culture_or_above = { this = culture:woodmen }
+		}
+	 NOT = { has_innovation = innovation_woodmen_warfare } } add_innovation = innovation_woodmen_warfare }
+   if = { limit = { bel112_eligible_innovation_warriors_rhun = yes  
+		OR = {
+			has_cultural_pillar = heritage_igath
+			AND = {
+				has_cultural_pillar = heritage_ioriag
+				NOT = {
+					OR = { # Variag or Variag-descendant
+						this = culture:variag
+						any_parent_culture_or_above = { this = culture:variag }
+					}
+				}
+			}
+			
+		}
+	 NOT = { has_innovation = innovation_warriors_rhun } } add_innovation = innovation_warriors_rhun }
+   if = { limit = { bel112_eligible_innovation_harshandatt_warfare = yes  
+		has_cultural_pillar = heritage_harshandatt
+	 NOT = { has_innovation = innovation_harshandatt_warfare } } add_innovation = innovation_harshandatt_warfare }
+   if = { limit = { bel112_eligible_innovation_bulgan_warfare = yes  
+		this = culture:bulgan
+	 NOT = { has_innovation = innovation_bulgan_warfare } } add_innovation = innovation_bulgan_warfare }
+   if = { limit = { bel112_eligible_innovation_sirayni_warfare = yes  
+		OR = {
+			AND = {
+				has_cultural_pillar = heritage_new_sirayni
+				NOT = {
+					this = culture:bulgan	
+				}
+			}
+			has_cultural_pillar = heritage_old_sirayni
+		}
+			
+	 NOT = { has_innovation = innovation_sirayni_warfare } } add_innovation = innovation_sirayni_warfare }
+   if = { limit = { bel112_eligible_innovation_anarikean_warfare = yes  
+		has_cultural_pillar = heritage_south_khailuza
+		OR = {
+			this = culture:bulchyadean
+			this = { any_parent_culture_or_above = { this = culture:bulchyadean } }
+		}
+	 NOT = { has_innovation = innovation_anarikean_warfare } } add_innovation = innovation_anarikean_warfare }
+   if = { limit = { bel112_eligible_innovation_khyan_warfare = yes  
+		has_cultural_pillar = heritage_south_khailuza
+	 NOT = { has_innovation = innovation_khyan_warfare } } add_innovation = innovation_khyan_warfare }
+   if = { limit = { bel112_eligible_innovation_lynerian_warfare = yes  
+		OR = {
+			this = culture:lynerian
+			this = { any_parent_culture_or_above = { this = culture:lynerian } }
+		}
+	 NOT = { has_innovation = innovation_lynerian_warfare } } add_innovation = innovation_lynerian_warfare }
+   if = { limit = { bel112_eligible_innovation_longbeard_warfare = yes  
+		OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_longbeard
+		}
+	 NOT = { has_innovation = innovation_longbeard_warfare } } add_innovation = innovation_longbeard_warfare }
+   if = { limit = { bel112_eligible_innovation_firebeard_warfare = yes  
+		OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_firebeard
+		}
+	 NOT = { has_innovation = innovation_firebeard_warfare } } add_innovation = innovation_firebeard_warfare }
+   if = { limit = { bel112_eligible_innovation_broadbeam_warfare = yes  
+		OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_broadbeam
+		}
+	 NOT = { has_innovation = innovation_broadbeam_warfare } } add_innovation = innovation_broadbeam_warfare }
+   if = { limit = { bel112_eligible_innovation_ironfist_warfare = yes  
+		OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_ironfist
+		}
+	 NOT = { has_innovation = innovation_ironfist_warfare } } add_innovation = innovation_ironfist_warfare }
+   if = { limit = { bel112_eligible_innovation_stiffbeard_warfare = yes  
+		OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_stiffbeard
+		}
+	 NOT = { has_innovation = innovation_stiffbeard_warfare } } add_innovation = innovation_stiffbeard_warfare }
+   if = { limit = { bel112_eligible_innovation_blacklock_warfare = yes  
+		OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_blacklock
+		}
+	 NOT = { has_innovation = innovation_blacklock_warfare } } add_innovation = innovation_blacklock_warfare }
+   if = { limit = { bel112_eligible_innovation_stonefoot_warfare = yes  
+		OR = {
+			#has_cultural_pillar = heritage_khazad
+			has_cultural_pillar = heritage_stonefoot
+		}
+	 NOT = { has_innovation = innovation_stonefoot_warfare } } add_innovation = innovation_stonefoot_warfare }
+   if = { limit = { bel112_eligible_innovation_calaquendi_warfare = yes  
+		OR = {
+			has_cultural_pillar = heritage_calaquendi
+			this = culture:maiar
+			this = culture:valar
+		}
+	 NOT = { has_innovation = innovation_calaquendi_warfare } } add_innovation = innovation_calaquendi_warfare }
+   if = { limit = { bel112_eligible_innovation_lomiquendi_warfare = yes  
+		OR = {
+			has_cultural_pillar = heritage_lomiquendi
+			this = culture:minyar
+		}
+	 NOT = { has_innovation = innovation_lomiquendi_warfare } } add_innovation = innovation_lomiquendi_warfare }
+   if = { limit = { bel112_eligible_innovation_avarin_warfare = yes  
+		has_cultural_pillar = heritage_moriquendi
+	 NOT = { has_innovation = innovation_avarin_warfare } } add_innovation = innovation_avarin_warfare }
+   if = { limit = { bel112_eligible_innovation_noldor_warfare = yes  
+		this = culture:noldor
+	 NOT = { has_innovation = innovation_noldor_warfare } } add_innovation = innovation_noldor_warfare }
+   if = { limit = { bel112_eligible_innovation_sindar_warfare = yes  
+		this = culture:sindar
+	 NOT = { has_innovation = innovation_sindar_warfare } } add_innovation = innovation_sindar_warfare }
+   if = { limit = { bel112_eligible_innovation_falathrim_warfare = yes  
+		this = culture:falathrim
+	 NOT = { has_innovation = innovation_falathrim_warfare } } add_innovation = innovation_falathrim_warfare }
+   if = { limit = { bel112_eligible_innovation_marchwardens_warfare = yes  
+		OR = {
+			this = culture:falathrim
+			this = culture:sindar
+		}
+	 NOT = { has_innovation = innovation_marchwardens_warfare } } add_innovation = innovation_marchwardens_warfare }
+   if = { limit = { bel112_eligible_innovation_laiquendi_warfare = yes  
+		this = culture:laiquendi
+	 NOT = { has_innovation = innovation_laiquendi_warfare } } add_innovation = innovation_laiquendi_warfare }
+   if = { limit = { bel112_eligible_innovation_sirrandrai_warfare = yes  
+		this = culture:sirrandrai
+	 NOT = { has_innovation = innovation_sirrandrai_warfare } } add_innovation = innovation_sirrandrai_warfare }
+   if = { limit = { bel112_eligible_innovation_galadhrim_warfare = yes  
+		this = culture:galadhrim
+	 NOT = { has_innovation = innovation_galadhrim_warfare } } add_innovation = innovation_galadhrim_warfare }
+   if = { limit = { bel112_eligible_innovation_lasgalendrim_warfare = yes  
+		this = culture:lasgalendrim
+	 NOT = { has_innovation = innovation_lasgalendrim_warfare } } add_innovation = innovation_lasgalendrim_warfare }
+   if = { limit = { bel112_eligible_innovation_cuind_warfare = yes  
+		this = culture:cuind
+	 NOT = { has_innovation = innovation_cuind_warfare } } add_innovation = innovation_cuind_warfare }
+   if = { limit = { bel112_eligible_innovation_kinnlai_warfare = yes  
+		this = culture:kinnlai
+	 NOT = { has_innovation = innovation_kinnlai_warfare } } add_innovation = innovation_kinnlai_warfare }
+   if = { limit = { bel112_eligible_innovation_spirits_pact = yes  
+		this = culture:penni
+	 NOT = { has_innovation = innovation_spirits_pact } } add_innovation = innovation_spirits_pact }
+   if = { limit = { bel112_eligible_innovation_vanyar_warfare = yes  
+		this = culture:vanyar
+	 NOT = { has_innovation = innovation_vanyar_warfare } } add_innovation = innovation_vanyar_warfare }
+   if = { limit = { bel112_eligible_innovation_teleri_warfare = yes  
+		this = culture:teleri
+	 NOT = { has_innovation = innovation_teleri_warfare } } add_innovation = innovation_teleri_warfare }
+   if = { limit = { bel112_eligible_innovation_mordorrim_warfare = yes  
+		OR = {
+		    this = culture:mordorrim
+			is_undead_culture = yes
+		}
+	 NOT = { has_innovation = innovation_mordorrim_warfare } } add_innovation = innovation_mordorrim_warfare }
+   if = { limit = { bel112_eligible_innovation_nurnoth_warfare = yes  
+		OR = {
+			this = culture:nurnoth
+			any_parent_culture_or_above = { this = culture:nurnoth }
+		}
+	 NOT = { has_innovation = innovation_nurnoth_warfare } } add_innovation = innovation_nurnoth_warfare }
+   if = { limit = { bel112_camel_culture = yes NOT = { has_innovation = innovation_war_camels } } add_innovation = innovation_war_camels }
+   if = { limit = { bel112_elephant_culture = yes NOT = { has_innovation = innovation_elephantry } } add_innovation = innovation_elephantry }
+   if = { limit = { bel112_canoe_culture = yes NOT = { has_innovation = innovation_african_canoes } } add_innovation = innovation_african_canoes }
+   if = { limit = { game_start_date = 4972.1.1 }
+    if = { limit = {  NOT = { has_innovation = innovation_motte } } add_innovation = innovation_motte }
+    if = { limit = {  NOT = { has_innovation = innovation_catapult } } add_innovation = innovation_catapult }
+    if = { limit = {  NOT = { has_innovation = innovation_barracks } } add_innovation = innovation_barracks }
+    if = { limit = {  NOT = { has_innovation = innovation_mustering_grounds } } add_innovation = innovation_mustering_grounds }
+    if = { limit = {  NOT = { has_innovation = innovation_bannus } } add_innovation = innovation_bannus }
+    if = { limit = { bel112_eligible_innovation_quilted_armor = yes   #LotR
+		OR = {
+			is_druedain_culture = yes
+			is_human_culture = yes 
+		}
+	 NOT = { has_innovation = innovation_quilted_armor } } add_innovation = innovation_quilted_armor }
+    if = { limit = {  NOT = { has_innovation = innovation_development_01 } } add_innovation = innovation_development_01 }
+    if = { limit = {  NOT = { has_innovation = innovation_currency_01 } } add_innovation = innovation_currency_01 }
+    if = { limit = {  NOT = { has_innovation = innovation_gavelkind } } add_innovation = innovation_gavelkind }
+    if = { limit = {  NOT = { has_innovation = innovation_crop_rotation } } add_innovation = innovation_crop_rotation }
+    if = { limit = {  NOT = { has_innovation = innovation_city_planning } } add_innovation = innovation_city_planning }
+    if = { limit = {  NOT = { has_innovation = innovation_casus_belli } } add_innovation = innovation_casus_belli }
+    if = { limit = {  NOT = { has_innovation = innovation_plenary_assemblies } } add_innovation = innovation_plenary_assemblies }
+    if = { limit = {  NOT = { has_innovation = innovation_ledger } } add_innovation = innovation_ledger }
+    if = { limit = { bel112_eligible_innovation_table_of_princes = yes  
+		# OR = { #LOTR
+		# 	#West Slavic
+		# 	this = culture:czech
+		# 	this = culture:slovien
+		# }
+		has_cultural_pillar = heritage_harshandatt # LOTR
+	 NOT = { has_innovation = innovation_table_of_princes } } add_innovation = innovation_table_of_princes }
+    if = { limit = { bel112_eligible_innovation_longboats = yes   # LOTR
+		has_cultural_pillar = heritage_womaw
+	 NOT = { has_innovation = innovation_longboats } } add_innovation = innovation_longboats }
+    if = { limit = { bel112_eligible_innovation_wootz_steel = yes   # LOTR
+		has_cultural_pillar = heritage_ironfist
+	 NOT = { has_innovation = innovation_wootz_steel } } add_innovation = innovation_wootz_steel }
+   }
+  }
+ }
+}

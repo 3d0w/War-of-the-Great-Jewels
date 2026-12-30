@@ -1,0 +1,51 @@
+﻿namespace = bel163
+bel163.1 = {
+ type = character_event theme = elven title = bel163.1.t desc = bel163.1.d
+ left_portrait = root right_portrait = character:lineofingwe6
+ option = { name = bel163.1.a trigger = { has_dlc_feature = roads_to_power character:lineofingwe6 ?= { is_alive = yes } } bel163_depart = yes }
+ option = { name = bel163.1.b bel163_last_audience = yes }
+}
+bel163.2 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel163.2 days = 2 } }
+  else_if = { limit = { NOT = { has_global_variable = bel163_harbour } } set_global_variable = bel163_harbour trigger_event = bel163.3 }
+ }
+}
+bel163.3 = {
+ type = character_event theme = elven title = bel163.3.t
+ desc = { first_valid = { triggered_desc = { trigger = { character:lineoffinwe3 ?= { is_alive = yes } } desc = bel163.3.d } desc = bel163.3.alt } }
+ immediate = {
+  if = { limit = { character:lineoffinwe3 ?= { is_alive = yes } } character:lineoffinwe3 = { save_scope_as = bel165_quay_speaker } }
+  else = { character:lineoffeanor1 ?= { save_scope_as = bel165_quay_speaker } }
+ }
+ left_portrait = root right_portrait = scope:bel165_quay_speaker
+ option = { name = bel163.3.a bel163_muster = yes trigger_event = { id = bel163.4 days = 30 } }
+}
+bel163.4 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { bel121_ingwe_travelling = yes } trigger_event = { id = bel163.4 days = 2 } }
+  else = { bel163_company = { DO = "bel121_sea = { DEST = province:1086 }" } trigger_event = { id = bel121_exodus.14 days = 2 } }
+ }
+}
+bel163.5 = {
+ type = character_event theme = elven title = bel163.5.t desc = bel124_ingwe_arrived left_portrait = root
+ option = {
+  name = bel163.5.a
+  bel163_company = { DO = "add_character_flag = bel121_group_member" } bel121_settle_group = { SELF = yes }
+ }
+ option = { name = bel163.5.b hidden_effect = { bel163_company = { DO = "add_character_flag = bel121_group_member" } bel121_choose_adventure = yes } }
+ after = {
+  bel165_restore_pacts = yes trigger_event = { id = bel165.1 days = 2 } set_global_variable = bel163_arrived set_global_variable = bel_aman_arc_ended belalpha36_announce_return = yes
+ }
+}
+bel163.9 = { type = character_event hidden = yes immediate = { bel163_restore_domain = yes
+ if = { limit = { bel138_has_county_trigger = yes NOT = { liege ?= character:bel26_melkor } character:bel26_melkor = { is_landed = yes } highest_held_title_tier < character:bel26_melkor.highest_held_title_tier }
+  create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel163_allegiance add_claim_on_loss = no }
+  change_liege = { liege = character:bel26_melkor change = scope:bel163_allegiance }
+  resolve_title_and_vassal_change = scope:bel163_allegiance
+  bel163_restore_domain = yes
+ }
+ trigger_event = { id = bel166.9 days = 3 } } }
+bel163.10 = { type = character_event hidden = yes immediate = { bel163_designate_fingon = yes } }

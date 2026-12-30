@@ -1,0 +1,80 @@
+﻿belalpha29_end_pursuit = {
+ if = {
+  limit = { belalpha44_feanor_intro_pursuit = yes }
+  save_scope_as = belalpha35_peace_actor
+  every_character_war = { limit = { OR = { using_cb = belalpha22_recover_silmarils using_cb = bel1112_recover_silmarils_angband } primary_attacker = scope:belalpha35_peace_actor } end_war = white_peace }
+  belalpha22_end_fury = yes
+ }
+}
+belalpha29_begin_barad = {
+ if = { limit = { wotgj_himring_route = yes }
+  hidden_effect = {
+   belalpha32_roaming_crown = yes
+   belalpha29_end_pursuit = yes
+   commanding_army ?= { remove_commander = yes }
+   add_character_flag = belalpha34_home_choice_pending
+   add_character_flag = wotgj_him_travelling
+   belalpha38_prepare_story_travel = yes
+   bel34_sail = { DEST = province:8457 }
+   trigger_event = { id = wotgj_himring.1 days = 2 }
+  }
+ }
+ else = {
+   hidden_effect = { belalpha32_roaming_crown = yes belalpha29_end_pursuit = yes commanding_army ?= { remove_commander = yes } add_character_flag = belalpha34_home_choice_pending add_character_flag = belalpha29_barad_journey }
+   hidden_effect = { belalpha38_prepare_story_travel = yes }
+   bel34_sail = { DEST = province:9682 }
+   trigger_event = { id = bel121_exodus.10 days = 2 }
+   show_as_tooltip = { get_title = title:c_bel_barad_eithel province:9682 = { set_holding_type = elven_holding } change_government = elven_government }
+ }
+}
+belalpha29_count_ost = {
+ set_variable = { name = belalpha29_current_swords value = 0 }
+ set_variable = { name = belalpha29_current_cavalry value = 0 }
+ every_maa_regiment = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } } add_to_list = $LIST$ }
+ every_army = { every_army_maa_regiment = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } NOT = { is_in_list = $LIST$ } } add_to_list = $LIST$ } }
+ every_in_list = { list = $LIST$
+  save_scope_value_as = { name = belalpha29_regiment_men value = maa_current_troops_count }
+  if = { limit = { is_maa_type = noldor_swordsmen } root = { change_variable = { name = belalpha29_current_swords add = scope:belalpha29_regiment_men } } }
+  else = { root = { change_variable = { name = belalpha29_current_cavalry add = scope:belalpha29_regiment_men } } }
+ }
+}
+belalpha29_settle_barad = {
+ hidden_effect = {
+  save_scope_as = belalpha29_settler
+  every_courtier_or_guest = { add_to_list = belalpha29_followers }
+  belalpha29_count_ost = { LIST = belalpha29_ost_before }
+  set_variable = { name = belalpha29_saved_swords value = var:belalpha29_current_swords }
+  set_variable = { name = belalpha29_saved_cavalry value = var:belalpha29_current_cavalry }
+ }
+ create_title_and_vassal_change = { type = granted save_scope_as = belalpha29_settlement add_claim_on_loss = no }
+ title:c_bel_barad_eithel = {
+  change_title_holder = { holder = scope:belalpha29_settler change = scope:belalpha29_settlement }
+  every_de_jure_vassal_title = { change_title_holder = { holder = scope:belalpha29_settler change = scope:belalpha29_settlement } }
+ }
+ resolve_title_and_vassal_change = scope:belalpha29_settlement
+ bel134_close_at_home = { COUNTY = title:c_bel_barad_eithel }
+ if = { limit = { has_title = title:e_noldor } title:e_noldor = { set_capital_county = title:c_bel_barad_eithel } }
+ title:c_bel_barad_eithel = { set_county_culture = scope:belalpha29_settler.culture set_county_faith = scope:belalpha29_settler.faith change_development_level = 5 }
+ province:9682 = { set_holding_type = elven_holding }
+ hidden_effect = {
+  destroy_laamp_effect = { ADVENTURER = scope:belalpha29_settler }
+  if = { limit = { has_title = title:d_laamp_bel1497_feanor } destroy_title = title:d_laamp_bel1497_feanor }
+ }
+ change_government = elven_government
+ if = { limit = { title:e_noldor = { OR = { NOT = { exists = holder } holder = root } } }
+  create_title_and_vassal_change = { type = granted save_scope_as = belalpha29_crown add_claim_on_loss = no }
+  title:e_noldor = { change_title_holder = { holder = scope:belalpha29_settler change = scope:belalpha29_crown } }
+  resolve_title_and_vassal_change = scope:belalpha29_crown
+ }
+ hidden_effect = {
+  every_in_list = { list = belalpha29_followers if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } scope:belalpha29_settler = { add_courtier = prev } } }
+  bel134_finish_settlement = { COUNTY = title:c_bel_barad_eithel }
+  every_army = { limit = { is_army_in_combat = no } set_army_location = province:9682 }
+  add_character_flag = belalpha34_arc_closed remove_character_flag = belalpha34_home_choice_pending character:lineoffinwe5 = { trigger_event = { id = belalpha34.1 days = 1 } } add_character_flag = belalpha29_barad_settled remove_character_flag = belalpha29_barad_journey
+  bel115_feanor_grants = yes
+  bel120_nerdanel_stays_in_aman = yes
+  trigger_event = { id = bel118.2 days = 1 }
+
+  trigger_event = { id = belalpha29.33 days = 1 }
+ }
+}

@@ -1,0 +1,285 @@
+﻿namespace = bel27_intro
+
+bel27_intro.1 = {
+ type = character_event
+ title = bel27_intro.1.t
+ desc = bel27_intro.1.desc
+ theme = orcs
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:bel26_melkor }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineofsauron
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen bel27_raise_angband_host = yes }
+ option = { name = bel27_intro.1.a }
+}
+
+bel27_intro.2 = {
+ type = character_event
+ title = bel27_intro.2.t
+ desc = bel27_intro.2.desc
+ theme = elven
+ override_background = { reference = grey_havens }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineofelwe1 }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineofcirdan
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_elves }
+ option = { name = bel27_intro.2.a }
+}
+
+bel27_intro.3 = {
+ type = character_event
+ title = bel27_intro.3.t
+ desc = bel27_intro.3.desc
+ theme = elven
+ override_background = { reference = wilderness_forest_deep }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineofmelian }
+ lower_right_portrait = { character = character:lineofelwe2 }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineofelwe1
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_elves }
+ option = { name = bel27_intro.3.a }
+}
+
+bel27_intro.4 = {
+ type = character_event
+ title = bel27_intro.4.t
+ desc = bel27_intro.4.desc
+ theme = elven
+ override_background = { reference = wilderness_forest }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineoflenwe1 }
+ lower_right_portrait = { character = character:lineofbornmir1 }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineoflenwe3
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_elves }
+ option = { name = bel27_intro.4.a }
+}
+
+bel27_intro.5 = {
+ type = character_event
+ title = bel27_intro.5.t
+ desc = bel27_intro.5.desc
+ theme = elven
+ override_background = { reference = wilderness_forest }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineoflenwe3 }
+ lower_right_portrait = { character = character:lineoflenwe1 }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineofbornmir1
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_elves }
+ option = { name = bel27_intro.5.a }
+}
+
+bel27_intro.6 = {
+ type = character_event
+ title = bel27_intro.6.t
+ desc = bel27_intro.6.desc
+ theme = elven
+ override_background = { reference = wilderness_forest }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineoflenwe3 }
+ lower_right_portrait = { character = character:lineofbornmir1 }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineoflenwe1
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_elves }
+ option = { name = bel27_intro.6.a }
+}
+
+bel27_intro.7 = {
+ type = character_event
+ title = bel27_intro.7.t
+ desc = bel27_intro.7.desc
+ theme = elven
+ override_background = { reference = grey_havens }
+ left_portrait = { character = root animation = personality_honorable }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineoftainalann1
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_elves }
+ option = { name = bel27_intro.7.a }
+}
+
+bel27_intro.8 = {
+ type = character_event
+ title = bel27_intro.8.t
+ desc = bel27_intro.8.desc
+ theme = dwarven
+ override_background = { reference = durins_door }
+ left_portrait = { character = root animation = personality_honorable }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineofdurinI
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_dwarves }
+ option = { name = bel27_intro.8.a }
+}
+
+bel27_intro.9 = {
+ type = character_event
+ title = bel27_intro.9.t
+ desc = bel27_intro.9.desc
+ theme = dwarven
+ override_background = { reference = market_dwarven }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineofdwalin1 }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineofuri0e
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_dwarves }
+ option = { name = bel27_intro.9.a }
+}
+
+bel27_intro.10 = {
+ type = character_event
+ title = bel27_intro.10.t
+ desc = bel27_intro.10.desc
+ theme = dwarven
+ override_background = { reference = market_dwarven }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineofuri0e }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:lineofdwalin1
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_dwarves }
+ option = { name = bel27_intro.10.a }
+}
+
+bel27_intro.11 = {
+ type = character_event
+ title = bel27_intro.11.t
+ desc = bel27_intro.11.desc
+ theme = dwarven
+ override_background = { reference = throne_room_dwarf }
+ left_portrait = { character = root animation = personality_honorable }
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  is_alive = yes
+  this = character:lineofthrar0e
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_dwarves }
+ option = { name = bel27_intro.11.a }
+}
+
+bel27_intro.12 = {
+ type = character_event
+ title = bel27_intro.12.t
+ desc = bel27_intro.12.desc
+ theme = dwarven
+ override_background = { reference = wilderness_forest_pine }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineofbavor0e }
+ lower_right_portrait = { character = character:lineofsindri0e }
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  is_alive = yes
+  this = character:lineofthulin0e
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_dwarves }
+ option = { name = bel27_intro.12.a  hidden_effect = { trigger_event = { id = belalpha37.10 days = 1 } } }
+}
+
+bel27_intro.13 = {
+ type = character_event
+ title = bel27_intro.13.t
+ desc = bel27_intro.13.desc
+ theme = dwarven
+ override_background = { reference = throne_room_dwarf }
+ left_portrait = { character = root animation = personality_honorable }
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  is_alive = yes
+  is_ai = no
+  this = character:lineofbavor0e
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_dwarves }
+ option = { name = bel27_intro.13.a }
+}
+
+bel27_intro.14 = {
+ type = character_event
+ title = bel27_intro.14.t
+ desc = bel27_intro.14.desc
+ theme = dwarven
+ override_background = { reference = throne_room_dwarf }
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineofthulin0e }
+ lower_right_portrait = { character = character:lineofsindri0f }
+ trigger = {
+  OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
+  is_alive = yes
+  this = character:lineofsindri0e
+  has_title = title:k_gamil_nala
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_dwarves }
+ option = { name = bel27_intro.14.a }
+}
+
+bel27_intro.15 = {
+ type = character_event
+ title = bel27_intro.15.t
+ desc = bel27_intro.15.desc
+ theme = elven
+ override_background = { reference = wilderness_forest_pine }
+ left_portrait = { character = root animation = personality_honorable }
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  is_ai = no
+  this = character:bel08_annael
+  NOT = { has_character_flag = bel27_intro_seen }
+ }
+ immediate = { add_character_flag = bel27_intro_seen play_music_cue = lotr_cue_elves }
+ option = { name = bel27_intro.15.a }
+}

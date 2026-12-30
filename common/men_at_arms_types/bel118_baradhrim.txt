@@ -1,0 +1,10 @@
+﻿bel118_baradhrim_maa = {
+ type = heavy_infantry
+ damage = 36 toughness = 30 pursuit = 8 screen = 10
+ stack = 100
+ counters = { pikemen = 1 }
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+ buy_cost = { gold = 100 }
+ low_maintenance_cost = { gold = 0.25 }
+ high_maintenance_cost = { gold = 0.75 }
+}

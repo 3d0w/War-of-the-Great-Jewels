@@ -1,0 +1,268 @@
+belalpha22_recover_silmarils = {
+ icon = artifact_war
+ group = artifact
+ ai_only_against_neighbors = no
+ allow_hostages = no
+ allowed_for_character = { has_trait = oath_of_feanor is_ruler = yes is_alive = yes }
+ allowed_against_character = { is_alive = yes belalpha22_realm_has_silmaril = yes NOT = { has_title = title:k_bel_angband } }
+ allowed_against_character_display_regardless = {}
+ cost = { prestige = { value = 0 } }
+ on_declaration = { hidden_effect = { on_declared_war = yes scope:defender = { consume_imprisonment_reasons = scope:attacker } } }
+ on_victory_desc = { desc = belalpha26_empty_result }
+ on_victory = {
+  add_truce_attacker_victory_effect = yes
+  belalpha22_take_silmarils = yes
+  scope:attacker = { add_prestige = 500 }
+  hidden_effect = { scope:attacker = { belalpha44_finish_intro_pursuit = yes } }
+ }
+ on_white_peace_desc = { desc = belalpha26_empty_result }
+ on_white_peace = {
+  add_truce_white_peace_effect = yes
+  hidden_effect = { scope:attacker = { belalpha44_finish_intro_pursuit = yes } }
+ }
+ on_defeat_desc = { desc = belalpha26_empty_result }
+	on_defeat = {
+		# Legitimacy
+		add_legitimacy_attacker_defeat_effect = yes
+		
+		scope:defender = { 
+			mandala_peacemaker_perk_serenity_effect = yes
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_high_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+
+			every_personal_claimed_artifact = {
+				limit = {
+					belalpha44_defending_silmaril = yes
+				}
+				save_scope_as = artifact
+				scope:attacker = { remove_personal_artifact_claim = scope:artifact }
+			}
+			if = {
+				limit = { exists = house }
+				house = {
+					every_house_claimed_artifact = {
+						limit = {
+							belalpha44_defending_silmaril = yes
+							artifact_owner = {
+								trigger_if = { # Lowborn or not the same House
+									limit = { exists = house }
+									house != scope:attacker.house
+								}
+							}
+						}
+						save_scope_as = artifact
+						scope:attacker.house = { remove_house_artifact_claim = scope:artifact }
+					}
+				}
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 3
+			}
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Prestige for the attacker's war allies
+		add_from_contribution_attackers = {
+			prestige = medium_prestige_value
+			opinion = {
+				modifier = contributed_in_war
+			}
+		}
+
+		# Prestige for the defender's war allies
+		add_from_contribution_defenders = {
+			prestige = medium_prestige_value
+			opinion = {
+				modifier = contributed_in_war
+			}
+		}
+
+		# Truce
+		add_truce_attacker_defeat_effect = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		#Mandalas gain or lose piety/devotion depending on Decree
+		mandala_war_defeat_effects = yes
+		hidden_effect = { scope:attacker = { belalpha44_finish_intro_pursuit = yes } }
+	}
+ should_invalidate = {
+  OR = { scope:attacker = { NOT = { has_trait = oath_of_feanor } } scope:defender = { NOT = { belalpha22_realm_has_silmaril = yes } } }
+ }
+ on_invalidated = { hidden_effect = { scope:attacker = { belalpha44_finish_intro_pursuit = yes } } }
+ on_invalidated_desc = { desc = belalpha26_empty_result }
+ on_primary_attacker_death = inherit
+ on_primary_defender_death = inherit
+ attacker_allies_inherit = yes
+ defender_allies_inherit = yes
+ transfer_behavior = transfer
+ war_name = "belalpha22_silmarils_war"
+ cb_name = "belalpha22_silmarils_cb"
+ cb_name_no_target = "belalpha22_silmarils_cb"
+ interface_priority = 1100
+ ticking_war_score_targets_entire_realm = yes
+ attacker_ticking_warscore = 0
+ defender_ticking_warscore = 0.1
+ defender_ticking_warscore_delay = { days = 365 }
+ attacker_wargoal_percentage = 0.8
+ max_attacker_score_from_battles = 100
+ max_defender_score_from_battles = 100
+ max_attacker_score_from_occupation = 100
+ max_defender_score_from_occupation = 100
+ landless_attacker_needs_armies = no
+ should_show_war_goal_subview = no
+ ai_score = { value = 100 }
+}
+
+bel1112_recover_silmarils_angband = {
+ icon = artifact_war
+ group = artifact
+ ai_only_against_neighbors = no
+ allow_hostages = no
+ allowed_for_character = { has_trait = oath_of_feanor is_ruler = yes is_alive = yes }
+ allowed_against_character = { is_alive = yes belalpha22_realm_has_silmaril = yes has_title = title:k_bel_angband }
+ allowed_against_character_display_regardless = {}
+ cost = { prestige = { value = 0 } }
+ on_declaration = { hidden_effect = { on_declared_war = yes belalpha44_angband_vassals = yes scope:defender = { consume_imprisonment_reasons = scope:attacker } } }
+ on_victory_desc = { desc = belalpha26_empty_result }
+ on_victory = {
+  add_truce_attacker_victory_effect = yes
+  belalpha22_take_silmarils = yes
+  scope:attacker = { add_prestige = 500 }
+  hidden_effect = { scope:attacker = { belalpha44_finish_intro_pursuit = yes } }
+ }
+ on_white_peace_desc = { desc = belalpha26_empty_result }
+ on_white_peace = {
+  add_truce_white_peace_effect = yes
+  hidden_effect = { scope:attacker = { belalpha44_finish_intro_pursuit = yes } }
+ }
+ on_defeat_desc = { desc = belalpha26_empty_result }
+	on_defeat = {
+		# Legitimacy
+		add_legitimacy_attacker_defeat_effect = yes
+		
+		scope:defender = { 
+			mandala_peacemaker_perk_serenity_effect = yes
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_high_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+
+			every_personal_claimed_artifact = {
+				limit = {
+					belalpha44_defending_silmaril = yes
+				}
+				save_scope_as = artifact
+				scope:attacker = { remove_personal_artifact_claim = scope:artifact }
+			}
+			if = {
+				limit = { exists = house }
+				house = {
+					every_house_claimed_artifact = {
+						limit = {
+							belalpha44_defending_silmaril = yes
+							artifact_owner = {
+								trigger_if = { # Lowborn or not the same House
+									limit = { exists = house }
+									house != scope:attacker.house
+								}
+							}
+						}
+						save_scope_as = artifact
+						scope:attacker.house = { remove_house_artifact_claim = scope:artifact }
+					}
+				}
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 3
+			}
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Prestige for the attacker's war allies
+		add_from_contribution_attackers = {
+			prestige = medium_prestige_value
+			opinion = {
+				modifier = contributed_in_war
+			}
+		}
+
+		# Prestige for the defender's war allies
+		add_from_contribution_defenders = {
+			prestige = medium_prestige_value
+			opinion = {
+				modifier = contributed_in_war
+			}
+		}
+
+		# Truce
+		add_truce_attacker_defeat_effect = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		#Mandalas gain or lose piety/devotion depending on Decree
+		mandala_war_defeat_effects = yes
+		hidden_effect = { scope:attacker = { belalpha44_finish_intro_pursuit = yes } }
+	}
+ should_invalidate = {
+  OR = { scope:attacker = { NOT = { has_trait = oath_of_feanor } } scope:defender = { NOT = { belalpha22_realm_has_silmaril = yes } } }
+ }
+ on_invalidated = { hidden_effect = { scope:attacker = { belalpha44_finish_intro_pursuit = yes } } }
+ on_invalidated_desc = { desc = belalpha26_empty_result }
+ on_primary_attacker_death = inherit
+ on_primary_defender_death = inherit
+ attacker_allies_inherit = yes
+ defender_allies_inherit = yes
+ transfer_behavior = transfer
+ war_name = "belalpha22_silmarils_war"
+ cb_name = "belalpha22_silmarils_cb"
+ cb_name_no_target = "belalpha22_silmarils_cb"
+ interface_priority = 1100
+ ticking_war_score_targets_entire_realm = no
+ target_titles = all
+ target_title_tier = county
+ combine_into_one = yes
+ valid_to_start = { scope:target = { bel1112_angband_stronghold = yes } }
+ attacker_ticking_warscore = 0
+ defender_ticking_warscore = 0.1
+ defender_wargoal_percentage = 1.0
+ defender_ticking_warscore_delay = { days = 365 }
+ attacker_wargoal_percentage = 0.8
+ max_attacker_score_from_battles = 100
+ max_defender_score_from_battles = 100
+ max_attacker_score_from_occupation = 100
+ max_defender_score_from_occupation = 100
+ landless_attacker_needs_armies = no
+ should_show_war_goal_subview = yes
+ ai_score = { value = 100 }
+}

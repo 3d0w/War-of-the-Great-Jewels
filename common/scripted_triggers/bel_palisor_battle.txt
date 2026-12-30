@@ -1,0 +1,5 @@
+﻿bel_palisor_migration_available = {
+ var:bel_palisor_home ?= { bel_awake_empty_title = yes }
+}
+
+bel_palisor_battle_enabled = { bel1497_early_start_trigger = yes has_dlc_feature = roads_to_power NOT = { has_global_variable = wotgj_pa_found } }

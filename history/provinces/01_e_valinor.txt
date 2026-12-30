@@ -1,0 +1,150 @@
+﻿3900 = {
+	culture = noldor
+	religion = faith_eldar
+	holding = elven_holding
+	500.1.12 = {
+		buildings = {
+			elven_settlement_07
+			elven_guild_05
+			elven_mine_07
+		}
+	}
+	4906.1.1 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = elven_holding
+		buildings = {
+			elven_settlement_01
+		}
+	}
+}
+3901 = {
+	culture = vanyar
+	religion = faith_eldar
+	holding = elven_holding
+	500.1.12 = {
+		buildings = {
+			elven_settlement_07
+			elven_library_05
+			elven_agriculture_07
+		}
+	}
+	4906.1.1 = {
+		culture = vanyar
+		religion = faith_eldar
+		holding = elven_holding
+		buildings = {
+			elven_settlement_01
+		}
+	}
+}
+3902 = {
+	culture = teleri
+	religion = faith_eldar
+	holding = elven_holding
+	500.1.12 = {
+		buildings = {
+			elven_settlement_07
+			elven_port_07
+			elven_agriculture_07
+		}
+	}
+	4906.1.1 = {
+		culture = teleri
+		religion = faith_eldar
+		holding = elven_holding
+		buildings = {
+			elven_settlement_01
+		}
+	}
+}
+4115 = {
+	culture = teleri
+	religion = faith_eldar
+	holding = elven_holding
+	500.1.12 = {
+		buildings = {
+			elven_settlement_07
+			elven_port_07
+			elven_library_05
+		}
+	}
+	4906.1.1 = {
+		culture = teleri
+		religion = faith_eldar
+		holding = elven_holding
+		buildings = {
+			elven_settlement_07
+			elven_port_07
+			elven_library_05
+		}
+	}
+}
+10397 = {
+	special_building_slot = bel_formenos
+	culture = noldor
+	religion = faith_eldar
+	holding = elven_holding
+	500.1.12 = {
+		buildings = {
+			elven_settlement_05
+			elven_mine_05
+		}
+	}
+	4906.1.1 = {
+		culture = noldor
+		religion = faith_eldar
+		holding = elven_holding
+		buildings = {
+			elven_settlement_01
+		}
+		special_building = bel_formenos
+	}
+}
+10398 = {
+	special_building_slot = bel_two_trees
+	culture = vanyar
+	religion = faith_eldar
+	holding = elven_holding
+	500.1.12 = {
+		buildings = {
+			elven_settlement_05
+		}
+	}
+	4906.1.1 = {
+		culture = vanyar
+		religion = faith_eldar
+		holding = elven_holding
+		buildings = {
+			elven_settlement_01
+		}
+		special_building = bel_two_trees
+	}
+	4956.1.1 = {	# the Darkening of Valinor: the Two Trees are no more
+		effect = {
+			remove_building = bel_two_trees
+		}
+	}
+}
+10399 = {
+	special_building_slot = bel_ring_of_doom
+	culture = vanyar
+	religion = faith_eldar
+	holding = elven_holding
+	500.1.12 = {
+		buildings = {
+			elven_settlement_05
+		}
+		special_building = bel_ring_of_doom
+	}
+	4906.1.1 = {
+		duchy_capital_building = leisure_palace_01
+		culture = vanyar
+		religion = faith_eldar
+		holding = elven_holding
+		buildings = {
+			elven_settlement_01
+		}
+		special_building = bel_ring_of_doom
+	}
+}

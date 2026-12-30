@@ -1,0 +1,137 @@
+﻿# Collect first; mutating the list of special regiments while iterating it can skip entries.
+bel1112_remove_crossing_guard = {
+ every_maa_regiment = {
+  limit = { is_maa_type = bel1113_crossing_column }
+  destroy_maa_regiment = yes
+ }
+ save_scope_as = bel1112_crossing_owner
+ var:bel1112_crossing_regiment ?= {
+  if = { limit = { is_maa_type = bel1111_helcaraxe_guard } add_to_list = bel1112_doomed_guard }
+ }
+ remove_variable = bel1112_crossing_regiment
+ every_maa_regiment = { limit = { is_maa_type = bel1111_helcaraxe_guard NOT = { is_in_list = bel1112_doomed_guard } } add_to_list = bel1112_doomed_guard }
+ every_army = {
+  every_army_maa_regiment = {
+   limit = { is_maa_type = bel1111_helcaraxe_guard NOT = { is_in_list = bel1112_doomed_guard } }
+   add_to_list = bel1112_doomed_guard
+  }
+ }
+ every_province = {
+  every_army_in_location = {
+   limit = { army_owner = scope:bel1112_crossing_owner }
+   every_army_maa_regiment = {
+    limit = { is_maa_type = bel1111_helcaraxe_guard NOT = { is_in_list = bel1112_doomed_guard } }
+    add_to_list = bel1112_doomed_guard
+   }
+  }
+ }
+ every_in_list = { list = bel1112_doomed_guard destroy_maa_regiment = yes }
+ belalpha38_read_host = yes
+}
+
+bel1112_bornmir_vassals = {
+ character:bel1111_sarnor ?= {
+  if = { limit = { is_landed = yes NOT = { liege = character:lineofbornmir1 } }
+   belalpha33_vassalize = { LORD = lineofbornmir1 }
+  }
+ }
+ character:bel1111_eryndis ?= {
+  if = { limit = { is_landed = yes NOT = { liege = character:lineofbornmir1 } }
+   belalpha33_vassalize = { LORD = lineofbornmir1 }
+  }
+ }
+ character:bel1111_lothrandir ?= {
+  if = { limit = { is_landed = yes NOT = { liege = character:lineofbornmir1 } }
+   belalpha33_vassalize = { LORD = lineofbornmir1 }
+  }
+ }
+ character:bel1111_mithrellen ?= {
+  if = { limit = { is_landed = yes NOT = { liege = character:lineofbornmir1 } }
+   belalpha33_vassalize = { LORD = lineofbornmir1 }
+  }
+ }
+}
+
+bel1112_elewen_finrod = {
+ character:lineoffinarfin1 ?= {
+  if = { limit = { is_alive = yes is_landed = yes }
+   character:elewen_himring ?= {
+    if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no NOT = { character:lineofolwe1 ?= { is_alive = yes has_character_flag = bel42_olwe_abroad } } }
+     set_variable = { name = belalpha18_exile_host value = character:lineoffinarfin1 }
+     character:lineoffinarfin1 = { add_courtier = character:elewen_himring }
+    }
+   }
+  }
+ }
+}
+
+bel1112_maintain_maedhros_pact = {
+ if = { limit = { has_global_variable = bel1112_maedhros_pact
+  character:lineoffinwe5 = { is_alive = yes is_landed = yes }
+  character:lineoffeanor1 = { is_alive = yes is_landed = yes }
+ }
+  character:lineoffeanor1 = {
+   if = { limit = { has_title = title:k_belalpha33_feanorians title:e_noldor.holder = character:lineoffinwe5 }
+    bel1111_bind_feanorian = yes
+   }
+   if = { limit = { NOT = { is_allied_to = character:lineoffinwe5 } }
+    create_alliance = { target = character:lineoffinwe5 allied_through_owner = character:lineoffeanor1 allied_through_target = character:lineoffinwe5 }
+   }
+  }
+ }
+}
+
+bel1112_migrate_feanorian_pact = {
+ if = { limit = {
+  has_global_variable = belalpha35_rescue_settled NOT = { has_global_variable = bel1112_maedhros_pact }
+  character:lineoffeanor1 = { is_alive = yes is_landed = yes }
+  character:lineoffinwe5 = { is_alive = yes is_landed = yes }
+ }
+  character:lineoffeanor2 ?= {
+   if = { limit = { is_alive = yes is_landed = yes has_character_flag = belalpha33_settled }
+    if = { limit = { is_tributary_of = character:lineoffinwe5 } end_tributary = yes }
+    primary_title = { remove_variable = bel1111_oath_tributary }
+    if = { limit = { NOT = { liege = character:lineoffeanor1 } } belalpha33_vassalize = { LORD = lineoffeanor1 } }
+   }
+  }
+  character:lineoffeanor3 ?= {
+   if = { limit = { is_alive = yes is_landed = yes has_character_flag = belalpha33_settled }
+    if = { limit = { is_tributary_of = character:lineoffinwe5 } end_tributary = yes }
+    primary_title = { remove_variable = bel1111_oath_tributary }
+    if = { limit = { NOT = { liege = character:lineoffeanor1 } } belalpha33_vassalize = { LORD = lineoffeanor1 } }
+   }
+  }
+  character:lineoffeanor4 ?= {
+   if = { limit = { is_alive = yes is_landed = yes has_character_flag = belalpha33_settled }
+    if = { limit = { is_tributary_of = character:lineoffinwe5 } end_tributary = yes }
+    primary_title = { remove_variable = bel1111_oath_tributary }
+    if = { limit = { NOT = { liege = character:lineoffeanor1 } } belalpha33_vassalize = { LORD = lineoffeanor1 } }
+   }
+  }
+  character:lineoffeanor6 ?= {
+   if = { limit = { is_alive = yes is_landed = yes has_character_flag = belalpha33_settled }
+    if = { limit = { is_tributary_of = character:lineoffinwe5 } end_tributary = yes }
+    primary_title = { remove_variable = bel1111_oath_tributary }
+    if = { limit = { NOT = { liege = character:lineoffeanor1 } } belalpha33_vassalize = { LORD = lineoffeanor1 } }
+   }
+  }
+  character:lineoffeanor8 ?= {
+   if = { limit = { is_alive = yes is_landed = yes has_character_flag = belalpha33_settled }
+    if = { limit = { is_tributary_of = character:lineoffinwe5 } end_tributary = yes }
+    primary_title = { remove_variable = bel1111_oath_tributary }
+    if = { limit = { NOT = { liege = character:lineoffeanor1 } } belalpha33_vassalize = { LORD = lineoffeanor1 } }
+   }
+  }
+  character:lineoffeanor9 ?= {
+   if = { limit = { is_alive = yes is_landed = yes has_character_flag = belalpha33_settled }
+    if = { limit = { is_tributary_of = character:lineoffinwe5 } end_tributary = yes }
+    primary_title = { remove_variable = bel1111_oath_tributary }
+    if = { limit = { NOT = { liege = character:lineoffeanor1 } } belalpha33_vassalize = { LORD = lineoffeanor1 } }
+   }
+  }
+  set_global_variable = { name = bel1112_maedhros_pact value = yes }
+  bel1112_maintain_maedhros_pact = yes
+  character:lineoffeanor1 = { trigger_event = { id = bel1111.5 days = 1 } }
+ }
+}
+

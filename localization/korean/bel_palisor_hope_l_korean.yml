@@ -1,0 +1,3 @@
+﻿l_korean:
+ elven_hope_situation_sub_region_palisor: "Palisor"
+ DISPLAY_CURRENT_PALISOR_HOPE_VALUE: "$elven_hope_situation_sub_region_palisor$ (#high [Situation.GetSubRegionByKey( 'palisor' ).MakeScope.Var('palisor_hope_value').GetValue]#! [hope|E])"

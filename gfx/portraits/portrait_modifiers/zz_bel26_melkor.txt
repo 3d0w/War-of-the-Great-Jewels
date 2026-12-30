@@ -1,0 +1,15 @@
+bel26_melkor_appearance = {
+ usage = game
+ selection_behavior = max
+ priority = 10000
+ melkor = {
+  dna_modifiers = {
+   accessory = { mode = add gene = headgear template = no_headgear accessory = empty }
+   accessory = { mode = add gene = cloaks template = no_cloak accessory = empty }
+   accessory = { mode = add gene = hairstyles template = belalpha2_mesohair_northern_01b accessory = mesohair_northern_01b }
+   accessory = { mode = add gene = beards template = no_beard accessory = empty }
+   accessory = { mode = add gene = clothes template = silvan_low_clothes accessory = male_clothes_silvan_nobility_02_common }
+  }
+  weight = { base = 0 modifier = { add = 100 exists = this this = character:bel26_melkor NOR = { bel_pre_exile_bookmark = yes game_start_date = 4972.1.1 game_start_date = 5118.3.20 } } }
+ }
+}

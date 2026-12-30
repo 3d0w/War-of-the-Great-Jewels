@@ -1,0 +1,13 @@
+namespace = belalpha3_intro
+belalpha3_intro.1 = {
+ type = character_event
+ title = belalpha3_thingol_intro_t
+ desc = belalpha3_thingol_intro_desc
+ theme = elven
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineofmelian }
+ lower_right_portrait = { character = character:lineofelwe2 }
+ trigger = { game_start_date = 4972.1.1 is_ai = no is_alive = yes NOT = { has_character_flag = belalpha3_thingol_intro_seen } }
+ immediate = { add_character_flag = belalpha3_thingol_intro_seen }
+ option = { name = belalpha3_thingol_intro_a }
+}

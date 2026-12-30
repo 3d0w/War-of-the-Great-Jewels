@@ -1,0 +1,70 @@
+﻿belalpha35_clear_activity = {
+ if = { limit = { exists = involved_activity }
+  save_scope_as = belalpha35_activity_actor
+  if = { limit = { involved_activity.activity_host = scope:belalpha35_activity_actor } invalidate_activity = involved_activity }
+  else = { remove_from_activity = involved_activity }
+  current_travel_plan ?= {
+   if = { limit = { travel_plan_owner = scope:belalpha35_activity_actor } abort_travel_plan = yes }
+  }
+ }
+}
+belalpha35_clear_story_activities = {
+ character:lineoffinwe5 = { belalpha35_clear_activity = yes }
+ character:lineoffinwe3 = { if = { limit = { is_alive = yes } belalpha35_clear_activity = yes } }
+ character:lineoffeanor1 = { if = { limit = { is_alive = yes } belalpha35_clear_activity = yes } }
+}
+belalpha35_queue_rescue = {
+ if = { limit = { character:lineoffeanor1 = { is_alive = yes belalpha35_maedhros_captive = yes } NOT = { has_global_variable = belalpha35_rescue_scheduled } }
+  set_global_variable = { name = belalpha35_rescue_scheduled value = yes }
+  character:lineoffinwe5 = { remove_character_flag = belalpha35_acceptance_pending }
+  character:lineoffeanor1 = { remove_character_flag = belalpha33_apologized remove_character_flag = belalpha35_reply_accepted remove_character_flag = belalpha35_reply_declined }
+  character:lineoffeanor1 = { trigger_event = belalpha33.40 }
+  character:lineoffinwe5 = { trigger_event = { id = belalpha35.40 days = 5 } }
+ }
+}
+belalpha35_annael = {
+ character:lineoffinwe5 = {
+  if = { limit = { is_alive = yes is_landed = yes NOT = { has_title = title:d_laamp_bel1497_fingolfin } NOT = { has_global_variable = belalpha33_camps_merged } }
+   character:bel08_annael = {
+    if = { limit = { is_alive = yes is_landed = yes NOT = { is_vassal_or_below_of = character:lineoffinwe5 } }
+     belalpha33_vassalize = { LORD = lineoffinwe5 }
+    }
+   }
+  }
+ }
+}
+belalpha35_census = {
+ save_scope_as = belalpha35_census_owner
+ set_variable = { name = belalpha33_swords value = 0 }
+ set_variable = { name = belalpha33_cavalry value = 0 }
+ every_maa_regiment = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } } add_to_list = $LIST$ }
+ every_army = { every_army_maa_regiment = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } NOT = { is_in_list = $LIST$ } } add_to_list = $LIST$ } }
+ every_province = { every_army_in_location = { limit = { army_owner = scope:belalpha35_census_owner }
+  every_army_maa_regiment = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } NOT = { is_in_list = $LIST$ } } add_to_list = $LIST$ }
+ } }
+ every_in_list = { list = $LIST$
+  save_scope_value_as = { name = belalpha35_census_men value = maa_current_troops_count }
+  if = { limit = { is_maa_type = noldor_swordsmen } scope:belalpha35_census_owner = { change_variable = { name = belalpha33_swords add = scope:belalpha35_census_men } } }
+  else = { scope:belalpha35_census_owner = { change_variable = { name = belalpha33_cavalry add = scope:belalpha35_census_men } } }
+ }
+}
+
+belalpha35_select_speaker = {
+ if = { limit = { character:lineoffinwe3 = { is_alive = yes } } set_variable = { name = belalpha35_speaker value = character:lineoffinwe3 } }
+ else = { set_variable = { name = belalpha35_speaker value = character:lineoffeanor1 } }
+}
+belalpha35_notify_accept = {
+ if = { limit = { has_global_variable = bel42_with_fingolfin } character:elewen_himring = { if = { limit = { NOT = { has_character_flag = bel42_break_seen } } add_character_flag = bel42_break_seen
+   if = { limit = { is_allied_to = character:lineoffinwe5 } break_alliance = character:lineoffinwe5 }
+   trigger_event = bel42.8 } } }
+ if = { limit = { character:lineoffinwe3 = { is_alive = yes } }
+  character:lineoffinwe3 = { add_character_flag = belalpha35_reply_accepted remove_character_flag = belalpha35_reply_declined trigger_event = { id = belalpha35.19 days = 1 } }
+ }
+ else = { character:lineoffeanor1 = { add_character_flag = belalpha35_reply_accepted remove_character_flag = belalpha35_reply_declined trigger_event = { id = belalpha35.19 days = 1 } } }
+}
+belalpha35_notify_decline = {
+ if = { limit = { character:lineoffinwe3 = { is_alive = yes } }
+  character:lineoffinwe3 = { add_character_flag = belalpha35_reply_declined remove_character_flag = belalpha35_reply_accepted trigger_event = { id = belalpha35.19 days = 1 } }
+ }
+ else = { character:lineoffeanor1 = { add_character_flag = belalpha35_reply_declined remove_character_flag = belalpha35_reply_accepted trigger_event = { id = belalpha35.19 days = 1 } } }
+}

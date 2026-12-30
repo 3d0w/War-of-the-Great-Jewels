@@ -1,0 +1,349 @@
+﻿# Sindri the Rich. House design by AresOrion, from the Realms in Exile dwarf armorial.
+
+k_gamil_nala = { # house of Sindri the Rich - CoA by AresOrion
+	pattern="pattern_solid.dds"
+	color1=rgb { 37 6 0 }
+	color2=rgb { 37 6 0 }
+	color3=umbar_dark_gold
+	color4=mordor_red
+	colored_emblem={
+		color1=rgb { 210 136 27 }
+		texture="ce_cc_axe_02.dds"
+		instance={
+			position={ 0.400000 0.435000 }
+			scale={ -1.000000 1.000000 }
+			depth=7.010000
+			rotation=330
+		}
+
+		instance={
+			position={ 0.600000 0.435000 }
+			depth=8.010000
+			rotation=30
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 110 24 10 }
+		color2=rgb { 210 136 27 }
+		color3=black
+		texture="ce_dwarven_sword_00.dds"
+		instance={
+			position={ 0.500000 0.420000 }
+			depth=6.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 110 24 10 }
+		texture="ce_circle_mask.dds"
+		instance={
+			position={ 0.500000 0.510000 }
+			scale={ 0.510000 0.510000 }
+			depth=4.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 210 136 27 }
+		texture="ce_khuzdul_s.dds"
+		instance={
+			scale={ 0.645000 0.645000 }
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 99 20 8 }
+		color2=rgb { 118 32 18 }
+		texture="ce_dwarf_01.dds"
+		instance={
+			position={ 0.500000 0.515000 }
+			scale={ 0.955000 0.490000 }
+			depth=2.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 210 136 27 }
+		texture="ce_cc_edain_stars_05.dds"
+		instance={
+			position={ 0.310000 0.850000 }
+			scale={ 0.275000 0.275000 }
+			depth=9.010000
+			rotation=30
+		}
+
+		instance={
+			position={ 0.690000 0.850000 }
+			scale={ 0.275000 0.275000 }
+			depth=10.010000
+			rotation=60
+		}
+
+		instance={
+			position={ 0.135000 0.515000 }
+			scale={ 0.275000 0.275000 }
+			depth=11.010000
+		}
+
+		instance={
+			position={ 0.865000 0.515000 }
+			scale={ 0.275000 0.275000 }
+			depth=12.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 110 24 10 }
+		color2=rgb { 216 149 27 }
+		texture="ce_frame_circle_borre_double_knots_03.dds"
+		instance={
+			position={ 0.500000 0.515000 }
+			scale={ 0.735000 0.735000 }
+			depth=3.010000
+			rotation=30
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 89 17 5 }
+		texture="ce_circle_mask.dds"
+		instance={
+			position={ 0.500000 0.515000 }
+			scale={ 0.605000 0.605000 }
+			depth=5.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 94 22 10 }
+		texture="ce_dwarf_12.dds"
+		instance={
+			position={ 0.500000 0.520000 }
+			scale={ 0.370000 0.540000 }
+			depth=1.010000
+		}
+
+	}
+
+}
+
+d_kn_02 = { # house of Sindri the Rich - CoA by AresOrion
+	pattern="pattern_solid.dds"
+	color1=rgb { 37 6 0 }
+	color2=rgb { 37 6 0 }
+	color3=umbar_dark_gold
+	color4=mordor_red
+	colored_emblem={
+		color1=rgb { 210 136 27 }
+		texture="ce_cc_axe_02.dds"
+		instance={
+			position={ 0.400000 0.435000 }
+			scale={ -1.000000 1.000000 }
+			depth=7.010000
+			rotation=330
+		}
+
+		instance={
+			position={ 0.600000 0.435000 }
+			depth=8.010000
+			rotation=30
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 110 24 10 }
+		color2=rgb { 210 136 27 }
+		color3=black
+		texture="ce_dwarven_sword_00.dds"
+		instance={
+			position={ 0.500000 0.420000 }
+			depth=6.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 110 24 10 }
+		texture="ce_circle_mask.dds"
+		instance={
+			position={ 0.500000 0.510000 }
+			scale={ 0.510000 0.510000 }
+			depth=4.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 210 136 27 }
+		texture="ce_khuzdul_s.dds"
+		instance={
+			scale={ 0.645000 0.645000 }
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 99 20 8 }
+		color2=rgb { 118 32 18 }
+		texture="ce_dwarf_01.dds"
+		instance={
+			position={ 0.500000 0.515000 }
+			scale={ 0.955000 0.490000 }
+			depth=2.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 210 136 27 }
+		texture="ce_cc_edain_stars_05.dds"
+		instance={
+			position={ 0.310000 0.850000 }
+			scale={ 0.275000 0.275000 }
+			depth=9.010000
+			rotation=30
+		}
+
+		instance={
+			position={ 0.690000 0.850000 }
+			scale={ 0.275000 0.275000 }
+			depth=10.010000
+			rotation=60
+		}
+
+		instance={
+			position={ 0.135000 0.515000 }
+			scale={ 0.275000 0.275000 }
+			depth=11.010000
+		}
+
+		instance={
+			position={ 0.865000 0.515000 }
+			scale={ 0.275000 0.275000 }
+			depth=12.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 110 24 10 }
+		color2=rgb { 216 149 27 }
+		texture="ce_frame_circle_borre_double_knots_03.dds"
+		instance={
+			position={ 0.500000 0.515000 }
+			scale={ 0.735000 0.735000 }
+			depth=3.010000
+			rotation=30
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 89 17 5 }
+		texture="ce_circle_mask.dds"
+		instance={
+			position={ 0.500000 0.515000 }
+			scale={ 0.605000 0.605000 }
+			depth=5.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 94 22 10 }
+		texture="ce_dwarf_12.dds"
+		instance={
+			position={ 0.500000 0.520000 }
+			scale={ 0.370000 0.540000 }
+			depth=1.010000
+		}
+
+	}
+
+}
+
+d_kn_01 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 68 25 11 }
+ color2 = rgb { 68 25 11 }
+ colored_emblem = {
+  color1 = rgb { 216 153 53 }
+  color2 = rgb { 135 59 30 }
+  texture = "ce_frame_circle_borre_double_knots_03.dds"
+  instance = { position = { 0.5 0.45 } scale = { 0.89 0.89 } }
+ }
+ colored_emblem = {
+  color1 = rgb { 242 192 97 }
+  color2 = rgb { 195 180 157 }
+  color3 = black
+  texture = "ce_scales.dds"
+  instance = { position = { 0.5 0.45 } scale = { 0.56 0.56 } }
+ }
+}
+
+d_kn_03 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 40 36 43 }
+ color2 = rgb { 40 36 43 }
+ colored_emblem = {
+  color1 = rgb { 216 153 53 }
+  color2 = rgb { 135 59 30 }
+  texture = "ce_frame_circle_borre_double_knots_03.dds"
+  instance = { position = { 0.5 0.45 } scale = { 0.89 0.89 } }
+ }
+ colored_emblem = {
+  color1 = rgb { 242 192 97 }
+  color2 = rgb { 195 180 157 }
+  color3 = black
+  texture = "ce_dwarven_sword_00.dds"
+  instance = { position = { 0.5 0.45 } scale = { 0.56 0.56 } }
+ }
+}
+
+d_kn_04 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 37 53 73 }
+ color2 = rgb { 37 53 73 }
+ colored_emblem = {
+  color1 = rgb { 216 153 53 }
+  color2 = rgb { 135 59 30 }
+  texture = "ce_frame_circle_borre_double_knots_03.dds"
+  instance = { position = { 0.5 0.45 } scale = { 0.89 0.89 } }
+ }
+ colored_emblem = {
+  color1 = rgb { 242 192 97 }
+  color2 = rgb { 195 180 157 }
+  color3 = black
+  texture = "ce_dwarven_hammer_00.dds"
+  instance = { position = { 0.5 0.45 } scale = { 0.56 0.56 } }
+ }
+}
+
+d_kn_05 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 70 32 64 }
+ color2 = rgb { 70 32 64 }
+ colored_emblem = {
+  color1 = rgb { 216 153 53 }
+  color2 = rgb { 135 59 30 }
+  texture = "ce_frame_circle_borre_double_knots_03.dds"
+  instance = { position = { 0.5 0.45 } scale = { 0.89 0.89 } }
+ }
+ colored_emblem = {
+  color1 = rgb { 242 192 97 }
+  color2 = rgb { 195 180 157 }
+  color3 = black
+  texture = "ce_gem_diamond_cut_01.dds"
+  instance = { position = { 0.5 0.45 } scale = { 0.56 0.56 } }
+ }
+}

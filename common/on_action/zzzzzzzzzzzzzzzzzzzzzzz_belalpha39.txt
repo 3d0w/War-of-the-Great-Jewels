@@ -1,0 +1,5 @@
+on_game_start_after_lobby = { on_actions = { belalpha39_start } }
+belalpha39_start = { effect = { belalpha39_setup = yes } }
+
+on_death = { on_actions = { belalpha39_feanor_death } }
+belalpha39_feanor_death = { trigger = { this = character:lineoffinwe3 bel1497_early_start_trigger = yes } effect = { belalpha39_feanor_death_news = yes } }

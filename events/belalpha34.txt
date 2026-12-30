@@ -1,0 +1,71 @@
+﻿namespace = belalpha34
+belalpha34.90 = { type = character_event hidden = yes trigger = { NOT = { has_global_variable = bel41_ice } this = character:lineoffinwe5 is_alive = yes } immediate = { belalpha35_clear_story_activities = yes trigger_event = belalpha34.1
+ if = { limit = { NOT = { has_global_variable = belalpha34_meeting_resolved } NOT = { has_global_variable = belalpha33_noldor_settlement } NOT = { has_global_variable = belalpha33_camps_merged } } trigger_event = { id = belalpha34.90 days = 3 } } } }
+belalpha34.1 = { type = character_event hidden = yes trigger = { NOT = { has_global_variable = bel41_ice } this = character:lineoffinwe5 is_alive = yes NOT = { has_global_variable = belalpha34_meeting_resolved } NOT = { has_global_variable = belalpha33_noldor_settlement } NOT = { has_global_variable = belalpha33_camps_merged } } immediate = { if = { limit = { belalpha34_mithrim_reached = yes belalpha34_available = yes }
+ if = { limit = { NOT = { has_character_flag = belalpha33_welcome_seen } } trigger_event = belalpha33.1 }
+ else_if = { limit = { belalpha34_both_ready = yes }
+  if = { limit = { NOT = { has_character_flag = belalpha33_situation_seen } } trigger_event = belalpha33.3 }
+  else = { trigger_event = belalpha34.2 }
+ }
+} } }
+belalpha34.2 = { type = character_event hidden = yes trigger = { this = character:lineoffinwe5 is_alive = yes } immediate = {
+ if = { limit = { character:lineoffinwe3 = { is_alive = no } character:lineoffeanor1 = { is_alive = yes OR = { has_character_flag = belalpha29_serech_ambush has_character_flag = belalpha33_rescued } } }
+  if = { limit = { character:lineoffeanor1 = { belalpha35_maedhros_captive = yes } } belalpha35_queue_rescue = yes }
+  else_if = { limit = { character:lineoffinwe5 = { has_title = title:e_noldor } } character:lineoffinwe5 = { trigger_event = belalpha35.51 } }
+ }
+ else = {
+ if = { limit = { belalpha34_both_ready = yes has_character_flag = belalpha33_situation_seen }
+ if = { limit = { character:lineoffinwe3 = { is_alive = yes } }
+  character:lineoffinwe3 = { if = { limit = { NOT = { has_character_flag = belalpha33_arrival_notice } } trigger_event = belalpha33.10 } }
+ }
+ else_if = { limit = { character:lineoffeanor1 = { is_alive = yes belalpha35_maedhros_captive = yes } }
+  belalpha35_queue_rescue = yes
+ }
+ else_if = { limit = { character:lineoffeanor1 = { is_alive = yes } }
+  character:lineoffeanor1 = { if = { limit = { NOT = { has_character_flag = belalpha33_arrival_notice } } trigger_event = belalpha33.10 } }
+ }
+ else = { trigger_event = belalpha33.22 }
+} 
+ }
+} }
+belalpha34.3 = { type = character_event hidden = yes trigger = { this = character:lineoffinwe5 is_alive = yes NOT = { has_character_flag = belalpha34_response_shown } } immediate = {
+ if = { limit = { character:lineoffinwe3 = { is_alive = no } character:lineoffeanor1 = { is_alive = yes OR = { has_character_flag = belalpha29_serech_ambush has_character_flag = belalpha33_rescued } } }
+  if = { limit = { character:lineoffeanor1 = { belalpha35_maedhros_captive = yes } } belalpha35_queue_rescue = yes }
+  else_if = { limit = { character:lineoffinwe5 = { has_title = title:e_noldor } } character:lineoffinwe5 = { trigger_event = belalpha35.51 } }
+ }
+ else = { if = { limit = { NOT = { has_character_flag = belalpha34_response_shown } } 
+ belalpha35_clear_story_activities = yes if = { limit = { belalpha34_available = no } trigger_event = { id = belalpha34.3 days = 1 } }
+else_if = { limit = { OR = { character:lineoffinwe3 = { is_alive = yes has_character_flag = belalpha33_refused_apology } AND = { character:lineoffinwe3 = { is_alive = no } character:lineoffeanor1 = { has_character_flag = belalpha33_refused_apology } } } } trigger_event = belalpha34.11 }
+else = { trigger_event = belalpha33.20 } 
+  } }
+} }
+belalpha34.11 = { type = character_event theme = elven title = belalpha34.11.t desc = belalpha34.11.desc
+ override_background = { reference = army_camp } left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = character:lineoffeanor1 }
+trigger = { this = character:lineoffinwe5 is_alive = yes NOT = { has_character_flag = belalpha34_response_shown } }
+immediate = { add_character_flag = belalpha34_response_shown }
+option = { name = belalpha34.11.a hidden_effect = { trigger_event = { id = belalpha34.30 days = 1 } }  show_as_tooltip = {
+ if = { limit = { wotgj_va_brothers_pov = yes } wotgj_va_fingolfin_preview = yes }
+ else_if = { limit = { title:c_bel_barad_eithel = { OR = { holder = character:lineoffinwe3 holder = character:lineoffeanor1 } } } get_title = title:d_bel_hithlum get_title = title:c_bel_0017 }
+ else = { get_title = title:d_bel_barad_eithel get_title = title:c_bel_barad_eithel }
+ change_government = elven_government
+ }}
+}
+belalpha34.30 = { type = character_event hidden = yes trigger = { this = character:lineoffinwe5 is_alive = yes NOT = { has_global_variable = belalpha34_meeting_resolved } } immediate = { if = { limit = { belalpha34_available = no } trigger_event = { id = belalpha34.30 days = 1 } }
+ else = { belalpha34_independent_noldor = yes } } }
+belalpha34.20 = { type = character_event theme = elven title = belalpha34.20.t desc = belalpha34.20.desc
+ override_background = { reference = army_camp } left_portrait = { character = root animation = personality_honorable }
+ right_portrait = { character = character:lineoffeanor1 }
+trigger = { is_alive = yes is_imprisoned = no has_character_flag = belalpha34_home_choice_pending }
+option = { name = belalpha34.20.a ai_chance = { base = 0 }
+ hidden_effect = { remove_character_flag = belalpha34_home_choice_pending add_character_flag = belalpha34_arc_closed belalpha29_end_pursuit = yes character:bel26_melkor = { trigger_event = { id = belalpha31.14 days = 1 } } character:lineoffinwe5 = { trigger_event = { id = belalpha34.1 days = 1 } } }
+ }
+ option = { name = belalpha29.initial_barad.a ai_chance = { base = 100 } trigger = {
+  OR = {
+   AND = { wotgj_himring_route = yes wotgj_himring_available = yes }
+   AND = { wotgj_himring_route = no belalpha29_barad_available = yes }
+  }
+ }
+ belalpha29_begin_barad = yes hidden_effect = { character:bel26_melkor = { trigger_event = { id = belalpha31.14 days = 1 } } }
+ }
+}

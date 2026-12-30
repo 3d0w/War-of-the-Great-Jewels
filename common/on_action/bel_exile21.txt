@@ -1,0 +1,65 @@
+﻿bel_exile21_broadcast = {
+ effect = { every_player = { trigger_event = bel_exile21.1 } }
+}
+
+on_army_enter_province = { on_actions = { bel_exile21_army } }
+on_combat_unit_join_side = { on_actions = { bel_exile21_army } }
+bel_exile21_army = {
+ trigger = {
+  bel_pre_exile_bookmark = yes NOT = { has_global_variable = bel_exile21_departed }
+  scope:army.army_owner ?= character:lineoffinwe5
+ }
+ effect = { scope:army = { every_army_maa_regiment = { bel_exile21_track_regiment = yes } } }
+}
+
+on_combat_start = { on_actions = { bel_exile21_combat } }
+bel_exile21_combat = {
+ trigger = {
+  bel_pre_exile_bookmark = yes NOT = { has_global_variable = bel_exile21_departed }
+  character:lineoffinwe5 ?= { any_army = { is_army_in_combat = yes } }
+ }
+ effect = {
+  character:lineoffinwe5 = { every_army = { limit = { is_army_in_combat = yes } every_army_maa_regiment = { bel_exile21_track_regiment = yes } } }
+ }
+}
+
+# Only catch up an old 1490 save where the original princes still hold their starting seats.
+quarterly_playable_pulse = { on_actions = { bel_exile21_resume } }
+bel_exile21_resume = {
+ trigger = {
+  is_ai = no bel_pre_exile_bookmark = yes has_global_variable = bel_dark_trees_fallen
+  OR = {
+   AND = {
+    NOT = { has_global_variable = bel_exile21_departed } has_dlc_feature = roads_to_power
+    title:k_tirion.holder ?= character:lineoffinwe5 title:c_valinor_1.holder ?= character:lineoffinwe5
+    title:c_formenos.holder ?= character:lineoffinwe3
+   }
+   AND = {
+    NOT = { has_global_variable = bel_exile21_angband_announced }
+    has_global_variable = bel_return_surrendered
+    character:bel26_melkor ?= {
+     is_alive = yes var:bel_return_stage ?= flag:finished has_title = title:c_bel_0470
+     capital_county ?= title:c_bel_0470
+    }
+   }
+  }
+ }
+ effect = {
+  if = {
+   limit = {
+    title:k_tirion.holder ?= character:lineoffinwe5 title:c_valinor_1.holder ?= character:lineoffinwe5
+    title:c_formenos.holder ?= character:lineoffinwe3
+   }
+   bel_exile21_departure = yes
+  }
+  character:bel26_melkor ?= {
+   if = {
+    limit = {
+     var:bel_return_stage ?= flag:finished has_title = title:c_bel_0470 capital_county ?= title:c_bel_0470
+     has_global_variable = bel_return_surrendered
+    }
+    bel_exile21_angband = yes
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+﻿# The status corrections must run after history, when title transfers resolve.
+bel124_116_complete_setup = {
+ character:bel08_annael ?= {
+  if = { limit = { is_alive = yes is_landed = yes NOT = { liege = character:lineoffinwe5 } } belalpha33_vassalize = { LORD = lineoffinwe5 } }
+ }
+ character:lineofguilin1 ?= {
+  if = { limit = { is_alive = yes has_title = title:d_bel_taur_en_faroth }
+   set_primary_title_to = title:d_bel_taur_en_faroth
+   set_capital_county = title:c_bel_0165
+   if = { limit = { NOT = { liege = character:lineoffinarfin1 } } belalpha33_vassalize = { LORD = lineoffinarfin1 } }
+  }
+ }
+ character:lineofeol ?= {
+  if = { limit = { is_alive = yes has_title = title:d_bel_nan_elmoth }
+   set_primary_title_to = title:d_bel_nan_elmoth
+   set_capital_county = title:c_bel_0001
+   bel124_116_restore_independence = yes
+  }
+ }
+ character:bel124_eldran_ii ?= {
+  if = { limit = { is_alive = yes has_title = title:d_mount_dolmed }
+   set_primary_title_to = title:d_mount_dolmed
+   set_capital_county = title:c_lugnaurdsir
+   bel124_116_restore_independence = yes
+  }
+ }
+
+ title:c_bel_0094 = {
+  if = { limit = { NOT = { holder = character:k_wastelands_holder } } make_settlement_county_wilderness = { COUNTY = this } }
+ }
+ province:8355 = {
+  if = { limit = { NOT = { has_building = belalpha33_vinyamar } }
+   add_special_building_slot = belalpha33_vinyamar
+   add_special_building = belalpha33_vinyamar
+  }
+ }
+ # Both Noldorin passes are underground. The terrain-aware helper preserves their existing ranks.
+ if = {
+  limit = { title:c_bel_annon_eithel.holder = character:lineoffinwe5 }
+  province:10457 = { kn_set_elven_holding_type = yes }
+ }
+ if = {
+  limit = { title:c_bel_0541.holder = character:lineoffingolfin2 }
+  province:8403 = {
+   kn_set_elven_holding_type = yes
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = bel1112_orfalch_gates }
+   if = { limit = { NOT = { has_building = bel1112_orfalch_gates } } add_special_building = bel1112_orfalch_gates }
+  }
+ }
+
+ belalpha12_trade_initial = yes
+ belalpha3_assign_artifacts = yes
+ belalpha8_early_artifacts = yes
+ belalpha9_belegost_nimphelos = yes
+ belalpha11_grond = yes
+ bel1497_setup_silmarils = yes
+ bel1111_noldor_throne = yes
+ bel124_116_eol_blades = yes
+ bel124_116_raise_hosts = yes
+}
+
+bel124_116_restore_independence = {
+ if = { limit = { is_independent_ruler = no }
+  create_title_and_vassal_change = { type = independency save_scope_as = bel124_independence add_claim_on_loss = no }
+  becomes_independent = { change = scope:bel124_independence }
+  resolve_title_and_vassal_change = scope:bel124_independence
+ }
+}
+
+bel124_116_raise_hosts = {
+ character:lineoffinwe5 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel125_host_fingolfin SWORDS = 792 CAVALRY = 280 } }
+ }
+ character:lineoffeanor1 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel125_host_maedhros SWORDS = 544 CAVALRY = 160 } }
+ }
+ character:lineoffingolfin1 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_fingon SWORDS = 170 CAVALRY = 50 } }
+ }
+ character:lineoffingolfin2 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel125_host_turgon SWORDS = 408 CAVALRY = 120 } }
+ }
+ character:lineoffinarfin1 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_finrod SWORDS = 408 CAVALRY = 120 } }
+ }
+ character:lineoffinarfin2 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_angrod SWORDS = 102 CAVALRY = 30 } }
+ }
+ character:lineoffinarfin4 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_aegnor SWORDS = 102 CAVALRY = 30 } }
+ }
+ character:lineoffeanor2 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_feanorians SWORDS = 102 CAVALRY = 30 } }
+ }
+ character:lineoffeanor3 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_feanorians SWORDS = 102 CAVALRY = 30 } }
+ }
+ character:lineoffeanor4 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_feanorians SWORDS = 102 CAVALRY = 30 } }
+ }
+ character:lineoffeanor6 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_feanorians SWORDS = 102 CAVALRY = 30 } }
+ }
+ character:lineoffeanor8 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_feanorians SWORDS = 102 CAVALRY = 30 } }
+ }
+ character:lineoffeanor9 ?= {
+  if = { limit = { is_alive = yes is_landed = yes } bel124_116_noldor_host = { NAME = bel124_host_feanorians SWORDS = 102 CAVALRY = 30 } }
+ }
+ character:lineofelwe1 ?= {
+  if = { limit = { is_alive = yes is_landed = yes NOT = { has_character_flag = bel124_116_host } }
+   bel1203_spawn_thingol_host = yes
+   add_character_flag = bel124_116_host
+  }
+ }
+}
+
+bel124_116_noldor_host = {
+ if = { limit = { NOT = { has_character_flag = bel124_116_host } }
+  clear_saved_scope = bel34_new_host
+  add_character_flag = bel126_issued_host
+  set_variable = { name = bel126_issue_noldor_swordsmen value = { value = $SWORDS$ multiply = 25 multiply = bel33_good_host_factor round = yes } }
+  set_variable = { name = bel126_issue_noldor_cavalry value = { value = $CAVALRY$ multiply = 15 add = { value = $SWORDS$ multiply = 25 } multiply = bel33_good_host_factor round = yes subtract = { value = $SWORDS$ multiply = 25 multiply = bel33_good_host_factor round = yes } } }
+  spawn_army = { save_scope_as = bel34_new_host
+   location = capital_province
+   name = $NAME$
+   uses_supply = no
+   inheritable = yes
+   men_at_arms = { type = noldor_swordsmen men = var:bel126_issue_noldor_swordsmen }
+   men_at_arms = { type = noldor_cavalry men = var:bel126_issue_noldor_cavalry }
+  }
+  bel34_remember_host = yes
+  clear_saved_scope = bel34_new_host
+  add_character_flag = bel124_116_host
+ }
+}

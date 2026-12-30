@@ -1,0 +1,4 @@
+namespace = belalpha7_setup
+belalpha7_setup.1 = { type = character_event hidden = yes trigger = { bel1497_early_start_trigger = yes } immediate = {
+ if = { limit = { game_start_date = 4972.1.1 } belalpha3_assign_artifacts = yes }
+} }

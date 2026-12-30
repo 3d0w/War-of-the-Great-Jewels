@@ -1,0 +1,48 @@
+﻿belalpha28_setup_camps = {
+ if = { limit = { bel1497_early_start_trigger = yes has_dlc_feature = roads_to_power }
+ character:lineofthrar0e = {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_thrar NOT = { has_character_flag = belalpha28_camp_initialized } }
+   change_government = landless_adventurer_government
+   set_primary_title_to = title:d_laamp_belalpha28_thrar
+   add_realm_law = landless_adventurer_succession_law
+   domicile ?= { move_domicile = title:c_gundabad.title_province }
+   add_character_flag = belalpha28_camp_initialized
+   dynasty = { every_dynasty_member = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } character:lineofthrar0e = { add_courtier = prev } } }
+   spouse ?= { if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } character:lineofthrar0e = { add_courtier = prev } } }
+  }
+ }
+ character:lineoftareg = {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_tareg } bel118_tareg_companions = yes }
+  if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = belalpha28_camp_initialized } }
+   change_government = landless_adventurer_government
+   set_primary_title_to = title:d_laamp_belalpha28_tareg
+   add_realm_law = landless_adventurer_succession_law
+   domicile ?= { move_domicile = title:c_pal_007.title_province }
+   add_character_flag = belalpha28_camp_initialized
+  }
+ }
+ }
+}
+belalpha28_tareg_host = {
+ character:lineoftareg = {
+  if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = belalpha28_tareg_host } }
+   clear_saved_scope = bel34_new_host
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_avarin_archers value = { value = 2000 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel126_issue_avarin_heavy_infantry value = { value = 1500 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel126_issue_avarin_skirmishers value = { value = 1000 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel126_issue_avarin_pikemen value = { value = 500 multiply = bel33_good_host_factor round = yes } }
+   spawn_army = { save_scope_as = bel34_new_host
+    name = belalpha28_tareg_host location = province:9832 origin = province:9832
+    uses_supply = no inheritable = yes
+    men_at_arms = { type = avarin_archers men = var:bel126_issue_avarin_archers }
+    men_at_arms = { type = avarin_heavy_infantry men = var:bel126_issue_avarin_heavy_infantry }
+    men_at_arms = { type = avarin_skirmishers men = var:bel126_issue_avarin_skirmishers }
+    men_at_arms = { type = avarin_pikemen men = var:bel126_issue_avarin_pikemen }
+   }
+   bel34_remember_host = yes
+   clear_saved_scope = bel34_new_host
+   add_character_flag = belalpha28_tareg_host
+  }
+ }
+}

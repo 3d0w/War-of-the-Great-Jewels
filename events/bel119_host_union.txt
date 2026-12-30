@@ -1,0 +1,6 @@
+﻿namespace = bel119_host_union
+bel119_host_union.1 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes exists = domicile has_character_flag = bel119_merge_check_pending has_variable = bel119_merge_expected_strength }
+ immediate = { bel119_merge_verify = yes }
+}

@@ -1,0 +1,38 @@
+belalpha23_linhithui_ambush = {
+ icon = county_conquest_cb group = event ai = no allow_hostages = no truce_days = 0
+ allowed_for_character = { this = character:bel26_melkor }
+ allowed_against_character = { this = character:lineoffinwe3 }
+ cost = { prestige = { value = 0 } }
+ on_declaration = { hidden_effect = { on_declared_war_play_music = yes } }
+ on_victory = {
+ hidden_effect = { belalpha23_clear_ambush = yes }
+ character:lineoffeanor1 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+ character:lineoffeanor2 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+ character:lineoffeanor3 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+ character:lineoffeanor4 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+ character:lineoffeanor6 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+ character:lineoffeanor8 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+ character:lineoffeanor9 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+ character:lineoffinwe3 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = character:bel26_melkor } } }
+}
+ on_defeat = { hidden_effect = {
+  belalpha23_clear_ambush = yes
+  scope:defender = {
+   if = {
+    limit = { is_alive = yes OR = { is_ai = yes has_character_flag = belalpha23_ambush_won } }
+    add_character_flag = belalpha23_ambush_won
+    trigger_event = { id = belalpha23.3 days = 1 }
+   }
+  }
+ } }
+ on_white_peace = { hidden_effect = { belalpha23_clear_ambush = yes } }
+ on_invalidated = { hidden_effect = { belalpha23_clear_ambush = yes } }
+ on_primary_attacker_death = inherit on_primary_defender_death = inherit
+ attacker_allies_inherit = no defender_allies_inherit = no
+ war_name = "belalpha23_ambush_war" cb_name = "belalpha23_linhithui_ambush"
+ white_peace_possible = no
+ attacker_ticking_warscore = 0 defender_ticking_warscore = 0
+ max_attacker_score_from_battles = 100 max_defender_score_from_battles = 100
+ attacker_score_from_battles_scale = 100 defender_score_from_battles_scale = 100
+ landless_attacker_needs_armies = no
+}

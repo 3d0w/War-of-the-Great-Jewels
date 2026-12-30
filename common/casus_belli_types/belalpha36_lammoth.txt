@@ -1,0 +1,20 @@
+belalpha36_lammoth_ambush = {
+ icon = county_conquest_cb group = event ai = no allow_hostages = no truce_days = 0
+ allowed_for_character = { has_title = title:k_bel_angband }
+ allowed_against_character = { this = character:lineoffinwe5 }
+ cost = { prestige = { value = 0 } }
+ on_victory = { hidden_effect = { belalpha36_clear_lammoth = yes belalpha36_lammoth_defeat = yes }  hidden_effect = { character:bel26_melkor = { if = { limit = { is_alive = yes is_ai = no } trigger_event = { id = belalpha39.23 days = 1 } } } } }
+ on_defeat = { hidden_effect = {
+  belalpha36_clear_lammoth = yes
+  character:lineoffinwe5 = { if = { limit = { is_alive = yes } trigger_event = { id = belalpha36.11 days = 1 } } }
+ }  hidden_effect = { character:bel26_melkor = { if = { limit = { is_alive = yes is_ai = no } trigger_event = { id = belalpha39.24 days = 1 } } } } }
+ on_white_peace = { hidden_effect = { belalpha36_clear_lammoth = yes character:lineoffinwe5 = { trigger_event = { id = belalpha36.14 days = 1 } } }  hidden_effect = { character:bel26_melkor = { if = { limit = { is_alive = yes is_ai = no } trigger_event = { id = belalpha39.25 days = 1 } } } } }
+ on_invalidated = { hidden_effect = { belalpha36_clear_lammoth = yes character:lineoffinwe5 = { if = { limit = { is_alive = yes } trigger_event = { id = belalpha36.14 days = 1 } } } }  hidden_effect = { character:bel26_melkor = { if = { limit = { is_alive = yes is_ai = no } trigger_event = { id = belalpha39.25 days = 1 } } } } }
+ on_primary_attacker_death = inherit on_primary_defender_death = inherit
+ attacker_allies_inherit = no defender_allies_inherit = no
+ war_name = belalpha36_lammoth_war cb_name = belalpha36_lammoth_ambush
+ white_peace_possible = no attacker_ticking_warscore = 0 defender_ticking_warscore = 0
+ max_attacker_score_from_battles = 100 max_defender_score_from_battles = 100
+ attacker_score_from_battles_scale = 100 defender_score_from_battles_scale = 100
+ landless_attacker_needs_armies = no
+}

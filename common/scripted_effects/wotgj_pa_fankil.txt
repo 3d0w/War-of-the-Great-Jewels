@@ -1,0 +1,303 @@
+﻿
+wotgj_pa_dispatch_offer = {
+ if = { limit = { wotgj_pa_dispatch_pending = yes NOT = { has_global_variable = wotgj_pa_asked } }
+  set_global_variable = { name = wotgj_pa_asked value = yes days = 120 }
+  character:bel26_melkor = { trigger_event = wotgj_pa.6 }
+ }
+}
+# The host leaves Angband. The independent lordship begins only at the Halls.
+wotgj_pa_order = {
+ set_global_variable = wotgj_pa_ordered
+ set_global_variable = { name = bel117_orcs_requested value = $COUNT$ }
+ capital_province = { set_global_variable = { name = wotgj_pa_north_base value = this } }
+ character:bel_awake_fankil = { wotgj_pa_depart = yes }
+}
+wotgj_pa_depart = {
+ if = { limit = { NOR = { has_global_variable = wotgj_pa_marching has_global_variable = wotgj_pa_at_echo } is_landed = no }
+  if = { limit = { NOT = { bel133_available_at_camp = yes } }
+   trigger_event = { id = wotgj_pa.7 days = 14 }
+  }
+  else = {
+   if = { limit = { is_ruler = no }
+    if = { limit = { character:bel26_melkor ?= { is_alive = yes is_landed = yes } }
+     bel_exile21_join = { LEADER = character:bel26_melkor }
+    }
+    set_location = { location = global_var:wotgj_pa_north_base stick_to_location = no }
+    create_adventurer_title = {
+     holder = character:bel_awake_fankil name = bel_palisor_orc_host article = DEFAULT_TITLE_NAME_ARTICLE
+     save_scope_as = wotgj_pa_north_camp
+    }
+    scope:wotgj_pa_north_camp ?= {
+     create_landless_adventurer_title_history_effect = yes
+     set_variable = bel133_story_title
+     set_variable = { name = adventurer_creation_reason value = flag:historical }
+     set_coa = character:bel_awake_fankil.house
+     set_capital_county = global_var:wotgj_pa_north_base.county
+    }
+    if = { limit = { exists = scope:wotgj_pa_north_camp has_title = scope:wotgj_pa_north_camp }
+     change_government = landless_adventurer_government
+     set_primary_title_to = scope:wotgj_pa_north_camp
+     set_variable = { name = wotgj_pa_north_title value = scope:wotgj_pa_north_camp }
+    }
+   }
+   if = { limit = { exists = var:wotgj_pa_north_title has_title = var:wotgj_pa_north_title domicile ?= { is_domicile_type = camp } }
+    set_global_variable = wotgj_pa_marching
+    if = { limit = { has_variable = wotgj_pa_attempts } remove_variable = wotgj_pa_attempts }
+    domicile = { move_domicile = global_var:wotgj_pa_north_base change_provisions = max_provisions }
+    bel133_sync_home = yes
+    # Payment only after the actual camp is ready, once, on the issuing ruler.
+    character:bel26_melkor ?= {
+     if = { limit = { is_alive = yes global_var:bel117_orcs_requested = 50000 } remove_short_term_gold = 10000 }
+     else_if = { limit = { is_alive = yes global_var:bel117_orcs_requested = 25000 } remove_short_term_gold = 5000 }
+    }
+    wotgj_pa_raise_host = yes
+    belalpha38_prepare_story_travel = yes
+    bel136_journey = { DEST = province:10885 ROUTE = wotgj_pa_echo }
+   }
+   else = {
+    if = { limit = { NOT = { has_variable = wotgj_pa_attempts } }
+     set_variable = { name = wotgj_pa_attempts value = 0 }
+    }
+    if = { limit = { var:wotgj_pa_attempts < 5 }
+     change_variable = { name = wotgj_pa_attempts add = 1 }
+     trigger_event = { id = wotgj_pa.7 days = 2 }
+    }
+   }
+  }
+ }
+}
+wotgj_pa_column = {
+ if = { limit = { this = character:bel_awake_fankil exists = location has_variable = wotgj_pa_north_title }
+  location = { save_scope_as = wotgj_pa_road }
+  every_army = {
+   limit = { army_owner = character:bel_awake_fankil is_army_in_combat = no NOT = { location ?= scope:wotgj_pa_road } }
+   set_army_location = scope:wotgj_pa_road
+  }
+ }
+}
+# The travel callback has already released its route. Both the traveller
+# and the original camp have to be in the Halls before anything is granted.
+wotgj_pa_echo_arrival = {
+ if = {
+  limit = {
+   this = character:bel_awake_fankil is_alive = yes is_imprisoned = no
+   wotgj_pa_bookmarks = yes has_global_variable = wotgj_pa_ordered
+   has_global_variable = wotgj_pa_marching
+   NOT = { has_character_flag = wotgj_pa_echo_settled }
+   exists = var:wotgj_pa_north_title has_title = var:wotgj_pa_north_title
+   domicile ?= { is_domicile_type = camp }
+   bel136_at_destination = { DEST = province:10885 }
+  }
+  if = { limit = { NOT = { has_global_variable = wotgj_pa_at_echo } }
+   wotgj_pa_resume_early_prologue = yes
+   wotgj_pa_column = yes
+   set_global_variable = wotgj_pa_at_echo
+   remove_global_variable = wotgj_pa_north_base
+  }
+  # A settlement founded by somebody else during the march takes priority.
+  if = {
+   limit = {
+    title:c_bel166_echo_01 = { bel_return_free_seat = yes is_wastelands = yes }
+    title:b_bel166_echo_01 = { bel_awake_empty_title = yes }
+    province:10885 = { has_holding_type = wastelands_holding }
+   }
+   wotgj_pa_found_echo = yes
+  }
+ }
+}
+
+# The two outer halls are independent grants. A settlement or occupation
+# on one flank cannot invalidate the other or displace another ruler.
+wotgj_pa_echo_side_hall = {
+ if = {
+  limit = {
+   title:$COUNTY$ = { bel_return_free_seat = yes is_wastelands = yes }
+   title:$BARONY$ = { bel_awake_empty_title = yes }
+   province:$HALL$ = { has_holding_type = wastelands_holding }
+  }
+  create_title_and_vassal_change = { type = returned save_scope_as = wotgj_pa_side_grant add_claim_on_loss = no }
+  title:$COUNTY$ = {
+   change_title_holder = { holder = character:bel_awake_fankil change = scope:wotgj_pa_side_grant }
+  }
+  title:$BARONY$ = {
+   change_title_holder = { holder = character:bel_awake_fankil change = scope:wotgj_pa_side_grant }
+  }
+  resolve_title_and_vassal_change = scope:wotgj_pa_side_grant
+  # The same immediate, unheld-title fallback used for Kheled-Nâla.
+  wpc_kn_finish_title = { SEAT = $COUNTY$ }
+  wpc_kn_finish_title = { SEAT = $BARONY$ }
+  if = {
+   limit = { has_title = title:$COUNTY$ has_title = title:$BARONY$ }
+   title:$COUNTY$ = {
+    bel125_set_colony_population = { RULER = character:bel_awake_fankil }
+    set_county_faith = faith:dark_worship
+   }
+   province:$HALL$ = {
+    if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+    if = { limit = { NOT = { has_building_or_higher = dwarven_depths_02 } } add_building = dwarven_depths_02 }
+   }
+   title:$BARONY$ = { set_capital_barony = yes }
+  }
+ }
+}
+
+# Character scope. Only the march in 1490/1495 grants the Echo duchy and
+# the vacant crown. The 116 bookmark retains its own distribution.
+# Resolve ownership before closing the LAAMP or altering the wilderness.
+wotgj_pa_found_echo = {
+ every_courtier = { add_to_list = wotgj_pa_echo_followers }
+ # A wilderness settlement, like RiE colonisation. A normal grant from
+ # the wilderness holder can be taken back by lotr_on_title_gain.
+ if = { limit = { NOT = { has_variable = grant_wilderness_titles } }
+  set_variable = { name = grant_wilderness_titles value = yes days = 1 }
+ }
+ create_title_and_vassal_change = { type = returned save_scope_as = wotgj_pa_echo_grant add_claim_on_loss = no }
+ title:c_bel166_echo_01 = {
+  change_title_holder = { holder = character:bel_awake_fankil change = scope:wotgj_pa_echo_grant take_baronies = yes }
+ }
+ title:b_bel166_echo_01 = {
+  change_title_holder = { holder = character:bel_awake_fankil change = scope:wotgj_pa_echo_grant }
+ }
+ resolve_title_and_vassal_change = scope:wotgj_pa_echo_grant
+ if = {
+  limit = { has_title = title:c_bel166_echo_01 has_title = title:b_bel166_echo_01 }
+  if = { limit = { NOT = { has_trait = maiar } } add_trait = maiar }
+  if = { limit = { NOT = { culture = culture:maiar_fallen } } set_culture = culture:maiar_fallen }
+  if = { limit = { NOT = { faith = faith:dark_worship } } set_character_faith = faith:dark_worship }
+  title:c_bel166_echo_01 = {
+   bel125_set_colony_population = { RULER = character:bel_awake_fankil }
+   set_county_faith = faith:dark_worship
+  }
+  province:10885 = { set_holding_type = dwarven_holding }
+  title:b_bel166_echo_01 = { set_capital_barony = yes }
+
+  # The host belongs to Fankil, with 10885 as its origin since departure.
+  # Keep its original regiments, including any disbanded reserves and losses.
+  bel134_close_at_home = { COUNTY = title:c_bel166_echo_01 }
+  if = { limit = { any_held_title = { has_variable = adventurer_creation_reason } }
+   destroy_laamp_effect = { ADVENTURER = character:bel_awake_fankil }
+  }
+  if = { limit = { exists = var:wotgj_pa_north_title has_title = var:wotgj_pa_north_title }
+   destroy_title = var:wotgj_pa_north_title
+  }
+  remove_variable = wotgj_pa_north_title
+  change_government = feudal_government
+  # Award the duchy after closing the adventurer title of the same rank.
+  wotgj_pa_echo_side_hall = { COUNTY = c_bel166_echo_02 BARONY = b_bel166_echo_02 HALL = 10886 }
+  wotgj_pa_echo_side_hall = { COUNTY = c_bel166_echo_03 BARONY = b_bel166_echo_03 HALL = 10887 }
+  wpc_kn_finish_title = { SEAT = d_bel166_echo }
+  # Grant just the crown. The Ash duchy and its people are outside this settlement.
+  wpc_kn_finish_title = { SEAT = k_bel166_palisor_depths }
+  if = { limit = { has_title = title:k_bel166_palisor_depths } set_primary_title_to = title:k_bel166_palisor_depths }
+  else_if = { limit = { highest_held_title_tier = tier_duchy has_title = title:d_bel166_echo } set_primary_title_to = title:d_bel166_echo }
+  else_if = { limit = { highest_held_title_tier = tier_county } set_primary_title_to = title:c_bel166_echo_01 }
+  every_in_list = {
+   list = wotgj_pa_echo_followers
+   limit = { is_alive = yes is_ruler = no is_imprisoned = no NOT = { is_courtier_of = character:bel_awake_fankil } }
+   character:bel_awake_fankil = { add_courtier = prev }
+  }
+  add_character_flag = wotgj_pa_echo_settled
+  bel134_finish_settlement = { COUNTY = title:c_bel166_echo_01 }
+  wpc_fankil_arrival_gold = yes
+  wotgj_pa_echo_terms = yes
+  if = { limit = { has_title = title:k_bel166_palisor_depths has_dlc_feature = royal_court }
+   trigger_event = { on_action = wpc_fankil_banners days = 3 }
+  }
+  # Only an unresolved grant can schedule the next-day confirmation.
+  if = { limit = { NOT = { has_character_flag = wpc_free_echo_founder } }
+   trigger_event = { on_action = wotgj_pa_echo_terms_check days = 1 }
+  }
+  remove_global_variable = wotgj_pa_marching
+  province:10885 = {
+   # A campaign begun before the new province history can still be on the march.
+   if = { limit = { NOT = { has_province_modifier = mining_iron_province_modifier } } add_province_modifier = mining_iron_province_modifier }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+   if = { limit = { NOT = { has_building_or_higher = slave_mines_01 } } add_building = slave_mines_01 }
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = bel166_pits_of_fankil_01 }
+  }
+  # The adventurer camp is closed. The new journey is personal.
+  # The special slot stays empty until the Goblins build the Pits.
+  wpc_schedule_visit = yes
+ }
+}
+
+# Complete the initial independence transaction only. Later diplomacy is free.
+# The separate 116 survival rule and the later battle keep their own outcomes.
+wotgj_pa_echo_terms = {
+ if = {
+  limit = {
+   wotgj_pa_bookmarks = yes this = character:bel_awake_fankil
+   is_alive = yes has_character_flag = wotgj_pa_echo_settled
+   has_title = title:c_bel166_echo_01
+   NOR = { has_global_variable = wpc_oath has_character_flag = wpc_free_echo_founder }
+  }
+  if = { limit = { exists = liege }
+   create_title_and_vassal_change = { type = independency save_scope_as = wotgj_pa_echo_freedom add_claim_on_loss = no }
+   becomes_independent = { change = scope:wotgj_pa_echo_freedom }
+   resolve_title_and_vassal_change = scope:wotgj_pa_echo_freedom
+  }
+  if = { limit = { is_tributary = yes } end_tributary = yes }
+  if = { limit = { is_allied_to = character:bel26_melkor } break_alliance = character:bel26_melkor }
+  if = {
+   limit = {
+    is_independent_ruler = yes is_tributary = no
+    NOR = { exists = liege is_allied_to = character:bel26_melkor }
+   }
+   add_character_flag = wpc_free_echo_founder
+  }
+ }
+}
+
+wotgj_pa_raise_host = {
+ if = {
+  limit = { this = character:bel_awake_fankil has_variable = wotgj_pa_north_title NOT = { has_character_flag = bel120_fankil_host_raised } }
+  add_character_flag = bel120_fankil_host_raised
+  belalpha38_evil_difficulty = yes
+  if = {
+   limit = { global_var:bel117_orcs_requested = 50000 }
+   spawn_army = {
+    name = bel_palisor_orc_host location = global_var:wotgj_pa_north_base origin = province:10885
+    uses_supply = no inheritable = yes
+    men_at_arms = { type = belalpha16_orc_rabble men = { value = 16000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_warriors men = { value = 12000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_archers men = { value = 10000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_pikemen men = { value = 4800 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_trackers men = { value = 3200 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_wargrider_scouts men = { value = 2800 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_angband_trolls men = { value = 1080 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = bel1113_angband_siege_tower men = { value = 120 multiply = bel33_evil_host_factor round = yes } }
+   }
+  }
+  else_if = {
+   limit = { global_var:bel117_orcs_requested = 25000 }
+   spawn_army = {
+    name = bel_palisor_orc_host location = global_var:wotgj_pa_north_base origin = province:10885
+    uses_supply = no inheritable = yes
+    men_at_arms = { type = belalpha16_orc_rabble men = { value = 8000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_warriors men = { value = 6000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_archers men = { value = 5000 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_pikemen men = { value = 2400 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_orc_trackers men = { value = 1600 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_wargrider_scouts men = { value = 1400 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = belalpha16_angband_trolls men = { value = 540 multiply = bel33_evil_host_factor round = yes } }
+    men_at_arms = { type = bel1113_angband_siege_tower men = { value = 60 multiply = bel33_evil_host_factor round = yes } }
+   }
+  }
+ }
+}
+
+# New starts pay at settlement. A march already completed in an earlier
+# version can still use the one-off check before the public announcement.
+wpc_fankil_arrival_gold = {
+ if = {
+  limit = {
+   wotgj_pa_bookmarks = yes
+   this = character:bel_awake_fankil
+   has_title = title:c_bel166_echo_01
+   has_character_flag = wotgj_pa_echo_settled
+   NOT = { has_character_flag = bel_palisor_starting_gold }
+  }
+  add_gold = { value = 1000 subtract = gold }
+  add_character_flag = bel_palisor_starting_gold
+ }
+}

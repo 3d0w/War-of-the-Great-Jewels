@@ -1,0 +1,18 @@
+﻿bel129_keep_angaladh_alliance = {
+ character:bel129_elinel ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    character:lineoflenwe1 ?= { is_alive = yes is_landed = yes }
+    NOT = { is_allied_to = character:lineoflenwe1 }
+    NOT = { is_at_war_with = character:lineoflenwe1 }
+   }
+   create_alliance = {
+    target = character:lineoflenwe1
+    allied_through_owner = character:bel129_elinel
+    allied_through_target = character:lineoflenwe1
+   }
+  }
+ }
+}

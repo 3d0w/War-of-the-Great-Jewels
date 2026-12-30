@@ -1,0 +1,61 @@
+﻿# The Wards follow the reigning keeper and cover only the original forest.
+bel159_wards_active = {
+ game_start_date = 5118.3.20
+ NOT = { has_global_variable = bel159_wards_lifted }
+ exists = title:k_pal_avari.holder
+ title:k_pal_avari.holder = { is_alive = yes bel160_ward_keeper = yes }
+}
+
+bel159_inside_wards = {
+ exists = location
+ location = { geographical_region = bel159_wards_region }
+}
+
+# As in Doriath, the veil bars contact into the forest from outside, not outbound contact.
+bel159_wards_contact_allowed = {
+ trigger_if = {
+  limit = { bel159_wards_active = yes exists = $ACTOR$ exists = $TARGET$ }
+  custom_tooltip = {
+   text = bel159_wards_contact_tt
+   OR = {
+    $TARGET$ = { bel159_inside_wards = no }
+    $ACTOR$ = { bel159_inside_wards = yes }
+   }
+  }
+ }
+}
+
+# Title scope, also used in claim selection for each title in a joint claim.
+bel159_wards_target_title = {
+ OR = {
+  AND = {
+   tier <= tier_county
+   title_province = { geographical_region = bel159_wards_region }
+  }
+  AND = {
+   tier >= tier_duchy
+   any_de_jure_county = { title_province = { geographical_region = bel159_wards_region } }
+  }
+ }
+}
+
+# Only checked on declaration. Peace negotiations have no Wards condition.
+bel159_wards_war_allowed = {
+ trigger_if = {
+  limit = { bel159_wards_active = yes exists = scope:attacker exists = scope:defender }
+  custom_tooltip = {
+   text = bel159_wards_war_tt
+   OR = {
+    scope:attacker = { bel159_inside_wards = yes }
+    AND = {
+     exists = scope:target
+     scope:target = { bel159_wards_target_title = no }
+    }
+    AND = {
+     NOT = { exists = scope:target }
+     scope:defender = { bel159_inside_wards = no }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+﻿bel132_hadhodor_surface_holding = {
+ has_holding_type = castle_holding
+ OR = { this = province:4857 this = province:4860 this = province:4863 this = province:4866 }
+}

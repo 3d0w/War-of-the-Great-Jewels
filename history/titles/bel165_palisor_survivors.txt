@@ -1,0 +1,90 @@
+﻿# Both houses are independent tributaries in 116. The crown remains vacant.
+k_bel166_palisor_depths = {
+    4906.1.1 = { holder = 0 }
+}
+
+d_bel166_ash = {
+    5118.3.20 = { holder = bel165_fankil_orc liege = 0 government = orcish_government }
+}
+c_bel166_ash_01 = {
+    4906.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    5118.3.20 = {
+        holder = bel165_fankil_orc
+        liege = d_bel166_ash
+        government = orcish_government
+        change_development_level = 4
+    }
+}
+b_bel166_ash_01 = {
+    5118.3.20 = { holder = bel165_fankil_orc liege = c_bel166_ash_01 }
+}
+c_bel166_ash_02 = {
+    4906.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    5118.3.20 = {
+        holder = bel165_fankil_orc
+        liege = d_bel166_ash
+        government = orcish_government
+        change_development_level = 2
+    }
+}
+b_bel166_ash_02 = {
+    5118.3.20 = { holder = bel165_fankil_orc liege = c_bel166_ash_02 }
+}
+c_bel166_ash_03 = {
+    4906.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    5118.3.20 = {
+        holder = bel165_fankil_orc
+        liege = d_bel166_ash
+        government = orcish_government
+        change_development_level = 2
+    }
+}
+b_bel166_ash_03 = {
+    5118.3.20 = { holder = bel165_fankil_orc liege = c_bel166_ash_03 }
+}
+
+d_bel166_echo = {
+    5118.3.20 = { holder = bel165_fankil_goblin liege = 0 government = orcish_government }
+}
+c_bel166_echo_01 = {
+    4906.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    5118.3.20 = {
+        holder = bel165_fankil_goblin
+        liege = d_bel166_echo
+        government = orcish_government
+        change_development_level = 4
+    }
+}
+b_bel166_echo_01 = {
+    5118.3.20 = { holder = bel165_fankil_goblin liege = c_bel166_echo_01 }
+}
+c_bel166_echo_02 = {
+    4906.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    5118.3.20 = {
+        holder = bel165_fankil_goblin
+        liege = d_bel166_echo
+        government = orcish_government
+        change_development_level = 2
+    }
+}
+b_bel166_echo_02 = {
+    5118.3.20 = { holder = bel165_fankil_goblin liege = c_bel166_echo_02 }
+}
+c_bel166_echo_03 = {
+    4906.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    4972.1.1 = { holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100 }
+    5118.3.20 = {
+        holder = bel165_fankil_goblin
+        liege = d_bel166_echo
+        government = orcish_government
+        change_development_level = 2
+    }
+}
+b_bel166_echo_03 = {
+    5118.3.20 = { holder = bel165_fankil_goblin liege = c_bel166_echo_03 }
+}

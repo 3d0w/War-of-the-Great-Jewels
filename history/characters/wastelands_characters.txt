@@ -1,0 +1,29 @@
+﻿k_wastelands_holder = {
+	name = Tom
+	dynasty = dynasty_bombadil
+	culture = wastelands
+	dna = bombadil_dna
+	religion = faith_wastelands_pagan
+	trait = sauron_ringless
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+			give_nickname = nick_bombadil
+		}
+	}
+	diplomacy = 0
+	martial = 0
+	stewardship = 0
+	intrigue = 0
+	learning = 0
+	prowess = 0
+	trait = wastelands
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+	}
+}

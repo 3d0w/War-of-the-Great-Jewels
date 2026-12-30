@@ -1,0 +1,21 @@
+﻿on_game_start_after_lobby = { on_actions = { belalpha31_start } }
+belalpha31_start = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = {
+  belalpha31_collect_cuind = yes
+  belalpha31_helcaraxe = yes
+  character:lineofmeglasul1 = { trigger_event = { id = belalpha31.70 days = 1 } }
+  if = { limit = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } }
+   character:lineoffinwe8 = { add_courtier = character:lineoffinwe6 }
+  }
+ }
+}
+on_travel_plan_movement = { on_actions = { belalpha31_ice_movement } }
+on_travel_plan_start = { on_actions = { belalpha31_ice_movement } }
+belalpha31_ice_movement = { effect = { belalpha31_ice_travel = yes } }
+
+on_title_gain = { on_actions = { belalpha31_maedhros_inheritance } }
+belalpha31_maedhros_inheritance = {
+ trigger = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } this = character:lineoffeanor1 scope:title = title:d_laamp_bel1497_feanor }
+ effect = { trigger_event = { id = belalpha31.71 days = 1 } }
+}

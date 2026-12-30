@@ -1,0 +1,11 @@
+﻿# The 116 population already exists regardless of Fankil's fate.
+# In early starts, wait for the actual foundation and keep the link after the war.
+on_game_start_after_lobby = { on_actions = { wpc_goblin_acceptance_review } }
+yearly_global_pulse = { on_actions = { wpc_goblin_acceptance_review } }
+
+wpc_goblin_acceptance_review = {
+ trigger = {
+  OR = { game_start_date = 5118.3.20 has_global_variable = wpc_goblins }
+ }
+ effect = { wpc_goblin_acceptance_floor = yes }
+}

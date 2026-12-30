@@ -1,0 +1,76 @@
+pdxmesh = {
+	name = "barad_eithel_twin_mesh"
+	file = "barad_eithel_twin.mesh"
+
+	meshsettings = {
+		name = "be_city"
+		index = 0
+		texture_diffuse = "barad_eithel_stone_diffuse.dds"
+		texture_normal = "dunedain_buildings_02_normal.dds"
+		texture_specular = "dunedain_buildings_02_properties.dds"
+		texture = { file = "barad_eithel_unique.dds" index = 5 }
+		shader = "standard_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "be_stone"
+		index = 0
+		texture_diffuse = "barad_eithel_stone_diffuse.dds"
+		texture_normal = "dunedain_buildings_02_normal.dds"
+		texture_specular = "dunedain_buildings_02_properties.dds"
+		texture = { file = "barad_eithel_unique.dds" index = 5 }
+		shader = "standard_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "be_noldor"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		texture = { file = "elven_tirion_unique.dds" index = 5 }
+		shader = "standard_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "be_hill"
+		index = 0
+		texture_diffuse = "noldor_hill_diffuse.dds"
+		texture_normal = "noldor_hill_normal.dds"
+		texture_specular = "noldor_hill_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "be_elven"
+		index = 0
+		texture_diffuse = "highelves_fort_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "be_trees"
+		index = 0
+		texture_diffuse = "tree_leaf_new_diffuse.dds"
+		texture_normal = "tree_leaf_01_normal.dds"
+		texture_specular = "tree_leaf_01_properties.dds"
+		shader = "standard_alpha_to_coverage_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "be_rock"
+		index = 0
+		texture_diffuse = "mountains_mapobject_01_diffuse.dds"
+		texture_normal = "mountains_mapobject_01_normal.dds"
+		texture_specular = "mountains_mapobject_01_properties.dds"
+		shader = "standard_colormap"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "barad_eithel_twin_entity"
+	pdxmesh = "barad_eithel_twin_mesh"
+}

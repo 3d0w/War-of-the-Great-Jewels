@@ -1,0 +1,91 @@
+﻿bm_bel116_palisor = {
+ start_date = 5118.3.20
+ is_playable = yes
+ recommended = no
+ group = bm_group_bel_1a_116
+ weight = { value = 965 }
+ character = {
+  name = "bel116_palisor_dardariann"
+  history_id = lineofnurwe3
+  title = k_pal_avari
+  dynasty = dynasty_nurwe
+  type = female
+  birth = 4379.1.1
+  government = elven_government
+  religion = faith_moriquendi
+  culture = hisildi
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_HARD"
+  position = { 1080 467 }
+  animation = personality_honorable
+ }
+ character = {
+  name = "bel116_palisor_lanthir"
+  history_id = lineoflanthir1
+  title = k_nelornieth
+  dynasty = dynasty_lanthir
+  type = male
+  birth = 4905.12.31
+  government = elven_government
+  religion = faith_penni
+  culture = penni
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 415 196 }
+  animation = personality_honorable
+ }
+ character = {
+  name = "bel116_palisor_elmiron"
+  history_id = bel125_116_elmir
+  title = d_bel_hildorien
+  dynasty_house = house_bel_awake_house_hildorien
+  type = male
+  birth = 5084.1.9
+  government = tribal_government
+  religion = dark_worship
+  culture = bel_hildorien
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 1532 872 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel116_palisor_talan"
+  history_id = bel125_116_talathrim
+  title = d_medloshad
+  dynasty_house = house_bel_awake_house_talathrim
+  type = male
+  birth = 5084.1.9
+  government = tribal_government
+  religion = dark_worship
+  culture = talathrim
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_HARD"
+  position = { 317 419 }
+  animation = personality_rational
+ }
+ character = {
+  name = "bel116_palisor_tareg"
+  history_id = lineoftareg
+  title = d_laamp_belalpha28_tareg
+  dynasty = dynasty_tareg
+  type = male
+  birth = 500.1.1
+  government = landless_adventurer_government
+  religion = faith_moriquendi
+  culture = penni
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_NORMAL"
+  position = { 621 290 }
+  animation = personality_bold
+ }
+ character = {
+  name = "bel116_palisor_tuvo"
+  history_id = lineofnurwe2
+  title = c_tz_15
+  dynasty = dynasty_nurwe
+  type = male
+  birth = 2913.1.1
+  government = elven_government
+  religion = faith_moriquendi
+  culture = hisildi
+  difficulty = "BEL21_BOOKMARK_DIFFICULTY_HARD"
+  position = { 1258 339 }
+  animation = severelywounded
+ }
+}

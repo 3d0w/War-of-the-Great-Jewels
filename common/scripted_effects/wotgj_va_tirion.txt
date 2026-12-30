@@ -1,0 +1,85 @@
+﻿# A pardon clears the two exile modifiers and the old camp link. It does
+# not erase secrets, kinship, titles or a character's actual wartime actions.
+wotgj_va_end_exile = {
+ bel42_remove_marks = yes
+ if = { limit = { has_character_flag = belalpha18_noldor_exile } remove_character_flag = belalpha18_noldor_exile }
+ if = { limit = { has_character_flag = belalpha44_valar_ban_given } remove_character_flag = belalpha44_valar_ban_given }
+ if = { limit = { has_variable = belalpha18_exile_host } remove_variable = belalpha18_exile_host }
+}
+
+# One named resident. Findis can hold Formenos or Tirion in the live story.
+# Never demote her or recall a prisoner. Leave travel and army positions alone.
+wotgj_va_stay_in_tirion = {
+ if = {
+  limit = {
+   is_alive = yes is_imprisoned = no is_ruler = no
+   OR = {
+    game_start_date = 5118.3.20
+    NOT = { exists = employer }
+    wotgj_va_aman_court = yes
+    employer ?= {
+     OR = {
+      wotgj_va_departing_lord = yes
+      this = character:lineoffinwe3
+      this = character:lineoffinwe4
+      this = character:lineoffinwe5
+      this = character:lineoffinwe8
+      this = character:lineoffeanor1
+     }
+    }
+   }
+  }
+  if = { limit = { NOT = { is_courtier_of = scope:wotgj_va_host } }
+   save_scope_as = bel138_follower
+   employer ?= { if = { limit = { is_ruler = yes } bel138_release_offices = yes } }
+   set_employer = scope:wotgj_va_host
+   if = { limit = { NOT = { is_courtier_of = scope:wotgj_va_host } }
+    scope:wotgj_va_host = { add_courtier = prev }
+   }
+  }
+  if = { limit = { is_courtier_of = scope:wotgj_va_host }
+   wotgj_va_end_exile = yes
+   if = { limit = { bel133_available_at_camp = yes } set_location_to_default = yes }
+  }
+ }
+ else_if = { limit = { is_alive = yes wotgj_va_aman_seat = yes }
+  wotgj_va_end_exile = yes
+ }
+}
+
+# Ruler scope. Always resolve the current seat after title changes.
+wotgj_va_tirion_household = {
+ if = {
+  limit = {
+   OR = { bel_pre_exile_bookmark = yes game_start_date = 5118.3.20 }
+   is_alive = yes is_landed = yes is_landless_adventurer = no
+   has_title = title:c_valinor_1
+  }
+  save_scope_as = wotgj_va_host
+  character:lineofingwe8 ?= { wotgj_va_stay_in_tirion = yes }
+  character:lineoffinwe4 ?= { wotgj_va_stay_in_tirion = yes }
+  character:lineofolwe5 ?= { wotgj_va_stay_in_tirion = yes }
+  character:lineofmahtan1 ?= { wotgj_va_stay_in_tirion = yes }
+  character:lineofmahtan2 ?= { wotgj_va_stay_in_tirion = yes }
+  character:lineoffinwe6 ?= { wotgj_va_stay_in_tirion = yes }
+  character:lineofmahtan3 ?= { wotgj_va_stay_in_tirion = yes }
+ }
+}
+
+# Check once after the transfer of the camp and any automatic family moves.
+# A same-day change of ruler is resolved again on the next day.
+wotgj_va_restore_tirion = {
+ title:c_valinor_1.holder ?= {
+  if = {
+   limit = {
+    OR = { bel_pre_exile_bookmark = yes game_start_date = 5118.3.20 }
+    is_alive = yes is_landed = yes is_landless_adventurer = no
+   }
+   wotgj_va_tirion_household = yes
+   if = { limit = { NOT = { has_character_flag = wotgj_va_check_pending } }
+    add_character_flag = { flag = wotgj_va_check_pending days = 2 }
+    trigger_event = { on_action = wotgj_va_recheck_tirion days = 1 }
+   }
+  }
+ }
+}

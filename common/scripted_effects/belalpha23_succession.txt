@@ -1,0 +1,64 @@
+﻿belalpha23_feanor_succession = {
+ if = { limit = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } this = character:lineoffinwe3 is_alive = yes character:lineoffeanor1 = { is_alive = yes is_ruler = no } }
+  if = { limit = { character:lineoffeanor1 = { NOT = { employer = root } is_imprisoned = no } } add_courtier = character:lineoffeanor1 }
+  if = { limit = { has_government = landless_adventurer_government }
+   add_realm_law = landless_adventurer_succession_law
+   title:d_laamp_bel1497_feanor = { add_title_law = landless_adventurer_succession_law }
+   belalpha32_roaming_crown = yes
+  }
+  set_designated_heir_unsafe = character:lineoffeanor1
+ }
+}
+
+# The story checks the named camp title. Keep its existing domicile when transferring it.
+bel47_inherit_exile_camp = {
+ if = { limit = { bel170_feanorian_succession = yes }
+  add_character_flag = bel_harvest_playable
+  if = { limit = { NOT = { has_title = title:d_laamp_bel1497_feanor } }
+   bel23_grant = { TITLE = d_laamp_bel1497_feanor WHO = character:lineoffeanor1 }
+  }
+  if = { limit = { has_title = title:d_laamp_bel1497_feanor }
+   title:d_laamp_bel1497_feanor = {
+    set_variable = { name = adventurer_creation_reason value = flag:historical }
+    add_title_law = landless_adventurer_succession_law
+   }
+   if = { limit = { wotgj_fin_pending = yes }
+    random_held_title = {
+     limit = { has_variable = bel40_camp_title }
+     save_scope_as = wotgj_fin_native
+    }
+    if = { limit = { exists = scope:wotgj_fin_native }
+     set_variable = { name = bel40_native_camp value = scope:wotgj_fin_native }
+     if = { limit = { NOT = { exists = domicile } }
+      set_primary_title_to = scope:wotgj_fin_native
+      scope:wotgj_fin_native = { create_landless_adventurer_title_history_effect = yes }
+     }
+    }
+   }
+   if = { limit = { NOT = { has_government = landless_adventurer_government } } change_government = landless_adventurer_government }
+   if = { limit = { NOT = { primary_title = title:d_laamp_bel1497_feanor } } set_primary_title_to = title:d_laamp_bel1497_feanor }
+   if = { limit = { NOT = { exists = domicile } }
+    title:d_laamp_bel1497_feanor = { create_landless_adventurer_title_history_effect = yes }
+    if = { limit = { NOT = { exists = domicile } NOT = { any_held_title = { has_variable = bel40_camp_title } } }
+     create_adventurer_title = { name = bel40.camp article = DEFAULT_TITLE_NAME_ARTICLE holder = character:lineoffeanor1 save_scope_as = bel170_native_camp }
+     scope:bel170_native_camp ?= {
+      set_variable = bel40_camp_title
+      create_landless_adventurer_title_history_effect = yes
+      set_variable = { name = adventurer_creation_reason value = flag:historical }
+      set_capital_county = title:c_bel_0047
+     }
+     set_variable = { name = bel40_native_camp value = scope:bel170_native_camp }
+     set_primary_title_to = title:d_laamp_bel1497_feanor
+    }
+    domicile ?= { move_domicile = province:8207 }
+   }
+   if = { limit = { wotgj_fin_pending = yes exists = domicile }
+    bel38_camp = yes
+    if = { limit = { has_title = title:e_noldor exists = domicile.domicile_location.county }
+     domicile.domicile_location.county = { save_scope_as = wotgj_fin_seat }
+     title:e_noldor = { set_capital_county = scope:wotgj_fin_seat }
+    }
+   }
+  }
+ }
+}

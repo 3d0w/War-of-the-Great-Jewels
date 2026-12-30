@@ -1,0 +1,28 @@
+﻿# The story can outlive a player switch. bel40_canon also occurs in AI-only games.
+wotgj_va_brothers_pov = {
+ bel_pre_exile_bookmark = yes
+ NOR = {
+  has_global_variable = bel166_manwe_path
+  has_global_variable = bel163_march
+  has_global_variable = wotgj_va_feanorian_pov
+  character:lineoffinwe3 ?= { is_alive = yes is_ai = no }
+  character:lineoffeanor1 ?= { is_alive = yes is_ai = no }
+ }
+ OR = {
+  has_global_variable = bel41_finarfin
+  has_global_variable = bel40_independent
+  has_global_variable = wotgj_va_fingolfin_pov
+  character:lineoffinwe5 ?= { is_alive = yes is_ai = no }
+  character:lineoffinwe8 ?= { is_alive = yes is_ai = no }
+ }
+}
+# Check all three titles. Do not evict an existing realm to fulfil a story grant.
+wotgj_va_barad_free = {
+ title:d_bel_barad_eithel = { OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } holder ?= character:lineoffinwe5 } }
+ title:c_bel_barad_eithel = { OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } holder ?= character:lineoffinwe5 } }
+ title:b_barad_eithel = { OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } holder ?= character:lineoffinwe5 } }
+}
+wotgj_va_choose_barad = {
+ wotgj_va_brothers_pov = yes
+ wotgj_va_barad_free = yes
+}

@@ -1,0 +1,99 @@
+d_laamp_bel125_beor = {
+ color = { 135 90 64 }
+ capital = c_pal_005
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_bel125_haleth = {
+ color = { 139 101 69 }
+ capital = c_pal_005
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_bel125_hador = {
+ color = { 143 112 74 }
+ capital = c_pal_005
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_bel125_bor = {
+ color = { 147 123 79 }
+ capital = c_pal_004
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_bel125_ulfang = {
+ color = { 151 90 84 }
+ capital = c_pal_004
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_bel125_lorgan = {
+ color = { 155 101 89 }
+ capital = c_pal_004
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_bel125_durin = {
+ color = { 159 112 94 }
+ capital = c_gundabad
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_bel125_uri = {
+ color = { 163 123 99 }
+ capital = c_luznakuz
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}
+d_laamp_bel125_dwalin = {
+ color = { 167 90 104 }
+ capital = c_azelanduzur
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ ai_primary_priority = { add = @never_primary_score }
+}

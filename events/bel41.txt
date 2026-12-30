@@ -1,0 +1,95 @@
+﻿namespace = bel41
+bel41.1 = {
+ type = character_event
+ theme = elven title = bel34.2.t desc = bel41.oath
+ left_portrait = root right_portrait = character:lineoffinwe3
+ option = { name = bel41.ok }
+}
+bel41.2 = {
+ type = character_event
+ theme = elven title = bel38.1.t desc = bel41.united
+ left_portrait = root right_portrait = character:lineoffinwe3
+ option = { name = bel41.ok }
+}
+bel41.3 = {
+ type = character_event
+ theme = elven title = bel23.16.t desc = bel41.refusal
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel41.ok }
+}
+bel41.5 = {
+ type = character_event
+ theme = elven title = bel38.3.t desc = bel41.turn
+ left_portrait = root right_portrait = character:lineoffinwe8
+ option = { name = bel41.ok }
+}
+bel41.6 = {
+ type = character_event
+ theme = elven title = bel23.13.t desc = bel41.brothers
+ left_portrait = root right_portrait = character:lineoffinwe5
+ option = { name = bel41.ok }
+}
+bel41.7 = {
+ type = character_event
+ theme = elven title = bel23.15.t desc = bel41.sail
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel41.ok }
+}
+bel41.8 = {
+ type = character_event
+ theme = elven title = bel23.16.t desc = bel41.walk
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel41.ok }
+}
+bel41.9 = {
+ type = character_event
+ theme = elven title = bel1111.1.t desc = bel41.ice
+ left_portrait = root right_portrait = character:lineoffinwe5
+ option = { name = bel41.ok }
+}
+bel41.10 = {
+ type = character_event
+ theme = elven title = belalpha36.2.t desc = bel41.fight
+ left_portrait = root right_portrait = character:lineoffinwe5
+ option = { name = bel41.ok }
+}
+bel41.13 = {
+ type = character_event
+ theme = elven title = belalpha36.2.t desc = bel41.loss
+ left_portrait = root right_portrait = character:lineoffinwe5
+ option = { name = bel41.ok }
+}
+bel41.4 = {
+ type = character_event
+ theme = elven title = bel38.2.t desc = bel41.doom left_portrait = root right_portrait = character:bel_vala_mandos
+ trigger = { has_global_variable = bel41_mandos_pending }
+ option = { name = bel41.stay
+  set_global_variable = bel41_ice
+  if = { limit = { NOT = { is_allied_to = character:lineoffinwe5 } } create_alliance = character:lineoffinwe5 }
+  hidden_effect = { bel41_resume_fleet = yes }
+ }
+ option = { name = bel41.home
+  show_as_tooltip = { get_title = title:k_tirion }
+  hidden_effect = { bel38_return_finarfin = yes bel41_resume_fleet = yes bel163_last_audience = yes }
+ }
+}
+bel41.11 = {
+ type = character_event
+ theme = elven title = bel23.8.t desc = bel41.realm left_portrait = root right_portrait = character:lineoffinwe5
+ trigger = { NOT = { has_global_variable = bel41_decided } }
+ option = { name = bel41.found
+  show_as_tooltip = { get_title = title:k_nargothrond }
+  hidden_effect = { set_global_variable = bel41_decided set_global_variable = bel40_founding bel39_settle_allies = yes belalpha33_households = yes remove_global_variable = bel40_founding character:lineoffeanor1 ?= { trigger_event = { id = wotgj_fin.3 days = 1 } } }
+ }
+ option = { name = bel23.8.b hidden_effect = { set_global_variable = bel41_decided bel121_mark_brothers = yes bel121_choose_adventure = yes character:lineoffeanor1 ?= { trigger_event = { id = wotgj_fin.3 days = 1 } } } }
+
+}
+bel41.12 = {
+ type = character_event
+ hidden = yes
+ trigger = { NOT = { has_global_variable = bel41_decided } }
+ immediate = {
+  if = { limit = { bel34_en_route = yes } trigger_event = { id = bel41.12 days = 2 } }
+  else = { bel135_mithrim_landing = yes set_global_variable = belalpha34_meeting_resolved belalpha36_announce_return = yes trigger_event = bel41.11 }
+ }
+}

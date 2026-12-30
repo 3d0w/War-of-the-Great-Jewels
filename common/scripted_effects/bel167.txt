@@ -1,0 +1,70 @@
+﻿bel167_missed_crossing = {
+ if = { limit = { has_character_flag = bel163_crossed has_variable = bel165_before var:bel165_before = 0 var:bel165_after = 0 var:bel166_issued_total > 0 var:bel166_available > var:bel166_issued_total }
+  add_character_flag = bel167_recover_host
+  location = { save_scope_as = bel167_host_location }
+  bel165_roll_call = yes
+  if = { limit = { this = character:lineofingwe2 } bel166_reduce_host = { FOOT = vanyar_pikemen HORSE = vanyar_cavalry NAME = bel1203_host_vanyar } }
+  else = { bel166_reduce_host = { FOOT = noldor_swordsmen HORSE = noldor_cavalry NAME = belalpha33_noldor_host } }
+  clear_variable_list = bel165_march_units
+  remove_character_flag = bel167_recover_host
+ }
+}
+bel167_old_pacts = {
+ if = { limit = { is_allied_to = character:lineoffinwe3 } break_alliance = character:lineoffinwe3 }
+ if = { limit = { is_allied_to = character:lineoffinwe5 } break_alliance = character:lineoffinwe5 }
+ if = { limit = { is_allied_to = character:lineoffinwe8 } break_alliance = character:lineoffinwe8 }
+}
+bel167_fingolfin_recovery = {
+ if = { limit = { game_start_date = 5118.3.20 current_date < 5119.1.1 is_alive = yes has_character_flag = bel138_corrupted_by_morgoth is_landed = no
+  title:c_bel_barad_eithel.holder ?= character:bel26_melkor
+  title:c_bel_0029.holder ?= character:bel26_melkor
+  title:c_bel_0020.holder ?= character:bel26_melkor
+  title:c_bel_0343.holder ?= character:bel26_melkor
+  title:c_bel_0041.holder ?= character:bel26_melkor
+  title:c_bel_0060.holder ?= character:bel26_melkor
+  NOT = { exists = title:d_bel_barad_eithel.holder }
+  NOT = { exists = title:d_bel_mithrim.holder }
+ }
+  save_scope_as = bel167_fingolfin
+  create_title_and_vassal_change = { type = granted save_scope_as = bel167_restitution add_claim_on_loss = no }
+  title:c_bel_barad_eithel = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution take_baronies = no } }
+  title:c_bel_barad_eithel.title_province.barony = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution } }
+  title:c_bel_0029 = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution take_baronies = no } }
+  title:c_bel_0029.title_province.barony = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution } }
+  title:c_bel_0020 = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution take_baronies = no } }
+  title:c_bel_0020.title_province.barony = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution } }
+  title:c_bel_0343 = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution take_baronies = no } }
+  title:c_bel_0343.title_province.barony = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution } }
+  title:c_bel_0041 = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution take_baronies = no } }
+  title:c_bel_0041.title_province.barony = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution } }
+  title:c_bel_0060 = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution take_baronies = no } }
+  title:c_bel_0060.title_province.barony = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution } }
+  title:d_bel_barad_eithel = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution } }
+  title:d_bel_mithrim = { change_title_holder = { holder = scope:bel167_fingolfin change = scope:bel167_restitution } }
+  resolve_title_and_vassal_change = scope:bel167_restitution
+  change_government = elven_government
+  set_primary_title_to = title:d_bel_barad_eithel
+  set_realm_capital = title:c_bel_barad_eithel
+  if = { limit = { NOT = { liege ?= character:bel26_melkor } }
+   create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel167_oath add_claim_on_loss = no }
+   change_liege = { liege = character:bel26_melkor change = scope:bel167_oath }
+   resolve_title_and_vassal_change = scope:bel167_oath
+  }
+  if = { limit = { character:lineoffingolfin1 ?= { is_alive = yes } title:e_noldor.holder ?= character:lineoffinwe4 }
+   create_title_and_vassal_change = { type = granted save_scope_as = bel167_heir add_claim_on_loss = no }
+   title:e_noldor = { if = { limit = { holder ?= character:lineoffinwe4 } change_title_holder_include_vassals = { holder = character:lineoffingolfin1 change = scope:bel167_heir } } }
+   title:k_hithlum = { if = { limit = { holder ?= character:lineoffinwe4 } change_title_holder_include_vassals = { holder = character:lineoffingolfin1 change = scope:bel167_heir } } }
+   title:k_belalpha33_fingolfin = { if = { limit = { holder ?= character:lineoffinwe4 } change_title_holder_include_vassals = { holder = character:lineoffingolfin1 change = scope:bel167_heir } } }
+   resolve_title_and_vassal_change = scope:bel167_heir
+  }
+ }
+}
+bel167_upgrade = {
+ if = { limit = { NOT = { has_global_variable = bel167_checked } }
+  set_global_variable = bel167_checked
+  character:lineofingwe2 ?= { if = { limit = { has_global_variable = bel163_march } bel167_old_pacts = yes } }
+  character:lineofolwe1 ?= { if = { limit = { has_character_flag = bel42_olwe_abroad } bel167_old_pacts = yes } }
+  if = { limit = { has_global_variable = bel163_march } bel163_company = { DO = "bel167_missed_crossing = yes" } }
+  character:lineoffinwe5 ?= { bel167_fingolfin_recovery = yes }
+ }
+}

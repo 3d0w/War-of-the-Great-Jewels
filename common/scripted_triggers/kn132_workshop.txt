@@ -1,0 +1,98 @@
+﻿# Province scope. A project can only use an ordinary, vacant slot in a controlled
+# county capital. The reserve expires on the date of the delivery check.
+kn132_workshop_site = {
+ terrain = halls
+ is_county_capital = yes
+ has_holding_type = kn_elven_halls_holding
+ has_building_or_higher = kn_elven_halls_01
+ barony.holder ?= {
+  is_alive = yes
+  kn_can_hold_elven_halls = yes
+  government_has_flag = government_is_elven
+ }
+ barony_controller = barony.holder
+ county.holder = barony.holder
+ has_ongoing_construction = no
+ free_building_slots > 0
+}
+
+# Character scope. The script never accepts a liege, occupier or other third party.
+kn132_workshop_owner = {
+ is_ai = no
+ is_alive = yes
+ exists = scope:kn_site
+ scope:kn_site = {
+  barony.holder = root
+  NOT = { has_variable = kn132_plan }
+  kn132_workshop_site = yes
+ }
+}
+
+# Character scope. Same personal-domain rule as buildings_enabled in 00_rules.txt.
+kn132_workshop_within_limit = {
+ custom_description = {
+  text = vastly_over_domain_limit_trigger
+  domain_size_excluding_grace_period < building_disable_inefficient_value
+ }
+}
+
+# Province scope. Match the first rank only. Upgrades stay in the standard building view.
+kn132_can_add_elven_barracks_01 = {
+ NOT = { has_building_or_higher = elven_barracks_01 }
+ has_building_or_higher = kn_elven_halls_01
+}
+kn132_can_add_elven_fletchers_01 = {
+ NOT = { has_building_or_higher = elven_fletchers_01 }
+ has_building_or_higher = kn_elven_halls_01
+}
+kn132_can_add_elven_stables_01 = {
+ NOT = { has_building_or_higher = elven_stables_01 }
+ has_building_or_higher = kn_elven_halls_01
+ kn_halls_surface_exit = yes
+ building_stables_requirement_terrain = yes
+}
+kn132_can_add_elven_forges_01 = {
+ NOT = { has_building_or_higher = elven_forges_01 }
+ has_building_or_higher = kn_elven_halls_01
+}
+kn132_can_add_elven_markets_01 = {
+ NOT = { has_building_or_higher = elven_markets_01 }
+ has_building_or_higher = kn_elven_halls_01
+}
+kn132_can_add_elven_mine_01 = {
+ NOT = { has_building_or_higher = elven_mine_01 }
+ has_building_or_higher = kn_elven_halls_01
+}
+kn132_can_add_kn_spring_gardens_01 = {
+ NOT = { has_building_or_higher = kn_spring_gardens_01 }
+ has_building_or_higher = kn_elven_halls_01
+}
+kn132_can_add_kn_lit_galleries_01 = {
+ NOT = { has_building_or_higher = kn_lit_galleries_01 }
+ has_building_or_higher = kn_elven_halls_01
+}
+kn132_can_add_elven_library_01 = {
+ NOT = { has_building_or_higher = elven_library_01 }
+ has_building_or_higher = kn_elven_halls_03
+}
+kn132_can_add_elven_guild_01 = {
+ NOT = { has_building_or_higher = elven_guild_01 }
+ has_building_or_higher = kn_elven_halls_03
+}
+kn132_can_add_elven_embassy_01 = {
+ NOT = { has_building_or_higher = elven_embassy_01 }
+ has_building_or_higher = kn_elven_halls_03
+}
+kn132_can_add_elven_sanctuary_01 = {
+ NOT = { has_building_or_higher = elven_sanctuary_01 }
+ has_building_or_higher = kn_elven_halls_03
+}
+kn132_can_add_kn_hidden_gates_01 = {
+ NOT = { has_building_or_higher = kn_hidden_gates_01 }
+ has_building_or_higher = kn_elven_halls_03
+ kn_halls_surface_exit = yes
+}
+kn132_can_add_hall_of_lords_01 = {
+ NOT = { has_building_or_higher = hall_of_lords_01 }
+ has_building_or_higher = kn_elven_halls_06
+}

@@ -1,0 +1,18 @@
+﻿namespace = belalpha38
+belalpha38.60 = { type = character_event hidden = yes immediate = {
+ if = { limit = { is_alive = yes OR = {
+  is_travelling = yes exists = current_travel_plan
+  has_character_flag = belalpha38_travel_start_grace
+  has_character_flag = bel136_move_grace
+  has_variable = bel136_goal
+  has_character_flag = bel121_route_watch
+  AND = { has_variable = bel23_leg has_variable = bel23_destination }
+ } }
+  domicile ?= { change_provisions = max_provisions }
+  trigger_event = { id = belalpha38.60 days = 1 }
+ }
+ else = {
+  remove_character_modifier = belalpha38_story_provisions
+  remove_character_flag = belalpha38_provision_watch
+ }
+} }

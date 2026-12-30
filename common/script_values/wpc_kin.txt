@@ -1,0 +1,7 @@
+﻿# First Age years are internally offset. Even a late commission gives
+# a birth year at most 4894, before every collateral father's death.
+wpc_kin_age = {
+ value = current_year
+ subtract = 4894
+ min = 100
+}

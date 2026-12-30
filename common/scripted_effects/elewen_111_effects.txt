@@ -1,0 +1,22 @@
+﻿elewen_111_create_book_effect = {
+ save_scope_as = owner
+ set_artifact_rarity_illustrious = yes
+ create_artifact = {
+  creator = character:elewen_nyarmo
+  name = elewen_111_book_name
+  description = elewen_111_book_desc
+  type = miscellaneous
+  visuals = pocket_book
+  wealth = scope:wealth
+  quality = scope:quality
+  modifier = elewen_111_book_modifier
+  template = elewen_111_book_template
+  save_scope_as = elewen_111_new_book
+  decaying = no
+ }
+ scope:elewen_111_new_book = {
+  set_variable = historical_unique_artifact
+  set_variable = elewen_111_elewennyare
+  equip_artifact_to_owner_replace = yes
+ }
+}

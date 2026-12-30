@@ -1,0 +1,104 @@
+﻿# Gamil-Nâla. The four outer districts answer to the king of Sindri’s Folk.
+d_kn_01 = {
+ 4906.1.1 = { holder = kn_127_west liege = k_sindris_folk government = feudal_government }
+}
+c_kn_03 = {
+ 4906.1.1 = { holder = kn_127_west liege = k_sindris_folk government = feudal_government change_development_level = 11 }
+}
+c_kn_01 = {
+ 4906.1.1 = { holder = kn_127_west_gate liege = d_kn_01 government = feudal_government change_development_level = 7 }
+}
+c_kn_02 = {
+ 4906.1.1 = { holder = kn_127_west_gate liege = d_kn_01 government = feudal_government change_development_level = 6 }
+}
+c_kn_04 = {
+ 4906.1.1 = { holder = kn_127_west liege = k_sindris_folk government = feudal_government change_development_level = 6 }
+}
+c_kn_05 = {
+ 4906.1.1 = { holder = kn_127_west_mines liege = d_kn_01 government = feudal_government change_development_level = 6 }
+}
+
+d_kn_02 = {
+ 4906.1.1 = { holder = lineofsindri0e liege = 0 government = feudal_government }
+}
+c_kn_08 = {
+ 4906.1.1 = { holder = lineofsindri0e liege = 0 government = feudal_government change_development_level = 17 }
+}
+c_kn_06 = {
+ 4906.1.1 = { holder = kn_127_royal_steels liege = k_sindris_folk government = feudal_government change_development_level = 7 }
+}
+c_kn_07 = {
+ 4906.1.1 = { holder = lineofsindri0e liege = 0 government = feudal_government change_development_level = 8 }
+}
+c_kn_09 = {
+ 4906.1.1 = { holder = lineofsindri0e liege = 0 government = feudal_government change_development_level = 7 }
+}
+c_kn_10 = {
+ 4906.1.1 = { holder = kn_127_royal_road liege = k_sindris_folk government = feudal_government change_development_level = 6 }
+}
+
+d_kn_03 = {
+ 4906.1.1 = { holder = kn_127_east liege = k_sindris_folk government = feudal_government }
+}
+c_kn_13 = {
+ 4906.1.1 = { holder = kn_127_east liege = k_sindris_folk government = feudal_government change_development_level = 11 }
+}
+c_kn_11 = {
+ 4906.1.1 = { holder = kn_127_east_mines liege = d_kn_03 government = feudal_government change_development_level = 6 }
+}
+c_kn_12 = {
+ 4906.1.1 = { holder = kn_127_east liege = k_sindris_folk government = feudal_government change_development_level = 6 }
+}
+c_kn_14 = {
+ 4906.1.1 = { holder = kn_127_east_gate liege = d_kn_03 government = feudal_government change_development_level = 6 }
+}
+c_kn_15 = {
+ 4906.1.1 = { holder = kn_127_east_gate liege = d_kn_03 government = feudal_government change_development_level = 7 }
+}
+
+d_kn_04 = {
+ 4906.1.1 = { holder = kn_128_north liege = k_sindris_folk government = feudal_government }
+}
+c_kn_18 = {
+ 4906.1.1 = { holder = kn_128_north liege = k_sindris_folk government = feudal_government change_development_level = 11 }
+}
+c_kn_16 = {
+ 4906.1.1 = { holder = kn_128_watch liege = d_kn_04 government = feudal_government change_development_level = 7 }
+}
+c_kn_17 = {
+ 4906.1.1 = { holder = kn_128_watch liege = d_kn_04 government = feudal_government change_development_level = 6 }
+}
+c_kn_19 = {
+ 4906.1.1 = { holder = kn_128_north liege = k_sindris_folk government = feudal_government change_development_level = 7 }
+}
+c_kn_20 = {
+ 4906.1.1 = { holder = kn_128_smiths liege = d_kn_04 government = feudal_government change_development_level = 6 }
+}
+c_kn_21 = {
+ 4906.1.1 = { holder = kn_128_smiths liege = d_kn_04 government = feudal_government change_development_level = 6 }
+}
+
+d_kn_05 = {
+ 4906.1.1 = { holder = kn_128_south liege = k_sindris_folk government = feudal_government }
+}
+c_kn_25 = {
+ 4906.1.1 = { holder = kn_128_south liege = k_sindris_folk government = feudal_government change_development_level = 11 }
+}
+c_kn_22 = {
+ 4906.1.1 = { holder = kn_128_cutters liege = d_kn_05 government = feudal_government change_development_level = 6 }
+}
+c_kn_23 = {
+ 4906.1.1 = { holder = kn_128_cutters liege = d_kn_05 government = feudal_government change_development_level = 7 }
+}
+c_kn_24 = {
+ 4906.1.1 = { holder = kn_128_vaults liege = d_kn_05 government = feudal_government change_development_level = 6 }
+}
+c_kn_26 = {
+ 4906.1.1 = { holder = kn_128_south liege = k_sindris_folk government = feudal_government change_development_level = 7 }
+}
+c_kn_27 = {
+ 4906.1.1 = { holder = kn_128_brokers liege = d_kn_05 government = feudal_government change_development_level = 6 }
+}
+c_kn_28 = {
+ 4906.1.1 = { holder = kn_128_brokers liege = d_kn_05 government = feudal_government change_development_level = 6 }
+}

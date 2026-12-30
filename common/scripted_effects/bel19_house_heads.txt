@@ -1,0 +1,24 @@
+﻿bel19_set_house_heads = {
+ character:lineoflenwe1 ?= {
+  if = {
+   limit = { is_alive = yes dynasty = dynasty:dynasty_lenwe }
+   house ?= {
+    if = {
+     limit = { NOT = { house_head = prev } }
+     set_house_head = prev
+    }
+   }
+  }
+ }
+ character:lineofthulin0e ?= {
+  if = {
+   limit = { is_alive = yes dynasty = dynasty:dynasty_thulin }
+   house ?= {
+    if = {
+     limit = { NOT = { house_head = prev } }
+     set_house_head = prev
+    }
+   }
+  }
+ }
+}

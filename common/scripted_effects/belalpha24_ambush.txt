@@ -1,0 +1,13 @@
+belalpha24_prepare_host = {
+ if = { limit = { is_alive = yes is_travelling = no }
+  bel1497_raise_feanor_host = yes
+  every_army = { limit = { location = province:8207 is_army_in_combat = no } assign_commander = root }
+ }
+}
+belalpha24_launch_assault = {
+ belalpha24_prepare_host = yes
+ if = { limit = { is_travelling = no belalpha24_feanor_host_ready = yes }
+  belalpha23_begin_ambush = yes
+ }
+ else = { trigger_event = { id = belalpha24.2 days = 1 } }
+}

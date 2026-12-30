@@ -1,0 +1,66 @@
+﻿namespace = wpc_battle_news
+
+wpc_battle_news.1 = {
+ type = character_event
+ window = fullscreen_event
+ theme = elven
+ override_background = { reference = wood_elves }
+ title = wpc_battle_news.1.t
+ trigger = { is_ai = no has_global_variable = wpc_attacker_won }
+ desc = {
+  desc = wpc_battle_news.1.open
+  triggered_desc = {
+   trigger = { has_global_variable = wpc_tuvo_slew_fankil }
+   desc = wpc_battle_news.1.king
+  }
+  triggered_desc = {
+   trigger = { has_global_variable = wpc_ermon_slew_elmir }
+   desc = wpc_battle_news.1.brother
+  }
+  triggered_desc = {
+   trigger = { has_global_variable = wpc_awakening_restored }
+   desc = wpc_battle_news.1.shore
+  }
+ }
+ option = { name = wpc_battle_news.1.a }
+}
+
+wpc_battle_news.2 = {
+ type = character_event
+ window = fullscreen_event
+ theme = dread
+ override_background = { reference = wilderness_volcanic }
+ title = wpc_battle_news.2.t
+ trigger = { is_ai = no has_global_variable = wpc_defender_won }
+ desc = {
+  desc = wpc_battle_news.2.open
+  triggered_desc = {
+   trigger = { has_global_variable = wpc_fankil_slew_tuvo }
+   desc = wpc_battle_news.2.king
+  }
+  triggered_desc = {
+   trigger = { has_global_variable = wpc_elmir_slew_ermon }
+   desc = wpc_battle_news.2.brother
+  }
+  triggered_desc = {
+   trigger = { character:bel_awake_fankil ?= { has_title = title:e_palisor } }
+   desc = wpc_battle_news.2.crown
+  }
+  triggered_desc = {
+   trigger = {
+    character:bel_awake_fankil ?= {
+     has_title = title:e_palisor
+     liege ?= character:bel26_melkor
+    }
+   }
+   desc = wpc_battle_news.2.oath
+  }
+ }
+ option = {
+  name = wpc_battle_news.2.a
+  if = {
+   limit = { has_global_variable = wpc_battle_hope_applied }
+   custom_tooltip = wpc_battle_news.2.hope
+  }
+ }
+}

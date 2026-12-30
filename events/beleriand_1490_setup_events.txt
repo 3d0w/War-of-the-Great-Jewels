@@ -1,0 +1,31 @@
+﻿namespace = bel1490_setup
+bel1490_setup.1 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = { limit = { bel_pre_exile_bookmark = yes }
+   bel1490_clean_initial_courts = yes
+   bel07_cleanup_artifacts = yes
+   bel10_apply = yes
+   bel11_apply = yes
+   bel31_rebuild_elf_homelands = yes
+   bel27_dispatch_introductions = yes
+   set_global_variable = bel19_introductions_dispatched
+   bel19_set_house_heads = yes
+  }
+ }
+}
+
+bel1490_setup.12 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  is_alive = yes
+  character:lineofelwe1 = { is_alive = yes }
+ }
+ immediate = {
+  bel12_denethor_alliance = yes
+  trigger_event = { id = bel1490_setup.12 days = 7 }
+ }
+}

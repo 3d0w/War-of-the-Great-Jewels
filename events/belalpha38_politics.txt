@@ -1,0 +1,9 @@
+namespace = belalpha38
+belalpha38.31 = { type = character_event theme = elven title = belalpha38.31.t desc = belalpha38.31.desc
+ left_portrait = { character = root animation = personality_honorable }
+ option = { name = belalpha38.31.a }
+}
+belalpha38.32 = { type = character_event theme = orcs title = belalpha38.32.t desc = belalpha38.32.desc
+ left_portrait = { character = root } right_portrait = { character = scope:bel123_ostgaer_submitter }
+ option = { name = belalpha38.32.a }
+}

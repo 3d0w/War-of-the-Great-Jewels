@@ -1,0 +1,38 @@
+﻿on_game_start_after_lobby = { on_actions = { bel34_difficulty } }
+yearly_global_pulse = { on_actions = { bel34_difficulty } }
+bel34_difficulty = {
+ trigger = { NOT = { has_global_variable = bel34_difficulty_given } }
+ effect = {
+  set_global_variable = bel34_difficulty_given
+  character:bel_vala_varda ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_ulmo ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_aule ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_yavanna ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_nienna ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_orome ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_vana ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_mandos ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_vaire ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_lorien ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_este ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_tulkas ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:bel_vala_nessa ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:lineofmanwe ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:lineofolwe1 ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:elewen_himring ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:lineofingwe2 ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+  character:lineoffinwe8 ?= { if = { limit = { is_alive = yes } belalpha38_good_difficulty = yes } }
+ }
+}
+on_combat_end_winner = { on_actions = { bel34_haven_battle } }
+bel34_haven_battle = {
+ trigger = { has_global_variable = bel34_port_war }
+ effect = {
+  if = { limit = { enemy_side.side_primary_participant = character:lineofolwe1 side_primary_participant = { bel34_attacker = yes } }
+   character:lineoffinwe3 = { every_character_war = { limit = { using_cb = bel34_harbour } end_war = attacker } }
+  }
+  else_if = { limit = { side_primary_participant = character:lineofolwe1 enemy_side.side_primary_participant = { bel34_attacker = yes } }
+   character:lineoffinwe3 = { every_character_war = { limit = { using_cb = bel34_harbour } if = { limit = { has_global_variable = bel40_canon } end_war = attacker } else = { end_war = defender } } }
+  }
+ }
+}

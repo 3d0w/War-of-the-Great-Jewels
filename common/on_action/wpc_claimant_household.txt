@@ -1,0 +1,133 @@
+﻿# Only dynamic rival companies from the two early bookmarks carry this
+# variable. They can survive the war and its diplomatic phase.
+on_death = { on_actions = { wpc_claimant_last_will } }
+wpc_claimant_last_will = {
+ trigger = {
+  OR = {
+   has_character_flag = wpc_dwarf_claimant
+   employer ?= { has_character_flag = wpc_dwarf_claimant }
+  }
+  wotgj_pa_bookmarks = yes
+ }
+ effect = {
+  if = {
+   limit = { primary_title ?= { has_variable = wpc_claimed_kingdom } }
+   wpc_select_claimant_child = yes
+  }
+  # The dying child can still count as alive until this callback ends.
+  employer ?= {
+   if = {
+    limit = {
+     has_character_flag = wpc_dwarf_claimant
+     primary_title ?= { has_variable = wpc_claimed_kingdom }
+     is_parent_of = root
+    }
+    wpc_select_claimant_child = yes
+   }
+  }
+ }
+}
+
+# A later generation may reach majority after its parent took the camp.
+on_birthday = { on_actions = { wpc_claimant_child_adult } }
+wpc_claimant_child_adult = {
+ trigger = {
+  age = 16
+  employer ?= {
+   has_character_flag = wpc_dwarf_claimant
+   is_parent_of = root
+   primary_title ?= { has_variable = wpc_claimed_kingdom }
+  }
+  wotgj_pa_bookmarks = yes
+ }
+ effect = {
+  employer = { trigger_event = { on_action = wpc_claimant_choose_again days = 1 } }
+ }
+}
+wpc_claimant_choose_again = {
+ trigger = {
+  is_alive = yes
+  primary_title ?= { has_variable = wpc_claimed_kingdom }
+ }
+ effect = { wpc_select_claimant_child = yes }
+}
+
+# The general transfer hook includes adventurer succession. The dedicated
+# hook can also fire in the same tick. Schedule only one claim check.
+on_title_gain = { on_actions = { wpc_claimant_title_gain wpc_cadet_restored } }
+on_title_gain_inheritance = { on_actions = { wpc_claimant_title_gain } }
+wpc_claimant_title_gain = {
+ trigger = {
+  scope:title ?= { has_variable = wpc_claimed_kingdom }
+  wotgj_pa_bookmarks = yes
+  is_alive = yes
+  exists = scope:previous_holder
+  is_child_of = scope:previous_holder
+  OR = {
+   scope:transfer_type ?= flag:inheritance
+   scope:previous_holder = { is_alive = no }
+   scope:title = {
+    OR = {
+     var:wpc_bequest_light ?= scope:previous_holder
+     var:wpc_bequest_dark ?= scope:previous_holder
+     var:wpc_last_predecessor ?= scope:previous_holder
+    }
+   }
+  }
+  NOT = { has_variable = wpc_claimant_claim_pending }
+ }
+ effect = {
+  set_variable = { name = wpc_claimant_claim_pending value = scope:title days = 3 }
+  trigger_event = { on_action = wpc_claimant_inheritance days = 1 }
+ }
+}
+
+# Let CK3 finish ordinary claim inheritance before upgrading only the
+# territorial claim of the child who actually inherited this company.
+wpc_claimant_inheritance = {
+ trigger = {
+  is_alive = yes
+  exists = var:wpc_claimant_claim_pending
+  has_title = var:wpc_claimant_claim_pending
+  var:wpc_claimant_claim_pending = { exists = var:wpc_claimed_kingdom }
+ }
+ effect = {
+  save_temporary_scope_as = wpc_new_captain
+  var:wpc_claimant_claim_pending = {
+   var:wpc_claimed_kingdom = {
+    save_temporary_scope_as = wpc_inherited_crown
+    set_variable = { name = wpc_claimant value = scope:wpc_new_captain }
+   }
+  }
+  if = {
+   limit = { var:wpc_claimant_claim_pending = { has_variable = wpc_dynastic_company } }
+   wpc_exclude_from_royal_succession = { CROWN = scope:wpc_inherited_crown }
+  }
+  remove_variable = wpc_claimant_claim_pending
+  if = {
+   limit = {
+    NOR = {
+     has_title = scope:wpc_inherited_crown
+     has_strong_claim_on = scope:wpc_inherited_crown
+    }
+   }
+   if = { limit = { has_weak_claim_on = scope:wpc_inherited_crown } make_claim_strong = scope:wpc_inherited_crown }
+   else = { add_pressed_claim = scope:wpc_inherited_crown }
+  }
+  if = { limit = { NOT = { has_character_flag = wpc_dwarf_claimant } } add_character_flag = wpc_dwarf_claimant }
+  wpc_select_claimant_child = yes
+ }
+}
+
+# A royal restoration does not happen at recruitment. Only gaining the
+# exact sponsored crown ends this particular banishment.
+wpc_cadet_restored = {
+ trigger = {
+  has_variable = wpc_banished_crown
+  scope:title ?= var:wpc_banished_crown
+ }
+ effect = {
+  remove_variable = wpc_banished_crown
+  if = { limit = { has_trait = wpc_banished_claimant } remove_trait = wpc_banished_claimant }
+ }
+}

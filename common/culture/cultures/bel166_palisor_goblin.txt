@@ -1,0 +1,28 @@
+﻿# Fankil's eastern stock before the migration to the Yellow Mountains.
+palisor_goblin = {
+    color = { 75 94 52 }
+    created = 5003.1.1
+    parents = { utumno_orcs }
+    history_loc_override = palisor_goblin_history_loc
+
+    ethos = ethos_communal
+    heritage = heritage_goblin
+    language = language_orcish
+    martial_custom = martial_custom_male_only
+    head_determination = head_determination_domain
+    traditions = {
+        tradition_frugal_armorsmiths
+        tradition_adaptive_skirmishing
+        tradition_mountain_homes
+        tradition_beast_masters
+    }
+
+    name_list = name_list_goblin
+    coa_gfx = { orc_coa_gfx }
+    building_gfx = { orc_building_gfx western_building_gfx }
+    clothing_gfx = { goblin_clothing_gfx }
+    unit_gfx = { acg_generic_goblin_unit_gfx orc_unit_gfx }
+    house_coa_frame = house_frame_16
+    dynasty_coa_frame = house_frame_16
+    ethnicities = { 1 = goblin_ethnicity }
+}

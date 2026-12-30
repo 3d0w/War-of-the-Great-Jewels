@@ -1,0 +1,67 @@
+belalpha11_grond = {
+ if = { limit = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+  character:bel26_melkor = {
+   if = { limit = { is_alive = yes NOT = { any_character_artifact = { has_variable = belalpha11_grond } } }
+    save_scope_as = owner
+    set_artifact_rarity_illustrious = yes
+    create_artifact = {
+     name = belalpha11_grond_name
+     description = belalpha11_grond_desc
+     type = mace
+     visuals = vasa
+     template = general_unique_template
+     wealth = scope:wealth
+     quality = scope:quality
+     modifier = belalpha11_grond_modifier
+     save_scope_as = newly_created_artifact
+     decaying = no
+     history = { type = created actor = character:bel26_melkor recipient = character:bel26_melkor }
+    }
+    scope:newly_created_artifact = {
+     set_owner = { target = scope:owner generate_history = no }
+     set_variable = belalpha11_grond
+     set_variable = historical_unique_artifact
+     set_variable = ai_ungiftable
+     equip_artifact_to_owner_replace = yes
+    }
+   }
+   every_character_artifact = { limit = { has_variable = belalpha11_grond } equip_artifact_to_owner_replace = yes }
+  }
+ }
+}
+belalpha11_dolmed = {
+ if = { limit = { bel1497_early_start_trigger = yes }
+  character:belalpha11_eldran = {
+   if = { limit = { is_alive = yes }
+    create_title_and_vassal_change = { type = granted save_scope_as = belalpha11_dolmed_change add_claim_on_loss = no }
+    title:d_mount_dolmed = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:c_lugnaurdsir = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:b_lugnaurdsir = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:c_askubenad = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:b_askubenad = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:c_uribenad = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:b_uribenad = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:c_dwalinad = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:b_dwalinad = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:c_dolzelem = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:b_dolzelem = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:c_zegunud = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    title:b_zegunud = { change_title_holder = { holder = character:belalpha11_eldran change = scope:belalpha11_dolmed_change } }
+    resolve_title_and_vassal_change = scope:belalpha11_dolmed_change
+    if = { limit = { is_independent_ruler = no }
+     create_title_and_vassal_change = { type = granted save_scope_as = belalpha11_independence add_claim_on_loss = no }
+     becomes_independent = { change = scope:belalpha11_independence }
+     resolve_title_and_vassal_change = scope:belalpha11_independence
+    }
+    change_government = feudal_government
+    set_capital_county = title:c_lugnaurdsir
+    title:c_lugnaurdsir = { set_county_culture = culture:broadbeams set_county_faith = faith:faith_khazad }
+    title:c_askubenad = { set_county_culture = culture:broadbeams set_county_faith = faith:faith_khazad }
+    title:c_uribenad = { set_county_culture = culture:broadbeams set_county_faith = faith:faith_khazad }
+    title:c_dwalinad = { set_county_culture = culture:broadbeams set_county_faith = faith:faith_khazad }
+    title:c_dolzelem = { set_county_culture = culture:broadbeams set_county_faith = faith:faith_khazad }
+    title:c_zegunud = { set_county_culture = culture:broadbeams set_county_faith = faith:faith_khazad }
+   }
+  }
+ }
+}

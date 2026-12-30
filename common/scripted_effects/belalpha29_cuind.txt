@@ -1,0 +1,18 @@
+belalpha29_cuind_camp = {
+ if = { limit = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } has_dlc_feature = roads_to_power }
+  character:lineofmeglasul1 = {
+   if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha29_cuind NOT = { has_character_flag = belalpha29_cuind_camp_ready } }
+    change_government = landless_adventurer_government
+    set_primary_title_to = title:d_laamp_belalpha29_cuind
+    add_realm_law = landless_adventurer_succession_law
+    domicile ?= { move_domicile = province:2600 }
+    add_character_flag = belalpha29_cuind_camp_ready
+    every_living_character = {
+     limit = { culture = culture:cuind is_ruler = no is_imprisoned = no NOT = { this = character:lineofmeglasul1 } }
+     add_character_flag = belalpha29_cuind_company
+     character:lineofmeglasul1 = { add_courtier = prev }
+    }
+   }
+  }
+ }
+}

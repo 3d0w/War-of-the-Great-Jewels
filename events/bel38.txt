@@ -1,0 +1,18 @@
+﻿namespace = bel38
+bel38.1 = {
+ type = character_event theme = elven title = bel38.1.t desc = bel38.1.desc
+ left_portrait = character:lineoffinwe5 right_portrait = character:lineoffinwe8
+ option = { name = bel38.1.a }
+}
+bel38.2 = {
+ type = character_event theme = elven title = bel38.2.t desc = bel38.2.desc
+ left_portrait = character:bel_vala_mandos right_portrait = character:lineoffinwe3
+ option = { name = bel38.2.a
+  show_as_tooltip = { add_character_modifier = { modifier = bel38_doom } add_character_modifier = { modifier = valar_ban_modifier } add_secret = { type = secret_bel115_alqualonde } }
+ }
+}
+bel38.3 = {
+ type = character_event theme = elven title = bel38.3.t desc = bel38.3.desc
+ left_portrait = character:lineoffinwe8 right_portrait = character:lineoffinwe5
+ option = { name = bel38.3.a show_as_tooltip = { break_alliance = character:lineoffinwe8 character:lineoffinwe8 = { get_title = title:k_tirion } } }
+}

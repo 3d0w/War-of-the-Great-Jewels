@@ -1,0 +1,102 @@
+﻿# Restore the historic six counties and two duchies AFTER native succession.
+# Do not take any title conquered by another ruler later.
+bel124_green_grant = {
+ title:$COUNTY$ = {
+  if = { limit = {
+    bel124_ossiriand_repairable_title = yes
+    NOT = { holder ?= character:belalpha7_nimriel }
+    title:$BARONY$ = { bel124_ossiriand_repairable_title = yes }
+   }
+   change_title_holder = { holder = character:belalpha7_nimriel change = scope:bel124_green_change take_baronies = no }
+   title:$BARONY$ = { change_title_holder = { holder = character:belalpha7_nimriel change = scope:bel124_green_change } set_capital_barony = yes }
+  }
+ }
+}
+bel124_green_duchy = {
+ title:$DUCHY$ = {
+  if = { limit = { bel124_ossiriand_repairable_title = yes NOT = { holder ?= character:belalpha7_nimriel } }
+   change_title_holder = { holder = character:belalpha7_nimriel change = scope:bel124_green_change }
+  }
+ }
+}
+bel124_restore_ossiriand = {
+ if = {
+  limit = {
+   bel124_ossiriand_victory_no_child = yes
+   title:c_bel_0240 = { bel124_ossiriand_repairable_title = yes }
+   title:d_bel_tol_galen = { bel124_ossiriand_repairable_title = yes }
+  }
+  # The kingdom title may have survived because native inheritance ran first.
+  title:k_ossiriand.holder ?= {
+   if = { limit = { OR = { this = character:lineoflenwe1 this = character:lineoflenwe3 this = character:belalpha7_nimriel } }
+    every_vassal = { limit = { wotgj_raid_green_vassal = yes } add_to_list = bel124_green_vassals }
+    every_in_list = { list = bel124_green_vassals bel117_raid_independent = yes }
+   }
+  }
+  character:belalpha7_nimriel = {
+   create_title_and_vassal_change = { type = granted save_scope_as = bel124_green_change add_claim_on_loss = no }
+   bel124_green_grant = { COUNTY = c_bel_0240 BARONY = b_bel_1310 }
+   bel124_green_grant = { COUNTY = c_bel_0238 BARONY = b_bel_1300 }
+   bel124_green_grant = { COUNTY = c_bel_0247 BARONY = b_bel_1307 }
+   bel124_green_grant = { COUNTY = c_bel_0259 BARONY = b_bel_1448 }
+   bel124_green_grant = { COUNTY = c_bel_0251 BARONY = b_bel_1441 }
+   bel124_green_grant = { COUNTY = c_bel_0253 BARONY = b_bel_1453 }
+
+   bel124_green_duchy = { DUCHY = d_bel_tol_galen }
+   bel124_green_duchy = { DUCHY = d_bel_nen_ernil }
+   resolve_title_and_vassal_change = scope:bel124_green_change
+   if = {
+    limit = { has_title = title:c_bel_0240 has_title = title:d_bel_tol_galen }
+    # A duchy cannot be made primary while she still holds the crown.
+    if = { limit = { has_title = title:k_ossiriand } destroy_title = title:k_ossiriand }
+    change_government = elven_government
+    if = { limit = { highest_held_title_tier = tier_duchy } set_primary_title_to = title:d_bel_tol_galen }
+    set_realm_capital = title:c_bel_0240
+    bel117_raid_independent = yes
+    set_global_variable = bel124_ossiriand_repaired
+   }
+  }
+  if = { limit = { has_global_variable = bel124_ossiriand_repaired }
+   title:k_ossiriand.holder ?= { if = { limit = { OR = { this = character:lineoflenwe1 this = character:lineoflenwe3 this = character:belalpha7_nimriel } } destroy_title = title:k_ossiriand } }
+   bel112_found_ossiriand_confederation = yes
+  }
+ }
+}
+
+# Nimiriel holds Tol Galen in the 116 bookmark. In the two earlier
+# bookmarks she has no title. Designate her without editing either house.
+wotgj_denethor_release_heir = {
+ if = {
+  limit = { has_character_flag = wotgj_nimiriel_fallback }
+  if = {
+   limit = { designated_heir ?= character:belalpha7_nimriel }
+   clear_designated_heir = yes
+  }
+  remove_character_flag = wotgj_nimiriel_fallback
+ }
+}
+wotgj_denethor_review_heir = {
+ if = {
+  limit = { this = character:lineoflenwe3 bel_pre_exile_bookmark = yes }
+  if = {
+   limit = {
+    OR = {
+     NOT = { primary_title ?= title:k_ossiriand }
+     any_child = { is_alive = yes }
+     NOT = { character:belalpha7_nimriel ?= { is_alive = yes } }
+    }
+   }
+   wotgj_denethor_release_heir = yes
+  }
+  else_if = {
+   limit = { OR = { NOT = { exists = designated_heir } designated_heir ?= character:lineoflenwe1 } }
+   set_designated_heir_unsafe = character:belalpha7_nimriel
+   if = { limit = { NOT = { has_character_flag = wotgj_nimiriel_fallback } } add_character_flag = wotgj_nimiriel_fallback }
+  }
+  else_if = {
+   limit = { has_character_flag = wotgj_nimiriel_fallback NOT = { designated_heir ?= character:belalpha7_nimriel } }
+   # A manual designation supersedes our fallback.
+   remove_character_flag = wotgj_nimiriel_fallback
+  }
+ }
+}

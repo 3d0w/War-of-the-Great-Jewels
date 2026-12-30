@@ -1,0 +1,50 @@
+on_game_start_after_lobby = { on_actions = { bel120_starting_courts bel121_lanthir_later_bookmark } }
+bel120_starting_courts = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = {
+  bel120_nerdanel_stays_in_aman = yes
+  bel121_stage_lanthir = yes
+  title:d_laamp_belalpha28_tareg.holder ?= { trigger_event = { id = bel120.20 days = 1 } }
+ }
+}
+bel121_lanthir_later_bookmark = {
+ trigger = { NOT = { bel1497_early_start_trigger = yes } game_start_date >= 4973.1.1 }
+ effect = {
+  character:lineoflanthir1 ?= {
+   if = {
+    limit = { is_alive = yes has_character_flag = bel121_lanthir_restore_bookmark_age }
+    set_age = bel121_lanthir_bookmark_age
+    remove_character_flag = bel121_lanthir_restore_bookmark_age
+   }
+  }
+ }
+}
+on_title_gain = { on_actions = { bel120_after_feanorian_grant } }
+bel120_after_feanorian_grant = {
+ trigger = { bel1497_early_start_trigger = yes is_landed = yes scope:title ?= { tier = tier_county }
+  OR = {
+   this = character:lineoffinwe3
+   this = character:lineoffeanor1 this = character:lineoffeanor2 this = character:lineoffeanor3 this = character:lineoffeanor4
+   this = character:lineoffeanor6 this = character:lineoffeanor8 this = character:lineoffeanor9
+  }
+ }
+ effect = { title:k_tirion.holder ?= { trigger_event = { id = bel120.10 days = 1 } } }
+}
+quarterly_playable_pulse = { on_actions = { bel120_fankil_difficulty_catchup bel120_tareg_court_catchup bel120_nerdanel_court_catchup } }
+bel120_fankil_difficulty_catchup = {
+ trigger = { this = character:bel_awake_fankil is_alive = yes is_landed = yes NOT = { has_character_flag = bel120_fankil_difficulty } }
+ effect = { belalpha38_evil_difficulty = yes add_character_flag = bel120_fankil_difficulty }
+}
+
+
+bel120_tareg_court_catchup = {
+ trigger = { bel1497_early_start_trigger = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = bel120_tareg_court_checked } }
+ effect = { trigger_event = bel120.20 }
+}
+bel120_nerdanel_court_catchup = {
+ trigger = {
+  bel1497_early_start_trigger = yes has_title = title:k_tirion
+  character:lineofmahtan3 = { is_alive = yes is_ruler = no is_imprisoned = no NOT = { is_courtier_of = root } }
+ }
+ effect = { bel120_nerdanel_stays_in_aman = yes }
+}

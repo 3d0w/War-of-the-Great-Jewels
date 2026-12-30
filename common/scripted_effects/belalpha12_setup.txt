@@ -1,0 +1,54 @@
+belalpha12_startup = {
+ if = { limit = { bel1497_early_start_trigger = yes }
+  culture:maiar_fallen = {
+   if = { limit = { has_innovation = innovation_war_camels } remove_innovation = innovation_war_camels }
+   if = { limit = { has_innovation = innovation_orc_pits } remove_innovation = innovation_orc_pits }
+   if = { limit = { NOT = { has_innovation = innovation_belalpha16_angband_pits } } add_innovation = innovation_belalpha16_angband_pits }
+  }
+  culture:valar_fallen = {
+   if = { limit = { has_innovation = innovation_war_camels } remove_innovation = innovation_war_camels }
+   if = { limit = { has_innovation = innovation_orc_pits } remove_innovation = innovation_orc_pits }
+   if = { limit = { NOT = { has_innovation = innovation_belalpha16_angband_pits } } add_innovation = innovation_belalpha16_angband_pits }
+  }
+  province:4880 = {
+   if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_quarry_03 } } add_building = dwarven_quarry_03 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_ale_house_03 } } add_building = dwarven_ale_house_03 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_roads_03 } } add_building = dwarven_roads_03 }
+   if = { limit = { has_special_building_slot = no } add_special_building_slot = wonder_zelemabkan }
+   if = { limit = { NOT = { has_building = wonder_zelemabkan } } add_special_building = wonder_zelemabkan }
+  }
+  province:4881 = {
+   if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_depths_02 } } add_building = dwarven_depths_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_quarry_02 } } add_building = dwarven_quarry_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_toolmaker_guild_01 } } add_building = dwarven_toolmaker_guild_01 }
+  }
+  province:4882 = {
+   if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_depths_02 } } add_building = dwarven_depths_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_fungal_farm_02 } } add_building = dwarven_fungal_farm_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_ale_house_02 } } add_building = dwarven_ale_house_02 }
+  }
+  province:4883 = {
+   if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_depths_02 } } add_building = dwarven_depths_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_crafts_02 } } add_building = dwarven_crafts_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_ale_house_02 } } add_building = dwarven_ale_house_02 }
+  }
+  province:4884 = {
+   if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_depths_03 } } add_building = dwarven_depths_03 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_ale_house_03 } } add_building = dwarven_ale_house_03 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_quarry_02 } } add_building = dwarven_quarry_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_roads_03 } } add_building = dwarven_roads_03 }
+  }
+  province:4885 = {
+   if = { limit = { NOT = { has_holding_type = dwarven_holding } } set_holding_type = dwarven_holding }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_depths_02 } } add_building = dwarven_depths_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_terrace_farm_02 } } add_building = dwarven_terrace_farm_02 }
+   if = { limit = { NOT = { has_building_or_higher = dwarven_roads_02 } } add_building = dwarven_roads_02 }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+
+bel117_send_envoy = {
+ set_global_variable = { name = bel117_orcs_requested value = $COUNT$ }
+ set_global_variable = bel117_fankil_dispatched
+ global_var:bel_awake_elmir.domicile.domicile_location = { save_scope_as = bel117_camp_location }
+ character:bel_awake_fankil = {
+  start_travel_plan = { destination = scope:bel117_camp_location on_arrival_event = bel_awake.11 on_arrival_destinations = last return_trip = no players_use_planner = no }
+  trigger_event = { id = bel_awake.19 days = 90 }
+ }
+}
+bel117_count_elmir_host = {
+ save_scope_as = bel117_elmir_census
+ set_variable = { name = bel117_elmir_strength value = 0 }
+ every_maa_regiment = { limit = { is_maa_type = bel_awake_first_men } add_to_list = $LIST$ }
+ every_army = { every_army_maa_regiment = { limit = { is_maa_type = bel_awake_first_men NOT = { is_in_list = $LIST$ } } add_to_list = $LIST$ } }
+ every_in_list = {
+  list = $LIST$
+  save_scope_value_as = { name = bel117_men value = maa_current_troops_count }
+  scope:bel117_elmir_census = { change_variable = { name = bel117_elmir_strength add = scope:bel117_men } }
+ }
+}

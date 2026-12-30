@@ -1,0 +1,26 @@
+﻿on_game_start_after_lobby = { on_actions = { bel169_faith_backfill bel169_settled_backfill bel169_old_crown } }
+monthly_playable_pulse = { on_actions = { bel169_faith_backfill bel169_settled_backfill bel169_old_crown } }
+bel169_faith_backfill = {
+ trigger = { NOT = { has_global_variable = bel169_domains_updated } }
+ effect = {
+  every_living_character = { limit = { has_character_flag = bel138_corrupted_by_morgoth is_landed = yes } bel168_domain = yes }
+  set_global_variable = bel169_domains_updated
+ }
+}
+bel169_settled_backfill = {
+ trigger = {
+  has_global_variable = bel166_manwe_path has_global_variable = bel166_finished
+  NOT = { has_global_variable = bel169_pacts_installed }
+  NOT = { has_global_variable = bel168_camp_chosen }
+  character:lineofmanwe ?= { is_alive = yes has_title = title:c_bel_0549 has_title = title:h_eonwe_host }
+ }
+ effect = { bel169_install_pacts = yes }
+}
+bel169_old_crown = {
+ trigger = {
+  has_global_variable = bel166_manwe_path has_global_variable = bel166_summoned
+  NOT = { has_global_variable = bel168_settlement_chosen }
+  character:lineofmanwe ?= { is_alive = yes has_title = title:h_eonwe_host NOT = { any_held_title = { tier = tier_county } } }
+ }
+ effect = { character:lineofmanwe = { bel167_manwe_camp = yes } }
+}

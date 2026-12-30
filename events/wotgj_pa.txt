@@ -1,0 +1,149 @@
+﻿namespace = wotgj_pa
+wotgj_pa.1 = {
+ type = character_event
+ theme = elven
+ title = wotgj_pa_dawn_t
+ desc = { first_valid = {
+  triggered_desc = { trigger = {
+   character:bel_palisor_nuin ?= { is_alive = yes }
+   character:lineofnurwe2 ?= { is_alive = yes is_ruler = yes }
+  } desc = wotgj_pa_dawn_desc }
+  desc = wotgj_pa_dawn_fallback
+ } }
+ override_background = { reference = wood_elves }
+ left_portrait = { character = global_var:wotgj_pa_father_ermon }
+ right_portrait = { character = global_var:wotgj_pa_father_elmir }
+ trigger = { is_ai = no }
+ option = { name = wotgj_pa_dawn_ok }
+}
+wotgj_pa.2 = {
+ type = character_event hidden = yes
+ trigger = { wotgj_pa_return_pending = yes }
+ immediate = { wotgj_pa_return = yes }
+}
+wotgj_pa.3 = {
+ type = character_event
+ theme = court
+ title = wotgj_pa_return_t
+ desc = { first_valid = {
+  triggered_desc = { trigger = {
+   wotgj_pa_pair_ready = yes
+   exists = global_var:wotgj_pa_mother_ermon exists = global_var:wotgj_pa_mother_elmir
+  } desc = wotgj_pa_return_desc }
+  desc = wotgj_pa_return_fallback
+ }
+  triggered_desc = {
+   trigger = {
+    global_var:wotgj_pa_father_elmir ?= {
+     has_title = title:d_bel_hildorien
+     is_tributary_of = character:lineofnurwe2
+    }
+    title:k_pal_avari.holder ?= character:lineofnurwe2
+   }
+   desc = wotgj_pa_avari_pledge_desc
+  }
+ }
+ override_background = { reference = wood_elves }
+ left_portrait = { character = global_var:wotgj_pa_father_ermon }
+ right_portrait = { character = global_var:wotgj_pa_father_elmir }
+ trigger = { is_ai = no has_global_variable = wotgj_pa_announced }
+ option = { name = bel_awake.ack }
+}
+wotgj_pa.4 = {
+ type = character_event hidden = yes
+ trigger = { wotgj_pa_dru_pending = yes }
+ immediate = { wotgj_pa_dru_departure = yes }
+}
+wotgj_pa.12 = {
+ type = character_event hidden = yes
+ trigger = {
+  wotgj_pa_bookmarks = yes has_global_variable = wotgj_pa_home
+  has_global_variable = wotgj_pa_checks NOT = { has_global_variable = wotgj_pa_announced }
+ }
+ immediate = { wotgj_pa_check_titles = yes }
+}
+wotgj_pa.5 = {
+ type = character_event theme = realm
+ title = wotgj_pa_dru_t desc = wotgj_pa_dru_desc
+ left_portrait = { character = global_var:bel_awake_dru }
+ trigger = { is_ai = no has_global_variable = wotgj_pa_dru_decided }
+ option = { name = bel_awake.ack }
+}
+
+wotgj_pa.6 = {
+ type = character_event theme = martial title = wotgj_pa_north_t desc = wotgj_pa_north_desc
+ left_portrait = { character = root }
+ right_portrait = { character = character:bel_awake_fankil }
+ trigger = { this = character:bel26_melkor wotgj_pa_dispatch_pending = yes }
+ option = {
+  name = bel117_palisor_levy_50000 ai_chance = { base = 100 }
+  custom_tooltip = wotgj_pa_host_50000_tt
+  if = { limit = { wotgj_pa_dispatch_pending = yes }
+   show_as_tooltip = { remove_short_term_gold = 10000 }
+   hidden_effect = { wotgj_pa_order = { COUNT = 50000 } }
+  }
+ }
+ option = {
+  name = bel117_palisor_levy_25000 ai_chance = { base = 0 }
+  custom_tooltip = wotgj_pa_host_25000_tt
+  if = { limit = { wotgj_pa_dispatch_pending = yes }
+   show_as_tooltip = { remove_short_term_gold = 5000 }
+   hidden_effect = { wotgj_pa_order = { COUNT = 25000 } }
+  }
+ }
+ option = {
+  name = bel117_palisor_levy_0 ai_chance = { base = 0 }
+  custom_tooltip = bel120_host_0_tt
+  if = { limit = { wotgj_pa_dispatch_pending = yes }
+   hidden_effect = { wotgj_pa_order = { COUNT = 0 } }
+  }
+ }
+}
+wotgj_pa.7 = {
+ type = character_event hidden = yes
+ trigger = {
+  wotgj_pa_bookmarks = yes has_global_variable = wotgj_pa_ordered
+  this = character:bel_awake_fankil is_alive = yes
+  NOT = { has_global_variable = wotgj_pa_marching }
+ }
+ immediate = { wotgj_pa_depart = yes }
+}
+
+wotgj_pa.9 = {
+ type = character_event
+ theme = family title = wotgj_pa_family_t desc = wotgj_pa_birth_desc
+ left_portrait = { character = scope:wotgj_pa_mum }
+ right_portrait = { character = scope:wotgj_pa_baby }
+ trigger = { is_ai = no exists = scope:wotgj_pa_baby exists = scope:wotgj_pa_mum }
+ option = { name = bel_awake.ack }
+}
+
+wotgj_pa.10 = {
+ type = character_event hidden = yes
+ trigger = { has_variable = wotgj_pa_birth_step }
+ immediate = {
+  if = { limit = { wotgj_pa_couple = yes } wotgj_pa_expect = yes }
+  else = { wotgj_pa_end_births = yes }
+ }
+}
+wotgj_pa.11 = {
+ type = character_event hidden = yes
+ trigger = { has_variable = wotgj_pa_birth_step has_character_flag = wotgj_pa_scripted_pregnancy }
+ immediate = {
+  remove_character_flag = wotgj_pa_scripted_pregnancy
+  if = { limit = { has_trait = pregnant NOT = { exists = pregnancy_real_father } } remove_trait = pregnant }
+  if = { limit = { NOT = { wotgj_pa_couple = yes } } wotgj_pa_end_births = yes }
+  else_if = { limit = { is_pregnant = yes } trigger_event = { id = wotgj_pa.10 days = 180 } }
+  else = {
+   save_scope_as = wotgj_pa_mum
+   if = { limit = { exists = global_var:wotgj_pa_mother_ermon this = global_var:wotgj_pa_mother_ermon } wotgj_pa_ermon_delivery = yes }
+   else = { wotgj_pa_elmir_delivery = yes }
+  }
+ }
+}
+
+wotgj_pa.8 = {
+ type = character_event theme = realm title = wotgj_pa_march_t desc = wotgj_pa_march_desc
+ trigger = { is_ai = no has_global_variable = wotgj_pa_disbanded }
+ option = { name = bel_awake.ack }
+}

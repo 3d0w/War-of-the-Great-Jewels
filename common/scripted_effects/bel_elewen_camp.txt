@@ -1,0 +1,23 @@
+# Called from Fingolfin's scope, after the adventurer camp is ready.
+bel_elewen_join_fingolfin = {
+ if = {
+  limit = {
+   this = character:lineoffinwe5
+   game_start_date = 4972.1.1
+   is_alive = yes
+   has_title = title:d_laamp_bel1497_fingolfin
+   NOT = { has_global_variable = belalpha33_noldor_settlement }
+   character:elewen_himring ?= {
+    is_alive = yes
+    is_ruler = no
+    is_imprisoned = no
+    NOT = { is_courtier_of = character:lineoffinwe5 }
+   }
+  }
+  add_courtier = character:elewen_himring
+  current_travel_plan ?= { add_companion = character:elewen_himring }
+  character:elewen_himring = {
+   set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+  }
+ }
+}

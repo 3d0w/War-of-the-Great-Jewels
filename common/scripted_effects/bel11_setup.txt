@@ -1,0 +1,37 @@
+﻿bel12_denethor_alliance = {
+ if = {
+  limit = {
+   is_alive = yes
+   is_landed = yes
+   character:lineofelwe1 = { is_alive = yes is_landed = yes }
+   NOT = { is_at_war_with = character:lineofelwe1 }
+   NOT = { is_allied_to = character:lineofelwe1 }
+  }
+  create_alliance = {
+   target = character:lineofelwe1
+   allied_through_owner = this
+   allied_through_target = character:lineofelwe1
+  }
+  save_scope_as = bel12_denethor
+  character:lineofelwe1 = {
+   add_opinion = { target = scope:bel12_denethor modifier = perk_negotiated_alliance_opinion }
+  }
+ }
+}
+bel11_apply = {
+ bel14_setup_mithrim = yes
+ character:lineoflenwe3 = {
+  bel12_denethor_alliance = yes
+  trigger_event = { id = bel1490_setup.12 days = 7 }
+ }
+
+ character:lineoffinwe3 = {
+  if = {
+   limit = { NOT = { has_character_flag = bel12_silmarils_returned } }
+   create_artifact_silmaril_effect = { OWNER = this }
+   create_artifact_silmaril_effect = { OWNER = this }
+   create_artifact_silmaril_effect = { OWNER = this }
+   add_character_flag = bel12_silmarils_returned
+  }
+ }
+}

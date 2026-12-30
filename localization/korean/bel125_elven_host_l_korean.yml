@@ -1,0 +1,6 @@
+﻿l_korean:
+ bel125_inherited_elven_host: "물려받은 요정 군세"
+ bel125_host_succession_desc: "\n\n요정 군대의 생존자 [SCOPE.GetValue('bel125_ost_survivors')|0]명은 지휘권을 이어받은 [SCOPE.sC('bel125_ost_heir').GetFirstName]에게 충성을 다합니다."
+ bel126_court_follows: "\n\n자유로운 궁정 신하들이 후계자 [SCOPE.sC('bel126_successor').GetFirstName]의 뒤를 따릅니다. 후계자에게 아직 궁정이나 야영지가 없다면 합류할 때까지 떠돌게 됩니다."
+ bel126_court_leaves: "\n\n살아 있는 후계자가 없어 자유로운 궁정 신하들이 주군을 떠나 방랑자가 됩니다."
+ bel126_court_dispersed: "\n\n후계자가 없어 군대에 남은 병사 [SCOPE.GetValue('bel125_ost_survivors')|0]명이 흩어집니다."

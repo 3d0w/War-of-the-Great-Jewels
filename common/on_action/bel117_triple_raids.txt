@@ -1,0 +1,19 @@
+﻿
+on_combat_end_winner = { on_actions = { bel117_triple_battle_resolves } }
+bel117_triple_battle_resolves = { effect = { bel117_triple_combat = yes } }
+# Recover if the campaign was saved just after installation in v116.
+quarterly_playable_pulse = { on_actions = { bel117_triple_resume bel118_triple_watchdog_resume } }
+bel117_triple_resume = {
+ trigger = { is_ai = no has_global_variable = bel_exile21_angband_announced NOT = { has_global_variable = bel117_triple_started } character:bel26_melkor ?= { is_alive = yes has_title = title:k_bel_angband } }
+ effect = { character:bel26_melkor = { trigger_event = { id = bel117_triple.1 days = 1 } } }
+}
+
+# Recover V117 saves whose host deployment was already complete but never engaged.
+bel118_triple_watchdog_resume = {
+ trigger = {
+  is_ai = no has_global_variable = bel117_triple_started NOT = { has_global_variable = bel117_triple_finished }
+  bel118_triple_waiting = yes
+  character:bel26_melkor ?= { is_alive = yes has_title = title:k_bel_angband NOT = { has_character_flag = bel118_triple_watchdog } }
+ }
+ effect = { character:bel26_melkor = { add_character_flag = { flag = bel118_triple_watchdog days = 3 } trigger_event = { id = bel117_triple.4 days = 1 } } }
+}

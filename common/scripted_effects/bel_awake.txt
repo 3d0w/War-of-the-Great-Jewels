@@ -1,0 +1,425 @@
+﻿bel_awake_fire = {
+ if = { limit = { wotgj_pa_bookmarks = yes }
+  if = { limit = {
+    has_global_variable = bel_first_sunrise_year has_global_variable = bel_awake_due_year
+    current_year >= global_var:bel_awake_due_year
+    NOR = { has_global_variable = bel_awake_fired has_global_variable = wotgj_pa_found }
+   }
+   wotgj_pa_discover = yes
+  }
+ }
+ else = { wotgj_pa_classic_awake = yes }
+}
+wotgj_pa_classic_awake = {
+ if = { limit = { bel1497_early_start_trigger = yes
+   has_global_variable = bel_first_sunrise_year has_global_variable = bel_awake_due_year
+   current_year >= global_var:bel_awake_due_year NOT = { has_global_variable = bel_awake_fired } }
+  set_global_variable = { name = bel_awake_fired value = yes }
+  if = { limit = { has_dlc_feature = roads_to_power }
+  # The brothers share a story, not a generated pedigree.
+  bel115_create_ermon = { AGE = 30 }
+  scope:bel115_person_ermon = { bel_palisor_adult_traits = { PROFILE = ermon } save_scope_as = bel_awake_ermon set_global_variable = { name = bel_awake_ermon value = this } }
+  bel115_create_elmir = { AGE = 30 }
+  scope:bel115_person_elmir = { bel_palisor_adult_traits = { PROFILE = elmir } save_scope_as = bel_awake_elmir set_global_variable = { name = bel_awake_elmir value = this } }
+  scope:bel_awake_ermon = {
+   bel_palisor_create_named_camp = { NAME = bel_awake_camp_ermon SITE = 10846 }
+   if = { limit = { exists = var:bel_palisor_camp has_title = var:bel_palisor_camp }
+    var:bel_palisor_camp = {
+     set_global_variable = { name = bel_awake_ermon_camp value = this }
+     set_coa = scope:bel_awake_ermon.house
+    }
+    add_character_flag = bel_awake_camp_leader
+    bel_awake_spawn_initial_host = { PROVINCE = 10846 SIZE = 50 }
+   }
+  }
+  scope:bel_awake_ermon = {
+   bel_awake_family = { CAMP = scope:bel_awake_ermon FAMILY = ermon }
+  }
+  bel115_create_beor = { AGE = 29 }
+  scope:bel115_person_beor = { bel_palisor_adult_traits = { PROFILE = beor } save_scope_as = bel_awake_beor set_global_variable = { name = bel_awake_beor value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_beor }
+  scope:bel_awake_beor = { bel_palisor_new_camp = { NAME = bel_palisor_camp_beor HOME = c_ladros FAITH = faith_numenorean SITE = 10846 } }
+  scope:bel_awake_beor = {
+   bel_awake_family = { CAMP = scope:bel_awake_beor FAMILY = beor }
+  }
+  bel115_create_haleth = { AGE = 27 }
+  scope:bel115_person_haleth = { bel_palisor_adult_traits = { PROFILE = haleth } save_scope_as = bel_awake_haleth set_global_variable = { name = bel_awake_haleth value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_haleth }
+  scope:bel_awake_haleth = { bel_palisor_new_camp = { NAME = bel_palisor_camp_haleth HOME = c_bel_9002 FAITH = faith_numenorean SITE = 10846 } }
+  scope:bel_awake_haleth = {
+   bel_awake_family = { CAMP = scope:bel_awake_haleth FAMILY = haleth }
+  }
+  bel115_create_hador = { AGE = 28 }
+  scope:bel115_person_hador = { bel_palisor_adult_traits = { PROFILE = hador } save_scope_as = bel_awake_hador set_global_variable = { name = bel_awake_hador value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_hador }
+  scope:bel_awake_hador = { bel_palisor_new_camp = { NAME = bel_palisor_camp_hador HOME = c_bel_0057 FAITH = faith_numenorean SITE = 10846 } }
+  scope:bel_awake_hador = {
+   bel_awake_family = { CAMP = scope:bel_awake_hador FAMILY = hador }
+  }
+  bel115_create_dru = { AGE = 28 }
+  scope:bel115_person_dru = { bel_palisor_adult_traits = { PROFILE = dru } save_scope_as = bel_awake_dru set_global_variable = { name = bel_awake_dru value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_dru }
+  scope:bel_awake_dru = { bel_palisor_new_camp = { NAME = bel_palisor_camp_dru HOME = c_dru_bhuta FAITH = faith_druedain SITE = 10846 } }
+  scope:bel_awake_dru = {
+   bel_awake_family = { CAMP = scope:bel_awake_dru FAMILY = dru }
+  }
+  bel115_create_bor = { AGE = 29 }
+  scope:bel115_person_bor = { bel_palisor_adult_traits = { PROFILE = bor } save_scope_as = bel_awake_bor set_global_variable = { name = bel_awake_bor value = this } }
+  scope:bel_awake_bor = {
+   bel_palisor_new_camp = { NAME = bel118_camp_bor HOME = c_bel_0034 FAITH = bel_faith_first_light SITE = 10846 }
+   bel_awake_family = { CAMP = scope:bel_awake_bor FAMILY = bor }
+   bel118_baradhrim_host = yes
+  }
+  bel115_create_daen = { AGE = 25 }
+  scope:bel115_person_daen = { bel_palisor_adult_traits = { PROFILE = daen } save_scope_as = bel_awake_daen set_global_variable = { name = bel_awake_daen value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_daen }
+  scope:bel_awake_daen = { bel_palisor_new_camp = { NAME = bel_palisor_camp_daen HOME = c_lond_daer FAITH = faith_daen_gaoth SITE = 10846 } }
+  scope:bel_awake_daen = { bel_awake_family = { CAMP = scope:bel_awake_daen FAMILY = daen } }
+  bel115_create_northron = { AGE = 26 }
+  scope:bel115_person_northron = { bel_palisor_adult_traits = { PROFILE = northron } save_scope_as = bel_awake_northron set_global_variable = { name = bel_awake_northron value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_northron }
+  scope:bel_awake_northron = { bel_palisor_new_camp = { NAME = bel_palisor_camp_northron HOME = c_thoron FAITH = faith_northmen SITE = 10846 } }
+  scope:bel_awake_northron = { bel_awake_family = { CAMP = scope:bel_awake_northron FAMILY = northron } }
+  bel115_create_dwergwine = { AGE = 27 }
+  scope:bel115_person_dwergwine = { bel_palisor_adult_traits = { PROFILE = dwergwine } save_scope_as = bel_awake_dwergwine set_global_variable = { name = bel_awake_dwergwine value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_dwergwine }
+  scope:bel_awake_dwergwine = { bel_palisor_new_camp = { NAME = bel_palisor_camp_dwergwine HOME = c_framsburg FAITH = faith_northmen SITE = 10846 } }
+  scope:bel_awake_dwergwine = { bel_awake_family = { CAMP = scope:bel_awake_dwergwine FAMILY = dwergwine } }
+  bel115_create_hithaeglirim = { AGE = 28 }
+  scope:bel115_person_hithaeglirim = { bel_palisor_adult_traits = { PROFILE = hithaeglirim } save_scope_as = bel_awake_hithaeglirim set_global_variable = { name = bel_awake_hithaeglirim value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_hithaeglirim }
+  scope:bel_awake_hithaeglirim = { bel_palisor_new_camp = { NAME = bel_palisor_camp_hithaeglirim HOME = c_central_high_pass FAITH = faith_northmen SITE = 10846 }
+   var:bel_palisor_camp ?= { set_variable = { name = bel115_home_barony value = title:b_thallbad } }
+  }
+  scope:bel_awake_hithaeglirim = { bel_awake_family = { CAMP = scope:bel_awake_hithaeglirim FAMILY = hithaeglirim } }
+  bel115_create_eriadorim = { AGE = 29 }
+  scope:bel115_person_eriadorim = { bel_palisor_adult_traits = { PROFILE = eriadorim } save_scope_as = bel_awake_eriadorim set_global_variable = { name = bel_awake_eriadorim value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_eriadorim }
+  scope:bel_awake_eriadorim = { bel_palisor_new_camp = { NAME = bel_palisor_camp_eriadorim HOME = c_fornost FAITH = faith_numenorean SITE = 10846 } }
+  scope:bel_awake_eriadorim = { bel_awake_family = { CAMP = scope:bel_awake_eriadorim FAMILY = eriadorim } }
+  bel115_create_khailuza = { AGE = 25 }
+  scope:bel115_person_khailuza = { bel_palisor_adult_traits = { PROFILE = khailuza } save_scope_as = bel_awake_khailuza set_global_variable = { name = bel_awake_khailuza value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_khailuza }
+  scope:bel_awake_khailuza = { bel_palisor_new_camp = { NAME = bel_palisor_camp_khailuza HOME = c_pelepelplu FAITH = faith_legends_of_harwan SITE = 10846 } }
+  scope:bel_awake_khailuza = { bel_awake_family = { CAMP = scope:bel_awake_khailuza FAMILY = khailuza } }
+  bel115_create_sare = { AGE = 27 }
+  scope:bel115_person_sare = { bel_palisor_adult_traits = { PROFILE = sare } save_scope_as = bel_awake_sare set_global_variable = { name = bel_awake_sare value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_sare }
+  scope:bel_awake_sare = { bel_palisor_new_camp = { NAME = bel_palisor_camp_sare HOME = c_urich_asare FAITH = faith_mumakil SITE = 10846 } }
+  scope:bel_awake_sare = { bel_awake_family = { CAMP = scope:bel_awake_sare FAMILY = sare } }
+  bel115_create_akanali = { AGE = 28 }
+  scope:bel115_person_akanali = { bel_palisor_adult_traits = { PROFILE = akanali } save_scope_as = bel_awake_akanali set_global_variable = { name = bel_awake_akanali value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_akanali }
+  scope:bel_awake_akanali = { bel_palisor_new_camp = { NAME = bel_palisor_camp_akanali HOME = c_amaru FAITH = faith_amav SITE = 10846 } }
+  scope:bel_awake_akanali = { bel_awake_family = { CAMP = scope:bel_awake_akanali FAMILY = akanali } }
+  bel115_create_ambason = { AGE = 26 }
+  scope:bel115_person_ambason = { bel_palisor_adult_traits = { PROFILE = ambason } save_scope_as = bel_awake_ambason set_global_variable = { name = bel_awake_ambason value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_ambason }
+  scope:bel_awake_ambason = { bel_palisor_new_camp = { NAME = bel_palisor_camp_ambason HOME = c_ambason FAITH = faith_amba SITE = 10846 } }
+  scope:bel_awake_ambason = { bel_awake_family = { CAMP = scope:bel_awake_ambason FAMILY = ambason } }
+  bel115_create_talathrim = { AGE = 27 }
+  scope:bel115_person_talathrim = { bel_palisor_adult_traits = { PROFILE = talathrim } save_scope_as = bel_awake_talathrim set_global_variable = { name = bel_awake_talathrim value = this } }
+  scope:bel_awake_ermon = { add_courtier = scope:bel_awake_talathrim }
+  scope:bel_awake_talathrim = { bel_palisor_new_camp = { NAME = bel_palisor_camp_talathrim HOME = c_mistrand FAITH = dark_worship SITE = 10846 } }
+  scope:bel_awake_talathrim = { bel_awake_family = { CAMP = scope:bel_awake_talathrim FAMILY = talathrim } }
+  scope:bel_awake_elmir = {
+   bel_palisor_create_named_camp = { NAME = bel_awake_camp_elmir SITE = 10846 }
+   if = { limit = { exists = var:bel_palisor_camp has_title = var:bel_palisor_camp }
+    var:bel_palisor_camp = {
+     set_global_variable = { name = bel_awake_elmir_camp value = this }
+     set_coa = scope:bel_awake_elmir.house
+    }
+    add_character_flag = bel_awake_camp_leader
+    bel_awake_spawn_initial_host = { PROVINCE = 10846 SIZE = 200 }
+   }
+  }
+  scope:bel_awake_elmir = {
+   bel_awake_family = { CAMP = scope:bel_awake_elmir FAMILY = elmir }
+  }
+  bel115_create_ulfang = { AGE = 29 }
+  scope:bel115_person_ulfang = { bel_palisor_adult_traits = { PROFILE = ulfang } save_scope_as = bel_awake_ulfang set_global_variable = { name = bel_awake_ulfang value = this } }
+  scope:bel_awake_ulfang = {
+   bel_palisor_new_camp = { NAME = bel118_camp_ulfang HOME = c_bel_0030 FAITH = bel_faith_first_light SITE = 10846 }
+   bel_awake_family = { CAMP = scope:bel_awake_ulfang FAMILY = ulfang }
+   bel118_baradhrim_host = yes
+   bel118_ulfang_initialize = yes
+  }
+  bel115_create_lorgan = { AGE = 28 }
+  scope:bel115_person_lorgan = { bel_palisor_adult_traits = { PROFILE = lorgan } save_scope_as = bel_awake_lorgan set_global_variable = { name = bel_awake_lorgan value = this } }
+  scope:bel_awake_lorgan = {
+   bel_palisor_new_camp = { NAME = bel118_camp_lorgan HOME = c_talvi_muri FAITH = bel_faith_first_light SITE = 10846 }
+   bel_awake_family = { CAMP = scope:bel_awake_lorgan FAMILY = lorgan }
+   bel118_baradhrim_host = yes
+  }
+  bel115_create_brodda = { AGE = 27 }
+  scope:bel115_person_brodda = { bel_palisor_adult_traits = { PROFILE = brodda } save_scope_as = bel_awake_brodda set_global_variable = { name = bel_awake_brodda value = this } }
+  scope:bel_awake_lorgan = { add_courtier = scope:bel_awake_brodda }
+  scope:bel_awake_brodda = {
+   bel_awake_family = { CAMP = scope:bel_awake_lorgan FAMILY = brodda }
+  }
+  bel115_create_koronandi = { AGE = 28 }
+  scope:bel115_person_koronandi = { bel_palisor_adult_traits = { PROFILE = koronandi } save_scope_as = bel_awake_koronandi set_global_variable = { name = bel_awake_koronandi value = this } add_character_flag = bel_awake_founder_koronandi }
+  scope:bel_awake_elmir = { add_courtier = scope:bel_awake_koronandi }
+  scope:bel_awake_koronandi = { bel_palisor_new_camp = { NAME = bel_palisor_camp_koronandi HOME = c_korlan FAITH = faith_koronande SITE = 10846 } }
+  scope:bel_awake_koronandi = { bel_awake_family = { CAMP = scope:bel_awake_koronandi FAMILY = koronandi } }
+  wotgj_fa_initialize_opinion = yes
+  every_in_list = { list = bel116_awakened_camp_leaders bel116_register_camp = yes }
+  bel118_offer_baradhrim = yes
+  }
+  every_player = { trigger_event = bel_awake.2 }
+  if = { limit = { has_dlc_feature = roads_to_power } bel_palisor_offer_initial_migrations = yes }
+  if = { limit = { bel_palisor_battle_enabled = yes }
+   set_global_variable = bel137_nuin_offer_pending
+   character:bel26_melkor ?= { if = { limit = { is_alive = yes } trigger_event = { id = bel_awake.10 days = 1 } } }
+   character:lineofnurwe2 ?= { if = { limit = { is_alive = yes } trigger_event = { id = bel_awake.20 days = 1 } } }
+  }
+ }
+}
+bel_awake_family = {
+ bel115_create_$FAMILY$_spouse = { AGE = 24 }
+ scope:bel115_person_$FAMILY$_spouse = { bel_palisor_adult_traits = { PROFILE = $FAMILY$_spouse } save_scope_as = bel_palisor_spouse }
+ bel115_create_$FAMILY$_child1 = { AGE = 5 }
+ scope:bel115_person_$FAMILY$_child1 = { save_scope_as = bel_palisor_child1 }
+ bel115_create_$FAMILY$_child2 = { AGE = 3 }
+ scope:bel115_person_$FAMILY$_child2 = { save_scope_as = bel_palisor_child2 }
+ $CAMP$ = {
+  add_courtier = scope:bel_palisor_spouse
+  add_courtier = scope:bel_palisor_child1
+  add_courtier = scope:bel_palisor_child2
+ }
+ marry = scope:bel_palisor_spouse
+}
+
+bel_awake_spawn_initial_host = {
+ save_scope_as = bel_awake_host_owner
+ spawn_army = {
+  save_scope_as = bel_awake_spawned_host
+  name = bel_awake_first_men location = province:$PROVINCE$ origin = province:$PROVINCE$
+  uses_supply = no inheritable = yes
+  men_at_arms = { type = bel_awake_first_men men = { value = $SIZE$ multiply = 100 multiply = bel33_human_host_factor round = yes } }
+ }
+ scope:bel_awake_spawned_host ?= { every_army_maa_regiment = { bel_awake_track_regiment = yes } }
+ bel_awake_register_host = yes
+}
+bel_awake_track_regiment = {
+ if = { limit = { is_maa_type = bel_awake_first_men }
+  save_scope_as = bel_awake_regiment
+  scope:bel_awake_host_owner = {
+   if = { limit = { NOT = { is_target_in_variable_list = { name = bel_awake_host_registry target = scope:bel_awake_regiment } } }
+    add_to_variable_list = { name = bel_awake_host_registry target = scope:bel_awake_regiment }
+    add_character_flag = bel_awake_host_registered
+   }
+  }
+ }
+}
+bel_awake_register_host = {
+ save_scope_as = bel_awake_host_owner
+ every_maa_regiment = { bel_awake_track_regiment = yes }
+ every_army = { limit = { army_owner = scope:bel_awake_host_owner } every_army_maa_regiment = { bel_awake_track_regiment = yes } }
+}
+bel_awake_grant_capital = {
+ save_scope_as = bel_awake_grantee
+ create_title_and_vassal_change = { type = granted save_scope_as = bel_awake_grant add_claim_on_loss = no }
+ province:$PROVINCE$ = { set_holding_type = tribal_holding }
+ title:$COUNTY$ = { change_title_holder = { holder = scope:bel_awake_grantee change = scope:bel_awake_grant take_baronies = yes } }
+ title:$BARONY$ = { change_title_holder = { holder = scope:bel_awake_grantee change = scope:bel_awake_grant } set_capital_barony = yes }
+ $GRANT_DUCHY$
+ resolve_title_and_vassal_change = scope:bel_awake_grant
+ if = { limit = { has_title = title:$COUNTY$ has_title = title:$PRIMARY$ }
+ change_government = tribal_government
+ if = { limit = { is_independent_ruler = no exists = liege }
+  create_title_and_vassal_change = { type = independency save_scope_as = bel_awake_independence add_claim_on_loss = no }
+  becomes_independent = { change = scope:bel_awake_independence }
+  resolve_title_and_vassal_change = scope:bel_awake_independence
+ }
+ set_capital_county = title:$COUNTY$
+ province:$PROVINCE$ = { set_holding_type = tribal_holding }
+ title:$COUNTY$ = { set_county_culture = culture:bel_hildorien set_county_faith = scope:bel_awake_grantee.faith }
+ set_primary_title_to = title:$PRIMARY$
+ }
+}
+
+bel_awake_fankil_pact = {
+ title:d_bel_hildorien.holder ?= {
+  if = { limit = { title:d_bel_hildorien = { has_variable = bel_awake_pact } }
+   bel_awake_bind_fankil_to_morgoth = yes
+  }
+ }
+}
+bel_awake_bind_fankil_to_morgoth = {
+ if = { limit = { is_independent_ruler = yes character:bel26_melkor = { is_alive = yes is_landed = yes } }
+  save_scope_as = bel_awake_subject
+  hidden_effect = {
+   if = { limit = { is_allied_to = character:lineofsauron } break_alliance = character:lineofsauron }
+   if = { limit = { is_tributary_of = character:lineofsauron } end_tributary = yes }
+  }
+  if = { limit = { NOT = { is_tributary_of = character:bel26_melkor } }
+   hidden_effect = { if = { limit = { is_tributary = yes } end_tributary = yes } }
+   start_tributary = { contract_group = tributary_subjugated suzerain = character:bel26_melkor }
+  }
+  if = { limit = { NOT = { is_allied_to = character:bel26_melkor } }
+   create_alliance = { target = character:bel26_melkor allied_through_owner = scope:bel_awake_subject allied_through_target = character:bel26_melkor }
+  }
+ }
+}
+bel_awake_join_fankil = {
+ if = { limit = { highest_held_title_tier < character:bel_awake_fankil.highest_held_title_tier }
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel_awake_fealty add_claim_on_loss = no }
+ change_liege = { liege = character:bel_awake_fankil change = scope:bel_awake_fealty }
+ resolve_title_and_vassal_change = scope:bel_awake_fealty
+ }
+}
+bel_awake_settle = {
+ if = { limit = { bel_palisor_battle_enabled = yes } bel_awake_settle_unpaused = yes }
+}
+bel_awake_settle_unpaused = {
+ save_scope_as = bel_awake_elmir_self
+ character:bel26_melkor = { faith = { save_scope_as = bel_awake_melkor_faith } }
+ every_courtier_or_guest = {
+  limit = { is_alive = yes }
+  add_to_list = bel_awake_followers
+  if = { limit = { has_character_flag = bel_awake_founder_ulfang } set_global_variable = { name = bel_awake_ulfang value = this } }
+  if = { limit = { has_character_flag = bel_awake_founder_lorgan } set_global_variable = { name = bel_awake_lorgan value = this } }
+  if = { limit = { has_character_flag = bel_awake_founder_brodda } set_global_variable = { name = bel_awake_brodda value = this } }
+  if = { limit = { has_character_flag = bel_awake_founder_koronandi } set_global_variable = { name = bel_awake_koronandi value = this } }
+ }
+ character:bel_awake_fankil = {
+  set_character_faith = scope:bel_awake_melkor_faith
+  bel_awake_grant_capital = { COUNTY = c_bel_hildorien BARONY = b_bel_hildorien PRIMARY = d_bel_hildorien PROVINCE = 10754
+   GRANT_DUCHY = "title:d_bel_hildorien = { change_title_holder = { holder = scope:bel_awake_grantee change = scope:bel_awake_grant } }" }
+  if = { limit = { has_title = title:d_bel_hildorien has_title = title:c_bel_hildorien }
+   province:10754 = { set_holding_type = castle_holding }
+   change_government = feudal_government
+   set_primary_title_to = title:d_bel_hildorien
+   belalpha38_evil_difficulty = yes
+  }
+ }
+ if = { limit = { character:bel_awake_fankil = { has_title = title:d_bel_hildorien has_title = title:c_bel_hildorien } }
+  bel117_count_elmir_host = { LIST = bel117_elmir_army_before }
+  save_scope_value_as = { name = bel117_elmir_original value = var:bel117_elmir_strength }
+  bel_awake_grant_capital = { COUNTY = c_bel_romenfalas BARONY = b_bel_romenfalas PRIMARY = c_bel_romenfalas PROVINCE = 10846 GRANT_DUCHY = "" }
+  if = { limit = { has_title = title:c_bel_romenfalas }
+   set_character_faith = scope:bel_awake_melkor_faith
+   title:c_bel_romenfalas = { set_county_faith = scope:bel_awake_melkor_faith }
+   every_in_list = { list = bel_awake_followers limit = { is_alive = yes } set_character_faith = scope:bel_awake_melkor_faith }
+   if = { limit = { exists = var:bel_palisor_camp has_title = var:bel_palisor_camp } bel_palisor_close_camp = yes }
+   change_government = tribal_government
+   set_primary_title_to = title:c_bel_romenfalas
+   every_army = { limit = { is_army_in_combat = no } set_army_location = province:10846 }
+   bel117_count_elmir_host = { LIST = bel117_elmir_army_after }
+   if = { limit = { scope:bel117_elmir_original > var:bel117_elmir_strength }
+    spawn_army = {
+     name = bel_awake_first_men location = province:10846 origin = province:10846 uses_supply = no inheritable = yes
+     men_at_arms = { type = bel_awake_first_men men = { value = scope:bel117_elmir_original subtract = var:bel117_elmir_strength } }
+    }
+   }
+   bel_awake_join_fankil = yes
+   bel_awake_reunite_family = yes
+ province:10754 = { add_special_building_slot = bel_awake_morgoth_temple add_special_building = bel_awake_morgoth_temple }
+
+
+
+
+
+
+
+
+ every_in_list = { list = bel_awake_followers
+  limit = { is_alive = yes is_ruler = no is_imprisoned = no NOT = { has_character_flag = bel_awake_moved_with_family } }
+  scope:bel_awake_elmir_self = { add_courtier = prev }
+ }
+ character:bel26_melkor = { trigger_event = bel118.14 }
+ if = { limit = { is_ai = no } trigger_event = bel_awake.15 }
+  }
+ }
+}
+
+bel_awake_hildorien_tech = { culture:bel_hildorien = { join_era = culture_era_tribal
+ if = { limit = { NOT = { has_innovation = innovation_motte } } add_innovation = innovation_motte }
+ if = { limit = { NOT = { has_innovation = innovation_catapult } } add_innovation = innovation_catapult }
+ if = { limit = { NOT = { has_innovation = innovation_barracks } } add_innovation = innovation_barracks }
+ if = { limit = { NOT = { has_innovation = innovation_mustering_grounds } } add_innovation = innovation_mustering_grounds }
+ if = { limit = { NOT = { has_innovation = innovation_bannus } } add_innovation = innovation_bannus }
+ if = { limit = { NOT = { has_innovation = innovation_quilted_armor } } add_innovation = innovation_quilted_armor }
+ if = { limit = { NOT = { has_innovation = innovation_development_01 } } add_innovation = innovation_development_01 }
+ if = { limit = { NOT = { has_innovation = innovation_currency_01 } } add_innovation = innovation_currency_01 }
+ if = { limit = { NOT = { has_innovation = innovation_gavelkind } } add_innovation = innovation_gavelkind }
+ if = { limit = { NOT = { has_innovation = innovation_crop_rotation } } add_innovation = innovation_crop_rotation }
+ if = { limit = { NOT = { has_innovation = innovation_city_planning } } add_innovation = innovation_city_planning }
+ if = { limit = { NOT = { has_innovation = innovation_casus_belli } } add_innovation = innovation_casus_belli }
+ if = { limit = { NOT = { has_innovation = innovation_plenary_assemblies } } add_innovation = innovation_plenary_assemblies }
+ if = { limit = { NOT = { has_innovation = innovation_ledger } } add_innovation = innovation_ledger }
+ if = { limit = { NOT = { has_innovation = innovation_table_of_princes } } add_innovation = innovation_table_of_princes }
+} }
+
+bel_awake_tareg_pact = {
+ character:lineofnurwe2 ?= {
+  if = { limit = { is_alive = yes is_ruler = yes NOT = { has_character_flag = bel_awake_tuvo_difficulty } }
+   belalpha38_good_difficulty = yes
+   add_character_flag = bel_awake_tuvo_difficulty
+  }
+ }
+ title:d_laamp_belalpha28_tareg.holder ?= {
+  if = { limit = { is_alive = yes title:k_pal_avari.holder ?= { this = character:lineofnurwe2 is_alive = yes } }
+   if = { limit = { NOT = { has_character_flag = bel_awake_tareg_home } } 
+    domicile ?= { move_domicile = province:9832 }
+    add_character_flag = bel_awake_tareg_home
+   }
+   if = { limit = { NOT = { is_tributary_of = character:lineofnurwe2 } is_tributary = no }
+    start_tributary = { contract_group = tributary_protectorate suzerain = character:lineofnurwe2 }
+   }
+  }
+ }
+}
+
+bel_awake_reunite_family = {
+ save_scope_as = bel_awake_settled_parent
+ every_in_list = { list = bel_awake_followers
+  limit = {
+   is_alive = yes is_ruler = no is_imprisoned = no
+   OR = { is_child_of = scope:bel_awake_settled_parent is_spouse_of = scope:bel_awake_settled_parent }
+  }
+  add_character_flag = bel_awake_moved_with_family
+  scope:bel_awake_settled_parent = { add_courtier = prev }
+ }
+}
+bel_awake_ermon_pact = {
+ global_var:bel_awake_ermon ?= {
+  if = { limit = { is_alive = yes is_ruler = yes character:lineofnurwe2 ?= { is_alive = yes is_ruler = yes } }
+   if = { limit = {
+    NOT = { has_global_variable = bel_awake_ermon_pact }
+    has_relation_friend = character:lineofnurwe2
+    has_relation_friend = character:bel_palisor_nuin
+   } set_global_variable = { name = bel_awake_ermon_pact value = yes } }
+   if = { limit = { has_global_variable = bel_awake_ermon_pact NOT = { is_allied_to = character:lineofnurwe2 } }
+    save_scope_as = bel_awake_oath_ermon
+    create_alliance = { target = character:lineofnurwe2 allied_through_owner = scope:bel_awake_oath_ermon allied_through_target = character:lineofnurwe2 }
+   }
+  }
+ }
+}
+
+bel_awake_finalize_settlement = {
+ if = { limit = { title:d_bel_hildorien.holder ?= { this = character:bel_awake_fankil } }
+  global_var:bel_awake_lorgan ?= {
+   if = { limit = { is_alive = yes has_title = title:d_pal_31 NOT = { liege = character:bel_awake_fankil } }
+    bel_awake_join_fankil = yes
+   }
+  }
+  global_var:bel_awake_ulfang ?= {
+   if = { limit = { is_alive = yes has_title = title:d_bel_hildorien NOT = { liege = character:bel_awake_fankil } }
+    bel_awake_join_fankil = yes
+   }
+  }
+  global_var:bel_awake_brodda ?= {
+   if = { limit = { is_alive = yes has_title = title:d_pal_34 NOT = { liege = character:bel_awake_fankil } }
+    bel_awake_join_fankil = yes
+   }
+  }
+  global_var:bel_awake_elmir ?= {
+   if = { limit = { is_alive = yes has_title = title:c_bel_romenfalas NOT = { liege = character:bel_awake_fankil } }
+    bel_awake_join_fankil = yes
+   }
+  }
+ }
+}

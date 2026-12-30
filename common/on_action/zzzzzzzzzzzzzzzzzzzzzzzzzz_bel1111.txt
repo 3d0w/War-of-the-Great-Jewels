@@ -1,0 +1,16 @@
+on_game_start_after_lobby = { on_actions = { bel1111_throne_start } }
+on_title_gain = { on_actions = { bel1111_throne_transfer } }
+quarterly_playable_pulse = { on_actions = { bel1111_throne_catchup } }
+
+bel1111_throne_start = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = { bel1111_noldor_throne = yes }
+}
+bel1111_throne_transfer = {
+ trigger = { bel1497_early_start_trigger = yes scope:title = title:e_noldor }
+ effect = { trigger_event = { id = bel1111.2 days = 1 } }
+}
+bel1111_throne_catchup = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } has_title = title:e_noldor }
+ effect = { bel1111_noldor_throne = yes }
+}

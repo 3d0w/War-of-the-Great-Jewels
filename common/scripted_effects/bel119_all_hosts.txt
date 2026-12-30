@@ -1,0 +1,1597 @@
+﻿# All regiment types available in this mod; used by both raid mobilization and camp unions.
+bel119_census_register = {
+ if = { limit = { regiment_owner ?= scope:bel119_census_owner }
+  save_scope_as = bel119_census_regiment
+  scope:bel119_census_owner = {
+   if = { limit = { NOT = { is_target_in_variable_list = { name = bel119_census_refs target = scope:bel119_census_regiment } } }
+    add_to_variable_list = { name = bel119_census_refs target = scope:bel119_census_regiment }
+   }
+  }
+ }
+}
+bel119_census_register_all = {
+ save_scope_as = bel119_census_owner
+ clear_variable_list = bel119_census_refs
+ every_maa_regiment = { bel119_census_register = yes }
+ every_army = { every_army_maa_regiment = { bel119_census_register = yes } }
+ every_province = { every_army_in_location = { limit = { army_owner = scope:bel119_census_owner } every_army_maa_regiment = { bel119_census_register = yes } } }
+ every_held_title = { every_owned_title_maa_regiment = { bel119_census_register = yes } }
+ if = { limit = { has_variable_list = bel34_host } every_in_list = { variable = bel34_host bel119_census_register = yes } }
+ if = { limit = { has_variable_list = belalpha38_host_regiments } every_in_list = { variable = belalpha38_host_regiments bel119_census_register = yes } }
+ if = { limit = { has_variable_list = bel_exile21_swords_regiments } every_in_list = { variable = bel_exile21_swords_regiments bel119_census_register = yes } }
+ if = { limit = { has_variable_list = bel_exile21_cavalry_regiments } every_in_list = { variable = bel_exile21_cavalry_regiments bel119_census_register = yes } }
+}
+bel119_census_count_type = {
+ set_variable = { name = bel119_seen value = 0 }
+ set_variable = { name = bel119_count_$UNIT$ value = "number_maa_soldiers_of_type($UNIT$)" }
+ every_in_list = {
+  variable = bel119_census_refs
+  limit = { regiment_owner ?= scope:bel119_census_owner is_maa_type = $UNIT$ }
+  save_scope_value_as = { name = bel119_reg_count value = maa_current_troops_count }
+  scope:bel119_census_owner = { change_variable = { name = bel119_seen add = scope:bel119_reg_count } }
+ }
+ if = { limit = { var:bel119_seen > var:bel119_count_$UNIT$ } set_variable = { name = bel119_count_$UNIT$ value = var:bel119_seen } }
+ change_variable = { name = bel119_census_total add = var:bel119_count_$UNIT$ }
+}
+bel119_census_all = {
+ bel119_census_register_all = yes
+ set_variable = { name = bel119_census_total value = 0 }
+ bel119_census_count_type = { UNIT = abrazanim_legion }
+ bel119_census_count_type = { UNIT = abrazanim_warbows }
+ bel119_census_count_type = { UNIT = accolade_maa_archers }
+ bel119_census_count_type = { UNIT = accolade_maa_lancers }
+ bel119_census_count_type = { UNIT = accolade_maa_vanguards }
+ bel119_census_count_type = { UNIT = adunaim_armsmen }
+ bel119_census_count_type = { UNIT = angmar_ironclaws }
+ bel119_census_count_type = { UNIT = annammon_kin }
+ bel119_census_count_type = { UNIT = armored_footmen }
+ bel119_census_count_type = { UNIT = armored_greenwood_archers }
+ bel119_census_count_type = { UNIT = armored_horsemen }
+ bel119_census_count_type = { UNIT = avarin_archers }
+ bel119_census_count_type = { UNIT = avarin_heavy_cavalry }
+ bel119_census_count_type = { UNIT = avarin_heavy_infantry }
+ bel119_census_count_type = { UNIT = avarin_light_cavalry }
+ bel119_census_count_type = { UNIT = avarin_pikemen }
+ bel119_census_count_type = { UNIT = avarin_skirmishers }
+ bel119_census_count_type = { UNIT = ballista }
+ bel119_census_count_type = { UNIT = bel1111_helcaraxe_guard }
+ bel119_census_count_type = { UNIT = bel1113_angband_siege_tower }
+ bel119_census_count_type = { UNIT = bel1113_crossing_column }
+ bel119_census_count_type = { UNIT = bel116_dragon_hunters }
+ bel119_census_count_type = { UNIT = bel118_baradhrim_maa }
+ bel119_census_count_type = { UNIT = bel1497_balrog }
+ bel119_census_count_type = { UNIT = bel_awake_first_men }
+ bel119_census_count_type = { UNIT = bel_awake_first_men_remainder }
+ bel119_census_count_type = { UNIT = bel_dark_ungoliant }
+ bel119_census_count_type = { UNIT = bel_manwe_great_eagle }
+ bel119_census_count_type = { UNIT = bel_manwe_thorondor }
+ bel119_census_count_type = { UNIT = bel_ost_angband_trolls }
+ bel119_census_count_type = { UNIT = bel_ost_orc_archers }
+ bel119_census_count_type = { UNIT = bel_ost_orc_pikemen }
+ bel119_census_count_type = { UNIT = bel_ost_orc_rabble }
+ bel119_census_count_type = { UNIT = bel_ost_orc_trackers }
+ bel119_census_count_type = { UNIT = bel_ost_orc_warriors }
+ bel119_census_count_type = { UNIT = bel_ost_wargrider_scouts }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_ahava }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_akanali }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_ambason }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_drenim }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_eriadorim }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_ganim }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_geshani }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_inkamakil }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_khailuza }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_kirani }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_lynerian }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_mumakanil }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_sare }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_sekak }
+ bel119_census_count_type = { UNIT = bel_palisor_maa_talathrim }
+ bel119_census_count_type = { UNIT = belalpha10_gothmog }
+ bel119_census_count_type = { UNIT = belalpha16_angband_trolls }
+ bel119_census_count_type = { UNIT = belalpha16_orc_archers }
+ bel119_census_count_type = { UNIT = belalpha16_orc_pikemen }
+ bel119_census_count_type = { UNIT = belalpha16_orc_rabble }
+ bel119_census_count_type = { UNIT = belalpha16_orc_trackers }
+ bel119_census_count_type = { UNIT = belalpha16_orc_warriors }
+ bel119_census_count_type = { UNIT = belalpha16_wargrider_scouts }
+ bel119_census_count_type = { UNIT = belalpha23_ambush_rabble }
+ bel119_census_count_type = { UNIT = belalpha36_lammoth_rabble }
+ bel119_census_count_type = { UNIT = belalpha40_ancalagon }
+ bel119_census_count_type = { UNIT = belalpha40_fire_drake }
+ bel119_census_count_type = { UNIT = belalpha40_glaurung }
+ bel119_census_count_type = { UNIT = belalpha40_winged_drake }
+ bel119_census_count_type = { UNIT = blacklock_engineers }
+ bel119_census_count_type = { UNIT = blacklock_mercenaries }
+ bel119_census_count_type = { UNIT = bombard }
+ bel119_census_count_type = { UNIT = bowmen }
+ bel119_census_count_type = { UNIT = broadbeam_crossbowmen }
+ bel119_census_count_type = { UNIT = broadbeam_heavy_infantry }
+ bel119_census_count_type = { UNIT = camel_rider }
+ bel119_census_count_type = { UNIT = caragor_pack }
+ bel119_census_count_type = { UNIT = chosen_of_the_flamesworn }
+ bel119_census_count_type = { UNIT = clan_swordsmen }
+ bel119_census_count_type = { UNIT = cloud_ladder }
+ bel119_census_count_type = { UNIT = corsair_warriors }
+ bel119_census_count_type = { UNIT = crossbowmen }
+ bel119_census_count_type = { UNIT = cuind_skirmishers }
+ bel119_census_count_type = { UNIT = cuind_wanderers }
+ bel119_census_count_type = { UNIT = deeproad_lurkers }
+ bel119_census_count_type = { UNIT = desert_screamers }
+ bel119_census_count_type = { UNIT = dragon_orc_berserkers }
+ bel119_census_count_type = { UNIT = dunedain_archers }
+ bel119_census_count_type = { UNIT = dunedain_outriders }
+ bel119_census_count_type = { UNIT = dunedain_rangers }
+ bel119_census_count_type = { UNIT = dunedain_soldiers }
+ bel119_census_count_type = { UNIT = easterling_kataphrakt }
+ bel119_census_count_type = { UNIT = easterling_pikemen }
+ bel119_census_count_type = { UNIT = easterling_swordsmen }
+ bel119_census_count_type = { UNIT = eorlingas_warriors }
+ bel119_census_count_type = { UNIT = eotheod_horse_archers }
+ bel119_census_count_type = { UNIT = eotheod_light_horsemen }
+ bel119_census_count_type = { UNIT = ephalzagar_an_adunai }
+ bel119_census_count_type = { UNIT = falathrim_haven_guard }
+ bel119_census_count_type = { UNIT = firebeard_heavy_infantry }
+ bel119_census_count_type = { UNIT = firebeard_skirmishers }
+ bel119_census_count_type = { UNIT = gaian_stalkers }
+ bel119_census_count_type = { UNIT = galadhrim_archers }
+ bel119_census_count_type = { UNIT = galadhrim_warriors }
+ bel119_census_count_type = { UNIT = giant_spiders }
+ bel119_census_count_type = { UNIT = gilded_guard }
+ bel119_census_count_type = { UNIT = goblin_poison_archers }
+ bel119_census_count_type = { UNIT = goblin_skirmishers }
+ bel119_census_count_type = { UNIT = goblin_spear_throwers }
+ bel119_census_count_type = { UNIT = goblin_underminers }
+ bel119_census_count_type = { UNIT = goblin_warg_riders }
+ bel119_census_count_type = { UNIT = gondorian_bowmen }
+ bel119_census_count_type = { UNIT = gondorian_footmen }
+ bel119_census_count_type = { UNIT = gondorian_marines }
+ bel119_census_count_type = { UNIT = great_beasts }
+ bel119_census_count_type = { UNIT = grey_company }
+ bel119_census_count_type = { UNIT = grey_elven_archers }
+ bel119_census_count_type = { UNIT = grey_elven_heavy_cavalry }
+ bel119_census_count_type = { UNIT = grey_elven_heavy_infantry }
+ bel119_census_count_type = { UNIT = grey_elven_light_cavalry }
+ bel119_census_count_type = { UNIT = grey_elven_pikemen }
+ bel119_census_count_type = { UNIT = grey_elven_skirmishers }
+ bel119_census_count_type = { UNIT = grond }
+ bel119_census_count_type = { UNIT = guard_of_the_citadel }
+ bel119_census_count_type = { UNIT = gundabad_blackshields }
+ bel119_census_count_type = { UNIT = gundabad_war_troll }
+ bel119_census_count_type = { UNIT = handgunners }
+ bel119_census_count_type = { UNIT = haradrim_raiders }
+ bel119_census_count_type = { UNIT = hasharin }
+ bel119_census_count_type = { UNIT = hathorim_archers }
+ bel119_census_count_type = { UNIT = heavy_horse_archers }
+ bel119_census_count_type = { UNIT = high_elven_archers }
+ bel119_census_count_type = { UNIT = high_elven_heavy_cavalry }
+ bel119_census_count_type = { UNIT = high_elven_heavy_infantry }
+ bel119_census_count_type = { UNIT = high_elven_light_cavalry }
+ bel119_census_count_type = { UNIT = high_elven_pikemen }
+ bel119_census_count_type = { UNIT = high_elven_skirmishers }
+ bel119_census_count_type = { UNIT = hill_troll }
+ bel119_census_count_type = { UNIT = hillmen_heavy_infantry }
+ bel119_census_count_type = { UNIT = hir_hathol }
+ bel119_census_count_type = { UNIT = horse_archers }
+ bel119_census_count_type = { UNIT = house_guard }
+ bel119_census_count_type = { UNIT = hunter_orcs_on_fell_wargs }
+ bel119_census_count_type = { UNIT = indentured_conscripts }
+ bel119_census_count_type = { UNIT = isengard_dunlending_axemen }
+ bel119_census_count_type = { UNIT = isengard_dunlending_huntsmen }
+ bel119_census_count_type = { UNIT = kinnlai_skirmishers }
+ bel119_census_count_type = { UNIT = knights_of_kharadune }
+ bel119_census_count_type = { UNIT = laamp_settler_maa }
+ bel119_census_count_type = { UNIT = laiquendi_scouts }
+ bel119_census_count_type = { UNIT = light_footmen }
+ bel119_census_count_type = { UNIT = light_horsemen }
+ bel119_census_count_type = { UNIT = logath_horsearchers }
+ bel119_census_count_type = { UNIT = loke_innas_rim }
+ bel119_census_count_type = { UNIT = longbeard_cavalry }
+ bel119_census_count_type = { UNIT = mangonel }
+ bel119_census_count_type = { UNIT = marchwardens }
+ bel119_census_count_type = { UNIT = mardrukan_pikemen }
+ bel119_census_count_type = { UNIT = mordorrim_archers }
+ bel119_census_count_type = { UNIT = mordorrim_pikemen }
+ bel119_census_count_type = { UNIT = morgul_riders }
+ bel119_census_count_type = { UNIT = moria_archers }
+ bel119_census_count_type = { UNIT = mountain_troll }
+ bel119_census_count_type = { UNIT = mountainorc_warriors }
+ bel119_census_count_type = { UNIT = mubadar_berserkers }
+ bel119_census_count_type = { UNIT = mumakani_skirmishers }
+ bel119_census_count_type = { UNIT = mumakani_spears }
+ bel119_census_count_type = { UNIT = narunaru_royal_guard }
+ bel119_census_count_type = { UNIT = neldoreth_borderwardens }
+ bel119_census_count_type = { UNIT = net_raiders }
+ bel119_census_count_type = { UNIT = nimrodel_rangers }
+ bel119_census_count_type = { UNIT = noldor_cavalry }
+ bel119_census_count_type = { UNIT = noldor_swordsmen }
+ bel119_census_count_type = { UNIT = nomad_lancers }
+ bel119_census_count_type = { UNIT = nomadic_riders }
+ bel119_census_count_type = { UNIT = nuinevari }
+ bel119_census_count_type = { UNIT = obsidian_warriors }
+ bel119_census_count_type = { UNIT = olog_hai }
+ bel119_census_count_type = { UNIT = onager }
+ bel119_census_count_type = { UNIT = orc_archers }
+ bel119_census_count_type = { UNIT = orc_pikemen }
+ bel119_census_count_type = { UNIT = orc_rabble }
+ bel119_census_count_type = { UNIT = orc_siege_tower }
+ bel119_census_count_type = { UNIT = orc_trackers }
+ bel119_census_count_type = { UNIT = orc_warriors }
+ bel119_census_count_type = { UNIT = ossiriand_rangers }
+ bel119_census_count_type = { UNIT = pikemen_militia }
+ bel119_census_count_type = { UNIT = pikemen_unit }
+ bel119_census_count_type = { UNIT = rangers_of_ithilien }
+ bel119_census_count_type = { UNIT = rhovanion_freemen }
+ bel119_census_count_type = { UNIT = rhovanion_heavy_cavalry }
+ bel119_census_count_type = { UNIT = rhovanion_light_cavalry }
+ bel119_census_count_type = { UNIT = riders_of_rohan }
+ bel119_census_count_type = { UNIT = royal_elk_riders }
+ bel119_census_count_type = { UNIT = royal_mumakil }
+ bel119_census_count_type = { UNIT = rukhashai_raiders }
+ bel119_census_count_type = { UNIT = siege_tower }
+ bel119_census_count_type = { UNIT = sirrandrai_riders }
+ bel119_census_count_type = { UNIT = song_smiths }
+ bel119_census_count_type = { UNIT = steppe_raiders }
+ bel119_census_count_type = { UNIT = stiffbeard_heavy_infantry }
+ bel119_census_count_type = { UNIT = swan_knights }
+ bel119_census_count_type = { UNIT = talon_knights }
+ bel119_census_count_type = { UNIT = tayb_hasharin }
+ bel119_census_count_type = { UNIT = tedjin_camel_archers }
+ bel119_census_count_type = { UNIT = tedjin_khatajani }
+ bel119_census_count_type = { UNIT = teleri_archers }
+ bel119_census_count_type = { UNIT = teleri_light_infantry }
+ bel119_census_count_type = { UNIT = theladagnyr }
+ bel119_census_count_type = { UNIT = trebuchet }
+ bel119_census_count_type = { UNIT = tulwangi_cliffwardens }
+ bel119_census_count_type = { UNIT = tulwangi_junglewalkers }
+ bel119_census_count_type = { UNIT = tyari_tollkeepers }
+ bel119_census_count_type = { UNIT = unburied_wights }
+ bel119_census_count_type = { UNIT = urukhai_archers }
+ bel119_census_count_type = { UNIT = urukhai_berserker }
+ bel119_census_count_type = { UNIT = urukhai_crossbowmen }
+ bel119_census_count_type = { UNIT = urukhai_fighting }
+ bel119_census_count_type = { UNIT = urukhai_monstrosity }
+ bel119_census_count_type = { UNIT = urukhai_pikemen }
+ bel119_census_count_type = { UNIT = urukhai_sappers }
+ bel119_census_count_type = { UNIT = urukhai_skirmishers }
+ bel119_census_count_type = { UNIT = urukhai_spearmen }
+ bel119_census_count_type = { UNIT = urukhai_warg_riders }
+ bel119_census_count_type = { UNIT = vanyar_cavalry }
+ bel119_census_count_type = { UNIT = vanyar_pikemen }
+ bel119_census_count_type = { UNIT = vigmen }
+ bel119_census_count_type = { UNIT = vulmaw_venturers }
+ bel119_census_count_type = { UNIT = war_elephant }
+ bel119_census_count_type = { UNIT = war_mumak }
+ bel119_census_count_type = { UNIT = wardens_of_sirgala }
+ bel119_census_count_type = { UNIT = wargrider_scouts }
+ bel119_census_count_type = { UNIT = waw_pirates }
+ bel119_census_count_type = { UNIT = westfolders }
+ bel119_census_count_type = { UNIT = wood_trolls }
+ bel119_census_count_type = { UNIT = zagar_an_adunai }
+ clear_variable_list = bel119_census_refs
+ remove_variable = bel119_seen
+}
+bel119_census_clear_type = { remove_variable = bel119_count_$UNIT$ }
+bel119_census_clear = {
+ bel119_census_clear_type = { UNIT = abrazanim_legion }
+ bel119_census_clear_type = { UNIT = abrazanim_warbows }
+ bel119_census_clear_type = { UNIT = accolade_maa_archers }
+ bel119_census_clear_type = { UNIT = accolade_maa_lancers }
+ bel119_census_clear_type = { UNIT = accolade_maa_vanguards }
+ bel119_census_clear_type = { UNIT = adunaim_armsmen }
+ bel119_census_clear_type = { UNIT = angmar_ironclaws }
+ bel119_census_clear_type = { UNIT = annammon_kin }
+ bel119_census_clear_type = { UNIT = armored_footmen }
+ bel119_census_clear_type = { UNIT = armored_greenwood_archers }
+ bel119_census_clear_type = { UNIT = armored_horsemen }
+ bel119_census_clear_type = { UNIT = avarin_archers }
+ bel119_census_clear_type = { UNIT = avarin_heavy_cavalry }
+ bel119_census_clear_type = { UNIT = avarin_heavy_infantry }
+ bel119_census_clear_type = { UNIT = avarin_light_cavalry }
+ bel119_census_clear_type = { UNIT = avarin_pikemen }
+ bel119_census_clear_type = { UNIT = avarin_skirmishers }
+ bel119_census_clear_type = { UNIT = ballista }
+ bel119_census_clear_type = { UNIT = bel1111_helcaraxe_guard }
+ bel119_census_clear_type = { UNIT = bel1113_angband_siege_tower }
+ bel119_census_clear_type = { UNIT = bel1113_crossing_column }
+ bel119_census_clear_type = { UNIT = bel116_dragon_hunters }
+ bel119_census_clear_type = { UNIT = bel118_baradhrim_maa }
+ bel119_census_clear_type = { UNIT = bel1497_balrog }
+ bel119_census_clear_type = { UNIT = bel_awake_first_men }
+ bel119_census_clear_type = { UNIT = bel_awake_first_men_remainder }
+ bel119_census_clear_type = { UNIT = bel_dark_ungoliant }
+ bel119_census_clear_type = { UNIT = bel_manwe_great_eagle }
+ bel119_census_clear_type = { UNIT = bel_manwe_thorondor }
+ bel119_census_clear_type = { UNIT = bel_ost_angband_trolls }
+ bel119_census_clear_type = { UNIT = bel_ost_orc_archers }
+ bel119_census_clear_type = { UNIT = bel_ost_orc_pikemen }
+ bel119_census_clear_type = { UNIT = bel_ost_orc_rabble }
+ bel119_census_clear_type = { UNIT = bel_ost_orc_trackers }
+ bel119_census_clear_type = { UNIT = bel_ost_orc_warriors }
+ bel119_census_clear_type = { UNIT = bel_ost_wargrider_scouts }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_ahava }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_akanali }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_ambason }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_drenim }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_eriadorim }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_ganim }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_geshani }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_inkamakil }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_khailuza }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_kirani }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_lynerian }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_mumakanil }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_sare }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_sekak }
+ bel119_census_clear_type = { UNIT = bel_palisor_maa_talathrim }
+ bel119_census_clear_type = { UNIT = belalpha10_gothmog }
+ bel119_census_clear_type = { UNIT = belalpha16_angband_trolls }
+ bel119_census_clear_type = { UNIT = belalpha16_orc_archers }
+ bel119_census_clear_type = { UNIT = belalpha16_orc_pikemen }
+ bel119_census_clear_type = { UNIT = belalpha16_orc_rabble }
+ bel119_census_clear_type = { UNIT = belalpha16_orc_trackers }
+ bel119_census_clear_type = { UNIT = belalpha16_orc_warriors }
+ bel119_census_clear_type = { UNIT = belalpha16_wargrider_scouts }
+ bel119_census_clear_type = { UNIT = belalpha23_ambush_rabble }
+ bel119_census_clear_type = { UNIT = belalpha36_lammoth_rabble }
+ bel119_census_clear_type = { UNIT = belalpha40_ancalagon }
+ bel119_census_clear_type = { UNIT = belalpha40_fire_drake }
+ bel119_census_clear_type = { UNIT = belalpha40_glaurung }
+ bel119_census_clear_type = { UNIT = belalpha40_winged_drake }
+ bel119_census_clear_type = { UNIT = blacklock_engineers }
+ bel119_census_clear_type = { UNIT = blacklock_mercenaries }
+ bel119_census_clear_type = { UNIT = bombard }
+ bel119_census_clear_type = { UNIT = bowmen }
+ bel119_census_clear_type = { UNIT = broadbeam_crossbowmen }
+ bel119_census_clear_type = { UNIT = broadbeam_heavy_infantry }
+ bel119_census_clear_type = { UNIT = camel_rider }
+ bel119_census_clear_type = { UNIT = caragor_pack }
+ bel119_census_clear_type = { UNIT = chosen_of_the_flamesworn }
+ bel119_census_clear_type = { UNIT = clan_swordsmen }
+ bel119_census_clear_type = { UNIT = cloud_ladder }
+ bel119_census_clear_type = { UNIT = corsair_warriors }
+ bel119_census_clear_type = { UNIT = crossbowmen }
+ bel119_census_clear_type = { UNIT = cuind_skirmishers }
+ bel119_census_clear_type = { UNIT = cuind_wanderers }
+ bel119_census_clear_type = { UNIT = deeproad_lurkers }
+ bel119_census_clear_type = { UNIT = desert_screamers }
+ bel119_census_clear_type = { UNIT = dragon_orc_berserkers }
+ bel119_census_clear_type = { UNIT = dunedain_archers }
+ bel119_census_clear_type = { UNIT = dunedain_outriders }
+ bel119_census_clear_type = { UNIT = dunedain_rangers }
+ bel119_census_clear_type = { UNIT = dunedain_soldiers }
+ bel119_census_clear_type = { UNIT = easterling_kataphrakt }
+ bel119_census_clear_type = { UNIT = easterling_pikemen }
+ bel119_census_clear_type = { UNIT = easterling_swordsmen }
+ bel119_census_clear_type = { UNIT = eorlingas_warriors }
+ bel119_census_clear_type = { UNIT = eotheod_horse_archers }
+ bel119_census_clear_type = { UNIT = eotheod_light_horsemen }
+ bel119_census_clear_type = { UNIT = ephalzagar_an_adunai }
+ bel119_census_clear_type = { UNIT = falathrim_haven_guard }
+ bel119_census_clear_type = { UNIT = firebeard_heavy_infantry }
+ bel119_census_clear_type = { UNIT = firebeard_skirmishers }
+ bel119_census_clear_type = { UNIT = gaian_stalkers }
+ bel119_census_clear_type = { UNIT = galadhrim_archers }
+ bel119_census_clear_type = { UNIT = galadhrim_warriors }
+ bel119_census_clear_type = { UNIT = giant_spiders }
+ bel119_census_clear_type = { UNIT = gilded_guard }
+ bel119_census_clear_type = { UNIT = goblin_poison_archers }
+ bel119_census_clear_type = { UNIT = goblin_skirmishers }
+ bel119_census_clear_type = { UNIT = goblin_spear_throwers }
+ bel119_census_clear_type = { UNIT = goblin_underminers }
+ bel119_census_clear_type = { UNIT = goblin_warg_riders }
+ bel119_census_clear_type = { UNIT = gondorian_bowmen }
+ bel119_census_clear_type = { UNIT = gondorian_footmen }
+ bel119_census_clear_type = { UNIT = gondorian_marines }
+ bel119_census_clear_type = { UNIT = great_beasts }
+ bel119_census_clear_type = { UNIT = grey_company }
+ bel119_census_clear_type = { UNIT = grey_elven_archers }
+ bel119_census_clear_type = { UNIT = grey_elven_heavy_cavalry }
+ bel119_census_clear_type = { UNIT = grey_elven_heavy_infantry }
+ bel119_census_clear_type = { UNIT = grey_elven_light_cavalry }
+ bel119_census_clear_type = { UNIT = grey_elven_pikemen }
+ bel119_census_clear_type = { UNIT = grey_elven_skirmishers }
+ bel119_census_clear_type = { UNIT = grond }
+ bel119_census_clear_type = { UNIT = guard_of_the_citadel }
+ bel119_census_clear_type = { UNIT = gundabad_blackshields }
+ bel119_census_clear_type = { UNIT = gundabad_war_troll }
+ bel119_census_clear_type = { UNIT = handgunners }
+ bel119_census_clear_type = { UNIT = haradrim_raiders }
+ bel119_census_clear_type = { UNIT = hasharin }
+ bel119_census_clear_type = { UNIT = hathorim_archers }
+ bel119_census_clear_type = { UNIT = heavy_horse_archers }
+ bel119_census_clear_type = { UNIT = high_elven_archers }
+ bel119_census_clear_type = { UNIT = high_elven_heavy_cavalry }
+ bel119_census_clear_type = { UNIT = high_elven_heavy_infantry }
+ bel119_census_clear_type = { UNIT = high_elven_light_cavalry }
+ bel119_census_clear_type = { UNIT = high_elven_pikemen }
+ bel119_census_clear_type = { UNIT = high_elven_skirmishers }
+ bel119_census_clear_type = { UNIT = hill_troll }
+ bel119_census_clear_type = { UNIT = hillmen_heavy_infantry }
+ bel119_census_clear_type = { UNIT = hir_hathol }
+ bel119_census_clear_type = { UNIT = horse_archers }
+ bel119_census_clear_type = { UNIT = house_guard }
+ bel119_census_clear_type = { UNIT = hunter_orcs_on_fell_wargs }
+ bel119_census_clear_type = { UNIT = indentured_conscripts }
+ bel119_census_clear_type = { UNIT = isengard_dunlending_axemen }
+ bel119_census_clear_type = { UNIT = isengard_dunlending_huntsmen }
+ bel119_census_clear_type = { UNIT = kinnlai_skirmishers }
+ bel119_census_clear_type = { UNIT = knights_of_kharadune }
+ bel119_census_clear_type = { UNIT = laamp_settler_maa }
+ bel119_census_clear_type = { UNIT = laiquendi_scouts }
+ bel119_census_clear_type = { UNIT = light_footmen }
+ bel119_census_clear_type = { UNIT = light_horsemen }
+ bel119_census_clear_type = { UNIT = logath_horsearchers }
+ bel119_census_clear_type = { UNIT = loke_innas_rim }
+ bel119_census_clear_type = { UNIT = longbeard_cavalry }
+ bel119_census_clear_type = { UNIT = mangonel }
+ bel119_census_clear_type = { UNIT = marchwardens }
+ bel119_census_clear_type = { UNIT = mardrukan_pikemen }
+ bel119_census_clear_type = { UNIT = mordorrim_archers }
+ bel119_census_clear_type = { UNIT = mordorrim_pikemen }
+ bel119_census_clear_type = { UNIT = morgul_riders }
+ bel119_census_clear_type = { UNIT = moria_archers }
+ bel119_census_clear_type = { UNIT = mountain_troll }
+ bel119_census_clear_type = { UNIT = mountainorc_warriors }
+ bel119_census_clear_type = { UNIT = mubadar_berserkers }
+ bel119_census_clear_type = { UNIT = mumakani_skirmishers }
+ bel119_census_clear_type = { UNIT = mumakani_spears }
+ bel119_census_clear_type = { UNIT = narunaru_royal_guard }
+ bel119_census_clear_type = { UNIT = neldoreth_borderwardens }
+ bel119_census_clear_type = { UNIT = net_raiders }
+ bel119_census_clear_type = { UNIT = nimrodel_rangers }
+ bel119_census_clear_type = { UNIT = noldor_cavalry }
+ bel119_census_clear_type = { UNIT = noldor_swordsmen }
+ bel119_census_clear_type = { UNIT = nomad_lancers }
+ bel119_census_clear_type = { UNIT = nomadic_riders }
+ bel119_census_clear_type = { UNIT = nuinevari }
+ bel119_census_clear_type = { UNIT = obsidian_warriors }
+ bel119_census_clear_type = { UNIT = olog_hai }
+ bel119_census_clear_type = { UNIT = onager }
+ bel119_census_clear_type = { UNIT = orc_archers }
+ bel119_census_clear_type = { UNIT = orc_pikemen }
+ bel119_census_clear_type = { UNIT = orc_rabble }
+ bel119_census_clear_type = { UNIT = orc_siege_tower }
+ bel119_census_clear_type = { UNIT = orc_trackers }
+ bel119_census_clear_type = { UNIT = orc_warriors }
+ bel119_census_clear_type = { UNIT = ossiriand_rangers }
+ bel119_census_clear_type = { UNIT = pikemen_militia }
+ bel119_census_clear_type = { UNIT = pikemen_unit }
+ bel119_census_clear_type = { UNIT = rangers_of_ithilien }
+ bel119_census_clear_type = { UNIT = rhovanion_freemen }
+ bel119_census_clear_type = { UNIT = rhovanion_heavy_cavalry }
+ bel119_census_clear_type = { UNIT = rhovanion_light_cavalry }
+ bel119_census_clear_type = { UNIT = riders_of_rohan }
+ bel119_census_clear_type = { UNIT = royal_elk_riders }
+ bel119_census_clear_type = { UNIT = royal_mumakil }
+ bel119_census_clear_type = { UNIT = rukhashai_raiders }
+ bel119_census_clear_type = { UNIT = siege_tower }
+ bel119_census_clear_type = { UNIT = sirrandrai_riders }
+ bel119_census_clear_type = { UNIT = song_smiths }
+ bel119_census_clear_type = { UNIT = steppe_raiders }
+ bel119_census_clear_type = { UNIT = stiffbeard_heavy_infantry }
+ bel119_census_clear_type = { UNIT = swan_knights }
+ bel119_census_clear_type = { UNIT = talon_knights }
+ bel119_census_clear_type = { UNIT = tayb_hasharin }
+ bel119_census_clear_type = { UNIT = tedjin_camel_archers }
+ bel119_census_clear_type = { UNIT = tedjin_khatajani }
+ bel119_census_clear_type = { UNIT = teleri_archers }
+ bel119_census_clear_type = { UNIT = teleri_light_infantry }
+ bel119_census_clear_type = { UNIT = theladagnyr }
+ bel119_census_clear_type = { UNIT = trebuchet }
+ bel119_census_clear_type = { UNIT = tulwangi_cliffwardens }
+ bel119_census_clear_type = { UNIT = tulwangi_junglewalkers }
+ bel119_census_clear_type = { UNIT = tyari_tollkeepers }
+ bel119_census_clear_type = { UNIT = unburied_wights }
+ bel119_census_clear_type = { UNIT = urukhai_archers }
+ bel119_census_clear_type = { UNIT = urukhai_berserker }
+ bel119_census_clear_type = { UNIT = urukhai_crossbowmen }
+ bel119_census_clear_type = { UNIT = urukhai_fighting }
+ bel119_census_clear_type = { UNIT = urukhai_monstrosity }
+ bel119_census_clear_type = { UNIT = urukhai_pikemen }
+ bel119_census_clear_type = { UNIT = urukhai_sappers }
+ bel119_census_clear_type = { UNIT = urukhai_skirmishers }
+ bel119_census_clear_type = { UNIT = urukhai_spearmen }
+ bel119_census_clear_type = { UNIT = urukhai_warg_riders }
+ bel119_census_clear_type = { UNIT = vanyar_cavalry }
+ bel119_census_clear_type = { UNIT = vanyar_pikemen }
+ bel119_census_clear_type = { UNIT = vigmen }
+ bel119_census_clear_type = { UNIT = vulmaw_venturers }
+ bel119_census_clear_type = { UNIT = war_elephant }
+ bel119_census_clear_type = { UNIT = war_mumak }
+ bel119_census_clear_type = { UNIT = wardens_of_sirgala }
+ bel119_census_clear_type = { UNIT = wargrider_scouts }
+ bel119_census_clear_type = { UNIT = waw_pirates }
+ bel119_census_clear_type = { UNIT = westfolders }
+ bel119_census_clear_type = { UNIT = wood_trolls }
+ bel119_census_clear_type = { UNIT = zagar_an_adunai }
+ remove_variable = bel119_census_total
+}
+# An entirely dormant Noldor host can be invisible to both regiment APIs.
+# Use its last recorded surviving division ratio, but cap the recovery by actual military power.
+bel119_census_noldor_fallback = {
+ if = { limit = { var:bel119_count_noldor_swordsmen = 0 var:bel119_count_noldor_cavalry = 0 current_military_strength > var:bel119_census_total }
+  set_variable = { name = bel119_record_foot value = 0 }
+  set_variable = { name = bel119_record_horse value = 0 }
+  if = { limit = { has_variable = bel41_swords has_variable = bel41_horses }
+   set_variable = { name = bel119_record_foot value = var:bel41_swords }
+   set_variable = { name = bel119_record_horse value = var:bel41_horses }
+  }
+  else_if = { limit = { has_variable = belalpha38_host_swords has_variable = belalpha38_host_cavalry }
+   set_variable = { name = bel119_record_foot value = var:belalpha38_host_swords }
+   set_variable = { name = bel119_record_horse value = var:belalpha38_host_cavalry }
+  }
+  set_variable = { name = bel119_record_total value = { value = var:bel119_record_foot add = var:bel119_record_horse } }
+  if = { limit = { var:bel119_record_total > 0 }
+   set_variable = { name = bel119_record_available value = { value = current_military_strength subtract = var:bel119_census_total } }
+   if = { limit = { var:bel119_record_available > var:bel119_record_total } set_variable = { name = bel119_record_available value = var:bel119_record_total } }
+   set_variable = { name = bel119_count_noldor_swordsmen value = { value = var:bel119_record_available multiply = var:bel119_record_foot divide = var:bel119_record_total round = yes } }
+   set_variable = { name = bel119_count_noldor_cavalry value = { value = var:bel119_record_available subtract = var:bel119_count_noldor_swordsmen } }
+   change_variable = { name = bel119_census_total add = var:bel119_record_available }
+   remove_variable = bel119_record_available
+  }
+  remove_variable = bel119_record_foot remove_variable = bel119_record_horse remove_variable = bel119_record_total
+ }
+}
+# Transfer incoming troops BEFORE disposing of the donor and preserve the recipient's own troops.
+bel119_merge_transfer_type = {
+ if = { limit = { scope:bel119_merge_source.var:bel119_count_$UNIT$ > 0 }
+  save_scope_value_as = { name = bel119_incoming value = scope:bel119_merge_source.var:bel119_count_$UNIT$ }
+  if = { limit = { NOT = { has_variable = bel119_expected_$UNIT$ } }
+   set_variable = { name = bel119_expected_$UNIT$ value = var:bel119_count_$UNIT$ }
+  }
+  change_variable = { name = bel119_expected_$UNIT$ add = scope:bel119_incoming }
+  change_variable = { name = bel119_merge_expected_strength add = scope:bel119_incoming }
+  clear_saved_scope = bel34_new_host
+  spawn_army = { name = belalpha38_joined_host location = domicile.domicile_location origin = domicile.domicile_location
+   uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = $UNIT$ men = scope:bel119_incoming }
+  }
+  bel34_remember_host = yes
+  clear_saved_scope = bel34_new_host
+ }
+}
+bel119_merge_hosts = {
+ save_scope_as = bel119_merge_recipient
+ $DONOR$ = { save_scope_as = bel119_merge_source bel119_census_all = yes bel119_census_noldor_fallback = yes }
+ scope:bel119_merge_recipient = {
+  bel119_census_all = yes
+  bel119_census_noldor_fallback = yes
+  if = { limit = { NOT = { has_variable = bel119_merge_expected_strength } } set_variable = { name = bel119_merge_expected_strength value = current_military_strength } }
+ bel119_merge_transfer_type = { UNIT = abrazanim_legion }
+ bel119_merge_transfer_type = { UNIT = abrazanim_warbows }
+ bel119_merge_transfer_type = { UNIT = accolade_maa_archers }
+ bel119_merge_transfer_type = { UNIT = accolade_maa_lancers }
+ bel119_merge_transfer_type = { UNIT = accolade_maa_vanguards }
+ bel119_merge_transfer_type = { UNIT = adunaim_armsmen }
+ bel119_merge_transfer_type = { UNIT = angmar_ironclaws }
+ bel119_merge_transfer_type = { UNIT = annammon_kin }
+ bel119_merge_transfer_type = { UNIT = armored_footmen }
+ bel119_merge_transfer_type = { UNIT = armored_greenwood_archers }
+ bel119_merge_transfer_type = { UNIT = armored_horsemen }
+ bel119_merge_transfer_type = { UNIT = avarin_archers }
+ bel119_merge_transfer_type = { UNIT = avarin_heavy_cavalry }
+ bel119_merge_transfer_type = { UNIT = avarin_heavy_infantry }
+ bel119_merge_transfer_type = { UNIT = avarin_light_cavalry }
+ bel119_merge_transfer_type = { UNIT = avarin_pikemen }
+ bel119_merge_transfer_type = { UNIT = avarin_skirmishers }
+ bel119_merge_transfer_type = { UNIT = ballista }
+ bel119_merge_transfer_type = { UNIT = bel1111_helcaraxe_guard }
+ bel119_merge_transfer_type = { UNIT = bel1113_angband_siege_tower }
+ bel119_merge_transfer_type = { UNIT = bel1113_crossing_column }
+ bel119_merge_transfer_type = { UNIT = bel116_dragon_hunters }
+ bel119_merge_transfer_type = { UNIT = bel118_baradhrim_maa }
+ bel119_merge_transfer_type = { UNIT = bel1497_balrog }
+ bel119_merge_transfer_type = { UNIT = bel_awake_first_men }
+ bel119_merge_transfer_type = { UNIT = bel_awake_first_men_remainder }
+ bel119_merge_transfer_type = { UNIT = bel_dark_ungoliant }
+ bel119_merge_transfer_type = { UNIT = bel_manwe_great_eagle }
+ bel119_merge_transfer_type = { UNIT = bel_manwe_thorondor }
+ bel119_merge_transfer_type = { UNIT = bel_ost_angband_trolls }
+ bel119_merge_transfer_type = { UNIT = bel_ost_orc_archers }
+ bel119_merge_transfer_type = { UNIT = bel_ost_orc_pikemen }
+ bel119_merge_transfer_type = { UNIT = bel_ost_orc_rabble }
+ bel119_merge_transfer_type = { UNIT = bel_ost_orc_trackers }
+ bel119_merge_transfer_type = { UNIT = bel_ost_orc_warriors }
+ bel119_merge_transfer_type = { UNIT = bel_ost_wargrider_scouts }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_ahava }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_akanali }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_ambason }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_drenim }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_eriadorim }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_ganim }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_geshani }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_inkamakil }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_khailuza }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_kirani }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_lynerian }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_mumakanil }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_sare }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_sekak }
+ bel119_merge_transfer_type = { UNIT = bel_palisor_maa_talathrim }
+ bel119_merge_transfer_type = { UNIT = belalpha10_gothmog }
+ bel119_merge_transfer_type = { UNIT = belalpha16_angband_trolls }
+ bel119_merge_transfer_type = { UNIT = belalpha16_orc_archers }
+ bel119_merge_transfer_type = { UNIT = belalpha16_orc_pikemen }
+ bel119_merge_transfer_type = { UNIT = belalpha16_orc_rabble }
+ bel119_merge_transfer_type = { UNIT = belalpha16_orc_trackers }
+ bel119_merge_transfer_type = { UNIT = belalpha16_orc_warriors }
+ bel119_merge_transfer_type = { UNIT = belalpha16_wargrider_scouts }
+ bel119_merge_transfer_type = { UNIT = belalpha23_ambush_rabble }
+ bel119_merge_transfer_type = { UNIT = belalpha36_lammoth_rabble }
+ bel119_merge_transfer_type = { UNIT = belalpha40_ancalagon }
+ bel119_merge_transfer_type = { UNIT = belalpha40_fire_drake }
+ bel119_merge_transfer_type = { UNIT = belalpha40_glaurung }
+ bel119_merge_transfer_type = { UNIT = belalpha40_winged_drake }
+ bel119_merge_transfer_type = { UNIT = blacklock_engineers }
+ bel119_merge_transfer_type = { UNIT = blacklock_mercenaries }
+ bel119_merge_transfer_type = { UNIT = bombard }
+ bel119_merge_transfer_type = { UNIT = bowmen }
+ bel119_merge_transfer_type = { UNIT = broadbeam_crossbowmen }
+ bel119_merge_transfer_type = { UNIT = broadbeam_heavy_infantry }
+ bel119_merge_transfer_type = { UNIT = camel_rider }
+ bel119_merge_transfer_type = { UNIT = caragor_pack }
+ bel119_merge_transfer_type = { UNIT = chosen_of_the_flamesworn }
+ bel119_merge_transfer_type = { UNIT = clan_swordsmen }
+ bel119_merge_transfer_type = { UNIT = cloud_ladder }
+ bel119_merge_transfer_type = { UNIT = corsair_warriors }
+ bel119_merge_transfer_type = { UNIT = crossbowmen }
+ bel119_merge_transfer_type = { UNIT = cuind_skirmishers }
+ bel119_merge_transfer_type = { UNIT = cuind_wanderers }
+ bel119_merge_transfer_type = { UNIT = deeproad_lurkers }
+ bel119_merge_transfer_type = { UNIT = desert_screamers }
+ bel119_merge_transfer_type = { UNIT = dragon_orc_berserkers }
+ bel119_merge_transfer_type = { UNIT = dunedain_archers }
+ bel119_merge_transfer_type = { UNIT = dunedain_outriders }
+ bel119_merge_transfer_type = { UNIT = dunedain_rangers }
+ bel119_merge_transfer_type = { UNIT = dunedain_soldiers }
+ bel119_merge_transfer_type = { UNIT = easterling_kataphrakt }
+ bel119_merge_transfer_type = { UNIT = easterling_pikemen }
+ bel119_merge_transfer_type = { UNIT = easterling_swordsmen }
+ bel119_merge_transfer_type = { UNIT = eorlingas_warriors }
+ bel119_merge_transfer_type = { UNIT = eotheod_horse_archers }
+ bel119_merge_transfer_type = { UNIT = eotheod_light_horsemen }
+ bel119_merge_transfer_type = { UNIT = ephalzagar_an_adunai }
+ bel119_merge_transfer_type = { UNIT = falathrim_haven_guard }
+ bel119_merge_transfer_type = { UNIT = firebeard_heavy_infantry }
+ bel119_merge_transfer_type = { UNIT = firebeard_skirmishers }
+ bel119_merge_transfer_type = { UNIT = gaian_stalkers }
+ bel119_merge_transfer_type = { UNIT = galadhrim_archers }
+ bel119_merge_transfer_type = { UNIT = galadhrim_warriors }
+ bel119_merge_transfer_type = { UNIT = giant_spiders }
+ bel119_merge_transfer_type = { UNIT = gilded_guard }
+ bel119_merge_transfer_type = { UNIT = goblin_poison_archers }
+ bel119_merge_transfer_type = { UNIT = goblin_skirmishers }
+ bel119_merge_transfer_type = { UNIT = goblin_spear_throwers }
+ bel119_merge_transfer_type = { UNIT = goblin_underminers }
+ bel119_merge_transfer_type = { UNIT = goblin_warg_riders }
+ bel119_merge_transfer_type = { UNIT = gondorian_bowmen }
+ bel119_merge_transfer_type = { UNIT = gondorian_footmen }
+ bel119_merge_transfer_type = { UNIT = gondorian_marines }
+ bel119_merge_transfer_type = { UNIT = great_beasts }
+ bel119_merge_transfer_type = { UNIT = grey_company }
+ bel119_merge_transfer_type = { UNIT = grey_elven_archers }
+ bel119_merge_transfer_type = { UNIT = grey_elven_heavy_cavalry }
+ bel119_merge_transfer_type = { UNIT = grey_elven_heavy_infantry }
+ bel119_merge_transfer_type = { UNIT = grey_elven_light_cavalry }
+ bel119_merge_transfer_type = { UNIT = grey_elven_pikemen }
+ bel119_merge_transfer_type = { UNIT = grey_elven_skirmishers }
+ bel119_merge_transfer_type = { UNIT = grond }
+ bel119_merge_transfer_type = { UNIT = guard_of_the_citadel }
+ bel119_merge_transfer_type = { UNIT = gundabad_blackshields }
+ bel119_merge_transfer_type = { UNIT = gundabad_war_troll }
+ bel119_merge_transfer_type = { UNIT = handgunners }
+ bel119_merge_transfer_type = { UNIT = haradrim_raiders }
+ bel119_merge_transfer_type = { UNIT = hasharin }
+ bel119_merge_transfer_type = { UNIT = hathorim_archers }
+ bel119_merge_transfer_type = { UNIT = heavy_horse_archers }
+ bel119_merge_transfer_type = { UNIT = high_elven_archers }
+ bel119_merge_transfer_type = { UNIT = high_elven_heavy_cavalry }
+ bel119_merge_transfer_type = { UNIT = high_elven_heavy_infantry }
+ bel119_merge_transfer_type = { UNIT = high_elven_light_cavalry }
+ bel119_merge_transfer_type = { UNIT = high_elven_pikemen }
+ bel119_merge_transfer_type = { UNIT = high_elven_skirmishers }
+ bel119_merge_transfer_type = { UNIT = hill_troll }
+ bel119_merge_transfer_type = { UNIT = hillmen_heavy_infantry }
+ bel119_merge_transfer_type = { UNIT = hir_hathol }
+ bel119_merge_transfer_type = { UNIT = horse_archers }
+ bel119_merge_transfer_type = { UNIT = house_guard }
+ bel119_merge_transfer_type = { UNIT = hunter_orcs_on_fell_wargs }
+ bel119_merge_transfer_type = { UNIT = indentured_conscripts }
+ bel119_merge_transfer_type = { UNIT = isengard_dunlending_axemen }
+ bel119_merge_transfer_type = { UNIT = isengard_dunlending_huntsmen }
+ bel119_merge_transfer_type = { UNIT = kinnlai_skirmishers }
+ bel119_merge_transfer_type = { UNIT = knights_of_kharadune }
+ bel119_merge_transfer_type = { UNIT = laamp_settler_maa }
+ bel119_merge_transfer_type = { UNIT = laiquendi_scouts }
+ bel119_merge_transfer_type = { UNIT = light_footmen }
+ bel119_merge_transfer_type = { UNIT = light_horsemen }
+ bel119_merge_transfer_type = { UNIT = logath_horsearchers }
+ bel119_merge_transfer_type = { UNIT = loke_innas_rim }
+ bel119_merge_transfer_type = { UNIT = longbeard_cavalry }
+ bel119_merge_transfer_type = { UNIT = mangonel }
+ bel119_merge_transfer_type = { UNIT = marchwardens }
+ bel119_merge_transfer_type = { UNIT = mardrukan_pikemen }
+ bel119_merge_transfer_type = { UNIT = mordorrim_archers }
+ bel119_merge_transfer_type = { UNIT = mordorrim_pikemen }
+ bel119_merge_transfer_type = { UNIT = morgul_riders }
+ bel119_merge_transfer_type = { UNIT = moria_archers }
+ bel119_merge_transfer_type = { UNIT = mountain_troll }
+ bel119_merge_transfer_type = { UNIT = mountainorc_warriors }
+ bel119_merge_transfer_type = { UNIT = mubadar_berserkers }
+ bel119_merge_transfer_type = { UNIT = mumakani_skirmishers }
+ bel119_merge_transfer_type = { UNIT = mumakani_spears }
+ bel119_merge_transfer_type = { UNIT = narunaru_royal_guard }
+ bel119_merge_transfer_type = { UNIT = neldoreth_borderwardens }
+ bel119_merge_transfer_type = { UNIT = net_raiders }
+ bel119_merge_transfer_type = { UNIT = nimrodel_rangers }
+ bel119_merge_transfer_type = { UNIT = noldor_cavalry }
+ bel119_merge_transfer_type = { UNIT = noldor_swordsmen }
+ bel119_merge_transfer_type = { UNIT = nomad_lancers }
+ bel119_merge_transfer_type = { UNIT = nomadic_riders }
+ bel119_merge_transfer_type = { UNIT = nuinevari }
+ bel119_merge_transfer_type = { UNIT = obsidian_warriors }
+ bel119_merge_transfer_type = { UNIT = olog_hai }
+ bel119_merge_transfer_type = { UNIT = onager }
+ bel119_merge_transfer_type = { UNIT = orc_archers }
+ bel119_merge_transfer_type = { UNIT = orc_pikemen }
+ bel119_merge_transfer_type = { UNIT = orc_rabble }
+ bel119_merge_transfer_type = { UNIT = orc_siege_tower }
+ bel119_merge_transfer_type = { UNIT = orc_trackers }
+ bel119_merge_transfer_type = { UNIT = orc_warriors }
+ bel119_merge_transfer_type = { UNIT = ossiriand_rangers }
+ bel119_merge_transfer_type = { UNIT = pikemen_militia }
+ bel119_merge_transfer_type = { UNIT = pikemen_unit }
+ bel119_merge_transfer_type = { UNIT = rangers_of_ithilien }
+ bel119_merge_transfer_type = { UNIT = rhovanion_freemen }
+ bel119_merge_transfer_type = { UNIT = rhovanion_heavy_cavalry }
+ bel119_merge_transfer_type = { UNIT = rhovanion_light_cavalry }
+ bel119_merge_transfer_type = { UNIT = riders_of_rohan }
+ bel119_merge_transfer_type = { UNIT = royal_elk_riders }
+ bel119_merge_transfer_type = { UNIT = royal_mumakil }
+ bel119_merge_transfer_type = { UNIT = rukhashai_raiders }
+ bel119_merge_transfer_type = { UNIT = siege_tower }
+ bel119_merge_transfer_type = { UNIT = sirrandrai_riders }
+ bel119_merge_transfer_type = { UNIT = song_smiths }
+ bel119_merge_transfer_type = { UNIT = steppe_raiders }
+ bel119_merge_transfer_type = { UNIT = stiffbeard_heavy_infantry }
+ bel119_merge_transfer_type = { UNIT = swan_knights }
+ bel119_merge_transfer_type = { UNIT = talon_knights }
+ bel119_merge_transfer_type = { UNIT = tayb_hasharin }
+ bel119_merge_transfer_type = { UNIT = tedjin_camel_archers }
+ bel119_merge_transfer_type = { UNIT = tedjin_khatajani }
+ bel119_merge_transfer_type = { UNIT = teleri_archers }
+ bel119_merge_transfer_type = { UNIT = teleri_light_infantry }
+ bel119_merge_transfer_type = { UNIT = theladagnyr }
+ bel119_merge_transfer_type = { UNIT = trebuchet }
+ bel119_merge_transfer_type = { UNIT = tulwangi_cliffwardens }
+ bel119_merge_transfer_type = { UNIT = tulwangi_junglewalkers }
+ bel119_merge_transfer_type = { UNIT = tyari_tollkeepers }
+ bel119_merge_transfer_type = { UNIT = unburied_wights }
+ bel119_merge_transfer_type = { UNIT = urukhai_archers }
+ bel119_merge_transfer_type = { UNIT = urukhai_berserker }
+ bel119_merge_transfer_type = { UNIT = urukhai_crossbowmen }
+ bel119_merge_transfer_type = { UNIT = urukhai_fighting }
+ bel119_merge_transfer_type = { UNIT = urukhai_monstrosity }
+ bel119_merge_transfer_type = { UNIT = urukhai_pikemen }
+ bel119_merge_transfer_type = { UNIT = urukhai_sappers }
+ bel119_merge_transfer_type = { UNIT = urukhai_skirmishers }
+ bel119_merge_transfer_type = { UNIT = urukhai_spearmen }
+ bel119_merge_transfer_type = { UNIT = urukhai_warg_riders }
+ bel119_merge_transfer_type = { UNIT = vanyar_cavalry }
+ bel119_merge_transfer_type = { UNIT = vanyar_pikemen }
+ bel119_merge_transfer_type = { UNIT = vigmen }
+ bel119_merge_transfer_type = { UNIT = vulmaw_venturers }
+ bel119_merge_transfer_type = { UNIT = war_elephant }
+ bel119_merge_transfer_type = { UNIT = war_mumak }
+ bel119_merge_transfer_type = { UNIT = wardens_of_sirgala }
+ bel119_merge_transfer_type = { UNIT = wargrider_scouts }
+ bel119_merge_transfer_type = { UNIT = waw_pirates }
+ bel119_merge_transfer_type = { UNIT = westfolders }
+ bel119_merge_transfer_type = { UNIT = wood_trolls }
+ bel119_merge_transfer_type = { UNIT = zagar_an_adunai }
+  if = { limit = { has_variable = bel119_expected_noldor_swordsmen } set_variable = { name = bel41_swords value = var:bel119_expected_noldor_swordsmen } set_variable = { name = belalpha38_host_swords value = var:bel119_expected_noldor_swordsmen } }
+  if = { limit = { has_variable = bel119_expected_noldor_cavalry } set_variable = { name = bel41_horses value = var:bel119_expected_noldor_cavalry } set_variable = { name = belalpha38_host_cavalry value = var:bel119_expected_noldor_cavalry } }
+  add_character_flag = belalpha38_host_tracked
+  bel119_census_clear = yes
+  if = { limit = { NOT = { has_character_flag = bel119_merge_check_pending } }
+   add_character_flag = bel119_merge_check_pending
+   trigger_event = { id = bel119_host_union.1 days = 2 }
+  }
+ }
+ scope:bel119_merge_source = { bel119_census_clear = yes }
+}
+# One reconciliation after the camp title changes have completed. Only create a shortfall
+# demonstrably absent from BOTH the per-type census and the recipient's total military power.
+bel119_merge_verify_type = {
+ if = { limit = { has_variable = bel119_expected_$UNIT$ }
+  if = { limit = { var:bel119_expected_$UNIT$ > var:bel119_count_$UNIT$ var:bel119_merge_shortfall > 0 }
+   set_variable = { name = bel119_missing value = { value = var:bel119_expected_$UNIT$ subtract = var:bel119_count_$UNIT$ } }
+   if = { limit = { var:bel119_missing > var:bel119_merge_shortfall } set_variable = { name = bel119_missing value = var:bel119_merge_shortfall } }
+   if = { limit = { var:bel119_missing > 0 }
+    clear_saved_scope = bel34_new_host
+    spawn_army = { name = belalpha38_joined_host location = domicile.domicile_location origin = domicile.domicile_location
+     uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = $UNIT$ men = var:bel119_missing }
+    }
+    bel34_remember_host = yes
+    clear_saved_scope = bel34_new_host
+    change_variable = { name = bel119_merge_shortfall subtract = var:bel119_missing }
+   }
+   remove_variable = bel119_missing
+  }
+  remove_variable = bel119_expected_$UNIT$
+ }
+}
+bel119_merge_verify = {
+ bel119_census_all = yes
+ set_variable = { name = bel119_merge_shortfall value = { value = var:bel119_merge_expected_strength subtract = current_military_strength } }
+ bel119_merge_verify_type = { UNIT = abrazanim_legion }
+ bel119_merge_verify_type = { UNIT = abrazanim_warbows }
+ bel119_merge_verify_type = { UNIT = accolade_maa_archers }
+ bel119_merge_verify_type = { UNIT = accolade_maa_lancers }
+ bel119_merge_verify_type = { UNIT = accolade_maa_vanguards }
+ bel119_merge_verify_type = { UNIT = adunaim_armsmen }
+ bel119_merge_verify_type = { UNIT = angmar_ironclaws }
+ bel119_merge_verify_type = { UNIT = annammon_kin }
+ bel119_merge_verify_type = { UNIT = armored_footmen }
+ bel119_merge_verify_type = { UNIT = armored_greenwood_archers }
+ bel119_merge_verify_type = { UNIT = armored_horsemen }
+ bel119_merge_verify_type = { UNIT = avarin_archers }
+ bel119_merge_verify_type = { UNIT = avarin_heavy_cavalry }
+ bel119_merge_verify_type = { UNIT = avarin_heavy_infantry }
+ bel119_merge_verify_type = { UNIT = avarin_light_cavalry }
+ bel119_merge_verify_type = { UNIT = avarin_pikemen }
+ bel119_merge_verify_type = { UNIT = avarin_skirmishers }
+ bel119_merge_verify_type = { UNIT = ballista }
+ bel119_merge_verify_type = { UNIT = bel1111_helcaraxe_guard }
+ bel119_merge_verify_type = { UNIT = bel1113_angband_siege_tower }
+ bel119_merge_verify_type = { UNIT = bel1113_crossing_column }
+ bel119_merge_verify_type = { UNIT = bel116_dragon_hunters }
+ bel119_merge_verify_type = { UNIT = bel118_baradhrim_maa }
+ bel119_merge_verify_type = { UNIT = bel1497_balrog }
+ bel119_merge_verify_type = { UNIT = bel_awake_first_men }
+ bel119_merge_verify_type = { UNIT = bel_awake_first_men_remainder }
+ bel119_merge_verify_type = { UNIT = bel_dark_ungoliant }
+ bel119_merge_verify_type = { UNIT = bel_manwe_great_eagle }
+ bel119_merge_verify_type = { UNIT = bel_manwe_thorondor }
+ bel119_merge_verify_type = { UNIT = bel_ost_angband_trolls }
+ bel119_merge_verify_type = { UNIT = bel_ost_orc_archers }
+ bel119_merge_verify_type = { UNIT = bel_ost_orc_pikemen }
+ bel119_merge_verify_type = { UNIT = bel_ost_orc_rabble }
+ bel119_merge_verify_type = { UNIT = bel_ost_orc_trackers }
+ bel119_merge_verify_type = { UNIT = bel_ost_orc_warriors }
+ bel119_merge_verify_type = { UNIT = bel_ost_wargrider_scouts }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_ahava }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_akanali }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_ambason }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_drenim }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_eriadorim }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_ganim }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_geshani }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_inkamakil }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_khailuza }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_kirani }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_lynerian }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_mumakanil }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_sare }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_sekak }
+ bel119_merge_verify_type = { UNIT = bel_palisor_maa_talathrim }
+ bel119_merge_verify_type = { UNIT = belalpha10_gothmog }
+ bel119_merge_verify_type = { UNIT = belalpha16_angband_trolls }
+ bel119_merge_verify_type = { UNIT = belalpha16_orc_archers }
+ bel119_merge_verify_type = { UNIT = belalpha16_orc_pikemen }
+ bel119_merge_verify_type = { UNIT = belalpha16_orc_rabble }
+ bel119_merge_verify_type = { UNIT = belalpha16_orc_trackers }
+ bel119_merge_verify_type = { UNIT = belalpha16_orc_warriors }
+ bel119_merge_verify_type = { UNIT = belalpha16_wargrider_scouts }
+ bel119_merge_verify_type = { UNIT = belalpha23_ambush_rabble }
+ bel119_merge_verify_type = { UNIT = belalpha36_lammoth_rabble }
+ bel119_merge_verify_type = { UNIT = belalpha40_ancalagon }
+ bel119_merge_verify_type = { UNIT = belalpha40_fire_drake }
+ bel119_merge_verify_type = { UNIT = belalpha40_glaurung }
+ bel119_merge_verify_type = { UNIT = belalpha40_winged_drake }
+ bel119_merge_verify_type = { UNIT = blacklock_engineers }
+ bel119_merge_verify_type = { UNIT = blacklock_mercenaries }
+ bel119_merge_verify_type = { UNIT = bombard }
+ bel119_merge_verify_type = { UNIT = bowmen }
+ bel119_merge_verify_type = { UNIT = broadbeam_crossbowmen }
+ bel119_merge_verify_type = { UNIT = broadbeam_heavy_infantry }
+ bel119_merge_verify_type = { UNIT = camel_rider }
+ bel119_merge_verify_type = { UNIT = caragor_pack }
+ bel119_merge_verify_type = { UNIT = chosen_of_the_flamesworn }
+ bel119_merge_verify_type = { UNIT = clan_swordsmen }
+ bel119_merge_verify_type = { UNIT = cloud_ladder }
+ bel119_merge_verify_type = { UNIT = corsair_warriors }
+ bel119_merge_verify_type = { UNIT = crossbowmen }
+ bel119_merge_verify_type = { UNIT = cuind_skirmishers }
+ bel119_merge_verify_type = { UNIT = cuind_wanderers }
+ bel119_merge_verify_type = { UNIT = deeproad_lurkers }
+ bel119_merge_verify_type = { UNIT = desert_screamers }
+ bel119_merge_verify_type = { UNIT = dragon_orc_berserkers }
+ bel119_merge_verify_type = { UNIT = dunedain_archers }
+ bel119_merge_verify_type = { UNIT = dunedain_outriders }
+ bel119_merge_verify_type = { UNIT = dunedain_rangers }
+ bel119_merge_verify_type = { UNIT = dunedain_soldiers }
+ bel119_merge_verify_type = { UNIT = easterling_kataphrakt }
+ bel119_merge_verify_type = { UNIT = easterling_pikemen }
+ bel119_merge_verify_type = { UNIT = easterling_swordsmen }
+ bel119_merge_verify_type = { UNIT = eorlingas_warriors }
+ bel119_merge_verify_type = { UNIT = eotheod_horse_archers }
+ bel119_merge_verify_type = { UNIT = eotheod_light_horsemen }
+ bel119_merge_verify_type = { UNIT = ephalzagar_an_adunai }
+ bel119_merge_verify_type = { UNIT = falathrim_haven_guard }
+ bel119_merge_verify_type = { UNIT = firebeard_heavy_infantry }
+ bel119_merge_verify_type = { UNIT = firebeard_skirmishers }
+ bel119_merge_verify_type = { UNIT = gaian_stalkers }
+ bel119_merge_verify_type = { UNIT = galadhrim_archers }
+ bel119_merge_verify_type = { UNIT = galadhrim_warriors }
+ bel119_merge_verify_type = { UNIT = giant_spiders }
+ bel119_merge_verify_type = { UNIT = gilded_guard }
+ bel119_merge_verify_type = { UNIT = goblin_poison_archers }
+ bel119_merge_verify_type = { UNIT = goblin_skirmishers }
+ bel119_merge_verify_type = { UNIT = goblin_spear_throwers }
+ bel119_merge_verify_type = { UNIT = goblin_underminers }
+ bel119_merge_verify_type = { UNIT = goblin_warg_riders }
+ bel119_merge_verify_type = { UNIT = gondorian_bowmen }
+ bel119_merge_verify_type = { UNIT = gondorian_footmen }
+ bel119_merge_verify_type = { UNIT = gondorian_marines }
+ bel119_merge_verify_type = { UNIT = great_beasts }
+ bel119_merge_verify_type = { UNIT = grey_company }
+ bel119_merge_verify_type = { UNIT = grey_elven_archers }
+ bel119_merge_verify_type = { UNIT = grey_elven_heavy_cavalry }
+ bel119_merge_verify_type = { UNIT = grey_elven_heavy_infantry }
+ bel119_merge_verify_type = { UNIT = grey_elven_light_cavalry }
+ bel119_merge_verify_type = { UNIT = grey_elven_pikemen }
+ bel119_merge_verify_type = { UNIT = grey_elven_skirmishers }
+ bel119_merge_verify_type = { UNIT = grond }
+ bel119_merge_verify_type = { UNIT = guard_of_the_citadel }
+ bel119_merge_verify_type = { UNIT = gundabad_blackshields }
+ bel119_merge_verify_type = { UNIT = gundabad_war_troll }
+ bel119_merge_verify_type = { UNIT = handgunners }
+ bel119_merge_verify_type = { UNIT = haradrim_raiders }
+ bel119_merge_verify_type = { UNIT = hasharin }
+ bel119_merge_verify_type = { UNIT = hathorim_archers }
+ bel119_merge_verify_type = { UNIT = heavy_horse_archers }
+ bel119_merge_verify_type = { UNIT = high_elven_archers }
+ bel119_merge_verify_type = { UNIT = high_elven_heavy_cavalry }
+ bel119_merge_verify_type = { UNIT = high_elven_heavy_infantry }
+ bel119_merge_verify_type = { UNIT = high_elven_light_cavalry }
+ bel119_merge_verify_type = { UNIT = high_elven_pikemen }
+ bel119_merge_verify_type = { UNIT = high_elven_skirmishers }
+ bel119_merge_verify_type = { UNIT = hill_troll }
+ bel119_merge_verify_type = { UNIT = hillmen_heavy_infantry }
+ bel119_merge_verify_type = { UNIT = hir_hathol }
+ bel119_merge_verify_type = { UNIT = horse_archers }
+ bel119_merge_verify_type = { UNIT = house_guard }
+ bel119_merge_verify_type = { UNIT = hunter_orcs_on_fell_wargs }
+ bel119_merge_verify_type = { UNIT = indentured_conscripts }
+ bel119_merge_verify_type = { UNIT = isengard_dunlending_axemen }
+ bel119_merge_verify_type = { UNIT = isengard_dunlending_huntsmen }
+ bel119_merge_verify_type = { UNIT = kinnlai_skirmishers }
+ bel119_merge_verify_type = { UNIT = knights_of_kharadune }
+ bel119_merge_verify_type = { UNIT = laamp_settler_maa }
+ bel119_merge_verify_type = { UNIT = laiquendi_scouts }
+ bel119_merge_verify_type = { UNIT = light_footmen }
+ bel119_merge_verify_type = { UNIT = light_horsemen }
+ bel119_merge_verify_type = { UNIT = logath_horsearchers }
+ bel119_merge_verify_type = { UNIT = loke_innas_rim }
+ bel119_merge_verify_type = { UNIT = longbeard_cavalry }
+ bel119_merge_verify_type = { UNIT = mangonel }
+ bel119_merge_verify_type = { UNIT = marchwardens }
+ bel119_merge_verify_type = { UNIT = mardrukan_pikemen }
+ bel119_merge_verify_type = { UNIT = mordorrim_archers }
+ bel119_merge_verify_type = { UNIT = mordorrim_pikemen }
+ bel119_merge_verify_type = { UNIT = morgul_riders }
+ bel119_merge_verify_type = { UNIT = moria_archers }
+ bel119_merge_verify_type = { UNIT = mountain_troll }
+ bel119_merge_verify_type = { UNIT = mountainorc_warriors }
+ bel119_merge_verify_type = { UNIT = mubadar_berserkers }
+ bel119_merge_verify_type = { UNIT = mumakani_skirmishers }
+ bel119_merge_verify_type = { UNIT = mumakani_spears }
+ bel119_merge_verify_type = { UNIT = narunaru_royal_guard }
+ bel119_merge_verify_type = { UNIT = neldoreth_borderwardens }
+ bel119_merge_verify_type = { UNIT = net_raiders }
+ bel119_merge_verify_type = { UNIT = nimrodel_rangers }
+ bel119_merge_verify_type = { UNIT = noldor_cavalry }
+ bel119_merge_verify_type = { UNIT = noldor_swordsmen }
+ bel119_merge_verify_type = { UNIT = nomad_lancers }
+ bel119_merge_verify_type = { UNIT = nomadic_riders }
+ bel119_merge_verify_type = { UNIT = nuinevari }
+ bel119_merge_verify_type = { UNIT = obsidian_warriors }
+ bel119_merge_verify_type = { UNIT = olog_hai }
+ bel119_merge_verify_type = { UNIT = onager }
+ bel119_merge_verify_type = { UNIT = orc_archers }
+ bel119_merge_verify_type = { UNIT = orc_pikemen }
+ bel119_merge_verify_type = { UNIT = orc_rabble }
+ bel119_merge_verify_type = { UNIT = orc_siege_tower }
+ bel119_merge_verify_type = { UNIT = orc_trackers }
+ bel119_merge_verify_type = { UNIT = orc_warriors }
+ bel119_merge_verify_type = { UNIT = ossiriand_rangers }
+ bel119_merge_verify_type = { UNIT = pikemen_militia }
+ bel119_merge_verify_type = { UNIT = pikemen_unit }
+ bel119_merge_verify_type = { UNIT = rangers_of_ithilien }
+ bel119_merge_verify_type = { UNIT = rhovanion_freemen }
+ bel119_merge_verify_type = { UNIT = rhovanion_heavy_cavalry }
+ bel119_merge_verify_type = { UNIT = rhovanion_light_cavalry }
+ bel119_merge_verify_type = { UNIT = riders_of_rohan }
+ bel119_merge_verify_type = { UNIT = royal_elk_riders }
+ bel119_merge_verify_type = { UNIT = royal_mumakil }
+ bel119_merge_verify_type = { UNIT = rukhashai_raiders }
+ bel119_merge_verify_type = { UNIT = siege_tower }
+ bel119_merge_verify_type = { UNIT = sirrandrai_riders }
+ bel119_merge_verify_type = { UNIT = song_smiths }
+ bel119_merge_verify_type = { UNIT = steppe_raiders }
+ bel119_merge_verify_type = { UNIT = stiffbeard_heavy_infantry }
+ bel119_merge_verify_type = { UNIT = swan_knights }
+ bel119_merge_verify_type = { UNIT = talon_knights }
+ bel119_merge_verify_type = { UNIT = tayb_hasharin }
+ bel119_merge_verify_type = { UNIT = tedjin_camel_archers }
+ bel119_merge_verify_type = { UNIT = tedjin_khatajani }
+ bel119_merge_verify_type = { UNIT = teleri_archers }
+ bel119_merge_verify_type = { UNIT = teleri_light_infantry }
+ bel119_merge_verify_type = { UNIT = theladagnyr }
+ bel119_merge_verify_type = { UNIT = trebuchet }
+ bel119_merge_verify_type = { UNIT = tulwangi_cliffwardens }
+ bel119_merge_verify_type = { UNIT = tulwangi_junglewalkers }
+ bel119_merge_verify_type = { UNIT = tyari_tollkeepers }
+ bel119_merge_verify_type = { UNIT = unburied_wights }
+ bel119_merge_verify_type = { UNIT = urukhai_archers }
+ bel119_merge_verify_type = { UNIT = urukhai_berserker }
+ bel119_merge_verify_type = { UNIT = urukhai_crossbowmen }
+ bel119_merge_verify_type = { UNIT = urukhai_fighting }
+ bel119_merge_verify_type = { UNIT = urukhai_monstrosity }
+ bel119_merge_verify_type = { UNIT = urukhai_pikemen }
+ bel119_merge_verify_type = { UNIT = urukhai_sappers }
+ bel119_merge_verify_type = { UNIT = urukhai_skirmishers }
+ bel119_merge_verify_type = { UNIT = urukhai_spearmen }
+ bel119_merge_verify_type = { UNIT = urukhai_warg_riders }
+ bel119_merge_verify_type = { UNIT = vanyar_cavalry }
+ bel119_merge_verify_type = { UNIT = vanyar_pikemen }
+ bel119_merge_verify_type = { UNIT = vigmen }
+ bel119_merge_verify_type = { UNIT = vulmaw_venturers }
+ bel119_merge_verify_type = { UNIT = war_elephant }
+ bel119_merge_verify_type = { UNIT = war_mumak }
+ bel119_merge_verify_type = { UNIT = wardens_of_sirgala }
+ bel119_merge_verify_type = { UNIT = wargrider_scouts }
+ bel119_merge_verify_type = { UNIT = waw_pirates }
+ bel119_merge_verify_type = { UNIT = westfolders }
+ bel119_merge_verify_type = { UNIT = wood_trolls }
+ bel119_merge_verify_type = { UNIT = zagar_an_adunai }
+ bel119_census_clear = yes
+ remove_variable = bel119_merge_shortfall remove_variable = bel119_merge_expected_strength
+ remove_character_flag = bel119_merge_check_pending
+}
+# Mobilize every existing unraised event regiment; all raised stacks already move to the battlefield.
+bel119_front_register_reserve = {
+ if = { limit = { regiment_owner ?= scope:bel117_front_owner is_event_maa_regiment = yes maa_current_troops_count > 0
+  NOT = { is_in_list = bel117_front_raised_$FRONT$ } NOT = { is_in_list = bel119_front_reserves_$FRONT$ } }
+  add_to_list = bel119_front_reserves_$FRONT$
+ }
+}
+bel119_front_raise_regiment = {
+ save_scope_as = bel119_front_old
+ save_scope_value_as = { name = bel119_front_size value = maa_current_troops_count }
+ scope:bel117_front_owner = {
+  clear_saved_scope = bel34_new_host
+  spawn_army = { name = bel119_defending_host location = province:$PROV$ origin = province:$PROV$ uses_supply = no inheritable = yes
+   save_scope_as = bel34_new_host men_at_arms = { type = $UNIT$ men = scope:bel119_front_size }
+  }
+  if = { limit = { exists = scope:bel34_new_host }
+   scope:bel119_front_old = { destroy_maa_regiment = yes }
+   bel34_remember_host = yes
+   scope:bel34_new_host = { every_army_maa_regiment = { add_to_list = bel117_front_raised_$FRONT$ } }
+  }
+  clear_saved_scope = bel34_new_host
+ }
+}
+bel119_front_muster_all = {
+ every_maa_regiment = { bel119_front_register_reserve = { FRONT = $FRONT$ } }
+ every_held_title = { every_owned_title_maa_regiment = { bel119_front_register_reserve = { FRONT = $FRONT$ } } }
+ if = { limit = { has_variable_list = bel34_host } every_in_list = { variable = bel34_host bel119_front_register_reserve = { FRONT = $FRONT$ } } }
+ if = { limit = { has_variable_list = belalpha38_host_regiments } every_in_list = { variable = belalpha38_host_regiments bel119_front_register_reserve = { FRONT = $FRONT$ } } }
+ every_in_list = {
+  list = bel119_front_reserves_$FRONT$ limit = { regiment_owner ?= scope:bel117_front_owner }
+  switch = {
+   trigger = is_maa_type
+   abrazanim_legion = { bel119_front_raise_regiment = { UNIT = abrazanim_legion PROV = $PROV$ FRONT = $FRONT$ } }
+   abrazanim_warbows = { bel119_front_raise_regiment = { UNIT = abrazanim_warbows PROV = $PROV$ FRONT = $FRONT$ } }
+   accolade_maa_archers = { bel119_front_raise_regiment = { UNIT = accolade_maa_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   accolade_maa_lancers = { bel119_front_raise_regiment = { UNIT = accolade_maa_lancers PROV = $PROV$ FRONT = $FRONT$ } }
+   accolade_maa_vanguards = { bel119_front_raise_regiment = { UNIT = accolade_maa_vanguards PROV = $PROV$ FRONT = $FRONT$ } }
+   adunaim_armsmen = { bel119_front_raise_regiment = { UNIT = adunaim_armsmen PROV = $PROV$ FRONT = $FRONT$ } }
+   angmar_ironclaws = { bel119_front_raise_regiment = { UNIT = angmar_ironclaws PROV = $PROV$ FRONT = $FRONT$ } }
+   annammon_kin = { bel119_front_raise_regiment = { UNIT = annammon_kin PROV = $PROV$ FRONT = $FRONT$ } }
+   armored_footmen = { bel119_front_raise_regiment = { UNIT = armored_footmen PROV = $PROV$ FRONT = $FRONT$ } }
+   armored_greenwood_archers = { bel119_front_raise_regiment = { UNIT = armored_greenwood_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   armored_horsemen = { bel119_front_raise_regiment = { UNIT = armored_horsemen PROV = $PROV$ FRONT = $FRONT$ } }
+   avarin_archers = { bel119_front_raise_regiment = { UNIT = avarin_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   avarin_heavy_cavalry = { bel119_front_raise_regiment = { UNIT = avarin_heavy_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   avarin_heavy_infantry = { bel119_front_raise_regiment = { UNIT = avarin_heavy_infantry PROV = $PROV$ FRONT = $FRONT$ } }
+   avarin_light_cavalry = { bel119_front_raise_regiment = { UNIT = avarin_light_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   avarin_pikemen = { bel119_front_raise_regiment = { UNIT = avarin_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   avarin_skirmishers = { bel119_front_raise_regiment = { UNIT = avarin_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   ballista = { bel119_front_raise_regiment = { UNIT = ballista PROV = $PROV$ FRONT = $FRONT$ } }
+   bel1111_helcaraxe_guard = { bel119_front_raise_regiment = { UNIT = bel1111_helcaraxe_guard PROV = $PROV$ FRONT = $FRONT$ } }
+   bel1113_angband_siege_tower = { bel119_front_raise_regiment = { UNIT = bel1113_angband_siege_tower PROV = $PROV$ FRONT = $FRONT$ } }
+   bel1113_crossing_column = { bel119_front_raise_regiment = { UNIT = bel1113_crossing_column PROV = $PROV$ FRONT = $FRONT$ } }
+   bel116_dragon_hunters = { bel119_front_raise_regiment = { UNIT = bel116_dragon_hunters PROV = $PROV$ FRONT = $FRONT$ } }
+   bel118_baradhrim_maa = { bel119_front_raise_regiment = { UNIT = bel118_baradhrim_maa PROV = $PROV$ FRONT = $FRONT$ } }
+   bel1497_balrog = { bel119_front_raise_regiment = { UNIT = bel1497_balrog PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_awake_first_men = { bel119_front_raise_regiment = { UNIT = bel_awake_first_men PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_awake_first_men_remainder = { bel119_front_raise_regiment = { UNIT = bel_awake_first_men_remainder PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_dark_ungoliant = { bel119_front_raise_regiment = { UNIT = bel_dark_ungoliant PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_manwe_great_eagle = { bel119_front_raise_regiment = { UNIT = bel_manwe_great_eagle PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_manwe_thorondor = { bel119_front_raise_regiment = { UNIT = bel_manwe_thorondor PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_ost_angband_trolls = { bel119_front_raise_regiment = { UNIT = bel_ost_angband_trolls PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_ost_orc_archers = { bel119_front_raise_regiment = { UNIT = bel_ost_orc_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_ost_orc_pikemen = { bel119_front_raise_regiment = { UNIT = bel_ost_orc_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_ost_orc_rabble = { bel119_front_raise_regiment = { UNIT = bel_ost_orc_rabble PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_ost_orc_trackers = { bel119_front_raise_regiment = { UNIT = bel_ost_orc_trackers PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_ost_orc_warriors = { bel119_front_raise_regiment = { UNIT = bel_ost_orc_warriors PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_ost_wargrider_scouts = { bel119_front_raise_regiment = { UNIT = bel_ost_wargrider_scouts PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_ahava = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_ahava PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_akanali = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_akanali PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_ambason = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_ambason PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_drenim = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_drenim PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_eriadorim = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_eriadorim PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_ganim = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_ganim PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_geshani = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_geshani PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_inkamakil = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_inkamakil PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_khailuza = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_khailuza PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_kirani = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_kirani PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_lynerian = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_lynerian PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_mumakanil = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_mumakanil PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_sare = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_sare PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_sekak = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_sekak PROV = $PROV$ FRONT = $FRONT$ } }
+   bel_palisor_maa_talathrim = { bel119_front_raise_regiment = { UNIT = bel_palisor_maa_talathrim PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha10_gothmog = { bel119_front_raise_regiment = { UNIT = belalpha10_gothmog PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha16_angband_trolls = { bel119_front_raise_regiment = { UNIT = belalpha16_angband_trolls PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha16_orc_archers = { bel119_front_raise_regiment = { UNIT = belalpha16_orc_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha16_orc_pikemen = { bel119_front_raise_regiment = { UNIT = belalpha16_orc_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha16_orc_rabble = { bel119_front_raise_regiment = { UNIT = belalpha16_orc_rabble PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha16_orc_trackers = { bel119_front_raise_regiment = { UNIT = belalpha16_orc_trackers PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha16_orc_warriors = { bel119_front_raise_regiment = { UNIT = belalpha16_orc_warriors PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha16_wargrider_scouts = { bel119_front_raise_regiment = { UNIT = belalpha16_wargrider_scouts PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha23_ambush_rabble = { bel119_front_raise_regiment = { UNIT = belalpha23_ambush_rabble PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha36_lammoth_rabble = { bel119_front_raise_regiment = { UNIT = belalpha36_lammoth_rabble PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha40_ancalagon = { bel119_front_raise_regiment = { UNIT = belalpha40_ancalagon PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha40_fire_drake = { bel119_front_raise_regiment = { UNIT = belalpha40_fire_drake PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha40_glaurung = { bel119_front_raise_regiment = { UNIT = belalpha40_glaurung PROV = $PROV$ FRONT = $FRONT$ } }
+   belalpha40_winged_drake = { bel119_front_raise_regiment = { UNIT = belalpha40_winged_drake PROV = $PROV$ FRONT = $FRONT$ } }
+   blacklock_engineers = { bel119_front_raise_regiment = { UNIT = blacklock_engineers PROV = $PROV$ FRONT = $FRONT$ } }
+   blacklock_mercenaries = { bel119_front_raise_regiment = { UNIT = blacklock_mercenaries PROV = $PROV$ FRONT = $FRONT$ } }
+   bombard = { bel119_front_raise_regiment = { UNIT = bombard PROV = $PROV$ FRONT = $FRONT$ } }
+   bowmen = { bel119_front_raise_regiment = { UNIT = bowmen PROV = $PROV$ FRONT = $FRONT$ } }
+   broadbeam_crossbowmen = { bel119_front_raise_regiment = { UNIT = broadbeam_crossbowmen PROV = $PROV$ FRONT = $FRONT$ } }
+   broadbeam_heavy_infantry = { bel119_front_raise_regiment = { UNIT = broadbeam_heavy_infantry PROV = $PROV$ FRONT = $FRONT$ } }
+   camel_rider = { bel119_front_raise_regiment = { UNIT = camel_rider PROV = $PROV$ FRONT = $FRONT$ } }
+   caragor_pack = { bel119_front_raise_regiment = { UNIT = caragor_pack PROV = $PROV$ FRONT = $FRONT$ } }
+   chosen_of_the_flamesworn = { bel119_front_raise_regiment = { UNIT = chosen_of_the_flamesworn PROV = $PROV$ FRONT = $FRONT$ } }
+   clan_swordsmen = { bel119_front_raise_regiment = { UNIT = clan_swordsmen PROV = $PROV$ FRONT = $FRONT$ } }
+   cloud_ladder = { bel119_front_raise_regiment = { UNIT = cloud_ladder PROV = $PROV$ FRONT = $FRONT$ } }
+   corsair_warriors = { bel119_front_raise_regiment = { UNIT = corsair_warriors PROV = $PROV$ FRONT = $FRONT$ } }
+   crossbowmen = { bel119_front_raise_regiment = { UNIT = crossbowmen PROV = $PROV$ FRONT = $FRONT$ } }
+   cuind_skirmishers = { bel119_front_raise_regiment = { UNIT = cuind_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   cuind_wanderers = { bel119_front_raise_regiment = { UNIT = cuind_wanderers PROV = $PROV$ FRONT = $FRONT$ } }
+   deeproad_lurkers = { bel119_front_raise_regiment = { UNIT = deeproad_lurkers PROV = $PROV$ FRONT = $FRONT$ } }
+   desert_screamers = { bel119_front_raise_regiment = { UNIT = desert_screamers PROV = $PROV$ FRONT = $FRONT$ } }
+   dragon_orc_berserkers = { bel119_front_raise_regiment = { UNIT = dragon_orc_berserkers PROV = $PROV$ FRONT = $FRONT$ } }
+   dunedain_archers = { bel119_front_raise_regiment = { UNIT = dunedain_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   dunedain_outriders = { bel119_front_raise_regiment = { UNIT = dunedain_outriders PROV = $PROV$ FRONT = $FRONT$ } }
+   dunedain_rangers = { bel119_front_raise_regiment = { UNIT = dunedain_rangers PROV = $PROV$ FRONT = $FRONT$ } }
+   dunedain_soldiers = { bel119_front_raise_regiment = { UNIT = dunedain_soldiers PROV = $PROV$ FRONT = $FRONT$ } }
+   easterling_kataphrakt = { bel119_front_raise_regiment = { UNIT = easterling_kataphrakt PROV = $PROV$ FRONT = $FRONT$ } }
+   easterling_pikemen = { bel119_front_raise_regiment = { UNIT = easterling_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   easterling_swordsmen = { bel119_front_raise_regiment = { UNIT = easterling_swordsmen PROV = $PROV$ FRONT = $FRONT$ } }
+   eorlingas_warriors = { bel119_front_raise_regiment = { UNIT = eorlingas_warriors PROV = $PROV$ FRONT = $FRONT$ } }
+   eotheod_horse_archers = { bel119_front_raise_regiment = { UNIT = eotheod_horse_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   eotheod_light_horsemen = { bel119_front_raise_regiment = { UNIT = eotheod_light_horsemen PROV = $PROV$ FRONT = $FRONT$ } }
+   ephalzagar_an_adunai = { bel119_front_raise_regiment = { UNIT = ephalzagar_an_adunai PROV = $PROV$ FRONT = $FRONT$ } }
+   falathrim_haven_guard = { bel119_front_raise_regiment = { UNIT = falathrim_haven_guard PROV = $PROV$ FRONT = $FRONT$ } }
+   firebeard_heavy_infantry = { bel119_front_raise_regiment = { UNIT = firebeard_heavy_infantry PROV = $PROV$ FRONT = $FRONT$ } }
+   firebeard_skirmishers = { bel119_front_raise_regiment = { UNIT = firebeard_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   gaian_stalkers = { bel119_front_raise_regiment = { UNIT = gaian_stalkers PROV = $PROV$ FRONT = $FRONT$ } }
+   galadhrim_archers = { bel119_front_raise_regiment = { UNIT = galadhrim_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   galadhrim_warriors = { bel119_front_raise_regiment = { UNIT = galadhrim_warriors PROV = $PROV$ FRONT = $FRONT$ } }
+   giant_spiders = { bel119_front_raise_regiment = { UNIT = giant_spiders PROV = $PROV$ FRONT = $FRONT$ } }
+   gilded_guard = { bel119_front_raise_regiment = { UNIT = gilded_guard PROV = $PROV$ FRONT = $FRONT$ } }
+   goblin_poison_archers = { bel119_front_raise_regiment = { UNIT = goblin_poison_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   goblin_skirmishers = { bel119_front_raise_regiment = { UNIT = goblin_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   goblin_spear_throwers = { bel119_front_raise_regiment = { UNIT = goblin_spear_throwers PROV = $PROV$ FRONT = $FRONT$ } }
+   goblin_underminers = { bel119_front_raise_regiment = { UNIT = goblin_underminers PROV = $PROV$ FRONT = $FRONT$ } }
+   goblin_warg_riders = { bel119_front_raise_regiment = { UNIT = goblin_warg_riders PROV = $PROV$ FRONT = $FRONT$ } }
+   gondorian_bowmen = { bel119_front_raise_regiment = { UNIT = gondorian_bowmen PROV = $PROV$ FRONT = $FRONT$ } }
+   gondorian_footmen = { bel119_front_raise_regiment = { UNIT = gondorian_footmen PROV = $PROV$ FRONT = $FRONT$ } }
+   gondorian_marines = { bel119_front_raise_regiment = { UNIT = gondorian_marines PROV = $PROV$ FRONT = $FRONT$ } }
+   great_beasts = { bel119_front_raise_regiment = { UNIT = great_beasts PROV = $PROV$ FRONT = $FRONT$ } }
+   grey_company = { bel119_front_raise_regiment = { UNIT = grey_company PROV = $PROV$ FRONT = $FRONT$ } }
+   grey_elven_archers = { bel119_front_raise_regiment = { UNIT = grey_elven_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   grey_elven_heavy_cavalry = { bel119_front_raise_regiment = { UNIT = grey_elven_heavy_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   grey_elven_heavy_infantry = { bel119_front_raise_regiment = { UNIT = grey_elven_heavy_infantry PROV = $PROV$ FRONT = $FRONT$ } }
+   grey_elven_light_cavalry = { bel119_front_raise_regiment = { UNIT = grey_elven_light_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   grey_elven_pikemen = { bel119_front_raise_regiment = { UNIT = grey_elven_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   grey_elven_skirmishers = { bel119_front_raise_regiment = { UNIT = grey_elven_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   grond = { bel119_front_raise_regiment = { UNIT = grond PROV = $PROV$ FRONT = $FRONT$ } }
+   guard_of_the_citadel = { bel119_front_raise_regiment = { UNIT = guard_of_the_citadel PROV = $PROV$ FRONT = $FRONT$ } }
+   gundabad_blackshields = { bel119_front_raise_regiment = { UNIT = gundabad_blackshields PROV = $PROV$ FRONT = $FRONT$ } }
+   gundabad_war_troll = { bel119_front_raise_regiment = { UNIT = gundabad_war_troll PROV = $PROV$ FRONT = $FRONT$ } }
+   handgunners = { bel119_front_raise_regiment = { UNIT = handgunners PROV = $PROV$ FRONT = $FRONT$ } }
+   haradrim_raiders = { bel119_front_raise_regiment = { UNIT = haradrim_raiders PROV = $PROV$ FRONT = $FRONT$ } }
+   hasharin = { bel119_front_raise_regiment = { UNIT = hasharin PROV = $PROV$ FRONT = $FRONT$ } }
+   hathorim_archers = { bel119_front_raise_regiment = { UNIT = hathorim_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   heavy_horse_archers = { bel119_front_raise_regiment = { UNIT = heavy_horse_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   high_elven_archers = { bel119_front_raise_regiment = { UNIT = high_elven_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   high_elven_heavy_cavalry = { bel119_front_raise_regiment = { UNIT = high_elven_heavy_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   high_elven_heavy_infantry = { bel119_front_raise_regiment = { UNIT = high_elven_heavy_infantry PROV = $PROV$ FRONT = $FRONT$ } }
+   high_elven_light_cavalry = { bel119_front_raise_regiment = { UNIT = high_elven_light_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   high_elven_pikemen = { bel119_front_raise_regiment = { UNIT = high_elven_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   high_elven_skirmishers = { bel119_front_raise_regiment = { UNIT = high_elven_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   hill_troll = { bel119_front_raise_regiment = { UNIT = hill_troll PROV = $PROV$ FRONT = $FRONT$ } }
+   hillmen_heavy_infantry = { bel119_front_raise_regiment = { UNIT = hillmen_heavy_infantry PROV = $PROV$ FRONT = $FRONT$ } }
+   hir_hathol = { bel119_front_raise_regiment = { UNIT = hir_hathol PROV = $PROV$ FRONT = $FRONT$ } }
+   horse_archers = { bel119_front_raise_regiment = { UNIT = horse_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   house_guard = { bel119_front_raise_regiment = { UNIT = house_guard PROV = $PROV$ FRONT = $FRONT$ } }
+   hunter_orcs_on_fell_wargs = { bel119_front_raise_regiment = { UNIT = hunter_orcs_on_fell_wargs PROV = $PROV$ FRONT = $FRONT$ } }
+   indentured_conscripts = { bel119_front_raise_regiment = { UNIT = indentured_conscripts PROV = $PROV$ FRONT = $FRONT$ } }
+   isengard_dunlending_axemen = { bel119_front_raise_regiment = { UNIT = isengard_dunlending_axemen PROV = $PROV$ FRONT = $FRONT$ } }
+   isengard_dunlending_huntsmen = { bel119_front_raise_regiment = { UNIT = isengard_dunlending_huntsmen PROV = $PROV$ FRONT = $FRONT$ } }
+   kinnlai_skirmishers = { bel119_front_raise_regiment = { UNIT = kinnlai_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   knights_of_kharadune = { bel119_front_raise_regiment = { UNIT = knights_of_kharadune PROV = $PROV$ FRONT = $FRONT$ } }
+   laamp_settler_maa = { bel119_front_raise_regiment = { UNIT = laamp_settler_maa PROV = $PROV$ FRONT = $FRONT$ } }
+   laiquendi_scouts = { bel119_front_raise_regiment = { UNIT = laiquendi_scouts PROV = $PROV$ FRONT = $FRONT$ } }
+   light_footmen = { bel119_front_raise_regiment = { UNIT = light_footmen PROV = $PROV$ FRONT = $FRONT$ } }
+   light_horsemen = { bel119_front_raise_regiment = { UNIT = light_horsemen PROV = $PROV$ FRONT = $FRONT$ } }
+   logath_horsearchers = { bel119_front_raise_regiment = { UNIT = logath_horsearchers PROV = $PROV$ FRONT = $FRONT$ } }
+   loke_innas_rim = { bel119_front_raise_regiment = { UNIT = loke_innas_rim PROV = $PROV$ FRONT = $FRONT$ } }
+   longbeard_cavalry = { bel119_front_raise_regiment = { UNIT = longbeard_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   mangonel = { bel119_front_raise_regiment = { UNIT = mangonel PROV = $PROV$ FRONT = $FRONT$ } }
+   marchwardens = { bel119_front_raise_regiment = { UNIT = marchwardens PROV = $PROV$ FRONT = $FRONT$ } }
+   mardrukan_pikemen = { bel119_front_raise_regiment = { UNIT = mardrukan_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   mordorrim_archers = { bel119_front_raise_regiment = { UNIT = mordorrim_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   mordorrim_pikemen = { bel119_front_raise_regiment = { UNIT = mordorrim_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   morgul_riders = { bel119_front_raise_regiment = { UNIT = morgul_riders PROV = $PROV$ FRONT = $FRONT$ } }
+   moria_archers = { bel119_front_raise_regiment = { UNIT = moria_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   mountain_troll = { bel119_front_raise_regiment = { UNIT = mountain_troll PROV = $PROV$ FRONT = $FRONT$ } }
+   mountainorc_warriors = { bel119_front_raise_regiment = { UNIT = mountainorc_warriors PROV = $PROV$ FRONT = $FRONT$ } }
+   mubadar_berserkers = { bel119_front_raise_regiment = { UNIT = mubadar_berserkers PROV = $PROV$ FRONT = $FRONT$ } }
+   mumakani_skirmishers = { bel119_front_raise_regiment = { UNIT = mumakani_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   mumakani_spears = { bel119_front_raise_regiment = { UNIT = mumakani_spears PROV = $PROV$ FRONT = $FRONT$ } }
+   narunaru_royal_guard = { bel119_front_raise_regiment = { UNIT = narunaru_royal_guard PROV = $PROV$ FRONT = $FRONT$ } }
+   neldoreth_borderwardens = { bel119_front_raise_regiment = { UNIT = neldoreth_borderwardens PROV = $PROV$ FRONT = $FRONT$ } }
+   net_raiders = { bel119_front_raise_regiment = { UNIT = net_raiders PROV = $PROV$ FRONT = $FRONT$ } }
+   nimrodel_rangers = { bel119_front_raise_regiment = { UNIT = nimrodel_rangers PROV = $PROV$ FRONT = $FRONT$ } }
+   noldor_cavalry = { bel119_front_raise_regiment = { UNIT = noldor_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   noldor_swordsmen = { bel119_front_raise_regiment = { UNIT = noldor_swordsmen PROV = $PROV$ FRONT = $FRONT$ } }
+   nomad_lancers = { bel119_front_raise_regiment = { UNIT = nomad_lancers PROV = $PROV$ FRONT = $FRONT$ } }
+   nomadic_riders = { bel119_front_raise_regiment = { UNIT = nomadic_riders PROV = $PROV$ FRONT = $FRONT$ } }
+   nuinevari = { bel119_front_raise_regiment = { UNIT = nuinevari PROV = $PROV$ FRONT = $FRONT$ } }
+   obsidian_warriors = { bel119_front_raise_regiment = { UNIT = obsidian_warriors PROV = $PROV$ FRONT = $FRONT$ } }
+   olog_hai = { bel119_front_raise_regiment = { UNIT = olog_hai PROV = $PROV$ FRONT = $FRONT$ } }
+   onager = { bel119_front_raise_regiment = { UNIT = onager PROV = $PROV$ FRONT = $FRONT$ } }
+   orc_archers = { bel119_front_raise_regiment = { UNIT = orc_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   orc_pikemen = { bel119_front_raise_regiment = { UNIT = orc_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   orc_rabble = { bel119_front_raise_regiment = { UNIT = orc_rabble PROV = $PROV$ FRONT = $FRONT$ } }
+   orc_siege_tower = { bel119_front_raise_regiment = { UNIT = orc_siege_tower PROV = $PROV$ FRONT = $FRONT$ } }
+   orc_trackers = { bel119_front_raise_regiment = { UNIT = orc_trackers PROV = $PROV$ FRONT = $FRONT$ } }
+   orc_warriors = { bel119_front_raise_regiment = { UNIT = orc_warriors PROV = $PROV$ FRONT = $FRONT$ } }
+   ossiriand_rangers = { bel119_front_raise_regiment = { UNIT = ossiriand_rangers PROV = $PROV$ FRONT = $FRONT$ } }
+   pikemen_militia = { bel119_front_raise_regiment = { UNIT = pikemen_militia PROV = $PROV$ FRONT = $FRONT$ } }
+   pikemen_unit = { bel119_front_raise_regiment = { UNIT = pikemen_unit PROV = $PROV$ FRONT = $FRONT$ } }
+   rangers_of_ithilien = { bel119_front_raise_regiment = { UNIT = rangers_of_ithilien PROV = $PROV$ FRONT = $FRONT$ } }
+   rhovanion_freemen = { bel119_front_raise_regiment = { UNIT = rhovanion_freemen PROV = $PROV$ FRONT = $FRONT$ } }
+   rhovanion_heavy_cavalry = { bel119_front_raise_regiment = { UNIT = rhovanion_heavy_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   rhovanion_light_cavalry = { bel119_front_raise_regiment = { UNIT = rhovanion_light_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   riders_of_rohan = { bel119_front_raise_regiment = { UNIT = riders_of_rohan PROV = $PROV$ FRONT = $FRONT$ } }
+   royal_elk_riders = { bel119_front_raise_regiment = { UNIT = royal_elk_riders PROV = $PROV$ FRONT = $FRONT$ } }
+   royal_mumakil = { bel119_front_raise_regiment = { UNIT = royal_mumakil PROV = $PROV$ FRONT = $FRONT$ } }
+   rukhashai_raiders = { bel119_front_raise_regiment = { UNIT = rukhashai_raiders PROV = $PROV$ FRONT = $FRONT$ } }
+   siege_tower = { bel119_front_raise_regiment = { UNIT = siege_tower PROV = $PROV$ FRONT = $FRONT$ } }
+   sirrandrai_riders = { bel119_front_raise_regiment = { UNIT = sirrandrai_riders PROV = $PROV$ FRONT = $FRONT$ } }
+   song_smiths = { bel119_front_raise_regiment = { UNIT = song_smiths PROV = $PROV$ FRONT = $FRONT$ } }
+   steppe_raiders = { bel119_front_raise_regiment = { UNIT = steppe_raiders PROV = $PROV$ FRONT = $FRONT$ } }
+   stiffbeard_heavy_infantry = { bel119_front_raise_regiment = { UNIT = stiffbeard_heavy_infantry PROV = $PROV$ FRONT = $FRONT$ } }
+   swan_knights = { bel119_front_raise_regiment = { UNIT = swan_knights PROV = $PROV$ FRONT = $FRONT$ } }
+   talon_knights = { bel119_front_raise_regiment = { UNIT = talon_knights PROV = $PROV$ FRONT = $FRONT$ } }
+   tayb_hasharin = { bel119_front_raise_regiment = { UNIT = tayb_hasharin PROV = $PROV$ FRONT = $FRONT$ } }
+   tedjin_camel_archers = { bel119_front_raise_regiment = { UNIT = tedjin_camel_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   tedjin_khatajani = { bel119_front_raise_regiment = { UNIT = tedjin_khatajani PROV = $PROV$ FRONT = $FRONT$ } }
+   teleri_archers = { bel119_front_raise_regiment = { UNIT = teleri_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   teleri_light_infantry = { bel119_front_raise_regiment = { UNIT = teleri_light_infantry PROV = $PROV$ FRONT = $FRONT$ } }
+   theladagnyr = { bel119_front_raise_regiment = { UNIT = theladagnyr PROV = $PROV$ FRONT = $FRONT$ } }
+   trebuchet = { bel119_front_raise_regiment = { UNIT = trebuchet PROV = $PROV$ FRONT = $FRONT$ } }
+   tulwangi_cliffwardens = { bel119_front_raise_regiment = { UNIT = tulwangi_cliffwardens PROV = $PROV$ FRONT = $FRONT$ } }
+   tulwangi_junglewalkers = { bel119_front_raise_regiment = { UNIT = tulwangi_junglewalkers PROV = $PROV$ FRONT = $FRONT$ } }
+   tyari_tollkeepers = { bel119_front_raise_regiment = { UNIT = tyari_tollkeepers PROV = $PROV$ FRONT = $FRONT$ } }
+   unburied_wights = { bel119_front_raise_regiment = { UNIT = unburied_wights PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_archers = { bel119_front_raise_regiment = { UNIT = urukhai_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_berserker = { bel119_front_raise_regiment = { UNIT = urukhai_berserker PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_crossbowmen = { bel119_front_raise_regiment = { UNIT = urukhai_crossbowmen PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_fighting = { bel119_front_raise_regiment = { UNIT = urukhai_fighting PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_monstrosity = { bel119_front_raise_regiment = { UNIT = urukhai_monstrosity PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_pikemen = { bel119_front_raise_regiment = { UNIT = urukhai_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_sappers = { bel119_front_raise_regiment = { UNIT = urukhai_sappers PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_skirmishers = { bel119_front_raise_regiment = { UNIT = urukhai_skirmishers PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_spearmen = { bel119_front_raise_regiment = { UNIT = urukhai_spearmen PROV = $PROV$ FRONT = $FRONT$ } }
+   urukhai_warg_riders = { bel119_front_raise_regiment = { UNIT = urukhai_warg_riders PROV = $PROV$ FRONT = $FRONT$ } }
+   vanyar_cavalry = { bel119_front_raise_regiment = { UNIT = vanyar_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
+   vanyar_pikemen = { bel119_front_raise_regiment = { UNIT = vanyar_pikemen PROV = $PROV$ FRONT = $FRONT$ } }
+   vigmen = { bel119_front_raise_regiment = { UNIT = vigmen PROV = $PROV$ FRONT = $FRONT$ } }
+   vulmaw_venturers = { bel119_front_raise_regiment = { UNIT = vulmaw_venturers PROV = $PROV$ FRONT = $FRONT$ } }
+   war_elephant = { bel119_front_raise_regiment = { UNIT = war_elephant PROV = $PROV$ FRONT = $FRONT$ } }
+   war_mumak = { bel119_front_raise_regiment = { UNIT = war_mumak PROV = $PROV$ FRONT = $FRONT$ } }
+   wardens_of_sirgala = { bel119_front_raise_regiment = { UNIT = wardens_of_sirgala PROV = $PROV$ FRONT = $FRONT$ } }
+   wargrider_scouts = { bel119_front_raise_regiment = { UNIT = wargrider_scouts PROV = $PROV$ FRONT = $FRONT$ } }
+   waw_pirates = { bel119_front_raise_regiment = { UNIT = waw_pirates PROV = $PROV$ FRONT = $FRONT$ } }
+   westfolders = { bel119_front_raise_regiment = { UNIT = westfolders PROV = $PROV$ FRONT = $FRONT$ } }
+   wood_trolls = { bel119_front_raise_regiment = { UNIT = wood_trolls PROV = $PROV$ FRONT = $FRONT$ } }
+   zagar_an_adunai = { bel119_front_raise_regiment = { UNIT = zagar_an_adunai PROV = $PROV$ FRONT = $FRONT$ } }
+  }
+ }
+}
+# CK3 cannot directly issue the Raise All button from a scripted effect. After the
+# normal muster window, field only the missing troops as war-bound copies. Existing
+# regular regiments are not destroyed, and the temporary copies disband at war end.
+bel119_front_copy_missing_type = {
+ set_variable = { name = bel119_raised_type value = 0 }
+ every_army = { every_army_maa_regiment = { limit = { is_maa_type = $UNIT$ regiment_owner ?= scope:bel119_census_owner }
+  save_scope_value_as = { name = bel119_raised_num value = maa_current_troops_count }
+  scope:bel119_census_owner = { change_variable = { name = bel119_raised_type add = scope:bel119_raised_num } }
+ } }
+ if = { limit = { var:bel119_count_$UNIT$ > var:bel119_raised_type }
+  set_variable = { name = bel119_front_missing value = { value = var:bel119_count_$UNIT$ subtract = var:bel119_raised_type } }
+  clear_saved_scope = bel126_temporary_host
+  spawn_army = { save_scope_as = bel126_temporary_host name = bel119_defending_reserves location = scope:bel119_battlefield origin = scope:bel119_battlefield
+   war = scope:bel119_defence_war inheritable = no uses_supply = no men_at_arms = { type = $UNIT$ men = var:bel119_front_missing }
+  }
+  bel126_tag_temporaries = yes
+  change_variable = { name = bel119_levy_shortfall subtract = var:bel119_front_missing }
+  remove_variable = bel119_front_missing
+ }
+ remove_variable = bel119_raised_type
+}
+bel119_front_complete_muster = {
+ bel119_census_all = yes
+ set_variable = { name = bel119_levy_shortfall value = current_military_strength }
+ every_army = {
+  save_scope_value_as = { name = bel119_raised_size value = army_size }
+  scope:bel119_census_owner = { change_variable = { name = bel119_levy_shortfall subtract = scope:bel119_raised_size } }
+ }
+ bel119_front_copy_missing_type = { UNIT = abrazanim_legion }
+ bel119_front_copy_missing_type = { UNIT = abrazanim_warbows }
+ bel119_front_copy_missing_type = { UNIT = accolade_maa_archers }
+ bel119_front_copy_missing_type = { UNIT = accolade_maa_lancers }
+ bel119_front_copy_missing_type = { UNIT = accolade_maa_vanguards }
+ bel119_front_copy_missing_type = { UNIT = adunaim_armsmen }
+ bel119_front_copy_missing_type = { UNIT = angmar_ironclaws }
+ bel119_front_copy_missing_type = { UNIT = annammon_kin }
+ bel119_front_copy_missing_type = { UNIT = armored_footmen }
+ bel119_front_copy_missing_type = { UNIT = armored_greenwood_archers }
+ bel119_front_copy_missing_type = { UNIT = armored_horsemen }
+ bel119_front_copy_missing_type = { UNIT = avarin_archers }
+ bel119_front_copy_missing_type = { UNIT = avarin_heavy_cavalry }
+ bel119_front_copy_missing_type = { UNIT = avarin_heavy_infantry }
+ bel119_front_copy_missing_type = { UNIT = avarin_light_cavalry }
+ bel119_front_copy_missing_type = { UNIT = avarin_pikemen }
+ bel119_front_copy_missing_type = { UNIT = avarin_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = ballista }
+ bel119_front_copy_missing_type = { UNIT = bel1111_helcaraxe_guard }
+ bel119_front_copy_missing_type = { UNIT = bel1113_angband_siege_tower }
+ bel119_front_copy_missing_type = { UNIT = bel1113_crossing_column }
+ bel119_front_copy_missing_type = { UNIT = bel116_dragon_hunters }
+ bel119_front_copy_missing_type = { UNIT = bel118_baradhrim_maa }
+ bel119_front_copy_missing_type = { UNIT = bel1497_balrog }
+ bel119_front_copy_missing_type = { UNIT = bel_awake_first_men }
+ bel119_front_copy_missing_type = { UNIT = bel_awake_first_men_remainder }
+ bel119_front_copy_missing_type = { UNIT = bel_dark_ungoliant }
+ bel119_front_copy_missing_type = { UNIT = bel_manwe_great_eagle }
+ bel119_front_copy_missing_type = { UNIT = bel_manwe_thorondor }
+ bel119_front_copy_missing_type = { UNIT = bel_ost_angband_trolls }
+ bel119_front_copy_missing_type = { UNIT = bel_ost_orc_archers }
+ bel119_front_copy_missing_type = { UNIT = bel_ost_orc_pikemen }
+ bel119_front_copy_missing_type = { UNIT = bel_ost_orc_rabble }
+ bel119_front_copy_missing_type = { UNIT = bel_ost_orc_trackers }
+ bel119_front_copy_missing_type = { UNIT = bel_ost_orc_warriors }
+ bel119_front_copy_missing_type = { UNIT = bel_ost_wargrider_scouts }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_ahava }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_akanali }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_ambason }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_drenim }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_eriadorim }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_ganim }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_geshani }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_inkamakil }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_khailuza }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_kirani }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_lynerian }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_mumakanil }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_sare }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_sekak }
+ bel119_front_copy_missing_type = { UNIT = bel_palisor_maa_talathrim }
+ bel119_front_copy_missing_type = { UNIT = belalpha10_gothmog }
+ bel119_front_copy_missing_type = { UNIT = belalpha16_angband_trolls }
+ bel119_front_copy_missing_type = { UNIT = belalpha16_orc_archers }
+ bel119_front_copy_missing_type = { UNIT = belalpha16_orc_pikemen }
+ bel119_front_copy_missing_type = { UNIT = belalpha16_orc_rabble }
+ bel119_front_copy_missing_type = { UNIT = belalpha16_orc_trackers }
+ bel119_front_copy_missing_type = { UNIT = belalpha16_orc_warriors }
+ bel119_front_copy_missing_type = { UNIT = belalpha16_wargrider_scouts }
+ bel119_front_copy_missing_type = { UNIT = belalpha23_ambush_rabble }
+ bel119_front_copy_missing_type = { UNIT = belalpha36_lammoth_rabble }
+ bel119_front_copy_missing_type = { UNIT = belalpha40_ancalagon }
+ bel119_front_copy_missing_type = { UNIT = belalpha40_fire_drake }
+ bel119_front_copy_missing_type = { UNIT = belalpha40_glaurung }
+ bel119_front_copy_missing_type = { UNIT = belalpha40_winged_drake }
+ bel119_front_copy_missing_type = { UNIT = blacklock_engineers }
+ bel119_front_copy_missing_type = { UNIT = blacklock_mercenaries }
+ bel119_front_copy_missing_type = { UNIT = bombard }
+ bel119_front_copy_missing_type = { UNIT = bowmen }
+ bel119_front_copy_missing_type = { UNIT = broadbeam_crossbowmen }
+ bel119_front_copy_missing_type = { UNIT = broadbeam_heavy_infantry }
+ bel119_front_copy_missing_type = { UNIT = camel_rider }
+ bel119_front_copy_missing_type = { UNIT = caragor_pack }
+ bel119_front_copy_missing_type = { UNIT = chosen_of_the_flamesworn }
+ bel119_front_copy_missing_type = { UNIT = clan_swordsmen }
+ bel119_front_copy_missing_type = { UNIT = cloud_ladder }
+ bel119_front_copy_missing_type = { UNIT = corsair_warriors }
+ bel119_front_copy_missing_type = { UNIT = crossbowmen }
+ bel119_front_copy_missing_type = { UNIT = cuind_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = cuind_wanderers }
+ bel119_front_copy_missing_type = { UNIT = deeproad_lurkers }
+ bel119_front_copy_missing_type = { UNIT = desert_screamers }
+ bel119_front_copy_missing_type = { UNIT = dragon_orc_berserkers }
+ bel119_front_copy_missing_type = { UNIT = dunedain_archers }
+ bel119_front_copy_missing_type = { UNIT = dunedain_outriders }
+ bel119_front_copy_missing_type = { UNIT = dunedain_rangers }
+ bel119_front_copy_missing_type = { UNIT = dunedain_soldiers }
+ bel119_front_copy_missing_type = { UNIT = easterling_kataphrakt }
+ bel119_front_copy_missing_type = { UNIT = easterling_pikemen }
+ bel119_front_copy_missing_type = { UNIT = easterling_swordsmen }
+ bel119_front_copy_missing_type = { UNIT = eorlingas_warriors }
+ bel119_front_copy_missing_type = { UNIT = eotheod_horse_archers }
+ bel119_front_copy_missing_type = { UNIT = eotheod_light_horsemen }
+ bel119_front_copy_missing_type = { UNIT = ephalzagar_an_adunai }
+ bel119_front_copy_missing_type = { UNIT = falathrim_haven_guard }
+ bel119_front_copy_missing_type = { UNIT = firebeard_heavy_infantry }
+ bel119_front_copy_missing_type = { UNIT = firebeard_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = gaian_stalkers }
+ bel119_front_copy_missing_type = { UNIT = galadhrim_archers }
+ bel119_front_copy_missing_type = { UNIT = galadhrim_warriors }
+ bel119_front_copy_missing_type = { UNIT = giant_spiders }
+ bel119_front_copy_missing_type = { UNIT = gilded_guard }
+ bel119_front_copy_missing_type = { UNIT = goblin_poison_archers }
+ bel119_front_copy_missing_type = { UNIT = goblin_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = goblin_spear_throwers }
+ bel119_front_copy_missing_type = { UNIT = goblin_underminers }
+ bel119_front_copy_missing_type = { UNIT = goblin_warg_riders }
+ bel119_front_copy_missing_type = { UNIT = gondorian_bowmen }
+ bel119_front_copy_missing_type = { UNIT = gondorian_footmen }
+ bel119_front_copy_missing_type = { UNIT = gondorian_marines }
+ bel119_front_copy_missing_type = { UNIT = great_beasts }
+ bel119_front_copy_missing_type = { UNIT = grey_company }
+ bel119_front_copy_missing_type = { UNIT = grey_elven_archers }
+ bel119_front_copy_missing_type = { UNIT = grey_elven_heavy_cavalry }
+ bel119_front_copy_missing_type = { UNIT = grey_elven_heavy_infantry }
+ bel119_front_copy_missing_type = { UNIT = grey_elven_light_cavalry }
+ bel119_front_copy_missing_type = { UNIT = grey_elven_pikemen }
+ bel119_front_copy_missing_type = { UNIT = grey_elven_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = grond }
+ bel119_front_copy_missing_type = { UNIT = guard_of_the_citadel }
+ bel119_front_copy_missing_type = { UNIT = gundabad_blackshields }
+ bel119_front_copy_missing_type = { UNIT = gundabad_war_troll }
+ bel119_front_copy_missing_type = { UNIT = handgunners }
+ bel119_front_copy_missing_type = { UNIT = haradrim_raiders }
+ bel119_front_copy_missing_type = { UNIT = hasharin }
+ bel119_front_copy_missing_type = { UNIT = hathorim_archers }
+ bel119_front_copy_missing_type = { UNIT = heavy_horse_archers }
+ bel119_front_copy_missing_type = { UNIT = high_elven_archers }
+ bel119_front_copy_missing_type = { UNIT = high_elven_heavy_cavalry }
+ bel119_front_copy_missing_type = { UNIT = high_elven_heavy_infantry }
+ bel119_front_copy_missing_type = { UNIT = high_elven_light_cavalry }
+ bel119_front_copy_missing_type = { UNIT = high_elven_pikemen }
+ bel119_front_copy_missing_type = { UNIT = high_elven_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = hill_troll }
+ bel119_front_copy_missing_type = { UNIT = hillmen_heavy_infantry }
+ bel119_front_copy_missing_type = { UNIT = hir_hathol }
+ bel119_front_copy_missing_type = { UNIT = horse_archers }
+ bel119_front_copy_missing_type = { UNIT = house_guard }
+ bel119_front_copy_missing_type = { UNIT = hunter_orcs_on_fell_wargs }
+ bel119_front_copy_missing_type = { UNIT = indentured_conscripts }
+ bel119_front_copy_missing_type = { UNIT = isengard_dunlending_axemen }
+ bel119_front_copy_missing_type = { UNIT = isengard_dunlending_huntsmen }
+ bel119_front_copy_missing_type = { UNIT = kinnlai_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = knights_of_kharadune }
+ bel119_front_copy_missing_type = { UNIT = laamp_settler_maa }
+ bel119_front_copy_missing_type = { UNIT = laiquendi_scouts }
+ bel119_front_copy_missing_type = { UNIT = light_footmen }
+ bel119_front_copy_missing_type = { UNIT = light_horsemen }
+ bel119_front_copy_missing_type = { UNIT = logath_horsearchers }
+ bel119_front_copy_missing_type = { UNIT = loke_innas_rim }
+ bel119_front_copy_missing_type = { UNIT = longbeard_cavalry }
+ bel119_front_copy_missing_type = { UNIT = mangonel }
+ bel119_front_copy_missing_type = { UNIT = marchwardens }
+ bel119_front_copy_missing_type = { UNIT = mardrukan_pikemen }
+ bel119_front_copy_missing_type = { UNIT = mordorrim_archers }
+ bel119_front_copy_missing_type = { UNIT = mordorrim_pikemen }
+ bel119_front_copy_missing_type = { UNIT = morgul_riders }
+ bel119_front_copy_missing_type = { UNIT = moria_archers }
+ bel119_front_copy_missing_type = { UNIT = mountain_troll }
+ bel119_front_copy_missing_type = { UNIT = mountainorc_warriors }
+ bel119_front_copy_missing_type = { UNIT = mubadar_berserkers }
+ bel119_front_copy_missing_type = { UNIT = mumakani_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = mumakani_spears }
+ bel119_front_copy_missing_type = { UNIT = narunaru_royal_guard }
+ bel119_front_copy_missing_type = { UNIT = neldoreth_borderwardens }
+ bel119_front_copy_missing_type = { UNIT = net_raiders }
+ bel119_front_copy_missing_type = { UNIT = nimrodel_rangers }
+ bel119_front_copy_missing_type = { UNIT = noldor_cavalry }
+ bel119_front_copy_missing_type = { UNIT = noldor_swordsmen }
+ bel119_front_copy_missing_type = { UNIT = nomad_lancers }
+ bel119_front_copy_missing_type = { UNIT = nomadic_riders }
+ bel119_front_copy_missing_type = { UNIT = nuinevari }
+ bel119_front_copy_missing_type = { UNIT = obsidian_warriors }
+ bel119_front_copy_missing_type = { UNIT = olog_hai }
+ bel119_front_copy_missing_type = { UNIT = onager }
+ bel119_front_copy_missing_type = { UNIT = orc_archers }
+ bel119_front_copy_missing_type = { UNIT = orc_pikemen }
+ bel119_front_copy_missing_type = { UNIT = orc_rabble }
+ bel119_front_copy_missing_type = { UNIT = orc_siege_tower }
+ bel119_front_copy_missing_type = { UNIT = orc_trackers }
+ bel119_front_copy_missing_type = { UNIT = orc_warriors }
+ bel119_front_copy_missing_type = { UNIT = ossiriand_rangers }
+ bel119_front_copy_missing_type = { UNIT = pikemen_militia }
+ bel119_front_copy_missing_type = { UNIT = pikemen_unit }
+ bel119_front_copy_missing_type = { UNIT = rangers_of_ithilien }
+ bel119_front_copy_missing_type = { UNIT = rhovanion_freemen }
+ bel119_front_copy_missing_type = { UNIT = rhovanion_heavy_cavalry }
+ bel119_front_copy_missing_type = { UNIT = rhovanion_light_cavalry }
+ bel119_front_copy_missing_type = { UNIT = riders_of_rohan }
+ bel119_front_copy_missing_type = { UNIT = royal_elk_riders }
+ bel119_front_copy_missing_type = { UNIT = royal_mumakil }
+ bel119_front_copy_missing_type = { UNIT = rukhashai_raiders }
+ bel119_front_copy_missing_type = { UNIT = siege_tower }
+ bel119_front_copy_missing_type = { UNIT = sirrandrai_riders }
+ bel119_front_copy_missing_type = { UNIT = song_smiths }
+ bel119_front_copy_missing_type = { UNIT = steppe_raiders }
+ bel119_front_copy_missing_type = { UNIT = stiffbeard_heavy_infantry }
+ bel119_front_copy_missing_type = { UNIT = swan_knights }
+ bel119_front_copy_missing_type = { UNIT = talon_knights }
+ bel119_front_copy_missing_type = { UNIT = tayb_hasharin }
+ bel119_front_copy_missing_type = { UNIT = tedjin_camel_archers }
+ bel119_front_copy_missing_type = { UNIT = tedjin_khatajani }
+ bel119_front_copy_missing_type = { UNIT = teleri_archers }
+ bel119_front_copy_missing_type = { UNIT = teleri_light_infantry }
+ bel119_front_copy_missing_type = { UNIT = theladagnyr }
+ bel119_front_copy_missing_type = { UNIT = trebuchet }
+ bel119_front_copy_missing_type = { UNIT = tulwangi_cliffwardens }
+ bel119_front_copy_missing_type = { UNIT = tulwangi_junglewalkers }
+ bel119_front_copy_missing_type = { UNIT = tyari_tollkeepers }
+ bel119_front_copy_missing_type = { UNIT = unburied_wights }
+ bel119_front_copy_missing_type = { UNIT = urukhai_archers }
+ bel119_front_copy_missing_type = { UNIT = urukhai_berserker }
+ bel119_front_copy_missing_type = { UNIT = urukhai_crossbowmen }
+ bel119_front_copy_missing_type = { UNIT = urukhai_fighting }
+ bel119_front_copy_missing_type = { UNIT = urukhai_monstrosity }
+ bel119_front_copy_missing_type = { UNIT = urukhai_pikemen }
+ bel119_front_copy_missing_type = { UNIT = urukhai_sappers }
+ bel119_front_copy_missing_type = { UNIT = urukhai_skirmishers }
+ bel119_front_copy_missing_type = { UNIT = urukhai_spearmen }
+ bel119_front_copy_missing_type = { UNIT = urukhai_warg_riders }
+ bel119_front_copy_missing_type = { UNIT = vanyar_cavalry }
+ bel119_front_copy_missing_type = { UNIT = vanyar_pikemen }
+ bel119_front_copy_missing_type = { UNIT = vigmen }
+ bel119_front_copy_missing_type = { UNIT = vulmaw_venturers }
+ bel119_front_copy_missing_type = { UNIT = war_elephant }
+ bel119_front_copy_missing_type = { UNIT = war_mumak }
+ bel119_front_copy_missing_type = { UNIT = wardens_of_sirgala }
+ bel119_front_copy_missing_type = { UNIT = wargrider_scouts }
+ bel119_front_copy_missing_type = { UNIT = waw_pirates }
+ bel119_front_copy_missing_type = { UNIT = westfolders }
+ bel119_front_copy_missing_type = { UNIT = wood_trolls }
+ bel119_front_copy_missing_type = { UNIT = zagar_an_adunai }
+ if = { limit = { var:bel119_levy_shortfall > 0 }
+  spawn_army = { name = bel119_defending_reserves location = scope:bel119_battlefield origin = scope:bel119_battlefield
+   war = scope:bel119_defence_war inheritable = no uses_supply = no levies = var:bel119_levy_shortfall
+  }
+ }
+ remove_variable = bel119_levy_shortfall
+ bel119_census_clear = yes
+}

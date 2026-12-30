@@ -1,0 +1,42 @@
+﻿on_game_start_after_lobby = { on_actions = { bel170_resume_maedhros } }
+monthly_playable_pulse = { on_actions = { bel170_resume_maedhros } }
+bel170_resume_maedhros = {
+ trigger = {
+  character:lineoffinwe3 ?= { is_alive = no }
+  character:lineoffeanor1 ?= {
+   bel170_feanorian_succession = yes
+   OR = {
+    NOT = { has_title = title:d_laamp_bel1497_feanor }
+    NOT = { exists = domicile }
+    AND = {
+     is_imprisoned = no
+     NOR = {
+      has_character_flag = belalpha29_parley_started
+      has_character_flag = belalpha29_parley_decided
+      has_character_flag = belalpha31_maedhros_settlement_decided
+      has_character_flag = belalpha33_rescued
+      has_character_flag = bel170_parley_queued
+     }
+    }
+   }
+  }
+ }
+ effect = {
+  character:lineoffeanor1 = {
+   bel47_inherit_exile_camp = yes
+   if = { limit = {
+     exists = domicile has_title = title:d_laamp_bel1497_feanor is_imprisoned = no
+     NOR = {
+      has_character_flag = bel170_parley_queued
+      has_character_flag = belalpha29_parley_started
+      has_character_flag = belalpha29_parley_decided
+      has_character_flag = belalpha31_maedhros_settlement_decided
+      has_character_flag = belalpha33_rescued
+     }
+    }
+    add_character_flag = { flag = bel170_parley_queued days = 7 }
+    trigger_event = { id = belalpha29.10 days = 1 }
+   }
+  }
+ }
+}

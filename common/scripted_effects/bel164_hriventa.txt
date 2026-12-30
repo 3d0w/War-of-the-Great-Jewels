@@ -1,0 +1,53 @@
+﻿# Morwe only. Leave manual designations alone and let a living child inherit normally.
+bel164_release_local_heir = {
+ if = {
+  limit = { has_character_flag = bel164_lothwen_fallback }
+  if = {
+   limit = { designated_heir ?= character:bel_awake_lothwen }
+   clear_designated_heir = yes
+  }
+  remove_character_flag = bel164_lothwen_fallback
+ }
+}
+
+bel164_update_hriventa_heir = {
+ if = {
+  limit = {
+   this = character:lineofmorwe1
+   has_character_flag = bel164_hriventa_succession
+   is_alive = yes
+  }
+  if = {
+   limit = {
+    OR = {
+     NOT = { primary_title ?= title:d_pal_04 }
+     any_child = { is_alive = yes }
+     NOT = {
+      character:bel_awake_lothwen ?= {
+       is_alive = yes
+       bel164_holds_lothwen_seat = yes
+       liege ?= character:lineofmorwe1
+      }
+     }
+    }
+   }
+   bel164_release_local_heir = yes
+  }
+  else_if = {
+   limit = { exists = designated_heir NOT = { designated_heir = character:lineofelwe1 } }
+   # A different designation made by the player or another mechanic takes priority.
+   if = {
+    limit = {
+     has_character_flag = bel164_lothwen_fallback
+     NOT = { designated_heir = character:bel_awake_lothwen }
+    }
+    remove_character_flag = bel164_lothwen_fallback
+    remove_character_flag = bel164_hriventa_succession
+   }
+  }
+  else = {
+   set_designated_heir_unsafe = character:bel_awake_lothwen
+   if = { limit = { NOT = { has_character_flag = bel164_lothwen_fallback } } add_character_flag = bel164_lothwen_fallback }
+  }
+ }
+}

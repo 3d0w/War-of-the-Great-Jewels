@@ -1,0 +1,310 @@
+﻿# Both paths which actually install Morgoth at Angband call this after the title transfer.
+bel_exile21_angband = {
+ if = {
+  limit = {
+   this = character:bel26_melkor
+   has_title = title:c_bel_0470
+   NOT = { has_global_variable = bel_exile21_angband_announced }
+  }
+  if = { limit = { NOT = { has_title = title:h_bel_lord_of_darkness } } get_title = title:h_bel_lord_of_darkness }
+  set_primary_title_to = title:h_bel_lord_of_darkness
+  set_global_variable = { name = bel_exile21_angband_announced value = yes }
+  character:bel_awake_fankil ?= {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no is_travelling = no
+    OR = { is_courtier_of = character:lineofsauron is_pool_character = yes NOT = { exists = employer } }
+   } bel_exile21_join = { LEADER = character:bel26_melkor } }
+  }
+  belalpha39_beleriand_hope = { VALUE = -35 REASON = effect_bel_exile21_angband }
+  # Resolve Sauron's optional player switch before choosing the recipients.
+  trigger_event = { on_action = bel_exile21_broadcast days = 1 }
+  trigger_event = { id = bel117_triple.1 days = 1 }
+ }
+}
+
+bel_exile21_join = {
+ if = {
+  limit = {
+   is_alive = yes is_ruler = no is_imprisoned = no
+   $LEADER$ ?= { is_alive = yes }
+   NOT = { is_courtier_of = $LEADER$ }
+   NOT = { AND = {
+    bel_pre_exile_bookmark = yes
+    wotgj_va_tirion_resident = yes
+    $LEADER$ ?= { wotgj_va_departing_lord = yes }
+   } }
+  }
+  save_scope_as = bel_exile21_follower
+  $LEADER$ = { add_courtier = scope:bel_exile21_follower }
+ }
+}
+
+bel_exile21_camp_grant = {
+ if = {
+  limit = { is_alive = yes }
+  save_scope_as = bel_exile21_leader
+  every_maa_regiment = {
+   limit = { is_personal_maa_regiment = yes }
+   add_to_list = bel_exile21_old_maa
+  }
+  title:$CAMP$ = {
+   change_title_holder = { holder = scope:bel_exile21_leader change = scope:bel_exile21_titles }
+  }
+ }
+}
+
+bel_exile21_open_camp = {
+ if = {
+  limit = { is_alive = yes has_title = title:$CAMP$ }
+  if = {
+   limit = { exists = liege }
+   create_title_and_vassal_change = { type = independency save_scope_as = bel_exile21_independence add_claim_on_loss = no }
+   becomes_independent = { change = scope:bel_exile21_independence }
+   resolve_title_and_vassal_change = scope:bel_exile21_independence
+  }
+  change_government = landless_adventurer_government
+  set_primary_title_to = title:$CAMP$
+  title:$CAMP$ = {
+   create_landless_adventurer_title_history_effect = yes
+   set_variable = { name = adventurer_creation_reason value = flag:historical }
+   add_title_law = landless_adventurer_succession_law
+  }
+  set_location = { location = title:$COUNTY$.title_province stick_to_location = no }
+  bel38_camp = yes
+  domicile ?= {
+   if = {
+    limit = { NOT = { domicile_location ?= title:$COUNTY$.title_province } }
+    move_domicile = title:$COUNTY$.title_province
+   }
+   change_provisions = starting_provisions_value
+  }
+  bel133_camp_arrival = yes
+  every_maa_regiment = {
+   limit = { is_personal_maa_regiment = yes NOT = { is_in_list = bel_exile21_old_maa } }
+   destroy_maa_regiment = yes
+  }
+ }
+}
+
+bel_exile21_departure = {
+ if = { limit = { OR = { has_global_variable = bel166_manwe_path AND = { character:bel26_melkor ?= { has_character_flag = bel171_march } NOT = { has_global_variable = bel_formenos_done } } } } }
+ else_if = { limit = { character:lineoffinwe3 ?= { is_alive = yes has_character_flag = bel_harvest_feanor_accepted }
+   has_dlc_feature = roads_to_power bel_pre_exile_bookmark = yes has_global_variable = bel_dark_trees_fallen }
+  if = { limit = { NOR = { has_global_variable = bel34_oath_due has_global_variable = bel_exile21_departed } }
+   set_global_variable = bel34_oath_due
+   character:lineoffinwe3 = { trigger_event = { id = bel34.1 days = 1 } }
+  }
+ }
+ else = { bel34_open_exile = yes }
+}
+bel34_open_exile = {
+ if = {
+  limit = {
+   bel_pre_exile_bookmark = yes has_dlc_feature = roads_to_power
+   has_global_variable = bel_dark_trees_fallen
+   OR = { has_global_variable = bel166_manwe_path AND = {
+   NOT = { has_global_variable = bel_formenos_feanor_victory }
+   OR = {
+    AND = { has_global_variable = bel_formenos_feanor_fell character:lineoffeanor1 ?= { has_title = var:bel26_exile_camp } }
+    NOR = {
+     has_global_variable = bel_formenos_feanor_fell
+     has_global_variable = bel24_wait_for_duel
+     has_global_variable = bel_formenos_duel_running
+     character:lineoffinwe3 ?= { is_alive = yes has_character_flag = bel_harvest_feanor_silent }
+    }
+   }
+   } }
+   NOT = { has_global_variable = bel_exile21_departed }
+   character:lineoffinwe4 ?= { is_alive = yes }
+  }
+  set_global_variable = { name = bel_exile21_departed value = yes }
+  # The two original 1490 hosts must exist even if a test fires the disaster early.
+  bel_exile21_muster_princes = yes
+  if = { limit = { NOR = { has_global_variable = bel_dark_grudge has_global_variable = bel_formenos_feanor_fell } }
+  character:lineoffinwe5 ?= {
+   if = {
+    limit = { is_alive = yes character:lineoffinwe8 ?= { is_alive = yes } }
+    bel_exile21_measure_fingolfin = yes
+   }
+  }
+  }
+  # In one native transaction each prince exchanges his land for a playable camp.
+  create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+  if = { limit = { NOT = { has_global_variable = bel_formenos_feanor_fell } }
+   character:lineoffinwe3 ?= { bel_exile21_camp_grant = { CAMP = d_laamp_bel_exile21_feanor } }
+  }
+  if = { limit = { NOR = { has_global_variable = bel_dark_grudge has_global_variable = bel_formenos_feanor_fell } }
+  character:lineoffinwe5 ?= { bel_exile21_camp_grant = { CAMP = d_laamp_bel_exile21_fingolfin } }
+  character:lineoffinwe8 ?= { bel_exile21_camp_grant = { CAMP = d_laamp_bel_exile21_finarfin } }
+  }
+  if = { limit = { NOR = { has_global_variable = bel_dark_grudge has_global_variable = bel_formenos_feanor_fell } }
+  title:k_tirion = {
+   if = { limit = { holder ?= { bel_exile21_of_house = yes } }
+    change_title_holder_include_vassals = { holder = character:lineoffinwe4 change = scope:bel_exile21_titles }
+   }
+  }
+  title:c_valinor_1 = {
+   if = { limit = { holder ?= { bel_exile21_of_house = yes } }
+    change_title_holder = { holder = character:lineoffinwe4 change = scope:bel_exile21_titles take_baronies = yes }
+   }
+  }
+  }
+  title:c_formenos = {
+   if = { limit = { OR = { holder ?= { bel_exile21_of_house = yes } AND = { has_global_variable = bel_formenos_feanor_fell holder ?= character:lineoffeanor1 } } }
+    change_title_holder = { holder = character:lineoffinwe4 change = scope:bel_exile21_titles take_baronies = yes }
+   }
+  }
+  resolve_title_and_vassal_change = scope:bel_exile21_titles
+  bel27_findis_tirion = yes
+  bel23_arms = yes
+  character:lineoffinwe3 ?= { bel_exile21_open_camp = { CAMP = d_laamp_bel_exile21_feanor COUNTY = c_formenos } }
+  if = { limit = { has_global_variable = bel_formenos_feanor_fell }
+   character:lineoffeanor1 ?= { bel26_prepare_camp = yes }
+  }
+  character:lineoffinwe3 ?= { bel25_camp_crown = yes }
+  character:lineoffeanor1 ?= { bel25_camp_crown = yes }
+  if = { limit = { NOR = { has_global_variable = bel_dark_grudge has_global_variable = bel_formenos_feanor_fell } }
+  character:lineoffinwe5 ?= { bel_exile21_open_camp = { CAMP = d_laamp_bel_exile21_fingolfin COUNTY = c_valinor_1 } }
+  character:lineoffinwe8 ?= { bel_exile21_open_camp = { CAMP = d_laamp_bel_exile21_finarfin COUNTY = c_valinor_1 } }
+  bel27_fingolfin_followers = yes
+  }
+  character:lineoffinwe3 ?= {
+   if = { limit = { is_landless_adventurer = yes }
+    every_child = { limit = { is_male = yes } bel_exile21_join = { LEADER = character:lineoffinwe3 } }
+    character:lineoffeanor10 ?= { bel_exile21_join = { LEADER = character:lineoffinwe3 } }
+    if = {
+     limit = { has_title = title:e_noldor exists = domicile }
+     domicile.domicile_location.county = { save_scope_as = bel_exile21_crown_seat }
+     title:e_noldor = { set_capital_county = scope:bel_exile21_crown_seat }
+    }
+    if = { limit = { character:lineoffeanor1 ?= { is_alive = yes is_courtier_of = character:lineoffinwe3 } }
+     set_designated_heir_unsafe = character:lineoffeanor1
+    }
+   }
+  }
+  if = { limit = { NOR = { has_global_variable = bel_dark_grudge has_global_variable = bel_formenos_feanor_fell } }
+  character:lineoffinwe8 ?= {
+   if = { limit = { is_landless_adventurer = yes }
+    every_child = { bel_exile21_join = { LEADER = character:lineoffinwe8 } }
+   }
+  }
+  }
+  # With a divided family Findis may hold Formenos alone.
+  wotgj_va_restore_tirion = yes
+  character:lineoffinwe5 ?= {
+   if = { limit = { has_variable = bel_exile21_swords character:lineoffinwe8 ?= { has_title = title:d_laamp_bel_exile21_finarfin } }
+    bel_exile21_share_host = yes
+   }
+  }
+ }
+}
+
+bel27_fingolfin_followers = {
+ character:lineoffinwe5 ?= {
+   if = { limit = { is_landless_adventurer = yes }
+    # Exiles in the 1497 character histories and scripted camp setup, after the family split.
+    if = { limit = { NOT = { character:lineofolwe1 ?= { is_ai = no } } } character:elewen_himring ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } } }
+    character:lineofainarion1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofamonnil1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofaranwe1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofecthelion ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofegalmoth ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoferestor ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffaelivrin1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffaelivrin2 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffaelivrin3 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffaelivrin5 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffaelivrin6 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffaelivrin7 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    if = { limit = { NOT = { has_global_variable = bel_formenos_feanor_fell } } character:lineoffinarfin3 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } } }
+    character:lineoffingolfin1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffingolfin2 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffingolfin3 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffingolfin4 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffingolfin5 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoffinwe7 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofgaldortree ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofgildor ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofglorfindel ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofguilin1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofinglor1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoflauriel ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofmalantur11 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofmithrimion1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofnacilionvector ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofnemcraft ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineoforodreth1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofpenlod1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofpenlod2 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofrauggoth ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofrumil1 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofrumil2 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+    character:lineofrumil3 ?= { bel_exile21_join = { LEADER = character:lineoffinwe5 } }
+   }
+  }
+}
+
+bel27_recruit_fingolfin = {
+ if = { limit = { NOT = { has_title = title:d_laamp_bel_exile21_fingolfin } }
+  bel_exile21_measure_fingolfin = yes
+  create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+  bel_exile21_camp_grant = { CAMP = d_laamp_bel_exile21_fingolfin }
+  bel31_transfer_tirion = { FROM = lineoffinwe5 TO = lineoffinwe8 }
+  resolve_title_and_vassal_change = scope:bel_exile21_titles
+  if = { limit = { NOT = { has_global_variable = bel41_finarfin } } character:lineoffinwe8 = { bel31_seat_tirion = yes } }
+  bel_exile21_open_camp = { CAMP = d_laamp_bel_exile21_fingolfin COUNTY = c_valinor_1 }
+  bel27_fingolfin_followers = yes
+  wotgj_va_restore_tirion = yes
+  set_global_variable = bel31_host_measured
+ }
+}
+
+bel27_recruit_finarfin = {
+ if = { limit = { NOT = { has_title = title:d_laamp_bel_exile21_finarfin } }
+  create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+  bel_exile21_camp_grant = { CAMP = d_laamp_bel_exile21_finarfin }
+  bel31_transfer_tirion = { FROM = lineoffinwe8 TO = lineoffinwe4 }
+  resolve_title_and_vassal_change = scope:bel_exile21_titles
+  bel27_findis_tirion = yes
+  bel_exile21_open_camp = { CAMP = d_laamp_bel_exile21_finarfin COUNTY = c_valinor_1 }
+  every_child = { bel_exile21_join = { LEADER = character:lineoffinwe8 } }
+  wotgj_va_restore_tirion = yes
+ }
+}
+
+bel27_findis_tirion = { character:lineoffinwe4 = { bel31_seat_tirion = yes } }
+
+bel31_seat_tirion = {
+   if = { limit = { has_title = title:k_tirion has_title = title:c_valinor_1 }
+    change_government = elven_government
+    set_primary_title_to = title:k_tirion
+    set_realm_capital = title:c_valinor_1
+    title:e_valinor.holder ?= { save_scope_as = bel_exile21_high_king }
+    if = { limit = { exists = scope:bel_exile21_high_king } bel118_sworn_to = { LIEGE = scope:bel_exile21_high_king } }
+    wotgj_va_restore_tirion = yes
+   }
+}
+
+bel31_transfer_tirion = {
+  title:k_tirion = {
+   if = { limit = { holder ?= character:$FROM$ }
+    change_title_holder_include_vassals = { holder = character:$TO$ change = scope:bel_exile21_titles }
+   }
+  }
+  title:c_valinor_1 = {
+   if = { limit = { holder ?= character:$FROM$ }
+    change_title_holder = { holder = character:$TO$ change = scope:bel_exile21_titles take_baronies = yes }
+   }
+  }
+}
+
+bel31_divide_host = {
+ if = { limit = { NOT = { has_global_variable = bel31_host_divided } }
+  character:lineoffinwe5 = {
+   if = { limit = { NOT = { has_global_variable = bel31_host_measured } }
+    bel_exile21_measure_fingolfin = yes
+   }
+   bel_exile21_share_host = yes
+  }
+  set_global_variable = bel31_host_divided
+ }
+}

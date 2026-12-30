@@ -1,0 +1,17 @@
+﻿# A local daily check catches direct court generation, which has no on_join_court callback.
+# Do not inherit this maintenance cycle with the crown.
+bel126_fallen_court_patrol = {
+ on_owner_death = { end_story = yes }
+ effect_group = {
+  days = 1
+  triggered_effect = {
+   effect = {
+    if = {
+     limit = { story_owner = { bel126_is_fallen_court = yes } }
+     story_owner = { bel126_sync_fallen_court = yes }
+    }
+    else = { end_story = yes }
+   }
+  }
+ }
+}

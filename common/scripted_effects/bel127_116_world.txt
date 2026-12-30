@@ -1,0 +1,37 @@
+bel127_116_world = {
+ bel128_116_landmarks = yes
+ # Apply the same title heraldry once after the native game-start title setup.
+ title:k_bel_himring = { set_coa = k_bel_himring }
+ title:e_bel_east_beleriand = { set_coa = e_bel_east_beleriand }
+ title:e_palisor = { set_coa = e_palisor }
+ character:lineofgildor ?= {
+  if = { limit = { is_alive = yes has_title = title:d_bel_teiglin has_title = title:c_bel_0104 }
+   set_primary_title_to = title:d_bel_teiglin
+   set_capital_county = title:c_bel_0104
+   bel118_sworn_to = { LIEGE = character:lineoffinarfin1 }
+  }
+ }
+ character:lineofinglor1 ?= {
+  if = { limit = { is_alive = yes has_title = title:d_bel_aelin_uial has_title = title:c_bel_0158 }
+   set_primary_title_to = title:d_bel_aelin_uial
+   set_capital_county = title:c_bel_0158
+   bel118_sworn_to = { LIEGE = character:lineoffinarfin1 }
+  }
+ }
+ character:bel125_116_elmir ?= {
+  if = { limit = { is_alive = yes has_title = title:d_bel_hildorien }
+   belalpha38_evil_difficulty = yes
+  }
+ }
+ if = { limit = { has_dlc_feature = roads_to_power }
+  belalpha29_cuind_camp = yes
+  belalpha31_collect_cuind = yes
+  belalpha30_cuind_host = yes
+  character:lineofmeglasul1 ?= {
+   if = { limit = { is_alive = yes is_landless_adventurer = yes has_title = title:d_laamp_belalpha29_cuind }
+    bel116_register_camp = yes
+    trigger_event = { id = belalpha30.1 days = 2 }
+   }
+  }
+ }
+}

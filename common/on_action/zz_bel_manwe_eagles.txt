@@ -1,0 +1,28 @@
+﻿# Initialise Manwe's unique host once, in all First Age bookmarks.
+on_game_start_after_lobby = { on_actions = { bel_manwe_eagles_start } }
+
+bel_manwe_eagles_start = {
+ trigger = { bel130_early_bookmark = yes }
+ effect = {
+  character:lineofmanwe ?= {
+   if = {
+    limit = {
+     is_alive = yes
+     is_landed = yes
+     has_title = title:e_valinor
+     NOT = { has_character_flag = bel_manwe_eagles_initialized }
+    }
+    spawn_army = {
+     name = bel_manwe_eagle_host
+     location = capital_province
+     origin = capital_province
+     uses_supply = no
+     inheritable = yes
+     men_at_arms = { type = bel_manwe_great_eagle men = 50 }
+     men_at_arms = { type = bel_manwe_thorondor men = 1 }
+    }
+    add_character_flag = bel_manwe_eagles_initialized
+   }
+  }
+ }
+}

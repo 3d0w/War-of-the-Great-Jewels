@@ -1,0 +1,35 @@
+﻿# The diplomatic alliance supplements the Palisor pledge. It does not
+# substitute for wpc_join_dark, which the war and coalitions both read.
+wpc_kn_ally_fankil = {
+ if = {
+  limit = {
+   is_alive = yes is_independent_ruler = yes
+   has_title = title:d_wpc_kn_01
+   has_character_flag = wpc_dark_member
+   title:c_bel166_echo_01.holder ?= { is_alive = yes wpc_is_dark_leader = yes }
+   NOR = { this = title:c_bel166_echo_01.holder is_allied_to = title:c_bel166_echo_01.holder }
+  }
+  create_alliance = {
+   target = title:c_bel166_echo_01.holder
+   allied_through_owner = this
+   allied_through_target = title:c_bel166_echo_01.holder
+  }
+ }
+}
+
+# Character scope, only the capital duchy carries the oath on succession.
+wpc_kn_pledge = {
+ set_global_variable = wpc_kn_founded
+ title:d_wpc_kn_01 = { set_variable = wpc_sworn_dark }
+ wpc_join_dark = yes
+ wpc_kn_ally_fankil = yes
+ every_player = {
+  limit = { wpc_participant = yes NOT = { this = character:bel_awake_fankil } }
+  send_interface_toast = {
+   type = event_toast_effect_neutral
+   title = wpc_kn_news
+   left_icon = scope:wpc_kn_duke
+   custom_tooltip = wpc_kn_news_body
+  }
+ }
+}

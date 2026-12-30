@@ -1,0 +1,1276 @@
+﻿k_shire = {
+	11008.11.20 = {
+		holder = lineofoldbuck1
+	}
+	11056.4.22 = {
+		holder = lineofoldbuck2
+	}
+	11086.8.27 = {
+		holder = lineofoldbuck3
+	}
+	11113.12.5 = {
+		holder = lineofoldbuck4
+	}
+	11158.7.14 = {
+		holder = lineofoldbuck5
+	}
+	11186.1.13 = {
+		holder = lineofoldbuck6
+	}
+	11222.3.10 = {
+		holder = lineofoldbuck7
+	}
+	11264.2.3 = {
+		holder = lineofoldbuck8
+	}
+	11292.9.27 = {
+		holder = lineofoldbuck9
+	}
+	11318.2.3 = {
+		holder = lineofoldbuck10
+	}
+	11343.2.10 = {
+		holder = lineofoldbuck11
+	}
+	11356.9.25 = {
+		holder = lineofbrandybuck1
+	}
+	11373.2.13 = {
+		holder = prelineoftook1
+	}
+	11421.8.26 = {
+		holder = prelineoftook3
+	}
+	11462.12.14 = {
+		holder = prelineoftook5
+	}
+	11511.1.28 = {
+		holder = prelineoftook7
+	}
+	11545.7.18 = {
+		holder = prelineoftook9
+	}
+	11581.6.16 = {
+		holder = prelineoftook11
+	}
+	11617.3.1 = {
+		holder = prelineoftook13
+	}
+	11654.4.18 = {
+		holder = prelineoftook15
+	}
+	11681.9.22 = {
+		holder = prelineoftook17
+	}
+	11714.5.12 = {
+		holder = lineoftook1
+	}
+	11755.11.10 = {
+		holder = lineoftook2
+	}
+	11792.6.21 = {
+		holder = lineoftook3
+	}
+	11834.12.25 = {
+		holder = lineoftook5
+	}
+	11881.9.6 = {
+		holder = lineoftook6
+	}
+	11953.10.4 = {
+		holder = lineoftook7
+	}
+	11963.7.27 = {
+		holder = lineoftook9
+	}
+	11972.8.2 = {
+		holder = lineoftook19
+	}
+	12013.2.12 = {
+		holder = lineoftook20
+	}
+	12048.6.3 = {
+		holder = lineoftook25
+	}
+	12067.4.18 = {
+		holder = lineoftook30
+	}
+	12117.4.4 = {
+		holder = lineoftook82
+	}
+	12153.11.4 = {
+		holder = lineoftook83
+	}
+}
+d_shire = {
+	9033.8.26 = {
+		holder = lineofananpaden1
+		liege = e_arnor
+	}
+	9252.12.16 = {
+		holder = lineofananpaden3
+	}
+	9330.10.20 = {
+		holder = lineofananpaden6
+	}
+	9423.5.24 = {
+		holder = lineofananpaden9
+	}
+	9518.9.5 = {
+		holder = lineofananpaden13
+	}
+	9585.8.8 = {
+		holder = lineofananpaden15
+	}
+	9676.2.26 = {
+		holder = lineofceleberyn1
+	}
+	9711.9.10 = {
+		holder = lineofceleberyn4
+	}
+	9810.3.18 = {
+		holder = lineofceleberyn8
+	}
+	9892.6.21 = {
+		holder = lineofceleberyn12
+	}
+	9894.7.12 = {
+		liege = k_arthedain
+	}
+	10017.11.14 = {
+		holder = lineofceleberyn17
+	}
+	10143.11.6 = {
+		holder = lineofceleberyn19
+	}
+	10192.1.27 = {
+		holder = lineofluthcelos1
+	}
+	10309.6.12 = {
+		holder = lineofluthcelos6
+	}
+	10449.8.16 = {
+		holder = lineofluthcelos9
+	}
+	10542.11.10 = {
+		holder = lineisildur20
+	}
+	10622.9.29 = {
+		holder = lineisildur21
+	}
+	10634.6.1 = {
+		holder = lineofmarcho2
+	}
+	10670.2.1 = {
+		holder = lineofmarcho3
+	}
+	10711.2.12 = {
+		holder = lineofmarcho4
+	}
+	10743.11.11 = {
+		holder = 0
+	}
+	11008.11.20 = {
+		holder = lineofoldbuck1
+		effect = {
+			if = {
+				limit = {
+					holder.liege != holder
+				}
+				holder ?= {
+					vassal_contract_set_obligation_level = {
+						type = title_revocation_rights
+						level = 1
+					}
+				}
+			}
+		}
+	}
+	11056.4.22 = {
+		holder = lineofoldbuck2
+	}
+	11086.8.27 = {
+		holder = lineofoldbuck3
+	}
+	11113.12.5 = {
+		holder = lineofoldbuck4
+	}
+	11158.7.14 = {
+		holder = lineofoldbuck5
+	}
+	11186.1.13 = {
+		holder = lineofoldbuck6
+	}
+	11222.3.10 = {
+		holder = lineofoldbuck7
+	}
+	11264.2.3 = {
+		holder = lineofoldbuck8
+	}
+	11292.9.27 = {
+		holder = lineofoldbuck9
+	}
+	11318.2.3 = {
+		holder = lineofoldbuck10
+	}
+	11343.2.10 = {
+		holder = lineofoldbuck11
+	}
+	11356.9.25 = {
+		holder = lineofbrandybuck1
+	}
+	11373.2.13 = {
+		holder = prelineoftook1
+	}
+	11421.8.26 = {
+		holder = prelineoftook3
+	}
+	11462.12.14 = {
+		holder = prelineoftook5
+	}
+	11511.1.28 = {
+		holder = prelineoftook7
+	}
+	11545.7.18 = {
+		holder = prelineoftook9
+	}
+	11581.6.16 = {
+		holder = prelineoftook11
+	}
+	11617.3.1 = {
+		holder = prelineoftook13
+	}
+	11654.4.18 = {
+		holder = prelineoftook15
+	}
+	11681.9.22 = {
+		holder = prelineoftook17
+	}
+	11714.5.12 = {
+		holder = lineoftook1
+	}
+	11653.12.21 = {
+		holder = lineoftook1
+	}
+	11755.11.10 = {
+		holder = lineoftook2
+	}
+	11792.6.21 = {
+		holder = lineoftook3
+	}
+	11834.12.25 = {
+		holder = lineoftook5
+	}
+	11881.9.6 = {
+		holder = lineoftook6
+	}
+	11953.10.4 = {
+		holder = lineoftook7
+	}
+	11963.7.27 = {
+		holder = lineoftook9
+	}
+	11972.8.2 = {
+		holder = lineoftook19
+	}
+	12013.2.12 = {
+		holder = lineoftook20
+	}
+	12032.3.24 = {
+		holder = lineofwhitfoot1
+		liege = k_shire
+		government = hobbit_government
+	}
+	12051.12.11 = {
+		holder = lineofbaggins14
+		liege = 0
+	}
+	12052.9.11 = {
+		holder = lineofsaruman
+	}
+	12052.11.3 = {
+		holder = lineofbaggins29
+		liege = k_shire
+	}
+	12053.6.1 = {
+		holder = lineofwhitfoot1
+	}
+	12060.6.1 = {
+		holder = lineofgamgee10
+	}
+	12109.6.1 = {
+		holder = lineofroper2
+	}
+	12116.6.1 = {
+		holder = lineofgardner2
+	}
+	12130.6.1 = {
+		holder = lineoftook90
+	}
+	12137.6.1 = {
+		holder = lineofroper2
+	}
+	12144.6.1 = {
+		holder = lineofcotton10
+	}
+	12165.6.1 = {
+		holder = lineofgardner13
+	}
+	12172.6.1 = {
+		holder = lineofwestman1
+	}
+    4906.1.1 = {
+            holder = bel1111_eryndis
+        liege = k_sirgala
+        de_jure_liege = k_sirgala
+        government = elven_government
+}
+ 4972.1.1 = { holder = bel1111_eryndis liege = k_sirgala government = elven_government de_jure_liege = k_sirgala }
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = bel1111_eryndis
+		liege = k_sirgala
+		government = elven_government
+	}
+}
+c_tookland = {
+	9033.8.26 = {
+		holder = lineofananpaden1
+		liege = e_arnor
+		change_development_level = 4
+	}
+	9252.12.16 = {
+		holder = lineofananpaden3
+	}
+	9330.10.20 = {
+		holder = lineofananpaden6
+	}
+	9423.5.24 = {
+		holder = lineofananpaden9
+	}
+	9518.9.5 = {
+		holder = lineofananpaden13
+	}
+	9585.8.8 = {
+		holder = lineofananpaden15
+	}
+	9676.2.26 = {
+		holder = lineofceleberyn1
+	}
+	9711.9.10 = {
+		holder = lineofceleberyn4
+	}
+	9810.3.18 = {
+		holder = lineofceleberyn8
+	}
+	9892.6.21 = {
+		holder = lineofceleberyn12
+	}
+	10017.11.14 = {
+		holder = lineofceleberyn17
+	}
+	10143.11.6 = {
+		holder = lineofceleberyn19
+	}
+	10192.1.27 = {
+		holder = lineofluthcelos1
+	}
+	10309.6.12 = {
+		holder = lineofluthcelos6
+	}
+	10449.8.16 = {
+		holder = lineofluthcelos9
+	}
+	10542.11.10 = {
+		holder = lineisildur20
+	}
+	10622.9.29 = {
+		holder = lineisildur21
+	}
+	11653.12.21 = {
+		holder = lineoftook1
+		change_development_level = 10
+		government = hobbit_government
+	}
+	11755.11.10 = {
+		holder = lineoftook2
+	}
+	11792.6.21 = {
+		holder = lineoftook3
+	}
+	11834.12.25 = {
+		holder = lineoftook5
+	}
+	11881.9.6 = {
+		holder = lineoftook6
+	}
+	11953.10.4 = {
+		holder = lineoftook7
+	}
+	11963.7.27 = {
+		holder = lineoftook9
+	}
+	11972.8.2 = {
+		holder = lineoftook19
+	}
+	12013.2.12 = {
+		holder = lineoftook20
+	}
+	12048.6.3 = {
+		holder = lineoftook25
+	}
+	12067.4.18 = {
+		holder = lineoftook30
+	}
+	12117.4.4 = {
+		holder = lineoftook82
+	}
+	12153.11.4 = {
+		holder = lineoftook83
+	}
+	4906.1.1 = {
+		holder = bel1111_eryndis
+		government = elven_government
+		liege = d_shire
+		change_development_level = 5
+	}
+ 4972.1.1 = { holder = bel1111_eryndis liege = d_shire government = elven_government }
+}
+b_tookbank = {
+	11930.5.5 = {
+		holder = lineoftook6
+	}
+	11953.10.4 = {
+		holder = lineoftook10
+	}
+	11974.1.20 = {
+		holder = lineoftook21
+	}
+	12015.5.20 = {
+		holder = lineoftook25
+	}
+	12067.4.18 = {
+		holder = lineoftook30
+	}
+	12117.4.4 = {
+		holder = lineoftook82
+	}
+	12153.11.4 = {
+		holder = lineoftook84
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+c_hobbiton = {
+	9033.8.26 = {
+		holder = lineofananpaden1
+		liege = e_arnor
+		change_development_level = 5
+	}
+	9252.12.16 = {
+		holder = lineofananpaden3
+	}
+	9330.10.20 = {
+		holder = lineofananpaden6
+	}
+	9423.5.24 = {
+		holder = lineofananpaden9
+	}
+	9518.9.5 = {
+		holder = lineofananpaden13
+	}
+	9585.8.8 = {
+		holder = lineofananpaden15
+	}
+	9676.2.26 = {
+		holder = lineofceleberyn1
+	}
+	9711.9.10 = {
+		holder = lineofceleberyn4
+	}
+	9810.3.18 = {
+		holder = lineofceleberyn8
+	}
+	9892.6.21 = {
+		holder = lineofceleberyn12
+	}
+	10017.11.14 = {
+		holder = lineofceleberyn17
+	}
+	10143.11.6 = {
+		holder = lineofceleberyn19
+	}
+	10192.1.27 = {
+		holder = lineofluthcelos1
+	}
+	10309.6.12 = {
+		holder = lineofluthcelos6
+	}
+	10449.8.16 = {
+		holder = lineofluthcelos9
+	}
+	10542.11.10 = {
+		holder = lineisildur20
+	}
+	10622.9.29 = {
+		holder = lineisildur21
+	}
+	11752.12.2 = {
+		holder = lineofbaggins01
+		liege = d_shire
+		change_development_level = 7
+		government = hobbit_government
+	}
+	11779.9.29 = {
+		holder = lineofbaggins03
+	}
+	11844.4.24 = {
+		holder = lineofbaggins1
+	}
+	11891.8.23 = {
+		holder = lineofbaggins2
+	}
+	11933.11.27 = {
+		holder = lineofbaggins7
+	}
+	11959.2.26 = {
+		holder = lineofbaggins12
+	}
+	12034.9.22 = {
+		holder = lineofbaggins29
+	}
+	12051.9.23 = {
+		holder = lineofbaggins14
+	}
+	12052.9.11 = {
+		holder = lineofsaruman
+	}
+	12052.11.3 = {
+		holder = lineofbaggins29
+	}
+	12054.9.29 = {
+		holder = lineofgamgee10
+	}
+	12115.9.22 = {
+		holder = lineofgardner2
+	}
+	12156.8.1 = {
+		holder = lineofgardner13
+	}
+	4906.1.1 = {
+		holder = bel1111_eryndis
+		government = elven_government
+		liege = d_shire
+		change_development_level = 5
+	}
+ 4972.1.1 = { holder = bel1111_eryndis liege = d_shire government = elven_government }
+}
+c_buckland = {
+	8922.7.12 = {
+		holder = lineofcerentir1
+		change_development_level = 3
+	}
+	9153.8.16 = {
+		holder = lineofcerentir3
+	}
+	9219.1.10 = {
+		holder = lineofcerentir5
+	}
+	9338.11.20 = {
+		holder = lineofcerentir7
+	}
+	9466.12.8 = {
+		holder = lineofcerentir9
+	}
+	9535.3.13 = {
+		holder = lineofcerentir11
+	}
+	9573.3.16 = {
+		holder = lineofcerentir13
+	}
+	9596.1.24 = {
+		holder = lineofcerentir15
+	}
+	9698.3.21 = {
+		holder = lineofcerentir17
+	}
+	9761.9.23 = {
+		holder = lineofcerentir19
+	}
+	9798.12.16 = {
+		holder = lineofcerentir21
+	}
+	9875.3.14 = {
+		holder = lineofcerentir23
+	}
+	9894.7.12 = {
+		liege = k_cardolan
+	}
+	9938.9.28 = {
+		holder = lineofcerentir25
+	}
+	10032.1.18 = {
+		holder = lineofcerentir29
+	}
+	10132.7.15 = {
+		holder = lineofcerentir31
+	}
+	10138.1.10 = {
+		holder = lineofcerentir33
+	}
+	10281.9.21 = {
+		holder = lineofcerentir37
+	}
+	10353.5.6 = {
+		holder = lineofcerentir41
+	}
+	10417.11.23 = {
+		holder = lineofcerentir43
+	}
+	10533.1.22 = {
+		holder = lineofcerentir45
+	}
+	10670.3.10 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11373.2.13 = {
+		holder = lineofbrandybuck1
+		change_development_level = 5
+		government = hobbit_government
+	}
+	11406.9.25 = {
+		holder = lineofbrandybuck2
+	}
+	11456.1.1 = {
+		holder = lineofbrandybuck3
+	}
+	11472.4.4 = {
+		holder = lineofbrandybuck4
+	}
+	11528.4.25 = {
+		holder = lineofbrandybuck5
+	}
+	11560.10.8 = {
+		holder = lineofbrandybuck6
+	}
+	11586.2.24 = {
+		holder = lineofbrandybuck7
+	}
+	11622.9.19 = {
+		holder = lineofbrandybuck8
+	}
+	11658.2.23 = {
+		holder = lineofbrandybuck9
+	}
+	11700.4.9 = {
+		holder = lineofbrandybuck10
+	}
+	11735.7.24 = {
+		holder = lineofbrandybuck11
+	}
+	11783.9.4 = {
+		holder = lineofbrandybuck12
+	}
+	11822.7.15 = {
+		holder = lineofbrandybuck13
+	}
+	11869.8.15 = {
+		holder = lineofbrandybuck14
+	}
+	11910.2.23 = {
+		holder = lineofbrandybuck17
+	}
+	11943.6.24 = {
+		holder = lineofbrandybuck18
+	}
+	11996.5.26 = {
+		holder = lineofbrandybuck22
+	}
+	12041.5.2 = {
+		holder = lineofbrandybuck29
+	}
+	12065.12.5 = {
+		holder = lineofbrandybuck31
+	}
+	12117.4.4 = {
+		holder = lineofbrandybuck47
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_eastfarthing = {
+	9033.8.26 = {
+		holder = lineofananpaden1
+		liege = e_arnor
+		change_development_level = 5
+	}
+	9252.12.16 = {
+		holder = lineofananpaden3
+	}
+	9330.10.20 = {
+		holder = lineofananpaden6
+	}
+	9423.5.24 = {
+		holder = lineofananpaden9
+	}
+	9518.9.5 = {
+		holder = lineofananpaden13
+	}
+	9585.8.8 = {
+		holder = lineofananpaden15
+	}
+	9676.2.26 = {
+		holder = lineofceleberyn1
+	}
+	9711.9.10 = {
+		holder = lineofceleberyn4
+	}
+	9810.3.18 = {
+		holder = lineofceleberyn8
+	}
+	9892.6.21 = {
+		holder = lineofceleberyn12
+	}
+	10017.11.14 = {
+		holder = lineofceleberyn17
+	}
+	10143.11.6 = {
+		holder = lineofceleberyn19
+	}
+	10192.1.27 = {
+		holder = lineofluthcelos1
+	}
+	10309.6.12 = {
+		holder = lineofluthcelos6
+	}
+	10449.8.16 = {
+		holder = lineofluthcelos9
+	}
+	10542.11.10 = {
+		holder = lineisildur20
+	}
+	10622.9.29 = {
+		holder = lineisildur21
+	}
+	11786.12.14 = {
+		holder = lineofbolger1
+		liege = k_shire
+		change_development_level = 5
+		government = hobbit_government
+	}
+	11863.5.9 = {
+		holder = lineofbolger3
+	}
+	11908.12.20 = {
+		holder = lineofbolger4
+	}
+	11947.7.10 = {
+		holder = lineofbolger5
+	}
+	11981.2.1 = {
+		holder = lineofbolger6
+	}
+	12023.5.3 = {
+		holder = lineofbolger7
+		liege = d_shire
+	}
+	12064.9.20 = {
+		holder = lineofbolger8
+	}
+	12108.8.18 = {
+		holder = lineofbolger25
+	}
+	12172.12.26 = {
+		holder = lineofbolger27
+	}
+	4906.1.1 = {
+		holder = bel1111_eryndis
+		government = elven_government
+		liege = d_shire
+		change_development_level = 5
+	}
+ 4972.1.1 = { holder = bel1111_eryndis liege = d_shire government = elven_government }
+}
+c_southfarthing = {
+	9033.8.26 = {
+		holder = lineofananpaden1
+		liege = e_arnor
+		change_development_level = 5
+	}
+	9252.12.16 = {
+		holder = lineofananpaden3
+	}
+	9330.10.20 = {
+		holder = lineofananpaden6
+	}
+	9423.5.24 = {
+		holder = lineofananpaden9
+	}
+	9518.9.5 = {
+		holder = lineofananpaden13
+	}
+	9585.8.8 = {
+		holder = lineofananpaden15
+	}
+	9676.2.26 = {
+		holder = lineofceleberyn1
+	}
+	9711.9.10 = {
+		holder = lineofceleberyn4
+	}
+	9810.3.18 = {
+		holder = lineofceleberyn8
+	}
+	9892.6.21 = {
+		holder = lineofceleberyn12
+	}
+	10017.11.14 = {
+		holder = lineofceleberyn17
+	}
+	10143.11.6 = {
+		holder = lineofceleberyn19
+	}
+	10192.1.27 = {
+		holder = lineofluthcelos1
+	}
+	10309.6.12 = {
+		holder = lineofluthcelos6brother
+		liege = d_shire
+	}
+	10461.6.10 = {
+		holder = lineofluthcelos6brother1
+	}
+	11703.1.15 = {
+		holder = lineofhornblower1
+		liege = k_shire
+		change_development_level = 5
+		government = hobbit_government
+	}
+	11753.12.1 = {
+		holder = lineofhornblower2
+	}
+	11775.3.17 = {
+		holder = lineofhornblower3
+	}
+	11826.9.7 = {
+		holder = lineofhornblower4
+	}
+	11869.12.14 = {
+		holder = lineofhornblower5
+	}
+	11901.6.8 = {
+		holder = lineofhornblower6
+	}
+	11943.1.12 = {
+		holder = lineofhornblower7
+	}
+	11981.4.19 = {
+		holder = lineofhornblower8
+	}
+	12022.9.27 = {
+		holder = lineofhornblower9
+		liege = d_shire
+	}
+	12051.9.23 = {
+		holder = lineofbaggins14
+	}
+	12052.9.11 = {
+		holder = lineofsaruman
+	}
+	12052.11.3 = {
+		holder = lineofhornblower9
+	}
+	12069.4.23 = {
+		holder = lineofhornblower10
+	}
+	12105.3.3 = {
+		holder = lineofhornblower34
+	}
+	12160.4.30 = {
+		holder = lineofhornblower36
+	}
+	4906.1.1 = {
+		holder = bel1111_eryndis
+		government = elven_government
+		liege = d_shire
+		change_development_level = 5
+	}
+ 4972.1.1 = { holder = bel1111_eryndis liege = d_shire government = elven_government }
+}
+b_sackville = {
+	11982.6.15 = {
+		holder = lineofbaggins13
+	}
+	12045.10.11 = {
+		holder = lineofbaggins14
+	}
+	12052.9.11 = {
+		holder = lineofsaruman
+	}
+	12052.11.3 = {
+		holder = lineofhornblower9
+	}
+	12052.11.4 = {
+		holder = lineofproudfoot4
+	}
+	12120.1.20 = {
+		holder = lineofproudfoot5
+	}
+	12140.1.20 = {
+		holder = lineofproudfoot6
+	}
+	12169.1.30 = {
+		holder = lineofproudfoot7
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+c_northfarthing = {
+	9033.8.26 = {
+		holder = lineofananpaden1
+		liege = e_arnor
+		change_development_level = 4
+	}
+	9252.12.16 = {
+		holder = lineofananpaden3
+	}
+	9330.10.20 = {
+		holder = lineofananpaden6
+	}
+	9423.5.24 = {
+		holder = lineofananpaden9
+	}
+	9518.9.5 = {
+		holder = lineofananpaden13
+	}
+	9585.8.8 = {
+		holder = lineofananpaden15
+	}
+	9676.2.26 = {
+		holder = lineofceleberyn1
+	}
+	9711.9.10 = {
+		holder = lineofceleberyn4
+	}
+	9810.3.18 = {
+		holder = lineofceleberyn8
+	}
+	9892.6.21 = {
+		holder = lineofceleberyn12
+	}
+	10017.11.14 = {
+		holder = lineofceleberyn17
+	}
+	10143.11.6 = {
+		holder = lineofceleberyn19
+	}
+	10192.1.27 = {
+		holder = lineofluthcelos1
+	}
+	10309.6.12 = {
+		holder = lineofluthcelos6
+	}
+	10449.8.16 = {
+		holder = lineofluthcelos9
+	}
+	10542.11.10 = {
+		holder = lineisildur20
+	}
+	10622.9.29 = {
+		holder = lineisildur21
+	}
+	11783.5.2 = {
+		holder = lineoftook4
+		liege = k_shire
+		change_development_level = 5
+		government = hobbit_government
+	}
+	11839.5.22 = {
+		holder = lineoftook55
+	}
+	11879.7.27 = {
+		holder = lineoftook57
+	}
+	11939.8.3 = {
+		holder = lineoftook60
+	}
+	11979.11.3 = {
+		holder = lineoftook62
+	}
+	12005.10.16 = {
+		holder = lineoftook64
+		liege = d_shire
+	}
+	12040.4.26 = {
+		holder = lineoftook66
+	}
+	12076.3.25 = {
+		holder = lineoftook90
+	}
+	12160.5.17 = {
+		holder = lineoftook91
+	}
+	4906.1.1 = {
+		holder = bel1111_eryndis
+		government = elven_government
+		liege = d_shire
+		change_development_level = 5
+	}
+ 4972.1.1 = { holder = bel1111_eryndis liege = d_shire government = elven_government }
+}
+b_hardbottle = {
+	11918.1.1 = {
+		holder = lineofbracegirdle1
+	}
+	11998.4.6 = {
+		holder = lineofbracegirdle2
+	}
+	12043.12.22 = {
+		holder = lineofbracegirdle4
+	}
+	12074.9.5 = {
+		holder = lineofbracegirdle6
+	}
+	12100.1.1 = {
+		holder = lineofbracegirdle7
+	}
+	12172.3.12 = {
+		holder = lineofbracegirdle8
+	}
+	12172.3.5 = {
+		holder = lineofbracegirdle9
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+c_westfarthing = {
+	9033.8.26 = {
+		holder = lineofananpaden1
+		liege = e_arnor
+		change_development_level = 6
+	}
+	9252.12.16 = {
+		holder = lineofananpaden3
+	}
+	9330.10.20 = {
+		holder = lineofananpaden6
+	}
+	9423.5.24 = {
+		holder = lineofananpaden9
+	}
+	9518.9.5 = {
+		holder = lineofananpaden13
+	}
+	9585.8.8 = {
+		holder = lineofananpaden15
+	}
+	9676.2.26 = {
+		holder = lineofceleberyn1
+	}
+	9711.9.10 = {
+		holder = lineofceleberyn4
+	}
+	9810.3.18 = {
+		holder = lineofceleberyn8
+	}
+	9892.6.21 = {
+		holder = lineofceleberyn12
+	}
+	10017.11.14 = {
+		holder = lineofceleberyn17
+	}
+	10143.11.6 = {
+		holder = lineofceleberyn19
+	}
+	10192.1.27 = {
+		holder = lineofluthcelos1
+	}
+	10309.6.12 = {
+		holder = lineofluthcelos6
+	}
+	10449.8.16 = {
+		holder = lineofluthcelos9
+	}
+	10542.11.10 = {
+		holder = lineisildur20
+	}
+	10622.9.29 = {
+		holder = lineisildur21
+	}
+	10634.6.1 = {
+		holder = lineofmarcho2
+	}
+	10670.2.1 = {
+		holder = lineofmarcho3
+	}
+	10711.2.12 = {
+		holder = lineofmarcho4
+	}
+	11653.12.21 = {
+		holder = lineoftook1
+		change_development_level = 10
+		government = hobbit_government
+	}
+	11755.11.10 = {
+		holder = lineoftook2
+	}
+	11792.6.21 = {
+		holder = lineoftook3
+	}
+	11834.12.25 = {
+		holder = lineoftook5
+	}
+	11881.9.6 = {
+		holder = lineoftook6
+	}
+	11953.10.4 = {
+		holder = lineoftook7
+	}
+	11963.7.27 = {
+		holder = lineoftook9
+	}
+	11972.8.2 = {
+		holder = lineoftook19
+	}
+	12013.2.12 = {
+		holder = lineoftook20
+	}
+	12032.3.24 = {
+		holder = lineofwhitfoot1
+		liege = k_shire
+		government = hobbit_government
+	}
+	12051.12.11 = {
+		holder = lineofbaggins14
+		liege = 0
+	}
+	12052.9.11 = {
+		holder = lineofsaruman
+	}
+	12052.11.3 = {
+		holder = lineofbaggins29
+		liege = k_shire
+	}
+	12053.6.1 = {
+		holder = lineofwhitfoot1
+	}
+	12060.6.1 = {
+		holder = lineofgamgee10
+	}
+	12075.1.1 = {
+		holder = lineofcotton2
+	}
+	12076.1.1 = {
+		holder = lineofgamgee10
+	}
+	12109.6.1 = {
+		holder = lineofroper2
+	}
+	12116.6.1 = {
+		holder = lineofgardner2
+	}
+	12130.6.1 = {
+		holder = lineoftook90
+	}
+	12137.6.1 = {
+		holder = lineofroper2
+	}
+	12144.6.1 = {
+		holder = lineofcotton10
+	}
+	12165.6.1 = {
+		holder = lineofgardner13
+	}
+	12172.6.1 = {
+		holder = lineofwestman1
+	}
+	4906.1.1 = {
+		holder = bel1111_eryndis
+		government = elven_government
+		liege = d_shire
+		change_development_level = 5
+	}
+ 4972.1.1 = { holder = bel1111_eryndis liege = d_shire government = elven_government }
+}
+b_white_downs = {
+	11900.1.1 = {
+		holder = lineofgamwich3
+	}
+	11989.6.11 = {
+		holder = lineofgamgee1
+	}
+	12016.2.27 = {
+		holder = lineofgamgee2
+	}
+	12039.7.15 = {
+		holder = lineofroper1
+	}
+	12099.8.5 = {
+		holder = lineofroper2
+	}
+	12152.4.24 = {
+		holder = lineofroper3
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+b_bywater = {
+	11965.1.1 = {
+		holder = lineofcotton0c
+	}
+	12029.5.2 = {
+		holder = lineofcotton1
+	}
+	12072.9.22 = {
+		holder = lineofcotton2
+	}
+	12113.6.1 = {
+		holder = lineofcotton7
+	}
+	12144.6.1 = {
+		holder = lineofcotton8
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+
+b_michel_delving = {
+ 4906.1.1 = { holder = bel1111_eryndis liege = c_westfarthing government = elven_government }
+ 4972.1.1 = { holder = bel1111_eryndis liege = c_westfarthing government = elven_government }
+}
+
+b_hobbiton = {
+ 4906.1.1 = { holder = bel1111_eryndis liege = c_hobbiton government = elven_government }
+ 4972.1.1 = { holder = bel1111_eryndis liege = c_hobbiton government = elven_government }
+}
+
+b_tookborough = {
+ 4906.1.1 = { holder = bel1111_eryndis liege = c_tookland government = elven_government }
+ 4972.1.1 = { holder = bel1111_eryndis liege = c_tookland government = elven_government }
+}
+
+b_budgeford = {
+ 4906.1.1 = { holder = bel1111_eryndis liege = c_eastfarthing government = elven_government }
+ 4972.1.1 = { holder = bel1111_eryndis liege = c_eastfarthing government = elven_government }
+}
+
+b_longbottom = {
+ 4906.1.1 = { holder = bel1111_eryndis liege = c_southfarthing government = elven_government }
+ 4972.1.1 = { holder = bel1111_eryndis liege = c_southfarthing government = elven_government }
+}
+
+b_longcleeve = {
+ 4906.1.1 = { holder = bel1111_eryndis liege = c_northfarthing government = elven_government }
+ 4972.1.1 = { holder = bel1111_eryndis liege = c_northfarthing government = elven_government }
+}

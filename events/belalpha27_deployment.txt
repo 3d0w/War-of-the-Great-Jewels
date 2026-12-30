@@ -1,0 +1,120 @@
+﻿namespace = belalpha27
+
+# Also accepts the pending deployment event in older saves.
+belalpha27.1 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  this = character:lineoffinwe3
+  is_alive = yes
+  belalpha43_feanor_ambush_active = yes
+  NOT = { has_character_flag = belalpha43_deployment_started }
+ }
+ immediate = {
+  add_character_flag = belalpha43_deployment_started
+  add_character_flag = belalpha23_ambush_started
+  add_character_flag = belalpha23_ambush_pending
+  add_character_flag = { flag = belalpha43_ambush_grace days = 45 }
+
+  # Re-stage a legacy raid if it is idle. Never remove one already fighting.
+  if = {
+   limit = { NOT = { belalpha43_raiders_in_combat = yes } }
+   remove_character_flag = belalpha27_orcs_deployed
+  }
+  else = { add_character_flag = belalpha27_orcs_deployed }
+  trigger_event = { id = belalpha27.2 days = 1 }
+ }
+}
+
+belalpha27.2 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  this = character:lineoffinwe3
+  is_alive = yes
+  has_character_flag = belalpha23_ambush_pending
+  belalpha43_feanor_ambush_active = yes
+ }
+ immediate = {
+  if = {
+   limit = { NOT = { has_character_flag = belalpha27_orcs_deployed } }
+   every_army = {
+    limit = { army_owner = character:lineoffinwe3 is_army_in_combat = no is_army_in_siege = no NOT = { location = province:8207 } }
+    set_army_location = province:8207
+   }
+   if = { limit = { any_army = { location = province:8207 is_army_in_combat = no army_size > 0 } }
+    belalpha38_register_host = yes
+   }
+   # Give the local host a short muster window, including below-strength or divided hosts.
+   if = { limit = { NOT = { has_character_flag = bel47_muster_opened } }
+    add_character_flag = bel47_muster_opened
+    add_character_flag = { flag = bel47_mustering days = 5 }
+   }
+   # If native raising stalled, use only living reserves from this camp.
+   if = {
+    limit = {
+     bel133_story_camp = yes domicile.domicile_location = province:8207
+     NOT = { has_character_flag = bel47_mustering }
+     NOT = { has_character_flag = bel133_linhithui_muster }
+     NOT = { any_army = { location = province:8207 army_size > 0 } }
+    }
+    add_character_flag = bel133_linhithui_muster
+    bel133_camp_arrival = yes
+    domicile.domicile_location = { save_scope_as = bel133_assembly }
+    bel133_muster_here = { NAME = bel1497_feanor_host }
+   }
+   if = { limit = { OR = { AND = { is_ai = no NOT = { has_character_flag = bel47_mustering } } AND = { is_ai = yes any_army = { location = province:8207 is_army_in_combat = no army_size >= 1000 } } } }
+    every_army = {
+     limit = { location = province:8207 is_army_in_combat = no }
+     assign_commander = character:lineoffinwe3
+    }
+    random_character_war = {
+     limit = { belalpha43_feanor_ambush_war = yes }
+     save_temporary_scope_as = belalpha43_ambush_war
+    }
+    if = {
+     limit = { exists = scope:belalpha43_ambush_war NOT = { belalpha43_raiders_in_combat = yes } }
+     # Replace the old Angband detachment in upgraded saves, rather than doubling it.
+     belalpha43_clear_raiders = yes
+     character:bel26_melkor = {
+      spawn_army = {
+       name = belalpha23_raiders
+       location = province:8207
+       origin = province:8077
+       war = scope:belalpha43_ambush_war
+       uses_supply = no
+       inheritable = no
+       men_at_arms = { type = belalpha23_ambush_rabble men = { value = 50000 multiply = bel33_evil_host_factor round = yes } }
+       save_temporary_scope_as = belalpha43_raid_army
+      }
+     }
+     if = {
+      limit = { exists = scope:belalpha43_raid_army }
+      add_character_flag = belalpha27_orcs_deployed
+     }
+    }
+    else_if = {
+     limit = { belalpha43_raiders_in_combat = yes }
+     add_character_flag = belalpha27_orcs_deployed
+    }
+   }
+  }
+
+  # If CK3 never raises an AI ost or starts the fight, continue with the
+  # scripted Noldor victory. Give a fresh detachment at least a day to engage.
+  if = {
+   limit = {
+    is_ai = yes
+    NOT = { has_character_flag = belalpha43_ambush_grace }
+    NOT = { exists = scope:belalpha43_raid_army }
+    NOT = { belalpha43_raiders_in_combat = yes }
+    NOT = { any_army = { location = province:8207 is_army_in_combat = yes } }
+   }
+   belalpha43_feanor_wins_ambush = yes
+  }
+  else_if = {
+   limit = { OR = { is_ai = yes NOT = { has_character_flag = belalpha27_orcs_deployed } } }
+   trigger_event = { id = belalpha27.2 days = 1 }
+  }
+ }
+}

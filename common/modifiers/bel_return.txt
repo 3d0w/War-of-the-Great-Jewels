@@ -1,0 +1,12 @@
+﻿bel_return_free_march = { icon = food_positive }
+
+# Unique to the historical Morgoth; independent of the temporary provision protection.
+bel109_morgoth_travel = { icon = food_positive character_travel_speed_mult = 2.0 character_travel_safety = 50 }
+
+# Specific to the Noldorin camps crossing the Helcaraxë after Olwë's refusal.
+bel113_ice_march = {
+ icon = food_positive
+ character_travel_speed_mult = -0.5
+ provisions_use_mult = -1
+ provisions_loss_mult = -1
+}

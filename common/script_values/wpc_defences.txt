@@ -1,0 +1,5 @@
+﻿# The king's contribution is a restricted payment, not a second construction.
+wpc_ford_price = {
+ value = 250
+ if = { limit = { has_global_variable = wpc_ford_aid } subtract = global_var:wpc_ford_aid }
+}

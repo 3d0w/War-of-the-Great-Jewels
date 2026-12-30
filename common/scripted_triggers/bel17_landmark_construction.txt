@@ -1,0 +1,27 @@
+bel17_landmark_can_be_founded_here = {
+ bel1497_early_start_trigger = yes
+ has_holding = yes
+ has_great_building = no
+ NOT = { has_holding_type = wastelands_holding }
+ OR = {
+  AND = {
+   OR = { this = province:4708 this = province:4745 this = province:4415 this = province:4532 this = province:4556 this = province:4537 this = province:4770 this = province:202 this = province:315 }
+   barony.holder = { culture = { has_cultural_pillar = heritage_dunedain } }
+   OR = {
+    building_requirement_castle_city_church = { LEVEL = 02 }
+    has_building_or_higher = elven_settlement_03
+   }
+  }
+  AND = {
+   this = province:7884
+   barony.holder = { is_dwarf = yes }
+   has_building_or_higher = dwarven_depths_03
+  }
+  AND = {
+   this = province:7663
+   barony.holder = { is_human = yes }
+   culture = barony.holder.culture
+   building_requirement_castle_city_church = { LEVEL = 02 }
+  }
+ }
+}

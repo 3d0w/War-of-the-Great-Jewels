@@ -1,0 +1,33 @@
+﻿bel138_is_fallen_eldar_trigger = {
+ culture = culture:bel138_fallen_eldar
+}
+bel138_has_county_trigger = {
+ any_held_title = { tier = tier_county }
+}
+bel138_can_be_corrupted_trigger = {
+ is_alive = yes
+ is_adult = yes
+ OR = {
+  NOT = { has_trait = oath_of_feanor }
+  character:bel26_melkor = { NOT = { belalpha22_has_silmaril = yes } }
+ }
+ is_elf = yes
+ is_imprisoned = yes
+ imprisoner = character:bel26_melkor
+ NOT = { this = character:bel26_melkor }
+ OR = { NOT = { has_trait = sailed_west } has_character_flag = bel163_crossed has_title = title:d_laamp_bel_exile21_fingolfin AND = { this = character:lineoffinwe5 has_title = title:e_noldor game_start_date = 5118.3.20 } }
+ NOT = { bel138_is_fallen_eldar_trigger = yes }
+ NOT = { is_liege_or_above_of = character:bel26_melkor }
+}
+
+# Keep is_elf intact for racial traits, lifespan and activity access.
+bel123_hope_elf = {
+ is_elf = yes
+ NOT = { culture = culture:bel138_fallen_eldar }
+}
+
+# Do not change the racial trigger: corrupted elves keep their racial longevity.
+bel124_uses_elven_holdings = {
+ is_elf = yes
+ NOT = { culture = culture:bel138_fallen_eldar }
+}

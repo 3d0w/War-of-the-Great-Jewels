@@ -1,0 +1,22 @@
+﻿belalpha10_gothmog = {
+ type = belalpha16_balrog_base
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+ stack = 1
+ damage = 135000
+ toughness = 250000
+ pursuit = 15000
+ screen = 625
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ counters = { heavy_infantry = 5 archers = 5 pikemen = 5 heavy_cavalry = 5 light_cavalry = 5 skirmishers = 5 monster = 5 }
+ allowed_in_hired_troops = no
+ icon = belalpha10_gothmog
+ illustration = { reference = belalpha10_gothmog }
+
+ terrain_bonus = {
+  halls = { damage = 54000 toughness = 100000 }
+  caverns = { damage = 54000 toughness = 100000 }
+ }
+}

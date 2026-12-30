@@ -1,0 +1,190 @@
+﻿# Character scope. The Eldamar gathering also admits rulers for whom CK3 cannot
+# find a normal travel route. Register guests at the venue whenever possible.
+bel_harvest_attend = {
+ save_scope_as = bel_harvest_guest
+ # An accepted guest still on the road when the meal opens needs a seat as well.
+ if = {
+  limit = {
+   scope:bel_harvest_feast = {
+    has_variable = bel_harvest_meal_begun
+    any_attending_character = { state = travel this = scope:bel_harvest_guest }
+   }
+   involved_activity ?= scope:bel_harvest_feast
+  }
+  belalpha35_clear_activity = yes
+ }
+ if = {
+  limit = {
+   is_alive = yes
+   NOT = { this = scope:bel_harvest_feast.activity_host }
+   NOT = { scope:bel_harvest_feast = { any_attending_character = { this = scope:bel_harvest_guest } } }
+  }
+  if = {
+   limit = { exists = involved_activity NOT = { involved_activity = scope:bel_harvest_feast } }
+   belalpha35_clear_activity = yes
+  }
+  current_travel_plan ?= {
+   if = { limit = { travel_plan_owner = scope:bel_harvest_guest } abort_travel_plan = yes }
+  }
+  set_location = scope:bel_harvest_feast.activity_location
+  if = {
+   limit = { location = scope:bel_harvest_feast.activity_location }
+   if = {
+    limit = { any_invited_activity = { this = scope:bel_harvest_feast } }
+    accept_activity_invite_without_travel = scope:bel_harvest_feast
+   }
+   else = { add_to_activity_without_travel = scope:bel_harvest_feast }
+  }
+  else = {
+   if = {
+    limit = { any_invited_activity = { this = scope:bel_harvest_feast } }
+    accept_activity_invite = scope:bel_harvest_feast
+   }
+   else = { add_to_activity = scope:bel_harvest_feast }
+  }
+ }
+}
+
+# Fallback for a native invitation or a place in someone else's entourage.
+# Limit withdrawal to this one activity.
+bel_harvest_withhold_feanor = {
+ if = {
+  limit = { any_invited_activity = { this = scope:bel_harvest_feast } }
+  decline_activity_invite = scope:bel_harvest_feast
+ }
+ if = {
+  limit = { involved_activity ?= scope:bel_harvest_feast }
+  belalpha35_clear_activity = yes
+ }
+}
+
+# Activity scope. Ingwe is also named explicitly so this does not depend on his
+# de facto liege or the geographical region of his capital.
+bel_harvest_gather_lords = {
+ save_scope_as = bel_harvest_feast
+ character:lineofingwe2 ?= { bel_harvest_attend = yes }
+ every_ruler = {
+  limit = { bel_harvest_lord = yes NOR = { this = character:lineoffinwe3 this = character:lineofingwe2 } }
+  bel_harvest_attend = yes
+ }
+ character:lineoffinwe3 ?= {
+  if = { limit = { has_character_flag = bel_harvest_feanor_accepted } bel_harvest_attend = yes }
+  else = { bel_harvest_withhold_feanor = yes }
+ }
+}
+
+# Run on the original player, before a switch can change the controller.
+bel_harvest_finish_choice = {
+ remove_character_flag = bel_harvest_choosing
+ character:lineofmanwe = { trigger_event = { on_action = bel_harvest_deliver_intros days = 1 } }
+}
+
+# Resolve the inventory while opening the invitation so hovering never rolls
+# or transfers an artifact. Also used for the AI's immediate acceptance.
+bel_harvest_select_jewels = {
+ ordered_character_artifact = {
+  limit = { has_variable = silmaril }
+  order_by = artifact_rarity max = 3 check_range_bounds = no
+  if = { limit = { NOT = { exists = scope:bel_harvest_gem_1 } } save_scope_as = bel_harvest_gem_1 }
+  else_if = { limit = { NOT = { exists = scope:bel_harvest_gem_2 } } save_scope_as = bel_harvest_gem_2 }
+  else = { save_scope_as = bel_harvest_gem_3 }
+ }
+}
+
+bel_harvest_entrust_jewel = {
+ if = {
+  limit = { artifact_owner ?= character:lineoffinwe3 }
+  set_owner = {
+   target = character:lineoffinwe1
+   history = { type = given actor = character:lineoffinwe3 recipient = character:lineoffinwe1 }
+  }
+ }
+}
+
+# Character scope: Feanor. Hand over only gems in his inventory and only once.
+bel_harvest_accept_feanor = {
+ if = {
+  limit = {
+   this = character:lineoffinwe3
+   NOR = { has_character_flag = bel_harvest_feanor_accepted has_character_flag = bel_harvest_feanor_silent }
+   has_global_variable = bel_harvest_fired
+   NOT = { has_global_variable = bel_dark_trees_fallen }
+  }
+  add_character_flag = bel_harvest_feanor_accepted
+  if = {
+   limit = { character:lineoffinwe1 ?= { is_alive = yes } }
+   if = {
+    limit = { NOT = { exists = scope:bel_harvest_gem_1 } }
+    bel_harvest_select_jewels = yes
+   }
+   scope:bel_harvest_gem_1 ?= { bel_harvest_entrust_jewel = yes }
+   scope:bel_harvest_gem_2 ?= { bel_harvest_entrust_jewel = yes }
+   scope:bel_harvest_gem_3 ?= { bel_harvest_entrust_jewel = yes }
+  }
+  global_var:bel_harvest_current_feast ?= {
+   save_scope_as = bel_harvest_feast
+   character:lineoffinwe3 = { bel_harvest_attend = yes }
+  }
+  hidden_effect = { character:lineofmanwe = { bel_dark_progress = yes } }
+ }
+}
+
+# Do not settle the AI's reply while a player can still select Feanor.
+bel_harvest_settle_ai = {
+ if = {
+  limit = { NOT = { any_player = { has_character_flag = bel_harvest_choosing } } }
+  character:lineoffinwe3 ?= {
+   if = { limit = { is_alive = yes is_ai = yes } bel_harvest_accept_feanor = yes }
+  }
+ }
+}
+
+# Activity scope. Reserve the selection for all players before opening any menu.
+bel_harvest_booked = {
+ if = {
+  limit = {
+   character:lineofmanwe = { bel_harvest_host = yes }
+   bel_harvest_eldamar_feast = yes
+   NOT = { has_variable = bel_harvest_of_eldamar }
+  }
+  character:lineofmanwe = { save_scope_as = host }
+  set_variable = { name = bel_harvest_of_eldamar value = yes }
+  set_global_variable = { name = bel_harvest_current_feast value = this }
+  set_global_variable = { name = bel_harvest_fired value = yes }
+  bel_harvest_gather_lords = yes
+  if = {
+   limit = { game_start_date = 4954.1.1 }
+   bel1495_invite_feanor = yes
+  }
+  else = {
+   every_player = { add_character_flag = bel_harvest_choosing }
+   every_player = { trigger_event = bel_harvest.1 }
+  }
+  character:lineofmanwe = { trigger_event = { on_action = bel_dark_watch_feast days = 1 } }
+  character:lineofmanwe = { trigger_event = { on_action = bel_harvest_check_booking days = 1 } }
+ }
+}
+
+bel1495_invite_feanor = {
+ character:lineoffinwe3 ?= {
+  if = { limit = { is_ai = yes } bel_harvest_accept_feanor = yes }
+  else = { trigger_event = bel_harvest.10 }
+ }
+}
+bel1495_prepare_camp = {
+ if = {
+  limit = { has_title = title:d_laamp_bel1495_morgoth NOT = { has_character_flag = bel20_camp_initialized } }
+  set_location = { location = province:10398 stick_to_location = no }
+  bel38_camp = yes
+  domicile ?= { move_domicile = province:10398 }
+  trigger_event = { on_action = bel1495_set_camp_site days = 1 }
+  every_maa_regiment = { limit = { is_personal_maa_regiment = yes } destroy_maa_regiment = yes }
+  create_maa_regiment = { type = bel_dark_ungoliant size = 1 check_can_recruit = no }
+  every_maa_regiment = {
+   limit = { is_maa_type = bel_dark_ungoliant }
+   change_maa_troops_count = { value = maa_max_troops_count subtract = maa_current_troops_count }
+  }
+  add_character_flag = bel_return_personal_spider
+  add_character_flag = bel20_camp_initialized
+ }
+}

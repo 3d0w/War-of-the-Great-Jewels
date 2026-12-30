@@ -1,0 +1,81 @@
+# The native subjugated contract bars the tributary from breaking free.
+bel1111_bind_feanorian = {
+ save_scope_as = bel1111_son
+ if = { limit = { is_landed = yes title:e_noldor.holder ?= { is_alive = yes is_landed = yes NOT = { this = scope:bel1111_son } } }
+  if = { limit = { is_independent_ruler = no }
+   create_title_and_vassal_change = { type = independency save_scope_as = bel1111_independence add_claim_on_loss = no }
+   becomes_independent = { change = scope:bel1111_independence }
+   resolve_title_and_vassal_change = scope:bel1111_independence
+  }
+  if = { limit = { is_independent_ruler = yes NOT = { is_tributary_of = title:e_noldor.holder } }
+   if = { limit = { is_tributary = yes } end_tributary = yes }
+   start_tributary = { contract_group = tributary_subjugated suzerain = title:e_noldor.holder }
+  }
+  if = { limit = { is_tributary_of = title:e_noldor.holder } primary_title = { set_variable = bel1111_oath_tributary } }
+ }
+}
+
+bel1111_noldor_throne = {
+ if = { limit = { title:e_noldor.holder ?= { is_alive = yes } }
+  title:e_noldor.holder = {
+   save_scope_as = bel1111_high_king
+   if = { limit = { exists = global_var:bel1111_throne }
+    global_var:bel1111_throne = {
+     if = { limit = { NOT = { artifact_owner ?= { this = scope:bel1111_high_king } } }
+      set_owner = { target = scope:bel1111_high_king generate_history = yes }
+     }
+    }
+   }
+   else = {
+    set_artifact_rarity_famed = yes
+    create_artifact = {
+     creator = scope:bel1111_high_king
+     name = bel1111_noldor_throne_name
+     description = bel1111_noldor_throne_desc
+     type = throne
+     visuals = throne
+     template = bel1113_noldor_throne_template
+     wealth = scope:wealth
+     quality = scope:quality
+     decaying = no
+     modifier = bel1112_noldor_throne_bonus
+     save_scope_as = bel1111_created_throne
+     history = { type = created actor = scope:bel1111_high_king recipient = scope:bel1111_high_king }
+    }
+    scope:bel1111_created_throne ?= {
+     set_owner = { target = scope:bel1111_high_king generate_history = no }
+     set_variable = bel1112_throne_upgraded
+     set_variable = { name = historical_unique_artifact value = yes }
+     set_variable = { name = artifact_succession_title value = title:e_noldor }
+     set_global_variable = { name = bel1111_throne value = this }
+    }
+   }
+   global_var:bel1111_throne ?= {
+    if = {
+     limit = { is_equipped = no scope:bel1111_high_king = { has_royal_court = yes } }
+     equip_artifact_to_owner_replace = yes
+    }
+    if = { limit = { NOT = { has_variable = bel1112_throne_upgraded } }
+     add_artifact_modifier = bel1112_noldor_throne_bonus
+     set_variable = bel1112_throne_upgraded
+    }
+   }
+  }
+ }
+}
+
+bel1111_renew_feanorian_oaths = {
+ if = { limit = { has_global_variable = belalpha35_rescue_settled title:e_noldor.holder ?= { is_landed = yes } }
+  every_living_character = {
+   limit = {
+    is_landed = yes is_independent_ruler = yes
+    bel150_116_oath_elf = yes
+    title:e_noldor.holder ?= { bel150_116_oath_elf = yes }
+    primary_title ?= { has_variable = bel1111_oath_tributary }
+    NOT = { this = title:e_noldor.holder }
+    NOT = { is_tributary_of = title:e_noldor.holder }
+   }
+   bel1111_bind_feanorian = yes
+  }
+ }
+}

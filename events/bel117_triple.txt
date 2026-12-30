@@ -1,0 +1,6 @@
+﻿
+namespace = bel117_triple
+bel117_triple.1 = { type = character_event hidden = yes trigger = { this = character:bel26_melkor is_alive = yes has_title = title:k_bel_angband NOT = { has_global_variable = bel117_triple_started } } immediate = { bel117_triple_start = yes } }
+bel117_triple.2 = { type = character_event hidden = yes trigger = { this = character:bel26_melkor is_alive = yes has_global_variable = bel117_triple_started NOT = { has_global_variable = bel117_triple_finished } } immediate = { bel117_triple_muster_spawn = yes } }
+bel117_triple.3 = { type = character_event hidden = yes trigger = { has_global_variable = bel117_triple_started NOT = { has_global_variable = bel117_triple_finished } } immediate = { bel117_triple_finish = yes } }
+bel117_triple.4 = { type = character_event hidden = yes trigger = { this = character:bel26_melkor is_alive = yes has_global_variable = bel117_triple_started NOT = { has_global_variable = bel117_triple_finished } } immediate = { bel117_triple_deploy = yes } }

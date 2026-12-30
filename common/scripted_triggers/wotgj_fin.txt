@@ -1,0 +1,122 @@
+﻿# Finarfin's crossing after Losgar. All checks use the campaign start.
+wotgj_fin_pending = {
+ this = character:lineoffeanor1
+ is_alive = yes
+ has_character_flag = wotgj_fin_mission
+ NOR = {
+  AND = {
+   any_held_title = { tier = tier_county }
+   NOT = { wotgj_fin_barad_only = yes }
+  }
+  has_character_flag = belalpha33_rescued
+  has_character_flag = belalpha31_maedhros_settlement_decided
+  has_character_flag = belalpha34_arc_closed
+  has_character_flag = belalpha29_barad_settled
+  has_character_flag = bel138_corrupted_by_morgoth
+  has_character_flag = wotgj_fin_abort
+  has_character_flag = wotgj_fin_arrest_blocked
+  has_character_flag = belalpha29_serech_ambush
+  has_global_variable = belalpha33_noldor_settlement
+  has_global_variable = belalpha33_camps_merged
+  has_global_variable = belalpha35_rescue_done
+ }
+}
+
+# The five days between the summons and the rescue must not free a new jailer's prisoner.
+wotgj_fin_rescuable = {
+ character:lineoffeanor1 ?= {
+  is_alive = yes has_character_flag = wotgj_fin_taken_at_serech
+  is_imprisoned_by = character:bel26_melkor
+  NOT = { has_character_flag = belalpha33_rescued }
+ }
+ character:lineoffingolfin1 ?= { is_alive = yes is_imprisoned = no }
+ character:lineoffinwe5 ?= { is_alive = yes has_character_flag = belalpha31_fingolfin_arrived }
+ has_global_variable = bel41_decided
+ NOT = { has_global_variable = belalpha35_rescue_done }
+}
+wotgj_fin_can_pass_crowns = {
+ character:lineoffinwe5 ?= { is_alive = yes is_ruler = yes }
+ title:e_noldor = { OR = { NOT = { exists = holder } holder ?= character:lineoffeanor1 holder ?= character:lineoffinwe5 } }
+ title:k_belalpha33_feanorians = { OR = { NOT = { exists = holder } holder = character:lineoffeanor1 } }
+}
+# An interrupted parley can already have given the heir Barad Eithel.
+# Only this precise old detour can still travel as a landed king.
+wotgj_fin_barad_only = {
+ has_character_flag = wotgj_fin_recalled
+ has_title = title:c_bel_barad_eithel
+ NOT = { any_held_title = { tier = tier_county NOT = { this = title:c_bel_barad_eithel } } }
+}
+wotgj_fin_parley_committed = {
+ this = character:lineoffeanor1
+ has_character_flag = wotgj_fin_mission
+ has_character_flag = belalpha29_accepted_parley
+ character:bel26_melkor ?= { is_alive = yes }
+}
+wotgj_fin_on_mission = {
+ wotgj_fin_pending = yes
+ has_character_flag = belalpha29_accepted_parley
+}
+wotgj_fin_at_serech = {
+ OR = {
+  location ?= province:8228
+  current_travel_plan ?= { current_location = province:8228 }
+ }
+}
+wotgj_fin_interrupted = {
+ this = character:lineoffeanor1
+ has_character_flag = wotgj_fin_abort
+ has_character_flag = wotgj_fin_serech_retry
+ has_character_flag = belalpha29_parley_decided
+ has_character_flag = belalpha31_maedhros_settlement_decided
+ has_character_flag = belalpha29_arrival_announced
+ wotgj_fin_parley_committed = yes
+ bel_pre_exile_bookmark = yes
+ has_global_variable = bel41_ice
+ has_global_variable = bel41_decided
+ has_global_variable = bel39_betrayed
+ has_global_variable = bel47_gothmog_killed_feanor
+ is_ai = yes is_alive = yes is_imprisoned = no is_travelling = no
+ has_title = title:e_noldor
+ has_title = title:c_bel_barad_eithel
+ character:lineoffinwe3 ?= { is_alive = no }
+ character:lineoffinwe5 ?= { is_alive = yes has_character_flag = belalpha31_fingolfin_arrived }
+ character:lineoffingolfin1 ?= { is_alive = yes }
+ character:lineofsauron ?= { is_alive = yes is_imprisoned = no }
+ wotgj_fin_can_pass_crowns = yes
+ NOR = {
+  has_character_flag = wotgj_fin_recalled
+  has_character_flag = belalpha29_serech_ambush
+  has_character_flag = wotgj_fin_taken_at_serech
+  has_character_flag = belalpha33_rescued
+  has_character_flag = bel138_corrupted_by_morgoth
+  has_global_variable = belalpha35_rescue_done
+  has_global_variable = belalpha33_noldor_settlement
+  has_global_variable = belalpha33_camps_merged
+  exists = current_travel_plan
+  any_held_title = { tier = tier_county NOT = { this = title:c_bel_barad_eithel } }
+  any_army = { is_army_in_combat = yes }
+ }
+}
+
+wotgj_fin_open_seat = {
+ title:$DUCHY$ = { OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } } }
+ title:$COUNTY$ = { OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } } }
+ title:$BARONY$ = { OR = { NOT = { exists = holder } holder ?= { is_wastelands = yes } } }
+}
+wotgj_fin_march_available = {
+ is_ai = yes is_alive = yes is_imprisoned = no
+ has_title = title:k_belalpha33_feanorians
+ character:lineoffinwe5 ?= { is_landed = yes has_title = title:e_noldor any_held_title = { tier = tier_county } }
+ OR = {
+  NOT = { any_held_title = { tier = tier_county } }
+  wotgj_fin_barad_only = yes
+ }
+ wotgj_fin_open_seat = { DUCHY = d_bel_himring COUNTY = c_himring BARONY = b_bel_0555 }
+}
+wotgj_fin_holds_march = {
+ this = character:lineoffeanor1 is_alive = yes
+ has_title = title:k_belalpha33_feanorians
+ has_title = title:c_himring
+ has_title = title:d_bel_himring
+ character:lineoffinwe5 ?= { is_alive = yes has_title = title:e_noldor }
+}

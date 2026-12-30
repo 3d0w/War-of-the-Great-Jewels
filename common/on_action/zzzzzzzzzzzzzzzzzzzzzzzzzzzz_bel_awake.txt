@@ -1,0 +1,34 @@
+﻿on_game_start_after_lobby = { on_actions = { bel_awake_start } }
+bel_awake_start = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = {
+  character:bel26_melkor ?= { if = { limit = { is_alive = yes has_legitimacy = yes NOT = { has_character_flag = bel_awake_morgoth_legitimacy } } add_legitimacy = 100000 add_character_flag = bel_awake_morgoth_legitimacy } }
+  if = { limit = { character:bel_awake_fankil ?= { is_alive = yes } }
+   character:bel_awake_fankil = { set_age = character:lineofsauron.age }
+  }
+  bel_awake_hildorien_tech = yes
+  bel_awake_tareg_pact = yes
+ }
+}
+quarterly_playable_pulse = { on_actions = { bel_awake_maintain } }
+bel_awake_maintain = {
+ trigger = { bel1497_early_start_trigger = yes OR = { this = title:k_pal_avari.holder this = title:d_bel_hildorien.holder this = character:bel26_melkor } }
+ effect = {
+  if = { limit = { this = title:k_pal_avari.holder } bel_awake_tareg_pact = yes bel_awake_ermon_pact = yes }
+  if = { limit = { this = title:d_bel_hildorien.holder } bel_awake_fankil_pact = yes }
+ }
+}
+# Global fallback for lost character callbacks. Never start the clock merely
+# because a year has passed, and never fire early on 1 January of year five.
+yearly_global_pulse = { on_actions = { bel_awake_catchup } }
+bel_awake_catchup = {
+ trigger = { bel1497_early_start_trigger = yes NOT = { has_global_variable = bel_awake_fired } }
+ effect = {
+  if = { limit = { NOT = { has_global_variable = bel_first_sunrise_year } } bel137_resolve_dawn = yes }
+  if = { limit = { has_global_variable = bel_first_sunrise_year NOT = { has_global_variable = bel_awake_due_year } }
+   set_global_variable = { name = bel_awake_due_year value = { value = global_var:bel_first_sunrise_year add = 5 } }
+  }
+  # Wait until the year after the scheduled year so this never preempts the fifth anniversary.
+  if = { limit = { has_global_variable = bel_first_sunrise_year has_global_variable = bel_awake_due_year current_year > global_var:bel_awake_due_year } bel_awake_hildorien_tech = yes bel_awake_fire = yes }
+ }
+}

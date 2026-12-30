@@ -1,0 +1,104 @@
+﻿# Template scope. Use the activity owner when the template is drawn for an activity.
+bel125_fallen_eldar_recruit_pool = {
+ trigger_if = {
+  limit = { exists = scope:activity.activity_host }
+  scope:activity.activity_host.culture ?= culture:bel138_fallen_eldar
+ }
+ trigger_else = { root.culture ?= culture:bel138_fallen_eldar }
+}
+
+# The actor is Fankil himself, even when his temporary camp has no capital
+# or is travelling through another culture. Never key this off the whole Umaiar.
+wotgj_pa_fankil_pool = {
+ trigger_if = {
+  limit = { exists = scope:activity.activity_host }
+  scope:activity.activity_host = character:bel_awake_fankil
+ }
+ trigger_else_if = {
+  limit = { exists = scope:host }
+  scope:host = character:bel_awake_fankil
+ }
+ trigger_else = { root = character:bel_awake_fankil }
+ character:bel_awake_fankil ?= { is_alive = yes }
+}
+
+# All eight repopulation templates already use this for every culture candidate.
+bel125_angband_recruit_pool = {
+ OR = {
+  bel125_fallen_eldar_recruit_pool = yes
+  wotgj_pa_fankil_pool = yes
+ }
+}
+
+# Only templates or invalid copies of the restricted culture can use this fallback.
+# An ordinary historical Sindar joining this court is never sent here.
+bel125_unlisted_fallen_recruit = {
+ is_ai = yes
+ is_ruler = no
+ is_from_ruler_designer = no
+ NOR = {
+  has_character_flag = bel126_pre_corruption_courtier
+  exists = mother
+  exists = father
+  has_character_flag = bel138_corrupted_by_morgoth
+  has_character_flag = bel1490_historical_character
+  has_character_flag = is_historical
+  has_variable = bel138_original_culture
+ }
+}
+
+# For new recruits and the narrow one-off repair below. Never on a court transfer.
+wotgj_pa_fankil_new_recruit = {
+ # Keep the named officers of the new stock out of the generic Orc pool.
+ NOT = { has_character_flag = wpc_goblin_officer }
+ bel125_unlisted_fallen_recruit = yes
+ is_imprisoned = no
+ is_married = no
+ is_betrothed = no
+ is_concubine = no
+ NOR = {
+  this = character:bel_awake_fankil
+  has_character_flag = has_scripted_appearance
+  has_trait = maiar
+  has_trait = valar
+  any_child = { always = yes }
+  any_sibling = { always = yes }
+ }
+}
+
+# In after_creation a real employer has priority over the event host.
+wotgj_pa_fankil_recruit_target = {
+ trigger_if = {
+  limit = { exists = employer }
+  employer = character:bel_awake_fankil
+  employer = { is_alive = yes }
+ }
+ trigger_else = { wotgj_pa_fankil_pool = yes }
+}
+
+# Only the holder has to be checked, not every court on the map.
+bel126_is_fallen_court = {
+ is_alive = yes
+ is_ruler = yes
+ culture = culture:bel138_fallen_eldar
+}
+
+# These checks run in a courtier/guest scope. Genuine arrivals and families
+# have to remain distinct from the anonymous replacements created by CK3.
+bel126_bad_court_recruit = {
+ OR = {
+  culture = culture:bel138_fallen_eldar
+  AND = {
+   culture = culture:sindar
+   is_courtier_of = scope:bel126_corrupt_employer
+   is_lowborn = yes
+   faith = scope:bel126_corrupt_employer.faith
+   faith_is_evil = yes
+   NOT = { has_character_flag = bel126_existing_sinda }
+  }
+ }
+ bel125_unlisted_fallen_recruit = yes
+ is_imprisoned = no
+ is_married = no
+ NOT = { any_child = { always = yes } }
+}

@@ -1,0 +1,56 @@
+﻿# Province hooks. Do not replace RiE's own effects or Moria catalysts.
+on_building_started = { on_actions = { wpc_construction_start } }
+on_building_cancelled = { on_actions = { wpc_construction_cancel } }
+on_building_completed = { on_actions = { wpc_construction_finish } }
+
+# One construction slot per province. Only a genuine build in progress gets a
+# snapshot. No scan of the map, no points for an instant add_building command.
+wpc_construction_start = {
+	trigger = {
+		OR = {
+			has_variable = wpc_construction_payer
+			AND = {
+				exists = scope:character
+				scope:character = { wpc_participant = yes }
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_variable = wpc_construction_payer }
+			wpc_construction_clear = yes
+		}
+		if = {
+			limit = {
+				has_ongoing_construction = yes
+				exists = scope:character
+				scope:character = { wpc_participant = yes }
+			}
+			set_variable = { name = wpc_construction_payer value = scope:character }
+			wpc_construction_snapshot = yes
+		}
+	}
+}
+
+wpc_construction_cancel = {
+	trigger = { has_variable = wpc_construction_payer }
+	effect = { wpc_construction_clear = yes }
+}
+
+# RiE cannot scope to the completed building. Look for an actual new military
+# line or a higher tier than at start. One completed project = at most one award.
+wpc_construction_finish = {
+	trigger = { has_variable = wpc_construction_payer }
+	effect = {
+		if = {
+			limit = {
+				exists = scope:character
+				scope:character = var:wpc_construction_payer
+				scope:character = { wpc_participant = yes }
+				wpc_construction_advanced = yes
+			}
+			scope:character = { wpc_record_move = { KIND = works POINTS = 3 } }
+		}
+		wpc_construction_clear = yes
+	}
+}

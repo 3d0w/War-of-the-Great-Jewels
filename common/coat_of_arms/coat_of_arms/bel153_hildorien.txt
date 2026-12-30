@@ -1,0 +1,66 @@
+﻿k_bel_hildorien = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 40 48 78 }
+ color2 = light_gold
+ color3 = white
+ colored_emblem = {
+  texture = "ce_edain_sun_01.dds"
+  color1 = rgb { 248 189 80 }
+  color2 = rgb { 234 127 43 }
+  color3 = rgb { 234 127 43 }
+  instance = { position = { 0.5 0.4 } scale = { 0.67 0.67 } depth = 2.01 }
+ }
+ colored_emblem = {
+  texture = "ce_cc_mountains_01.dds"
+  color1 = rgb { 252 240 193 }
+  color2 = rgb { 131 69 55 }
+  color3 = rgb { 131 69 55 }
+  instance = { position = { 0.5 0.63 } scale = { 0.84 0.84 } depth = 3.01 }
+ }
+}
+d_bel_taurondo = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 34 72 61 }
+ color2 = light_gold
+ color3 = white
+ colored_emblem = {
+  texture = "ce_cc_mountains_01.dds"
+  color1 = rgb { 140 184 131 }
+  color2 = rgb { 252 240 193 }
+  color3 = rgb { 252 240 193 }
+  instance = { position = { 0.5 0.53 } scale = { 0.85 0.85 } depth = 2.01 }
+ }
+ colored_emblem = {
+  texture = "ce_star_06.dds"
+  color1 = rgb { 248 189 80 }
+  color2 = rgb { 252 240 193 }
+  color3 = rgb { 252 240 193 }
+  instance = { position = { 0.5 0.245 } scale = { 0.185 0.185 } depth = 3.01 }
+ }
+}
+d_bel_hyarnande = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 132 54 38 }
+ color2 = light_gold
+ color3 = white
+ colored_emblem = {
+  texture = "ce_cc_river_tree_01.dds"
+  color1 = rgb { 248 189 80 }
+  color2 = rgb { 252 240 193 }
+  color3 = rgb { 252 240 193 }
+  instance = { position = { 0.5 0.48 } scale = { 0.81 0.81 } depth = 2.01 }
+ }
+}
+d_bel_anduramar = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 46 91 91 }
+ color2 = light_gold
+ color3 = white
+ colored_emblem = {
+  texture = "ce_edain_sun_01.dds"
+  color1 = rgb { 252 240 193 }
+  color2 = rgb { 248 189 80 }
+  color3 = rgb { 248 189 80 }
+  instance = { position = { 0.5 0.475 } scale = { 0.72 0.72 } depth = 2.01 }
+ }
+}

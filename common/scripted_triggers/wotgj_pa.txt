@@ -1,0 +1,65 @@
+﻿wotgj_pa_bookmarks = {
+ bel_pre_exile_bookmark = yes
+ has_dlc_feature = roads_to_power
+}
+wotgj_pa_return_pending = {
+ wotgj_pa_bookmarks = yes
+ has_global_variable = wotgj_pa_found
+ NOR = { has_global_variable = wotgj_pa_home has_global_variable = bel_awake_fired }
+}
+wotgj_pa_busy = {
+ is_alive = yes is_ruler = no
+ NOT = { bel133_available_at_camp = yes }
+}
+wotgj_pa_dru_pending = {
+ wotgj_pa_bookmarks = yes
+ has_global_variable = wotgj_pa_home
+ has_global_variable = wotgj_pa_announced
+ NOT = { has_global_variable = wotgj_pa_dru_decided }
+}
+wotgj_pa_couple = {
+ wotgj_pa_bookmarks = yes has_global_variable = wotgj_pa_home
+ is_alive = yes
+ OR = {
+  AND = { exists = global_var:wotgj_pa_mother_ermon this = global_var:wotgj_pa_mother_ermon global_var:wotgj_pa_father_ermon ?= { is_alive = yes is_spouse_of = prev } }
+  AND = { exists = global_var:wotgj_pa_mother_elmir this = global_var:wotgj_pa_mother_elmir global_var:wotgj_pa_father_elmir ?= { is_alive = yes is_spouse_of = prev } }
+ }
+}
+
+wotgj_pa_dispatch_pending = {
+ wotgj_pa_bookmarks = yes has_global_variable = wotgj_pa_home
+ NOT = { has_global_variable = wotgj_pa_ordered }
+ character:bel26_melkor ?= { is_alive = yes is_landed = yes exists = capital_province }
+ character:bel_awake_fankil ?= { is_alive = yes is_ruler = no }
+}
+
+wotgj_pa_can_lead = {
+ wpc_pa_free_companion = yes
+ is_adult = yes
+ has_global_variable = wotgj_pa_disbanded
+ NOT = { has_character_flag = wotgj_pa_released }
+}
+
+# Use the actual holder. Some uncolonised baronies have no holder.
+wotgj_pa_free_title = {
+ OR = {
+  NOT = { exists = holder }
+  holder ?= character:k_wastelands_holder
+  holder ?= { OR = { is_wastelands = yes has_government = wastelands_government } }
+ }
+}
+wotgj_pa_is_seated = {
+ is_alive = yes
+ exists = var:wotgj_pa_seat
+ has_title = var:wotgj_pa_seat
+}
+wotgj_pa_pair_ready = {
+ global_var:wotgj_pa_father_elmir ?= {
+  wotgj_pa_is_seated = yes
+  has_title = title:d_bel_hildorien
+ }
+ global_var:wotgj_pa_father_ermon ?= {
+  wotgj_pa_is_seated = yes
+  liege ?= global_var:wotgj_pa_father_elmir
+ }
+}

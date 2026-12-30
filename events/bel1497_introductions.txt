@@ -1,0 +1,45 @@
+namespace = bel1497_intro
+bel1497_intro.1 = {
+ type = character_event
+ title = bel1497_intro.1.t
+ desc = bel1497_intro.1.desc
+ theme = orcs
+ left_portrait = { character = root animation = personality_bold }
+ lower_left_portrait = { character = character:lineofsauron }
+ trigger = {
+  game_start_date = 4972.1.1
+  is_ai = no
+  is_alive = yes
+  this = character:bel26_melkor
+  NOT = { has_character_flag = bel1497_intro_seen }
+ }
+ immediate = { add_character_flag = bel1497_intro_seen }
+ option = { name = bel1497_intro.1.a }
+}
+bel1497_intro.2 = {
+ type = character_event theme = elven
+ title = belalpha22_intro.t desc = belalpha22_intro.desc
+ override_background = { reference = docks_elven }
+ left_portrait = { character = character:lineoffinwe1 }
+ right_portrait = { character = character:bel26_melkor animation = personality_bold }
+ lower_left_portrait = { character = character:lineoffinwe5 animation = personality_honorable }
+ trigger = { game_start_date = 4972.1.1 this = character:lineoffinwe3 is_alive = yes is_landless_adventurer = yes NOT = { has_character_flag = belalpha22_story_started } }
+ immediate = { add_character_flag = belalpha22_story_started add_character_flag = bel1497_intro_seen belalpha23_feanor_succession = yes }
+ option = { name = belalpha22_intro.a ai_chance = { base = 100 } hidden_effect = { bel115_helcaraxe_grudge_effect = yes belalpha22_start_journey = yes } }
+}
+bel1497_intro.3 = {
+ type = character_event
+ title = bel1497_intro.3.t
+ desc = bel1497_intro.3.desc
+ theme = elven
+ left_portrait = { character = root animation = personality_honorable }
+ lower_left_portrait = { character = character:lineoffinwe3 }
+ trigger = {
+  game_start_date = 4972.1.1
+  is_alive = yes
+  this = character:lineoffinwe5
+  NOT = { has_character_flag = bel1497_intro_seen }
+ }
+ immediate = { add_character_flag = bel1497_intro_seen }
+ option = { name = bel1497_intro.3.a ai_chance = { base = 100 } custom_tooltip = bel1113_crossing_forecast_tt belalpha31_fingolfin_travel = yes }
+}

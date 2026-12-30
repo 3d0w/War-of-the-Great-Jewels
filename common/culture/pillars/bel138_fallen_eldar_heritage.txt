@@ -1,0 +1,49 @@
+﻿
+heritage_bel138_fallen_eldar = {
+	type = heritage
+	parameters = {
+		heritage_group_elven = yes
+		is_elven_heritage = yes
+  is_fallen_elven_heritage = yes
+  less_likely_to_promote_culture = yes
+  bel138_no_culture_spread = yes
+  cannot_convert_to_local_culture = yes
+  uses_orcish_buildings = yes
+		ai_romance_scheme_increase = yes #Need to romance to marry
+	}
+	character_modifier = {
+		life_expectancy = 28000
+		years_of_fertility = 13000
+		attraction_opinion = 20
+		negate_health_penalty_add = 10
+		health = 10
+		epidemic_resistance = 100
+		# stress_gain_mult = -0.5
+		diplomatic_range_mult = 0.5
+
+		monthly_lifestyle_xp_gain_mult = -0.75
+		monthly_prestige_gain_mult = -0.3
+		monthly_piety_gain_mult = -0.3
+		faith_creation_piety_cost_mult = 0.5
+		prowess = 3
+
+		cultural_head_fascination_mult = -0.5
+		deep_forest_travel_danger = deep_forest_high_danger_reduction
+		forest_travel_danger = forest_high_danger_reduction
+		mallorn_forest_travel_danger = mallorn_forest_high_danger_reduction
+		character_travel_speed_mult = 1.5
+		# rf_forcesofevil_opinion = -500
+		halls_advantage = -10
+
+		enemy_hostile_scheme_success_chance_max_add = -70
+	}
+	culture_modifier = {
+		mercenary_count_mult = -10
+	}
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_bel138_fallen_eldar
+		}
+	}
+	audio_parameter = european
+}

@@ -1,0 +1,22 @@
+﻿bel1497_balrog = {
+ type = belalpha16_balrog_base
+ can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+ stack = 1
+ damage = 100000
+ toughness = 157500
+ pursuit = 12500
+ screen = 375
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ counters = { heavy_infantry = 5 archers = 5 pikemen = 5 heavy_cavalry = 5 light_cavalry = 5 skirmishers = 5 monster = 5 }
+ allowed_in_hired_troops = no
+ icon = bel1497_balrog
+ illustration = { reference = bel1497_balrog }
+
+ terrain_bonus = {
+  halls = { damage = 40000 toughness = 63000 }
+  caverns = { damage = 40000 toughness = 63000 }
+ }
+}

@@ -1,0 +1,74 @@
+﻿bel117_rabble_falas = {
+ special_recruit_only = yes
+ max_sub_regiments = 250
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ type = skirmishers
+ stack = 400
+ damage = 6
+ toughness = 13
+ pursuit = 0
+ screen = 0
+ terrain_bonus = {
+  desert_mountains = { damage = -2 toughness = -4 }
+  red_desert = { damage = -2 toughness = -4 }
+  desert = { damage = -2 toughness = -4 }
+  dune_sea = { damage = -4 toughness = -8 }
+  volcanic_plains = { damage = 2 toughness = 4 }
+ }
+ allowed_in_hired_troops = no
+ icon = orc_rabble
+ illustration = { reference = orc_rabble }
+}
+
+bel117_rabble_doriath = {
+ special_recruit_only = yes
+ max_sub_regiments = 250
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ type = skirmishers
+ stack = 400
+ damage = 6
+ toughness = 13
+ pursuit = 0
+ screen = 0
+ terrain_bonus = {
+  desert_mountains = { damage = -2 toughness = -4 }
+  red_desert = { damage = -2 toughness = -4 }
+  desert = { damage = -2 toughness = -4 }
+  dune_sea = { damage = -4 toughness = -8 }
+  volcanic_plains = { damage = 2 toughness = 4 }
+ }
+ allowed_in_hired_troops = no
+ icon = orc_rabble
+ illustration = { reference = orc_rabble }
+}
+
+bel117_rabble_ossiriand = {
+ special_recruit_only = yes
+ max_sub_regiments = 250
+ buy_cost = { gold = 0 }
+ low_maintenance_cost = { gold = 0 }
+ high_maintenance_cost = { gold = 0 }
+ provision_cost = 0
+ type = skirmishers
+ stack = 400
+ damage = 6
+ toughness = 13
+ pursuit = 0
+ screen = 0
+ terrain_bonus = {
+  desert_mountains = { damage = -2 toughness = -4 }
+  red_desert = { damage = -2 toughness = -4 }
+  desert = { damage = -2 toughness = -4 }
+  dune_sea = { damage = -4 toughness = -8 }
+  volcanic_plains = { damage = 2 toughness = 4 }
+ }
+ allowed_in_hired_troops = no
+ icon = orc_rabble
+ illustration = { reference = orc_rabble }
+}

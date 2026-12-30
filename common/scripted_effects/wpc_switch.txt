@@ -1,0 +1,24 @@
+﻿# Fankil, on signing the oaths. Broadcast once, even when travel has
+# several completion callbacks. Do not enrol the audience in either pact.
+wpc_announce_oaths = {
+ if = {
+  limit = {
+   wotgj_pa_bookmarks = yes
+   has_global_variable = wpc_oath
+   has_global_variable = wpc_active
+   NOT = { has_global_variable = wpc_oath_announced }
+  }
+  set_global_variable = wpc_oath_announced
+  # Compatibility for a save between the old settlement and the oaths.
+  character:bel_awake_fankil ?= {
+   if = {
+    limit = { is_alive = yes has_character_flag = wotgj_pa_echo_settled wpc_is_dark_leader = yes }
+    wpc_fankil_arrival_gold = yes
+   }
+  }
+  every_player = {
+   limit = { is_alive = yes is_ai = no }
+   trigger_event = wpc.4
+  }
+ }
+}

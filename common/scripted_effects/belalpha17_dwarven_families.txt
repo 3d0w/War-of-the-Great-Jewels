@@ -1,0 +1,58 @@
+belalpha17_dwarven_families = {
+ if = { limit = { bel1497_early_start_trigger = yes }
+ character:lineofdurinI = { if = { limit = { is_alive = yes }
+  if = { limit = { is_married = no character:belalpha17_1_wife = { is_alive = yes is_married = no } } add_spouse = character:belalpha17_1_wife }
+ } }
+ character:belalpha17_1_wife = { if = { limit = { is_alive = yes is_ruler = no character:lineofdurinI = { is_alive = yes } } character:lineofdurinI = { add_courtier = prev } } }
+ character:belalpha17_1_son = { if = { limit = { is_alive = yes is_ruler = no character:lineofdurinI = { is_alive = yes } } character:lineofdurinI = { add_courtier = prev } } }
+ character:belalpha17_1_daughter_in_law = { if = { limit = { is_alive = yes is_ruler = no character:lineofdurinI = { is_alive = yes } } character:lineofdurinI = { add_courtier = prev } } }
+ character:belalpha17_1_grandson = { if = { limit = { is_alive = yes is_ruler = no character:lineofdurinI = { is_alive = yes } } character:lineofdurinI = { add_courtier = prev } } }
+ character:lineofuri0e = { if = { limit = { is_alive = yes }
+  if = { limit = { is_married = no character:lineofuri0f = { is_alive = yes is_married = no } } add_spouse = character:lineofuri0f }
+ } }
+ character:lineofuri0f = { if = { limit = { is_alive = yes is_ruler = no character:lineofuri0e = { is_alive = yes } } character:lineofuri0e = { add_courtier = prev } } }
+ character:belalpha17_2_son = { if = { limit = { is_alive = yes is_ruler = no character:lineofuri0e = { is_alive = yes } } character:lineofuri0e = { add_courtier = prev } } }
+ character:belalpha17_2_daughter_in_law = { if = { limit = { is_alive = yes is_ruler = no character:lineofuri0e = { is_alive = yes } } character:lineofuri0e = { add_courtier = prev } } }
+ character:belalpha17_2_grandson = { if = { limit = { is_alive = yes is_ruler = no character:lineofuri0e = { is_alive = yes } } character:lineofuri0e = { add_courtier = prev } } }
+ character:lineofdwalin1 = { if = { limit = { is_alive = yes }
+  if = { limit = { is_married = no character:lineofdwalin2 = { is_alive = yes is_married = no } } add_spouse = character:lineofdwalin2 }
+ } }
+ character:lineofdwalin2 = { if = { limit = { is_alive = yes is_ruler = no character:lineofdwalin1 = { is_alive = yes } } character:lineofdwalin1 = { add_courtier = prev } } }
+ character:belalpha17_3_son = { if = { limit = { is_alive = yes is_ruler = no character:lineofdwalin1 = { is_alive = yes } } character:lineofdwalin1 = { add_courtier = prev } } }
+ character:belalpha17_3_daughter_in_law = { if = { limit = { is_alive = yes is_ruler = no character:lineofdwalin1 = { is_alive = yes } } character:lineofdwalin1 = { add_courtier = prev } } }
+ character:belalpha17_3_grandson = { if = { limit = { is_alive = yes is_ruler = no character:lineofdwalin1 = { is_alive = yes } } character:lineofdwalin1 = { add_courtier = prev } } }
+ character:lineofsindri0e = { if = { limit = { is_alive = yes }
+  if = { limit = { is_married = no character:lineofsindri0f = { is_alive = yes is_married = no } } add_spouse = character:lineofsindri0f }
+ } }
+ character:lineofsindri0f = { if = { limit = { is_alive = yes is_ruler = no character:lineofsindri0e = { is_alive = yes } } character:lineofsindri0e = { add_courtier = prev } } }
+ character:belalpha17_4_son = { if = { limit = { is_alive = yes is_ruler = no character:lineofsindri0e = { is_alive = yes } } character:lineofsindri0e = { add_courtier = prev } } }
+ character:belalpha17_4_daughter_in_law = { if = { limit = { is_alive = yes is_ruler = no character:lineofsindri0e = { is_alive = yes } } character:lineofsindri0e = { add_courtier = prev } } }
+ character:belalpha17_4_grandson = { if = { limit = { is_alive = yes is_ruler = no character:lineofsindri0e = { is_alive = yes } } character:lineofsindri0e = { add_courtier = prev } } }
+ character:lineofthulin0e = { if = { limit = { is_alive = yes }
+  if = { limit = { is_married = no character:lineofthulin0f = { is_alive = yes is_married = no } } add_spouse = character:lineofthulin0f }
+ } }
+ character:lineofthulin0f = { if = { limit = { is_alive = yes is_ruler = no character:lineofthulin0e = { is_alive = yes } } character:lineofthulin0e = { add_courtier = prev } } }
+ character:belalpha17_5_son = { if = { limit = { is_alive = yes is_ruler = no character:lineofthulin0e = { is_alive = yes } } character:lineofthulin0e = { add_courtier = prev } } }
+ character:belalpha17_5_daughter_in_law = { if = { limit = { is_alive = yes is_ruler = no character:lineofthulin0e = { is_alive = yes } } character:lineofthulin0e = { add_courtier = prev } } }
+ character:belalpha17_5_grandson = { if = { limit = { is_alive = yes is_ruler = no character:lineofthulin0e = { is_alive = yes } } character:lineofthulin0e = { add_courtier = prev } } }
+ character:lineofthrar0e = { if = { limit = { is_alive = yes }
+  if = { limit = { is_married = no character:lineofthrar0f = { is_alive = yes is_married = no } } add_spouse = character:lineofthrar0f }
+ } }
+ character:lineofthrar0f = { if = { limit = { is_alive = yes is_ruler = no character:lineofthrar0e = { is_alive = yes } } character:lineofthrar0e = { add_courtier = prev } } }
+ character:belalpha17_6_son = { if = { limit = { is_alive = yes is_ruler = no character:lineofthrar0e = { is_alive = yes } } character:lineofthrar0e = { add_courtier = prev } } }
+ character:belalpha17_6_daughter_in_law = { if = { limit = { is_alive = yes is_ruler = no character:lineofthrar0e = { is_alive = yes } } character:lineofthrar0e = { add_courtier = prev } } }
+ character:belalpha17_6_grandson = { if = { limit = { is_alive = yes is_ruler = no character:lineofthrar0e = { is_alive = yes } } character:lineofthrar0e = { add_courtier = prev } } }
+ character:lineofbavor0e = { if = { limit = { is_alive = yes }
+  if = { limit = { is_married = no character:lineofbavor0f = { is_alive = yes is_married = no } } add_spouse = character:lineofbavor0f }
+ } }
+ character:lineofbavor0f = { if = { limit = { is_alive = yes is_ruler = no character:lineofbavor0e = { is_alive = yes } } character:lineofbavor0e = { add_courtier = prev } } }
+ character:belalpha17_7_son = { if = { limit = { is_alive = yes is_ruler = no character:lineofbavor0e = { is_alive = yes } } character:lineofbavor0e = { add_courtier = prev } } }
+ character:belalpha17_7_daughter_in_law = { if = { limit = { is_alive = yes is_ruler = no character:lineofbavor0e = { is_alive = yes } } character:lineofbavor0e = { add_courtier = prev } } }
+ character:belalpha17_7_grandson = { if = { limit = { is_alive = yes is_ruler = no character:lineofbavor0e = { is_alive = yes } } character:lineofbavor0e = { add_courtier = prev } } }
+ character:belalpha11_eldran = { if = { limit = { is_alive = yes }
+  if = { limit = { is_married = no character:belalpha17_8_wife = { is_alive = yes is_married = no } } add_spouse = character:belalpha17_8_wife }
+ } }
+ character:belalpha17_8_wife = { if = { limit = { is_alive = yes is_ruler = no character:belalpha11_eldran = { is_alive = yes } } character:belalpha11_eldran = { add_courtier = prev } } }
+ character:belalpha17_8_son = { if = { limit = { is_alive = yes is_ruler = no character:belalpha11_eldran = { is_alive = yes } } character:belalpha11_eldran = { add_courtier = prev } } }
+ }
+}

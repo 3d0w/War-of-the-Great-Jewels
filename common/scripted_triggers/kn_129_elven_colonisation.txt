@@ -1,0 +1,35 @@
+﻿# Character scope. Hope is checked on founding, never on inheritance.
+kn_can_found_elven_halls = {
+ kn_can_hold_elven_halls = yes
+ custom_tooltip = {
+  text = elven_colonize_hope_level
+  trigger_if = {
+   limit = { is_landless_adventurer = yes }
+   trigger_if = { limit = { save_temporary_scope_as = kn_camp_owner } }
+   any_character_situation = {
+    any_situation_sub_region = {
+     situation_sub_region_has_county = scope:kn_camp_owner.domicile.domicile_location.county
+     OR = {
+      sub_region_current_phase = situation_elven_thriving
+      sub_region_current_phase = situation_elven_renewing
+      sub_region_current_phase = situation_elven_enduring
+     }
+    }
+   }
+  }
+  trigger_else = { has_medium_hope_or_higher = yes }
+ }
+}
+
+# Province. The ordinary random events can also upgrade a colony or grant it to a settler.
+kn_event_settlement_candidate = {
+ has_holding_type = settlement_holding
+ trigger_if = {
+  limit = { terrain = halls root = { kn_can_hold_elven_halls = yes } }
+  is_county_capital = yes
+  root = { kn_can_found_elven_halls = yes }
+  has_building = settlement_03
+  has_building_with_flag = { flag = obstacle count = 0 }
+  county = { development_level >= 3 }
+ }
+}

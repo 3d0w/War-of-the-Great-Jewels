@@ -1,0 +1,21 @@
+﻿on_death = { on_actions = { belalpha40_sauron_death bel115_morgoth_death } }
+belalpha40_sauron_death = {
+ trigger = { bel1497_early_start_trigger = yes this = character:lineofsauron }
+ effect = { if = { limit = { NOT = { has_global_variable = belalpha40_sauron_death_announced } }
+  set_global_variable = { name = belalpha40_sauron_death_announced value = yes }
+  every_player = { trigger_event = { id = belalpha40.10 days = 1 } }
+ } }
+}
+
+bel115_morgoth_death = {
+ trigger = { bel1497_early_start_trigger = yes this = character:bel26_melkor NOT = { has_character_flag = bel1490_morgoth_disappeared } NOT = { has_global_variable = bel115_second_age_year } }
+ effect = {
+  set_global_variable = { name = bel115_second_age_year value = current_year }
+  if = { limit = { NOR = { has_global_variable = belalpha41_fall_dispatched has_global_variable = bel_formenos_duel_running has_global_variable = bel_formenos_feanor_victory } } every_player = { trigger_event = belalpha40.12 } }
+ }
+}
+quarterly_playable_pulse = { on_actions = { bel115_mistrand_pulse } }
+bel115_mistrand_pulse = {
+ trigger = { this = title:c_mistrand.holder }
+ effect = { bel115_restore_mistrand_tribute = yes }
+}

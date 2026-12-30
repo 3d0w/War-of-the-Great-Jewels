@@ -1,0 +1,8 @@
+﻿# Character modifier. These three infantry classes include both Temple
+# hosts. No cavalry, archers or siege weapons receive this training.
+wpc_temple_host_iron = {
+ icon = martial_positive
+ heavy_infantry_toughness_mult = 0.10
+ pikemen_toughness_mult = 0.10
+ skirmishers_toughness_mult = 0.10
+}

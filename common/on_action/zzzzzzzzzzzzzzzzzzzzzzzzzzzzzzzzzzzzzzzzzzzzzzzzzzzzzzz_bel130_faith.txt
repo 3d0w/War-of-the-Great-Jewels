@@ -1,0 +1,65 @@
+﻿on_game_start_after_lobby = { on_actions = { bel130_foundations_faith } }
+
+bel130_foundations_faith = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } }
+ effect = {
+  every_living_character = {
+   limit = { OR = { culture = culture:laiquendi culture = culture:sirrandrai this = character:lineoflenwe3 this = character:lineofbornmir1 } NOT = { faith = faith:faith_nandorin } }
+   set_character_faith = faith:faith_nandorin
+  }
+  every_county = {
+   limit = {
+    OR = { culture = culture:laiquendi culture = culture:sirrandrai holder ?= { OR = { culture = culture:laiquendi culture = culture:sirrandrai this = character:lineoflenwe3 this = character:lineofbornmir1 } } }
+    NOT = { faith = faith:faith_nandorin }
+   }
+   set_county_faith = faith:faith_nandorin
+  }
+  if = { limit = { OR = { game_start_date = 4972.1.1 game_start_date = 5118.3.20 } }
+   character:lineoffinwe3 ?= {
+    if = { limit = { is_alive = yes }
+     if = { limit = { NOT = { faith = faith:faith_arimaite_creed } } set_character_faith = faith:faith_arimaite_creed }
+     every_held_county = {
+      limit = { NOT = { faith = faith:faith_arimaite_creed } }
+      set_county_faith = faith:faith_arimaite_creed
+     }
+    }
+   }
+   character:lineoffeanor3 ?= {
+    if = { limit = { is_alive = yes }
+     if = { limit = { NOT = { faith = faith:faith_arimaite_creed } } set_character_faith = faith:faith_arimaite_creed }
+     every_held_county = {
+      limit = { NOT = { faith = faith:faith_arimaite_creed } }
+      set_county_faith = faith:faith_arimaite_creed
+     }
+    }
+   }
+   character:lineoffeanor4 ?= {
+    if = { limit = { is_alive = yes }
+     if = { limit = { NOT = { faith = faith:faith_arimaite_creed } } set_character_faith = faith:faith_arimaite_creed }
+     every_held_county = {
+      limit = { NOT = { faith = faith:faith_arimaite_creed } }
+      set_county_faith = faith:faith_arimaite_creed
+     }
+    }
+   }
+   character:lineoffeanor6 ?= {
+    if = { limit = { is_alive = yes }
+     if = { limit = { NOT = { faith = faith:faith_arimaite_creed } } set_character_faith = faith:faith_arimaite_creed }
+     every_held_county = {
+      limit = { NOT = { faith = faith:faith_arimaite_creed } }
+      set_county_faith = faith:faith_arimaite_creed
+     }
+    }
+   }
+   character:lineoffinarfin5 ?= {
+    if = { limit = { is_alive = yes }
+     if = { limit = { NOT = { faith = faith:faith_arimaite_creed } } set_character_faith = faith:faith_arimaite_creed }
+     every_held_county = {
+      limit = { NOT = { faith = faith:faith_arimaite_creed } }
+      set_county_faith = faith:faith_arimaite_creed
+     }
+    }
+   }
+  }
+ }
+}

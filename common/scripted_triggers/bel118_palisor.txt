@@ -1,0 +1,52 @@
+﻿bel118_ulfang_war = {
+ OR = {
+  AND = { is_attacker = character:bel26_melkor is_defender = character:lineoffeanor1 }
+  AND = { is_defender = character:bel26_melkor is_attacker = character:lineoffeanor1 }
+ }
+}
+bel119_ulfang_head = {
+ is_alive = yes
+ has_title = title:c_bel_0030
+ OR = { house = house:house_bel_awake_house_ulfang has_character_flag = bel118_ulfang_oath this = global_var:bel_awake_ulfang }
+}
+
+bel118_edain_seat = {
+ OR = {
+  bel_awake_empty_title = yes
+  AND = { always = $COUNTY_ONLY$ holder = scope:bel118_patron }
+ }
+ title:$COUNTY$ = { bel_awake_empty_title = yes }
+ NOT = { any_de_jure_county = { holder = scope:bel118_patron } }
+}
+bel119_edain_can_visit = {
+ is_available_adult = yes
+ is_landless_adventurer = yes
+ exists = domicile
+ var:bel119_edain_lord ?= {
+  is_alive = yes
+  is_landed = yes
+  exists = capital_province
+  primary_title.tier >= tier_duchy
+ }
+}
+bel119_edain_audience_ready = {
+ is_alive = yes
+ var:bel119_edain_petitioner ?= {
+  is_alive = yes
+  is_landless_adventurer = yes
+  has_variable = bel119_edain_at_court
+ }
+}
+
+wpc_pa_edain_patron_lost = {
+ has_global_variable = wotgj_pa_disbanded
+ OR = {
+  NOT = { var:bel119_edain_lord ?= { is_alive = yes } }
+  var:bel119_edain_lord ?= { is_landed = no is_landless_adventurer = no }
+  AND = {
+   var:bel_palisor_home ?= title:c_bel_0057
+   var:bel119_edain_lord ?= { is_landed = yes primary_title.tier <= tier_duchy }
+  }
+  var:bel119_edain_lord ?= { is_landed = yes primary_title.tier < tier_duchy }
+ }
+}

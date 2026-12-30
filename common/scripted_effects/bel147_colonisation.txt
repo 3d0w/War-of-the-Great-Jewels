@@ -1,0 +1,21 @@
+﻿# Character scope. All adjacent wilderness, including halls and open plains.
+# Shared between the yearly AI event and the conqueror's story cycle.
+bel147_add_fallen_frontier = {
+	every_sub_realm_county = {
+		every_title_to_title_neighboring_and_across_water_county = {
+			limit = {
+				is_wastelands = yes
+				NOR = {
+					holder = $RULER$
+					has_county_modifier = block_settlement_ability
+					is_in_list = adjacent_wastelands
+				}
+				trigger_if = {
+					limit = { title:c_throne_of_erebor.title_province = { has_building = smaug } }
+					NOT = { title_province = { has_building = smaug_desolation } }
+				}
+			}
+			add_to_list = adjacent_wastelands
+		}
+	}
+}

@@ -1,0 +1,173 @@
+﻿bel1203_spawn_thingol_host = {
+ add_character_flag = bel126_issued_host
+ set_variable = { name = bel126_issue_hir_hathol value = { value = 10000 multiply = bel33_good_host_factor round = yes } }
+ set_variable = { name = bel126_issue_marchwardens value = { value = 10000 multiply = bel33_good_host_factor round = yes } }
+ spawn_army = {
+    location = capital_province
+    save_scope_as = bel34_new_host
+    name = bel124_host_thingol
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = hir_hathol men = var:bel126_issue_hir_hathol }
+    men_at_arms = { type = marchwardens men = var:bel126_issue_marchwardens }
+   }
+ bel34_remember_host = yes
+}
+bel_exile21_muster_princes = {
+ character:lineoffinwe5 ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { has_character_flag = bel1203_received_host }
+    bel_pre_exile_bookmark = yes
+   }
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_noldor_swordsmen value = bel33_tirion_swords }
+   set_variable = { name = bel126_issue_noldor_cavalry value = bel33_tirion_cavalry }
+   spawn_army = {
+    save_scope_as = bel_exile21_starting_army
+    location = capital_province
+    name = bel1497_fingolfin_host
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = noldor_swordsmen men = var:bel126_issue_noldor_swordsmen }
+    men_at_arms = { type = noldor_cavalry men = var:bel126_issue_noldor_cavalry }
+   }
+   scope:bel_exile21_starting_army ?= { every_army_maa_regiment = { bel_exile21_track_regiment = yes } }
+   add_character_flag = bel33_scaled_tirion
+   bel_exile21_calibrate = { TYPE = swords UNIT = noldor_swordsmen INITIAL = bel33_issued_tirion_swords }
+   bel_exile21_calibrate = { TYPE = cavalry UNIT = noldor_cavalry INITIAL = bel33_issued_tirion_cavalry }
+   add_character_flag = bel1203_received_host
+  }
+ }
+ character:lineoffinwe3 ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { has_character_flag = bel1203_received_host }
+    bel_pre_exile_bookmark = yes
+   }
+   set_variable = { name = bel41_swords value = { value = 14000 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel41_horses value = { value = 3000 multiply = bel33_good_host_factor round = yes } }
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_noldor_swordsmen value = { value = 14000 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel126_issue_noldor_cavalry value = { value = 3000 multiply = bel33_good_host_factor round = yes } }
+   spawn_army = { save_scope_as = bel34_new_host 
+    location = capital_province
+    name = bel1497_feanor_host
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = noldor_swordsmen men = var:bel126_issue_noldor_swordsmen }
+    men_at_arms = { type = noldor_cavalry men = var:bel126_issue_noldor_cavalry }
+   }
+   bel34_remember_host = yes
+   add_character_flag = bel1203_received_host
+  }
+ }
+}
+bel1203_raise_starting_hosts = {
+ bel_exile21_muster_princes = yes
+ character:lineofingwe2 ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { has_character_flag = bel1203_received_host }
+   }
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_vanyar_pikemen value = { value = 22500 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel126_issue_vanyar_cavalry value = { value = 7500 multiply = bel33_good_host_factor round = yes } }
+   spawn_army = { save_scope_as = bel34_new_host
+    location = capital_province
+    name = bel1203_host_vanyar
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = vanyar_pikemen men = var:bel126_issue_vanyar_pikemen }
+    men_at_arms = { type = vanyar_cavalry men = var:bel126_issue_vanyar_cavalry }
+   }
+   bel34_remember_host = yes
+   add_character_flag = bel1203_received_host
+  }
+ }
+ character:lineofolwe1 ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { has_character_flag = bel1203_received_host }
+   }
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_teleri_light_infantry value = { value = 20000 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel126_issue_teleri_archers value = { value = 30000 multiply = bel33_good_host_factor round = yes } }
+   spawn_army = { save_scope_as = bel38_teleri
+    location = capital_province
+    name = bel1203_host_teleri
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = teleri_light_infantry men = var:bel126_issue_teleri_light_infantry }
+    men_at_arms = { type = teleri_archers men = var:bel126_issue_teleri_archers }
+   }
+   scope:bel38_teleri ?= { every_army_maa_regiment = { bel38_track = yes } }
+   add_character_flag = bel1203_received_host
+  }
+ }
+ character:lineofcirdan ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { has_character_flag = bel1203_received_host }
+   }
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_falathrim_haven_guard value = { value = 8000 multiply = bel33_good_host_factor round = yes } }
+   spawn_army = {
+    location = capital_province
+    save_scope_as = bel34_new_host
+    name = bel1203_host_falathrim
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = falathrim_haven_guard men = var:bel126_issue_falathrim_haven_guard }
+   }
+   bel34_remember_host = yes
+   add_character_flag = bel1203_received_host
+  }
+ }
+ character:lineoflenwe3 ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { has_character_flag = bel1203_received_host }
+    bel_pre_exile_bookmark = yes
+   }
+   add_character_flag = bel126_issued_host
+   set_variable = { name = bel126_issue_laiquendi_scouts value = { value = 3000 multiply = bel33_good_host_factor round = yes } }
+   set_variable = { name = bel126_issue_ossiriand_rangers value = { value = 2000 multiply = bel33_good_host_factor round = yes } }
+   spawn_army = {
+    location = capital_province
+    save_scope_as = bel34_new_host
+    name = bel1203_host_laiquendi
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = laiquendi_scouts men = var:bel126_issue_laiquendi_scouts }
+    men_at_arms = { type = ossiriand_rangers men = var:bel126_issue_ossiriand_rangers }
+   }
+   bel34_remember_host = yes
+   add_character_flag = bel1203_received_host
+  }
+ }
+ character:lineofelwe1 ?= {
+  if = {
+   limit = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { has_character_flag = bel1203_received_host }
+    OR = { bel_pre_exile_bookmark = yes game_start_date = 4972.1.1 }
+   }
+   bel1203_spawn_thingol_host = yes
+   add_character_flag = bel1203_received_host
+  }
+ }
+}

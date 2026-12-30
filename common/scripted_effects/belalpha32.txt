@@ -1,0 +1,127 @@
+﻿belalpha32_roaming_crown = {
+ if = { limit = { is_travelling = no NOT = { exists = current_travel_plan } NOT = { any_held_title = { tier = tier_county } } OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } has_title = title:d_laamp_bel1497_feanor OR = { this = character:lineoffinwe3 this = character:lineoffeanor1 } }
+  save_scope_as = belalpha32_camp_ruler
+  if = {
+   limit = { NOT = { has_government = landless_adventurer_government } }
+   change_government = landless_adventurer_government
+  }
+  if = {
+   limit = {
+    NOT = { exists = domicile }
+    NOT = { primary_title ?= title:d_laamp_bel1497_feanor }
+    primary_title.tier <= tier_duchy
+   }
+   set_primary_title_to = title:d_laamp_bel1497_feanor
+  }
+  if = { limit = { has_title = title:e_noldor }
+   if = { limit = { exists = domicile }
+    domicile.domicile_location.county = { save_scope_as = belalpha32_crown_seat }
+   }
+   else = { title:c_bel_0047 = { save_scope_as = belalpha32_crown_seat } }
+   title:e_noldor = { set_capital_county = scope:belalpha32_crown_seat }
+  }
+ }
+}
+belalpha32_fingolfin_followers = {
+ if = { limit = { OR = { game_start_date = 4972.1.1 has_global_variable = bel39_betrayed } NOT = { has_global_variable = belalpha33_noldor_settlement } NOT = { has_global_variable = belalpha33_camps_merged } character:lineoffinwe5 = { is_alive = yes has_title = title:d_laamp_bel1497_fingolfin } }
+  character:lineoffaelivrin1 = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+  character:lineoffaelivrin2 = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+  character:lineoffaelivrin3 = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+  character:lineoffaelivrin5 = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+  character:lineoffaelivrin6 = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+  character:lineoffaelivrin7 = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+  character:lineofnacilionvector = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+  character:lineofmithrimion1 = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+  character:lineofinglor1 = {
+   if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no }
+    add_character_flag = belalpha18_noldor_exile
+    belalpha44_apply_valar_ban = yes
+    set_variable = { name = belalpha18_exile_host value = character:lineoffinwe5 }
+    if = { limit = { NOT = { is_courtier_of = character:lineoffinwe5 } }
+     save_scope_as = belalpha32_new_follower
+     character:lineoffinwe5 = { add_courtier = scope:belalpha32_new_follower current_travel_plan ?= { add_companion = scope:belalpha32_new_follower } }
+    }
+   }
+  }
+ }
+}

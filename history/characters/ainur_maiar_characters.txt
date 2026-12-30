@@ -1,0 +1,1047 @@
+lineofeonwe = {
+	name = Eonwe
+	religion = faith_ainur
+	culture = maiar
+	dynasty = dynasty_eonwe
+	dna = eonwe_dna_2
+	sexuality = asexual
+	trait = diligent
+	trait = brave
+	trait = just
+	disallow_random_traits = yes
+	diplomacy = 10
+	martial = 25
+	stewardship = 10
+	intrigue = 11
+	learning = 15
+	prowess = 46
+	trait = education_martial_5
+	trait = education_martial_prowess_5
+	trait = holy_warrior
+	trait = beauty_good_3
+	trait = physique_good_3
+	trait = strong
+	trait = lifestyle_blademaster
+	trait = maiar
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_trait_xp = {
+				trait = lifestyle_blademaster
+				value = 100
+			}
+			add_trait_xp = {
+				trait = holy_warrior
+				value = 100
+			}
+			lotr_set_signature_weapon_history_effect = {
+				WEAPON = flag:sword
+			}
+		}
+	}
+	8000.1.1 = {
+		employer = lineoffinwe8
+		effect = {
+			dynasty = {
+				add_dynasty_prestige_level = 10
+			}
+			set_variable = recruit_noldor_maa
+		}
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+	}
+}
+lineofmelian = {
+	name = Melian
+	female = yes
+	dynasty = dynasty_melian
+	religion = faith_ainur
+	culture = maiar
+	dna = melian_dna
+	sexuality = heterosexual
+	trait = compassionate
+	trait = generous
+	trait = just
+	disallow_random_traits = yes
+	diplomacy = 9
+	martial = 9
+	stewardship = 14
+	intrigue = 13
+	learning = 17
+	prowess = 7
+	trait = education_learning_4
+	trait = beauty_good_3
+	trait = physique_good_1
+	trait = intellect_good_2
+	trait = shrewd
+	trait = maiar
+	500.1.1 = {
+		birth = yes
+	}
+	2500.1.1 = {
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	5504.5.6 = {
+		trait = sailed_west
+		employer = lineofingwe2
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
+	}
+	4906.1.1 = {
+		employer = lineofelwe1
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+	}
+}
+lineofosse = {
+	name = Osse
+	dna = osse_dna
+	dynasty = dynasty_osse
+	religion = faith_ainur
+	culture = maiar
+	sexuality = heterosexual
+	trait = fickle
+	trait = gregarious
+	trait = callous
+	disallow_random_traits = yes
+	diplomacy = 18
+	martial = 16
+	stewardship = 13
+	intrigue = 18
+	learning = 17
+	prowess = 24
+	trait = education_martial_4
+	trait = forder
+	trait = physique_good_3
+	trait = strong
+	trait = lifestyle_mariner
+	trait = maiar
+	1.1.1 = {
+		birth = yes
+	}
+	1.1.2 = {
+		add_spouse = lineofuinen
+		effect = {
+			set_relation_soulmate = character:lineofuinen
+			add_trait_xp = {
+				trait = forder
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_mariner
+				value = 100
+			}
+		}
+	}
+	8000.1.1 = {
+		employer = lineofingwe4
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+	}
+}
+lineofuinen = {
+	name = Uinen
+	female = yes
+	dynasty = dynasty_uinen
+	religion = faith_ainur
+	culture = maiar
+	dna = uinen_dna
+	sexuality = heterosexual
+	trait = compassionate
+	trait = generous
+	trait = just
+	disallow_random_traits = yes
+	diplomacy = 7
+	martial = 8
+	stewardship = 16
+	intrigue = 22
+	learning = 19
+	prowess = 13
+	trait = education_diplomacy_5
+	trait = beauty_good_3
+	trait = physique_good_1
+	trait = intellect_good_2
+	trait = lifestyle_mariner
+	trait = maiar
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_trait_xp = {
+				trait = lifestyle_mariner
+				value = 100
+			}
+		}
+	}
+	8000.1.1 = {
+		employer = lineofingwe4
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+	}
+}
+lineofmakar = {
+	name = Makar
+	dynasty = dynasty_war_saints
+	religion = faith_ainur
+	culture = maiar
+	dna = makar_dna
+	sexuality = asexual
+	trait = brave
+	trait = callous
+	trait = stubborn
+	disallow_random_traits = yes
+	diplomacy = 13
+	martial = 20
+	stewardship = 11
+	intrigue = 14
+	learning = 12
+	prowess = 30
+	trait = education_martial_5
+	trait = education_martial_prowess_5
+	trait = aggressive_attacker
+	trait = reaver
+	trait = physique_good_3
+	trait = strong
+	trait = scarred
+	trait = twin
+	trait = lifestyle_blademaster
+	trait = maiar
+	1.1.1 = {
+		birth = yes
+		give_nickname = nick_ramandor
+		effect = {
+			add_character_flag = had_nickname_event
+			add_trait_xp = {
+				trait = lifestyle_blademaster
+				value = 100
+			}
+			add_trait_xp = {
+				trait = aggressive_attacker
+				value = 100
+			}
+			add_trait_xp = {
+				trait = reaver
+				value = 100
+			}
+		}
+	}
+	8000.1.1 = {
+		employer = lineoffinwe8
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+	}
+}
+lineofmeasse = {
+	name = Measse
+	female = yes
+	dynasty = dynasty_war_saints
+	religion = faith_ainur
+	culture = maiar
+	dna = measse_dna
+	sexuality = asexual
+	trait = brave
+	trait = patient
+	trait = zealous
+	disallow_random_traits = yes
+	diplomacy = 11
+	martial = 15
+	stewardship = 15
+	intrigue = 13
+	learning = 17
+	prowess = 30
+	trait = education_martial_5
+	trait = education_martial_prowess_5
+	trait = flexible_leader
+	trait = organizer
+	trait = beauty_good_2
+	trait = physique_good_3
+	trait = intellect_good_1
+	trait = strong
+	trait = twin
+	trait = lifestyle_blademaster
+	trait = maiar
+	1.1.1 = {
+		birth = yes
+		give_nickname = nick_ravi
+		effect = {
+			add_character_flag = had_nickname_event
+			add_trait_xp = {
+				trait = lifestyle_blademaster
+				value = 100
+			}
+			add_trait_xp = {
+				trait = flexible_leader
+				value = 100
+			}
+			add_trait_xp = {
+				trait = organizer
+				value = 100
+			}
+		}
+	}
+	8000.1.1 = {
+		employer = lineoffinwe8
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+	}
+}
+lineofsaruman = {
+	name = Curumo
+	dynasty = dynasty_istari
+	religion = faith_ainur
+	culture = isengard_dunlending
+	dna = bel06_lineofsaruman_young
+	sexuality = asexual
+	trait = just
+	trait = ambitious
+	trait = arrogant
+	disallow_random_traits = yes
+	diplomacy = 16
+	martial = 6
+	stewardship = 10
+	intrigue = 11
+	learning = 20
+	prowess = 4
+	trait = education_diplomacy_5
+	trait = lifestyle_traveler
+	trait = lifestyle_archivist
+	trait = maiar
+	1.1.1 = {
+		birth = yes
+		culture = maiar
+		effect = {
+			add_character_flag = has_scripted_appearance
+			add_character_flag = ai_immune_to_mental_breaks
+			add_character_flag = saruman
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
+			}
+		}
+	}
+	10033.1.1 = {
+		name = Saruman
+		culture = istari
+		give_nickname = nick_the_white_istari
+		remove_trait = maiar
+		trait = istari
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
+			}
+			add_character_flag = is_saruman
+			learn_language = language_sindarin
+			learn_language = language_adunaic
+			learn_language = language_gwathuirim
+			add_trait_xp = {
+				trait = lifestyle_archivist
+				track = historian
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = travel
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = danger
+				value = 100
+			}
+		}
+	}
+	11700.1.1 = {
+		trait = hashishiyah
+	}
+	12033.1.1 = {
+		effect = {
+			learn_language = language_dunlendish
+			learn_language = language_rohirric
+			add_gold = 100
+			add_character_modifier = {
+				modifier = fp1_reprieve_from_sa_modifier
+				years = 40
+			}
+			remove_hook = {
+				target = character:lineofgandalf
+			}
+			remove_hook = {
+				target = character:lineofradagast
+			}
+			add_character_flag = saruman_undecided
+			add_trait = lifestyle_artifact_crafting
+			add_trait_xp = {
+				trait = lifestyle_artifact_crafting
+				track = enchanting_smith
+				value = 20
+			}
+			add_trait_xp = {
+				trait = lifestyle_artifact_crafting
+				track = jewel_smith
+				value = 20
+			}
+		}
+		save_scope_as = saruman
+	}
+	12033.1.2 = {
+		religion = lidless_eye
+		culture = istari_evil
+	}
+	12051.7.10 = {
+		give_nickname = nick_of_many_colors
+	}
+	12051.9.20 = {
+		religion = white_hand_cult
+	}
+	12052.9.11 = {
+		name = Sharkey
+	}
+	12052.11.3 = {
+		death = {
+			death_reason = death_murder_known
+			killer = linegrima6
+		}
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+		name = Curumo
+	}
+}
+lineofgandalf = {
+	name = Ol_orin
+	dynasty = dynasty_istari
+	religion = faith_ainur
+	culture = maiar
+	dna = bel06_lineofgandalf_young
+	sexuality = asexual
+	trait = compassionate
+	trait = content
+	trait = humble
+	disallow_random_traits = yes
+	diplomacy = 16
+	martial = 12
+	stewardship = 10
+	intrigue = 10
+	learning = 13
+	prowess = 6
+	trait = education_learning_5
+	trait = lifestyle_traveler
+	trait = lifestyle_archivist
+	trait = maiar
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = has_scripted_appearance
+			add_character_flag = ai_immune_to_mental_breaks
+			add_character_flag = gandalf
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
+			}
+		}
+	}
+	10033.1.1 = {
+		name = Gandalf
+		culture = istari
+		give_nickname = nick_the_grey_istari
+		remove_trait = maiar
+		trait = istari
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
+			}
+			learn_language = language_sindarin
+			learn_language = language_rohirric
+			learn_language = language_rhovanic
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = travel
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = danger
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_archivist
+				track = historian
+				value = 100
+			}
+		}
+	}
+	11700.1.1 = {
+		trait = hashishiyah
+	}
+	12033.1.1 = {
+		effect = {
+			add_gold = 100
+			add_prestige = 200
+			add_piety = 200
+			add_character_modifier = {
+				modifier = fp1_reprieve_from_sa_modifier
+				years = 40
+			}
+		}
+		save_scope_as = gandalf
+	}
+	12052.1.15 = {
+		name = Gandalf
+		give_nickname = nick_the_white_istari
+	}
+	12054.9.29 = {
+		name = Ol_orin
+		culture = maiar
+		trait = sailed_west
+		employer = lineofingwe4
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
+		trait = maiar
+		remove_trait = istari
+		remove_trait = hashishiyah
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+		name = Ol_orin
+	}
+}
+lineofradagast = {
+	name = Aiwendil
+	dynasty = dynasty_istari
+	religion = faith_woodmen
+	culture = woodmen
+	dna = bel06_lineofradagast_young
+	sexuality = asexual
+	trait = trusting
+	trait = honest
+	trait = compassionate
+	disallow_random_traits = yes
+	diplomacy = 7
+	martial = 5
+	stewardship = 9
+	intrigue = 8
+	learning = 12
+	prowess = 8
+	trait = education_intrigue_4
+	trait = lifestyle_mystic
+	trait = lifestyle_physician
+	trait = lifestyle_traveler
+	1.1.1 = {
+		birth = yes
+		culture = maiar
+		effect = {
+			add_character_flag = has_scripted_appearance
+			add_character_flag = ai_immune_to_mental_breaks
+			add_character_flag = radagast
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	10033.1.1 = {
+		name = Radagast
+		culture = istari
+		give_nickname = nick_the_brown_istari
+		remove_trait = maiar
+		trait = istari
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
+			}
+			learn_language = language_sindarin
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = travel
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = danger
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_mystic
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_physician
+				value = 100
+			}
+		}
+	}
+	10533.1.1 = {
+		effect = {
+			start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineoffinarfin5
+			}
+		}
+	}
+	11700.1.1 = {
+		trait = hashishiyah
+	}
+	12033.1.1 = {
+		effect = {
+			add_gold = 100
+			add_prestige = 200
+			add_piety = 200
+			add_character_modifier = {
+				modifier = fp1_reprieve_from_sa_modifier
+				years = 40
+			}
+		}
+		save_scope_as = radagast
+	}
+	12058.6.14 = {
+		effect = {
+			start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineoftirneldor8
+			}
+		}
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+		name = Aiwendil
+	}
+	trait = maiar
+}
+lineofalatar = {
+	name = Morinehtar
+	dynasty = dynasty_istari
+	religion = faith_arienism
+	culture = maiar
+	dna = bel06_lineofalatar_young
+	sexuality = asexual
+	trait = zealous
+	trait = impatient
+	trait = just
+	disallow_random_traits = yes
+	diplomacy = 8
+	martial = 18
+	stewardship = 11
+	intrigue = 16
+	learning = 16
+	prowess = 20
+	trait = education_martial_5
+	trait = holy_warrior
+	trait = lifestyle_mystic
+	trait = lifestyle_traveler
+	trait = lifestyle_blademaster
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = has_scripted_appearance
+			add_character_flag = ai_immune_to_mental_breaks
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	10033.1.1 = {
+		name = Alatar
+		culture = istari
+		give_nickname = nick_the_blue_istari
+		remove_trait = maiar
+		trait = istari
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
+			}
+			learn_language = language_sindarin
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = travel
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = danger
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_mystic
+				value = 100
+			}
+			add_trait_xp = {
+				trait = holy_warrior
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_blademaster
+				value = 100
+			}
+		}
+		employer = lineofpallando
+		set_relation_friend = {
+			target = character:lineofpallando
+		}
+	}
+	11410.1.2 = {
+		death = {
+			death_reason = death_disappearance
+		}
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+		name = Morinehtar
+	}
+	trait = maiar
+}
+lineofpallando = {
+	name = R_Omest_Amo
+	dynasty = dynasty_istari
+	religion = faith_arienism
+	culture = maiar
+	dna = bel06_lineofpallando_young
+	sexuality = asexual
+	trait = compassionate
+	trait = arrogant
+	trait = stubborn
+	disallow_random_traits = yes
+	diplomacy = 10
+	martial = 9
+	stewardship = 16
+	intrigue = 16
+	learning = 20
+	prowess = 12
+	trait = education_stewardship_5
+	trait = shrewd
+	trait = lifestyle_mystic
+	trait = lifestyle_traveler
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = has_scripted_appearance
+			add_character_flag = ai_immune_to_mental_breaks
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	10033.1.1 = {
+		name = Pallando
+		culture = istari
+		give_nickname = nick_the_blue_istari
+		remove_trait = maiar
+		trait = istari
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
+			}
+			learn_language = language_sindarin
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = travel
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = danger
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_mystic
+				value = 100
+			}
+		}
+	}
+	11410.1.1 = {
+		death = {
+			death_reason = death_disappearance
+		}
+	}
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+		}
+		employer = lineofmanwe
+		culture = maiar
+		religion = faith_ainur
+		name = R_Omest_Amo
+	}
+	trait = maiar
+}
+lineofsauron = {
+	name = Mairon
+	dynasty = dynasty_sauron
+	religion = lidless_eye
+	culture = maiar_fallen
+	dna = sauron_dna_5
+	sexuality = asexual
+	trait = ambitious
+	trait = deceitful
+	trait = vengeful
+	trait = sadistic
+	disallow_random_traits = yes
+	diplomacy = 18
+	martial = 7
+	stewardship = 20
+	intrigue = 16
+	learning = 20
+	prowess = 15
+	trait = education_intrigue_5
+	trait = physique_good_3
+	trait = intellect_good_3
+	trait = maiar
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = has_scripted_appearance
+			add_character_flag = ai_immune_to_mental_breaks
+			add_character_flag = immune_to_disease
+			add_character_flag = is_sauron
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	1.2.1 = {
+		name = Thu_U_
+	}
+	500.1.1 = {
+		name = Gorthaur
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	4906.1.1 = {
+		name = Sauron
+		government = feudal_government
+		effect = {
+			add_character_flag = bel1490_historical_character
+			add_character_flag = do_not_generate_starting_family
+			set_capital_county = title:c_bel_0470
+		}
+		religion = dark_worship
+	}
+	5458.1.1 = {
+		name = Sauron
+		effect = {
+			learn_language = language_quenya
+			lotr_set_signature_weapon_history_effect = {
+				WEAPON = flag:mace
+			}
+		}
+	}
+	7289.1.1 = {
+		effect = {
+			add_trait = lifestyle_artifact_crafting
+			add_trait_xp = {
+				trait = lifestyle_artifact_crafting
+				track = enchanting_smith
+				value = 100
+			}
+			add_trait_xp = {
+				trait = lifestyle_artifact_crafting
+				track = jewel_smith
+				value = 60
+			}
+			create_character_memory = {
+				type = nemesis_killed_by_me
+				participants = {
+					dead_relation = character:lineoffeanor10
+				}
+			}
+		}
+	}
+	8853.1.1 = {
+		give_nickname = nick_the_deceiver_sauron
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	9033.7.12 = {
+		effect = {
+			create_character_memory = {
+				type = nemesis_killed_by_me
+				participants = {
+					dead_relation = character:lineofelendil
+				}
+			}
+			create_character_memory = {
+				type = nemesis_killed_by_me
+				participants = {
+					dead_relation = character:lineoforodreth4
+				}
+			}
+		}
+	}
+	9034.1.1 = {
+		trait = sauron_ringless
+	}
+	10033.1.1 = {
+		effect = {
+			add_character_flag = unknown_sauron_flag
+		}
+		give_nickname = nick_the_necromancer
+		effect = {
+			learn_language = language_westron
+			learn_language = language_westron_orc
+			learn_language = language_adunaic
+		}
+	}
+	11096.1.1 = {
+		effect = {
+			remove_character_flag = unknown_sauron_flag
+		}
+	}
+	11493.1.1 = {
+		effect = {
+			add_character_flag = unknown_sauron_flag
+		}
+	}
+	11878.8.18 = {
+		effect = {
+			if = {
+				limit = {
+					character:lineofdurin82 ?= {
+						is_alive = yes
+					}
+				}
+				imprison = {
+					target = character:lineofdurin82
+					type = dungeon
+				}
+			}
+			create_character_memory = {
+				type = imprisoned_other
+				participants = {
+					imprisoned = character:lineofdurin82
+				}
+			}
+		}
+	}
+	11974.9.1 = {
+		give_nickname = nick_the_deceiver_sauron
+		add_gold = 500
+		add_prestige = 1500
+		add_piety = 750
+		effect = {
+			remove_character_flag = unknown_sauron_flag
+			spawn_army = {
+				name = decision_barad_dur_guard_troops
+				uses_supply = no
+				inheritable = no
+				men_at_arms = {
+					type = abrazanim_legion
+					stacks = 1
+				}
+				men_at_arms = {
+					type = orc_warriors
+					stacks = 2
+				}
+				men_at_arms = {
+					type = orc_archers
+					stacks = 2
+				}
+				location = capital_province
+			}
+			add_character_modifier = {
+				modifier = fp1_reprieve_from_sa_modifier
+				years = 500
+			}
+		}
+	}
+	12009.1.1 = {
+		effect = {
+			imprison = {
+				target = character:lineofsefut1
+				type = dungeon
+			}
+			imprison = {
+				target = character:lineoflogri1
+				type = dungeon
+			}
+			imprison = {
+				target = character:lineofdaerimon1
+				type = dungeon
+			}
+		}
+	}
+	12043.12.2 = {
+		effect = {
+			imprison = {
+				target = character:lineofgollum3
+				type = dungeon
+			}
+		}
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_nazgul
+		}
+	}
+
+ 4972.1.1 = {
+  employer = bel26_melkor
+ }
+}

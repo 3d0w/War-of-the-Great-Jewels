@@ -1,0 +1,5 @@
+bel1113_noldor_throne_template = {
+ can_equip = { has_title = title:e_noldor }
+ can_benefit = { has_title = title:e_noldor }
+ fallback = {}
+}

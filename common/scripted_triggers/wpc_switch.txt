@@ -1,0 +1,44 @@
+﻿# Root is the current player. Re-check both ends on confirmation, in case
+# another player took control or the intended ruler died with the window open.
+wpc_switch_window = {
+ is_alive = yes
+ is_ai = no
+ has_global_variable = wpc_active
+ has_global_variable = wpc_oath_announced
+}
+wpc_switch_ermon = {
+ wpc_switch_window = yes
+ exists = global_var:wotgj_pa_father_ermon
+ global_var:wotgj_pa_father_ermon ?= {
+  is_alive = yes
+  is_ai = yes
+  is_landed = yes
+  is_ruler = yes
+  is_wastelands = no
+  wpc_is_faithful = yes
+ }
+}
+wpc_switch_elmir = {
+ wpc_switch_window = yes
+ exists = global_var:wotgj_pa_father_elmir
+ global_var:wotgj_pa_father_elmir ?= {
+  is_alive = yes
+  is_ai = yes
+  is_landed = yes
+  is_ruler = yes
+  is_wastelands = no
+  wpc_is_duke = yes
+ }
+}
+wpc_switch_fankil = {
+ wpc_switch_window = yes
+ exists = character:bel_awake_fankil
+ character:bel_awake_fankil ?= {
+  is_alive = yes
+  is_ai = yes
+  is_landed = yes
+  is_ruler = yes
+  is_wastelands = no
+  wpc_is_dark_leader = yes
+ }
+}

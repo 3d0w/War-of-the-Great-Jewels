@@ -1,0 +1,208 @@
+﻿namespace = nurnoth
+
+### Nurnoth Events ###
+# nurnoth.0001-0005 — Death of Sauron Events
+# nurnoth.0006-0008 — Nurn Changing Alignment Hands Events
+
+nurnoth.0001 = { #Slaves secretly convert to their good faith
+	content_source = realms_dlc
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_from_ruler_designer = no
+		culture = culture:nurnoth
+		faith = faith:faith_nurn_slave
+		NOT = {
+			any_secret = { secret_type = secret_crypto_religionist }
+			exists = secret_faith
+			secret_faith = faith:faith_nurn_good
+		}
+	}
+
+	immediate = {
+		random_list = {
+			50 = {
+				modifier = {
+					has_trait = brave
+					add = 10
+				}
+				modifier = {
+					has_trait = just
+					add = 10
+				}
+				modifier = {
+					has_trait = stubborn
+					add = 10
+				}
+				modifier = {
+					has_trait = craven
+					add = -10
+				}
+				modifier = {
+					has_trait = paranoid
+					add = -10
+				}
+				modifier = {
+					has_trait = sadistic
+					add = -10
+				}
+				make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:faith_nurn_good }
+			}
+			50 = {
+				modifier = {
+					has_trait = brave
+					add = -10
+				}
+				modifier = {
+					has_trait = just
+					add = -10
+				}
+				modifier = {
+					has_trait = stubborn
+					add = -10
+				}
+				modifier = {
+					has_trait = craven
+					add = 10
+				}
+				modifier = {
+					has_trait = paranoid
+					add = 10
+				}
+				modifier = {
+					has_trait = sadistic
+					add = 10
+				}
+			}
+		}
+	}
+
+}
+
+nurnoth.0002 = {
+ type = character_event
+ hidden = yes
+ trigger = { always = no }
+}
+
+nurnoth.0003 = {
+ type = character_event
+ hidden = yes
+ trigger = { always = no }
+}
+
+nurnoth.0004 = {
+ type = character_event
+ hidden = yes
+ trigger = { always = no }
+}
+
+nurnoth.0005 = {
+ type = character_event
+ hidden = yes
+ trigger = { always = no }
+}
+
+nurnoth.0006 = { #The Ashes of the Slave Markets of Thaurband: Nurnoth Thaurband Building Decision
+	content_source = realms_dlc
+	type = character_event
+	title = nurnoth.0006.t
+	desc = nurnoth.0006.desc
+	theme = stewardship
+
+	override_background = {     
+		reference = market
+	}
+
+	left_portrait = {
+	character = root
+	animation = thinking
+	}
+
+	immediate = {
+		title:c_thaurband.holder = { save_scope_as = slave_leader }
+	}
+
+	option = { #Monument of Freedom
+		name = nurnoth.0006.a
+		trigger = { culture = culture:nurnoth }
+		province:658 = {
+			add_special_building = wonder_thaurband_good_01
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { #Grove of Ivann
+		name = nurnoth.0006.b
+		trigger = { faith = faith:faith_nurn_good }
+		province:658 = {
+			add_special_building = wonder_thaurband_good_02
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { #House of Nurn
+		name = nurnoth.0006.c
+		province:658 = {
+			add_special_building = wonder_thaurband_good_03
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { #New Market
+		name = nurnoth.0006.d
+		trigger = { 
+			OR = {
+				OR = {
+					has_trait = eccentric
+					has_trait = possessed_1
+					has_trait = possessed_genetic
+				}
+				NOT = { 
+					faith = faith:faith_nurn_good
+					culture = culture:nurnoth
+				}
+			}
+		}
+		province:658 = {
+			add_special_building = wonder_thaurband_good_04
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { #Leave Fallow
+		name = nurnoth.0006.e
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+# nurnoth.0007 = { # Auto-conversion from faith_nurn_slave to faith_nurn_good
+# 	content_source = realms_dlc
+# 	type = character_event
+# 	hidden = yes
+
+# 	immediate = {
+
+# 	}
+# }
+
+# nurnoth.0008 = { # Auto-conversion from faith_nurn_good to faith_nurn_slave
+# 	content_source = realms_dlc
+# 	type = character_event
+# 	hidden = yes
+
+# 	immediate = {
+
+# 	}
+# }

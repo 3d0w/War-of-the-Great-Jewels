@@ -1,0 +1,665 @@
+﻿# Underground tier assets follow the mountain locations in Realms in Exile.
+# Hope and improvement prerequisites gate new construction only.
+# At II, leave a construction slot beyond the two starting annexes, even before Ledger.
+
+kn_elven_halls_01 = {
+	construction_time = extremely_slow_construction_time
+	type_icon = "icon_building_range.dds"
+
+	asset = {
+		type = pdxmesh
+		name = "dwarven_holding_01_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/refuge_sindarin.dds"
+		soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
+	}
+
+	is_enabled = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_elven = yes
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+
+	can_construct_potential = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_tribal = no
+		barony_cannot_construct_holding = no
+		custom_tooltip = {
+			text = is_not_wastelands_trigger_tooltip
+			is_wastelands = no
+		}
+	}
+
+	can_construct = {
+		scope:holder = { kn_can_hold_elven_halls = yes }
+		building_requirement_elven = yes
+		OR = {
+			scope:holder = { has_medium_hope_or_higher = yes }
+			scope:holder.top_liege = { has_medium_hope_or_higher = yes }
+			scope:holder.top_liege = { is_elf = no }
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_requirement_tribal_holding_in_county = yes
+		county_is_elven = yes
+	}
+
+	cost_gold = 800
+	next_building = kn_elven_halls_02
+
+	levy = 125
+	max_garrison = 550
+	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_2
+	province_modifier = {
+		monthly_income = 0.40
+		fort_level = 2
+		stationed_maa_toughness_mult = 0.05
+	}
+	county_modifier = {
+		monthly_county_control_growth_add = 0.10
+	}
+
+	flag = elven_settlement
+
+	ai_value = {
+		base = 100
+		modifier = {
+			factor = 0
+			scope:holder = { kn_can_hold_elven_halls = no }
+		}
+	}
+}
+
+kn_elven_halls_02 = {
+	construction_time = extremely_slow_construction_time
+
+	asset = {
+		type = pdxmesh
+		name = "dwarven_holding_01_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/refuge_sindarin.dds"
+		soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
+	}
+
+	is_enabled = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_elven = yes
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+
+	can_construct_potential = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_tribal = no
+		barony_cannot_construct_holding = no
+		custom_tooltip = {
+			text = is_not_wastelands_trigger_tooltip
+			is_wastelands = no
+		}
+	}
+
+	can_construct = {
+		scope:holder = { kn_can_hold_elven_halls = yes }
+		building_requirement_elven = yes
+	}
+
+	can_construct_showing_failures_only = {
+		building_requirement_tribal_holding_in_county = yes
+		county_is_elven = yes
+	}
+
+	cost_gold = 900
+	next_building = kn_elven_halls_03
+
+	levy = 175
+	max_garrison = 750
+	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_2
+	province_modifier = {
+		monthly_income = 0.55
+		fort_level = 4
+		building_slot_add = 1
+		stationed_maa_damage_mult = 0.05
+		stationed_maa_toughness_mult = 0.1
+		travel_danger = -2
+	}
+	county_modifier = {
+		monthly_county_control_growth_add = 0.20
+	}
+
+	flag = elven_settlement
+
+	ai_value = {
+		base = 10
+		modifier = {
+			factor = 0
+			scope:holder = { kn_can_hold_elven_halls = no }
+		}
+		ai_general_building_modifier = yes
+		modifier = {
+			factor = 3
+			scope:holder.capital_province = this
+		}
+	}
+}
+
+kn_elven_halls_03 = {
+	construction_time = extremely_slow_construction_time
+
+	asset = {
+		type = pdxmesh
+		name = "dwarven_holding_02_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/refuge_calaquendi.dds"
+		soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
+	}
+
+	is_enabled = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_elven = yes
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+
+	can_construct_potential = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_tribal = no
+		barony_cannot_construct_holding = no
+		custom_tooltip = {
+			text = is_not_wastelands_trigger_tooltip
+			is_wastelands = no
+		}
+	}
+
+	can_construct = {
+		scope:holder = { kn_can_hold_elven_halls = yes }
+		building_requirement_elven = yes
+		OR = {
+			scope:holder = { has_low_hope_or_higher = yes }
+			scope:holder.top_liege = { has_low_hope_or_higher = yes }
+			scope:holder.top_liege = { is_elf = no }
+		}
+		custom_tooltip = {
+			text = kn_halls_upgrade_03_tt
+			OR = {
+				has_building_or_higher = elven_barracks_02
+				has_building_or_higher = elven_fletchers_02
+				has_building_or_higher = elven_stables_02
+				has_building_or_higher = elven_forges_02
+				has_building_or_higher = elven_markets_02
+				has_building_or_higher = elven_mine_02
+				has_building_or_higher = kn_spring_gardens_02
+				has_building_or_higher = kn_lit_galleries_02
+				has_building_or_higher = iron_mines_02
+				has_building_or_higher = tin_mines_02
+				has_building_or_higher = copper_mines_02
+				has_building_or_higher = lead_mines_02
+				has_building_or_higher = silver_mines_02
+				has_building_or_higher = gold_mines_02
+				has_building_or_higher = mithril_mines_02
+				has_building_or_higher = quartz_mines_02
+				has_building_or_higher = peridot_mines_02
+				has_building_or_higher = onyx_mines_02
+				has_building_or_higher = amethyst_mines_02
+				has_building_or_higher = sapphire_mines_02
+				has_building_or_higher = ruby_mines_02
+				has_building_or_higher = emerald_mines_02
+				has_building_or_higher = diamond_mines_02
+			}
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_requirement_tribal_holding_in_county = yes
+		county_is_elven = yes
+	}
+
+	cost_gold = 1200
+	next_building = kn_elven_halls_04
+
+	levy = 250
+	max_garrison = 1000
+	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_4
+	province_modifier = {
+		monthly_income = 0.70
+		fort_level = 6
+		building_slot_add = 1
+		defender_holding_advantage = 1
+		stationed_maa_damage_mult = 0.1
+		stationed_maa_toughness_mult = 0.15
+		travel_danger = -4
+	}
+	county_modifier = {
+		monthly_county_control_growth_add = 0.30
+	}
+
+	flag = elven_settlement
+
+	ai_value = {
+		base = 10
+		modifier = {
+			factor = 0
+			scope:holder = { kn_can_hold_elven_halls = no }
+		}
+		ai_general_building_modifier = yes
+		modifier = {
+			factor = 3
+			scope:holder.capital_province = this
+		}
+	}
+}
+
+kn_elven_halls_04 = {
+	construction_time = extremely_slow_construction_time
+
+	asset = {
+		type = pdxmesh
+		name = "dwarven_holding_02_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/refuge_calaquendi.dds"
+		soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
+	}
+
+	is_enabled = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_elven = yes
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+
+	can_construct_potential = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_tribal = no
+		barony_cannot_construct_holding = no
+		custom_tooltip = {
+			text = is_not_wastelands_trigger_tooltip
+			is_wastelands = no
+		}
+	}
+
+	can_construct = {
+		scope:holder = { kn_can_hold_elven_halls = yes }
+		building_requirement_elven = yes
+		OR = {
+			scope:holder = { has_low_hope_or_higher = yes }
+			scope:holder.top_liege = { has_low_hope_or_higher = yes }
+			scope:holder.top_liege = { is_elf = no }
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_requirement_tribal_holding_in_county = yes
+		county_is_elven = yes
+	}
+
+	cost_gold = 1500
+	next_building = kn_elven_halls_05
+
+	levy = 325
+	max_garrison = 1250
+	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_4
+	province_modifier = {
+		monthly_income = 0.90
+		fort_level = 8
+		building_slot_add = 1
+		defender_holding_advantage = 1
+		stationed_maa_damage_mult = 0.15
+		stationed_maa_toughness_mult = 0.25
+		travel_danger = -6
+	}
+	county_modifier = {
+		monthly_county_control_growth_add = 0.40
+	}
+
+	flag = elven_settlement
+
+	ai_value = {
+		base = 10
+		modifier = {
+			factor = 0
+			scope:holder = { kn_can_hold_elven_halls = no }
+		}
+		ai_general_building_modifier = yes
+		modifier = {
+			factor = 3
+			scope:holder.capital_province = this
+		}
+	}
+}
+
+kn_elven_halls_05 = {
+	construction_time = extremely_slow_construction_time
+
+	asset = {
+		type = pdxmesh
+		name = "dwarven_holding_03_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/refuge_calaquendi.dds"
+		soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
+	}
+
+	is_enabled = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_elven = yes
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+
+	can_construct_potential = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_tribal = no
+		barony_cannot_construct_holding = no
+		custom_tooltip = {
+			text = is_not_wastelands_trigger_tooltip
+			is_wastelands = no
+		}
+	}
+
+	can_construct = {
+		scope:holder = { kn_can_hold_elven_halls = yes }
+		building_requirement_elven = yes
+		OR = {
+			scope:holder = { has_medium_hope_or_higher = yes }
+			scope:holder.top_liege = { has_medium_hope_or_higher = yes }
+			scope:holder.top_liege = { is_elf = no }
+		}
+		custom_tooltip = {
+			text = kn_halls_upgrade_05_tt
+			OR = {
+				has_building_or_higher = elven_barracks_04
+				has_building_or_higher = elven_fletchers_04
+				has_building_or_higher = elven_stables_04
+				has_building_or_higher = elven_forges_04
+				has_building_or_higher = elven_markets_04
+				has_building_or_higher = elven_mine_04
+				has_building_or_higher = kn_spring_gardens_04
+				has_building_or_higher = kn_lit_galleries_04
+				has_building_or_higher = iron_mines_04
+				has_building_or_higher = tin_mines_04
+				has_building_or_higher = copper_mines_04
+				has_building_or_higher = lead_mines_04
+				has_building_or_higher = silver_mines_04
+				has_building_or_higher = gold_mines_04
+				has_building_or_higher = mithril_mines_04
+				has_building_or_higher = quartz_mines_04
+				has_building_or_higher = peridot_mines_04
+				has_building_or_higher = onyx_mines_04
+				has_building_or_higher = amethyst_mines_04
+				has_building_or_higher = sapphire_mines_04
+				has_building_or_higher = ruby_mines_04
+				has_building_or_higher = emerald_mines_04
+				has_building_or_higher = diamond_mines_04
+				has_building_or_higher = elven_library_02
+				has_building_or_higher = elven_guild_02
+				has_building_or_higher = elven_embassy_02
+				has_building_or_higher = elven_sanctuary_02
+				has_building_or_higher = kn_hidden_gates_02
+			}
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_requirement_tribal_holding_in_county = yes
+		county_is_elven = yes
+	}
+
+	cost_gold = 1800
+	next_building = kn_elven_halls_06
+
+	levy = 400
+	max_garrison = 1500
+	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_4
+	province_modifier = {
+		monthly_income = 1.15
+		fort_level = 10
+		building_slot_add = 1
+		defender_holding_advantage = 2
+		stationed_maa_damage_mult = 0.25
+		stationed_maa_toughness_mult = 0.35
+		travel_danger = -8
+	}
+	county_modifier = {
+		monthly_county_control_growth_add = 0.50
+	}
+
+	flag = elven_settlement
+
+	ai_value = {
+		base = 10
+		modifier = {
+			factor = 0
+			scope:holder = { kn_can_hold_elven_halls = no }
+		}
+		ai_general_building_modifier = yes
+		modifier = {
+			factor = 3
+			scope:holder.capital_province = this
+		}
+	}
+}
+
+kn_elven_halls_06 = {
+	construction_time = elven_slow_construction_time
+
+	asset = {
+		type = pdxmesh
+		name = "dwarven_holding_03_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/refuge_calaquendi2.dds"
+		soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
+	}
+
+	is_enabled = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_elven = yes
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+
+	can_construct_potential = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_tribal = no
+		barony_cannot_construct_holding = no
+		custom_tooltip = {
+			text = is_not_wastelands_trigger_tooltip
+			is_wastelands = no
+		}
+	}
+
+	can_construct = {
+		scope:holder = { kn_can_hold_elven_halls = yes }
+		building_requirement_elven = yes
+		OR = {
+			scope:holder = { has_high_hope_or_higher = yes }
+			scope:holder.top_liege = { has_high_hope_or_higher = yes }
+			scope:holder.top_liege = { is_elf = no }
+		}
+		custom_tooltip = {
+			text = kn_halls_upgrade_06_tt
+			OR = {
+				has_building_or_higher = elven_barracks_05
+				has_building_or_higher = elven_fletchers_05
+				has_building_or_higher = elven_stables_05
+				has_building_or_higher = elven_forges_05
+				has_building_or_higher = elven_markets_05
+				has_building_or_higher = elven_mine_05
+				has_building_or_higher = kn_spring_gardens_05
+				has_building_or_higher = kn_lit_galleries_05
+				has_building_or_higher = iron_mines_05
+				has_building_or_higher = tin_mines_05
+				has_building_or_higher = copper_mines_05
+				has_building_or_higher = lead_mines_05
+				has_building_or_higher = silver_mines_05
+				has_building_or_higher = gold_mines_05
+				has_building_or_higher = mithril_mines_05
+				has_building_or_higher = quartz_mines_05
+				has_building_or_higher = peridot_mines_05
+				has_building_or_higher = onyx_mines_05
+				has_building_or_higher = amethyst_mines_05
+				has_building_or_higher = sapphire_mines_05
+				has_building_or_higher = ruby_mines_05
+				has_building_or_higher = emerald_mines_05
+				has_building_or_higher = diamond_mines_05
+				has_building_or_higher = elven_library_03
+				has_building_or_higher = elven_guild_03
+				has_building_or_higher = elven_embassy_03
+				has_building_or_higher = elven_sanctuary_03
+				has_building_or_higher = kn_hidden_gates_03
+			}
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_requirement_tribal_holding_in_county = yes
+		county_is_elven = yes
+	}
+
+	cost_gold = 2400
+	next_building = kn_elven_halls_07
+
+	levy = 475
+	max_garrison = 1850
+	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_6
+	province_modifier = {
+		monthly_income = 1.45
+		fort_level = 13
+		building_slot_add = 1
+		defender_holding_advantage = 2
+		stationed_maa_damage_mult = 0.35
+		stationed_maa_toughness_mult = 0.45
+		travel_danger = -10
+	}
+	county_modifier = {
+		monthly_county_control_growth_add = 0.65
+	}
+
+	flag = elven_settlement
+
+	ai_value = {
+		base = 10
+		modifier = {
+			factor = 0
+			scope:holder = { kn_can_hold_elven_halls = no }
+		}
+		ai_general_building_modifier = yes
+		modifier = {
+			factor = 3
+			scope:holder.capital_province = this
+		}
+	}
+}
+
+kn_elven_halls_07 = {
+	construction_time = elven_slow_construction_time
+
+	asset = {
+		type = pdxmesh
+		name = "dwarven_holding_04_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/refuge_calaquendi2.dds"
+		soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
+	}
+
+	is_enabled = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_elven = yes
+		scope:holder = { kn_can_hold_elven_halls = yes }
+	}
+
+	can_construct_potential = {
+		terrain = halls
+		is_county_capital = yes
+		building_requirement_tribal = no
+		barony_cannot_construct_holding = no
+		custom_tooltip = {
+			text = is_not_wastelands_trigger_tooltip
+			is_wastelands = no
+		}
+	}
+
+	can_construct = {
+		scope:holder = { kn_can_hold_elven_halls = yes }
+		building_requirement_elven = yes
+		OR = {
+			scope:holder = { has_high_hope_or_higher = yes }
+			scope:holder.top_liege = { has_high_hope_or_higher = yes }
+			scope:holder.top_liege = { is_elf = no }
+		}
+		custom_tooltip = {
+			text = kn_halls_duchy_seat_tt
+			county = { this = duchy.title_capital_county }
+		}
+		custom_tooltip = {
+			text = kn_halls_upgrade_07_tt
+			OR = {
+				has_building_or_higher = elven_barracks_06
+				has_building_or_higher = elven_fletchers_06
+				has_building_or_higher = elven_stables_06
+				has_building_or_higher = elven_forges_06
+				has_building_or_higher = elven_markets_06
+				has_building_or_higher = elven_mine_06
+				has_building_or_higher = kn_spring_gardens_06
+				has_building_or_higher = kn_lit_galleries_06
+				has_building_or_higher = iron_mines_06
+				has_building_or_higher = tin_mines_06
+				has_building_or_higher = copper_mines_06
+				has_building_or_higher = lead_mines_06
+				has_building_or_higher = silver_mines_06
+				has_building_or_higher = gold_mines_06
+				has_building_or_higher = mithril_mines_06
+				has_building_or_higher = quartz_mines_06
+				has_building_or_higher = peridot_mines_06
+				has_building_or_higher = onyx_mines_06
+				has_building_or_higher = amethyst_mines_06
+				has_building_or_higher = sapphire_mines_06
+				has_building_or_higher = ruby_mines_06
+				has_building_or_higher = emerald_mines_06
+				has_building_or_higher = diamond_mines_06
+				has_building_or_higher = elven_library_04
+				has_building_or_higher = elven_guild_04
+				has_building_or_higher = elven_embassy_04
+				has_building_or_higher = elven_sanctuary_04
+				has_building_or_higher = kn_hidden_gates_04
+			}
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_requirement_tribal_holding_in_county = yes
+		county_is_elven = yes
+	}
+
+	cost_gold = 3200
+
+	levy = 550
+	max_garrison = 2250
+	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_6
+	province_modifier = {
+		monthly_income = 1.80
+		fort_level = 15
+		building_slot_add = 1
+		defender_holding_advantage = 3
+		stationed_maa_damage_mult = 0.45
+		stationed_maa_toughness_mult = 0.6
+		travel_danger = -12
+	}
+	county_modifier = {
+		monthly_county_control_growth_add = 0.80
+	}
+
+	flag = elven_settlement
+
+	ai_value = {
+		base = 10
+		modifier = {
+			factor = 0
+			scope:holder = { kn_can_hold_elven_halls = no }
+		}
+		ai_general_building_modifier = yes
+		modifier = {
+			factor = 3
+			scope:holder.capital_province = this
+		}
+	}
+}

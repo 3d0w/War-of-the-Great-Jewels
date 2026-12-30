@@ -1,0 +1,50 @@
+belalpha34_available = {
+ belalpha35_free = yes
+
+ is_alive = yes is_imprisoned = no is_travelling = no
+ NOT = { any_army = { is_army_in_combat = yes } }
+}
+belalpha34_mithrim_reached = {
+ has_character_flag = belalpha36_lammoth_done
+
+ OR = {
+  capital_county = { OR = { this = title:c_bel_0049 this = title:c_bel_barad_eithel duchy = title:d_bel_hithlum duchy = title:d_dorthonion duchy = title:d_dor_lomin duchy = title:d_vinyamar } }
+ has_character_flag = belalpha31_fingolfin_arrived
+  has_character_flag = belalpha33_welcome_seen
+  AND = { exists = domicile domicile.domicile_location.county = title:c_bel_0049 }
+ }
+}
+belalpha34_feanor_done = {
+ NOT = { any_character_war = { OR = { using_cb = belalpha22_recover_silmarils using_cb = bel1112_recover_silmarils_angband } primary_attacker = character:lineoffinwe3 } }
+
+ OR = {
+  has_character_flag = belalpha29_barad_settled
+  has_title = title:c_bel_barad_eithel
+  AND = { NOT = { has_character_flag = belalpha34_home_choice_pending } NOT = { has_character_flag = belalpha29_barad_journey }
+   OR = { has_character_flag = belalpha34_arc_closed has_character_flag = belalpha29_survival_decided has_character_flag = belalpha30_peaceful_choice }
+  }
+ }
+}
+belalpha34_maedhros_done = {
+ OR = {
+  is_imprisoned = yes
+  has_character_flag = belalpha29_serech_ambush
+  has_character_flag = belalpha29_barad_settled
+  has_title = title:c_bel_barad_eithel
+  AND = { NOT = { has_character_flag = belalpha34_home_choice_pending } NOT = { has_character_flag = belalpha29_barad_journey }
+   OR = { has_character_flag = belalpha34_arc_closed has_character_flag = belalpha31_maedhros_settlement_decided }
+  }
+ }
+}
+belalpha34_both_ready = {
+ character:lineoffinwe5 = { belalpha34_mithrim_reached = yes belalpha34_available = yes }
+ OR = {
+  character:lineoffinwe3 = { is_alive = yes belalpha34_feanor_done = yes belalpha34_available = yes }
+  AND = { character:lineoffinwe3 = { is_alive = no }
+   character:lineoffeanor1 = { is_alive = yes belalpha34_maedhros_done = yes
+    OR = { belalpha34_available = yes AND = { belalpha35_maedhros_captive = yes is_travelling = no } }
+   }
+  }
+  AND = { character:lineoffinwe3 = { is_alive = no } character:lineoffeanor1 = { is_alive = no } }
+ }
+}

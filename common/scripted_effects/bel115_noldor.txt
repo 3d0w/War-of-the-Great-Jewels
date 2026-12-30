@@ -1,0 +1,195 @@
+bel115_feanor_grants = {
+ if = { limit = { is_alive = yes has_title = title:c_bel_barad_eithel }
+  wotgj_va_secure_feanorian_rank = yes
+  save_scope_as = bel117_feanor_liege
+  character:lineoffeanor1 ?= {
+   if = { limit = { is_alive = yes NOT = { this = scope:bel117_feanor_liege } NAND = { has_title = title:d_bel_himring has_title = title:c_himring has_title = title:b_bel_0555 liege = scope:bel117_feanor_liege } }
+    save_scope_as = bel117_son
+    create_title_and_vassal_change = { type = granted save_scope_as = bel117_son_grant add_claim_on_loss = no }
+    title:d_bel_himring = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:c_himring = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:b_bel_0555 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } set_capital_barony = yes }
+    resolve_title_and_vassal_change = scope:bel117_son_grant
+    if = { limit = { has_title = title:c_himring }
+     bel134_close_at_home = { COUNTY = title:c_himring }
+     if = { limit = { is_landless_adventurer = yes } destroy_laamp_effect = { ADVENTURER = scope:bel117_son } }
+     province:8457 = { set_holding_type = elven_holding }
+     title:c_himring = { set_county_culture = scope:bel117_son.culture set_county_faith = scope:bel117_son.faith }
+     change_government = elven_government
+     if = { limit = { NOT = { liege = scope:bel117_feanor_liege } }
+      create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel117_son_fealty }
+      change_liege = { liege = scope:bel117_feanor_liege change = scope:bel117_son_fealty }
+      resolve_title_and_vassal_change = scope:bel117_son_fealty
+     }
+     bel134_finish_settlement = { COUNTY = title:c_himring }
+     add_character_flag = belalpha33_settled
+     add_character_flag = { flag = wotgj_va_recent_grant days = 2 }
+    }
+   }
+  }
+  character:lineoffeanor2 ?= {
+   if = { limit = { is_alive = yes NAND = { has_title = title:d_belalpha33_maglor_gap has_title = title:c_bel_0069 has_title = title:b_bel_0573 liege = scope:bel117_feanor_liege } }
+    save_scope_as = bel117_son
+    create_title_and_vassal_change = { type = granted save_scope_as = bel117_son_grant add_claim_on_loss = no }
+    title:d_belalpha33_maglor_gap = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:c_bel_0069 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:b_bel_0573 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } set_capital_barony = yes }
+    resolve_title_and_vassal_change = scope:bel117_son_grant
+    if = { limit = { has_title = title:c_bel_0069 }
+     bel134_close_at_home = { COUNTY = title:c_bel_0069 }
+     if = { limit = { is_landless_adventurer = yes } destroy_laamp_effect = { ADVENTURER = scope:bel117_son } }
+     province:4244 = { set_holding_type = elven_holding }
+     title:c_bel_0069 = { set_county_culture = scope:bel117_son.culture set_county_faith = scope:bel117_son.faith }
+     change_government = elven_government
+     if = { limit = { NOT = { liege = scope:bel117_feanor_liege } }
+      create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel117_son_fealty }
+      change_liege = { liege = scope:bel117_feanor_liege change = scope:bel117_son_fealty }
+      resolve_title_and_vassal_change = scope:bel117_son_fealty
+     }
+     bel134_finish_settlement = { COUNTY = title:c_bel_0069 }
+     add_character_flag = belalpha33_settled
+     add_character_flag = { flag = wotgj_va_recent_grant days = 2 }
+    }
+   }
+  }
+  character:lineoffeanor3 ?= {
+   if = { limit = { is_alive = yes NAND = { has_title = title:d_bel_aglon has_title = title:c_bel_0065 has_title = title:b_bel_0353 liege = scope:bel117_feanor_liege } }
+    save_scope_as = bel117_son
+    create_title_and_vassal_change = { type = granted save_scope_as = bel117_son_grant add_claim_on_loss = no }
+    title:d_bel_aglon = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:c_bel_0065 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:b_bel_0353 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } set_capital_barony = yes }
+    resolve_title_and_vassal_change = scope:bel117_son_grant
+    if = { limit = { has_title = title:c_bel_0065 }
+     bel134_close_at_home = { COUNTY = title:c_bel_0065 }
+     if = { limit = { is_landless_adventurer = yes } destroy_laamp_effect = { ADVENTURER = scope:bel117_son } }
+     province:4327 = { set_holding_type = elven_holding }
+     title:c_bel_0065 = { set_county_culture = scope:bel117_son.culture set_county_faith = scope:bel117_son.faith }
+     change_government = elven_government
+     if = { limit = { NOT = { liege = scope:bel117_feanor_liege } }
+      create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel117_son_fealty }
+      change_liege = { liege = scope:bel117_feanor_liege change = scope:bel117_son_fealty }
+      resolve_title_and_vassal_change = scope:bel117_son_fealty
+     }
+     bel134_finish_settlement = { COUNTY = title:c_bel_0065 }
+     add_character_flag = belalpha33_settled
+     add_character_flag = { flag = wotgj_va_recent_grant days = 2 }
+    }
+   }
+  }
+  character:lineoffeanor4 ?= {
+   if = { limit = { is_alive = yes NAND = { has_title = title:d_bel_helevorn has_title = title:c_bel_0085 has_title = title:b_bel_0578 liege = scope:bel117_feanor_liege } }
+    save_scope_as = bel117_son
+    create_title_and_vassal_change = { type = granted save_scope_as = bel117_son_grant add_claim_on_loss = no }
+    title:d_bel_helevorn = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:c_bel_0085 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:b_bel_0578 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } set_capital_barony = yes }
+    resolve_title_and_vassal_change = scope:bel117_son_grant
+    if = { limit = { has_title = title:c_bel_0085 }
+     bel134_close_at_home = { COUNTY = title:c_bel_0085 }
+     if = { limit = { is_landless_adventurer = yes } destroy_laamp_effect = { ADVENTURER = scope:bel117_son } }
+     province:4247 = { set_holding_type = elven_holding }
+     title:c_bel_0085 = { set_county_culture = scope:bel117_son.culture set_county_faith = scope:bel117_son.faith }
+     change_government = elven_government
+     if = { limit = { NOT = { liege = scope:bel117_feanor_liege } }
+      create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel117_son_fealty }
+      change_liege = { liege = scope:bel117_feanor_liege change = scope:bel117_son_fealty }
+      resolve_title_and_vassal_change = scope:bel117_son_fealty
+     }
+     bel134_finish_settlement = { COUNTY = title:c_bel_0085 }
+     add_character_flag = belalpha33_settled
+     add_character_flag = { flag = wotgj_va_recent_grant days = 2 }
+    }
+   }
+  }
+  character:lineoffeanor6 ?= {
+   if = { limit = { is_alive = yes NAND = { has_title = title:d_bel_dor_dinen has_title = title:c_bel_0078 has_title = title:b_bel_0532 liege = scope:bel117_feanor_liege } }
+    save_scope_as = bel117_son
+    create_title_and_vassal_change = { type = granted save_scope_as = bel117_son_grant add_claim_on_loss = no }
+    title:d_bel_dor_dinen = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:c_bel_0078 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:b_bel_0532 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } set_capital_barony = yes }
+    resolve_title_and_vassal_change = scope:bel117_son_grant
+    if = { limit = { has_title = title:c_bel_0078 }
+     bel134_close_at_home = { COUNTY = title:c_bel_0078 }
+     if = { limit = { is_landless_adventurer = yes } destroy_laamp_effect = { ADVENTURER = scope:bel117_son } }
+     province:4335 = { set_holding_type = elven_holding }
+     title:c_bel_0078 = { set_county_culture = scope:bel117_son.culture set_county_faith = scope:bel117_son.faith }
+     change_government = elven_government
+     if = { limit = { NOT = { liege = scope:bel117_feanor_liege } }
+      create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel117_son_fealty }
+      change_liege = { liege = scope:bel117_feanor_liege change = scope:bel117_son_fealty }
+      resolve_title_and_vassal_change = scope:bel117_son_fealty
+     }
+     bel134_finish_settlement = { COUNTY = title:c_bel_0078 }
+     add_character_flag = belalpha33_settled
+     add_character_flag = { flag = wotgj_va_recent_grant days = 2 }
+    }
+   }
+  }
+  character:lineoffeanor8 ?= {
+   if = { limit = { is_alive = yes NAND = { has_title = title:d_estolad has_title = title:c_bel_0123 has_title = title:b_bel_0707 liege = scope:bel117_feanor_liege } }
+    save_scope_as = bel117_son
+    create_title_and_vassal_change = { type = granted save_scope_as = bel117_son_grant add_claim_on_loss = no }
+    title:d_estolad = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:c_bel_0123 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:b_bel_0707 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } set_capital_barony = yes }
+    resolve_title_and_vassal_change = scope:bel117_son_grant
+    if = { limit = { has_title = title:c_bel_0123 }
+     bel134_close_at_home = { COUNTY = title:c_bel_0123 }
+     if = { limit = { is_landless_adventurer = yes } destroy_laamp_effect = { ADVENTURER = scope:bel117_son } }
+     province:8590 = { set_holding_type = elven_holding }
+     title:c_bel_0123 = { set_county_culture = scope:bel117_son.culture set_county_faith = scope:bel117_son.faith }
+     change_government = elven_government
+     if = { limit = { NOT = { liege = scope:bel117_feanor_liege } }
+      create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel117_son_fealty }
+      change_liege = { liege = scope:bel117_feanor_liege change = scope:bel117_son_fealty }
+      resolve_title_and_vassal_change = scope:bel117_son_fealty
+     }
+     bel134_finish_settlement = { COUNTY = title:c_bel_0123 }
+     add_character_flag = belalpha33_settled
+     add_character_flag = { flag = wotgj_va_recent_grant days = 2 }
+    }
+   }
+  }
+  character:lineoffeanor9 ?= {
+   if = { limit = { is_alive = yes NAND = { has_title = title:d_bel_himlad has_title = title:c_bel_0110 has_title = title:b_bel_0708 liege = scope:bel117_feanor_liege } }
+    save_scope_as = bel117_son
+    create_title_and_vassal_change = { type = granted save_scope_as = bel117_son_grant add_claim_on_loss = no }
+    title:d_bel_himlad = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:c_bel_0110 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } }
+    title:b_bel_0708 = { change_title_holder = { holder = scope:bel117_son change = scope:bel117_son_grant } set_capital_barony = yes }
+    resolve_title_and_vassal_change = scope:bel117_son_grant
+    if = { limit = { has_title = title:c_bel_0110 }
+     bel134_close_at_home = { COUNTY = title:c_bel_0110 }
+     if = { limit = { is_landless_adventurer = yes } destroy_laamp_effect = { ADVENTURER = scope:bel117_son } }
+     province:8591 = { set_holding_type = elven_holding }
+     title:c_bel_0110 = { set_county_culture = scope:bel117_son.culture set_county_faith = scope:bel117_son.faith }
+     change_government = elven_government
+     if = { limit = { NOT = { liege = scope:bel117_feanor_liege } }
+      create_title_and_vassal_change = { type = swear_fealty save_scope_as = bel117_son_fealty }
+      change_liege = { liege = scope:bel117_feanor_liege change = scope:bel117_son_fealty }
+      resolve_title_and_vassal_change = scope:bel117_son_fealty
+     }
+     bel134_finish_settlement = { COUNTY = title:c_bel_0110 }
+     add_character_flag = belalpha33_settled
+     add_character_flag = { flag = wotgj_va_recent_grant days = 2 }
+    }
+   }
+  }
+  wotgj_va_schedule_feanorians = yes
+ }
+}
+bel115_helcaraxe_grudge_effect = {
+ character:lineoffinwe5 = {
+  if = { limit = { is_alive = yes character:lineoffinwe3 ?= { is_alive = yes } }
+   bel115_add_helcaraxe_grudge = yes
+   every_courtier_or_guest = { limit = { is_alive = yes this != character:lineoffinwe3 } bel115_add_helcaraxe_grudge = yes }
+  }
+ }
+}
+bel115_add_helcaraxe_grudge = {
+ save_temporary_scope_as = bel115_offended
+ add_opinion = { target = character:lineoffinwe3 modifier = bel115_helcaraxe_grudge years = 50 }
+ character:lineoffinwe3 = { add_opinion = { target = scope:bel115_offended modifier = bel115_helcaraxe_grudge years = 50 } }
+}

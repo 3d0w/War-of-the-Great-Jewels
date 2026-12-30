@@ -1,0 +1,25 @@
+﻿# Only the historical outcome uses the separate tribute contracts.
+bel166_palisor_oath = {
+    if = {
+        limit = {
+            is_alive = yes
+            has_title = title:$DUCHY$
+            has_title = title:$CAPITAL$
+        }
+        set_primary_title_to = title:$DUCHY$
+        set_capital_county = title:$CAPITAL$
+        if = {
+            limit = { NOT = { has_government = orcish_government } }
+            change_government = orcish_government
+        }
+        if = {
+            limit = {
+                NOT = { has_game_rule = bel167_fankil_alive }
+                is_independent_ruler = yes
+                is_tributary = no
+                character:bel26_melkor ?= { is_alive = yes is_landed = yes }
+            }
+            start_tributary = { contract_group = tributary_subjugated suzerain = character:bel26_melkor }
+        }
+    }
+}

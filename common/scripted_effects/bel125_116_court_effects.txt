@@ -1,0 +1,119 @@
+bel125_116_restore_courts = {
+ character:lineoffingolfin5 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffingolfin2 = { is_alive = yes is_ruler = yes } }
+   character:lineoffingolfin2 = { add_courtier = prev }
+  }
+ }
+ character:lineofaranwe1 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffingolfin2 = { is_alive = yes is_ruler = yes } }
+   character:lineoffingolfin2 = { add_courtier = prev }
+  }
+ }
+ character:lineofaranwe2 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffingolfin2 = { is_alive = yes is_ruler = yes } }
+   character:lineoffingolfin2 = { add_courtier = prev }
+  }
+ }
+ character:lineofpenlod2 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineofpenlod1 = { is_alive = yes is_ruler = yes } }
+   character:lineofpenlod1 = { add_courtier = prev }
+  }
+ }
+ character:lineofinglor1 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinarfin1 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinarfin1 = { add_courtier = prev }
+  }
+ }
+ character:lineofgildor ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinarfin1 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinarfin1 = { add_courtier = prev }
+  }
+ }
+ character:elewen_himring ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinarfin1 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinarfin1 = { add_courtier = prev }
+  }
+ }
+ character:lineoffinarfin3 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinarfin2 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinarfin2 = { add_courtier = prev }
+  }
+ }
+ character:lineoforodreth2 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoforodreth1 = { is_alive = yes is_ruler = yes } }
+   character:lineoforodreth1 = { add_courtier = prev }
+  }
+ }
+ character:lineoffinarfin5 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineofelwe1 = { is_alive = yes is_ruler = yes } }
+   character:lineofelwe1 = { add_courtier = prev }
+  }
+ }
+ character:lineoffeanor10 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffeanor6 = { is_alive = yes is_ruler = yes } }
+   character:lineoffeanor6 = { add_courtier = prev }
+  }
+ }
+ character:lineofnacilionvector ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffingolfin1 = { is_alive = yes is_ruler = yes } }
+   character:lineoffingolfin1 = { add_courtier = prev }
+  }
+ }
+ character:lineofamonnil1 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoffinwe7 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoferestor ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoflauriel ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineofmithrimion1 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoffaelivrin1 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoffaelivrin2 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoffaelivrin3 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoffaelivrin5 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoffaelivrin6 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ character:lineoffaelivrin7 ?= {
+  if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no character:lineoffinwe5 = { is_alive = yes is_ruler = yes } }
+   character:lineoffinwe5 = { add_courtier = prev }
+  }
+ }
+ # Finarfin holds Tirion in the 116 history.
+ wotgj_va_restore_tirion = yes
+}

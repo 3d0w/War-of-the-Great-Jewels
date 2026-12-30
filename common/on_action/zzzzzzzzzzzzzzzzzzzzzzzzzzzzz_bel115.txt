@@ -1,0 +1,55 @@
+﻿on_title_gain_inheritance = { on_actions = { bel115_inherit_camp } }
+bel115_inherit_camp = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } scope:title ?= { OR = { has_variable = bel116_inheritable_camp has_variable = bel115_human_camp has_variable = bel115_route } } }
+ effect = {
+  scope:title = { save_scope_as = bel115_journey_camp }
+  trigger_event = { id = bel115_update.1 days = 2 }
+ }
+}
+on_death = { on_actions = { bel115_replace_destroyed_camp } }
+bel115_replace_destroyed_camp = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } primary_title ?= { has_variable = bel116_inheritable_camp } }
+ effect = {
+  primary_title = { save_scope_as = bel115_journey_camp }
+  every_courtier = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } add_to_list = bel116_camp_followers }
+  bel115_prepare_migration_heir = yes
+  scope:bel116_camp_heir ?= { trigger_event = { id = bel115_update.2 days = 1 } }
+ }
+}
+on_primary_title_change = { on_actions = { bel115_feanorian_primary } }
+on_title_gain = { on_actions = { bel115_feanorian_primary } }
+bel115_feanorian_primary = {
+ trigger = { this = character:lineoffeanor1 is_ai = yes has_title = title:k_belalpha33_feanorians NAND = { game_start_date = 5118.3.20 has_title = title:k_bel_himring } primary_title.tier = tier_kingdom NOT = { primary_title = title:k_belalpha33_feanorians } }
+ effect = { set_primary_title_to = title:k_belalpha33_feanorians }
+}
+
+on_travel_plan_abort = { on_actions = { bel115_camp_route_aborted } }
+bel115_camp_route_aborted = {
+ trigger = { is_alive = yes is_imprisoned = no NOT = { has_variable = bel136_goal } primary_title ?= { has_variable = bel115_route } }
+ effect = {
+  primary_title = { save_scope_as = bel115_journey_camp }
+  trigger_event = { id = bel115_update.1 days = 3 }
+ }
+}
+
+on_game_start_after_lobby = { on_actions = { bel116_static_camps } }
+bel116_static_camps = {
+ trigger = { bel1497_early_start_trigger = yes has_dlc_feature = roads_to_power }
+ effect = {
+  title:d_laamp_bel18_thulin.holder ?= { if = { limit = { is_alive = yes is_landless_adventurer = yes } bel116_register_camp = yes } }
+  title:d_laamp_bel18_sindri.holder ?= { if = { limit = { is_alive = yes is_landless_adventurer = yes } bel116_register_camp = yes } }
+  title:d_laamp_belalpha28_thrar.holder ?= { if = { limit = { is_alive = yes is_landless_adventurer = yes } bel116_register_camp = yes } }
+  title:d_laamp_belalpha29_cuind.holder ?= { if = { limit = { is_alive = yes is_landless_adventurer = yes } bel116_register_camp = yes } }
+  title:d_laamp_belalpha28_tareg.holder ?= {
+   if = { limit = { is_alive = yes is_landless_adventurer = yes }
+    bel118_tareg_companions = yes
+    bel116_register_camp = yes
+   }
+  }
+ }
+}
+quarterly_playable_pulse = { on_actions = { bel116_refresh_camp_heir } }
+bel116_refresh_camp_heir = {
+ trigger = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } is_landless_adventurer = yes primary_title ?= { OR = { has_variable = bel116_inheritable_camp has_variable = bel115_human_camp } } }
+ effect = { bel116_register_camp = yes }
+}

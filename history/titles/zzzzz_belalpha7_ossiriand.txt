@@ -1,0 +1,1109 @@
+d_bel_rathloriel = {
+
+	4906.1.1 = {
+		
+		
+		
+	
+ holder = belalpha7_laerion liege = k_ossiriand government = elven_government
+}
+
+ 4972.1.1 = { holder = belalpha7_laerion liege = 0 government = elven_government }
+
+}
+
+d_bel_duilwen = {
+
+	4906.1.1 = {
+		
+		
+		
+	
+ holder = bel1111_taurendis liege = k_ossiriand government = elven_government
+}
+
+ 4972.1.1 = { holder = bel1111_taurendis liege = 0 government = elven_government }
+
+}
+
+d_bel_habad_loth = {
+
+	4906.1.1 = {
+		
+		
+		
+	
+ holder = belalpha7_caleneth liege = k_ossiriand government = elven_government
+}
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = 0 government = elven_government }
+
+}
+
+c_bel_0171 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = belalpha7_laerion liege = d_bel_rathloriel government = elven_government
+}
+
+ 4972.1.1 = { holder = belalpha7_laerion liege = d_bel_rathloriel government = elven_government }
+
+}
+
+b_bel_0909 = {
+
+ 4906.1.1 = { holder = belalpha7_laerion liege = c_bel_0171 government = elven_government }
+
+ 4972.1.1 = { holder = belalpha7_laerion liege = c_bel_0171 government = elven_government }
+
+}
+
+c_bel_0186 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = bel1111_glindir liege = d_bel_rathloriel government = elven_government
+}
+
+ 4972.1.1 = { holder = bel1111_glindir liege = d_bel_rathloriel government = elven_government }
+
+}
+
+b_bel_1082 = {
+
+ 4906.1.1 = { holder = bel1111_glindir liege = c_bel_0186 government = elven_government }
+
+ 4972.1.1 = { holder = bel1111_glindir liege = c_bel_0186 government = elven_government }
+
+}
+
+c_bel_0168 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = belalpha7_laerion liege = d_bel_rathloriel government = elven_government
+}
+
+ 4972.1.1 = { holder = belalpha7_laerion liege = d_bel_rathloriel government = elven_government }
+
+}
+
+b_bel_1072 = {
+
+ 4906.1.1 = { holder = belalpha7_laerion liege = c_bel_0168 government = elven_government }
+
+ 4972.1.1 = { holder = belalpha7_laerion liege = c_bel_0168 government = elven_government }
+
+}
+
+d_bel_thalos = {
+
+	4906.1.1 = {
+		holder = bel1111_haldorion
+		government = elven_government
+		liege = k_ossiriand
+	}
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = 0
+  government = elven_government
+ }
+
+}
+
+c_bel_0192 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_haldorion
+		government = elven_government
+		liege = d_bel_thalos
+	}
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = d_bel_thalos government = elven_government }
+
+}
+
+b_bel_1070 = {
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = c_bel_0192 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_haldorion liege = c_bel_0192 government = elven_government }
+}
+
+c_bel_0199 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_haldorion
+		government = elven_government
+		liege = d_bel_thalos
+	}
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = d_bel_thalos government = elven_government }
+
+}
+
+b_bel_1077 = {
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = c_bel_0199 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_haldorion liege = c_bel_0199 government = elven_government }
+}
+
+c_bel_0202 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_haldorion
+		government = elven_government
+		liege = d_bel_thalos
+	}
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = d_bel_thalos government = elven_government }
+
+}
+
+b_bel_1087 = {
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = c_bel_0202 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_haldorion liege = c_bel_0202 government = elven_government }
+}
+
+c_bel_0209 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_haldorion
+		government = elven_government
+		liege = d_bel_thalos
+	}
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = d_bel_thalos government = elven_government }
+
+}
+
+b_bel_1214 = {
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = c_bel_0209 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_haldorion liege = c_bel_0209 government = elven_government }
+}
+
+c_bel_0207 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_alphwen
+		government = elven_government
+		liege = d_bel_thalos
+	}
+
+ 4972.1.1 = { holder = bel1111_alphwen liege = d_bel_thalos government = elven_government }
+
+}
+
+b_bel_1211 = {
+
+ 4972.1.1 = { holder = bel1111_alphwen liege = c_bel_0207 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_alphwen liege = c_bel_0207 government = elven_government }
+}
+
+c_bel_0216 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_haldorion
+		government = elven_government
+		liege = d_bel_thalos
+	}
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = d_bel_thalos government = elven_government }
+
+}
+
+b_bel_1223 = {
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = c_bel_0216 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_haldorion liege = c_bel_0216 government = elven_government }
+}
+
+c_bel_0176 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_haldorion
+		government = elven_government
+		liege = d_bel_thalos
+	}
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = d_bel_thalos government = elven_government }
+
+}
+
+b_bel_1061 = {
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = c_bel_0176 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_haldorion liege = c_bel_0176 government = elven_government }
+}
+
+c_bel_0190 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_haldorion
+		government = elven_government
+		liege = d_bel_thalos
+	}
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = d_bel_thalos government = elven_government }
+
+}
+
+b_bel_1062 = {
+
+ 4972.1.1 = { holder = bel1111_haldorion liege = c_bel_0190 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_haldorion liege = c_bel_0190 government = elven_government }
+}
+
+d_bel_legolin = {
+
+	4906.1.1 = {
+		holder = bel1111_lothwen
+		government = elven_government
+		liege = k_ossiriand
+	}
+
+ 4972.1.1 = { holder = bel1111_lothwen liege = 0
+  government = elven_government
+ }
+
+}
+
+c_bel_0201 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_lothwen
+		government = elven_government
+		liege = d_bel_legolin
+	}
+
+ 4972.1.1 = { holder = bel1111_lothwen liege = d_bel_legolin government = elven_government }
+
+}
+
+b_bel_1206 = {
+
+ 4972.1.1 = { holder = bel1111_lothwen liege = c_bel_0201 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_lothwen liege = c_bel_0201 government = elven_government }
+}
+
+c_bel_0194 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_lothwen
+		government = elven_government
+		liege = d_bel_legolin
+	}
+
+ 4972.1.1 = { holder = bel1111_lothwen liege = d_bel_legolin government = elven_government }
+
+}
+
+b_bel_1196 = {
+
+ 4972.1.1 = { holder = bel1111_lothwen liege = c_bel_0194 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_lothwen liege = c_bel_0194 government = elven_government }
+}
+
+c_bel_0212 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_lothwen
+		government = elven_government
+		liege = d_bel_legolin
+	}
+
+ 4972.1.1 = { holder = bel1111_lothwen liege = d_bel_legolin government = elven_government }
+
+}
+
+b_bel_1197 = {
+
+ 4972.1.1 = { holder = bel1111_lothwen liege = c_bel_0212 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_lothwen liege = c_bel_0212 government = elven_government }
+}
+
+d_bel_brilthor = {
+
+	4906.1.1 = {
+		holder = bel1111_celondir
+		government = elven_government
+		liege = k_ossiriand
+	}
+
+ 4972.1.1 = { holder = bel1111_celondir liege = 0
+  government = elven_government
+ }
+
+}
+
+c_bel_0224 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_celondir
+		government = elven_government
+		liege = d_bel_brilthor
+	}
+
+ 4972.1.1 = { holder = bel1111_celondir liege = d_bel_brilthor government = elven_government }
+
+}
+
+b_bel_1198 = {
+
+ 4972.1.1 = { holder = bel1111_celondir liege = c_bel_0224 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_celondir liege = c_bel_0224 government = elven_government }
+}
+
+c_bel_0214 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_celondir
+		government = elven_government
+		liege = d_bel_brilthor
+	}
+
+ 4972.1.1 = { holder = bel1111_celondir liege = d_bel_brilthor government = elven_government }
+
+}
+
+b_bel_1193 = {
+
+ 4972.1.1 = { holder = bel1111_celondir liege = c_bel_0214 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_celondir liege = c_bel_0214 government = elven_government }
+}
+
+c_bel_0215 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_celondir
+		government = elven_government
+		liege = d_bel_brilthor
+	}
+
+ 4972.1.1 = { holder = bel1111_celondir liege = d_bel_brilthor government = elven_government }
+
+}
+
+b_bel_1210 = {
+
+ 4972.1.1 = { holder = bel1111_celondir liege = c_bel_0215 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_celondir liege = c_bel_0215 government = elven_government }
+}
+
+c_bel_0229 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_celondir
+		government = elven_government
+		liege = d_bel_brilthor
+	}
+
+ 4972.1.1 = { holder = bel1111_celondir liege = d_bel_brilthor government = elven_government }
+
+}
+
+b_bel_1191 = {
+
+ 4972.1.1 = { holder = bel1111_celondir liege = c_bel_0229 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_celondir liege = c_bel_0229 government = elven_government }
+}
+
+c_bel_0237 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_celondir
+		government = elven_government
+		liege = d_bel_brilthor
+	}
+
+ 4972.1.1 = { holder = bel1111_celondir liege = d_bel_brilthor government = elven_government }
+
+}
+
+b_bel_1294 = {
+
+ 4972.1.1 = { holder = bel1111_celondir liege = c_bel_0237 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_celondir liege = c_bel_0237 government = elven_government }
+}
+
+d_bel_adurant = {
+
+	4906.1.1 = {
+		holder = bel1111_laegorn
+		government = elven_government
+		liege = k_ossiriand
+	}
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = 0
+  government = elven_government
+ }
+
+}
+
+c_bel_0235 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_laegorn
+		government = elven_government
+		liege = d_bel_adurant
+	}
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = d_bel_adurant government = elven_government }
+
+}
+
+b_bel_1330 = {
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = c_bel_0235 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_laegorn liege = c_bel_0235 government = elven_government }
+}
+
+c_bel_0236 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_uialdir
+		government = elven_government
+		liege = d_bel_adurant
+	}
+
+ 4972.1.1 = { holder = bel1111_uialdir liege = d_bel_adurant government = elven_government }
+
+}
+
+b_bel_1320 = {
+
+ 4972.1.1 = { holder = bel1111_uialdir liege = c_bel_0236 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_uialdir liege = c_bel_0236 government = elven_government }
+}
+
+c_bel_0241 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_laegorn
+		government = elven_government
+		liege = d_bel_adurant
+	}
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = d_bel_adurant government = elven_government }
+
+}
+
+b_bel_1327 = {
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = c_bel_0241 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_laegorn liege = c_bel_0241 government = elven_government }
+}
+
+c_bel_0228 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_laegorn
+		government = elven_government
+		liege = d_bel_adurant
+	}
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = d_bel_adurant government = elven_government }
+
+}
+
+b_bel_1222 = {
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = c_bel_0228 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_laegorn liege = c_bel_0228 government = elven_government }
+}
+
+c_bel_0226 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_laegorn
+		government = elven_government
+		liege = d_bel_adurant
+	}
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = d_bel_adurant government = elven_government }
+
+}
+
+b_bel_1337 = {
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = c_bel_0226 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_laegorn liege = c_bel_0226 government = elven_government }
+}
+
+c_bel_0234 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_laegorn
+		government = elven_government
+		liege = d_bel_adurant
+	}
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = d_bel_adurant government = elven_government }
+
+}
+
+b_bel_1341 = {
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = c_bel_0234 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_laegorn liege = c_bel_0234 government = elven_government }
+}
+
+c_bel_0242 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_laegorn
+		government = elven_government
+		liege = d_bel_adurant
+	}
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = d_bel_adurant government = elven_government }
+
+}
+
+b_bel_1336 = {
+
+ 4972.1.1 = { holder = bel1111_laegorn liege = c_bel_0242 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_laegorn liege = c_bel_0242 government = elven_government }
+}
+
+c_bel_0232 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = bel1111_taurendis liege = d_bel_duilwen government = elven_government
+}
+
+ 4972.1.1 = { holder = bel1111_taurendis liege = d_bel_duilwen government = elven_government }
+
+}
+
+b_bel_1314 = {
+
+ 4906.1.1 = { holder = bel1111_taurendis liege = c_bel_0232 government = elven_government }
+
+ 4972.1.1 = { holder = bel1111_taurendis liege = c_bel_0232 government = elven_government }
+
+}
+
+c_bel_0230 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = bel1111_taurendis liege = d_bel_duilwen government = elven_government
+}
+
+ 4972.1.1 = { holder = bel1111_taurendis liege = d_bel_duilwen government = elven_government }
+
+}
+
+b_bel_1306 = {
+
+ 4906.1.1 = { holder = bel1111_taurendis liege = c_bel_0230 government = elven_government }
+
+ 4972.1.1 = { holder = bel1111_taurendis liege = c_bel_0230 government = elven_government }
+
+}
+
+c_bel_0223 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = bel1111_taurendis liege = d_bel_duilwen government = elven_government
+}
+
+ 4972.1.1 = { holder = bel1111_taurendis liege = d_bel_duilwen government = elven_government }
+
+}
+
+b_bel_1220 = {
+
+ 4906.1.1 = { holder = bel1111_taurendis liege = c_bel_0223 government = elven_government }
+
+ 4972.1.1 = { holder = bel1111_taurendis liege = c_bel_0223 government = elven_government }
+
+}
+
+d_bel_tol_galen = {
+
+	4906.1.1 = {
+		holder = lineoflenwe3
+		government = elven_government
+		liege = k_ossiriand
+	}
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = 0
+  government = elven_government
+ }
+
+}
+
+c_bel_0240 = {
+
+	4906.1.1 = {
+		change_development_level = 15
+		holder = lineoflenwe3
+		government = elven_government
+		liege = d_bel_tol_galen
+	}
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = d_bel_tol_galen government = elven_government }
+
+}
+
+b_bel_1310 = {
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = c_bel_0240 government = elven_government }
+
+ 4906.1.1 = { holder = lineoflenwe3 liege = c_bel_0240 government = elven_government }
+}
+
+c_bel_0238 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineoflenwe3
+		government = elven_government
+		liege = d_bel_tol_galen
+	}
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = d_bel_tol_galen government = elven_government }
+
+}
+
+b_bel_1300 = {
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = c_bel_0238 government = elven_government }
+
+ 4906.1.1 = { holder = lineoflenwe3 liege = c_bel_0238 government = elven_government }
+}
+
+c_bel_0247 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineoflenwe3
+		government = elven_government
+		liege = d_bel_tol_galen
+	}
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = d_bel_tol_galen government = elven_government }
+
+}
+
+b_bel_1307 = {
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = c_bel_0247 government = elven_government }
+
+ 4906.1.1 = { holder = lineoflenwe3 liege = c_bel_0247 government = elven_government }
+}
+
+d_bel_nen_ernil = {
+
+	4906.1.1 = {
+		holder = lineoflenwe3
+		government = elven_government
+		liege = k_ossiriand
+	}
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = 0
+  government = elven_government
+ }
+
+}
+
+c_bel_0259 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineoflenwe3
+		government = elven_government
+		liege = d_bel_nen_ernil
+	}
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = d_bel_nen_ernil government = elven_government }
+
+}
+
+b_bel_1448 = {
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = c_bel_0259 government = elven_government }
+
+ 4906.1.1 = { holder = lineoflenwe3 liege = c_bel_0259 government = elven_government }
+}
+
+c_bel_0248 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_lindor
+		government = elven_government
+		liege = k_ossiriand
+	}
+
+ 4972.1.1 = { holder = bel1111_lindor liege = d_bel_nen_ernil government = elven_government }
+
+}
+
+b_bel_1446 = {
+
+ 4972.1.1 = { holder = bel1111_lindor liege = c_bel_0248 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_lindor liege = c_bel_0248 government = elven_government }
+}
+
+c_bel_0251 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineoflenwe3
+		government = elven_government
+		liege = d_bel_nen_ernil
+	}
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = d_bel_nen_ernil government = elven_government }
+
+}
+
+b_bel_1441 = {
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = c_bel_0251 government = elven_government }
+
+ 4906.1.1 = { holder = lineoflenwe3 liege = c_bel_0251 government = elven_government }
+}
+
+c_bel_0253 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = lineoflenwe3
+		government = elven_government
+		liege = d_bel_nen_ernil
+	}
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = d_bel_nen_ernil government = elven_government }
+
+}
+
+b_bel_1453 = {
+
+ 4972.1.1 = { holder = belalpha7_nimriel liege = c_bel_0253 government = elven_government }
+
+ 4906.1.1 = { holder = lineoflenwe3 liege = c_bel_0253 government = elven_government }
+}
+
+c_bel_0254 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = belalpha7_caleneth liege = d_bel_habad_loth government = elven_government
+}
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = d_bel_habad_loth government = elven_government }
+
+}
+
+b_bel_1431 = {
+
+ 4906.1.1 = { holder = belalpha7_caleneth liege = c_bel_0254 government = elven_government }
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = c_bel_0254 government = elven_government }
+
+}
+
+c_bel_0249 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = belalpha7_caleneth liege = d_bel_habad_loth government = elven_government
+}
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = d_bel_habad_loth government = elven_government }
+
+}
+
+b_bel_1425 = {
+
+ 4906.1.1 = { holder = belalpha7_caleneth liege = c_bel_0249 government = elven_government }
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = c_bel_0249 government = elven_government }
+
+}
+
+c_bel_0265 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = belalpha7_caleneth liege = d_bel_habad_loth government = elven_government
+}
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = d_bel_habad_loth government = elven_government }
+
+}
+
+b_bel_1427 = {
+
+ 4906.1.1 = { holder = belalpha7_caleneth liege = c_bel_0265 government = elven_government }
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = c_bel_0265 government = elven_government }
+
+}
+
+c_bel_0264 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		
+		
+		
+	
+ holder = belalpha7_caleneth liege = d_bel_habad_loth government = elven_government
+}
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = d_bel_habad_loth government = elven_government }
+
+}
+
+b_bel_1435 = {
+
+ 4906.1.1 = { holder = belalpha7_caleneth liege = c_bel_0264 government = elven_government }
+
+ 4972.1.1 = { holder = belalpha7_caleneth liege = c_bel_0264 government = elven_government }
+
+}
+
+d_bel_ethir_gelion = {
+
+	4906.1.1 = {
+		holder = bel1111_nimloth
+		government = elven_government
+		liege = k_ossiriand
+	}
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = 0
+  government = elven_government
+ }
+
+}
+
+c_bel_0272 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_nimloth
+		government = elven_government
+		liege = d_bel_ethir_gelion
+	}
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = d_bel_ethir_gelion government = elven_government }
+
+}
+
+b_bel_1413 = {
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = c_bel_0272 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_nimloth liege = c_bel_0272 government = elven_government }
+}
+
+c_bel_0262 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_luineth
+		government = elven_government
+		liege = d_bel_ethir_gelion
+	}
+
+ 4972.1.1 = { holder = bel1111_luineth liege = d_bel_ethir_gelion government = elven_government }
+
+}
+
+b_bel_1419 = {
+
+ 4972.1.1 = { holder = bel1111_luineth liege = c_bel_0262 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_luineth liege = c_bel_0262 government = elven_government }
+}
+
+c_bel_0273 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_nimloth
+		government = elven_government
+		liege = d_bel_ethir_gelion
+	}
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = d_bel_ethir_gelion government = elven_government }
+
+}
+
+b_bel_1534 = {
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = c_bel_0273 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_nimloth liege = c_bel_0273 government = elven_government }
+}
+
+c_bel_0285 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_nimloth
+		government = elven_government
+		liege = d_bel_ethir_gelion
+	}
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = d_bel_ethir_gelion government = elven_government }
+
+}
+
+b_bel_1538 = {
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = c_bel_0285 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_nimloth liege = c_bel_0285 government = elven_government }
+}
+
+c_bel_0286 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_nimloth
+		government = elven_government
+		liege = d_bel_ethir_gelion
+	}
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = d_bel_ethir_gelion government = elven_government }
+
+}
+
+b_bel_1529 = {
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = c_bel_0286 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_nimloth liege = c_bel_0286 government = elven_government }
+}
+
+c_bel_0282 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_nimloth
+		government = elven_government
+		liege = d_bel_ethir_gelion
+	}
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = d_bel_ethir_gelion government = elven_government }
+
+}
+
+b_bel_1524 = {
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = c_bel_0282 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_nimloth liege = c_bel_0282 government = elven_government }
+}
+
+c_bel_0258 = {
+
+	4906.1.1 = {
+		change_development_level = -100
+		holder = bel1111_nimloth
+		government = elven_government
+		liege = d_bel_ethir_gelion
+	}
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = d_bel_ethir_gelion government = elven_government }
+
+}
+
+b_bel_1414 = {
+
+ 4972.1.1 = { holder = bel1111_nimloth liege = c_bel_0258 government = elven_government }
+
+ 4906.1.1 = { holder = bel1111_nimloth liege = c_bel_0258 government = elven_government }
+}

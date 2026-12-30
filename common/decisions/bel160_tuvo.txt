@@ -1,0 +1,40 @@
+﻿bel160_reclaim_decision = {
+ title = bel160_reclaim_decision
+ desc = bel160_reclaim_decision_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds" }
+ selection_tooltip = bel160_reclaim_decision_tooltip
+ confirm_text = bel160_reclaim_decision_confirm
+ decision_group_type = realms_in_exile_major
+ is_shown = {
+  game_start_date = 5118.3.20
+  this = character:lineofnurwe2
+  has_character_flag = bel160_healed
+  NOT = { has_global_variable = bel160_king_returned }
+  bel160_queen_reigns = yes
+ }
+ is_valid = {
+  custom_tooltip = { text = bel160_daughter_tt bel160_queen_reigns = yes }
+  is_imprisoned = no
+  character:lineofnurwe3 = { is_imprisoned = no }
+ }
+ cost = { prestige = 500 }
+ effect = {
+  custom_tooltip = bel160_reclaim_tt
+  hidden_effect = {
+   # Switch keeper before resolving the grant. Dardariann's title loss is not a broken ward.
+   set_global_variable = { name = bel160_king_returned value = yes }
+   bel160_reclaim_avari_effect = yes
+   if = {
+    limit = { has_title = title:k_pal_avari }
+    if = { limit = { has_global_variable = bel159_wards_lifted } remove_global_variable = bel159_wards_lifted }
+    trigger_event = bel160.3
+   }
+   else = {
+    remove_global_variable = bel160_king_returned
+    add_prestige = 500
+   }
+  }
+ }
+ ai_check_interval = 0
+ ai_will_do = { base = 0 }
+}

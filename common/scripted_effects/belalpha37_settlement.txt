@@ -1,0 +1,122 @@
+﻿belalpha37_colonize = {
+ save_scope_as = belalpha37_settler
+ every_courtier_or_guest = { add_to_list = belalpha37_followers }
+ create_title_and_vassal_change = { type = granted save_scope_as = belalpha37_grant add_claim_on_loss = no }
+ title:$COUNTY$ = { change_title_holder = { holder = scope:belalpha37_settler change = scope:belalpha37_grant } }
+ title:$BARONY$ = { change_title_holder = { holder = scope:belalpha37_settler change = scope:belalpha37_grant } }
+ $DUCAL_GRANT$
+ resolve_title_and_vassal_change = scope:belalpha37_grant
+ bel134_close_at_home = { COUNTY = title:$COUNTY$ }
+ title:$COUNTY$ = { set_county_culture = scope:belalpha37_settler.culture set_county_faith = scope:belalpha37_settler.faith }
+ province:$PROVINCE$ = { set_holding_type = $HOLDING$ }
+ destroy_laamp_effect = { ADVENTURER = scope:belalpha37_settler }
+ if = { limit = { has_title = title:$CAMP$ } destroy_title = title:$CAMP$ }
+ change_government = $GOVERNMENT$
+ if = { limit = { exists = liege }
+  create_title_and_vassal_change = { type = independency save_scope_as = belalpha37_free_home add_claim_on_loss = no }
+  becomes_independent = { change = scope:belalpha37_free_home }
+  resolve_title_and_vassal_change = scope:belalpha37_free_home
+ }
+ $PRIMARY$
+ every_in_list = { list = belalpha37_followers limit = { is_alive = yes is_ruler = no is_imprisoned = no } scope:belalpha37_settler = { add_courtier = prev } }
+ bel134_finish_settlement = { COUNTY = title:$COUNTY$ }
+ every_army = { limit = { is_army_in_combat = no } set_army_location = province:$PROVINCE$ }
+ add_character_flag = belalpha37_established
+}
+belalpha37_thulin_settle = { belalpha37_colonize = { COUNTY = c_glittering_caves BARONY = b_glittering_caves PROVINCE = 47 CAMP = d_laamp_bel18_thulin HOLDING = dwarven_holding GOVERNMENT = feudal_government
+ DUCAL_GRANT = "title:d_glittering_caves = { change_title_holder = { holder = scope:belalpha37_settler change = scope:belalpha37_grant } }"
+ PRIMARY = "set_primary_title_to = title:d_glittering_caves"
+ } }
+belalpha37_thulin_journey = {
+ # Also resolves a settlement already selected in an older save.
+ if = { limit = { belalpha37_thulin_available = yes }
+  title:d_laamp_bel18_thulin = { remove_variable = bel115_route }
+  add_character_flag = belalpha37_home_chosen
+  commanding_army ?= { remove_commander = yes }
+  belalpha37_thulin_settle = yes
+  trigger_event = belalpha37.40
+ }
+}
+belalpha37_thrar_settle = { belalpha37_colonize = { COUNTY = c_nar_agathol BARONY = b_nar_agathol PROVINCE = 5249 CAMP = d_laamp_belalpha28_thrar HOLDING = dwarven_holding GOVERNMENT = feudal_government
+ DUCAL_GRANT = "title:d_markhu_khazad = { change_title_holder = { holder = scope:belalpha37_settler change = scope:belalpha37_grant } }"
+ PRIMARY = "set_primary_title_to = title:d_markhu_khazad"
+ } 
+ if = { limit = { game_start_date = 5118.3.20 } bel125_restore_thrar_halls = yes }
+}
+belalpha37_thrar_journey = {
+ # Also resolves a settlement already selected in an older save.
+ if = { limit = { belalpha37_thrar_available = yes }
+  title:d_laamp_belalpha28_thrar = { remove_variable = bel115_route }
+  add_character_flag = belalpha37_home_chosen
+  commanding_army ?= { remove_commander = yes }
+  belalpha37_thrar_settle = yes
+  trigger_event = belalpha37.40
+ }
+}
+belalpha37_sindri_settle = { belalpha37_colonize = { COUNTY = c_falek_dim BARONY = b_falek_dim PROVINCE = 5239 CAMP = d_laamp_bel18_sindri HOLDING = dwarven_holding GOVERNMENT = feudal_government
+ DUCAL_GRANT = "title:d_nurunkizdin = { change_title_holder = { holder = scope:belalpha37_settler change = scope:belalpha37_grant } }"
+ PRIMARY = "set_primary_title_to = title:d_nurunkizdin"
+ } }
+belalpha37_sindri_journey = {
+ # Also resolves a settlement already selected in an older save.
+ if = { limit = { belalpha37_sindri_available = yes }
+  title:d_laamp_bel18_sindri = { remove_variable = bel115_route }
+  add_character_flag = belalpha37_home_chosen
+  commanding_army ?= { remove_commander = yes }
+  belalpha37_sindri_settle = yes
+  trigger_event = belalpha37.40
+ }
+}
+belalpha37_bavor_settle = { belalpha37_colonize = { COUNTY = c_kurdurasi BARONY = b_kurdurasi PROVINCE = 5560 CAMP = d_laamp_bel18_bavor HOLDING = dwarven_holding GOVERNMENT = feudal_government
+ DUCAL_GRANT = "title:d_kurdurasi = { change_title_holder = { holder = scope:belalpha37_settler change = scope:belalpha37_grant } }"
+ PRIMARY = "set_primary_title_to = title:d_kurdurasi"
+ } }
+belalpha37_bavor_journey = {
+ # Also resolves a settlement already selected in an older save.
+ if = { limit = { belalpha37_bavor_available = yes }
+  title:d_laamp_bel18_bavor = { remove_variable = bel115_route }
+  add_character_flag = belalpha37_home_chosen
+  commanding_army ?= { remove_commander = yes }
+  belalpha37_bavor_settle = yes
+  trigger_event = belalpha37.40
+ }
+}
+belalpha37_cuind_settle = { belalpha37_colonize = { COUNTY = c_ainglad BARONY = b_ainglad PROVINCE = 5355 CAMP = d_laamp_belalpha29_cuind HOLDING = elven_holding GOVERNMENT = elven_government
+ DUCAL_GRANT = ""
+ PRIMARY = ""
+ } }
+belalpha37_cuind_journey = {
+ title:d_laamp_belalpha29_cuind = { set_variable = { name = bel115_route value = flag:cuind } }
+ title:d_laamp_belalpha29_cuind = { save_scope_as = bel115_journey_camp }
+ bel115_prepare_migration_heir = yes
+ hidden_effect = { add_character_flag = belalpha37_home_chosen commanding_army ?= { remove_commander = yes } }
+ hidden_effect = { belalpha38_prepare_story_travel = yes }
+ bel136_journey = { DEST = province:5355 ROUTE = cuind }
+ show_as_tooltip = { get_title = title:c_ainglad province:5355 = { set_holding_type = elven_holding } change_government = elven_government }
+}
+belalpha37_tareg_settle = { belalpha37_colonize = { COUNTY = c_caras_torn BARONY = b_caras_torn PROVINCE = 3911 CAMP = d_laamp_belalpha28_tareg HOLDING = elven_holding GOVERNMENT = elven_government
+ DUCAL_GRANT = ""
+ PRIMARY = ""
+ } }
+belalpha37_tareg_journey = {
+ title:d_laamp_belalpha28_tareg = { set_variable = { name = bel115_route value = flag:tareg } }
+ title:d_laamp_belalpha28_tareg = { save_scope_as = bel115_journey_camp }
+ bel115_prepare_migration_heir = yes
+ hidden_effect = { add_character_flag = belalpha37_home_chosen commanding_army ?= { remove_commander = yes } }
+ hidden_effect = { belalpha38_prepare_story_travel = yes }
+ bel136_journey = { DEST = province:3911 ROUTE = tareg }
+ show_as_tooltip = { get_title = title:c_caras_torn province:3911 = { set_holding_type = elven_holding } change_government = elven_government }
+}
+belalpha37_tareg_beleriand = {
+ title:d_laamp_belalpha28_tareg = { set_variable = { name = bel115_route value = flag:tareg_beleriand } }
+ title:d_laamp_belalpha28_tareg = { save_scope_as = bel115_journey_camp }
+ bel115_prepare_migration_heir = yes
+ hidden_effect = { add_character_flag = belalpha37_home_chosen commanding_army ?= { remove_commander = yes } }
+ hidden_effect = { belalpha38_prepare_story_travel = yes }
+ bel136_journey = { DEST = title:c_bel_0358.title_province ROUTE = thingol }
+ show_as_tooltip = { set_relation_friend = character:lineofelwe1 
+ add_opinion = { target = character:lineofelwe1 modifier = event_negotiated_alliance_opinion years = 10000 }
+ character:lineofelwe1 = { add_opinion = { target = character:lineoftareg modifier = event_negotiated_alliance_opinion years = 10000 } }
+ create_alliance = { target = character:lineofelwe1 allied_through_owner = character:lineoftareg allied_through_target = character:lineofelwe1 }
+ offer_fealty_ranger_interaction_effect = { TRIBUTARY = root SUZERAIN = character:lineofelwe1 } }
+}

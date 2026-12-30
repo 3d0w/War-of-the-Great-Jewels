@@ -1,0 +1,16 @@
+﻿bel40_company = {
+ $DO$
+ if = { limit = { has_global_variable = bel40_younger } character:lineoffinwe8 = { $DO$ } }
+}
+bel40_port = {
+ bel40_company = { DO = "bel34_sail = { DEST = title:c_valinor_3.title_province }" }
+ trigger_event = { id = bel40.5 days = 2 }
+}
+bel40_close_camp = {
+ save_scope_as = bel40_former_camper
+ every_held_title = { limit = { has_variable = bel40_camp_title }
+  save_scope_as = bel40_retired_title
+  scope:bel40_former_camper = { destroy_title = scope:bel40_retired_title }
+ }
+ if = { limit = { has_variable = bel40_native_camp } remove_variable = bel40_native_camp }
+}

@@ -1,0 +1,27 @@
+﻿namespace = bel168
+bel168.1 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_character_flag = bel138_corrupted_by_morgoth is_ruler = yes NOT = { has_character_flag = bel168_household_transferred } }
+ immediate = { bel168_capture_household = yes bel168_transfer_household = yes }
+}
+bel168.2 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_variable_list = bel126_old_court }
+ immediate = { bel126_place_old_court = yes }
+}
+bel168.3 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  bel126_place_old_court = yes
+  clear_variable_list = bel126_old_court
+  remove_variable = bel126_heir_at_capture
+ }
+}
+bel168.4 = {
+ type = character_event
+ hidden = yes
+ immediate = { bel126_receive_future_court = yes }
+}

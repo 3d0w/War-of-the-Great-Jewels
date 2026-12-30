@@ -1,0 +1,839 @@
+﻿nazgul1 = {
+	name = Er_Mu_u_razo_o_r
+	dynasty = dynasty_witchking
+	religion = lidless_eye
+	culture = ringwraith
+	dna = witchking_dna
+	father = lineofelros13
+	sexuality = asexual
+	trait = ambitious
+	trait = wrathful
+	trait = greedy
+	disallow_random_traits = yes
+	diplomacy = 0
+	martial = 5
+	stewardship = 6
+	intrigue = 9
+	learning = 9
+	prowess = 3
+	trait = education_martial_4
+	trait = military_engineer
+	trait = sorcerer_3
+	trait = torturer
+	trait = born_on_numenor
+	trait = blood_of_numenor_10
+	7412.1.1 = {
+		birth = yes
+		learn_language = language_quenya
+		learn_language = language_sindarin
+		learn_language = language_adunaic
+	}
+	7590.1.1 = {
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:mace
+		}
+		give_nickname = nick_witch_king
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = witchking
+			add_character_flag = had_nickname_event
+			spawn_army = {
+				name = decision_morgul_guard_troops
+				uses_supply = no
+				inheritable = no
+				men_at_arms = {
+					type = morgul_riders
+					stacks = 3
+				}
+				location = capital_province
+			}
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul1
+					type = loyalty_hook
+				}
+			}
+			add_trait = winter_soldier
+			add_trait_xp = {
+				trait = winter_soldier
+				value = 67
+			}
+			add_trait_xp = {
+				trait = military_engineer
+				value = 67
+			}
+		}
+	}
+	7627.1.1 = {
+		effect = {
+			create_character_memory = {
+				type = relative_died
+				participants = {
+					dead_relation = character:lineofelros13
+				}
+			}
+		}
+	}
+	7813.1.1 = {
+		effect = {
+			create_character_memory = {
+				type = relative_died
+				participants = {
+					dead_relation = character:lineofelros14
+				}
+			}
+			dynasty:dynasty_witchking = {
+				add_dynasty_modifier = {
+					modifier = witch_king_xp_boost
+				}
+			}
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+	}
+	10330.1.1 = {
+		religion = faith_angmar_evil
+		learn_language = language_arhuneri
+	}
+	11007.1.1 = {
+		religion = lidless_eye
+		effect = {
+			remove_trait = winter_soldier
+			add_character_modifier = steward_of_morgul
+		}
+	}
+	11035.1.1 = {
+		effect = {
+			add_dread = 100
+			add_trait = aggressive_attacker
+			add_trait_xp = {
+				trait = aggressive_attacker
+				value = 67
+			}
+			set_realm_capital = title:c_minas_ithil
+		}
+	}
+	11780.1.1 = {
+		effect = {
+			add_hook = {
+				type = loyalty_hook
+				target = character:nazgul2
+			}
+			add_hook = {
+				type = loyalty_hook
+				target = character:nazgul7
+			}
+			add_hook = {
+				type = loyalty_hook
+				target = character:nazgul4
+			}
+			add_hook = {
+				type = loyalty_hook
+				target = character:nazgul5
+			}
+			add_hook = {
+				type = loyalty_hook
+				target = character:nazgul6
+			}
+			add_hook = {
+				type = loyalty_hook
+				target = character:nazgul3
+			}
+			add_hook = {
+				type = loyalty_hook
+				target = character:nazgul8
+			}
+			add_hook = {
+				type = loyalty_hook
+				target = character:nazgul9
+			}
+			add_hook = {
+				type = loyalty_hook
+				target = title:k_nurn.holder
+			}
+		}
+	}
+	11974.9.1 = {
+		effect = {
+			remove_character_modifier = steward_of_morgul
+		}
+		add_realm_law = crown_authority_3
+		vassal_contract_set_obligation_level = {
+			type = feudal_government_taxes
+			level = 0
+		}
+		vassal_contract_set_obligation_level = {
+			type = feudal_government_levies
+			level = 4
+		}
+		vassal_contract_set_obligation_level = {
+			type = war_declaration_rights
+			level = 1
+		}
+		vassal_contract_set_obligation_level = {
+			type = special_contract
+			level = 2
+		}
+	}
+	12052.3.15 = {
+		death = {
+			death_reason = death_duel
+			killer = lineofeofor18
+		}
+	}
+}
+nazgul2 = {
+	name = Khamu_u_l
+	dynasty = dynasty_khamul
+	religion = lidless_eye
+	culture = ringwraith
+	sexuality = asexual
+	trait = callous
+	trait = wrathful
+	trait = temperate
+	disallow_random_traits = yes
+	diplomacy = 5
+	martial = 10
+	stewardship = 9
+	intrigue = 7
+	learning = 6
+	prowess = 10
+	trait = education_martial_5
+	trait = aggressive_attacker
+	trait = forest_fighter
+	trait = shrewd
+	trait = sorcerer_1
+	7511.2.30 = {
+		birth = yes
+		learn_language = language_drakespeech
+	}
+	7584.1.1 = {
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:sword
+		}
+		give_nickname = nick_shadow_of_east
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = khamul
+			add_character_flag = had_nickname_event
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul2
+					type = loyalty_hook
+				}
+			}
+		}
+		add_trait_xp = {
+			trait = forest_fighter
+			value = 34
+		}
+		add_trait_xp = {
+			trait = aggressive_attacker
+			value = 100
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+	}
+	11600.1.1 = {
+		learn_language = language_rhovanic
+	}
+	11777.7.8 = {
+		employer = nazgul1
+	}
+	11984.1.1 = {
+		effect = {
+			start_tributary = {
+				contract_group = tributary_subjugated
+				suzerain = character:lineofsauron
+			}
+			tributary_contract_set_obligation_level = {
+				type = default_tributary_taxes
+				level = 0
+			}
+			tributary_contract_set_obligation_level = {
+				type = default_tributary_prestige
+				level = 0
+			}
+			tributary_contract_set_obligation_level = {
+				type = suzerain_war_participation_guarantee
+				level = 1
+			}
+		}
+	}
+	12032.1.1 = {
+		effect = {
+			add_dread = 100
+		}
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_nazgul
+		}
+	}
+}
+nazgul3 = {
+	name = Dendra_Dwa_a_r
+	dynasty = dynasty_doglord
+	religion = lidless_eye
+	culture = ringwraith
+	sexuality = asexual
+	trait = ambitious
+	trait = wrathful
+	trait = callous
+	disallow_random_traits = yes
+	diplomacy = 0
+	martial = 6
+	stewardship = 4
+	intrigue = 7
+	learning = 4
+	prowess = 9
+	trait = education_martial_3
+	trait = forder
+	trait = reaver
+	trait = sorcerer_1
+	7541.7.15 = {
+		birth = yes
+		learn_language = language_drakespeech
+	}
+	7593.1.1 = {
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:sword
+		}
+		give_nickname = nick_dog_lord
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = dendra_dwar
+			add_character_flag = had_nickname_event
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul3
+					type = loyalty_hook
+				}
+			}
+			add_trait_xp = {
+				trait = forder
+				value = 34
+			}
+			add_trait_xp = {
+				trait = reaver
+				value = 100
+			}
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+	}
+	11777.7.8 = {
+		employer = nazgul1
+	}
+	11984.1.1 = {
+		employer = nazgul2
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+nazgul4 = {
+	name = Ji_Indur
+	dynasty = dynasty_dawndeath
+	religion = lidless_eye
+	culture = ringwraith
+	father = lineofabarui3
+	mother = lineofabarui4
+	sexuality = asexual
+	trait = ambitious
+	trait = cynical
+	trait = deceitful
+	disallow_random_traits = yes
+	diplomacy = 4
+	martial = 10
+	stewardship = 4
+	intrigue = 6
+	learning = 3
+	prowess = 9
+	trait = education_intrigue_4
+	trait = jungle_stalker
+	trait = aggressive_attacker
+	trait = shrewd
+	7547.5.25 = {
+		birth = yes
+		learn_language = language_kirani
+		learn_language = language_mumakani
+	}
+	7593.1.1 = {
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:sword
+		}
+		learn_language = language_inkamaki
+		learn_language = language_batamai
+		learn_language = language_tuktanin
+		learn_language = language_dusheraen
+		learn_language = language_ganin
+		give_nickname = nick_dawndeath
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = ji_indur
+			add_character_flag = had_nickname_event
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul4
+					type = loyalty_hook
+				}
+			}
+			add_trait_xp = {
+				trait = jungle_stalker
+				value = 100
+			}
+			add_trait_xp = {
+				trait = aggressive_attacker
+				value = 67
+			}
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+		learn_language = language_kurr
+	}
+	10297.1.1 = {
+		religion = faith_indur
+	}
+	10673.1.1 = {
+		religion = lidless_eye
+	}
+	11393.1.1 = {
+		religion = faith_indur
+	}
+	11777.7.8 = {
+		employer = nazgul1
+		religion = lidless_eye
+	}
+	11984.1.1 = {
+		employer = lineofsauron
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_nazgul
+		}
+	}
+}
+nazgul5 = {
+	name = Kho_o_rahil
+	dynasty = dynasty_khorahil
+	religion = lidless_eye
+	culture = ringwraith
+	father = lineofciryamir1
+	mother = lineofciryamir2
+	sexuality = asexual
+	trait = ambitious
+	trait = arrogant
+	trait = deceitful
+	disallow_random_traits = yes
+	diplomacy = 9
+	martial = 9
+	stewardship = 9
+	intrigue = 9
+	learning = 9
+	prowess = 9
+	trait = education_stewardship_4
+	trait = logistician
+	trait = forder
+	trait = intellect_good_2
+	trait = sorcerer_2
+	trait = kinslayer_3
+	trait = administrator
+	trait = born_on_numenor
+	trait = blood_of_numenor_10
+	7480.1.1 = {
+		birth = yes
+		learn_language = language_quenya
+		learn_language = language_sindarin
+		learn_language = language_adunaic
+	}
+	7511.1.1 = {
+		trait = blind
+		add_spouse = lineofciryamir3
+	}
+	7592.1.1 = {
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:sword
+		}
+		give_nickname = nick_blind_sorcerer
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = is_khorahil
+			add_character_flag = had_nickname_event
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul5
+					type = loyalty_hook
+				}
+			}
+			add_trait_xp = {
+				trait = logistician
+				value = 100
+			}
+			add_trait_xp = {
+				trait = forder
+				value = 34
+			}
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+		learn_language = language_kurr
+	}
+	10083.1.1 = {
+		religion = faith_taimaraud
+		learn_language = language_old_sirayni
+		learn_language = language_new_sirayni
+	}
+	10732.1.2 = {
+		religion = lidless_eye
+	}
+	11494.6.25 = {
+		learn_language = language_kharadunaic
+	}
+	11777.7.8 = {
+		employer = nazgul1
+	}
+	11984.1.1 = {
+		employer = lineofsauron
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_nazgul
+		}
+	}
+}
+nazgul6 = {
+	name = Mauhoshat
+	dynasty = dynasty_iceking
+	religion = lidless_eye
+	culture = ringwraith
+	sexuality = asexual
+	trait = ambitious
+	trait = patient
+	trait = gregarious
+	disallow_random_traits = yes
+	diplomacy = 9
+	martial = 7
+	stewardship = 5
+	intrigue = 8
+	learning = 1
+	prowess = 8
+	trait = education_diplomacy_5
+	trait = unyielding_defender
+	trait = winter_soldier
+	trait = architect
+	trait = lifestyle_blademaster
+	trait = lifestyle_mystic
+	7546.3.4 = {
+		birth = yes
+		learn_language = language_hwenti
+	}
+	7592.3.4 = {
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:sword
+		}
+		learn_language = language_drakespeech
+		give_nickname = nick_ice_king
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = mauhoshat
+			add_character_flag = had_nickname_event
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul6
+					type = loyalty_hook
+				}
+			}
+			add_trait_xp = {
+				trait = unyielding_defender
+				value = 34
+			}
+			add_trait_xp = {
+				trait = winter_soldier
+				value = 100
+			}
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+	}
+	11777.7.8 = {
+		employer = nazgul1
+	}
+	11984.1.1 = {
+		employer = lineofsauron
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_nazgul
+		}
+	}
+}
+nazgul7 = {
+	name = Adu_u_nabe_e_th
+	dynasty = dynasty_silent
+	religion = lidless_eye
+	culture = ringwraith
+	father = ruxoalendil2
+	mother = saphanirofamrun
+	sexuality = asexual
+	trait = greedy
+	trait = deceitful
+	trait = vengeful
+	disallow_random_traits = yes
+	diplomacy = 5
+	martial = 3
+	stewardship = 4
+	intrigue = 7
+	learning = 6
+	prowess = 9
+	trait = education_learning_3
+	trait = desert_warrior
+	trait = flexible_leader
+	trait = sorcerer_2
+	trait = reclusive
+	trait = legitimized_bastard
+	trait = lifestyle_physician
+	trait = blood_of_numenor_8
+	7498.12.3 = {
+		birth = yes
+		learn_language = language_northern_apysaic
+		learn_language = language_sindarin
+		learn_language = language_adunaic
+	}
+	7521.6.2 = {
+		effect = {
+			create_character_memory = {
+				type = relative_died
+				participants = {
+					dead_relation = character:saphanirofamrun
+				}
+			}
+		}
+	}
+	7525.1.1 = {
+		effect = {
+			create_character_memory = {
+				type = relative_died
+				participants = {
+					dead_relation = character:ruxoalendil2
+				}
+			}
+		}
+	}
+	7590.1.1 = {
+		name = Ard
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:sword
+		}
+		effect = {
+			give_nickname = nick_ard_the_silent
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = is_ard_the_silent
+			add_character_flag = had_nickname_event
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul7
+					type = loyalty_hook
+				}
+			}
+			add_trait_xp = {
+				trait = desert_warrior
+				value = 67
+			}
+			add_trait_xp = {
+				trait = flexible_leader
+				value = 34
+			}
+		}
+	}
+	7788.4.12 = {
+		effect = {
+			create_character_memory = {
+				type = relative_died
+				participants = {
+					dead_relation = character:ruxoalendil4
+				}
+			}
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+	}
+	11777.7.8 = {
+		employer = nazgul1
+	}
+	11984.1.1 = {
+		employer = lineofsauron
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_nazgul
+		}
+	}
+}
+nazgul8 = {
+	name = Re_e_n_ley
+	dynasty = dynasty_fireking
+	religion = lidless_eye
+	culture = ringwraith
+	sexuality = asexual
+	trait = ambitious
+	trait = zealous
+	trait = brave
+	disallow_random_traits = yes
+	diplomacy = 3
+	martial = 8
+	stewardship = 3
+	intrigue = 5
+	learning = 7
+	prowess = 9
+	trait = education_martial_4
+	trait = holy_warrior
+	trait = reaver
+	trait = sorcerer_1
+	7561.11.4 = {
+		birth = yes
+	}
+	7593.1.1 = {
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:sword
+		}
+		learn_language = language_khyan
+		give_nickname = nick_fire_king
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = ren_iey
+			add_character_flag = had_nickname_event
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul8
+					type = loyalty_hook
+				}
+			}
+			add_trait_xp = {
+				trait = holy_warrior
+				value = 67
+			}
+			add_trait_xp = {
+				trait = reaver
+				value = 67
+			}
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+	}
+	11777.7.8 = {
+		employer = nazgul1
+	}
+	11984.1.1 = {
+		employer = nazgul2
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_nazgul
+		}
+	}
+}
+nazgul9 = {
+	name = U_U_vatha
+	dynasty = dynasty_uvatha
+	religion = lidless_eye
+	culture = ringwraith
+	sexuality = asexual
+	trait = ambitious
+	trait = callous
+	trait = brave
+	disallow_random_traits = yes
+	diplomacy = 4
+	martial = 9
+	stewardship = 8
+	intrigue = 6
+	learning = 2
+	prowess = 8
+	trait = education_martial_4
+	trait = open_terrain_expert
+	trait = desert_warrior
+	trait = strong
+	trait = lifestyle_blademaster
+	7562.3.17 = {
+		birth = yes
+		learn_language = language_varadia
+		learn_language = language_ulgathig
+	}
+	7595.1.1 = {
+		name = O_O_vatha
+		trait = nazgul
+		lotr_set_signature_weapon_history_effect = {
+			WEAPON = flag:sword
+		}
+		give_nickname = nick_black_horseman
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
+			add_character_flag = ovatha
+			add_character_flag = had_nickname_event
+			character:lineofsauron = {
+				add_hook = {
+					target = character:nazgul9
+					type = loyalty_hook
+				}
+			}
+			add_trait_xp = {
+				trait = open_terrain_expert
+				value = 100
+			}
+			add_trait_xp = {
+				trait = desert_warrior
+				value = 34
+			}
+		}
+	}
+	8911.1.1 = {
+		learn_language = language_westron
+		learn_language = language_westron_orc
+	}
+	11777.7.8 = {
+		employer = nazgul1
+	}
+	11984.1.1 = {
+		employer = lineofsauron
+	}
+	12052.3.25 = {
+		death = {
+			death_reason = death_nazgul
+		}
+	}
+}

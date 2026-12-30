@@ -1,0 +1,112 @@
+﻿namespace = bel_harvest
+
+# Grande fete des recoltes de Valinor, 1495 Y.T. (= annee 4954 du calendrier du jeu, 1 Y.T. ~ 9,58 annees solaires)
+bel_harvest.1 = {
+ type = character_event
+ window = fullscreen_event
+ theme = elven
+ title = bel_harvest.1.t
+ desc = bel_harvest.1.desc
+ override_background = { reference = wood_elves }
+ trigger = { is_ai = no }
+ option = {
+  name = bel_harvest.1.ok
+  hidden_effect = { bel_harvest_finish_choice = yes add_character_flag = bel_harvest_intro_due }
+ }
+ option = {
+  name = bel_harvest.1.manwe
+  trigger = { has_global_variable = bel_harvest_fired character:lineofmanwe ?= { is_alive = yes is_ai = yes has_title = title:e_valinor } }
+  character:lineofmanwe = { add_character_flag = bel_harvest_playable add_character_flag = bel_harvest_intro_due }
+  hidden_effect = { bel_harvest_finish_choice = yes }
+  set_player_character = character:lineofmanwe
+ }
+ option = {
+  name = bel_harvest.1.ingwe
+  trigger = { has_global_variable = bel_harvest_fired character:lineofingwe2 ?= { is_alive = yes is_ai = yes has_title = title:k_valimar } }
+  character:lineofingwe2 = { add_character_flag = bel_harvest_playable add_character_flag = bel_harvest_intro_due }
+  hidden_effect = { bel_harvest_finish_choice = yes }
+  set_player_character = character:lineofingwe2
+ }
+ option = {
+  name = bel_harvest.1.feanor
+  trigger = { character:lineoffinwe3 ?= { is_alive = yes is_ai = yes } }
+  character:lineoffinwe3 = { add_character_flag = bel_harvest_playable add_character_flag = bel_harvest_intro_due }
+  hidden_effect = { bel_harvest_finish_choice = yes }
+  set_player_character = character:lineoffinwe3
+ }
+ option = {
+  name = bel_harvest.1.fingolfin
+  trigger = { character:lineoffinwe5 ?= { is_alive = yes is_ai = yes } }
+  character:lineoffinwe5 = { add_character_flag = bel_harvest_playable add_character_flag = bel_harvest_intro_due }
+  hidden_effect = { bel_harvest_finish_choice = yes }
+  set_player_character = character:lineoffinwe5
+ }
+ option = {
+  name = bel_harvest.1.olwe
+  trigger = { has_global_variable = bel_harvest_fired character:lineofolwe1 ?= { is_alive = yes is_ai = yes has_title = title:k_alqualonde } }
+  character:lineofolwe1 = { add_character_flag = bel_harvest_playable add_character_flag = bel_harvest_intro_due }
+  hidden_effect = { bel_harvest_finish_choice = yes }
+  set_player_character = character:lineofolwe1
+ }
+}
+
+bel_harvest.10 = {
+ type = character_event
+ theme = elven
+ title = bel_harvest.10.t
+ desc = bel_harvest.10.desc
+ left_portrait = root
+ right_portrait = character:lineofmanwe
+ override_background = { reference = wood_elves }
+ trigger = {
+  is_ai = no
+  this = character:lineoffinwe3
+  has_global_variable = bel_harvest_fired
+  NOT = { has_global_variable = bel_dark_trees_fallen }
+  NOR = { has_character_flag = bel_harvest_feanor_accepted has_character_flag = bel_harvest_feanor_silent }
+ }
+ immediate = { bel_harvest_select_jewels = yes }
+ option = {
+  name = bel_harvest.10.accept
+  bel_harvest_accept_feanor = yes
+ }
+ option = {
+  name = bel_harvest.10.silent
+  add_character_flag = bel_harvest_feanor_silent
+   global_var:bel_harvest_current_feast ?= {
+    save_scope_as = bel_harvest_feast
+    character:lineoffinwe3 = { bel_harvest_withhold_feanor = yes }
+   }
+   set_location = title:b_formenos.title_province
+   hidden_effect = { character:lineofmanwe = { bel_dark_progress = yes } }
+ }
+}
+
+bel_harvest.11 = {
+ type = character_event
+ theme = elven
+ title = bel_harvest.11.t
+ desc = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { this = character:lineofmanwe }
+    desc = bel_harvest.11.host
+   }
+   triggered_desc = {
+    trigger = { OR = { bel_harvest_lord = yes this = character:lineofingwe2 } }
+    desc = bel_harvest.11.guest
+   }
+   desc = bel_harvest.11.afar
+  }
+ }
+ left_portrait = root
+ override_background = { reference = wood_elves }
+ trigger = { is_ai = no NOT = { this = character:lineoffinwe3 } }
+ option = {
+  name = bel_harvest.11.ok
+  hidden_effect = {
+   remove_character_flag = bel_dark_intro_open
+   character:lineofmanwe = { bel_dark_progress = yes }
+  }
+ }
+}

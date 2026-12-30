@@ -1,0 +1,183 @@
+﻿# Orders issued at Kheled-Nala. Each lock stays on the capital duchy.
+# Complete the levy before booking tension, since the last action can start the war.
+
+wpc_kn_muster_decision = {
+ title = wpc_kn_muster_decision
+ desc = wpc_kn_muster_decision_desc
+ selection_tooltip = wpc_kn_muster_tt
+ confirm_text = wpc_kn_muster_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_gundabad_unite_misties.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 88
+ is_shown = { wpc_kn_order_open = { LOCK = wpc_kn_muster_committed } }
+ is_valid = {
+  wpc_defence_free = yes
+  exists = capital_province
+ }
+ cost = { gold = 250 prestige = 200 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_kn_muster_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_kn_order_open = { LOCK = wpc_kn_muster_committed }
+     wpc_defence_free = yes
+     exists = capital_province
+    }
+    title:d_wpc_kn_01 = { set_variable = wpc_kn_muster_committed }
+    spawn_army = {
+     name = wpc_kn_muster_army
+     location = capital_province
+     origin = capital_province
+     uses_supply = no
+     inheritable = yes
+     men_at_arms = { type = belalpha16_orc_rabble men = 400 }
+     men_at_arms = { type = belalpha16_orc_warriors men = 200 }
+     men_at_arms = { type = belalpha16_orc_pikemen men = 200 }
+    }
+    wpc_record_move = { KIND = kn_muster POINTS = 10 }
+   }
+   else = { add_gold = 250 add_prestige = 200 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active has_title = title:d_wpc_kn_01 wpc_kn_order_open = { LOCK = wpc_kn_muster_committed } }
+ ai_will_do = {
+  base = 100
+  modifier = { factor = 0 OR = { gold < 250 prestige < 200 } }
+ }
+}
+
+wpc_kn_legions_decision = {
+ title = wpc_kn_legions_decision
+ desc = wpc_kn_legions_decision_desc
+ selection_tooltip = wpc_kn_legions_tt
+ confirm_text = wpc_kn_legions_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_gundabad_ignite_the_forges.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 87
+ is_shown = { wpc_kn_order_open = { LOCK = wpc_kn_legions_committed } }
+ is_valid = {
+  wpc_defence_free = yes
+  exists = capital_province
+ }
+ cost = { gold = 200 prestige = 300 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_kn_legions_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_kn_order_open = { LOCK = wpc_kn_legions_committed }
+     wpc_defence_free = yes
+     exists = capital_province
+    }
+    title:d_wpc_kn_01 = { set_variable = wpc_kn_legions_committed }
+    add_character_modifier = { modifier = wpc_kn_legions_training years = 15 }
+    wpc_record_move = { KIND = kn_legions POINTS = 8 }
+   }
+   else = { add_gold = 200 add_prestige = 300 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active has_title = title:d_wpc_kn_01 wpc_kn_order_open = { LOCK = wpc_kn_legions_committed } }
+ ai_will_do = {
+  base = 100
+  modifier = { factor = 0 OR = { gold < 200 prestige < 300 } }
+  # The exercise lasts only fifteen years. A player can choose to drill earlier.
+  modifier = { factor = 0 global_var:wpc_tension < 425 }
+ }
+}
+
+wpc_kn_trolls_decision = {
+ title = wpc_kn_trolls_decision
+ desc = wpc_kn_trolls_decision_desc
+ selection_tooltip = wpc_kn_trolls_tt
+ confirm_text = wpc_kn_trolls_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_orc_troll_hunting.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 86
+ is_shown = { wpc_kn_order_open = { LOCK = wpc_kn_trolls_committed } }
+ is_valid = {
+  wpc_defence_free = yes
+  exists = capital_province
+ }
+ cost = { gold = 350 prestige = 250 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_kn_trolls_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_kn_order_open = { LOCK = wpc_kn_trolls_committed }
+     wpc_defence_free = yes
+     exists = capital_province
+    }
+    title:d_wpc_kn_01 = { set_variable = wpc_kn_trolls_committed }
+    spawn_army = {
+     name = wpc_kn_trolls_army
+     location = capital_province
+     origin = capital_province
+     uses_supply = no
+     inheritable = yes
+     men_at_arms = { type = belalpha16_angband_trolls men = 30 }
+    }
+    wpc_record_move = { KIND = kn_trolls POINTS = 12 }
+   }
+   else = { add_gold = 350 add_prestige = 250 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active has_title = title:d_wpc_kn_01 wpc_kn_order_open = { LOCK = wpc_kn_trolls_committed } }
+ ai_will_do = {
+  base = 100
+  modifier = { factor = 0 OR = { gold < 350 prestige < 250 } }
+ }
+}
+
+wpc_kn_wargs_decision = {
+ title = wpc_kn_wargs_decision
+ desc = wpc_kn_wargs_decision_desc
+ selection_tooltip = wpc_kn_wargs_tt
+ confirm_text = wpc_kn_wargs_confirm
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_orcs_01.dds" }
+ decision_group_type = realms_in_exile_minor
+ sort_order = 85
+ is_shown = { wpc_kn_order_open = { LOCK = wpc_kn_wargs_committed } }
+ is_valid = {
+  wpc_defence_free = yes
+  exists = capital_province
+ }
+ cost = { gold = 200 prestige = 150 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_kn_wargs_tt
+  hidden_effect = {
+   if = {
+    limit = {
+     wpc_kn_order_open = { LOCK = wpc_kn_wargs_committed }
+     wpc_defence_free = yes
+     exists = capital_province
+    }
+    title:d_wpc_kn_01 = { set_variable = wpc_kn_wargs_committed }
+    spawn_army = {
+     name = wpc_kn_wargs_army
+     location = capital_province
+     origin = capital_province
+     uses_supply = no
+     inheritable = yes
+     men_at_arms = { type = belalpha16_wargrider_scouts men = 300 }
+    }
+    wpc_record_move = { KIND = kn_wargs POINTS = 8 }
+   }
+   else = { add_gold = 200 add_prestige = 150 }
+  }
+ }
+ ai_check_interval = 3
+ ai_potential = { has_global_variable = wpc_active has_title = title:d_wpc_kn_01 wpc_kn_order_open = { LOCK = wpc_kn_wargs_committed } }
+ ai_will_do = {
+  base = 100
+  modifier = { factor = 0 OR = { gold < 200 prestige < 150 } }
+ }
+}

@@ -1,0 +1,8 @@
+﻿on_game_start_after_lobby = {
+ on_actions = { bel1203_valinor_hosts }
+}
+
+bel1203_valinor_hosts = {
+ trigger = { bel130_early_bookmark = yes }
+ effect = { bel1203_raise_starting_hosts = yes }
+}

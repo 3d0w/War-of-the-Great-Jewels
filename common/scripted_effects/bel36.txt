@@ -1,0 +1,48 @@
+﻿# The destination belongs to each prince; keep it through the engine's next travel tick.
+bel36_disembark = {
+ set_variable = { name = bel36_landing value = $DEST$ }
+ current_travel_plan ?= { abort_travel_plan = yes }
+ commanding_army ?= { remove_commander = yes }
+ var:bel36_landing = { save_scope_as = bel36_shore }
+ bel34_land = { DEST = scope:bel36_shore }
+ remove_variable = bel34_destination
+ trigger_event = { id = bel36.1 days = 1 }
+}
+bel36_feanor_arrival = {
+ if = { limit = { has_global_variable = bel166_manwe_path } }
+ else_if = { limit = { has_global_variable = bel43_olwe_settled NOT = { has_character_flag = bel121_choice_done } } bel43_settle_company = yes }
+ else_if = { limit = { NOT = { has_character_flag = bel36_decided } NOT = { has_character_flag = bel37_captured } NOT = { has_character_flag = bel36_choice_pending }
+   NOT = { has_global_variable = bel39_betrayed } this = character:lineoffinwe3 is_landless_adventurer = yes }
+  add_character_flag = bel36_choice_pending
+  bel121_mark_united = yes
+  bel121_dispatch_choice = yes
+ }
+}
+bel36_maedhros_cross = {
+ bel116_restore_maedhros_host = yes
+ bel36_disembark = { DEST = $DEST$ }
+ add_character_flag = bel121_ship_arrived
+ if = { limit = { has_global_variable = bel23_allies } character:lineoffinwe5 ?= { if = { limit = { is_alive = yes exists = domicile } bel36_disembark = { DEST = $DEST$ } add_character_flag = bel121_ship_arrived } } }
+ if = { limit = { has_global_variable = bel27_finarfin_joined } character:lineoffinwe8 ?= { if = { limit = { is_alive = yes exists = domicile } bel36_disembark = { DEST = $DEST$ } add_character_flag = bel121_ship_arrived } } }
+ set_global_variable = bel23_met_crossing
+ set_global_variable = bel121_maedhros_sea_route
+ trigger_event = { id = bel116_maedhros.2 days = 2 }
+}
+bel36_settle = {
+ if = { limit = { wotgj_himring_route = yes }
+  wotgj_himring_settle = yes
+ }
+ else = {
+   belalpha33_settle = { ACTOR = lineoffinwe3 DUCHY = d_bel_barad_eithel COUNTY = c_bel_barad_eithel PROVINCE = 9682 COUNTIES = "title:c_bel_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_barad_eithel = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:9682 = { set_holding_type = elven_holding } " LIEGE = "" }
+   character:lineoffinwe3 ?= { wotgj_va_secure_feanorian_rank = yes }
+   belalpha33_settle = { ACTOR = lineoffeanor1 DUCHY = d_bel_himring COUNTY = c_himring PROVINCE = 8457 COUNTIES = "title:c_himring = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0555 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8457 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+   belalpha33_settle = { ACTOR = lineoffeanor2 DUCHY = d_belalpha33_maglor_gap COUNTY = c_bel_0069 PROVINCE = 4244 COUNTIES = "title:c_bel_0069 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0573 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:4244 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+   belalpha33_settle = { ACTOR = lineoffeanor3 DUCHY = d_bel_aglon COUNTY = c_bel_0065 PROVINCE = 4327 COUNTIES = "title:c_bel_0065 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0353 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:4327 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+   belalpha33_settle = { ACTOR = lineoffeanor4 DUCHY = d_bel_helevorn COUNTY = c_bel_0085 PROVINCE = 4247 COUNTIES = "title:c_bel_0085 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0578 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:4247 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+   belalpha33_settle = { ACTOR = lineoffeanor6 DUCHY = d_bel_dor_dinen COUNTY = c_bel_0078 PROVINCE = 4335 COUNTIES = "title:c_bel_0078 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0532 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:4335 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+   belalpha33_settle = { ACTOR = lineoffeanor8 DUCHY = d_estolad COUNTY = c_bel_0123 PROVINCE = 8590 COUNTIES = "title:c_bel_0123 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0707 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8590 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+   belalpha33_settle = { ACTOR = lineoffeanor9 DUCHY = d_bel_himlad COUNTY = c_bel_0110 PROVINCE = 8591 COUNTIES = "title:c_bel_0110 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_county_culture = scope:belalpha33_settler.culture set_county_faith = scope:belalpha33_settler.faith } title:b_bel_0708 = { change_title_holder = { holder = scope:belalpha33_settler change = scope:belalpha33_grant } set_capital_barony = yes } province:8591 = { set_holding_type = elven_holding } " LIEGE = "belalpha33_vassalize = { LORD = lineoffinwe3 }" }
+   if = { limit = { has_title = title:c_bel_barad_eithel has_title = title:d_laamp_bel_exile21_feanor } destroy_title = title:d_laamp_bel_exile21_feanor }
+   character:lineoffinwe3 ?= { wotgj_va_schedule_feanorians = yes }
+ }
+}

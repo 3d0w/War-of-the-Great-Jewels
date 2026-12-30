@@ -1,0 +1,298 @@
+# 116 has its own oath logic. Never mark the ruler's unrelated primary
+# title or displace a tribute owed to a different overlord.
+bel123_116_bind_oath = {
+ if = {
+  limit = {
+   bel123_116_oath_holder = yes
+   is_landed = yes
+   title:e_noldor.holder ?= {
+    is_alive = yes
+    is_landed = yes
+    bel150_116_oath_elf = yes
+    NOT = { is_tributary_of_suzerain_or_above = prev }
+   }
+   NOT = { this = title:e_noldor.holder }
+  }
+  if = {
+   limit = { is_tributary = no }
+   start_tributary = { contract_group = tributary_subjugated suzerain = title:e_noldor.holder }
+  }
+  # The engine may already have handed this contract to the rightful
+  # successor. Keep the current suzerain reference through that transfer.
+  if = {
+   limit = {
+    is_tributary_of = title:e_noldor.holder
+    has_subject_contract_group = tributary_subjugated
+   }
+   set_variable = { name = bel150_116_oath_suzerain value = title:e_noldor.holder }
+  }
+  if = {
+   limit = {
+    bel150_116_sworn_himring = yes
+    is_tributary_of = title:e_noldor.holder
+    NOT = { is_allied_to = title:e_noldor.holder }
+   }
+   save_scope_as = bel123_east_lord
+   create_alliance = { target = title:e_noldor.holder allied_through_owner = scope:bel123_east_lord allied_through_target = title:e_noldor.holder }
+  }
+ }
+}
+
+# Only release the recorded subjugation contract with the High King. Losing one
+# crown does not release a ruler who still holds the other sworn crown.
+bel150_116_check_lost_oath = {
+ if = {
+  limit = {
+   has_variable = bel150_116_oath_suzerain
+   bel123_116_oath_holder = no
+  }
+  if = {
+   limit = {
+    is_alive = yes
+    is_tributary = yes
+    has_subject_contract_group = tributary_subjugated
+    is_tributary_of = var:bel150_116_oath_suzerain
+   }
+   end_tributary = yes
+  }
+  remove_variable = bel150_116_oath_suzerain
+ }
+}
+
+bel123_116_renew_oaths = {
+ title:k_nargothrond.holder ?= { bel123_116_bind_oath = yes }
+ title:k_bel_himring.holder ?= { bel123_116_bind_oath = yes }
+}
+
+# Finrod, 116 FA. The kingdom seat, the duchy slot and the ruler's seat
+# are separate. Use RiE's duchy recalculation once, even if its capital
+# already reads c_ng_04. The special Halls building occupies its own slot.
+ng134_finrod_seat = {
+ if = {
+  limit = {
+   has_title = title:c_ng_04
+   title:c_ng_04.duchy = title:d_bel_nargothrond
+   title:c_ng_04.kingdom = title:k_nargothrond
+  }
+  title:d_bel_nargothrond = { lotr_move_dejure_capital_effect = { COUNTY = c_ng_04 } }
+  title:k_nargothrond = { set_capital_county = title:c_ng_04 }
+  if = {
+   limit = { NOT = { capital_county ?= title:c_ng_04 } }
+   set_realm_capital = title:c_ng_04
+  }
+ }
+}
+
+bel123_116_setup_realms = {
+ bel130_116_reconcile_seats = yes
+ if = {
+  limit = { character:bel26_melkor ?= { is_alive = yes has_title = title:k_bel_angband } }
+  belalpha2_morgoth_head_of_faith = yes
+  character:bel26_melkor = {
+   if = { limit = { NOT = { has_title = title:h_bel_lord_of_darkness } } get_title = title:h_bel_lord_of_darkness }
+   set_primary_title_to = title:h_bel_lord_of_darkness
+  }
+ }
+ if = {
+  limit = { character:lineofbornmir1 ?= { is_alive = yes has_title = title:c_edhelas } }
+  bel27_install_bornmir = yes
+ }
+
+ # A ruler may hold several royal titles. Set the intended capitals and priorities explicitly.
+ character:lineoffinwe5 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:e_noldor }
+   set_primary_title_to = title:e_noldor
+   if = { limit = { has_title = title:c_bel_barad_eithel } set_capital_county = title:c_bel_barad_eithel }
+  }
+ }
+ character:lineoffingolfin1 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_dor_lomin }
+   set_primary_title_to = title:d_dor_lomin
+   if = { limit = { has_title = title:c_bel_0057 } set_capital_county = title:c_bel_0057 }
+  }
+ }
+ character:lineoffingolfin3 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_bel_hithlum }
+   set_primary_title_to = title:d_bel_hithlum
+   if = { limit = { has_title = title:c_bel_0017 } set_capital_county = title:c_bel_0017 }
+  }
+ }
+ character:bel08_annael ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:c_bel_0049 }
+   set_primary_title_to = title:c_bel_0049
+   if = { limit = { has_title = title:c_bel_0049 } set_capital_county = title:c_bel_0049 }
+  }
+ }
+ character:lineoffingolfin2 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:k_gondolin }
+   set_primary_title_to = title:k_gondolin
+   if = { limit = { has_title = title:c_bel_0544 } set_capital_county = title:c_bel_0544 }
+  }
+ }
+ character:lineoffinarfin1 ?= {
+  set_variable = ng134_seat_checked
+  if = {
+   limit = { is_alive = yes has_title = title:k_nargothrond }
+   set_primary_title_to = title:k_nargothrond
+   ng134_finrod_seat = yes
+  }
+ }
+ character:lineoforodreth1 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_bel_eithel_sirion }
+   set_primary_title_to = title:d_bel_eithel_sirion
+   if = { limit = { has_title = title:c_bel_0515 } set_capital_county = title:c_bel_0515 }
+  }
+ }
+ character:lineofguilin1 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:c_bel_0165 }
+   set_primary_title_to = title:c_bel_0165
+   if = { limit = { has_title = title:c_bel_0165 } set_capital_county = title:c_bel_0165 }
+  }
+ }
+ character:lineoffinarfin2 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_dorthonion }
+   set_primary_title_to = title:d_dorthonion
+   if = { limit = { has_title = title:c_bel_0349 } set_capital_county = title:c_bel_0349 }
+   if = {
+    limit = {
+     NOT = { liege = character:lineoffinarfin1 }
+     character:lineoffinarfin1 ?= { is_alive = yes has_title = title:k_nargothrond }
+    }
+    belalpha33_vassalize = { LORD = lineoffinarfin1 }
+   }
+  }
+ }
+ character:lineoffinarfin4 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_ladros }
+   set_primary_title_to = title:d_ladros
+   if = { limit = { has_title = title:c_ladros } set_capital_county = title:c_ladros }
+   if = {
+    limit = {
+     NOT = { liege = character:lineoffinarfin1 }
+     character:lineoffinarfin1 ?= { is_alive = yes has_title = title:k_nargothrond }
+    }
+    belalpha33_vassalize = { LORD = lineoffinarfin1 }
+   }
+  }
+ }
+ character:lineoffeanor1 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:k_bel_himring }
+   set_primary_title_to = title:k_bel_himring
+   if = { limit = { has_title = title:c_himring } set_capital_county = title:c_himring }
+  }
+ }
+ character:lineoffeanor4 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:k_bel_thargelion }
+   set_primary_title_to = title:k_bel_thargelion
+   if = { limit = { has_title = title:c_bel_0085 } set_capital_county = title:c_bel_0085 }
+  }
+ }
+ character:lineoffeanor2 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_belalpha33_maglor_gap }
+   set_primary_title_to = title:d_belalpha33_maglor_gap
+   if = { limit = { has_title = title:c_bel_0069 } set_capital_county = title:c_bel_0069 }
+  }
+ }
+ character:lineoffeanor3 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_bel_aglon }
+   set_primary_title_to = title:d_bel_aglon
+   if = { limit = { has_title = title:c_bel_0065 } set_capital_county = title:c_bel_0065 }
+  }
+ }
+ character:lineoffeanor6 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_bel_dor_dinen }
+   set_primary_title_to = title:d_bel_dor_dinen
+   if = { limit = { has_title = title:c_bel_0078 } set_capital_county = title:c_bel_0078 }
+  }
+ }
+ character:lineoffeanor8 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_estolad }
+   set_primary_title_to = title:d_estolad
+   if = { limit = { has_title = title:c_bel_0123 } set_capital_county = title:c_bel_0123 }
+  }
+ }
+ character:lineoffeanor9 ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_bel_himlad }
+   set_primary_title_to = title:d_bel_himlad
+   if = { limit = { has_title = title:c_bel_0110 } set_capital_county = title:c_bel_0110 }
+  }
+ }
+ character:bel123_gorbrag_foryagsh ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_foryagsh }
+   set_primary_title_to = title:d_foryagsh
+   if = { limit = { has_title = title:c_rogarthuk } set_capital_county = title:c_rogarthuk }
+  }
+ }
+ character:bel123_narzag_haryagsh ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_haryagsh }
+   set_primary_title_to = title:d_haryagsh
+   if = { limit = { has_title = title:c_baruk_zigil } set_capital_county = title:c_baruk_zigil }
+  }
+ }
+ character:bel123_urzgash_ostgaer ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:d_bel_ostgaer }
+   set_primary_title_to = title:d_bel_ostgaer
+   if = { limit = { has_title = title:c_bel_0539 } set_capital_county = title:c_bel_0539 }
+  }
+ }
+
+ # The western gate is Elewen's seat at the Siege of Angband bookmark.
+ character:elewen_himring ?= {
+  if = {
+   limit = { is_alive = yes has_title = title:c_ng_03 }
+   set_primary_title_to = title:c_ng_03
+   set_capital_county = title:c_ng_03
+   if = {
+    limit = {
+     character:lineoffinarfin1 ?= { is_alive = yes has_title = title:d_bel_nargothrond }
+     NOT = { liege = character:lineoffinarfin1 }
+    }
+    belalpha33_vassalize = { LORD = lineoffinarfin1 }
+   }
+  }
+ }
+ bel1112_elewen_finrod = yes
+ bel123_116_renew_oaths = yes
+
+ every_living_character = {
+  limit = { is_landed = yes culture = culture:noldor }
+  belalpha38_good_difficulty = yes
+ }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofelwe1 }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineoflenwe1 }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineoflenwe3 }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofbornmir1 }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineoftainalann1 }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofdurinI }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofuri0e }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofdwalin1 }
+ lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofthrar0e }
+ character:bel26_melkor ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_morthur ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_gorthul ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_hurath ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_durzag ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+ character:belalpha16_narthur ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+ character:bel123_gorbrag_foryagsh ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+ character:bel123_narzag_haryagsh ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+ character:bel123_urzgash_ostgaer ?= { if = { limit = { is_alive = yes is_landed = yes } belalpha38_evil_difficulty = yes } }
+}

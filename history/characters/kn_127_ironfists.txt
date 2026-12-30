@@ -1,0 +1,330 @@
+﻿# Lords of the southern Orocarni. They follow their king’s change of faith.
+kn_127_west = {
+ name = Adhara_a_n
+ dynasty = dynasty_kn_barazturg
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = just
+ trait = diligent
+ trait = education_stewardship_3
+ diplomacy = 14
+ martial = 10
+ stewardship = 16
+ intrigue = 8
+ learning = 11
+ prowess = 12
+ 4804.8.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5140.8.3 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_127_west_gate = {
+ name = Vho_o_rn
+ dynasty = dynasty_kn_gatholfelak
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = stubborn
+ trait = honest
+ trait = education_martial_3
+ diplomacy = 8
+ martial = 15
+ stewardship = 12
+ intrigue = 7
+ learning = 9
+ prowess = 16
+ 4821.5.4 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5159.5.6 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_127_west_mines = {
+ name = Khodu_u_l
+ dynasty = dynasty_kn_gamil_turg
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = patient
+ trait = generous
+ trait = temperate
+ trait = education_stewardship_2
+ diplomacy = 11
+ martial = 7
+ stewardship = 14
+ intrigue = 9
+ learning = 12
+ prowess = 9
+ 4835.11.7 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5175.11.9 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_127_royal_steels = {
+ name = Lakhi_i_r
+ dynasty = dynasty_kn_kibilkhuzd
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = ambitious
+ trait = calm
+ trait = diligent
+ trait = education_stewardship_3
+ diplomacy = 12
+ martial = 9
+ stewardship = 15
+ intrigue = 11
+ learning = 8
+ prowess = 9
+ 4828.1.10 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5170.1.12 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_127_royal_road = {
+ name = Tukhik
+ dynasty = dynasty_kn_kibilturg
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = content
+ trait = just
+ trait = education_diplomacy_3
+ diplomacy = 15
+ martial = 9
+ stewardship = 12
+ intrigue = 10
+ learning = 9
+ prowess = 12
+ 4840.10.13 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5184.10.15 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_127_east = {
+ name = Sorkhu_u_r
+ dynasty = dynasty_kn_naragbund
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = patient
+ trait = ambitious
+ trait = education_martial_3
+ diplomacy = 11
+ martial = 16
+ stewardship = 12
+ intrigue = 11
+ learning = 8
+ prowess = 16
+ 4810.4.16 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5156.4.18 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_127_east_mines = {
+ name = Krazkham
+ dynasty = dynasty_kn_zirakturg
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = greedy
+ trait = temperate
+ trait = zealous
+ trait = education_stewardship_2
+ diplomacy = 9
+ martial = 11
+ stewardship = 14
+ intrigue = 9
+ learning = 10
+ prowess = 10
+ 4832.3.19 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5180.3.21 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_127_east_gate = {
+ name = Khartu_u_l
+ dynasty = dynasty_kn_gundu_turg
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = diligent
+ trait = humble
+ trait = brave
+ trait = education_martial_3
+ diplomacy = 9
+ martial = 15
+ stewardship = 10
+ intrigue = 7
+ learning = 10
+ prowess = 15
+ 4816.7.22 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5166.7.24 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_128_north = {
+ name = Khorgu_u_l
+ dynasty = dynasty_kn_inbarturg
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = just
+ trait = diligent
+ trait = education_martial_3
+ diplomacy = 12
+ martial = 16
+ stewardship = 12
+ intrigue = 8
+ learning = 10
+ prowess = 15
+ 4808.10.3 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5143.10.16 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_128_watch = {
+ name = Vharta_a_n
+ dynasty = dynasty_kn_gathaturg
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = stubborn
+ trait = calm
+ trait = humble
+ trait = education_martial_3
+ diplomacy = 9
+ martial = 14
+ stewardship = 9
+ intrigue = 10
+ learning = 11
+ prowess = 15
+ 4824.2.6 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5161.2.22 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_128_smiths = {
+ name = Tanu_u_kh
+ dynasty = dynasty_kn_felak_turg
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = patient
+ trait = diligent
+ trait = honest
+ trait = education_stewardship_2
+ diplomacy = 8
+ martial = 11
+ stewardship = 13
+ intrigue = 7
+ learning = 12
+ prowess = 12
+ 4832.9.14 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5177.9.8 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_128_south = {
+ name = Shirra_a_n
+ dynasty = dynasty_kn_khibilzaramul
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = ambitious
+ trait = temperate
+ trait = patient
+ trait = education_stewardship_3
+ diplomacy = 13
+ martial = 9
+ stewardship = 16
+ intrigue = 10
+ learning = 13
+ prowess = 10
+ 4813.7.9 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5155.7.23 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_128_cutters = {
+ name = Aili_i_kh
+ dynasty = dynasty_kn_khuzdkhibil
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = generous
+ trait = humble
+ trait = diligent
+ trait = education_stewardship_2
+ diplomacy = 10
+ martial = 9
+ stewardship = 14
+ intrigue = 8
+ learning = 11
+ prowess = 10
+ 4839.4.11 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5178.4.18 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_128_vaults = {
+ name = Thara_a_n
+ dynasty = dynasty_kn_mazarbundun
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = just
+ trait = temperate
+ trait = stubborn
+ trait = education_martial_2
+ diplomacy = 8
+ martial = 13
+ stewardship = 12
+ intrigue = 11
+ learning = 9
+ prowess = 13
+ 4817.3.15 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5158.3.5 = { death = { death_reason = death_natural_causes } }
+}
+
+kn_128_brokers = {
+ name = Harva_a_l
+ dynasty = dynasty_kn_turginbar
+ culture = ironfists
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = greedy
+ trait = patient
+ trait = education_diplomacy_3
+ diplomacy = 14
+ martial = 8
+ stewardship = 13
+ intrigue = 11
+ learning = 8
+ prowess = 10
+ 4836.11.21 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5109.3.20 = { religion = faith_ironfists }
+ 5174.11.19 = { death = { death_reason = death_natural_causes } }
+}

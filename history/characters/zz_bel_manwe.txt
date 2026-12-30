@@ -1,0 +1,66 @@
+﻿# Eru Ilúvatar : père technique de Manwë et de Melkor (frères parmi les Ainur)
+bel_eru = {
+	name = bel_eru_name
+	religion = faith_ainur
+	culture = valar
+	disallow_random_traits = yes
+	trait = valar
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	1.1.3 = {
+		death = yes
+	}
+}
+
+lineofmanwe = {
+	name = bel_manwe_name
+	dynasty_house = house_bel_manwe
+	religion = faith_ainur
+	culture = valar
+	dna = bel_manwe_dna
+	disallow_random_traits = yes
+	sexuality = heterosexual
+	diplomacy = 28
+	martial = 20
+	stewardship = 22
+	intrigue = 9
+	learning = 33
+	prowess = 38
+	trait = valar
+	trait = just
+	trait = calm
+	trait = patient
+	trait = compassionate
+	trait = education_learning_5
+	trait = education_diplomacy_5
+	trait = physique_good_3
+	trait = intellect_good_3
+	trait = beauty_good_3
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_hair = male_hair_western_07
+			custom_beards = male_empty
+		}
+	}
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+			add_character_flag = ai_immune_to_mental_breaks
+			add_character_flag = immune_to_disease
+		}
+	}
+	100.1.1 = { add_spouse = bel_vala_varda }
+	4906.1.1 = {
+		effect = {
+			add_character_flag = bel1490_historical_character
+			set_immortal_age = 30
+			dynasty = { if = { limit = { dynasty_prestige_level < 10 } add_dynasty_prestige_level = 10 } }
+			learn_language = language_quenya
+		}
+	}
+}

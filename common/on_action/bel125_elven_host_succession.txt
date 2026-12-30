@@ -1,0 +1,35 @@
+﻿# The first grant can arrive before a capital or camp is initialised. Recheck
+# the heir one day later, and keep the standard playable pulse as a fallback.
+on_title_gain = { on_actions = { bel126_after_grant } }
+bel126_after_grant = {
+ trigger = { has_character_flag = bel125_heir_host_pending }
+ effect = { trigger_event = { on_action = bel125_heir_host_check days = 1 } }
+}
+quarterly_playable_pulse = { on_actions = { bel125_heir_host_check } }
+bel125_heir_host_check = {
+ trigger = { has_character_flag = bel125_heir_host_pending is_alive = yes is_ruler = yes }
+ effect = { bel125_deliver_elven_host = yes }
+}
+# An army may only become visible long after its issue. Keep regiment handles so
+# a later stand-down does not drop the survivors from the roll.
+on_army_enter_province = { on_actions = { bel126_watch_army } }
+on_army_monthly = { on_actions = { bel126_watch_army } }
+on_combat_unit_join_side = { on_actions = { bel126_watch_army } }
+bel126_watch_army = {
+ trigger = { scope:army.army_owner ?= { bel126_known_elven_owner = yes } }
+ effect = {
+  scope:army.army_owner = { save_scope_as = bel126_tracker }
+  scope:army = { every_army_maa_regiment = { bel126_watch_regiment = yes } }
+ }
+}
+# Also fires for armies attacked where they were raised. Never use an initial
+# manifest for missing soldiers after combat, even if the whole army was wiped.
+on_army_combat_finished = { on_actions = { bel126_host_battle } }
+bel126_host_battle = {
+ trigger = { bel126_known_elven_owner = yes }
+ effect = {
+  add_character_flag = bel126_host_fought
+  save_scope_as = bel126_tracker
+  every_army = { every_army_maa_regiment = { bel126_watch_regiment = yes } }
+ }
+}

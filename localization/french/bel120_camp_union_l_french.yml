@@ -1,0 +1,12 @@
+﻿l_french:
+ bel120_union_host: "L’ost uni des Noldor"
+ bel120_union_t: "L’ost uni des Noldor"
+ bel120_union_d: "Nos compagnons ont rassemblé leurs bannières sous un même étendard.\n\nMon ost avant la fusion : [ROOT.Char.MakeScope.Var('bel120_union_before').GetValue|0]\nGuerriers qui nous rejoignent : [ROOT.Char.MakeScope.Var('bel120_union_incoming').GetValue|0]\nOst réunifié : [ROOT.Char.MakeScope.Var('bel120_union_total').GetValue|0]"
+ bel120_union_a: "Nous marcherons ensemble."
+ bel120_raid_warning_a: "Aux armes !"
+ bel120_raid_falas_t: "L’ombre d’Angband — Églarest"
+ bel120_raid_falas_d: "Morgoth est de retour à Angband. Nos éclaireurs signalent un ost orque qui marche vers Églarest. L’Ennemi nous a déclaré la guerre. Il faut rassembler nos guerriers avant que l’assaut ne commence."
+ bel120_raid_doriath_t: "L’ombre d’Angband — Brethil"
+ bel120_raid_doriath_d: "Morgoth est de retour à Angband. Nos éclaireurs signalent un ost orque qui marche vers Brethil. L’Ennemi nous a déclaré la guerre. Il faut rassembler nos guerriers avant que l’assaut ne commence."
+ bel120_raid_ossiriand_t: "L’ombre d’Angband — Rathlóriel"
+ bel120_raid_ossiriand_d: "Morgoth est de retour à Angband. Nos éclaireurs signalent un ost orque qui marche vers Rathlóriel. L’Ennemi nous a déclaré la guerre. Il faut rassembler nos guerriers avant que l’assaut ne commence."

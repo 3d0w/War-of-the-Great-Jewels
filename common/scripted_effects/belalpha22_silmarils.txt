@@ -1,0 +1,64 @@
+belalpha22_collect_owner = {
+ if = { limit = { is_alive = yes belalpha22_has_silmaril = yes NOT = { this = scope:attacker } }
+  add_to_list = belalpha22_owners
+ }
+}
+belalpha22_take_silmarils = {
+ scope:defender = {
+  belalpha22_collect_owner = yes
+  every_courtier_or_guest = { belalpha22_collect_owner = yes }
+  every_vassal_or_below = {
+   belalpha22_collect_owner = yes
+   every_courtier_or_guest = { belalpha22_collect_owner = yes }
+  }
+ }
+ every_in_list = {
+  list = belalpha22_owners
+  bel115_transfer_silmarils = yes
+  death = { death_reason = death_execution killer = scope:attacker }
+ }
+}
+belalpha22_end_fury = {
+ if = {
+  limit = { belalpha44_feanor_intro_pursuit = yes }
+  remove_character_modifier = belalpha22_feanor_fury
+  remove_character_flag = belalpha22_pursuing
+ }
+}
+belalpha44_finish_intro_pursuit = {
+ if = {
+  limit = { belalpha44_feanor_intro_pursuit = yes }
+  belalpha22_end_fury = yes
+  trigger_event = { id = belalpha37.1 days = 2 }
+ }
+}
+belalpha44_call_oathbound_rulers = {
+ every_ruler = {
+  limit = {
+   is_alive = yes
+   has_trait = oath_of_feanor
+   NOT = { this = scope:attacker }
+   NOT = { this = scope:defender }
+  }
+  save_temporary_scope_as = belalpha44_oathbound
+  scope:war = {
+   if = {
+    limit = { NOT = { any_war_attacker = { this = scope:belalpha44_oathbound } } }
+    # A ruler cannot be on both sides, even if previously called to defend.
+    if = {
+     limit = { any_war_defender = { this = scope:belalpha44_oathbound } }
+     remove_participant = scope:belalpha44_oathbound
+    }
+    add_attacker = scope:belalpha44_oathbound
+   }
+  }
+ }
+}
+
+bel115_transfer_silmarils = {
+  save_scope_as = belalpha22_old_owner
+  every_character_artifact = {
+   limit = { has_variable = silmaril }
+   set_owner = { target = scope:attacker history = { type = conquest actor = scope:belalpha22_old_owner recipient = scope:attacker } }
+  }
+}

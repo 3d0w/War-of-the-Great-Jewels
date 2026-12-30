@@ -1,0 +1,10 @@
+bel1112_elewen_house = {
+ pattern = "pattern_solid.tga"
+ color1 = rgb { 30 19 49 }
+ color2 = rgb { 30 19 49 }
+ colored_emblem = {
+  color1 = rgb { 233 230 239 }
+  color2 = rgb { 181 191 218 }
+  texture = "ce_mithlond_01.dds"
+ }
+}

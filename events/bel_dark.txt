@@ -1,0 +1,215 @@
+﻿namespace = bel_dark
+
+bel_dark.1 = {
+ type = character_event
+ theme = elven
+ title = bel_dark.1.t
+ desc = bel_dark.1.desc
+ left_portrait = root
+ right_portrait = character:lineoffinwe3
+ override_background = { reference = wood_elves }
+ option = { name = bel_dark.1.peace bel_dark_make_peace = yes }
+ option = {
+  name = bel_dark.1.grudge
+  trigger = { is_ai = no }
+  bel_dark_keep_grudge = yes
+ }
+}
+bel_dark.2 = {
+ type = character_event
+ theme = elven
+ title = bel_dark.2.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { has_global_variable = bel_dark_grudge } desc = bel_dark.2.grudge }
+   desc = bel_dark.2.peace
+  }
+ }
+ left_portrait = root
+ right_portrait = character:lineoffinwe5
+ override_background = { reference = wood_elves }
+ option = {
+  name = bel_dark.2.hand
+  trigger = { NOT = { has_global_variable = bel_dark_grudge } }
+  remove_character_flag = bel_dark_feanor_hearing
+  hidden_effect = { character:lineofmanwe = { bel_dark_progress = yes } }
+ }
+ option = {
+  name = bel34.refuse_hand
+  trigger = { NOT = { has_global_variable = bel_dark_grudge } is_ai = no }
+  if = { limit = { NOT = { has_relation_rival = character:lineoffinwe5 } } set_relation_rival = character:lineoffinwe5 }
+  set_global_variable = bel_dark_grudge
+  remove_character_flag = bel_dark_feanor_hearing
+  hidden_effect = { character:lineofmanwe = { bel_dark_progress = yes } }
+ }
+ option = {
+  name = bel_dark.2.silence
+  trigger = { has_global_variable = bel_dark_grudge }
+  remove_character_flag = bel_dark_feanor_hearing
+  hidden_effect = { character:lineofmanwe = { bel_dark_progress = yes } }
+ }
+}
+bel_dark.3 = {
+ type = character_event
+ window = fullscreen_event
+ theme = elven
+ title = bel_dark.3.t
+ desc = {
+  desc = bel_dark.3.desc
+  triggered_desc = {
+   trigger = { character:lineoffinwe3 = { is_alive = yes has_character_flag = bel_harvest_feanor_silent } }
+   desc = bel_dark.3.defender
+  }
+ }
+ override_background = { reference = bel_dark_ungoliant }
+ option = {
+  name = bel140_night
+  trigger = { game_start_date = 4954.1.1 }
+  hidden_effect = { bel_formenos_answer_world_news = yes }
+ }
+ option = {
+  name = bel_dark.3.stay
+  trigger = { NOT = { game_start_date = 4954.1.1 } }
+  hidden_effect = { bel_formenos_answer_world_news = yes }
+ }
+ option = {
+  name = bel_dark.3.play
+  trigger = {
+   NOT = { game_start_date = 4954.1.1 }
+   has_dlc_feature = roads_to_power
+   character:bel26_melkor = { is_alive = yes is_ai = yes is_landless_adventurer = yes }
+  }
+  hidden_effect = { bel_formenos_answer_world_news = yes }
+  character:bel26_melkor = { add_character_flag = bel_harvest_playable }
+  set_player_character = character:bel26_melkor
+ }
+}
+
+# Compatibility with the arrival event queued by older releases.
+bel_dark.4 = {
+ type = character_event
+ hidden = yes
+ trigger = { this = character:bel26_melkor has_global_variable = bel_dark_trees_fallen }
+ immediate = { bel_dark_reach_formenos = yes }
+}
+
+# The native single-combat engine reports its result to the neutral initiator.
+bel_dark.5 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_global_variable = bel_formenos_duel_running }
+ immediate = {
+  if = { limit = { scope:sc_victor ?= character:lineoffinwe3 } bel_formenos_feanor_wins = yes }
+  else_if = { limit = { scope:sc_victor ?= character:bel26_melkor } bel_formenos_morgoth_wins = yes }
+  else = { trigger_event = bel_dark.6 }
+ }
+}
+
+bel_dark.6 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_global_variable = bel_formenos_duel_running }
+ immediate = {
+  if = { limit = { character:bel26_melkor = { is_alive = no } } bel_formenos_feanor_wins = yes }
+  else_if = { limit = { character:lineoffinwe3 = { is_alive = no } } bel_formenos_morgoth_wins = yes }
+  else = {
+   # Only when CK3 invalidates its combat while both opponents still live.
+   character:lineoffinwe3 = {
+    duel = {
+     skill = prowess
+     target = character:bel26_melkor
+     50 = {
+      compare_modifier = { value = scope:duel_value multiplier = 1 min = -49 max = 49 }
+      bel_formenos_feanor_wins = yes
+     }
+     50 = {
+      compare_modifier = { value = scope:duel_value multiplier = -1 min = -49 max = 49 }
+      bel_formenos_morgoth_wins = yes
+     }
+    }
+   }
+  }
+ }
+}
+
+bel_dark.7 = {
+ type = character_event
+ theme = elven
+ immediate = {
+  character:lineoffinwe1 = { save_scope_as = bel_news_finwe }
+  if = {
+   limit = { OR = { has_global_variable = bel_formenos_feanor_fell has_global_variable = bel_formenos_feanor_victory } }
+   character:lineoffinwe3 = { save_scope_as = bel_news_feanor }
+  }
+ }
+ right_portrait = {
+  character = scope:bel_news_finwe
+  animation = personality_honorable
+  triggered_animation = { trigger = { has_global_variable = bel_formenos_finwe_slain } animation = dead }
+ }
+ left_portrait = {
+  trigger = { exists = scope:bel_news_feanor }
+  character = scope:bel_news_feanor
+  animation = personality_bold
+  triggered_animation = { trigger = { has_global_variable = bel_formenos_feanor_fell } animation = dead }
+ }
+ title = {
+  first_valid = {
+   triggered_desc = { trigger = { has_global_variable = bel_formenos_feanor_victory } desc = bel_dark.7.victory_t }
+   desc = bel_dark.7.t
+  }
+ }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { has_global_variable = bel_formenos_feanor_victory } desc = bel_dark.7.defended }
+   triggered_desc = { trigger = { has_global_variable = bel_formenos_feanor_fell } desc = bel_dark.7.duel_lost }
+   desc = bel_dark.7.unguarded
+  }
+  triggered_desc = { trigger = { has_global_variable = bel_formenos_finwe_slain } desc = bel_dark.7.finwe }
+  triggered_desc = {
+   trigger = { has_global_variable = bel_formenos_feanor_victory character:lineoffinwe1 = { is_alive = yes } }
+   desc = bel_dark.7.finwe_safe
+  }
+ }
+ override_background = { reference = courtyard }
+ option = {
+  name = bel_dark.7.ok
+  trigger = { NOT = { has_global_variable = bel_formenos_feanor_victory } NOT = { bel41_choose_brother = yes } }
+ }
+ option = { name = bel41.elder trigger = { bel41_choose_brother = yes }
+  remove_global_variable = bel41_brothers_pending
+ }
+ option = { name = bel41.younger trigger = { bel41_choose_brother = yes }
+  remove_global_variable = bel41_brothers_pending
+  character:lineoffinwe8 = {
+   add_character_flag = bel_harvest_playable
+   if = { limit = { is_ruler = no }
+    set_location = title:c_valinor_1.title_province
+    save_scope_as = bel41_prince
+    create_adventurer_title = { holder = scope:bel41_prince name = d_laamp_bel_exile21_finarfin article = DEFAULT_TITLE_NAME_ARTICLE save_scope_as = bel41_title }
+    scope:bel41_title = { set_coa = scope:bel41_prince.house set_variable = bel40_camp_title set_variable = { name = adventurer_creation_reason value = flag:historical } }
+    change_government = landless_adventurer_government
+    scope:bel41_title = { create_landless_adventurer_title_history_effect = yes }
+    bel38_camp = yes
+   }
+  }
+  set_player_character = character:lineoffinwe8
+ }
+ option = {
+  name = bel_dark.7.victory_ok
+  trigger = { has_global_variable = bel_formenos_feanor_victory }
+ }
+}
+
+bel_dark.8 = {
+ type = character_event
+ window = fullscreen_event
+ theme = elven
+ title = bel140_morgoth_trees_title
+ desc = bel140_morgoth_trees_desc
+ override_background = { reference = bel_dark_ungoliant }
+ option = {
+  name = bel140_morgoth_trees_strike
+  hidden_effect = { character:lineofmanwe = { bel_dark_fall_of_trees = yes } }
+ }
+}

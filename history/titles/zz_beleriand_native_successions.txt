@@ -1,0 +1,151 @@
+﻿d_bel_hithlum = {
+	5005.1.1 = {
+		holder = lineoffinwe5
+	}
+	5458.1.1 = {
+		holder = lineoffingolfin1
+	}
+	5474.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffingolfin3
+		liege = k_hithlum
+		government = elven_government
+	}
+}
+e_bel_dorthonion = {
+	5005.1.1 = {
+		holder = lineoffinarfin2
+	}
+	5457.1.1 = {
+		holder = lineoffinarfin4
+	}
+	5457.1.2 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = 0
+		liege = 0
+	}
+}
+k_bel_dorthonion = {
+	5005.1.1 = {
+		holder = lineoffinarfin2
+	}
+	5457.1.1 = {
+		holder = lineoffinarfin4
+	}
+	5457.1.2 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = 0
+		liege = 0
+		government = elven_government
+	}
+}
+e_bel_doriath = {
+	2500.1.2 = {
+		holder = lineofelwe1
+	}
+	5504.5.4 = {
+		holder = lineofelwe3
+	}
+	5508.2.6 = {
+		holder = 0
+	}
+	4906.1.1 = {
+		holder = lineofelwe1
+		government = elven_government
+	}
+}
+
+d_bel_nargothrond = {
+	5102.4.7 = {
+		holder = lineoffinarfin1
+	}
+	5467.1.1 = {
+		holder = lineoforodreth1
+	}
+	5497.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinarfin1
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+d_bel_gondolin = {
+	5118.3.20 = {
+		holder = lineoffingolfin2
+		liege = k_gondolin
+	}
+	5512.8.25 = {
+		holder = 0
+	}
+}
+k_bel_thargelion = {
+	5003.12.22 = {
+		holder = lineoffeanor4
+	}
+	5474.3.12 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor4
+		liege = 0
+		government = elven_government
+	}
+}
+k_bel_himring = {
+	5005.2.1 = {
+		holder = lineoffeanor1
+	}
+	5589.12.31 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor1
+		liege = 0
+		government = elven_government
+	}
+}
+d_bel_himring = {
+	5005.2.1 = {
+		holder = lineoffeanor1
+	}
+	5589.12.31 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffeanor1
+		liege = k_bel_himring
+		government = elven_government
+	}
+}
+d_bel_barad_eithel = {
+	5005.1.1 = {
+		holder = lineoffinwe5
+	}
+	5458.1.1 = {
+		holder = lineoffingolfin1
+	}
+	5474.1.1 = {
+		holder = 0
+	}
+
+	5118.3.20 = { # 116 P.A. — The Siege of Angband
+		holder = lineoffinwe5
+		liege = k_hithlum
+		government = elven_government
+	}
+}

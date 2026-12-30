@@ -1,0 +1,34 @@
+﻿# Culture scopes. The First Age precedes the foundation of Numenor and Gondor.
+bel150_liberator_culture = {
+	NOR = {
+		is_orc_culture = yes
+		is_maiar_culture = yes
+		is_undead_culture = yes
+		is_wastelands_culture = yes
+		this = culture:bel138_fallen_eldar
+		has_cultural_pillar = heritage_dunedain
+	}
+}
+
+bel150_free_elf_culture = {
+	is_elf_culture = yes
+	bel150_liberator_culture = yes
+}
+
+# County scope. Preserve the normal non-elven search before using a fallback.
+bel150_local_liberation_donor = {
+	trigger_if = {
+		limit = { bel130_early_bookmark = yes }
+		culture = {
+			bel150_liberator_culture = yes
+			is_elf_culture = no
+		}
+	}
+	trigger_else = {
+		NOR = {
+			is_orc = yes
+			is_elf = yes
+			is_wastelands = yes
+		}
+	}
+}

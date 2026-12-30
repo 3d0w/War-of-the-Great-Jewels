@@ -1,0 +1,95 @@
+﻿# Fictional collateral ancestors of the four possible captains.
+# No living courtiers or officeholders at any bookmark. The claimant
+# only appears once an opposing coalition has actually sponsored him.
+wpc_thrar_uncle = {
+ name = "Tormûl"
+ dynasty = dynasty_thrar
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ father = lineofthrar0a
+ mother = lineofthrar0b
+ disallow_random_traits = yes
+ trait = honest
+ trait = brave
+ trait = stubborn
+ trait = education_martial_3
+ 3719.1.23 = { birth = yes }
+ 4652.6.17 = { death = { death_reason = death_natural_causes } }
+}
+
+wpc_bavor_uncle = {
+ name = "Baltarid"
+ dynasty = dynasty_bavor
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ father = lineofbavor0a
+ mother = lineofbavor0b
+ disallow_random_traits = yes
+ trait = just
+ trait = calm
+ trait = diligent
+ trait = education_stewardship_3
+ 3744.12.3 = { birth = yes }
+ 4673.11.8 = { death = { death_reason = death_natural_causes } }
+}
+
+wpc_thrar_cousin = {
+ name = "Ghurên"
+ dynasty = dynasty_thrar
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ father = wpc_thrar_uncle
+ disallow_random_traits = yes
+ trait = brave
+ trait = calm
+ trait = humble
+ trait = education_martial_3
+ 4541.5.11 = { birth = yes }
+ 4897.8.12 = { death = { death_reason = death_natural_causes } }
+}
+
+wpc_bavor_cousin = {
+ name = "Druhar"
+ dynasty = dynasty_bavor
+ culture = stonefoots
+ religion = faith_eastern_khazad
+ father = wpc_bavor_uncle
+ disallow_random_traits = yes
+ trait = just
+ trait = temperate
+ trait = patient
+ trait = education_stewardship_3
+ 4582.7.19 = { birth = yes }
+ 4901.9.18 = { death = { death_reason = death_natural_causes } }
+}
+
+wpc_sindri_cousin = {
+ name = "Shakhal"
+ dynasty = dynasty_sindri
+ culture = ironfists
+ religion = faith_eastern_khazad
+ father = lineofsindri0cbrother2
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = stubborn
+ trait = honest
+ trait = education_diplomacy_3
+ 4527.10.13 = { birth = yes }
+ 4903.4.18 = { death = { death_reason = death_natural_causes } }
+}
+
+wpc_thulin_cousin = {
+ name = "Varhal"
+ dynasty = dynasty_thulin
+ culture = stiffbeards
+ religion = faith_eastern_khazad
+ father = lineofthulin0cbrother
+ mother = lineofthulin0c1
+ disallow_random_traits = yes
+ trait = diligent
+ trait = ambitious
+ trait = patient
+ trait = education_learning_3
+ 4480.7.9 = { birth = yes }
+ 4900.6.13 = { death = { death_reason = death_natural_causes } }
+}

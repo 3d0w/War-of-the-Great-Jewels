@@ -1,0 +1,17 @@
+﻿on_game_start_after_lobby = { on_actions = { belalpha37_start } }
+belalpha37_start = { trigger = { bel1497_early_start_trigger = yes } effect = {
+ character:lineofthulin0e = { if = { limit = { is_alive = yes has_title = title:d_laamp_bel18_thulin }
+ if = { limit = { NOT = { has_character_flag = belalpha37_gold_given } } add_gold = 1000 add_character_flag = belalpha37_gold_given }
+ trigger_event = { id = bel27_intro.12 days = 2 }
+ } }
+ character:lineofthrar0e = { if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_thrar }
+ if = { limit = { NOT = { has_character_flag = belalpha37_gold_given } } add_gold = 1000 add_character_flag = belalpha37_gold_given }
+ trigger_event = { id = bel27_intro.11 days = 2 }
+ } }
+ character:lineofmeglasul1 = { if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha29_cuind } trigger_event = { id = belalpha30.1 days = 2 } } }
+ character:lineoftareg = { if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_tareg }
+  add_realm_law = camp_purpose_rangers
+  set_variable = flavourise_camp_purpose_rangers
+  trigger_event = { id = belalpha37.50 days = 2 }
+ } }
+} }

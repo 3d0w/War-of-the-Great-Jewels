@@ -1,0 +1,63 @@
+belalpha39_unite_beleriand = {
+ title = belalpha39_unite_beleriand
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds" }
+ desc = belalpha39_unite_beleriand_desc selection_tooltip = belalpha39_unite_beleriand_tooltip confirm_text = belalpha39_unite_beleriand_confirm
+ decision_group_type = realms_in_exile_major sort_order = 110
+ cooldown = { years = 5 }
+ is_shown = { belalpha40_coalition_caller = yes exists = title:k_bel_angband.holder title:k_bel_angband.holder = { belalpha47_coalition_target = yes } }
+ is_valid = { prestige_level >= 4 custom_tooltip = { text = belalpha39_coalition_support_tt belalpha40_coalition_support_for = { LEADER = root } } exists = title:k_bel_angband.holder title:k_bel_angband.holder = { is_alive = yes } }
+ is_valid_showing_failures_only = {
+  custom_tooltip = { text = bel107_coalition_global_recovery_tt NOT = { has_global_variable = bel107_coalition_recovery } }
+  is_at_war = no
+  is_imprisoned = no
+  is_available_adult = yes
+  trigger_if = {
+   limit = { exists = title:k_bel_angband.holder }
+   NOT = { has_truce = title:k_bel_angband.holder }
+   custom_tooltip = {
+    text = belalpha47_no_ongoing_coalition_tt
+    title:k_bel_angband.holder = { belalpha47_angband_under_coalition_attack = no }
+   }
+  }
+ }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { belalpha39_call_coalition = yes }
+ ai_check_interval_by_tier = {
+  barony = 0
+  county = 0
+  duchy = 0
+  kingdom = 50
+  empire = 50
+  hegemony = 50
+ }
+ ai_potential = { always = yes }
+ ai_will_do = { base = 25 }
+}
+
+# Like the native Gondor join decision, this is a player choice. AI allies already
+# join at the initial call, except Gondolin's preserved accept/refuse event.
+bel107_join_beleriand_coalition = {
+ title = bel107_join_beleriand_coalition
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds" }
+ desc = bel107_join_beleriand_coalition_desc
+ selection_tooltip = bel107_join_beleriand_coalition_tooltip
+ confirm_text = bel107_join_beleriand_coalition_confirm
+ decision_group_type = realms_in_exile_major
+ sort_order = 111
+ is_shown = {
+  is_ai = no
+  bel130_early_bookmark = yes
+  bel107_coalition_free_ruler = yes
+  bel107_can_join_coalition = yes
+ }
+ is_valid = { bel107_can_join_coalition = yes }
+ is_valid_showing_failures_only = {
+  is_imprisoned = no
+  is_lotr_adult = yes
+ }
+ cost = {}
+ effect = { bel107_join_coalition = yes }
+ ai_check_interval = 0
+ ai_potential = { always = no }
+ ai_will_do = { base = 0 }
+}

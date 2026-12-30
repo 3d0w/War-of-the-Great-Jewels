@@ -1,0 +1,137 @@
+﻿bel129_elinel = {
+ name = "Elinel"
+ culture = silvan
+ religion = faith_nandorin
+ dna = bel129_elinel_dna
+ disallow_random_traits = yes
+ sexuality = heterosexual
+ female = yes
+ dynasty_house = house_bel129_elinel
+ trait = beauty_good_2
+ portrait_override={
+ 	portrait_modifier_overrides={
+			custom_beards=female_empty
+			custom_hair=f_hair_sp4_mena_01
+		}
+	}
+ trait = compassionate
+ trait = forgiving
+ trait = patient
+ trait = humble
+ trait = education_learning_4
+ diplomacy = 14
+ martial = 4
+ stewardship = 11
+ intrigue = 7
+ learning = 20
+ prowess = 5
+ 1851.2.17 = {
+  birth = yes
+  effect = {
+   add_character_flag = bel1490_historical_character
+   add_character_flag = has_scripted_appearance
+   add_character_flag = do_not_generate_starting_family
+  }
+ }
+ 4906.1.1 = { employer = lineoflenwe1 }
+ 4972.1.1 = { employer = lineoflenwe1 }
+ 5118.3.20 = { employer = 0 }
+}
+
+
+
+bel129_tiriel = {
+ name = "Tíriel"
+ culture = silvan
+ religion = faith_nandorin
+ dna = bel129_tiriel_dna
+ disallow_random_traits = yes
+ sexuality = heterosexual
+ female = yes
+ dynasty_house = house_bel129_tiriel
+ trait = content
+ trait = generous
+ trait = patient
+ trait = education_learning_2
+ diplomacy = 10
+ martial = 6
+ stewardship = 8
+ intrigue = 5
+ learning = 13
+ prowess = 6
+ 3314.7.9 = {
+  birth = yes
+  effect = {
+   add_character_flag = bel1490_historical_character
+   add_character_flag = has_scripted_appearance
+   add_character_flag = do_not_generate_starting_family
+  }
+ }
+ 4906.1.1 = { employer = lineoflenwe1 }
+ 4972.1.1 = { employer = lineoflenwe1 }
+ 5118.3.20 = { employer = 0 }
+}
+
+bel129_calandor = {
+ name = "Calandor"
+ culture = silvan
+ religion = faith_nandorin
+ dna = bel129_calandor_dna
+ disallow_random_traits = yes
+ sexuality = heterosexual
+ dynasty_house = house_bel129_calandor
+ trait = honest
+ trait = humble
+ trait = calm
+ trait = education_martial_2
+ diplomacy = 9
+ martial = 12
+ stewardship = 8
+ intrigue = 5
+ learning = 8
+ prowess = 11
+ 3570.9.12 = {
+  birth = yes
+  effect = {
+   add_character_flag = bel1490_historical_character
+   add_character_flag = has_scripted_appearance
+   add_character_flag = do_not_generate_starting_family
+  }
+ }
+ 4906.1.1 = { employer = lineoflenwe1 }
+ 4972.1.1 = { employer = lineoflenwe1 }
+ 5118.3.20 = { employer = 0 }
+}
+
+bel129_faelwen = {
+ name = "Faelwen"
+ culture = silvan
+ religion = faith_nandorin
+ dna = bel129_faelwen_dna
+ disallow_random_traits = yes
+ sexuality = heterosexual
+ female = yes
+ dynasty_house = house_bel129_faelwen
+ trait = compassionate
+ trait = temperate
+ trait = diligent
+ trait = education_stewardship_2
+ diplomacy = 9
+ martial = 5
+ stewardship = 12
+ intrigue = 5
+ learning = 10
+ prowess = 6
+ 3825.3.2 = {
+  birth = yes
+  effect = {
+   add_character_flag = bel1490_historical_character
+   add_character_flag = has_scripted_appearance
+   add_character_flag = do_not_generate_starting_family
+  }
+ }
+ 4906.1.1 = { employer = lineoflenwe1 }
+ 4972.1.1 = { employer = lineoflenwe1 }
+ 5118.3.20 = { employer = 0 }
+}
+

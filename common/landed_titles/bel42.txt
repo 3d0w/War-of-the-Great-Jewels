@@ -1,0 +1,25 @@
+﻿d_laamp_bel42_olwe = {
+ color = { 96 176 199 }
+ capital = c_valinor_3
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ always_follows_primary_heir = yes
+ ai_primary_priority = { add = 100000 }
+}
+
+d_laamp_bel42_elewen = {
+ color = { 49 132 154 }
+ capital = c_valinor_3
+ definite_form = yes
+ landless = yes
+ require_landless = yes
+ ruler_uses_title_name = no
+ no_automatic_claims = yes
+ destroy_if_invalid_heir = no
+ always_follows_primary_heir = yes
+ ai_primary_priority = { add = 100000 }
+}

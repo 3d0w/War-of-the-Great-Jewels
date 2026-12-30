@@ -1,0 +1,21 @@
+﻿on_war_started = { on_actions = { bel117_palisor_started } }
+bel117_palisor_started = {
+ trigger = { scope:war ?= { using_cb = bel_palisor_battle_cb } }
+ effect = { bel117_palisor_war_dispatch = yes }
+}
+
+quarterly_playable_pulse = { on_actions = { bel117_reopen_palisor } }
+bel117_reopen_palisor = {
+ trigger = {
+  OR = { this = character:bel26_melkor this = character:lineofnurwe2 }
+  has_global_variable = bel_awake_fired bel_palisor_battle_enabled = yes
+ }
+ effect = {
+  if = { limit = { this = character:bel26_melkor bel137_fankil_ready = yes }
+   if = { limit = { NOT = { has_global_variable = bel117_morgoth_offer_seen } } trigger_event = bel_awake.10 }
+   else_if = { limit = { has_global_variable = bel137_levy_pending } trigger_event = bel_awake.18 }
+  }
+  else_if = { limit = { this = character:lineofnurwe2 bel137_nuin_ready = yes } trigger_event = bel_awake.20 }
+ }
+}
+

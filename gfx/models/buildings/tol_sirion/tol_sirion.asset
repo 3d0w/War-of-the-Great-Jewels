@@ -1,0 +1,48 @@
+﻿pdxmesh = {
+	name = "tol_sirion_mesh"
+	file = "tol_sirion.mesh"
+	scale = 1.5
+
+	meshsettings = {
+		name = "tol_sirion"
+		index = 0
+		texture_diffuse = "vinyamar_diffuse.dds"
+		texture_normal = "highelves_fort_normal.dds"
+		texture_specular = "highelves_fort_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "sirion_bridge"
+		index = 0
+		texture_diffuse = "bridge_stone.dds"
+		texture_normal = "bridge_normal.dds"
+		texture_specular = "bridge_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "tol_sirion_tower"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		shader = "standard_winter"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "tol_sirion_wall"
+		index = 0
+		texture_diffuse = "noldor_atlas_diffuse.dds"
+		texture_normal = "noldor_atlas_normal.dds"
+		texture_specular = "noldor_atlas_properties.dds"
+		texture = { file = "elven_tirion_unique.dds" index = 5 }
+		shader = "standard_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "tol_sirion_entity"
+	pdxmesh = "tol_sirion_mesh"
+}

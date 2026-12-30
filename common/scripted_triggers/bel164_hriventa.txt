@@ -1,0 +1,8 @@
+﻿# Character scope. Use the original bookmark, even after an early campaign reaches 116.
+bel164_holds_lothwen_seat = {
+ trigger_if = {
+  limit = { game_start_date = 5118.3.20 }
+  has_title = title:c_pal_013
+ }
+ trigger_else = { has_title = title:c_pal_019 }
+}

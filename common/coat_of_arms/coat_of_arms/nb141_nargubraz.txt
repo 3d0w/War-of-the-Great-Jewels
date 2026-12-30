@@ -1,0 +1,140 @@
+﻿e_red_mountains = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 107 23 24 }
+ color2 = rgb { 107 23 24 }
+ color3 = rgb { 233 187 107 }
+ colored_emblem = {
+  texture = "ce_cc_mountains_04.dds"
+  color1 = rgb { 246 218 162 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.58 } scale = { 0.74 0.74 } }
+ }
+ colored_emblem = {
+  texture = "ce_dwarven_star_01.dds"
+  color1 = rgb { 222 151 64 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.23 } scale = { 0.26 0.26 } }
+ }
+}
+k_nargubraz = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 38 27 32 }
+ color2 = rgb { 38 27 32 }
+ color3 = rgb { 233 187 107 }
+ colored_emblem = {
+  texture = "ce_dwarven_shield_01.dds"
+  color1 = rgb { 246 218 162 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.58 } scale = { 0.74 0.74 } }
+ }
+ colored_emblem = {
+  texture = "ce_dwarven_star_00.dds"
+  color1 = rgb { 222 151 64 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.23 } scale = { 0.26 0.26 } }
+ }
+}
+d_nb_01 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 92 32 43 }
+ color2 = rgb { 92 32 43 }
+ color3 = rgb { 233 187 107 }
+ colored_emblem = {
+  texture = "ce_cc_mountains_04.dds"
+  color1 = rgb { 246 218 162 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.58 } scale = { 0.74 0.74 } }
+ }
+ colored_emblem = {
+  texture = "ce_gem_diamond_cut_01.dds"
+  color1 = rgb { 222 151 64 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.23 } scale = { 0.26 0.26 } }
+ }
+}
+d_nb_02 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 124 60 36 }
+ color2 = rgb { 124 60 36 }
+ color3 = rgb { 233 187 107 }
+ colored_emblem = {
+  texture = "ce_dwarven_shield_01.dds"
+  color1 = rgb { 246 218 162 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.58 } scale = { 0.74 0.74 } }
+ }
+ colored_emblem = {
+  texture = "ce_dwarven_star_00.dds"
+  color1 = rgb { 222 151 64 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.23 } scale = { 0.26 0.26 } }
+ }
+}
+d_nb_03 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 122 36 28 }
+ color2 = rgb { 122 36 28 }
+ color3 = rgb { 233 187 107 }
+ colored_emblem = {
+  texture = "ce_dwarven_hammer_00.dds"
+  color1 = rgb { 246 218 162 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.58 } scale = { 0.74 0.74 } }
+ }
+ colored_emblem = {
+  texture = "ce_dwarven_star_00.dds"
+  color1 = rgb { 222 151 64 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.23 } scale = { 0.26 0.26 } }
+ }
+}
+d_nb_04 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 84 48 58 }
+ color2 = rgb { 84 48 58 }
+ color3 = rgb { 233 187 107 }
+ colored_emblem = {
+  texture = "ce_dwarven_anvil_00.dds"
+  color1 = rgb { 246 218 162 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.58 } scale = { 0.74 0.74 } }
+ }
+ colored_emblem = {
+  texture = "ce_gem_diamond_cut_01.dds"
+  color1 = rgb { 222 151 64 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.23 } scale = { 0.26 0.26 } }
+ }
+}
+d_nb_05 = {
+ pattern = "pattern_solid.dds"
+ color1 = rgb { 145 73 42 }
+ color2 = rgb { 145 73 42 }
+ color3 = rgb { 233 187 107 }
+ colored_emblem = {
+  texture = "ce_dwarven_axe.dds"
+  color1 = rgb { 246 218 162 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.58 } scale = { 0.74 0.74 } }
+ }
+ colored_emblem = {
+  texture = "ce_dwarven_star_00.dds"
+  color1 = rgb { 222 151 64 }
+  color2 = rgb { 164 51 24 }
+  color3 = rgb { 234 169 73 }
+  instance = { position = { 0.5 0.23 } scale = { 0.26 0.26 } }
+ }
+}

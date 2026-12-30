@@ -1,0 +1,61 @@
+﻿# Fixed household during the departure. The exiles are also physically in
+# Aman at Alqualondë, so location must not decide who receives the Doom.
+wotgj_va_tirion_resident = {
+ OR = {
+  this = character:lineofingwe8 # Indis
+  this = character:lineoffinwe4 # Findis
+  this = character:lineofolwe5 # Eärwen
+  this = character:lineofmahtan1 # Mahtan
+  this = character:lineofmahtan2 # Istarnië
+  this = character:lineoffinwe6 # Anairë
+  this = character:lineofmahtan3 # Nerdanel
+ }
+}
+
+# Character scope. Use the actual ruler or employer's seat, never a visitor's
+# current location or the realm of a distant top liege.
+wotgj_va_aman_seat = {
+ is_landed = yes
+ is_landless_adventurer = no
+ capital_province ?= { geographical_region = middleearth_valinor }
+}
+
+wotgj_va_aman_court = {
+ OR = {
+  wotgj_va_aman_seat = yes
+  AND = { is_ruler = no employer ?= { wotgj_va_aman_seat = yes } }
+ }
+}
+
+# Independent of whether the 116 court setup or historical Doom runs first.
+wotgj_va_116_home = {
+ game_start_date = 5118.3.20
+ OR = {
+  wotgj_va_tirion_resident = yes
+  wotgj_va_aman_court = yes
+ }
+}
+
+# Only exclude Finarfin's children from a pardon when the household
+# actually split. If Fingolfin has no camp they can come back with him.
+wotgj_va_left_with_fingolfin = {
+ OR = {
+  has_character_flag = bel137_left_with_fingolfin
+  AND = { has_global_variable = bel137_house_divided bel138_parting_member = yes }
+ }
+}
+
+# Includes Maedhros's inherited camp and the companion routes.
+wotgj_va_departing_lord = {
+ is_landless_adventurer = yes
+ OR = {
+  this = character:lineoffinwe3
+  this = character:lineoffeanor1
+  this = character:lineoffinwe5
+  this = character:lineoffinwe8
+  this = character:lineofolwe1
+  this = character:lineofingwe2
+  this = character:lineofmanwe
+  this = character:elewen_himring
+ }
+}

@@ -1,0 +1,51 @@
+﻿@maa_buy_cost = 150
+@maa_low_maintenance_cost = 1.0
+@maa_high_maintenance_cost = 5.0
+@cultural_maa_extra_ai_score = 60 # Equivalent to having 6 extra regiments beyond what the code scoring would indicate (see NEGATIVE_SCORE_PER_EXISTING_REGIMENT)
+@provisions_cost_infantry_cheap = 3
+@provisions_cost_infantry_moderate = 7
+@provisions_cost_infantry_expensive = 12
+@provisions_cost_infantry_bankrupting = 15
+@provisions_cost_cavalry_cheap = 7
+@provisions_cost_cavalry_moderate = 15
+@provisions_cost_cavalry_expensive = 21
+@provisions_cost_cavalry_bankrupting = 30
+@provisions_cost_special_cheap = 6
+@provisions_cost_special_moderate = 12
+@provisions_cost_special_expensive = 18
+@provisions_cost_special_bankrupting = 24
+belalpha23_ambush_rabble = {
+    type = skirmishers
+
+    access_through_subject = { NOT = { culture = culture:bel138_fallen_eldar }  lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = { NOT = { culture = culture:bel138_fallen_eldar }  always = no }
+
+    buy_cost = { 
+        gold = 13
+        prestige = 26
+    }
+    low_maintenance_cost = { gold = 0.09 }
+    high_maintenance_cost = { gold = 0.26 }
+    provision_cost = @provisions_cost_infantry_cheap
+
+    stack = 400
+    damage = 4
+    toughness = 8
+    pursuit = 0
+    screen = 0
+
+	terrain_bonus = {
+		desert_mountains = { damage = -2 toughness = -4 }
+		red_desert = { damage = -2 toughness = -4 }
+		desert = { damage = -2 toughness = -4 }
+		dune_sea = { damage = -4 toughness = -8 }
+		volcanic_plains = { damage = 2 toughness = 4 }
+	}
+
+
+    allowed_in_hired_troops = no
+    ai_quality = { value = -150 }
+    icon = orc_rabble
+
+ illustration = { reference = orc_rabble }
+}

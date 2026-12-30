@@ -1,0 +1,4 @@
+belalpha24_feanor_host_ready = {
+ has_raised_armies = yes
+ any_army = { location = province:8207 is_army_in_combat = no }
+}

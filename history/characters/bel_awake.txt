@@ -1,0 +1,58 @@
+﻿bel_awake_fankil = {
+ name = Fankil
+ dynasty_house = house_bel128_lossore
+ culture = maiar_fallen
+ religion = dark_worship
+ dna = bel_awake_fankil_dna
+ sexuality = asexual
+ disallow_random_traits = yes
+ diplomacy = 15 intrigue = 19 learning = 15 martial = 12 stewardship = 13 prowess = 20
+ trait = maiar
+ trait = physique_good_2
+ trait = intellect_good_3
+ trait = loyal
+ trait = deceitful
+ trait = ambitious
+ trait = patient
+ trait = education_intrigue_4
+ 1.1.1 = { birth = yes effect = { add_character_flag = has_scripted_appearance add_character_flag = do_not_generate_starting_family } }
+ 4906.1.1 = { employer = lineofsauron effect = { add_character_flag = bel1490_historical_character add_character_flag = do_not_prune } }
+ 4972.1.1 = { employer = bel26_melkor effect = { add_character_flag = bel1490_historical_character } }
+ # In FA 116 his fate at Palisor is resolved by bel167_resolve_palisor.
+ 5592.1.1 = { death = { death_reason = death_battle killer = lineofnurwe2 } }
+}
+bel_awake_maethir = {
+ name = Maethir
+ culture = hisildi
+ religion = faith_moriquendi
+ dna = bel1111_celondir_dna
+ dynasty = bel_awake_house_maethir
+ sexuality = heterosexual
+ trait = loyal
+ trait = patient
+ trait = education_martial_3
+ 3821.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = do_not_prune add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family } }
+
+	5078.1.1 = {
+		trait = veteran_of_palisor
+	}
+}
+bel_awake_lothwen = {
+ name = Lothwen
+ female = yes
+ culture = hisildi
+ religion = faith_moriquendi
+ dna = bel1111_lothwen_dna
+ dynasty = bel_awake_house_lothwen
+ sexuality = heterosexual
+ trait = loyal
+ trait = diligent
+ trait = education_stewardship_3
+ 4012.1.1 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = do_not_prune add_character_flag = bel1490_historical_character add_character_flag = do_not_generate_starting_family } }
+
+	5078.1.1 = {
+		trait = veteran_of_palisor
+	}
+}

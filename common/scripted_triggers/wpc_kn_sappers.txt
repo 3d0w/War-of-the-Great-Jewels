@@ -1,0 +1,30 @@
+﻿# The oath and the five independent, one-time orders belong to the duchy.
+wpc_kn_order_open = {
+ has_global_variable = wpc_kn_founded
+ has_title = title:d_wpc_kn_01
+ is_independent_ruler = yes
+ is_landed = yes
+ has_character_flag = wpc_dark_member
+ NOR = { has_character_flag = wpc_light_member has_title = title:c_bel166_echo_01 }
+ title:d_wpc_kn_01 = {
+  has_variable = wpc_sworn_dark
+  NOT = { has_variable = $LOCK$ }
+ }
+ wpc_defence_open = yes
+}
+
+wpc_kn_sappers_open = {
+ wpc_kn_order_open = { LOCK = wpc_kn_sappers_sent }
+}
+
+# The coalition oath, including a renewed oath after succession, is enough.
+wpc_kn_sappers_recipient = {
+ exists = title:c_bel166_echo_01.holder.capital_province
+ title:c_bel166_echo_01.holder ?= {
+  wpc_is_dark_leader = yes
+  wpc_participant = yes
+  is_landed = yes
+  NOT = { has_character_flag = wpc_light_member }
+ }
+ NOT = { is_at_war_with = title:c_bel166_echo_01.holder }
+}

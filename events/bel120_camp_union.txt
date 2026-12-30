@@ -1,0 +1,12 @@
+﻿namespace = bel120_camp_union
+bel120_camp_union.1 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes exists = domicile has_character_flag = bel120_union_pending }
+ immediate = { bel120_finish_union = yes }
+}
+bel120_camp_union.2 = {
+ type = character_event theme = elven title = bel120_union_t desc = bel120_union_d
+ left_portrait = { character = root animation = personality_bold }
+ trigger = { this = character:lineoffeanor1 is_ai = no has_character_flag = bel120_union_completed }
+ option = { name = bel120_union_a }
+}

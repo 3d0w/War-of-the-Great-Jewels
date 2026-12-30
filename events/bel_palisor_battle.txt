@@ -1,0 +1,103 @@
+﻿namespace = bel_palisor
+bel_palisor.1 = { type = character_event theme = realm title = bel_palisor.choose_other desc = bel_palisor.choose_desc
+ option = { name = bel_awake.keep }
+ option = { name = bel_palisor.play_haleth trigger = { global_var:bel_awake_haleth ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_haleth }
+ option = { name = bel_palisor.play_hador trigger = { global_var:bel_awake_hador ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_hador }
+ option = { name = bel_palisor.play_beor trigger = { global_var:bel_awake_beor ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_beor }
+ option = { name = bel_palisor.next trigger_event = bel_palisor.2 }
+}
+bel_palisor.2 = { type = character_event theme = realm title = bel_palisor.choose_other desc = bel_palisor.choose_desc
+ option = { name = bel_awake.keep }
+ option = { name = bel_palisor.play_dru trigger = { global_var:bel_awake_dru ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_dru }
+ option = { name = bel_palisor.play_daen trigger = { global_var:bel_awake_daen ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_daen }
+ option = { name = bel_palisor.play_northron trigger = { global_var:bel_awake_northron ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_northron }
+ option = { name = bel_palisor.play_dwergwine trigger = { global_var:bel_awake_dwergwine ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_dwergwine }
+ option = { name = bel_palisor.play_hithaeglirim trigger = { global_var:bel_awake_hithaeglirim ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_hithaeglirim }
+ option = { name = bel_palisor.play_eriadorim trigger = { global_var:bel_awake_eriadorim ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_eriadorim }
+ option = { name = bel_palisor.next trigger_event = bel_palisor.3 }
+ option = { name = bel_palisor.prev trigger_event = bel_palisor.1 }
+}
+bel_palisor.3 = { type = character_event theme = realm title = bel_palisor.choose_other desc = bel_palisor.choose_desc
+ option = { name = bel_awake.keep }
+ option = { name = bel_palisor.play_khailuza trigger = { global_var:bel_awake_khailuza ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_khailuza }
+ option = { name = bel_palisor.play_sare trigger = { global_var:bel_awake_sare ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_sare }
+ option = { name = bel_palisor.play_akanali trigger = { global_var:bel_awake_akanali ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_akanali }
+ option = { name = bel_palisor.next trigger_event = bel_palisor.4 }
+ option = { name = bel_palisor.prev trigger_event = bel_palisor.2 }
+}
+bel_palisor.4 = { type = character_event theme = realm title = bel_palisor.choose_other desc = bel_palisor.choose_desc
+ option = { name = bel_awake.keep }
+ option = { name = bel_palisor.play_ambason trigger = { global_var:bel_awake_ambason ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_ambason }
+ option = { name = bel_palisor.next trigger_event = bel_palisor.5 }
+ option = { name = bel_palisor.prev trigger_event = bel_palisor.3 }
+}
+bel_palisor.5 = { type = character_event theme = realm title = bel_palisor.choose_other desc = bel_palisor.choose_desc
+ option = { name = bel_awake.keep }
+ option = { name = bel_palisor.play_talathrim trigger = { global_var:bel_awake_talathrim ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_talathrim }
+ option = { name = bel_palisor.play_koronandi trigger = { global_var:bel_awake_koronandi ?= { is_alive = yes is_ruler = yes is_ai = yes } } set_player_character = global_var:bel_awake_koronandi }
+ option = { name = bel118_baradhrim_page trigger_event = bel118.13 }
+ option = { name = bel_palisor.prev trigger_event = bel_palisor.4 }
+}
+
+bel_palisor.10 = {
+ type = character_event theme = realm title = bel_palisor.migrate_title
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { bel_palisor_migration_available = yes } } desc = bel_palisor.occupied_desc }
+   desc = bel_palisor.migrate_desc
+  }
+ }
+ trigger = { is_alive = yes has_variable = bel_palisor_camp exists = var:bel_palisor_home }
+ immediate = { var:bel_palisor_camp ?= { remove_variable = bel115_migration_offer_pending } var:bel_palisor_home = { save_scope_as = bel_palisor_home } }
+ option = { name = bel_palisor.travel trigger = { bel_palisor_migration_available = yes } ai_chance = { base = 100 }
+  if = { limit = { is_ai = no var:bel_palisor_home = title:c_korlan culture = culture:koronandi }
+   custom_tooltip = bel119_korlan_republic_tt
+  }
+  if = { limit = { bel_palisor_migration_available = yes } bel_palisor_migrate = yes }
+  else = { trigger_event = bel_palisor.12 }
+ }
+ option = { name = bel_palisor.stay ai_chance = { base = 0 } }
+}
+bel_palisor.11 = { type = character_event hidden = yes
+ trigger = { has_variable = bel_palisor_camp }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = bel_palisor.11 days = 1 } }
+  else_if = { limit = {
+   OR = { var:bel_palisor_home = title:c_bel_0030 var:bel_palisor_home = title:c_bel_0034 }
+   # A courtier Maedhros under a surviving Feanor has no realm to settle.
+   character:lineoffeanor1 = { is_alive = yes is_landed = no is_landless_adventurer = yes }
+  } trigger_event = { id = bel_palisor.11 days = 30 } }
+  else_if = { limit = { bel_palisor_migration_available = yes } var:bel_palisor_camp ?= { remove_variable = bel115_route } bel_palisor_land_migrants = yes }
+  else = { var:bel_palisor_camp ?= { remove_variable = bel115_route } trigger_event = bel_palisor.12 }
+ }
+}
+bel_palisor.12 = { type = character_event theme = realm title = bel_palisor.occupied_title desc = bel_palisor.occupied_desc option = { name = bel_awake.ack } }
+bel_palisor.30 = { type = character_event hidden = yes trigger = { bel_palisor_battle_enabled = yes } immediate = { bel_awake_finalize_settlement = yes bel_palisor_start_battle = yes } }
+bel_palisor.31 = {
+ type = character_event theme = martial title = bel_palisor_battle_name desc = bel_palisor.join_attacker
+ trigger = { bel_palisor_battle_enabled = yes is_alive = yes is_ruler = yes exists = global_var:bel_palisor_war NOT = { has_global_variable = bel_palisor_battle_finished } }
+ option = { name = bel_palisor.join ai_chance = { base = 100 }
+  save_scope_as = bel_palisor_recruit
+  global_var:bel_palisor_war ?= {
+   if = { limit = { NOR = { any_war_attacker = { this = scope:bel_palisor_recruit } any_war_defender = { this = scope:bel_palisor_recruit } } }
+    add_attacker = scope:bel_palisor_recruit
+   }
+   if = { limit = { any_war_attacker = { this = scope:bel_palisor_recruit } } scope:bel_palisor_recruit = { add_to_global_variable_list = { name = bel_palisor_participants target = this } } }
+  }
+ }
+ option = { name = bel_palisor.stay_neutral ai_chance = { base = 0 } }
+}
+bel_palisor.32 = {
+ type = character_event theme = martial title = bel_palisor_battle_name desc = bel_palisor.join_defender
+ trigger = { bel_palisor_battle_enabled = yes is_alive = yes is_ruler = yes exists = global_var:bel_palisor_war NOT = { has_global_variable = bel_palisor_battle_finished } }
+ option = { name = bel_palisor.join ai_chance = { base = 100 }
+  save_scope_as = bel_palisor_recruit
+  global_var:bel_palisor_war ?= {
+   if = { limit = { NOR = { any_war_attacker = { this = scope:bel_palisor_recruit } any_war_defender = { this = scope:bel_palisor_recruit } } }
+    add_defender = scope:bel_palisor_recruit
+   }
+   if = { limit = { any_war_defender = { this = scope:bel_palisor_recruit } } scope:bel_palisor_recruit = { add_to_global_variable_list = { name = bel_palisor_participants target = this } } }
+  }
+ }
+ option = { name = bel_palisor.stay_neutral ai_chance = { base = 0 } }
+}

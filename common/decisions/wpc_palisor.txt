@@ -1,0 +1,68 @@
+﻿wpc_temple_decision = {
+ title = wpc_temple_decision
+ desc = wpc_temple_decision_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_mordor_02.dds" }
+ selection_tooltip = wpc_temple_decision_desc
+ confirm_text = wpc_confirm
+ decision_group_type = realms_in_exile_major
+ is_shown = {
+  has_global_variable = wpc_active
+  wpc_is_duke = yes
+  global_var:wpc_tension < 500
+  NOT = { wpc_temple_intact = yes }
+ }
+ is_valid = {
+  custom_tooltip = { text = wpc_march_hint has_global_variable = wpc_returned }
+  is_imprisoned = no is_adult = yes
+  custom_tooltip = { text = wpc_shore_tt wpc_temple_in_realm = { DUKE = title:d_bel_hildorien.holder } province:10846 = { is_occupied = no } }
+  custom_tooltip = { text = wpc_ritual_faith faith = faith:dark_worship }
+  custom_tooltip = { text = wpc_temple_site province:10846 = { has_building = bel_palisor_human_awakening } }
+ }
+ cost = { gold = 250 piety = 300 }
+ ai_goal = yes
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_temple_decision_desc
+  hidden_effect = {
+   wpc_consecrate = yes
+  }
+ }
+ ai_check_interval = 1
+ ai_potential = { has_global_variable = wpc_active wpc_is_duke = yes }
+ ai_will_do = { base = 100 }
+}
+
+wpc_hunt_decision = {
+ title = wpc_hunt_decision
+ desc = wpc_hunt_decision_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_prison.dds" }
+ selection_tooltip = wpc_hunt_decision_desc
+ confirm_text = wpc_confirm
+ decision_group_type = realms_in_exile_minor
+ is_shown = {
+  has_global_variable = wpc_active
+  wpc_is_duke = yes
+  has_global_variable = wpc_temple
+  global_var:wpc_tension < 500
+ }
+ is_valid = {
+  custom_tooltip = { text = wpc_march_hint has_global_variable = wpc_returned }
+  is_imprisoned = no is_adult = yes
+  custom_tooltip = { text = wpc_shore_tt wpc_temple_in_realm = { DUKE = title:d_bel_hildorien.holder } province:10846 = { is_occupied = no } }
+  custom_tooltip = { text = wpc_ritual_faith faith = faith:dark_worship }
+  custom_tooltip = { text = wpc_no_temple wpc_temple_intact = yes }
+  custom_tooltip = { text = wpc_hunt_wait NOT = { has_global_variable = wpc_hunt_cooldown } }
+ }
+ cost = { gold = 100 piety = 250 }
+ cooldown = { years = 5 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_hunt_decision_desc
+  hidden_effect = {
+   wpc_persecute = yes
+  }
+ }
+ ai_check_interval = 12
+ ai_potential = { has_global_variable = wpc_active wpc_is_duke = yes }
+ ai_will_do = { base = 90 }
+}

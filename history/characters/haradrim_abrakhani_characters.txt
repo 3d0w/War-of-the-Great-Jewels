@@ -1,0 +1,10420 @@
+﻿syarrhul0 = {
+	name = Inzilbe_e_l
+	dynasty = dynasty_syarhioni
+	culture = anbalukkhori
+	religion = faith_anballukhor
+	trait = gluttonous
+	trait = cynical
+	trait = content
+	trait = education_diplomacy_3
+	trait = lifestyle_reveler
+	trait = infirm
+	11910.9.1 = {
+		birth = yes
+	}
+	12001.2.3 = {
+		death = yes
+	}
+}
+syarrhul1 = {
+	name = Sya_a_r_Rhul
+	dna = syarrhul1_dna
+	dynasty = dynasty_syarhioni
+	culture = anbalukkhori
+	religion = faith_kanra
+	father = syarrhul0
+	martial = 6
+	diplomacy = 9
+	intrigue = 8
+	stewardship = 8
+	trait = craven
+	trait = zealous
+	trait = sadistic
+	trait = education_stewardship_4
+	trait = sorcerer_1
+	trait = wheezing
+	trait = infertile
+	trait = cannot_marry
+	diplomacy = 8
+	martial = 7
+	stewardship = 8
+	intrigue = 11
+	learning = 10
+	prowess = 6
+	health = 6.5
+	11938.9.21 = {
+		birth = yes
+		give_nickname = nick_black_vizier
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = has_scripted_appearance
+			add_character_flag = do_not_generate_starting_family
+			add_opinion = {
+				target = character:nazgul7
+				modifier = loyal_servant
+			}
+			add_character_flag = has_scripted_appearance
+			if = {
+				limit = {
+					NOT = {
+						has_perk = anatomical_studies_perk
+					}
+				}
+				add_perk = anatomical_studies_perk
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_perk = restraint_perk
+					}
+				}
+				add_perk = restraint_perk
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_perk = know_thyself_perk
+					}
+				}
+				add_perk = know_thyself_perk
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_perk = wash_your_hands_perk
+					}
+				}
+				add_perk = wash_your_hands_perk
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_perk = iron_constitution_perk
+					}
+				}
+				add_perk = iron_constitution_perk
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_perk = healthy_perk
+					}
+				}
+				add_perk = healthy_perk
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_perk = whole_of_body_perk
+					}
+				}
+				add_perk = whole_of_body_perk
+			}
+		}
+	}
+	12030.1.1 = {
+		effect = {
+			add_character_modifier = {
+				modifier = dark_vitality_modifier
+			}
+		}
+	}
+	12052.1.1 = {
+		death = yes
+	}
+}
+syarrhul2 = {
+	name = Zimra_a_dun
+	dynasty = dynasty_syarhioni
+	culture = anbalukkhori
+	religion = faith_kanra
+	father = syarrhul0
+	trait = ambitious
+	trait = brave
+	trait = callous
+	trait = education_intrigue_3
+	11962.1.1 = {
+		birth = yes
+	}
+	11962.1.1 = {
+		add_spouse = syarrhul2husband
+	}
+	12015.1.3 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+syarrhul2husband = {
+	name = Zae
+	female = yes
+	culture = lushek_pust
+	religion = faith_kanra
+	trait = zealous
+	trait = ambitious
+	trait = callous
+	trait = education_intrigue_3
+	11957.1.1 = {
+		birth = yes
+	}
+	12014.1.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+syarrhul3 = {
+	name = Zadunzi_i_r
+	dynasty = dynasty_syarhioni
+	culture = lushek_pust
+	religion = faith_kanra
+	father = syarrhul2
+	mother = syarrhul2husband
+	trait = impatient
+	trait = brave
+	trait = fickle
+	trait = loyal
+	trait = education_martial_3
+	trait = lifestyle_blademaster
+	trait = desert_warrior
+	diplomacy = 6
+	martial = 7
+	stewardship = 1ß
+	intrigue = 9
+	learning = 4
+	prowess = 9
+	12001.1.1 = {
+		birth = yes
+	}
+	12030.1.1 = {
+		add_spouse = eastkanalord1daughter
+	}
+	12067.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+eastkanalord1daughter = {
+	name = Aahrscyaa
+	female = yes
+	father = eastkanalord1
+	mother = eastkanalord1wife
+	dynasty = dynasty_tahbrani
+	culture = lushek_pust
+	religion = faith_kanra
+	trait = patient
+	trait = brave
+	trait = lustful
+	trait = education_diplomacy_2
+	trait = physique_good_1
+	12010.9.1 = {
+		birth = yes
+	}
+	12076.2.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+hidarlord3 = {
+	name = Ma_a_nadez
+	culture = darsalai
+	religion = faith_arani
+	11999.11.26 = {
+		birth = yes
+	}
+	12092.12.4 = {
+		death = yes
+	}
+}
+azgarabanvanda1 = {
+	name = Azgara_a_ban_Vanda_a_
+	culture = darsalai
+	religion = faith_arani
+	prowess = 12
+	trait = brave
+	trait = arrogant
+	trait = just
+	trait = calm
+	trait = education_martial_2
+	trait = education_martial_prowess_4
+	trait = flexible_leader
+	12010.8.6 = {
+		birth = yes
+	}
+	12032.11.4 = {
+		effect = {
+			add_opinion = {
+				target = character:nazgul7
+				modifier = loyal_servant
+			}
+		}
+	}
+	12090.12.5 = {
+		death = yes
+	}
+}
+southkanalord1 = {
+	name = Za_a_kk
+	culture = lushek_pust
+	religion = faith_kanra
+	12002.12.9 = {
+		birth = yes
+	}
+	12057.1.25 = {
+		death = yes
+	}
+}
+southkanalord2 = {
+	name = Zeyas_Tayan
+	culture = lushek_pust
+	religion = faith_kanra
+	trait = education_martial_3
+	trait = intellect_good_1
+	11992.6.16 = {
+		birth = yes
+	}
+	12076.8.19 = {
+		death = yes
+	}
+}
+eastkanalord1 = {
+	name = Ra_a_hkaad
+	culture = lushek_pust
+	religion = faith_kanra
+	father = linetahbrani17
+	mother = linetahbrani18
+	dynasty = dynasty_tahbrani
+	trait = content
+	trait = fickle
+	trait = zealous
+	trait = loyal
+	trait = education_martial_3
+	trait = physique_good_1
+	11990.9.18 = {
+		birth = yes
+		effect = {
+			add_opinion = {
+				target = character:nazgul7
+				modifier = loyal_servant
+			}
+		}
+	}
+	12010.2.16 = {
+		add_spouse = eastkanalord1wife
+	}
+	12043.5.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+eastkanalord1wife = {
+	name = Ruza
+	female = yes
+	culture = lushek_pust
+	religion = faith_kanra
+	trait = paranoid
+	trait = eccentric
+	trait = chaste
+	11992.2.12 = {
+		birth = yes
+	}
+	12049.5.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+eastkanalord1son = {
+	name = Kanzca
+	father = eastkanalord1
+	mother = eastkanalord1wife
+	dynasty = dynasty_tahbrani
+	culture = lushek_pust
+	religion = faith_kanra
+	trait = ambitious
+	trait = brave
+	trait = loyal
+	trait = physique_good_1
+	12012.1.5 = {
+		birth = yes
+	}
+	12058.1.2 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineofhidar1 = {
+	name = Kanaishr
+	dynasty = dynasty_hidar
+	religion = faith_arani
+	culture = darsalai
+	trait = fickle
+	trait = gluttonous
+	diplomacy = 24
+	martial = 13
+	stewardship = 19
+	intrigue = 14
+	learning = 21
+	prowess = 26
+	trait = education_diplomacy_4
+	11800.11.4 = {
+		birth = yes
+	}
+	11828.1.16 = {
+		add_spouse = lineofhidar2
+	}
+	11896.10.11 = {
+		death = yes
+	}
+}
+lineofhidar2 = {
+	name = Shaya
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = zealous
+	trait = craven
+	diplomacy = 15
+	martial = 16
+	stewardship = 17
+	intrigue = 13
+	learning = 16
+	prowess = 6
+	trait = education_stewardship_2
+	11811.4.8 = {
+		birth = yes
+	}
+	11901.7.28 = {
+		death = yes
+	}
+}
+lineofhidar3 = {
+	name = Karixishr
+	dynasty = dynasty_hidar
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar1
+	mother = lineofhidar2
+	trait = paranoid
+	trait = education_intrigue_2
+	11839.5.4 = {
+		birth = yes
+	}
+	11840.8.9 = {
+		give_nickname = nick_the_dull
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11874.9.3 = {
+		add_spouse = lineofhidar4
+	}
+	11913.5.17 = {
+		death = yes
+	}
+}
+lineofhidar4 = {
+	name = Jiloya
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = education_diplomacy_4
+	11857.11.1 = {
+		birth = yes
+	}
+	11954.2.17 = {
+		death = yes
+	}
+}
+lineofhidar5 = {
+	name = Caran
+	dynasty = dynasty_hidar
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar3
+	mother = lineofhidar4
+	trait = just
+	diplomacy = 17
+	11882.1.6 = {
+		birth = yes
+	}
+	11932.5.24 = {
+		add_spouse = lineofhidar6
+	}
+	11966.8.14 = {
+		death = yes
+	}
+}
+lineofhidar6 = {
+	name = Asya
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = education_diplomacy_3
+	11915.2.15 = {
+		birth = yes
+	}
+	12015.3.4 = {
+		death = yes
+	}
+}
+lineofhidar7 = {
+	name = Syar_Ankar
+	dynasty = dynasty_hidar
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar5
+	mother = lineofhidar6
+	trait = deceitful
+	11937.3.26 = {
+		birth = yes
+	}
+	11966.10.2 = {
+		add_spouse = lineofhidar8
+	}
+	12030.7.26 = {
+		death = yes
+	}
+}
+lineofhidar8 = {
+	name = Tayiztahkzi
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = vengeful
+	trait = shy
+	trait = education_stewardship_3
+	11949.3.5 = {
+		birth = yes
+	}
+	12025.8.13 = {
+		death = yes
+	}
+}
+lineofhidar9 = {
+	name = Aya_a_rix
+	dynasty = dynasty_hidar
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar7
+	mother = lineofhidar8
+	trait = gluttonous
+	trait = gregarious
+	diplomacy = 2
+	martial = 1
+	trait = education_learning_3
+	11986.1.26 = {
+		birth = yes
+	}
+	12012.6.21 = {
+		add_spouse = lineofhidar10
+	}
+	12049.2.17 = {
+		death = yes
+	}
+}
+lineofhidar10 = {
+	name = Tula_a_kk
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	intrigue = 9
+	prowess = 9
+	11995.5.20 = {
+		birth = yes
+	}
+	12074.2.24 = {
+		death = yes
+	}
+}
+lineofhidar11 = {
+	name = Kanaishr
+	dynasty = dynasty_hidar
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar7
+	mother = lineofhidar8
+	trait = temperate
+	trait = calm
+	trait = zealous
+	martial = 7
+	intrigue = 7
+	trait = education_martial_3
+	11979.4.5 = {
+		birth = yes
+	}
+	12042.6.25 = {
+		death = yes
+	}
+}
+lineofhidar12 = {
+	name = Kanzca
+	dynasty_house = house_kanzira
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar5
+	mother = lineofhidar6
+	trait = arbitrary
+	trait = education_martial_2
+	11944.9.28 = {
+		birth = yes
+	}
+	11984.10.14 = {
+		add_spouse = lineofhidar13
+	}
+	12034.5.25 = {
+		death = yes
+	}
+}
+lineofhidar13 = {
+	name = Jiloya
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = zealous
+	trait = education_diplomacy_4
+	11967.10.5 = {
+		birth = yes
+	}
+	12044.7.11 = {
+		death = yes
+	}
+}
+lineofhidar14 = {
+	name = Shaya
+	female = yes
+	dynasty_house = house_kanzira
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar12
+	mother = lineofhidar13
+	trait = forgiving
+	trait = lustful
+	trait = gregarious
+	martial = 11
+	intrigue = 2
+	trait = education_martial_4
+	11994.6.26 = {
+		birth = yes
+	}
+	12078.12.7 = {
+		death = yes
+	}
+}
+lineofhidar15 = {
+	name = Kanzca
+	dynasty_house = house_kanzira
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar12
+	mother = lineofhidar13
+	trait = trusting
+	trait = arbitrary
+	trait = impatient
+	trait = education_intrigue_3
+	11997.6.28 = {
+		birth = yes
+	}
+	12028.12.2 = {
+		give_nickname = nick_the_fowler
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	12092.10.2 = {
+		death = yes
+	}
+}
+lineofhidar15brother = {
+	name = Bogho
+	dynasty_house = house_kanzira
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar12
+	mother = lineofhidar13
+	trait = generous
+	trait = forgiving
+	trait = impatient
+	trait = education_diplomacy_3
+	trait = physique_good_1
+	diplomacy = 8
+	martial = 7
+	stewardship = 6
+	intrigue = 5
+	learning = 4
+	prowess = 3
+	11999.11.20 = {
+		birth = yes
+	}
+	12092.10.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhidar16 = {
+	name = Aiva_a_na
+	female = yes
+	dynasty = dynasty_hidar
+	religion = faith_arani
+	culture = darsalai
+	father = lineofhidar7
+	mother = lineofhidar8
+	trait = gregarious
+	trait = trusting
+	trait = impatient
+	trait = education_diplomacy_3
+	trait = beauty_good_3
+	11983.4.5 = {
+		birth = yes
+	}
+	12046.8.20 = {
+		death = yes
+	}
+}
+lineofhidar17 = {
+	name = Tulakar
+	dna = caravan_born_dna
+	dynasty = dynasty_hidar
+	religion = faith_arani
+	culture = darsalai
+	father = serpentlord11
+	mother = lineofhidar16
+	trait = just
+	trait = honest
+	trait = diligent
+	trait = education_stewardship_3
+	trait = beauty_good_2
+	trait = bastard
+	12001.9.2 = {
+		birth = yes
+	}
+	12001.9.2 = {
+		give_nickname = nick_caravan_born
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	12063.2.12 = {
+		death = yes
+	}
+}
+lineizrissin1 = {
+	name = Ima_a_n
+	dynasty = dynasty_izrissin
+	religion = faith_kanra
+	culture = lushek_pust
+	trait = honest
+	trait = humble
+	trait = fickle
+	11837.2.7 = {
+		birth = yes
+	}
+	11859.12.20 = {
+		add_spouse = lineizrissin2
+	}
+	11903.9.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin1brother = {
+	name = Borgha_a_l
+	dynasty = dynasty_izrissin
+	religion = faith_kanra
+	culture = lushek_pust
+	trait = content
+	trait = humble
+	trait = brave
+	11840.4.17 = {
+		birth = yes
+	}
+	11909.9.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin2 = {
+	name = Ba
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	trait = brave
+	trait = temperate
+	trait = trusting
+	11842.9.19 = {
+		birth = yes
+	}
+	11916.4.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin3 = {
+	name = Zaik
+	dynasty = dynasty_izrissin
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineizrissin1
+	mother = lineizrissin2
+	trait = zealous
+	trait = gluttonous
+	trait = vengeful
+	11868.8.14 = {
+		birth = yes
+	}
+	11892.2.4 = {
+		add_spouse = lineizrissin4
+	}
+	11948.1.24 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineizrissin4 = {
+	name = Ze_e_nia
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	trait = craven
+	trait = callous
+	trait = forgiving
+	11867.5.15 = {
+		birth = yes
+	}
+	11930.7.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin5 = {
+	name = Qia_a_no
+	dynasty = dynasty_izrissin
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineizrissin3
+	mother = lineizrissin4
+	trait = craven
+	trait = humble
+	trait = gregarious
+	11892.4.15 = {
+		birth = yes
+	}
+	11927.1.28 = {
+		add_spouse = lineizrissin6
+	}
+	11964.12.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin6 = {
+	name = Desa
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	trait = just
+	trait = lazy
+	trait = paranoid
+	11894.7.17 = {
+		birth = yes
+	}
+	11968.12.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin7 = {
+	name = Tuabu
+	dynasty = dynasty_izrissin
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineizrissin5
+	mother = lineizrissin6
+	trait = sadistic
+	trait = cynical
+	trait = ambitious
+	11930.7.12 = {
+		birth = yes
+	}
+	11960.10.17 = {
+		add_spouse = lineizrissin8
+	}
+	12004.1.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin8 = {
+	name = Zudita
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	trait = diligent
+	trait = honest
+	trait = wrathful
+	11930.3.28 = {
+		birth = yes
+	}
+	12002.8.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin9 = {
+	name = Zevo_o_nko
+	dynasty = dynasty_izrissin
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineizrissin7
+	mother = lineizrissin8
+	trait = brave
+	trait = humble
+	trait = wrathful
+	11964.7.21 = {
+		birth = yes
+	}
+	11998.8.9 = {
+		add_spouse = lineizrissin10
+	}
+	12047.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin10 = {
+	name = Ruza
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	trait = lazy
+	trait = craven
+	trait = fickle
+	11967.5.3 = {
+		birth = yes
+	}
+	12030.12.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineizrissin11 = {
+	name = Peduag
+	dynasty = dynasty_izrissin
+	religion = faith_kanra
+	culture = darsalai
+	father = lineizrissin9
+	mother = lineizrissin10
+	trait = callous
+	trait = generous
+	trait = lazy
+	12006.12.12 = {
+		birth = yes
+	}
+	12072.4.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha1 = {
+	name = Biluago
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	trait = paranoid
+	trait = greedy
+	trait = shy
+	11824.1.4 = {
+		birth = yes
+	}
+	11840.2.12 = {
+		add_spouse = linedakijha2
+	}
+	11899.5.23 = {
+		death = {
+			death_reason = death_feast_accident
+		}
+	}
+}
+linedakijha2 = {
+	name = Sasu_u_ma
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = vengeful
+	trait = content
+	trait = stubborn
+	11823.3.25 = {
+		birth = yes
+	}
+	11904.6.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha3 = {
+	name = Zete_e_limirh
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha1
+	mother = linedakijha2
+	trait = wrathful
+	trait = ambitious
+	trait = patient
+	11859.10.17 = {
+		birth = yes
+	}
+	11876.10.1 = {
+		add_spouse = linedakijha4
+	}
+	11940.4.10 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+linedakijha4 = {
+	name = A_A_minata
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = sadistic
+	trait = gregarious
+	trait = brave
+	11857.2.15 = {
+		birth = yes
+	}
+	11936.8.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha5 = {
+	name = Lasim
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha3
+	mother = linedakijha4
+	trait = temperate
+	trait = cynical
+	trait = trusting
+	11880.11.23 = {
+		birth = yes
+	}
+	11914.2.7 = {
+		add_spouse = linedakijha6
+	}
+	11942.8.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha5brother = {
+	name = Terkho
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha3
+	mother = linedakijha4
+	trait = temperate
+	trait = zealous
+	trait = generous
+	11887.10.27 = {
+		birth = yes
+	}
+	11956.8.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha6 = {
+	name = Ze_e_nuab
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = lustful
+	trait = vengeful
+	trait = content
+	11879.2.2 = {
+		birth = yes
+	}
+	11931.6.5 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+linedakijha7 = {
+	name = A_A_ndria
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha5
+	mother = linedakijha6
+	trait = humble
+	trait = impatient
+	trait = lustful
+	trait = education_martial_3
+	trait = desert_warrior
+	trait = strategist
+	11916.12.20 = {
+		birth = yes
+	}
+	11934.10.20 = {
+		add_spouse = linedakijha8
+	}
+	11976.6.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha8 = {
+	name = Na_a_ma_a_ndia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = gluttonous
+	trait = stubborn
+	trait = greedy
+	11913.12.22 = {
+		birth = yes
+	}
+	11982.10.17 = {
+		death = {
+			death_reason = death_leper
+		}
+	}
+}
+linedakijha9 = {
+	name = Rayko
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha7
+	mother = linedakijha8
+	trait = deceitful
+	trait = ambitious
+	trait = forgiving
+	11948.2.14 = {
+		birth = yes
+	}
+	11977.6.13 = {
+		add_spouse = linedakijha10
+	}
+	12021.8.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha10 = {
+	name = Sia
+	female = yes
+	religion = faith_indur
+	culture = nafarati
+	trait = honest
+	trait = generous
+	trait = humble
+	trait = beauty_good_2
+	11950.7.20 = {
+		birth = yes
+	}
+	12022.1.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha11 = {
+	name = Dila
+	female = yes
+	religion = faith_arani
+	culture = nafarati
+	mother = linedakijha10
+	trait = ambitious
+	trait = callous
+	trait = paranoid
+	trait = beauty_good_2
+	trait = bastard
+	trait = education_diplomacy_3
+	11979.12.12 = {
+		birth = yes
+	}
+	12058.7.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha12 = {
+	name = Adya
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha9
+	mother = linedakijha10
+	trait = sadistic
+	trait = lazy
+	trait = content
+	trait = beauty_good_1
+	11980.7.22 = {
+		birth = yes
+	}
+	12061.2.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha13 = {
+	name = Qa_a_ngo
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha9
+	mother = linedakijha10
+	trait = patient
+	trait = wrathful
+	trait = fickle
+	trait = beauty_good_1
+	trait = education_diplomacy_2
+	11981.10.22 = {
+		birth = yes
+	}
+	12008.9.15 = {
+		add_spouse = linedakijha14
+	}
+	12040.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linedakijha14 = {
+	name = Ze_e_nuab
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = fickle
+	trait = trusting
+	trait = vengeful
+	11979.11.16 = {
+		birth = yes
+	}
+	12062.3.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha15 = {
+	name = Tavarrich
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha13
+	mother = linedakijha14
+	trait = generous
+	trait = impatient
+	trait = arbitrary
+	12008.1.9 = {
+		birth = yes
+	}
+	12081.1.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha16 = {
+	name = Se_e_la_a_marrit
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha13
+	mother = linedakijha14
+	trait = just
+	trait = honest
+	trait = ambitious
+	12010.6.13 = {
+		birth = yes
+	}
+	12070.1.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha17 = {
+	name = Ozo
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha13
+	mother = linedakijha14
+	trait = greedy
+	trait = cynical
+	trait = lazy
+	12011.9.25 = {
+		birth = yes
+	}
+	12081.1.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha18 = {
+	name = Yozirh
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha13
+	mother = linedakijha14
+	trait = forgiving
+	trait = brave
+	trait = fickle
+	12012.8.2 = {
+		birth = yes
+	}
+	12013.8.24 = {
+		give_nickname = nick_the_fowler
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	12031.7.11 = {
+		add_spouse = linedakijha19
+	}
+	12089.6.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha19 = {
+	name = Sidibahr
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = humble
+	trait = lazy
+	trait = shy
+	12013.10.4 = {
+		birth = yes
+	}
+	12086.11.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha20 = {
+	name = Mirrayka_a_n
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha9
+	mother = linedakijha10
+	trait = wrathful
+	trait = honest
+	trait = generous
+	trait = beauty_good_2
+	trait = education_martial_2
+	trait = desert_warrior
+	11983.4.20 = {
+		birth = yes
+	}
+	12013.12.10 = {
+		add_spouse = linedakijha21
+	}
+	12052.8.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha21 = {
+	name = Harra
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	trait = patient
+	trait = shy
+	trait = generous
+	11984.8.8 = {
+		birth = yes
+	}
+	12051.7.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linedakijha22 = {
+	name = Asu_u_ma_a_ni
+	dynasty = dynasty_dakijha
+	religion = faith_arani
+	culture = darsalai
+	father = linedakijha20
+	mother = linedakijha21
+	trait = beauty_good_1
+	12021.12.6 = {
+		birth = yes
+	}
+	12089.5.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan1 = {
+	name = Kha_a_lo_o_nimmir
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = chaste
+	trait = honest
+	trait = callous
+	trait = ambitious
+	diplomacy = 7
+	martial = 10
+	stewardship = 4
+	intrigue = 6
+	learning = 2
+	prowess = 6
+	trait = education_martial_3
+	trait = conqueror
+	11587.9.4 = {
+		birth = yes
+	}
+	11611.9.20 = {
+		add_spouse = linenardegan2
+		give_nickname = nick_the_lion_of_darsalan
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+	}
+	11662.1.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan2 = {
+	name = Shina
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = stubborn
+	trait = gluttonous
+	trait = craven
+	diplomacy = 4
+	martial = 6
+	stewardship = 6
+	intrigue = 4
+	learning = 8
+	prowess = 7
+	trait = education_diplomacy_3
+	11594.9.18 = {
+		birth = yes
+	}
+	11655.4.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan3 = {
+	name = Borgha_a_l
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan1
+	mother = linenardegan2
+	sexuality = heterosexual
+	trait = chaste
+	trait = diligent
+	trait = gregarious
+	diplomacy = 7
+	martial = 1
+	stewardship = 2
+	intrigue = 3
+	learning = 4
+	prowess = 5
+	trait = education_diplomacy_4
+	trait = shrewd
+	11627.3.5 = {
+		birth = yes
+	}
+	11662.10.15 = {
+		add_spouse = linenardegan4
+	}
+	11700.1.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan4 = {
+	name = Ma_a_ndera
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = shy
+	trait = content
+	trait = cynical
+	diplomacy = 4
+	martial = 4
+	stewardship = 6
+	intrigue = 4
+	learning = 4
+	prowess = 4
+	trait = education_stewardship_4
+	11627.6.18 = {
+		birth = yes
+	}
+	11691.9.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan5 = {
+	name = Ozho
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan3
+	mother = linenardegan4
+	sexuality = heterosexual
+	trait = zealous
+	trait = humble
+	trait = compassionate
+	diplomacy = 3
+	martial = 7
+	stewardship = 3
+	intrigue = 4
+	learning = 2
+	prowess = 4
+	trait = education_martial_2
+	11662.3.26 = {
+		birth = yes
+	}
+	11688.11.23 = {
+		add_spouse = linenardegan6
+	}
+	11730.12.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan6 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = patient
+	trait = generous
+	trait = trusting
+	diplomacy = 5
+	martial = 5
+	stewardship = 2
+	intrigue = 5
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_2
+	11663.7.14 = {
+		birth = yes
+	}
+	11732.10.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan7 = {
+	name = Zhasa_a_n
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan5
+	mother = linenardegan6
+	sexuality = bisexual
+	trait = diligent
+	trait = compassionate
+	trait = chaste
+	diplomacy = 5
+	martial = 6
+	stewardship = 7
+	intrigue = 5
+	learning = 3
+	prowess = 7
+	trait = education_stewardship_3
+	11703.7.13 = {
+		birth = yes
+	}
+	11721.3.14 = {
+		add_spouse = linenardegan8
+	}
+	11757.2.15 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+linenardegan8 = {
+	name = Adina
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = vengeful
+	trait = deceitful
+	trait = lazy
+	diplomacy = 5
+	martial = 3
+	stewardship = 2
+	intrigue = 8
+	learning = 2
+	prowess = 6
+	trait = education_intrigue_4
+	11704.2.24 = {
+		birth = yes
+	}
+	11781.10.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan9 = {
+	name = Bogho
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan7
+	mother = linenardegan8
+	sexuality = heterosexual
+	trait = vengeful
+	trait = wrathful
+	trait = brave
+	trait = desert_warrior
+	trait = strong
+	diplomacy = 9
+	martial = 11
+	stewardship = 11
+	intrigue = 5
+	learning = 6
+	prowess = 14
+	trait = education_martial_4
+	11738.9.1 = {
+		birth = yes
+	}
+	11754.3.28 = {
+		add_spouse = linenardegan10
+		give_nickname = nick_tempest_of_darsalan
+		effect = {
+			add_character_flag = had_nickname_event
+			add_prestige_level = 1
+		}
+	}
+	11802.4.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan9brother = {
+	name = Nenad
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan7
+	mother = linenardegan8
+	sexuality = homosexual
+	trait = vengeful
+	trait = deceitful
+	trait = ambitious
+	diplomacy = 4
+	martial = 5
+	stewardship = 4
+	intrigue = 12
+	learning = 10
+	prowess = 14
+	trait = education_intrigue_3
+	trait = disputed_heritage
+	11744.9.1 = {
+		birth = yes
+	}
+	11796.4.11 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linenardegan11 = {
+	name = Kha_a_lo_o_nimmir
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan9
+	mother = linenardegan10
+	sexuality = heterosexual
+	trait = bossy
+	disallow_random_traits = yes
+	diplomacy = 5
+	martial = 3
+	stewardship = 3
+	intrigue = 1
+	learning = 6
+	prowess = 7
+	trait = education_learning_3
+	11777.10.28 = {
+		birth = yes
+	}
+	11801.7.13 = {
+		add_spouse = linenardegan12
+	}
+	11848.7.6 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linenardegan11sister = {
+	name = Kha_a_mmarija
+	female = yes
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan9
+	mother = linenardegan10
+	sexuality = heterosexual
+	trait = pensive
+	disallow_random_traits = yes
+	diplomacy = 5
+	martial = 3
+	stewardship = 3
+	intrigue = 1
+	learning = 6
+	prowess = 7
+	trait = education_intrigue_2
+	11780.2.28 = {
+		birth = yes
+	}
+	11805.7.6 = {
+		death = {
+			death_reason = death_murder_known
+		}
+	}
+}
+linenardegan12 = {
+	name = Su_u_nkha_a_nna
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = trusting
+	trait = deceitful
+	trait = rowdy
+	disallow_random_traits = yes
+	diplomacy = 3
+	martial = 4
+	stewardship = 4
+	intrigue = 4
+	learning = 4
+	prowess = 5
+	trait = education_martial_3
+	11774.8.6 = {
+		birth = yes
+	}
+	11790.8.6 = {
+		trait = ambitious
+	}
+	11844.7.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan13 = {
+	name = Nede_e_lkho
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan11
+	mother = linenardegan12
+	sexuality = heterosexual
+	trait = callous
+	trait = paranoid
+	trait = generous
+	diplomacy = 9
+	martial = 4
+	stewardship = 2
+	intrigue = 6
+	learning = 1
+	prowess = 4
+	trait = education_diplomacy_3
+	11809.5.16 = {
+		birth = yes
+	}
+	11842.8.25 = {
+		add_spouse = linenardegan14
+	}
+	11870.11.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan14 = {
+	name = Shina
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = deceitful
+	trait = fickle
+	trait = trusting
+	diplomacy = 3
+	martial = 4
+	stewardship = 4
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_3
+	11810.5.22 = {
+		birth = yes
+	}
+	11852.7.15 = {
+		death = {
+			death_reason = death_dungeon
+		}
+	}
+}
+linenardegan15 = {
+	name = Borgha_a_l
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan13
+	mother = linenardegan14
+	sexuality = heterosexual
+	trait = honest
+	trait = ambitious
+	trait = humble
+	diplomacy = 4
+	martial = 8
+	stewardship = 3
+	intrigue = 6
+	learning = 7
+	prowess = 4
+	trait = education_martial_2
+	11846.10.23 = {
+		birth = yes
+	}
+	11863.5.8 = {
+		add_spouse = linenardegan16
+	}
+	11907.6.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan16 = {
+	name = Zhasara
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = asexual
+	trait = temperate
+	trait = humble
+	trait = lazy
+	diplomacy = 4
+	martial = 7
+	stewardship = 6
+	intrigue = 3
+	learning = 4
+	prowess = 5
+	trait = education_martial_1
+	11846.4.25 = {
+		birth = yes
+	}
+	11925.10.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan17 = {
+	name = Marja_a_ni
+	female = yes
+	religion = faith_arani
+	culture = arani
+	dynasty = dynasty_nardegan
+	father = linenardegan15
+	mother = linenardegan16
+	sexuality = heterosexual
+	trait = generous
+	trait = callous
+	trait = humble
+	diplomacy = 4
+	martial = 6
+	stewardship = 2
+	intrigue = 3
+	learning = 3
+	prowess = 1
+	trait = education_diplomacy_2
+	11869.4.8 = {
+		birth = yes
+	}
+	11933.3.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan17brother = {
+	name = Ra_a_hkaad
+	religion = faith_arani
+	culture = arani
+	dynasty = dynasty_nardegan
+	father = linenardegan15
+	mother = linenardegan16
+	sexuality = heterosexual
+	trait = generous
+	trait = just
+	trait = paranoid
+	diplomacy = 2
+	martial = 7
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	trait = education_martial_2
+	11871.7.18 = {
+		birth = yes
+	}
+	11936.6.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan18 = {
+	name = Fa_a_nna
+	female = yes
+	religion = faith_arani
+	culture = arani
+	dynasty = dynasty_nardegan
+	father = linenardegan15
+	mother = linenardegan16
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = craven
+	trait = generous
+	diplomacy = 1
+	martial = 4
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	prowess = 4
+	trait = education_stewardship_4
+	11874.10.14 = {
+		birth = yes
+	}
+	11956.5.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan19 = {
+	name = Rajkho
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan15
+	mother = linenardegan16
+	sexuality = heterosexual
+	trait = impatient
+	trait = lustful
+	trait = calm
+	diplomacy = 5
+	martial = 9
+	stewardship = 3
+	intrigue = 6
+	learning = 6
+	prowess = 2
+	trait = education_martial_3
+	11875.4.22 = {
+		birth = yes
+	}
+	11896.7.3 = {
+		add_spouse = linenardegan20
+	}
+	11937.4.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan20 = {
+	name = Da_a_nikha
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = cynical
+	trait = callous
+	trait = just
+	diplomacy = 1
+	martial = 6
+	stewardship = 8
+	intrigue = 1
+	learning = 8
+	prowess = 2
+	trait = education_stewardship_2
+	11876.1.12 = {
+		birth = yes
+	}
+	11953.9.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan21 = {
+	name = Jerek
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan19
+	mother = linenardegan20
+	sexuality = heterosexual
+	trait = craven
+	trait = deceitful
+	trait = stubborn
+	diplomacy = 4
+	martial = 6
+	stewardship = 4
+	intrigue = 4
+	learning = 2
+	prowess = 5
+	trait = education_martial_3
+	11900.12.14 = {
+		birth = yes
+	}
+	11922.3.18 = {
+		add_spouse = linenardegan22
+	}
+	11980.6.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan22 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = trusting
+	trait = generous
+	trait = gluttonous
+	diplomacy = 5
+	martial = 6
+	stewardship = 5
+	intrigue = 3
+	learning = 6
+	prowess = 2
+	trait = education_martial_2
+	11901.8.25 = {
+		birth = yes
+	}
+	11989.7.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan23 = {
+	name = Borgha_a_l
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan21
+	mother = linenardegan22
+	sexuality = heterosexual
+	trait = brave
+	trait = humble
+	trait = wrathful
+	diplomacy = 4
+	martial = 8
+	stewardship = 6
+	intrigue = 5
+	learning = 2
+	prowess = 3
+	trait = education_martial_3
+	11937.5.22 = {
+		birth = yes
+	}
+	11969.6.9 = {
+		add_spouse = linenardegan24
+	}
+	12002.2.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan24 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = lustful
+	trait = greedy
+	trait = fickle
+	diplomacy = 3
+	martial = 2
+	stewardship = 8
+	intrigue = 7
+	learning = 5
+	prowess = 1
+	trait = education_stewardship_3
+	11952.5.22 = {
+		birth = yes
+	}
+	12011.11.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan25 = {
+	name = Sharhn
+	dynasty = dynasty_nardegan
+	religion = faith_arani
+	culture = arani
+	father = linenardegan23
+	mother = linenardegan24
+	sexuality = heterosexual
+	trait = ambitious
+	trait = greedy
+	trait = brave
+	trait = education_intrigue_4
+	trait = intellect_good_1
+	diplomacy = 6
+	martial = 5
+	stewardship = 8
+	intrigue = 9
+	learning = 5
+	prowess = 3
+	11985.2.11 = {
+		birth = yes
+		add_pressed_claim = title:d_darsalan
+	}
+	12064.3.2
+	{
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand1 = {
+	name = Zhasa_a_n
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = ambitious
+	trait = diligent
+	trait = compassionate
+	diplomacy = 3
+	martial = 6
+	stewardship = 5
+	intrigue = 7
+	learning = 5
+	prowess = 4
+	trait = education_intrigue_4
+	11600.6.18 = {
+		birth = yes
+	}
+	11628.11.24 = {
+		add_spouse = linerenegand2
+	}
+	11672.3.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand2 = {
+	name = Sa_a_nja
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = forgiving
+	trait = deceitful
+	trait = ambitious
+	diplomacy = 5
+	martial = 6
+	stewardship = 2
+	intrigue = 2
+	learning = 5
+	prowess = 7
+	trait = education_martial_3
+	11611.12.8 = {
+		birth = yes
+	}
+	11685.4.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand3 = {
+	name = Kha_a_lo_o_nimmir
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand1
+	mother = linerenegand2
+	sexuality = bisexual
+	trait = temperate
+	trait = vengeful
+	trait = gregarious
+	diplomacy = 5
+	martial = 2
+	stewardship = 5
+	intrigue = 8
+	learning = 3
+	prowess = 3
+	trait = education_intrigue_2
+	11630.12.20 = {
+		birth = yes
+	}
+	11657.7.27 = {
+		add_spouse = linerenegand4
+	}
+	11689.5.11 = {
+		death = {
+			death_reason = death_consumption
+		}
+	}
+}
+linerenegand4 = {
+	name = Aisata
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = temperate
+	trait = greedy
+	trait = impatient
+	diplomacy = 4
+	martial = 3
+	stewardship = 3
+	intrigue = 2
+	learning = 8
+	prowess = 4
+	trait = education_learning_3
+	11632.8.11 = {
+		birth = yes
+	}
+	11695.4.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand5 = {
+	name = Milhe_e_nkho
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand3
+	mother = linerenegand4
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = content
+	trait = fickle
+	diplomacy = 4
+	martial = 5
+	stewardship = 5
+	intrigue = 2
+	learning = 3
+	prowess = 3
+	trait = education_martial_2
+	11657.12.1 = {
+		birth = yes
+	}
+	11689.6.20 = {
+		add_spouse = linerenegand6
+	}
+	11740.4.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand6 = {
+	name = Dje_e_na
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = bisexual
+	trait = trusting
+	trait = deceitful
+	trait = arrogant
+	diplomacy = 3
+	martial = 8
+	stewardship = 3
+	intrigue = 6
+	learning = 5
+	prowess = 6
+	trait = education_martial_3
+	11654.12.15 = {
+		birth = yes
+	}
+	11739.9.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand7 = {
+	name = Drajze_e_n
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand5
+	mother = linerenegand6
+	sexuality = heterosexual
+	trait = deceitful
+	trait = shy
+	trait = lazy
+	diplomacy = 3
+	martial = 9
+	stewardship = 4
+	intrigue = 5
+	learning = 4
+	prowess = 2
+	trait = education_martial_2
+	11689.5.28 = {
+		birth = yes
+	}
+	11714.8.4 = {
+		add_spouse = linerenegand8
+	}
+	11767.9.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand8 = {
+	name = Fa_a_lasha
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = content
+	trait = vengeful
+	trait = wrathful
+	diplomacy = 5
+	martial = 6
+	stewardship = 4
+	intrigue = 5
+	learning = 3
+	prowess = 6
+	trait = education_martial_2
+	11691.9.4 = {
+		birth = yes
+	}
+	11765.11.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand9 = {
+	name = Asu_u_ma_a_ni
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand7
+	mother = linerenegand8
+	sexuality = heterosexual
+	trait = gregarious
+	trait = impatient
+	trait = temperate
+	diplomacy = 3
+	martial = 5
+	stewardship = 6
+	intrigue = 7
+	learning = 4
+	prowess = 5
+	trait = education_intrigue_2
+	11714.10.18 = {
+		birth = yes
+	}
+	11732.6.9 = {
+		add_spouse = linerenegand10
+	}
+	11776.6.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand10 = {
+	name = Fa_a_lasha
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = honest
+	trait = arrogant
+	trait = wrathful
+	diplomacy = 5
+	martial = 4
+	stewardship = 1
+	intrigue = 4
+	learning = 8
+	prowess = 4
+	trait = education_learning_3
+	11711.3.4 = {
+		birth = yes
+	}
+	11787.5.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand11 = {
+	name = Pe_e_nhar
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand9
+	mother = linerenegand10
+	sexuality = heterosexual
+	trait = ambitious
+	trait = generous
+	trait = arrogant
+	diplomacy = 5
+	martial = 5
+	stewardship = 10
+	intrigue = 2
+	learning = 1
+	prowess = 3
+	trait = education_stewardship_4
+	11748.3.3 = {
+		birth = yes
+	}
+	11777.3.25 = {
+		add_spouse = linerenegand12
+	}
+	11820.3.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand12 = {
+	name = Me_e_laja
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = paranoid
+	trait = cynical
+	trait = honest
+	diplomacy = 4
+	martial = 1
+	stewardship = 3
+	intrigue = 3
+	learning = 5
+	prowess = 10
+	trait = education_learning_2
+	11746.1.4 = {
+		birth = yes
+	}
+	11825.1.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand13 = {
+	name = Jozir
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand11
+	mother = linerenegand12
+	sexuality = heterosexual
+	diplomacy = 2
+	martial = 5
+	stewardship = 6
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	trait = education_stewardship_4
+	11785.10.27 = {
+		birth = yes
+	}
+	11801.10.27 = {
+		trait = deceitful
+		trait = arrogant
+		trait = patient
+	}
+	11819.7.2 = {
+		add_spouse = linerenegand14
+	}
+	11857.4.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand14 = {
+	name = A_A_mhara
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = impatient
+	trait = cynical
+	trait = ambitious
+	diplomacy = 9
+	martial = 9
+	stewardship = 6
+	intrigue = 5
+	learning = 5
+	prowess = 5
+	trait = education_diplomacy_1
+	11788.11.8 = {
+		birth = yes
+	}
+	11868.5.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand15 = {
+	name = Kha_a_lo_o_nimmir
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand13
+	mother = linerenegand14
+	sexuality = heterosexual
+	trait = forgiving
+	trait = craven
+	trait = shy
+	diplomacy = 4
+	martial = 5
+	stewardship = 3
+	intrigue = 9
+	learning = 1
+	prowess = 6
+	trait = education_intrigue_3
+	11828.9.20 = {
+		birth = yes
+	}
+	11850.3.9 = {
+		add_spouse = linerenegand16
+	}
+	11906.9.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand16 = {
+	name = Adja
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = sadistic
+	trait = fickle
+	trait = forgiving
+	diplomacy = 3
+	martial = 4
+	stewardship = 3
+	intrigue = 6
+	learning = 5
+	prowess = 4
+	trait = education_intrigue_3
+	11826.7.17 = {
+		birth = yes
+	}
+	11860.2.12 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+linerenegand17 = {
+	name = Drajze_e_n
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand15
+	mother = linerenegand16
+	sexuality = homosexual
+	trait = diligent
+	trait = trusting
+	trait = temperate
+	diplomacy = 5
+	martial = 5
+	stewardship = 4
+	intrigue = 3
+	learning = 8
+	prowess = 3
+	trait = education_learning_3
+	11851.7.1 = {
+		birth = yes
+	}
+	11876.3.1 = {
+		add_spouse = linerenegand18
+	}
+	11924.2.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand18 = {
+	name = Debara
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = greedy
+	trait = calm
+	diplomacy = 4
+	martial = 5
+	stewardship = 1
+	intrigue = 5
+	learning = 2
+	prowess = 3
+	trait = education_martial_2
+	11854.2.17 = {
+		birth = yes
+	}
+	11928.7.4 = {
+		death = {
+			death_reason = death_hunting_accident
+		}
+	}
+}
+linerenegand19 = {
+	name = De_e_lasimmir
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand15
+	mother = linerenegand16
+	sexuality = heterosexual
+	trait = generous
+	trait = gregarious
+	trait = calm
+	diplomacy = 4
+	martial = 8
+	stewardship = 3
+	intrigue = 3
+	learning = 4
+	prowess = 4
+	trait = education_martial_2
+	11853.3.9 = {
+		birth = yes
+	}
+	11872.10.8 = {
+		add_spouse = linerenegand20
+	}
+	11928.11.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand20 = {
+	name = Adina
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = just
+	trait = forgiving
+	trait = deceitful
+	diplomacy = 6
+	martial = 5
+	stewardship = 5
+	intrigue = 4
+	learning = 1
+	prowess = 3
+	trait = education_diplomacy_1
+	11850.10.5 = {
+		birth = yes
+	}
+	11917.12.23 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand21 = {
+	name = Boze_e_na
+	female = yes
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand15
+	mother = linerenegand16
+	sexuality = heterosexual
+	trait = chaste
+	trait = craven
+	trait = patient
+	diplomacy = 6
+	martial = 5
+	stewardship = 6
+	intrigue = 10
+	learning = 4
+	prowess = 2
+	trait = education_intrigue_3
+	11855.4.19 = {
+		birth = yes
+	}
+	11916.5.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand22 = {
+	name = Dila
+	female = yes
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand15
+	mother = linerenegand16
+	sexuality = heterosexual
+	trait = generous
+	trait = vengeful
+	trait = ambitious
+	diplomacy = 6
+	martial = 3
+	stewardship = 4
+	intrigue = 6
+	learning = 4
+	prowess = 6
+	trait = education_diplomacy_1
+	11856.5.13 = {
+		birth = yes
+	}
+	11922.2.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linerenegand23 = {
+	name = Fa_a_lasha
+	female = yes
+	dynasty = dynasty_renegand
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linerenegand15
+	mother = linerenegand16
+	sexuality = heterosexual
+	trait = fickle
+	trait = ambitious
+	trait = callous
+	diplomacy = 3
+	martial = 5
+	stewardship = 3
+	intrigue = 4
+	learning = 9
+	prowess = 5
+	trait = education_learning_2
+	11857.4.28 = {
+		birth = yes
+	}
+	11908.12.26 = {
+		death = {
+			death_reason = death_leper
+		}
+	}
+}
+linezaikhandri1 = {
+	name = Arsa_a_l
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = impatient
+	trait = diligent
+	diplomacy = 4
+	martial = 6
+	stewardship = 4
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	trait = education_martial_2
+	11655.8.1 = {
+		birth = yes
+	}
+	11689.9.5 = {
+		add_spouse = linezaikhandri2
+	}
+	11733.11.5 = {
+		death = {
+			death_reason = death_ill
+		}
+	}
+}
+linezaikhandri2 = {
+	name = Dila
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = lustful
+	trait = wrathful
+	trait = craven
+	diplomacy = 4
+	martial = 9
+	stewardship = 3
+	intrigue = 4
+	learning = 7
+	prowess = 5
+	trait = education_martial_2
+	11672.9.28 = {
+		birth = yes
+	}
+	11745.11.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri3 = {
+	name = Je_e_ngho
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	father = linezaikhandri1
+	mother = linezaikhandri2
+	sexuality = bisexual
+	trait = paranoid
+	trait = sadistic
+	trait = diligent
+	diplomacy = 5
+	martial = 9
+	stewardship = 4
+	intrigue = 2
+	learning = 6
+	prowess = 3
+	trait = education_martial_2
+	11698.1.1 = {
+		birth = yes
+	}
+	11715.11.8 = {
+		add_spouse = linezaikhandri4
+	}
+	11771.7.4 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linezaikhandri4 = {
+	name = Me_e_laja
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = compassionate
+	trait = deceitful
+	trait = temperate
+	diplomacy = 4
+	martial = 6
+	stewardship = 4
+	intrigue = 5
+	learning = 1
+	prowess = 2
+	trait = education_martial_2
+	11696.2.20 = {
+		birth = yes
+	}
+	11769.7.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri5 = {
+	name = Bra_a_limar
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	father = linezaikhandri3
+	mother = linezaikhandri4
+	sexuality = heterosexual
+	trait = brave
+	trait = greedy
+	trait = lustful
+	trait = lifestyle_hunter
+	diplomacy = 3
+	martial = 2
+	stewardship = 6
+	intrigue = 6
+	learning = 3
+	prowess = 7
+	trait = education_stewardship_4
+	11724.4.3 = {
+		birth = yes
+	}
+	11725.8.7 = {
+		give_nickname = nick_the_hunter
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11750.8.4 = {
+		add_spouse = linezaikhandri6
+	}
+	11804.7.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri6 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = cynical
+	trait = compassionate
+	trait = shy
+	diplomacy = 6
+	martial = 5
+	stewardship = 4
+	intrigue = 7
+	learning = 5
+	prowess = 8
+	trait = education_intrigue_1
+	11725.9.20 = {
+		birth = yes
+	}
+	11802.11.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri7 = {
+	name = Kha_a_lo_o_nimmir
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	father = linezaikhandri5
+	mother = linezaikhandri6
+	sexuality = heterosexual
+	trait = paranoid
+	trait = gluttonous
+	trait = gregarious
+	diplomacy = 4
+	martial = 3
+	stewardship = 3
+	intrigue = 5
+	learning = 7
+	prowess = 7
+	trait = education_learning_2
+	11760.1.14 = {
+		birth = yes
+	}
+	11795.9.11 = {
+		add_spouse = linezaikhandri8
+	}
+	11840.4.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri8 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = asexual
+	trait = greedy
+	trait = gluttonous
+	trait = fickle
+	diplomacy = 2
+	martial = 7
+	stewardship = 5
+	intrigue = 7
+	learning = 6
+	prowess = 6
+	trait = education_martial_4
+	11763.7.11 = {
+		birth = yes
+	}
+	11844.9.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri9 = {
+	name = Malt_o_e_k
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	father = linezaikhandri7
+	mother = linezaikhandri8
+	sexuality = heterosexual
+	trait = lazy
+	trait = craven
+	trait = cynical
+	diplomacy = 3
+	martial = 5
+	stewardship = 3
+	intrigue = 4
+	learning = 3
+	prowess = 3
+	trait = education_martial_3
+	11800.7.19 = {
+		birth = yes
+	}
+	11825.8.19 = {
+		add_spouse = linezaikhandri10
+	}
+	11869.12.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri10 = {
+	name = Debara
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = ambitious
+	trait = just
+	trait = gregarious
+	diplomacy = 3
+	martial = 7
+	stewardship = 3
+	intrigue = 9
+	learning = 4
+	prowess = 7
+	trait = education_intrigue_3
+	11799.4.19 = {
+		birth = yes
+	}
+	11874.12.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri11 = {
+	name = Drajze_e_n
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	father = linezaikhandri9
+	mother = linezaikhandri10
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = humble
+	trait = calm
+	diplomacy = 1
+	martial = 3
+	stewardship = 3
+	intrigue = 5
+	learning = 4
+	prowess = 7
+	trait = education_intrigue_1
+	11832.2.28 = {
+		birth = yes
+	}
+	11866.8.24 = {
+		add_spouse = linezaikhandri12
+	}
+	11900.4.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri12 = {
+	name = Boze_e_na
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = craven
+	trait = chaste
+	diplomacy = 5
+	martial = 4
+	stewardship = 6
+	intrigue = 4
+	learning = 3
+	prowess = 5
+	trait = education_stewardship_3
+	11832.7.6 = {
+		birth = yes
+	}
+	11905.10.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri13 = {
+	name = Brajkho
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	father = linezaikhandri11
+	mother = linezaikhandri12
+	sexuality = heterosexual
+	trait = forgiving
+	trait = craven
+	trait = cynical
+	diplomacy = 4
+	martial = 8
+	stewardship = 3
+	intrigue = 5
+	learning = 1
+	prowess = 7
+	trait = education_martial_2
+	11869.1.11 = {
+		birth = yes
+	}
+	11897.1.4 = {
+		add_spouse = linezaikhandri14
+	}
+	11943.3.26 = {
+		death = {
+			death_reason = death_treatment
+		}
+	}
+}
+linezaikhandri14 = {
+	name = Su_u_nkha_a_nna
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = impatient
+	trait = ambitious
+	trait = stubborn
+	diplomacy = 4
+	martial = 6
+	stewardship = 2
+	intrigue = 5
+	learning = 6
+	prowess = 5
+	trait = education_martial_3
+	11870.2.20 = {
+		birth = yes
+	}
+	11950.7.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri15 = {
+	name = Mire_e_no
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	father = linezaikhandri13
+	mother = linezaikhandri14
+	sexuality = heterosexual
+	trait = patient
+	trait = forgiving
+	trait = just
+	diplomacy = 7
+	martial = 4
+	stewardship = 6
+	intrigue = 3
+	learning = 4
+	prowess = 2
+	trait = education_diplomacy_3
+	11900.11.6 = {
+		birth = yes
+	}
+	11923.10.28 = {
+		add_spouse = linezaikhandri16
+	}
+	11948.5.19 = {
+		death = {
+			death_reason = death_siege
+		}
+	}
+}
+linezaikhandri16 = {
+	name = Dje_e_na
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = shy
+	trait = brave
+	trait = arbitrary
+	diplomacy = 8
+	martial = 3
+	stewardship = 6
+	intrigue = 2
+	learning = 8
+	prowess = 11
+	trait = education_diplomacy_3
+	11897.10.19 = {
+		birth = yes
+	}
+	11968.5.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri17 = {
+	name = Jerek
+	dynasty = dynasty_zaikhandri
+	religion = faith_arani
+	culture = darsalai
+	father = linezaikhandri15
+	mother = linezaikhandri16
+	sexuality = bisexual
+	trait = patient
+	trait = zealous
+	trait = chaste
+	diplomacy = 3
+	martial = 2
+	stewardship = 3
+	intrigue = 8
+	learning = 3
+	prowess = 6
+	trait = education_intrigue_4
+	11926.11.2 = {
+		birth = yes
+	}
+	11957.6.11 = {
+		add_spouse = linezaikhandri18
+	}
+	12005.12.1 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linezaikhandri18 = {
+	name = Shina
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = ambitious
+	trait = wrathful
+	trait = arrogant
+	diplomacy = 2
+	martial = 6
+	stewardship = 4
+	intrigue = 8
+	learning = 3
+	prowess = 4
+	trait = education_intrigue_3
+	11928.6.24 = {
+		birth = yes
+	}
+	11997.6.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linezaikhandri19 = {
+	name = Asina
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	dynasty = dynasty_zaikhandri
+	father = linezaikhandri15
+	mother = linezaikhandri16
+	sexuality = heterosexual
+	trait = brave
+	trait = callous
+	trait = impatient
+	diplomacy = 4
+	martial = 5
+	stewardship = 4
+	intrigue = 7
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_2
+	11931.3.22 = {
+		birth = yes
+	}
+	12005.4.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah1 = {
+	name = Bogho
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = ambitious
+	trait = calm
+	trait = gluttonous
+	diplomacy = 3
+	martial = 5
+	stewardship = 10
+	intrigue = 6
+	learning = 4
+	prowess = 7
+	trait = education_stewardship_2
+	11677.5.27 = {
+		birth = yes
+	}
+	11693.1.10 = {
+		add_spouse = linekhijayah2
+	}
+	11746.11.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah2 = {
+	name = A_A_mhara
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = arrogant
+	trait = forgiving
+	diplomacy = 8
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 6
+	prowess = 8
+	trait = education_diplomacy_1
+	11676.8.18 = {
+		birth = yes
+	}
+	11761.10.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah3 = {
+	name = Nede_e_lkho
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah1
+	mother = linekhijayah2
+	sexuality = heterosexual
+	trait = temperate
+	trait = stubborn
+	trait = honest
+	diplomacy = 2
+	martial = 7
+	stewardship = 4
+	intrigue = 5
+	learning = 2
+	prowess = 2
+	trait = education_martial_4
+	11708.11.25 = {
+		birth = yes
+	}
+	11709.12.1 = {
+		give_nickname = nick_the_tactician
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11730.7.3 = {
+		add_spouse = linekhijayah4
+	}
+	11786.7.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah4 = {
+	name = Fa_a_lasha
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = bisexual
+	trait = chaste
+	trait = vengeful
+	trait = shy
+	diplomacy = 7
+	martial = 3
+	stewardship = 6
+	intrigue = 6
+	learning = 3
+	prowess = 2
+	trait = education_diplomacy_4
+	11709.5.20 = {
+		birth = yes
+	}
+	11745.5.20 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+linekhijayah5 = {
+	name = Fa_a_nna
+	female = yes
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah3
+	mother = linekhijayah4
+	sexuality = heterosexual
+	trait = brave
+	trait = callous
+	trait = ambitious
+	trait = shrewd
+	trait = intellect_good_2
+	diplomacy = 4
+	martial = 3
+	stewardship = 8
+	intrigue = 15
+	learning = 10
+	prowess = 4
+	trait = education_intrigue_4
+	11740.2.27 = {
+		birth = yes
+	}
+	11753.11.19 = {
+		add_matrilineal_spouse = linekhijayah6
+		give_nickname = nick_the_whisperer
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+	}
+	11798.6.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah6 = {
+	name = Pe_e_nhar
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = humble
+	trait = content
+	trait = callous
+	diplomacy = 3
+	martial = 1
+	stewardship = 3
+	intrigue = 6
+	learning = 4
+	prowess = 6
+	trait = education_intrigue_3
+	11740.2.25 = {
+		birth = yes
+	}
+	11797.7.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah7 = {
+	name = De_e_lasimmir
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah6
+	mother = linekhijayah5
+	sexuality = heterosexual
+	trait = content
+	trait = humble
+	trait = just
+	trait = twin
+	diplomacy = 3
+	martial = 4
+	stewardship = 6
+	intrigue = 6
+	learning = 4
+	prowess = 3
+	trait = education_stewardship_3
+	11766.5.5 = {
+		birth = yes
+	}
+	11794.6.5 = {
+		add_spouse = linekhijayah8
+	}
+	11850.12.24 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linekhijayah7sister = {
+	name = Se_e_la
+	female = yes
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah6
+	mother = linekhijayah5
+	sexuality = heterosexual
+	trait = ambitious
+	trait = greedy
+	trait = brave
+	trait = twin
+	diplomacy = 7
+	martial = 6
+	stewardship = 11
+	intrigue = 6
+	learning = 9
+	prowess = 3
+	trait = education_stewardship_3
+	11766.5.5 = {
+		birth = yes
+	}
+	11859.12.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah7brother = {
+	name = Sidibahr
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah6
+	mother = linekhijayah5
+	sexuality = heterosexual
+	trait = content
+	trait = humble
+	trait = shy
+	diplomacy = 6
+	martial = 9
+	stewardship = 6
+	intrigue = 6
+	learning = 4
+	prowess = 8
+	trait = education_martial_3
+	11769.6.9 = {
+		birth = yes
+	}
+	11856.6.26 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+linekhijayah8 = {
+	name = Lekisha
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = gregarious
+	trait = deceitful
+	diplomacy = 3
+	martial = 1
+	stewardship = 3
+	intrigue = 9
+	learning = 1
+	prowess = 7
+	trait = education_intrigue_1
+	11764.8.13 = {
+		birth = yes
+	}
+	11847.2.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah9 = {
+	name = Jozir
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah7
+	mother = linekhijayah8
+	sexuality = heterosexual
+	trait = craven
+	trait = humble
+	trait = shy
+	diplomacy = 4
+	martial = 7
+	stewardship = 6
+	intrigue = 2
+	learning = 5
+	prowess = 5
+	trait = education_martial_3
+	11798.3.7 = {
+		birth = yes
+	}
+	11818.11.7 = {
+		add_spouse = linekhijayah10
+	}
+	11865.8.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah10 = {
+	name = Aisata
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = patient
+	trait = shy
+	diplomacy = 9
+	martial = 7
+	stewardship = 2
+	intrigue = 6
+	learning = 3
+	prowess = 7
+	trait = education_diplomacy_3
+	11798.4.10 = {
+		birth = yes
+	}
+	11881.10.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah11 = {
+	name = Zirinkho
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah9
+	mother = linekhijayah10
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = fickle
+	trait = wrathful
+	diplomacy = 4
+	martial = 5
+	stewardship = 6
+	intrigue = 8
+	learning = 3
+	prowess = 3
+	trait = education_intrigue_3
+	11828.3.25 = {
+		birth = yes
+	}
+	11851.8.25 = {
+		add_spouse = linekhijayah12
+	}
+	11883.10.13 = {
+		death = {
+			death_reason = death_siege
+		}
+	}
+}
+linekhijayah12 = {
+	name = Kijara
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = vengeful
+	trait = humble
+	diplomacy = 3
+	martial = 5
+	stewardship = 4
+	intrigue = 5
+	learning = 6
+	prowess = 4
+	trait = education_learning_2
+	11828.5.23 = {
+		birth = yes
+	}
+	11913.5.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah13 = {
+	name = Nede_e_lkho
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah11
+	mother = linekhijayah12
+	sexuality = heterosexual
+	trait = lustful
+	trait = diligent
+	trait = content
+	diplomacy = 8
+	martial = 5
+	stewardship = 3
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_2
+	11860.12.16 = {
+		birth = yes
+	}
+	11876.6.26 = {
+		add_spouse = linekhijayah14
+	}
+	11923.6.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah14 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = sadistic
+	trait = vengeful
+	diplomacy = 3
+	martial = 5
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 7
+	trait = education_learning_2
+	11859.11.25 = {
+		birth = yes
+	}
+	11940.7.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah15 = {
+	name = Se_e_la
+	female = yes
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah13
+	mother = linekhijayah14
+	sexuality = heterosexual
+	trait = sadistic
+	trait = brave
+	trait = stubborn
+	diplomacy = 5
+	martial = 4
+	stewardship = 3
+	intrigue = 3
+	learning = 3
+	prowess = 5
+	trait = education_diplomacy_4
+	11878.2.7 = {
+		birth = yes
+	}
+	11959.6.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah16 = {
+	name = Kilija
+	female = yes
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah13
+	mother = linekhijayah14
+	sexuality = heterosexual
+	trait = just
+	trait = patient
+	trait = gluttonous
+	diplomacy = 4
+	martial = 6
+	stewardship = 2
+	intrigue = 8
+	learning = 3
+	prowess = 2
+	trait = education_intrigue_2
+	11883.6.3 = {
+		birth = yes
+	}
+	11943.3.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah17 = {
+	name = Jasikho
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah13
+	mother = linekhijayah14
+	sexuality = heterosexual
+	trait = greedy
+	trait = compassionate
+	trait = gregarious
+	diplomacy = 4
+	martial = 6
+	stewardship = 5
+	intrigue = 3
+	learning = 2
+	prowess = 6
+	trait = education_martial_4
+	11884.1.11 = {
+		birth = yes
+	}
+	11912.7.19 = {
+		add_spouse = linekhijayah18
+	}
+	11958.5.4 = {
+		death = {
+			death_reason = death_ill
+		}
+	}
+}
+linekhijayah18 = {
+	name = Ade_e_nja
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = lazy
+	trait = temperate
+	trait = patient
+	diplomacy = 5
+	martial = 3
+	stewardship = 8
+	intrigue = 7
+	learning = 5
+	prowess = 2
+	trait = education_stewardship_2
+	11882.7.15 = {
+		birth = yes
+	}
+	11956.1.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah19 = {
+	name = Fa_a_lasha
+	female = yes
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah13
+	mother = linekhijayah14
+	sexuality = heterosexual
+	trait = greedy
+	trait = brave
+	trait = honest
+	diplomacy = 5
+	martial = 7
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_martial_2
+	11885.11.24 = {
+		birth = yes
+	}
+	11950.6.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah20 = {
+	name = Ozho
+	dynasty = dynasty_khijayah
+	religion = faith_arani
+	culture = darsalai
+	father = linekhijayah13
+	mother = linekhijayah14
+	sexuality = heterosexual
+	trait = patient
+	trait = callous
+	trait = gluttonous
+	diplomacy = 2
+	martial = 4
+	stewardship = 5
+	intrigue = 4
+	learning = 8
+	prowess = 9
+	trait = education_learning_4
+	11886.9.26 = {
+		birth = yes
+	}
+	11904.1.8 = {
+		add_spouse = linekhijayah21
+	}
+	11955.1.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linekhijayah21 = {
+	name = Ina
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = wrathful
+	trait = gluttonous
+	trait = impatient
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 3
+	learning = 4
+	prowess = 4
+	trait = education_diplomacy_3
+	11883.11.7 = {
+		birth = yes
+	}
+	11961.1.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand1 = {
+	name = Kha_a_ndoro
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = calm
+	trait = diligent
+	trait = paranoid
+	diplomacy = 6
+	martial = 9
+	stewardship = 6
+	intrigue = 5
+	learning = 5
+	prowess = 4
+	trait = education_martial_1
+	11688.9.7 = {
+		birth = yes
+	}
+	11718.12.1 = {
+		add_spouse = lineasuriand2
+	}
+	11768.9.25 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineasuriand2 = {
+	name = Aisata
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = stubborn
+	trait = just
+	trait = greedy
+	diplomacy = 6
+	martial = 5
+	stewardship = 4
+	intrigue = 6
+	learning = 5
+	prowess = 11
+	trait = education_diplomacy_1
+	11701.11.23 = {
+		birth = yes
+	}
+	11777.7.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linenardegan10 = {
+	name = Shere_e_n
+	female = yes
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	father = lineasuriand1
+	mother = lineasuriand2
+	trait = content
+	trait = humble
+	trait = gregarious
+	trait = beauty_good_1
+	diplomacy = 1
+	martial = 3
+	stewardship = 12
+	intrigue = 6
+	learning = 7
+	prowess = 2
+	trait = education_stewardship_4
+	11737.3.10 = {
+		birth = yes
+	}
+	11798.5.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand3 = {
+	name = Borgha_a_l
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	father = lineasuriand1
+	mother = lineasuriand2
+	sexuality = heterosexual
+	trait = wrathful
+	trait = greedy
+	trait = sadistic
+	trait = physique_good_3
+	diplomacy = 5
+	martial = 4
+	stewardship = 7
+	intrigue = 7
+	learning = 3
+	prowess = 15
+	trait = education_stewardship_2
+	11740.8.11 = {
+		birth = yes
+	}
+	11766.5.24 = {
+		add_spouse = lineasuriand4
+		give_nickname = nick_the_butcher
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+	}
+	11812.11.22 = {
+		death = {
+			death_reason = death_siege
+		}
+	}
+}
+lineasuriand4 = {
+	name = Marja_a_ni
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = sadistic
+	trait = craven
+	trait = paranoid
+	diplomacy = 3
+	martial = 3
+	stewardship = 4
+	intrigue = 6
+	learning = 3
+	prowess = 9
+	trait = education_intrigue_2
+	11740.1.17 = {
+		birth = yes
+	}
+	11809.8.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand5 = {
+	name = Jozir
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	father = lineasuriand3
+	mother = lineasuriand4
+	sexuality = heterosexual
+	trait = shy
+	trait = wrathful
+	trait = forgiving
+	diplomacy = 8
+	martial = 11
+	stewardship = 4
+	intrigue = 1
+	learning = 5
+	prowess = 6
+	trait = education_martial_2
+	11770.6.21 = {
+		birth = yes
+	}
+	11799.11.6 = {
+		add_spouse = lineasuriand6
+	}
+	11838.11.14 = {
+		death = {
+			death_reason = death_duel
+		}
+	}
+}
+lineasuriand6 = {
+	name = A_A_mhara
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = ambitious
+	trait = humble
+	trait = paranoid
+	trait = rowdy
+	disallow_random_traits = yes
+	diplomacy = 4
+	martial = 9
+	stewardship = 4
+	intrigue = 6
+	learning = 2
+	prowess = 6
+	trait = education_martial_3
+	11772.12.8 = {
+		birth = yes
+	}
+	11849.3.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand7 = {
+	name = Jerek
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	father = lineasuriand5
+	mother = lineasuriand6
+	sexuality = heterosexual
+	trait = lazy
+	trait = greedy
+	trait = humble
+	diplomacy = 2
+	martial = 8
+	stewardship = 3
+	intrigue = 7
+	learning = 5
+	prowess = 3
+	trait = education_martial_4
+	11804.7.4 = {
+		birth = yes
+	}
+	11826.7.10 = {
+		add_spouse = lineasuriand8
+	}
+	11881.8.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand8 = {
+	name = Kijta
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = greedy
+	trait = stubborn
+	trait = arrogant
+	diplomacy = 4
+	martial = 8
+	stewardship = 5
+	intrigue = 2
+	learning = 3
+	prowess = 4
+	trait = education_martial_3
+	11804.8.7 = {
+		birth = yes
+	}
+	11879.3.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand9 = {
+	name = Da_a_mir
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	father = lineasuriand7
+	mother = lineasuriand8
+	sexuality = heterosexual
+	trait = lazy
+	trait = compassionate
+	trait = patient
+	diplomacy = 4
+	martial = 4
+	stewardship = 6
+	intrigue = 2
+	learning = 2
+	prowess = 6
+	trait = education_stewardship_2
+	11842.10.26 = {
+		birth = yes
+	}
+	11863.12.16 = {
+		add_spouse = lineasuriand10
+	}
+	11902.6.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand10 = {
+	name = Farisi
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = stubborn
+	trait = lazy
+	trait = gregarious
+	diplomacy = 8
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 3
+	prowess = 7
+	trait = education_diplomacy_3
+	11839.8.9 = {
+		birth = yes
+	}
+	11911.1.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand11 = {
+	name = Jozir
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	father = lineasuriand9
+	mother = lineasuriand10
+	sexuality = heterosexual
+	trait = zealous
+	trait = greedy
+	trait = deceitful
+	diplomacy = 3
+	martial = 6
+	stewardship = 2
+	intrigue = 11
+	learning = 7
+	prowess = 7
+	trait = education_intrigue_4
+	11864.9.26 = {
+		birth = yes
+	}
+	11889.10.19 = {
+		add_spouse = lineasuriand12
+	}
+	11944.8.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand12 = {
+	name = Lekisha
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = vengeful
+	trait = greedy
+	trait = paranoid
+	diplomacy = 6
+	martial = 6
+	stewardship = 4
+	intrigue = 3
+	learning = 5
+	prowess = 3
+	trait = education_diplomacy_1
+	11863.7.19 = {
+		birth = yes
+	}
+	11940.5.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand13 = {
+	name = Gjorad
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	father = lineasuriand11
+	mother = lineasuriand12
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = deceitful
+	trait = fickle
+	diplomacy = 4
+	martial = 5
+	stewardship = 3
+	intrigue = 10
+	learning = 3
+	prowess = 4
+	trait = education_intrigue_4
+	11894.12.19 = {
+		birth = yes
+	}
+	11922.1.8 = {
+		add_spouse = lineasuriand14
+	}
+	11973.5.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand14 = {
+	name = Draze_e_nkha
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = honest
+	trait = compassionate
+	diplomacy = 4
+	martial = 5
+	stewardship = 3
+	intrigue = 3
+	learning = 2
+	prowess = 7
+	trait = education_martial_2
+	11894.8.3 = {
+		birth = yes
+	}
+	11954.12.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand15 = {
+	name = Kijara
+	female = yes
+	religion = faith_arani
+	culture = arani
+	dynasty = dynasty_asuriand
+	father = lineasuriand13
+	mother = lineasuriand14
+	sexuality = heterosexual
+	trait = callous
+	trait = humble
+	trait = lazy
+	diplomacy = 4
+	martial = 4
+	stewardship = 6
+	intrigue = 6
+	learning = 6
+	prowess = 3
+	trait = education_stewardship_1
+	11924.4.2 = {
+		birth = yes
+	}
+	11984.9.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand15brother = {
+	name = Kha_a_ndoro
+	religion = faith_arani
+	culture = arani
+	dynasty = dynasty_asuriand
+	father = lineasuriand13
+	mother = lineasuriand14
+	sexuality = heterosexual
+	trait = forgiving
+	trait = content
+	trait = cynical
+	diplomacy = 4
+	martial = 6
+	stewardship = 4
+	intrigue = 4
+	learning = 6
+	prowess = 7
+	trait = education_martial_2
+	trait = education_martial_prowess_2
+	11925.11.20 = {
+		birth = yes
+	}
+	11989.10.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand16 = {
+	name = Debara
+	female = yes
+	religion = faith_arani
+	culture = arani
+	dynasty = dynasty_asuriand
+	father = lineasuriand13
+	mother = lineasuriand14
+	sexuality = heterosexual
+	trait = paranoid
+	trait = arbitrary
+	trait = gluttonous
+	diplomacy = 1
+	martial = 4
+	stewardship = 5
+	intrigue = 10
+	learning = 6
+	prowess = 3
+	trait = education_intrigue_3
+	11927.7.1 = {
+		birth = yes
+	}
+	11958.11.24 = {
+		death = {
+			death_reason = death_plotting
+		}
+	}
+}
+lineasuriand17 = {
+	name = Ozho
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	father = lineasuriand13
+	mother = lineasuriand14
+	sexuality = heterosexual
+	trait = honest
+	trait = vengeful
+	trait = shy
+	diplomacy = 7
+	martial = 6
+	stewardship = 8
+	intrigue = 3
+	learning = 7
+	prowess = 8
+	trait = education_stewardship_2
+	11930.10.9 = {
+		birth = yes
+	}
+	11931.4.27 = {
+		give_nickname = nick_the_unworthy
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11947.8.18 = {
+		add_spouse = lineasuriand18
+	}
+	12000.8.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand17brother = {
+	name = Gjorad
+	dynasty = dynasty_asuriand
+	religion = faith_arani
+	culture = arani
+	father = lineasuriand13
+	mother = lineasuriand14
+	sexuality = heterosexual
+	trait = honest
+	trait = trusting
+	trait = compassionate
+	diplomacy = 5
+	martial = 8
+	stewardship = 5
+	intrigue = 4
+	learning = 3
+	prowess = 6
+	trait = education_martial_3
+	11932.2.19 = {
+		birth = yes
+	}
+	12001.11.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineasuriand18 = {
+	name = Me_e_laja
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = humble
+	trait = vengeful
+	trait = shy
+	diplomacy = 5
+	martial = 6
+	stewardship = 4
+	intrigue = 1
+	learning = 5
+	prowess = 7
+	trait = education_martial_2
+	11930.5.18 = {
+		birth = yes
+	}
+	11991.3.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand1 = {
+	name = De_e_lasimmir
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = honest
+	trait = gregarious
+	trait = content
+	diplomacy = 3
+	martial = 5
+	stewardship = 5
+	intrigue = 2
+	learning = 4
+	prowess = 5
+	trait = education_martial_2
+	11695.9.13 = {
+		birth = yes
+	}
+	11714.9.25 = {
+		add_spouse = linesamikhand2
+	}
+	11771.10.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand2 = {
+	name = Zhasara
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = just
+	trait = paranoid
+	trait = stubborn
+	diplomacy = 3
+	martial = 3
+	stewardship = 6
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_stewardship_2
+	11697.10.1 = {
+		birth = yes
+	}
+	11777.6.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand3 = {
+	name = A_A_mbar
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	father = linesamikhand1
+	mother = linesamikhand2
+	sexuality = heterosexual
+	trait = calm
+	trait = fickle
+	trait = callous
+	trait = beauty_bad_1
+	trait = physique_good_1
+	diplomacy = 7
+	martial = 3
+	stewardship = 3
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_2
+	11715.8.17 = {
+		birth = yes
+	}
+	11741.12.5 = {
+		add_spouse = linesamikhand4
+	}
+	11800.10.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand4 = {
+	name = Se_e_la
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = lustful
+	trait = brave
+	trait = content
+	diplomacy = 3
+	martial = 5
+	stewardship = 5
+	intrigue = 6
+	learning = 4
+	prowess = 4
+	trait = education_intrigue_3
+	11713.9.20 = {
+		birth = yes
+	}
+	11785.11.2 = {
+		death = {
+			death_reason = death_hunting_accident
+		}
+	}
+}
+linesamikhand5 = {
+	name = Bra_a_nkho
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	father = linesamikhand3
+	mother = linesamikhand4
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = content
+	trait = lustful
+	diplomacy = 3
+	martial = 7
+	stewardship = 4
+	intrigue = 3
+	learning = 5
+	prowess = 7
+	trait = education_martial_2
+	11741.12.6 = {
+		birth = yes
+	}
+	11771.1.4 = {
+		add_spouse = linesamikhand6
+	}
+	11816.8.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand6 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = cynical
+	trait = trusting
+	trait = ambitious
+	diplomacy = 7
+	martial = 7
+	stewardship = 2
+	intrigue = 2
+	learning = 2
+	prowess = 4
+	trait = education_diplomacy_2
+	11744.2.2 = {
+		birth = yes
+	}
+	11827.2.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand7 = {
+	name = Kha_a_lo_o_nimmir
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	father = linesamikhand5
+	mother = linesamikhand6
+	sexuality = heterosexual
+	trait = fickle
+	trait = arrogant
+	trait = brave
+	trait = rowdy
+	disallow_random_traits = yes
+	diplomacy = 2
+	martial = 5
+	stewardship = 5
+	intrigue = 8
+	learning = 4
+	prowess = 4
+	trait = education_intrigue_4
+	11772.12.12 = {
+		birth = yes
+	}
+	11793.10.1 = {
+		add_spouse = linesamikhand8
+	}
+	11839.4.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand8 = {
+	name = Su_u_nkha_a_nna
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = greedy
+	trait = temperate
+	trait = chaste
+	trait = rowdy
+	disallow_random_traits = yes
+	diplomacy = 3
+	martial = 7
+	stewardship = 2
+	intrigue = 4
+	learning = 1
+	prowess = 4
+	trait = education_martial_2
+	11772.9.16 = {
+		birth = yes
+	}
+	11850.2.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand9 = {
+	name = Brajkho
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	father = linesamikhand7
+	mother = linesamikhand8
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = just
+	trait = impatient
+	diplomacy = 3
+	martial = 4
+	stewardship = 5
+	intrigue = 9
+	learning = 7
+	prowess = 6
+	trait = education_intrigue_2
+	11810.10.16 = {
+		birth = yes
+	}
+	11830.8.3 = {
+		add_spouse = linesamikhand10
+	}
+	11877.7.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand10 = {
+	name = Kijara
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = lazy
+	trait = stubborn
+	trait = compassionate
+	diplomacy = 6
+	martial = 4
+	stewardship = 2
+	intrigue = 4
+	learning = 6
+	prowess = 9
+	trait = education_diplomacy_3
+	11809.10.19 = {
+		birth = yes
+	}
+	11872.6.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand11 = {
+	name = Jozir
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	father = linesamikhand9
+	mother = linesamikhand10
+	sexuality = heterosexual
+	trait = impatient
+	trait = temperate
+	trait = lustful
+	diplomacy = 2
+	martial = 4
+	stewardship = 4
+	intrigue = 4
+	learning = 6
+	prowess = 6
+	trait = education_learning_3
+	11840.2.14 = {
+		birth = yes
+	}
+	11864.11.13 = {
+		add_spouse = linesamikhand12
+	}
+	11906.10.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand12 = {
+	name = Boze_e_na
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = zealous
+	trait = paranoid
+	trait = patient
+	diplomacy = 4
+	martial = 4
+	stewardship = 5
+	intrigue = 3
+	learning = 3
+	prowess = 7
+	trait = education_stewardship_1
+	11843.4.22 = {
+		birth = yes
+	}
+	11907.11.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand13 = {
+	name = Darijkho
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	father = linesamikhand11
+	mother = linesamikhand12
+	sexuality = heterosexual
+	trait = impatient
+	trait = greedy
+	trait = gluttonous
+	diplomacy = 4
+	martial = 4
+	stewardship = 2
+	intrigue = 5
+	learning = 4
+	prowess = 4
+	trait = education_intrigue_3
+	11864.3.13 = {
+		birth = yes
+	}
+	11886.8.3 = {
+		add_spouse = linesamikhand14
+	}
+	11948.3.17 = {
+		death = {
+			death_reason = death_raid
+		}
+	}
+}
+linesamikhand14 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = calm
+	trait = fickle
+	trait = arbitrary
+	diplomacy = 5
+	martial = 7
+	stewardship = 5
+	intrigue = 2
+	learning = 5
+	prowess = 8
+	trait = education_martial_4
+	11866.2.23 = {
+		birth = yes
+	}
+	11935.10.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand15 = {
+	name = Pe_e_nhar
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	father = linesamikhand13
+	mother = linesamikhand14
+	sexuality = heterosexual
+	trait = diligent
+	trait = arrogant
+	trait = shy
+	diplomacy = 3
+	martial = 4
+	stewardship = 3
+	intrigue = 5
+	learning = 6
+	prowess = 4
+	trait = education_learning_1
+	11889.5.23 = {
+		birth = yes
+	}
+	11905.1.17 = {
+		add_spouse = linesamikhand16
+	}
+	11971.1.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand16 = {
+	name = Boze_e_na
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = greedy
+	trait = craven
+	trait = gluttonous
+	diplomacy = 4
+	martial = 5
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 4
+	trait = education_stewardship_1
+	11888.1.20 = {
+		birth = yes
+	}
+	11965.8.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand17 = {
+	name = Fa_a_nna
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	dynasty = dynasty_samikhand
+	father = linesamikhand13
+	mother = linesamikhand14
+	sexuality = heterosexual
+	trait = diligent
+	trait = wrathful
+	trait = greedy
+	diplomacy = 3
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 8
+	prowess = 9
+	trait = education_learning_3
+	11895.6.9 = {
+		birth = yes
+	}
+	11956.8.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesamikhand18 = {
+	name = Fa_a_nnaja
+	female = yes
+	dynasty = dynasty_samikhand
+	religion = faith_arani
+	culture = darsalai
+	father = linesamikhand13
+	mother = linesamikhand14
+	sexuality = heterosexual
+	trait = ambitious
+	trait = paranoid
+	trait = vengeful
+	diplomacy = 4
+	martial = 1
+	stewardship = 2
+	intrigue = 7
+	learning = 4
+	prowess = 7
+	trait = education_intrigue_2
+	11899.9.12 = {
+		birth = yes
+	}
+	11975.11.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani1 = {
+	name = Borgha_a_l
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = humble
+	trait = fickle
+	trait = gluttonous
+	diplomacy = 5
+	martial = 7
+	stewardship = 5
+	intrigue = 2
+	learning = 4
+	prowess = 7
+	trait = education_martial_3
+	11687.1.5 = {
+		birth = yes
+	}
+	11708.11.20 = {
+		add_spouse = linetahbrani2
+	}
+	11756.10.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani2 = {
+	name = Me_e_laja
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = craven
+	trait = callous
+	trait = forgiving
+	diplomacy = 4
+	martial = 6
+	stewardship = 1
+	intrigue = 6
+	learning = 4
+	prowess = 4
+	trait = education_martial_3
+	11691.6.24 = {
+		birth = yes
+	}
+	11764.2.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani3 = {
+	name = Ozho
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linetahbrani1
+	mother = linetahbrani2
+	sexuality = heterosexual
+	trait = paranoid
+	trait = humble
+	trait = content
+	diplomacy = 3
+	martial = 6
+	stewardship = 9
+	intrigue = 4
+	learning = 4
+	prowess = 3
+	trait = education_stewardship_4
+	11730.6.1 = {
+		birth = yes
+	}
+	11760.9.3 = {
+		add_spouse = linetahbrani4
+	}
+	11801.10.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani4 = {
+	name = Su_u_nkha_a_nna
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = wrathful
+	trait = gluttonous
+	trait = lazy
+	diplomacy = 1
+	martial = 4
+	stewardship = 4
+	intrigue = 4
+	learning = 8
+	prowess = 9
+	trait = education_learning_2
+	11729.5.17 = {
+		birth = yes
+	}
+	11777.4.15 = {
+		death = {
+			death_reason = death_cancer
+		}
+	}
+}
+linetahbrani5 = {
+	name = Terkho
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linetahbrani3
+	mother = linetahbrani4
+	sexuality = heterosexual
+	trait = generous
+	trait = patient
+	trait = stubborn
+	diplomacy = 3
+	martial = 3
+	stewardship = 5
+	intrigue = 2
+	learning = 4
+	prowess = 8
+	trait = education_stewardship_2
+	11762.9.15 = {
+		birth = yes
+	}
+	11786.3.13 = {
+		add_spouse = linetahbrani6
+	}
+	11829.11.6 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linetahbrani6 = {
+	name = Ina
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = compassionate
+	trait = just
+	trait = arrogant
+	diplomacy = 4
+	martial = 3
+	stewardship = 4
+	intrigue = 6
+	learning = 7
+	prowess = 7
+	trait = education_learning_1
+	11763.3.20 = {
+		birth = yes
+	}
+	11831.12.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani7 = {
+	name = A_A_mbar
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linetahbrani5
+	mother = linetahbrani6
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = shy
+	trait = forgiving
+	diplomacy = 3
+	martial = 2
+	stewardship = 3
+	intrigue = 9
+	learning = 1
+	prowess = 5
+	trait = education_intrigue_2
+	11796.1.5 = {
+		birth = yes
+	}
+	11823.3.21 = {
+		add_spouse = linetahbrani8
+	}
+	11877.11.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani8 = {
+	name = Mahare_e_na
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = lazy
+	trait = just
+	trait = honest
+	diplomacy = 2
+	martial = 8
+	stewardship = 5
+	intrigue = 5
+	learning = 4
+	prowess = 3
+	trait = education_martial_3
+	11794.4.24 = {
+		birth = yes
+	}
+	11862.12.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani9 = {
+	name = Borgha_a_l
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linetahbrani7
+	mother = linetahbrani8
+	sexuality = heterosexual
+	trait = paranoid
+	trait = brave
+	trait = ambitious
+	diplomacy = 2
+	martial = 4
+	stewardship = 2
+	intrigue = 1
+	learning = 4
+	prowess = 6
+	trait = education_martial_2
+	11833.1.5 = {
+		birth = yes
+	}
+	11851.6.27 = {
+		add_spouse = linetahbrani10
+	}
+	11904.5.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani10 = {
+	name = Farisi
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = greedy
+	trait = forgiving
+	trait = lustful
+	diplomacy = 5
+	martial = 8
+	stewardship = 4
+	intrigue = 2
+	learning = 5
+	prowess = 5
+	trait = education_martial_2
+	11831.2.27 = {
+		birth = yes
+	}
+	11905.10.7 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linetahbrani11 = {
+	name = Ozho
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linetahbrani9
+	mother = linetahbrani10
+	sexuality = heterosexual
+	trait = humble
+	trait = lustful
+	trait = compassionate
+	diplomacy = 4
+	martial = 4
+	stewardship = 6
+	intrigue = 6
+	learning = 3
+	prowess = 6
+	trait = education_stewardship_2
+	11864.10.5 = {
+		birth = yes
+	}
+	11897.7.6 = {
+		add_spouse = linetahbrani12
+	}
+	11907.10.17 = {
+		death = {
+			death_reason = death_murder
+		}
+	}
+}
+linetahbrani12 = {
+	name = Ina
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = fickle
+	trait = diligent
+	trait = gregarious
+	diplomacy = 3
+	martial = 4
+	stewardship = 1
+	intrigue = 5
+	learning = 3
+	prowess = 7
+	trait = education_intrigue_3
+	11862.8.28 = {
+		birth = yes
+	}
+	11907.5.12 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linetahbrani13 = {
+	name = De_e_lasimmir
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linetahbrani11
+	mother = linetahbrani12
+	sexuality = heterosexual
+	trait = deceitful
+	trait = calm
+	trait = just
+	diplomacy = 8
+	martial = 3
+	stewardship = 7
+	intrigue = 6
+	learning = 3
+	prowess = 3
+	trait = education_diplomacy_2
+	11902.7.17 = {
+		birth = yes
+	}
+	11920.10.27 = {
+		add_spouse = linetahbrani14
+	}
+	11973.10.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani14 = {
+	name = Da_a_nikha
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = craven
+	trait = forgiving
+	trait = deceitful
+	diplomacy = 7
+	martial = 5
+	stewardship = 4
+	intrigue = 7
+	learning = 6
+	prowess = 6
+	trait = education_diplomacy_3
+	11903.3.9 = {
+		birth = yes
+	}
+	11986.12.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani15 = {
+	name = Ne_e_nad
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linetahbrani13
+	mother = linetahbrani14
+	sexuality = heterosexual
+	trait = generous
+	trait = patient
+	trait = content
+	diplomacy = 4
+	martial = 7
+	stewardship = 4
+	intrigue = 5
+	learning = 4
+	prowess = 4
+	trait = education_martial_3
+	11931.4.6 = {
+		birth = yes
+	}
+	11955.2.22 = {
+		add_spouse = linetahbrani16
+	}
+	11992.3.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani16 = {
+	name = A_A_mma_a_li
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = forgiving
+	trait = fickle
+	trait = lustful
+	diplomacy = 4
+	martial = 4
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 5
+	trait = education_learning_2
+	11928.9.15 = {
+		birth = yes
+	}
+	12009.7.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetahbrani17 = {
+	name = Bogho
+	dynasty = dynasty_tahbrani
+	religion = faith_kanra
+	culture = lushek_pust
+	father = linetahbrani15
+	mother = linetahbrani16
+	sexuality = heterosexual
+	trait = brave
+	trait = patient
+	trait = compassionate
+	diplomacy = 4
+	martial = 9
+	stewardship = 4
+	intrigue = 5
+	learning = 4
+	prowess = 4
+	trait = education_martial_3
+	11965.5.5 = {
+		birth = yes
+	}
+	11990.5.25 = {
+		add_spouse = linetahbrani18
+	}
+	11991.5.20 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+linetahbrani18 = {
+	name = Fa_a_lasha
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = forgiving
+	trait = fickle
+	trait = lustful
+	diplomacy = 4
+	martial = 4
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 5
+	trait = education_learning_2
+	11968.5.15 = {
+		birth = yes
+	}
+	12029.7.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand1 = {
+	name = Ne_e_nad
+	dynasty = dynasty_sarisand
+	religion = faith_arani
+	culture = arysisani
+	sexuality = heterosexual
+	trait = brave
+	trait = fickle
+	trait = sadistic
+	diplomacy = 5
+	martial = 6
+	stewardship = 3
+	intrigue = 5
+	learning = 6
+	prowess = 7
+	trait = education_martial_1
+	11679.5.25 = {
+		birth = yes
+	}
+	11706.8.7 = {
+		add_spouse = linesarisand2
+	}
+	11746.9.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand2 = {
+	name = Zhasara
+	female = yes
+	religion = faith_arani
+	culture = arysisani
+	sexuality = heterosexual
+	trait = greedy
+	trait = patient
+	trait = shy
+	diplomacy = 4
+	martial = 8
+	stewardship = 9
+	intrigue = 6
+	learning = 4
+	prowess = 6
+	trait = education_stewardship_1
+	11689.5.8 = {
+		birth = yes
+	}
+	11755.3.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand3 = {
+	name = Ozho
+	dynasty = dynasty_sarisand
+	religion = faith_arani
+	culture = arysisani
+	father = linesarisand1
+	mother = linesarisand2
+	sexuality = heterosexual
+	trait = lustful
+	trait = generous
+	trait = deceitful
+	diplomacy = 6
+	martial = 2
+	stewardship = 4
+	intrigue = 2
+	learning = 3
+	prowess = 6
+	trait = education_diplomacy_2
+	11716.7.7 = {
+		birth = yes
+	}
+	11735.7.2 = {
+		add_spouse = linesarisand4
+	}
+	11797.1.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand4 = {
+	name = Fa_a_nna
+	female = yes
+	religion = faith_arani
+	culture = arysisani
+	sexuality = heterosexual
+	trait = temperate
+	trait = humble
+	trait = greedy
+	diplomacy = 5
+	martial = 3
+	stewardship = 1
+	intrigue = 4
+	learning = 5
+	prowess = 9
+	trait = education_diplomacy_2
+	11714.1.5 = {
+		birth = yes
+	}
+	11798.12.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand5 = {
+	name = Brajkho
+	dynasty = dynasty_sarisand
+	religion = faith_arani
+	culture = arysisani
+	father = linesarisand3
+	mother = linesarisand4
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = gregarious
+	trait = ambitious
+	diplomacy = 7
+	martial = 8
+	stewardship = 5
+	intrigue = 1
+	learning = 5
+	prowess = 9
+	trait = education_martial_1
+	11753.2.5 = {
+		birth = yes
+	}
+	11769.4.12 = {
+		add_spouse = linesarisand6
+	}
+	11825.1.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand6 = {
+	name = Fa_a_lasha
+	female = yes
+	religion = faith_arani
+	culture = arysisani
+	sexuality = heterosexual
+	trait = trusting
+	trait = craven
+	trait = deceitful
+	diplomacy = 3
+	martial = 5
+	stewardship = 4
+	intrigue = 6
+	learning = 4
+	prowess = 4
+	trait = education_intrigue_1
+	11752.12.8 = {
+		birth = yes
+	}
+	11787.6.27 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linesarisand7 = {
+	name = Rajlo
+	dynasty = dynasty_sarisand
+	religion = faith_arani
+	culture = arysisani
+	father = linesarisand5
+	mother = linesarisand6
+	sexuality = heterosexual
+	diplomacy = 6
+	martial = 6
+	stewardship = 5
+	intrigue = 6
+	learning = 3
+	prowess = 7
+	trait = education_diplomacy_1
+	11784.7.19 = {
+		birth = yes
+	}
+	11800.7.19 = {
+		trait = humble
+		trait = just
+		trait = trusting
+	}
+	11811.3.21 = {
+		add_spouse = linesarisand8
+	}
+	11857.8.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand8 = {
+	name = Me_e_laja
+	female = yes
+	religion = faith_arani
+	culture = arysisani
+	sexuality = heterosexual
+	trait = ambitious
+	trait = diligent
+	trait = compassionate
+	diplomacy = 3
+	martial = 4
+	stewardship = 5
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	trait = education_intrigue_2
+	11787.3.12 = {
+		birth = yes
+	}
+	11863.11.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand9 = {
+	name = Bra_a_nkho
+	dynasty = dynasty_sarisand
+	religion = faith_arani
+	culture = arysisani
+	father = linesarisand7
+	mother = linesarisand8
+	sexuality = heterosexual
+	trait = ambitious
+	trait = forgiving
+	trait = deceitful
+	diplomacy = 3
+	martial = 5
+	stewardship = 5
+	intrigue = 3
+	learning = 1
+	prowess = 6
+	trait = education_martial_4
+	11816.10.11 = {
+		birth = yes
+	}
+	11832.5.27 = {
+		add_spouse = linesarisand10
+	}
+	11900.7.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand10 = {
+	name = Kijta
+	female = yes
+	religion = faith_arani
+	culture = arysisani
+	sexuality = heterosexual
+	trait = shy
+	trait = sadistic
+	trait = temperate
+	diplomacy = 4
+	martial = 5
+	stewardship = 4
+	intrigue = 6
+	learning = 1
+	prowess = 6
+	trait = education_intrigue_4
+	11815.10.12 = {
+		birth = yes
+	}
+	11882.6.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand11 = {
+	name = Terkho
+	dynasty = dynasty_sarisand
+	religion = faith_arani
+	culture = arysisani
+	father = linesarisand9
+	mother = linesarisand10
+	sexuality = heterosexual
+	trait = forgiving
+	trait = generous
+	trait = temperate
+	diplomacy = 5
+	martial = 5
+	stewardship = 2
+	intrigue = 4
+	learning = 2
+	prowess = 9
+	trait = education_diplomacy_2
+	11840.5.16 = {
+		birth = yes
+	}
+	11868.2.28 = {
+		add_spouse = linesarisand12
+	}
+	11902.11.3 = {
+		death = {
+			death_reason = death_consumption
+		}
+	}
+}
+linesarisand12 = {
+	name = Kijta
+	female = yes
+	religion = faith_arani
+	culture = arysisani
+	sexuality = heterosexual
+	trait = stubborn
+	trait = gluttonous
+	trait = content
+	diplomacy = 3
+	martial = 2
+	stewardship = 4
+	intrigue = 5
+	learning = 5
+	prowess = 2
+	trait = education_intrigue_2
+	11837.4.12 = {
+		birth = yes
+	}
+	11914.9.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand13 = {
+	name = A_A_lu
+	dynasty = dynasty_sarisand
+	religion = faith_arani
+	culture = arysisani
+	father = linesarisand11
+	mother = linesarisand12
+	sexuality = heterosexual
+	trait = arrogant
+	trait = callous
+	trait = trusting
+	diplomacy = 5
+	martial = 3
+	stewardship = 7
+	intrigue = 4
+	learning = 5
+	prowess = 6
+	trait = education_stewardship_3
+	11870.3.26 = {
+		birth = yes
+	}
+	11897.6.22 = {
+		add_spouse = linesarisand14
+	}
+	11943.9.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand14 = {
+	name = Tara
+	female = yes
+	religion = faith_arani
+	culture = arysisani
+	sexuality = heterosexual
+	trait = lazy
+	trait = deceitful
+	trait = shy
+	diplomacy = 4
+	martial = 4
+	stewardship = 4
+	intrigue = 4
+	learning = 8
+	prowess = 5
+	trait = education_learning_3
+	11873.9.24 = {
+		birth = yes
+	}
+	11939.1.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linesarisand15 = {
+	name = Shina
+	female = yes
+	dynasty = dynasty_sarisand
+	religion = faith_arani
+	culture = arysisani
+	father = linesarisand13
+	mother = linesarisand14
+	sexuality = heterosexual
+	trait = just
+	trait = lustful
+	trait = content
+	diplomacy = 4
+	martial = 3
+	stewardship = 5
+	intrigue = 6
+	learning = 4
+	prowess = 5
+	trait = education_intrigue_2
+	11906.5.4 = {
+		birth = yes
+	}
+	11956.7.21 = {
+		death = {
+			death_reason = death_sandstorm
+		}
+	}
+}
+linetaresi1 = {
+	name = Brajkho
+	dynasty = dynasty_taresi
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = brave
+	trait = callous
+	trait = impatient
+	diplomacy = 4
+	martial = 5
+	stewardship = 6
+	intrigue = 5
+	learning = 5
+	prowess = 4
+	trait = education_stewardship_2
+	11701.12.5 = {
+		birth = yes
+	}
+	11726.8.12 = {
+		add_spouse = linetaresi2
+	}
+	11753.12.15 = {
+		death = {
+			death_reason = death_murder
+		}
+	}
+}
+linetaresi2 = {
+	name = Me_e_laja
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = trusting
+	trait = stubborn
+	diplomacy = 4
+	martial = 11
+	stewardship = 5
+	intrigue = 5
+	learning = 6
+	prowess = 4
+	trait = education_martial_1
+	11709.12.27 = {
+		birth = yes
+	}
+	11780.6.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi3 = {
+	name = Ne_e_nad
+	dynasty = dynasty_taresi
+	religion = faith_arani
+	culture = darsalai
+	father = linetaresi1
+	mother = linetaresi2
+	sexuality = heterosexual
+	trait = arrogant
+	trait = forgiving
+	trait = callous
+	diplomacy = 3
+	martial = 4
+	stewardship = 6
+	intrigue = 8
+	learning = 2
+	prowess = 8
+	trait = education_intrigue_3
+	11741.2.18 = {
+		birth = yes
+	}
+	11758.5.26 = {
+		add_spouse = linetaresi4
+	}
+	11807.9.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi4 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = honest
+	trait = trusting
+	trait = lustful
+	diplomacy = 6
+	martial = 5
+	stewardship = 4
+	intrigue = 2
+	learning = 1
+	prowess = 7
+	trait = education_diplomacy_4
+	11741.6.9 = {
+		birth = yes
+	}
+	11807.5.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi5 = {
+	name = Mire_e_no
+	dynasty = dynasty_taresi
+	religion = faith_arani
+	culture = darsalai
+	father = linetaresi3
+	mother = linetaresi4
+	sexuality = bisexual
+	trait = chaste
+	trait = vengeful
+	trait = shy
+	diplomacy = 2
+	martial = 7
+	stewardship = 5
+	intrigue = 4
+	learning = 1
+	prowess = 8
+	trait = education_martial_2
+	11768.8.3 = {
+		birth = yes
+	}
+	11797.8.20 = {
+		add_spouse = linetaresi6
+	}
+	11845.6.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi6 = {
+	name = Shere_e_n
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = bisexual
+	trait = ambitious
+	trait = cynical
+	trait = greedy
+	diplomacy = 2
+	martial = 4
+	stewardship = 5
+	intrigue = 7
+	learning = 3
+	prowess = 4
+	trait = education_intrigue_4
+	11767.11.11 = {
+		birth = yes
+	}
+	11841.11.25 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+linetaresi7 = {
+	name = Zhasa_a_n
+	dynasty = dynasty_taresi
+	religion = faith_arani
+	culture = darsalai
+	father = linetaresi5
+	mother = linetaresi6
+	sexuality = heterosexual
+	trait = content
+	trait = callous
+	trait = lazy
+	diplomacy = 3
+	martial = 6
+	stewardship = 4
+	intrigue = 6
+	learning = 5
+	prowess = 6
+	trait = education_martial_2
+	11803.3.3 = {
+		birth = yes
+	}
+	11829.10.13 = {
+		add_spouse = linetaresi8
+	}
+	11878.1.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi8 = {
+	name = Ma_a_ndera
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = sadistic
+	trait = content
+	trait = just
+	diplomacy = 7
+	martial = 4
+	stewardship = 3
+	intrigue = 7
+	learning = 5
+	prowess = 4
+	trait = education_diplomacy_1
+	11800.12.13 = {
+		birth = yes
+	}
+	11872.8.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi9 = {
+	name = Malt_o_e_k
+	dynasty = dynasty_taresi
+	religion = faith_arani
+	culture = darsalai
+	father = linetaresi7
+	mother = linetaresi8
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = gregarious
+	trait = deceitful
+	diplomacy = 1
+	martial = 4
+	stewardship = 8
+	intrigue = 2
+	learning = 6
+	prowess = 2
+	trait = education_stewardship_3
+	11835.8.13 = {
+		birth = yes
+	}
+	11865.10.10 = {
+		add_spouse = linetaresi10
+	}
+	11919.1.28 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linetaresi10 = {
+	name = Ade_e_nja
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = humble
+	trait = shy
+	trait = zealous
+	diplomacy = 4
+	martial = 7
+	stewardship = 6
+	intrigue = 2
+	learning = 5
+	prowess = 5
+	trait = education_martial_3
+	11837.5.15 = {
+		birth = yes
+	}
+	11922.1.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi11 = {
+	name = Darijkho
+	dynasty = dynasty_taresi
+	religion = faith_arani
+	culture = darsalai
+	father = linetaresi9
+	mother = linetaresi10
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = patient
+	trait = shy
+	diplomacy = 6
+	martial = 3
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 6
+	trait = education_diplomacy_2
+	11865.11.17 = {
+		birth = yes
+	}
+	11883.3.4 = {
+		add_spouse = linetaresi12
+	}
+	11933.8.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi12 = {
+	name = Shina
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = fickle
+	trait = wrathful
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 7
+	learning = 7
+	prowess = 4
+	trait = education_intrigue_1
+	11866.1.17 = {
+		birth = yes
+	}
+	11943.6.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi13 = {
+	name = Ne_e_nad
+	dynasty = dynasty_taresi
+	religion = faith_arani
+	culture = darsalai
+	father = linetaresi11
+	mother = linetaresi12
+	sexuality = heterosexual
+	trait = paranoid
+	trait = gluttonous
+	trait = vengeful
+	diplomacy = 3
+	martial = 5
+	stewardship = 4
+	intrigue = 5
+	learning = 6
+	prowess = 4
+	trait = education_learning_2
+	11900.11.28 = {
+		birth = yes
+	}
+	11935.8.20 = {
+		add_spouse = linetaresi14
+	}
+	11982.6.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi14 = {
+	name = Aifa_a_nna
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = lustful
+	trait = diligent
+	trait = content
+	diplomacy = 4
+	martial = 9
+	stewardship = 4
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_martial_3
+	11902.1.7 = {
+		birth = yes
+	}
+	11986.10.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linetaresi15 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	dynasty = dynasty_taresi
+	father = linetaresi13
+	mother = linetaresi14
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = sadistic
+	trait = vengeful
+	diplomacy = 3
+	martial = 5
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 7
+	trait = education_learning_2
+	11940.6.4 = {
+		birth = yes
+	}
+	12009.5.25 = {
+		death = {
+			death_reason = death_treatment
+		}
+	}
+}
+linebanugand1 = {
+	name = Zirinkho
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = ambitious
+	trait = brave
+	trait = compassionate
+	trait = bastard_founder
+	diplomacy = 11
+	martial = 13
+	stewardship = 10
+	intrigue = 3
+	learning = 5
+	prowess = 12
+	trait = education_martial_5
+	11539.3.7 = {
+		birth = yes
+	}
+	11558.4.3 = {
+		add_spouse = linebanugand2
+		give_nickname = nick_the_great
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+	}
+	11599.1.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand2 = {
+	name = Kilija
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = content
+	trait = compassionate
+	trait = honest
+	diplomacy = 6
+	martial = 6
+	stewardship = 4
+	intrigue = 5
+	learning = 2
+	prowess = 8
+	trait = education_diplomacy_3
+	11541.5.23 = {
+		birth = yes
+	}
+	11620.4.12 = {
+		death = {
+			death_reason = death_great_pox
+		}
+	}
+}
+linebanugand3 = {
+	name = Gjorad
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand1
+	mother = linebanugand2
+	sexuality = heterosexual
+	trait = honest
+	trait = forgiving
+	trait = diligent
+	diplomacy = 8
+	martial = 2
+	stewardship = 5
+	intrigue = 5
+	learning = 3
+	prowess = 5
+	trait = education_diplomacy_2
+	11579.3.5 = {
+		birth = yes
+	}
+	11602.10.21 = {
+		add_spouse = linebanugand4
+	}
+	11651.11.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand4 = {
+	name = Dje_e_na
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = diligent
+	trait = vengeful
+	trait = arrogant
+	diplomacy = 4
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 5
+	prowess = 2
+	trait = education_stewardship_2
+	11580.4.6 = {
+		birth = yes
+	}
+	11650.7.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand5 = {
+	name = Mire_e_no
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand3
+	mother = linebanugand4
+	sexuality = heterosexual
+	trait = impatient
+	trait = ambitious
+	trait = arrogant
+	diplomacy = 3
+	martial = 6
+	stewardship = 4
+	intrigue = 7
+	learning = 3
+	prowess = 4
+	trait = education_intrigue_4
+	11618.5.13 = {
+		birth = yes
+	}
+	11653.1.15 = {
+		add_spouse = linebanugand6
+	}
+	11698.12.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand6 = {
+	name = Mahare_e_na
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = diligent
+	trait = humble
+	trait = trusting
+	diplomacy = 4
+	martial = 5
+	stewardship = 7
+	intrigue = 8
+	learning = 2
+	prowess = 5
+	trait = education_intrigue_2
+	11619.3.1 = {
+		birth = yes
+	}
+	11702.8.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand7 = {
+	name = Pakir
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand5
+	mother = linebanugand6
+	sexuality = heterosexual
+	trait = generous
+	trait = cynical
+	trait = gregarious
+	diplomacy = 6
+	martial = 8
+	stewardship = 8
+	intrigue = 7
+	learning = 2
+	prowess = 9
+	trait = education_martial_4
+	11653.1.16 = {
+		birth = yes
+	}
+	11687.10.6 = {
+		add_spouse = linebanugand8
+	}
+	11717.8.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand8 = {
+	name = Marja_a_ni
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = humble
+	trait = ambitious
+	trait = callous
+	diplomacy = 8
+	martial = 6
+	stewardship = 7
+	intrigue = 1
+	learning = 6
+	prowess = 5
+	trait = education_diplomacy_4
+	11653.5.15 = {
+		birth = yes
+	}
+	11719.3.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand9 = {
+	name = Bozidar
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand7
+	mother = linebanugand8
+	sexuality = heterosexual
+	trait = brave
+	trait = gregarious
+	trait = gluttonous
+	diplomacy = 7
+	martial = 5
+	stewardship = 3
+	intrigue = 7
+	learning = 5
+	prowess = 8
+	trait = education_diplomacy_3
+	11688.9.23 = {
+		birth = yes
+	}
+	11714.6.24 = {
+		add_spouse = linebanugand10
+	}
+	11749.1.19 = {
+		death = {
+			death_reason = death_torture
+		}
+	}
+}
+linebanugand10 = {
+	name = Dila
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = temperate
+	trait = sadistic
+	trait = arrogant
+	diplomacy = 3
+	martial = 10
+	stewardship = 5
+	intrigue = 6
+	learning = 7
+	prowess = 3
+	trait = education_martial_2
+	11689.1.13 = {
+		birth = yes
+	}
+	11730.12.26 = {
+		death = {
+			death_reason = death_typhus
+		}
+	}
+}
+linebanugand11 = {
+	name = Jozir
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand9
+	mother = linebanugand10
+	sexuality = heterosexual
+	trait = gregarious
+	trait = fickle
+	trait = lazy
+	trait = incapable
+	trait = scarred
+	diplomacy = 3
+	martial = 3
+	stewardship = 5
+	intrigue = 2
+	learning = 3
+	prowess = 1
+	trait = education_stewardship_2
+	11725.6.20 = {
+		birth = yes
+	}
+	11744.11.6 = {
+		add_spouse = linebanugand12
+		give_nickname = nick_the_feeble
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+		health = 3
+	}
+	11755.5.5 = {
+		effect = {
+			designate_diarch = character:linebanugand12
+			try_start_diarchy = regency
+			update_diarchy_swing_with_perspective_effect = {
+				SWING = major_sop_swing_diarch_gain
+				LIEGE = character:linebanugand11
+			}
+			update_diarchy_swing_with_perspective_effect = {
+				SWING = major_sop_swing_diarch_gain
+				LIEGE = character:linebanugand11
+			}
+			update_diarchy_swing_with_perspective_effect = {
+				SWING = major_sop_swing_diarch_gain
+				LIEGE = character:linebanugand11
+			}
+		}
+	}
+	11800.10.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand12 = {
+	name = Ma_a_ndera
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = ambitious
+	trait = just
+	trait = compassionate
+	trait = shrewd
+	trait = beauty_good_2
+	diplomacy = 11
+	martial = 7
+	stewardship = 16
+	intrigue = 7
+	learning = 9
+	prowess = 4
+	trait = education_stewardship_4
+	11727.9.2 = {
+		birth = yes
+	}
+	11755.5.5 = {
+		give_nickname = nick_the_fox
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+	}
+	11795.7.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand13 = {
+	name = Gjorad
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand11
+	mother = linebanugand12
+	sexuality = heterosexual
+	trait = stubborn
+	trait = brave
+	trait = honest
+	trait = shrewd
+	trait = beauty_good_1
+	diplomacy = 5
+	martial = 11
+	stewardship = 1
+	intrigue = 5
+	learning = 6
+	prowess = 2
+	trait = education_martial_4
+	11753.9.15 = {
+		birth = yes
+	}
+	11779.7.27 = {
+		add_spouse = linebanugand14
+	}
+	11820.4.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand13sister = {
+	name = Fa_a_nna
+	female = yes
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand11
+	mother = linebanugand12
+	sexuality = heterosexual
+	trait = brave
+	trait = deceitful
+	trait = greedy
+	trait = beauty_good_2
+	diplomacy = 9
+	martial = 3
+	stewardship = 9
+	intrigue = 5
+	learning = 7
+	prowess = 2
+	trait = education_diplomacy_3
+	11759.3.13 = {
+		birth = yes
+	}
+	11829.2.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand14 = {
+	name = Draze_e_nkha
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = gregarious
+	trait = gluttonous
+	trait = patient
+	diplomacy = 3
+	martial = 5
+	stewardship = 5
+	intrigue = 6
+	learning = 3
+	prowess = 5
+	trait = education_intrigue_3
+	11750.8.10 = {
+		birth = yes
+	}
+	11817.3.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand15 = {
+	name = Asu_u_ma_a_ni
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand13
+	mother = linebanugand14
+	sexuality = heterosexual
+	trait = shy
+	trait = sadistic
+	trait = diligent
+	diplomacy = 3
+	martial = 5
+	stewardship = 3
+	intrigue = 6
+	learning = 3
+	prowess = 2
+	trait = education_intrigue_4
+	11788.1.13 = {
+		birth = yes
+	}
+	11822.12.26 = {
+		add_spouse = linebanugand16
+	}
+	11866.11.26 = {
+		death = {
+			death_reason = death_consumption
+		}
+	}
+}
+linebanugand16 = {
+	name = Fa_a_lasha
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	diplomacy = 1
+	martial = 5
+	stewardship = 4
+	intrigue = 5
+	learning = 6
+	prowess = 3
+	trait = education_learning_3
+	11786.10.17 = {
+		birth = yes
+	}
+	11802.10.17 = {
+		trait = shy
+		trait = zealous
+		trait = gluttonous
+	}
+	11855.3.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand17 = {
+	name = Zhasa_a_n
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand15
+	mother = linebanugand16
+	sexuality = bisexual
+	trait = arbitrary
+	trait = humble
+	trait = sadistic
+	diplomacy = 1
+	martial = 3
+	stewardship = 4
+	intrigue = 4
+	learning = 8
+	prowess = 5
+	trait = education_learning_4
+	11822.4.18 = {
+		birth = yes
+	}
+	11838.2.3 = {
+		add_spouse = linebanugand18
+	}
+	11882.5.14 = {
+		death = {
+			death_reason = death_consumption
+		}
+	}
+}
+linebanugand18 = {
+	name = Aisata
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = content
+	trait = chaste
+	trait = gluttonous
+	diplomacy = 3
+	martial = 5
+	stewardship = 3
+	intrigue = 3
+	learning = 8
+	prowess = 8
+	trait = education_learning_3
+	11821.2.6 = {
+		birth = yes
+	}
+	11893.2.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand19 = {
+	name = Pe_e_nhar
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand17
+	mother = linebanugand18
+	sexuality = heterosexual
+	trait = diligent
+	trait = arrogant
+	trait = brave
+	diplomacy = 4
+	martial = 10
+	stewardship = 3
+	intrigue = 6
+	learning = 7
+	prowess = 4
+	trait = education_martial_1
+	11855.12.21 = {
+		birth = yes
+	}
+	11882.4.14 = {
+		add_spouse = linebanugand20
+	}
+	11920.1.9 = {
+		death = {
+			death_reason = death_duel
+		}
+	}
+}
+linebanugand20 = {
+	name = Desa
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = sadistic
+	trait = stubborn
+	trait = arbitrary
+	diplomacy = 3
+	martial = 9
+	stewardship = 3
+	intrigue = 3
+	learning = 1
+	prowess = 4
+	trait = education_martial_2
+	11853.6.10 = {
+		birth = yes
+	}
+	11931.2.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand21 = {
+	name = Radofa_a_n
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand19
+	mother = linebanugand20
+	sexuality = heterosexual
+	trait = just
+	trait = ambitious
+	trait = callous
+	diplomacy = 3
+	martial = 7
+	stewardship = 4
+	intrigue = 6
+	learning = 3
+	prowess = 9
+	trait = education_martial_3
+	11882.3.7 = {
+		birth = yes
+	}
+	11910.5.23 = {
+		add_spouse = linebanugand22
+	}
+	11951.7.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand22 = {
+	name = Adina
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = craven
+	trait = ambitious
+	trait = chaste
+	diplomacy = 5
+	martial = 3
+	stewardship = 4
+	intrigue = 1
+	learning = 6
+	prowess = 5
+	trait = education_learning_1
+	11883.9.26 = {
+		birth = yes
+	}
+	11948.7.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand23 = {
+	name = Jozir
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand21
+	mother = linebanugand22
+	sexuality = bisexual
+	trait = ambitious
+	trait = brave
+	trait = humble
+	diplomacy = 14
+	martial = 12
+	stewardship = 9
+	intrigue = 11
+	learning = 7
+	prowess = 11
+	trait = education_diplomacy_4
+	11910.8.5 = {
+		birth = yes
+	}
+	11944.11.5 = {
+		add_spouse = linebanugand24
+	}
+	11954.5.3 = {
+		death = {
+			death_reason = death_heart_ripped_out
+		}
+	}
+}
+linebanugand24 = {
+	name = Debara
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = patient
+	trait = sadistic
+	diplomacy = 3
+	martial = 6
+	stewardship = 3
+	intrigue = 4
+	learning = 2
+	prowess = 8
+	trait = education_martial_1
+	11913.11.8 = {
+		birth = yes
+	}
+	11974.5.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand25 = {
+	name = Drajze_e_n
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand23
+	mother = linebanugand24
+	sexuality = heterosexual
+	trait = lazy
+	trait = gluttonous
+	trait = forgiving
+	diplomacy = 3
+	martial = 5
+	stewardship = 4
+	intrigue = 5
+	learning = 4
+	prowess = 4
+	trait = education_martial_4
+	11946.1.13 = {
+		birth = yes
+	}
+	11947.5.24 = {
+		give_nickname = nick_the_whisperer
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11978.12.3 = {
+		add_spouse = linebanugand26
+	}
+	12016.9.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand26 = {
+	name = Farisi
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = gregarious
+	trait = cynical
+	trait = patient
+	diplomacy = 1
+	martial = 1
+	stewardship = 4
+	intrigue = 4
+	learning = 1
+	prowess = 7
+	trait = education_stewardship_1
+	11945.5.21 = {
+		birth = yes
+	}
+	12029.10.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand27 = {
+	name = Rajlo
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand25
+	mother = linebanugand26
+	sexuality = heterosexual
+	trait = chaste
+	trait = greedy
+	trait = craven
+	diplomacy = 5
+	martial = 5
+	stewardship = 4
+	intrigue = 7
+	learning = 4
+	prowess = 5
+	trait = education_intrigue_4
+	11980.12.14 = {
+		birth = yes
+	}
+	11998.9.1 = {
+		add_spouse = linebanugand28
+	}
+	12049.1.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand28 = {
+	name = A_A_mija
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = greedy
+	trait = zealous
+	trait = calm
+	diplomacy = 5
+	martial = 5
+	stewardship = 2
+	intrigue = 7
+	learning = 4
+	prowess = 3
+	trait = education_intrigue_3
+	11980.9.15 = {
+		birth = yes
+	}
+	12059.7.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand29 = {
+	name = Krukho
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand27
+	mother = linebanugand28
+	sexuality = heterosexual
+	trait = chaste
+	trait = gregarious
+	trait = humble
+	diplomacy = 5
+	martial = 6
+	stewardship = 7
+	intrigue = 7
+	learning = 2
+	prowess = 6
+	trait = education_stewardship_4
+	12002.6.5 = {
+		birth = yes
+	}
+	12024.5.2 = {
+		add_spouse = linebanugand30
+	}
+	12074.9.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand30 = {
+	name = A_A_mhara
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = cynical
+	trait = lazy
+	trait = just
+	diplomacy = 4
+	martial = 7
+	stewardship = 4
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	trait = education_martial_3
+	12003.1.22 = {
+		birth = yes
+	}
+	12086.6.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand31 = {
+	name = Aifa_a_nna
+	female = yes
+	religion = faith_arani
+	culture = arani
+	father = linebanugand27
+	mother = linebanugand28
+	sexuality = heterosexual
+	trait = humble
+	trait = patient
+	trait = sadistic
+	diplomacy = 3
+	martial = 7
+	stewardship = 6
+	intrigue = 5
+	learning = 5
+	prowess = 6
+	trait = education_martial_2
+	12006.12.27 = {
+		birth = yes
+	}
+	12085.10.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand32 = {
+	name = Kjatikhar
+	dynasty = dynasty_banugand
+	religion = faith_arani
+	culture = arani
+	father = linebanugand27
+	mother = linebanugand28
+	sexuality = heterosexual
+	trait = content
+	trait = arrogant
+	trait = cynical
+	diplomacy = 4
+	martial = 9
+	stewardship = 2
+	intrigue = 3
+	learning = 5
+	prowess = 5
+	trait = education_martial_3
+	12010.6.25 = {
+		birth = yes
+	}
+	12041.7.10 = {
+		add_spouse = linebanugand33
+	}
+	12073.1.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebanugand33 = {
+	name = Dila
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = vengeful
+	trait = deceitful
+	trait = temperate
+	diplomacy = 4
+	martial = 8
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 3
+	trait = education_martial_3
+	12013.3.21 = {
+		birth = yes
+	}
+	12081.12.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin1 = {
+	name = Arajar
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = honest
+	trait = craven
+	trait = impatient
+	diplomacy = 9
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 3
+	prowess = 4
+	trait = education_diplomacy_3
+	11654.12.12 = {
+		birth = yes
+	}
+	11684.6.1 = {
+		add_spouse = linealaranin2
+	}
+	11694.3.16 = {
+		death = {
+			death_reason = death_maimed
+		}
+	}
+}
+linealaranin2 = {
+	name = Farisi
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = humble
+	trait = brave
+	trait = compassionate
+	diplomacy = 3
+	martial = 7
+	stewardship = 6
+	intrigue = 5
+	learning = 5
+	prowess = 5
+	trait = education_martial_2
+	11667.1.4 = {
+		birth = yes
+	}
+	11729.7.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin3 = {
+	name = Radofa_a_n
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linealaranin1
+	mother = linealaranin2
+	sexuality = heterosexual
+	trait = humble
+	trait = arbitrary
+	trait = wrathful
+	diplomacy = 5
+	martial = 7
+	stewardship = 4
+	intrigue = 2
+	learning = 4
+	prowess = 5
+	trait = education_martial_1
+	11694.4.15 = {
+		birth = yes
+	}
+	11726.5.12 = {
+		add_spouse = linealaranin4
+	}
+	11774.6.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin4 = {
+	name = Debara
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = sadistic
+	trait = arrogant
+	trait = lazy
+	diplomacy = 4
+	martial = 5
+	stewardship = 2
+	intrigue = 5
+	learning = 4
+	prowess = 8
+	trait = education_martial_2
+	11692.4.19 = {
+		birth = yes
+	}
+	11736.4.18 = {
+		death = {
+			death_reason = death_plotting
+		}
+	}
+}
+linealaranin5 = {
+	name = Mire_e_no
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linealaranin3
+	mother = linealaranin4
+	sexuality = heterosexual
+	trait = shy
+	trait = vengeful
+	trait = lazy
+	diplomacy = 5
+	martial = 4
+	stewardship = 4
+	intrigue = 11
+	learning = 7
+	prowess = 6
+	trait = education_intrigue_3
+	11730.9.21 = {
+		birth = yes
+	}
+	11756.1.24 = {
+		add_spouse = linealaranin6
+	}
+	11802.1.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin6 = {
+	name = Lekisha
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = temperate
+	trait = lazy
+	trait = chaste
+	diplomacy = 1
+	martial = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 6
+	prowess = 10
+	trait = education_martial_2
+	11727.5.12 = {
+		birth = yes
+	}
+	11806.8.13 = {
+		death = {
+			death_reason = death_plotting
+		}
+	}
+}
+linealaranin7 = {
+	name = A_A_lu
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linealaranin5
+	mother = linealaranin6
+	sexuality = heterosexual
+	trait = lazy
+	trait = arbitrary
+	trait = generous
+	diplomacy = 3
+	martial = 7
+	stewardship = 2
+	intrigue = 5
+	learning = 5
+	prowess = 5
+	trait = education_martial_3
+	11763.9.27 = {
+		birth = yes
+	}
+	11795.6.3 = {
+		add_spouse = linealaranin8
+	}
+	11840.9.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin8 = {
+	name = Ke_e_lija
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = compassionate
+	trait = fickle
+	diplomacy = 3
+	martial = 9
+	stewardship = 3
+	intrigue = 5
+	learning = 3
+	prowess = 4
+	trait = education_martial_4
+	11764.1.12 = {
+		birth = yes
+	}
+	11826.3.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin9 = {
+	name = Pe_e_nhar
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linealaranin7
+	mother = linealaranin8
+	sexuality = heterosexual
+	trait = cynical
+	trait = craven
+	trait = gluttonous
+	diplomacy = 3
+	martial = 8
+	stewardship = 4
+	intrigue = 6
+	learning = 4
+	prowess = 4
+	trait = education_martial_3
+	11803.12.2 = {
+		birth = yes
+	}
+	11837.1.4 = {
+		add_spouse = linealaranin10
+	}
+	11872.4.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin10 = {
+	name = Sa_a_nja
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = temperate
+	trait = calm
+	trait = lustful
+	diplomacy = 2
+	martial = 2
+	stewardship = 4
+	intrigue = 9
+	learning = 3
+	prowess = 4
+	trait = education_intrigue_4
+	11806.3.23 = {
+		birth = yes
+	}
+	11886.1.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin11 = {
+	name = Rajlo
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linealaranin9
+	mother = linealaranin10
+	sexuality = heterosexual
+	trait = chaste
+	trait = callous
+	trait = paranoid
+	diplomacy = 10
+	martial = 4
+	stewardship = 5
+	intrigue = 6
+	learning = 8
+	prowess = 5
+	trait = education_diplomacy_1
+	11845.11.22 = {
+		birth = yes
+	}
+	11876.3.23 = {
+		add_spouse = linealaranin12
+	}
+	11929.9.24 = {
+		death = {
+			death_reason = death_vanished
+		}
+	}
+}
+linealaranin12 = {
+	name = Kijara
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = arrogant
+	trait = forgiving
+	trait = honest
+	diplomacy = 7
+	martial = 5
+	stewardship = 8
+	intrigue = 6
+	learning = 4
+	prowess = 6
+	trait = education_stewardship_3
+	11842.5.3 = {
+		birth = yes
+	}
+	11919.6.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin13 = {
+	name = Brajkho
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linealaranin11
+	mother = linealaranin12
+	sexuality = heterosexual
+	trait = generous
+	trait = forgiving
+	trait = just
+	diplomacy = 4
+	martial = 3
+	stewardship = 8
+	intrigue = 4
+	learning = 1
+	prowess = 7
+	trait = education_stewardship_3
+	11879.6.15 = {
+		birth = yes
+	}
+	11907.8.16 = {
+		add_spouse = linealaranin14
+	}
+	11953.9.28 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linealaranin14 = {
+	name = Me_e_laja
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = sadistic
+	trait = lazy
+	trait = gregarious
+	diplomacy = 7
+	martial = 8
+	stewardship = 4
+	intrigue = 7
+	learning = 4
+	prowess = 1
+	trait = education_martial_4
+	11881.4.14 = {
+		birth = yes
+	}
+	11955.12.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin15 = {
+	name = Bozidar
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linealaranin13
+	mother = linealaranin14
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = arbitrary
+	trait = cynical
+	diplomacy = 6
+	martial = 7
+	stewardship = 4
+	intrigue = 6
+	learning = 4
+	prowess = 3
+	trait = education_martial_2
+	11916.11.24 = {
+		birth = yes
+	}
+	11937.12.23 = {
+		add_spouse = linealaranin16
+	}
+	11995.9.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin16 = {
+	name = Ade_e_nja
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = vengeful
+	trait = callous
+	trait = shy
+	diplomacy = 9
+	martial = 5
+	stewardship = 6
+	intrigue = 4
+	learning = 2
+	prowess = 7
+	trait = education_diplomacy_3
+	11915.11.12 = {
+		birth = yes
+	}
+	11975.4.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin17 = {
+	name = Borgha_a_l
+	dynasty = dynasty_alaranin
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linealaranin15
+	mother = linealaranin16
+	sexuality = heterosexual
+	trait = compassionate
+	trait = craven
+	trait = trusting
+	diplomacy = 3
+	martial = 2
+	stewardship = 7
+	intrigue = 10
+	learning = 3
+	prowess = 5
+	trait = education_intrigue_2
+	11942.8.27 = {
+		birth = yes
+	}
+	11962.3.19 = {
+		add_spouse = linealaranin18
+	}
+	12016.5.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin18 = {
+	name = Ina
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = arrogant
+	trait = paranoid
+	trait = wrathful
+	diplomacy = 3
+	martial = 6
+	stewardship = 4
+	intrigue = 4
+	learning = 6
+	prowess = 4
+	trait = education_martial_4
+	11945.6.18 = {
+		birth = yes
+	}
+	12028.8.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin19 = {
+	name = Boze_e_na
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	dynasty = dynasty_alaranin
+	father = linealaranin17
+	mother = linealaranin18
+	sexuality = heterosexual
+	trait = arrogant
+	trait = forgiving
+	trait = arbitrary
+	diplomacy = 5
+	martial = 2
+	stewardship = 6
+	intrigue = 2
+	learning = 2
+	prowess = 4
+	trait = education_stewardship_2
+	11970.6.6 = {
+		birth = yes
+	}
+	11795.9.15 = {
+		add_matrilineal_spouse = linealaranin20
+	}
+	12032.11.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linealaranin20 = {
+	name = Pe_e_nhar
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = cynical
+	trait = diligent
+	trait = craven
+	diplomacy = 6
+	martial = 2
+	stewardship = 2
+	intrigue = 6
+	learning = 3
+	prowess = 7
+	trait = education_diplomacy_2
+	11977.2.19 = {
+		birth = yes
+	}
+	12029.5.7 = {
+		death = {
+			death_reason = death_accident
+		}
+	}
+}
+linealaranin21 = {
+	name = Fareeha
+	female = yes
+	culture = poan
+	religion = faith_sirayn_garauda
+	dynasty = dynasty_alaranin
+	father = linealaranin20
+	mother = linealaranin19
+	martial = 6
+	diplomacy = 12
+	intrigue = 8
+	stewardship = 9
+	learning = 8
+	prowess = 5
+	trait = gregarious
+	trait = compassionate
+	trait = brave
+	trait = education_diplomacy_4
+	trait = beauty_good_2
+	trait = lifestyle_gardener
+	12008.11.23 = {
+		birth = yes
+	}
+	12099.9.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi1 = {
+	name = Krejir
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = content
+	trait = arbitrary
+	trait = temperate
+	diplomacy = 6
+	martial = 3
+	stewardship = 6
+	intrigue = 3
+	learning = 8
+	prowess = 2
+	trait = education_learning_1
+	11695.4.12 = {
+		birth = yes
+	}
+	11729.11.24 = {
+		add_spouse = linebozadi2
+	}
+	11770.3.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi2 = {
+	name = Aifa_a_nna
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = chaste
+	trait = content
+	trait = craven
+	diplomacy = 5
+	martial = 5
+	stewardship = 4
+	intrigue = 4
+	learning = 4
+	prowess = 6
+	trait = education_diplomacy_3
+	11712.12.26 = {
+		birth = yes
+	}
+	11787.2.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi3 = {
+	name = Rajlo
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi1
+	mother = linebozadi2
+	sexuality = heterosexual
+	trait = wrathful
+	trait = just
+	trait = patient
+	diplomacy = 4
+	martial = 5
+	stewardship = 3
+	intrigue = 10
+	learning = 6
+	prowess = 6
+	trait = education_intrigue_2
+	11744.3.2 = {
+		birth = yes
+	}
+	11776.12.19 = {
+		add_spouse = linebozadi4
+	}
+	11806.3.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi4 = {
+	name = Asina
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = greedy
+	trait = callous
+	trait = chaste
+	diplomacy = 5
+	martial = 4
+	stewardship = 2
+	intrigue = 3
+	learning = 2
+	prowess = 5
+	trait = education_diplomacy_4
+	11741.10.12 = {
+		birth = yes
+	}
+	11822.1.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi5 = {
+	name = Krukho
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi3
+	mother = linebozadi4
+	sexuality = bisexual
+	trait = ambitious
+	trait = pensive
+	disallow_random_traits = yes
+	diplomacy = 2
+	martial = 5
+	stewardship = 8
+	intrigue = 5
+	learning = 7
+	prowess = 6
+	trait = education_stewardship_2
+	11776.12.23 = {
+		birth = yes
+	}
+	11792.12.23 = {
+		trait = vengeful
+		trait = lazy
+	}
+	11810.8.12 = {
+		add_spouse = linebozadi6
+	}
+	11840.5.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi6 = {
+	name = Ade_e_nja
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = bossy
+	diplomacy = 3
+	martial = 7
+	stewardship = 1
+	intrigue = 5
+	learning = 5
+	prowess = 7
+	trait = education_martial_2
+	11778.8.19 = {
+		birth = yes
+	}
+	11794.8.19 = {
+		trait = shy
+		trait = lustful
+		trait = ambitious
+	}
+	11820.1.1 = {
+		death = {
+			death_reason = death_leper
+		}
+	}
+}
+linebozadi7 = {
+	name = Milhe_e_nkho
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi5
+	mother = linebozadi6
+	sexuality = heterosexual
+	trait = cynical
+	trait = generous
+	trait = chaste
+	diplomacy = 6
+	martial = 6
+	stewardship = 4
+	intrigue = 1
+	learning = 2
+	prowess = 3
+	trait = education_diplomacy_2
+	11811.11.19 = {
+		birth = yes
+	}
+	11846.2.19 = {
+		add_spouse = linebozadi8
+	}
+	11889.4.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi8 = {
+	name = Draze_e_nkha
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = paranoid
+	trait = shy
+	trait = content
+	diplomacy = 7
+	martial = 4
+	stewardship = 3
+	intrigue = 7
+	learning = 3
+	prowess = 5
+	trait = education_diplomacy_2
+	11809.9.9 = {
+		birth = yes
+	}
+	11873.2.9 = {
+		death = {
+			death_reason = death_dungeon
+		}
+	}
+}
+linebozadi9 = {
+	name = Brajkho
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi7
+	mother = linebozadi8
+	sexuality = heterosexual
+	trait = vengeful
+	trait = zealous
+	trait = humble
+	diplomacy = 4
+	martial = 4
+	stewardship = 6
+	intrigue = 4
+	learning = 3
+	prowess = 3
+	trait = education_stewardship_2
+	11849.2.15 = {
+		birth = yes
+	}
+	11871.6.22 = {
+		add_spouse = linebozadi10
+	}
+	11919.9.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi10 = {
+	name = Marja_a_ni
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = lazy
+	trait = patient
+	trait = generous
+	diplomacy = 6
+	martial = 6
+	stewardship = 4
+	intrigue = 2
+	learning = 4
+	prowess = 4
+	trait = education_diplomacy_3
+	11848.1.16 = {
+		birth = yes
+	}
+	11927.9.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi11 = {
+	name = A_A_mhara
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi9
+	mother = linebozadi10
+	sexuality = heterosexual
+	trait = humble
+	trait = callous
+	trait = diligent
+	diplomacy = 7
+	martial = 3
+	stewardship = 9
+	intrigue = 6
+	learning = 5
+	prowess = 8
+	trait = education_stewardship_3
+	11873.12.19 = {
+		birth = yes
+	}
+	11935.12.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi12 = {
+	name = Kijta
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi9
+	mother = linebozadi10
+	sexuality = heterosexual
+	trait = greedy
+	trait = temperate
+	trait = diligent
+	diplomacy = 4
+	martial = 5
+	stewardship = 4
+	intrigue = 4
+	learning = 5
+	prowess = 3
+	trait = education_martial_1
+	11876.11.3 = {
+		birth = yes
+	}
+	11952.10.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi13 = {
+	name = Rajkho
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi9
+	mother = linebozadi10
+	sexuality = heterosexual
+	trait = diligent
+	trait = callous
+	trait = paranoid
+	diplomacy = 4
+	martial = 6
+	stewardship = 6
+	intrigue = 4
+	learning = 3
+	prowess = 4
+	trait = education_martial_2
+	11878.10.27 = {
+		birth = yes
+	}
+	11896.3.24 = {
+		add_spouse = linebozadi14
+	}
+	11944.6.1 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+linebozadi14 = {
+	name = Adina
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = ambitious
+	trait = patient
+	trait = shy
+	diplomacy = 2
+	martial = 11
+	stewardship = 4
+	intrigue = 1
+	learning = 4
+	prowess = 4
+	trait = education_martial_3
+	11875.1.18 = {
+		birth = yes
+	}
+	11952.2.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi15 = {
+	name = A_A_mbar
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi13
+	mother = linebozadi14
+	sexuality = heterosexual
+	trait = wrathful
+	trait = brave
+	trait = lustful
+	diplomacy = 3
+	martial = 9
+	stewardship = 6
+	intrigue = 5
+	learning = 5
+	prowess = 3
+	trait = education_martial_2
+	11899.4.25 = {
+		birth = yes
+	}
+	11924.10.20 = {
+		add_spouse = linebozadi16
+	}
+	11973.11.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi16 = {
+	name = Desa
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = stubborn
+	trait = greedy
+	diplomacy = 4
+	martial = 7
+	stewardship = 4
+	intrigue = 7
+	learning = 3
+	prowess = 4
+	trait = education_intrigue_2
+	11899.4.21 = {
+		birth = yes
+	}
+	11988.4.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi17 = {
+	name = Kijara
+	female = yes
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linebozadi15
+	mother = linebozadi16
+	sexuality = heterosexual
+	trait = humble
+	trait = content
+	trait = gregarious
+	diplomacy = 8
+	martial = 3
+	stewardship = 5
+	intrigue = 6
+	learning = 7
+	prowess = 2
+	trait = education_diplomacy_3
+	11926.8.14 = {
+		birth = yes
+	}
+	11947.4.17 = {
+		add_matrilineal_spouse = lineasuriand15brother
+	}
+	11997.7.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi18 = {
+	name = Safia
+	female = yes
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = lineasuriand15brother
+	mother = linebozadi17
+	sexuality = heterosexual
+	trait = cynical
+	trait = content
+	trait = forgiving
+	diplomacy = 7
+	martial = 3
+	stewardship = 5
+	intrigue = 6
+	learning = 8
+	prowess = 2
+	trait = education_learning_3
+	11950.5.10 = {
+		birth = yes
+	}
+	11977.7.17 = {
+		add_matrilineal_spouse = linefiramirid15brother
+	}
+	12028.2.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linebozadi19 = {
+	name = Kilija
+	female = yes
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linefiramirid15brother
+	mother = linebozadi18
+	sexuality = heterosexual
+	trait = temperate
+	trait = content
+	trait = cynical
+	diplomacy = 7
+	martial = 3
+	stewardship = 5
+	intrigue = 6
+	learning = 8
+	prowess = 2
+	trait = education_diplomacy_3
+	trait = intellect_good_1
+	11980.8.18 = {
+		birth = yes
+	}
+	12006.7.18 = {
+		add_matrilineal_spouse = linetopanrin17brother
+	}
+	12031.4.16 = {
+		death = {
+			death_reason = death_ill
+		}
+	}
+}
+linebozadi20 = {
+	name = A_A_ndria
+	female = yes
+	dynasty = dynasty_bozadi
+	religion = faith_sirayn_garauda
+	culture = poan
+	father = linetopanrin17brother
+	mother = linebozadi19
+	sexuality = heterosexual
+	trait = generous
+	trait = brave
+	trait = cynical
+	diplomacy = 9
+	martial = 2
+	stewardship = 7
+	intrigue = 7
+	learning = 4
+	prowess = 1
+	trait = education_diplomacy_4
+	trait = intellect_good_2
+	12010.10.10 = {
+		birth = yes
+	}
+	12104.4.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand1 = {
+	name = Milhe_e_nkho
+	dynasty = dynasty_fejarand
+	religion = faith_arani
+	culture = poan
+	sexuality = heterosexual
+	trait = content
+	trait = patient
+	trait = brave
+	diplomacy = 5
+	martial = 3
+	stewardship = 2
+	intrigue = 4
+	learning = 4
+	prowess = 5
+	trait = education_diplomacy_2
+	11675.9.8 = {
+		birth = yes
+	}
+	11710.1.21 = {
+		add_spouse = linefejarand2
+	}
+	11754.2.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand2 = {
+	name = Boze_e_na
+	female = yes
+	religion = faith_arani
+	culture = poan
+	sexuality = heterosexual
+	trait = vengeful
+	trait = generous
+	trait = paranoid
+	diplomacy = 4
+	martial = 6
+	stewardship = 5
+	intrigue = 5
+	learning = 8
+	prowess = 6
+	trait = education_learning_2
+	11693.11.13 = {
+		birth = yes
+	}
+	11757.12.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand3 = {
+	name = Kha_a_ndoro
+	dynasty = dynasty_fejarand
+	religion = faith_arani
+	culture = poan
+	father = linefejarand1
+	mother = linefejarand2
+	sexuality = heterosexual
+	trait = greedy
+	trait = cynical
+	trait = lazy
+	diplomacy = 7
+	martial = 4
+	stewardship = 3
+	intrigue = 1
+	learning = 3
+	prowess = 10
+	trait = education_diplomacy_3
+	11717.5.1 = {
+		birth = yes
+	}
+	11743.12.21 = {
+		add_spouse = linefejarand4
+	}
+	11786.5.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand4 = {
+	name = Sa_a_nja
+	female = yes
+	religion = faith_arani
+	culture = poan
+	sexuality = heterosexual
+	trait = shy
+	trait = gluttonous
+	trait = zealous
+	diplomacy = 2
+	martial = 5
+	stewardship = 4
+	intrigue = 2
+	learning = 4
+	prowess = 6
+	trait = education_martial_2
+	11715.4.11 = {
+		birth = yes
+	}
+	11800.6.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand5 = {
+	name = Bra_a_nkho
+	dynasty = dynasty_fejarand
+	religion = faith_arani
+	culture = poan
+	father = linefejarand3
+	mother = linefejarand4
+	sexuality = asexual
+	trait = humble
+	trait = honest
+	trait = wrathful
+	diplomacy = 3
+	martial = 1
+	stewardship = 2
+	intrigue = 5
+	learning = 4
+	prowess = 5
+	trait = education_intrigue_3
+	11744.4.26 = {
+		birth = yes
+	}
+	11773.10.3 = {
+		add_spouse = linefejarand6
+	}
+	11814.4.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand6 = {
+	name = Fa_a_lasha
+	female = yes
+	religion = faith_arani
+	culture = poan
+	sexuality = heterosexual
+	trait = fickle
+	trait = arrogant
+	trait = honest
+	diplomacy = 5
+	martial = 4
+	stewardship = 7
+	intrigue = 7
+	learning = 4
+	prowess = 5
+	trait = education_stewardship_3
+	11747.7.14 = {
+		birth = yes
+	}
+	11810.11.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand7 = {
+	name = Rajlo
+	dynasty = dynasty_fejarand
+	religion = faith_arani
+	culture = poan
+	father = linefejarand5
+	mother = linefejarand6
+	sexuality = heterosexual
+	trait = bossy
+	diplomacy = 1
+	martial = 7
+	stewardship = 4
+	intrigue = 3
+	learning = 5
+	prowess = 8
+	trait = education_martial_4
+	11781.12.17 = {
+		birth = yes
+	}
+	11797.12.17 = {
+		trait = callous
+		trait = forgiving
+		trait = arbitrary
+	}
+	11806.10.28 = {
+		add_spouse = linefejarand8
+	}
+	11833.2.24 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+linefejarand8 = {
+	name = Kijara
+	female = yes
+	religion = faith_sirayn_garauda
+	culture = poan
+	sexuality = bisexual
+	trait = bossy
+	diplomacy = 3
+	martial = 5
+	stewardship = 6
+	intrigue = 2
+	learning = 1
+	prowess = 5
+	trait = education_stewardship_2
+	11780.6.19 = {
+		birth = yes
+	}
+	11796.6.19 = {
+		trait = brave
+		trait = callous
+		trait = calm
+	}
+	11852.6.2 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+linefejarand9 = {
+	name = Krejir
+	dynasty = dynasty_fejarand
+	religion = faith_arani
+	culture = poan
+	father = linefejarand7
+	mother = linefejarand8
+	sexuality = heterosexual
+	trait = greedy
+	trait = stubborn
+	trait = calm
+	diplomacy = 4
+	martial = 6
+	stewardship = 5
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	trait = education_martial_3
+	11819.11.14 = {
+		birth = yes
+	}
+	11841.11.25 = {
+		add_spouse = linefejarand10
+	}
+	11884.2.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand10 = {
+	name = A_A_mija
+	female = yes
+	religion = faith_arani
+	culture = arani
+	sexuality = heterosexual
+	trait = content
+	trait = gluttonous
+	trait = calm
+	diplomacy = 3
+	martial = 9
+	stewardship = 6
+	intrigue = 4
+	learning = 2
+	prowess = 4
+	trait = education_martial_4
+	11816.4.11 = {
+		birth = yes
+	}
+	11880.11.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand11 = {
+	name = Kijara
+	female = yes
+	religion = faith_arani
+	culture = poan
+	dynasty = dynasty_fejarand
+	father = linefejarand9
+	mother = linefejarand10
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = gluttonous
+	trait = fickle
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 4
+	learning = 3
+	prowess = 5
+	trait = education_stewardship_2
+	11842.3.18 = {
+		birth = yes
+	}
+	11864.4.6 = {
+		add_matrilineal_spouse = lineizrissin1brother
+	}
+	11918.7.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand12 = {
+	name = Mahare_e_na
+	female = yes
+	religion = faith_arani
+	culture = poan
+	dynasty = dynasty_fejarand
+	father = lineizrissin1brother
+	mother = linefejarand11
+	sexuality = heterosexual
+	trait = brave
+	trait = gregarious
+	trait = fickle
+	diplomacy = 4
+	martial = 4
+	stewardship = 9
+	intrigue = 7
+	learning = 5
+	prowess = 2
+	trait = education_stewardship_3
+	11869.6.19 = {
+		birth = yes
+	}
+	11892.9.22 = {
+		add_matrilineal_spouse = linenardegan17brother
+	}
+	11951.5.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand13 = {
+	name = Sa_a_nja
+	female = yes
+	religion = faith_arani
+	culture = poan
+	dynasty = dynasty_fejarand
+	father = linenardegan17brother
+	mother = linefejarand12
+	sexuality = heterosexual
+	trait = brave
+	trait = generous
+	trait = lustful
+	diplomacy = 8
+	martial = 3
+	stewardship = 7
+	intrigue = 8
+	learning = 7
+	prowess = 1
+	trait = education_diplomacy_4
+	trait = beauty_good_1
+	11899.9.28 = {
+		birth = yes
+	}
+	11926.2.16 = {
+		add_matrilineal_spouse = linedakijha5brother
+	}
+	11978.8.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand14 = {
+	name = Ruzikha
+	female = yes
+	religion = faith_arani
+	culture = poan
+	dynasty = dynasty_fejarand
+	father = linedakijha5brother
+	mother = linefejarand13
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = gregarious
+	trait = lustful
+	diplomacy = 7
+	martial = 2
+	stewardship = 8
+	intrigue = 9
+	learning = 8
+	prowess = 2
+	trait = education_intrigue_3
+	trait = beauty_good_1
+	11930.10.3 = {
+		birth = yes
+	}
+	11955.5.15 = {
+		add_matrilineal_spouse = lineasuriand17brother
+	}
+	12007.11.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand15 = {
+	name = Ade_e_nja
+	female = yes
+	religion = faith_arani
+	culture = poan
+	dynasty = dynasty_fejarand
+	father = lineasuriand17brother
+	mother = linefejarand14
+	sexuality = heterosexual
+	trait = arbitrary
+	trait = greedy
+	trait = content
+	diplomacy = 6
+	martial = 2
+	stewardship = 9
+	intrigue = 8
+	learning = 7
+	prowess = 4
+	trait = education_stewardship_4
+	trait = beauty_good_2
+	11964.11.24 = {
+		birth = yes
+	}
+	11992.8.22 = {
+		add_matrilineal_spouse = linefiramirid17brother
+	}
+	12028.2.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand16 = {
+	name = Kijara
+	female = yes
+	religion = faith_arani
+	culture = poan
+	dynasty = dynasty_fejarand
+	father = linefiramirid17brother
+	mother = linefejarand15
+	sexuality = heterosexual
+	trait = compassionate
+	trait = forgiving
+	trait = generous
+	trait = fecund
+	diplomacy = 9
+	martial = 4
+	stewardship = 7
+	intrigue = 4
+	learning = 6
+	prowess = 3
+	trait = education_diplomacy_4
+	trait = beauty_good_2
+	11999.9.19 = {
+		birth = yes
+	}
+	12018.2.22 = {
+		add_matrilineal_spouse = lineofhidar15brother
+		give_nickname = nick_the_beguiling
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+	}
+	12089.8.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand17 = {
+	name = Desa
+	female = yes
+	religion = faith_arani
+	culture = poan
+	dynasty = dynasty_fejarand
+	father = lineofhidar15brother
+	mother = linefejarand16
+	sexuality = heterosexual
+	trait = compassionate
+	trait = gregarious
+	trait = brave
+	trait = pensive
+	disallow_random_traits = yes
+	trait = fecund
+	diplomacy = 8
+	martial = 2
+	stewardship = 7
+	intrigue = 5
+	learning = 5
+	prowess = 2
+	trait = education_diplomacy_3
+	trait = beauty_good_3
+	trait = physique_good_1
+	12018.11.27 = {
+		birth = yes
+	}
+	12094.4.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+linefejarand18 = {
+	name = Dila
+	female = yes
+	religion = faith_arani
+	culture = poan
+	dynasty = dynasty_fejarand
+	father = lineofhidar15brother
+	mother = linefejarand16
+	sexuality = heterosexual
+	trait = shy
+	trait = generous
+	trait = bossy
+	disallow_random_traits = yes
+	trait = fecund
+	diplomacy = 4
+	martial = 3
+	stewardship = 10
+	intrigue = 3
+	learning = 7
+	prowess = 4
+	trait = education_stewardship_4
+	trait = beauty_good_2
+	trait = physique_good_2
+	12020.2.14 = {
+		birth = yes
+	}
+	12036.2.14 = {
+		trait = brave
+	}
+	12111.11.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin1 = {
+	name = Krejir
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = generous
+	trait = just
+	trait = shy
+	diplomacy = 2
+	martial = 9
+	stewardship = 2
+	intrigue = 5
+	learning = 5
+	prowess = 3
+	trait = education_martial_3
+	11675.5.11 = {
+		birth = yes
+	}
+	11691.3.6 = {
+		add_spouse = lineiztachin2
+	}
+	11760.4.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin2 = {
+	name = Fa_a_nnaja
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = calm
+	trait = shy
+	trait = humble
+	diplomacy = 1
+	martial = 5
+	stewardship = 2
+	intrigue = 3
+	learning = 3
+	prowess = 11
+	trait = education_martial_3
+	11674.10.10 = {
+		birth = yes
+	}
+	11759.3.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin3 = {
+	name = De_e_lasimmir
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	father = lineiztachin1
+	mother = lineiztachin2
+	sexuality = heterosexual
+	trait = calm
+	trait = gregarious
+	trait = greedy
+	diplomacy = 3
+	martial = 3
+	stewardship = 4
+	intrigue = 4
+	learning = 4
+	prowess = 5
+	trait = education_stewardship_2
+	11705.10.20 = {
+		birth = yes
+	}
+	11740.1.24 = {
+		add_spouse = lineiztachin4
+	}
+	11768.6.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin4 = {
+	name = Aifa_a_nna
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = deceitful
+	trait = zealous
+	trait = generous
+	diplomacy = 5
+	martial = 4
+	stewardship = 1
+	intrigue = 3
+	learning = 2
+	prowess = 3
+	trait = education_diplomacy_3
+	11703.6.22 = {
+		birth = yes
+	}
+	11769.1.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin5 = {
+	name = Pakir
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	father = lineiztachin3
+	mother = lineiztachin4
+	sexuality = heterosexual
+	trait = paranoid
+	trait = honest
+	trait = sadistic
+	diplomacy = 2
+	martial = 6
+	stewardship = 3
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	trait = education_martial_2
+	11741.2.8 = {
+		birth = yes
+	}
+	11763.7.1 = {
+		add_spouse = lineiztachin6
+	}
+	11782.2.3 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineiztachin6 = {
+	name = Su_u_nkha_a_nna
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = generous
+	trait = arrogant
+	trait = deceitful
+	diplomacy = 5
+	martial = 3
+	stewardship = 3
+	intrigue = 1
+	learning = 6
+	prowess = 8
+	trait = education_learning_2
+	11743.2.17 = {
+		birth = yes
+	}
+	11816.7.18 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin7 = {
+	name = Arsa_a_l
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	father = lineiztachin5
+	mother = lineiztachin6
+	sexuality = heterosexual
+	trait = generous
+	trait = forgiving
+	trait = stubborn
+	trait = rowdy
+	disallow_random_traits = yes
+	diplomacy = 5
+	martial = 5
+	stewardship = 2
+	intrigue = 8
+	learning = 1
+	prowess = 7
+	trait = education_intrigue_3
+	11773.8.4 = {
+		birth = yes
+	}
+	11806.10.10 = {
+		add_spouse = lineiztachin8
+	}
+	11848.8.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin8 = {
+	name = Ke_e_lija
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = impatient
+	trait = vengeful
+	trait = rowdy
+	disallow_random_traits = yes
+	diplomacy = 5
+	martial = 5
+	stewardship = 4
+	intrigue = 6
+	learning = 6
+	prowess = 2
+	trait = education_intrigue_1
+	11774.11.22 = {
+		birth = yes
+	}
+	11790.11.22 = {
+		trait = diligent
+	}
+	11859.5.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin9 = {
+	name = Mire_e_no
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	father = lineiztachin7
+	mother = lineiztachin8
+	sexuality = bisexual
+	trait = ambitious
+	trait = forgiving
+	trait = cynical
+	diplomacy = 3
+	martial = 7
+	stewardship = 2
+	intrigue = 3
+	learning = 8
+	prowess = 7
+	trait = education_learning_4
+	11809.4.28 = {
+		birth = yes
+	}
+	11810.6.21 = {
+		give_nickname = nick_the_handsome
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	11826.9.1 = {
+		add_spouse = lineiztachin10
+	}
+	11880.9.15 = {
+		death = {
+			death_reason = death_wounds
+		}
+	}
+}
+lineiztachin10 = {
+	name = Safia
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = arrogant
+	trait = callous
+	trait = generous
+	diplomacy = 1
+	martial = 7
+	stewardship = 2
+	intrigue = 4
+	learning = 5
+	prowess = 4
+	trait = education_martial_2
+	11808.5.13 = {
+		birth = yes
+	}
+	11874.10.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin11 = {
+	name = Krukho
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	father = lineiztachin9
+	mother = lineiztachin10
+	sexuality = bisexual
+	trait = temperate
+	trait = generous
+	trait = humble
+	diplomacy = 1
+	martial = 2
+	stewardship = 3
+	intrigue = 5
+	learning = 3
+	prowess = 6
+	trait = education_intrigue_1
+	11828.9.25 = {
+		birth = yes
+	}
+	11848.9.12 = {
+		add_spouse = lineiztachin12
+	}
+	11906.4.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin12 = {
+	name = Aifa_a_nna
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = bisexual
+	trait = lazy
+	trait = calm
+	trait = trusting
+	diplomacy = 5
+	martial = 4
+	stewardship = 6
+	intrigue = 7
+	learning = 9
+	prowess = 4
+	trait = education_learning_2
+	11828.10.18 = {
+		birth = yes
+	}
+	11899.5.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin13 = {
+	name = Rajkho
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	father = lineiztachin9
+	mother = lineiztachin10
+	sexuality = heterosexual
+	trait = zealous
+	trait = humble
+	trait = generous
+	diplomacy = 5
+	martial = 8
+	stewardship = 2
+	intrigue = 7
+	learning = 5
+	prowess = 8
+	trait = education_martial_4
+	11831.10.28 = {
+		birth = yes
+	}
+	11847.1.27 = {
+		add_spouse = lineiztachin14
+	}
+	11891.11.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin14 = {
+	name = Da_a_nikha
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = heterosexual
+	trait = impatient
+	trait = deceitful
+	trait = lustful
+	diplomacy = 3
+	martial = 5
+	stewardship = 7
+	intrigue = 7
+	learning = 4
+	prowess = 9
+	trait = education_stewardship_2
+	11830.12.17 = {
+		birth = yes
+	}
+	11896.10.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin15 = {
+	name = Radofa_a_n
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	father = lineiztachin9
+	mother = lineiztachin10
+	sexuality = heterosexual
+	trait = fickle
+	trait = calm
+	trait = zealous
+	diplomacy = 6
+	martial = 7
+	stewardship = 6
+	intrigue = 8
+	learning = 1
+	prowess = 7
+	trait = education_intrigue_2
+	11836.11.19 = {
+		birth = yes
+	}
+	11863.6.13 = {
+		add_spouse = lineiztachin16
+	}
+	11909.1.2 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineiztachin16 = {
+	name = Aisata
+	female = yes
+	religion = faith_arani
+	culture = darsalai
+	sexuality = asexual
+	trait = lazy
+	trait = honest
+	trait = forgiving
+	diplomacy = 3
+	martial = 3
+	stewardship = 2
+	intrigue = 6
+	learning = 5
+	prowess = 7
+	trait = education_intrigue_1
+	11834.2.2 = {
+		birth = yes
+	}
+	11873.9.15 = {
+		death = {
+			death_reason = death_gout_ridden
+		}
+	}
+}
+lineiztachin17 = {
+	name = Aisata
+	female = yes
+	dynasty = dynasty_iztachin
+	religion = faith_arani
+	culture = darsalai
+	father = lineiztachin9
+	mother = lineiztachin10
+	sexuality = heterosexual
+	trait = fickle
+	trait = paranoid
+	trait = sadistic
+	diplomacy = 4
+	martial = 7
+	stewardship = 6
+	intrigue = 6
+	learning = 3
+	prowess = 5
+	trait = education_martial_3
+	11837.5.6 = {
+		birth = yes
+	}
+	11903.3.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares1 = {
+	name = Usl
+	dynasty = dynasty_huzhares
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = compassionate
+	trait = honest
+	trait = generous
+	diplomacy = 6
+	martial = 6
+	stewardship = 5
+	intrigue = 11
+	learning = 3
+	prowess = 5
+	trait = education_intrigue_2
+	10276.9.20 = {
+		birth = yes
+	}
+	10296.11.15 = {
+		add_spouse = lineofhuzhares2
+	}
+	10355.11.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares2 = {
+	name = Vatraka
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = generous
+	trait = deceitful
+	trait = trusting
+	diplomacy = 4
+	martial = 5
+	stewardship = 4
+	intrigue = 4
+	learning = 5
+	prowess = 5
+	trait = education_martial_3
+	10279.6.3 = {
+		birth = yes
+	}
+	10349.1.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares3 = {
+	name = Druagautin
+	dynasty = dynasty_huzhares
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineofhuzhares1
+	mother = lineofhuzhares2
+	sexuality = heterosexual
+	trait = fickle
+	trait = lustful
+	trait = honest
+	diplomacy = 5
+	martial = 4
+	stewardship = 6
+	intrigue = 5
+	learning = 3
+	prowess = 6
+	trait = education_stewardship_3
+	10321.5.25 = {
+		birth = yes
+	}
+	10347.1.25 = {
+		add_spouse = lineofhuzhares4
+	}
+	10382.7.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares4 = {
+	name = Phani_i_mar
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = lustful
+	trait = trusting
+	trait = ambitious
+	diplomacy = 8
+	martial = 2
+	stewardship = 1
+	intrigue = 7
+	learning = 4
+	prowess = 5
+	trait = education_diplomacy_1
+	10319.11.2 = {
+		birth = yes
+	}
+	10385.12.10 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares5 = {
+	name = Tulakar
+	dynasty = dynasty_huzhares
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineofhuzhares3
+	mother = lineofhuzhares4
+	sexuality = heterosexual
+	trait = honest
+	trait = ambitious
+	trait = gregarious
+	diplomacy = 5
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 2
+	prowess = 6
+	trait = education_stewardship_3
+	10363.9.10 = {
+		birth = yes
+	}
+	10393.1.1 = {
+		add_spouse = lineofhuzhares6
+	}
+	10426.2.27 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineofhuzhares6 = {
+	name = Farrisi
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = lazy
+	trait = sadistic
+	trait = trusting
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 4
+	learning = 3
+	prowess = 5
+	trait = education_diplomacy_4
+	10365.6.10 = {
+		birth = yes
+	}
+	10446.12.10 = {
+		death = {
+			death_reason = death_consumption
+		}
+	}
+}
+lineofhuzhares7 = {
+	name = Ruza
+	female = yes
+	dynasty = dynasty_huzhares
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineofhuzhares5
+	mother = lineofhuzhares6
+	sexuality = heterosexual
+	trait = wrathful
+	trait = content
+	trait = greedy
+	diplomacy = 8
+	martial = 5
+	stewardship = 4
+	intrigue = 9
+	learning = 3
+	prowess = 4
+	trait = education_intrigue_2
+	10398.6.27 = {
+		birth = yes
+	}
+	10486.12.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares8 = {
+	name = Zasa_a_n
+	dynasty = dynasty_huzhares
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineofhuzhares5
+	mother = lineofhuzhares6
+	sexuality = heterosexual
+	trait = honest
+	trait = callous
+	trait = cynical
+	diplomacy = 4
+	martial = 6
+	stewardship = 2
+	intrigue = 6
+	learning = 5
+	prowess = 5
+	trait = education_martial_1
+	10401.6.8 = {
+		birth = yes
+	}
+	10426.4.14 = {
+		add_spouse = lineofhuzhares9
+	}
+	10471.3.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares9 = {
+	name = Zina
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = gluttonous
+	trait = craven
+	trait = honest
+	diplomacy = 5
+	martial = 7
+	stewardship = 3
+	intrigue = 9
+	learning = 6
+	prowess = 6
+	trait = education_intrigue_4
+	10402.5.24 = {
+		birth = yes
+	}
+	10464.12.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares10 = {
+	name = Huad
+	dynasty = dynasty_huzhares
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineofhuzhares8
+	mother = lineofhuzhares9
+	sexuality = heterosexual
+	trait = callous
+	trait = gluttonous
+	trait = patient
+	diplomacy = 1
+	martial = 3
+	stewardship = 2
+	intrigue = 5
+	learning = 4
+	prowess = 3
+	trait = education_intrigue_2
+	10427.5.28 = {
+		birth = yes
+	}
+	10455.1.1 = {
+		add_spouse = lineofhuzhares11
+	}
+	10487.10.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares11 = {
+	name = Qez
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = shy
+	trait = content
+	trait = cynical
+	diplomacy = 4
+	martial = 4
+	stewardship = 6
+	intrigue = 4
+	learning = 4
+	prowess = 4
+	trait = education_stewardship_4
+	10429.8.24 = {
+		birth = yes
+	}
+	10494.11.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares12 = {
+	name = Ye_e_ngo
+	dynasty = dynasty_huzhares
+	religion = faith_kanra
+	culture = lushek_pust
+	father = lineofhuzhares8
+	mother = lineofhuzhares9
+	sexuality = heterosexual
+	trait = zealous
+	trait = humble
+	trait = compassionate
+	diplomacy = 3
+	martial = 7
+	stewardship = 3
+	intrigue = 4
+	learning = 2
+	prowess = 4
+	trait = education_martial_1
+	10434.4.19 = {
+		birth = yes
+	}
+	10455.3.18 = {
+		add_spouse = lineofhuzhares13
+	}
+	10502.5.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofhuzhares13 = {
+	name = Verra_a_na
+	female = yes
+	religion = faith_kanra
+	culture = lushek_pust
+	sexuality = heterosexual
+	trait = lazy
+	trait = patient
+	trait = generous
+	diplomacy = 6
+	martial = 6
+	stewardship = 4
+	intrigue = 2
+	learning = 4
+	prowess = 4
+	trait = education_diplomacy_3
+	10434.6.12 = {
+		birth = yes
+	}
+	10500.12.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofgharmut1 = {
+	name = Ruadova_a_n
+	dynasty = dynasty_gharmut
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = fickle
+	trait = trusting
+	trait = vengeful
+	diplomacy = 6
+	martial = 5
+	stewardship = 5
+	intrigue = 6
+	learning = 4
+	prowess = 9
+	trait = education_diplomacy_3
+	10342.8.28 = {
+		birth = yes
+	}
+	10368.4.7 = {
+		add_spouse = lineofgharmut2
+	}
+	10404.11.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofgharmut2 = {
+	name = Harra
+	female = yes
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = humble
+	trait = temperate
+	trait = greedy
+	diplomacy = 7
+	martial = 4
+	stewardship = 5
+	intrigue = 8
+	learning = 3
+	prowess = 4
+	trait = education_intrigue_1
+	10351.1.9 = {
+		birth = yes
+	}
+	10432.6.26 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofgharmut3 = {
+	name = A_A_lu
+	dynasty = dynasty_gharmut
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofgharmut1
+	mother = lineofgharmut2
+	sexuality = heterosexual
+	diplomacy = 6
+	martial = 3
+	stewardship = 4
+	intrigue = 5
+	learning = 2
+	prowess = 5
+	trait = education_diplomacy_3
+	trait = curious
+	disallow_random_traits = yes
+	10376.8.11 = {
+		birth = yes
+	}
+	10392.8.11 = {
+		trait = humble
+		trait = lazy
+		trait = shy
+	}
+	10398.10.6 = {
+		add_spouse = lineofgharmut4
+	}
+	10466.11.15 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofgharmut4 = {
+	name = Tayiztahkzi
+	female = yes
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	diplomacy = 5
+	martial = 2
+	stewardship = 2
+	intrigue = 4
+	learning = 1
+	prowess = 3
+	trait = education_diplomacy_2
+	trait = rowdy
+	disallow_random_traits = yes
+	10376.5.25 = {
+		birth = yes
+	}
+	10392.5.25 = {
+		trait = callous
+		trait = humble
+		trait = honest
+	}
+	10455.1.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofgharmut5 = {
+	name = Halak
+	dynasty = dynasty_gharmut
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofgharmut3
+	mother = lineofgharmut4
+	sexuality = heterosexual
+	trait = craven
+	trait = generous
+	trait = calm
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 4
+	learning = 7
+	prowess = 7
+	trait = education_learning_3
+	10404.10.6 = {
+		birth = yes
+	}
+	10424.1.25 = {
+		add_spouse = lineofgharmut6
+	}
+	10475.2.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofgharmut6 = {
+	name = Se_e_lasi
+	female = yes
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = lustful
+	trait = calm
+	trait = diligent
+	diplomacy = 5
+	martial = 9
+	stewardship = 3
+	intrigue = 6
+	learning = 6
+	prowess = 2
+	trait = education_martial_3
+	10405.4.10 = {
+		birth = yes
+	}
+	10491.6.8 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofgharmut7 = {
+	name = Abriet
+	female = yes
+	dynasty = dynasty_gharmut
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofgharmut3
+	mother = lineofgharmut4
+	sexuality = heterosexual
+	trait = cynical
+	trait = callous
+	trait = just
+	diplomacy = 1
+	martial = 6
+	stewardship = 8
+	intrigue = 1
+	learning = 8
+	prowess = 2
+	trait = education_stewardship_2
+	10407.8.17 = {
+		birth = yes
+	}
+	10484.12.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras1 = {
+	name = Tuala_a_d
+	dynasty = dynasty_yulbaras
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = craven
+	trait = deceitful
+	trait = stubborn
+	diplomacy = 4
+	martial = 6
+	stewardship = 4
+	intrigue = 4
+	learning = 2
+	prowess = 5
+	trait = education_martial_3
+	10273.1.3 = {
+		birth = yes
+	}
+	10295.12.2 = {
+		add_spouse = lineofyulbaras2
+	}
+	10361.4.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras2 = {
+	name = Aichata
+	female = yes
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = just
+	trait = trusting
+	trait = generous
+	diplomacy = 6
+	martial = 6
+	stewardship = 5
+	intrigue = 6
+	learning = 3
+	prowess = 7
+	trait = education_diplomacy_1
+	10278.9.17 = {
+		birth = yes
+	}
+	10352.11.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras3 = {
+	name = Mek
+	dynasty = dynasty_yulbaras
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofyulbaras1
+	mother = lineofyulbaras2
+	sexuality = heterosexual
+	trait = ambitious
+	trait = diligent
+	trait = compassionate
+	diplomacy = 3
+	martial = 6
+	stewardship = 5
+	intrigue = 7
+	learning = 5
+	prowess = 4
+	trait = education_intrigue_4
+	10317.3.26 = {
+		birth = yes
+	}
+	10341.1.23 = {
+		add_spouse = lineofyulbaras4
+	}
+	10399.7.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras4 = {
+	name = Debarra
+	female = yes
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = ambitious
+	trait = forgiving
+	trait = deceitful
+	diplomacy = 3
+	martial = 3
+	stewardship = 5
+	intrigue = 6
+	learning = 2
+	prowess = 2
+	trait = education_intrigue_3
+	10317.3.20 = {
+		birth = yes
+	}
+	10392.5.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras5 = {
+	name = Eceayah
+	dynasty = dynasty_yulbaras
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofyulbaras3
+	mother = lineofyulbaras4
+	sexuality = heterosexual
+	trait = content
+	trait = shy
+	trait = sadistic
+	diplomacy = 4
+	martial = 5
+	stewardship = 4
+	intrigue = 6
+	learning = 1
+	prowess = 6
+	trait = education_intrigue_4
+	10358.12.14 = {
+		birth = yes
+	}
+	10386.2.24 = {
+		add_spouse = lineofyulbaras6
+	}
+	10442.6.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras6 = {
+	name = Oa_a_nika
+	female = yes
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = generous
+	trait = gluttonous
+	trait = forgiving
+	diplomacy = 4
+	martial = 6
+	stewardship = 4
+	intrigue = 6
+	learning = 4
+	prowess = 3
+	trait = education_martial_2
+	10358.10.4 = {
+		birth = yes
+	}
+	10418.9.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras7 = {
+	name = Schey_
+	female = yes
+	dynasty = dynasty_yulbaras
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofyulbaras5
+	mother = lineofyulbaras6
+	sexuality = heterosexual
+	trait = arrogant
+	trait = fickle
+	trait = paranoid
+	diplomacy = 3
+	martial = 7
+	stewardship = 2
+	intrigue = 4
+	learning = 2
+	prowess = 5
+	trait = education_martial_2
+	10387.6.19 = {
+		birth = yes
+	}
+	10463.5.14 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras8 = {
+	name = Kra_a_mo
+	dynasty = dynasty_yulbaras
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofyulbaras5
+	mother = lineofyulbaras6
+	sexuality = heterosexual
+	trait = stubborn
+	trait = temperate
+	trait = arrogant
+	diplomacy = 6
+	martial = 5
+	stewardship = 5
+	intrigue = 3
+	learning = 7
+	prowess = 4
+	trait = education_learning_3
+	10389.9.9 = {
+		birth = yes
+	}
+	10411.12.27 = {
+		add_spouse = lineofyulbaras9
+	}
+	10475.6.25 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineofyulbaras9 = {
+	name = Yehudit
+	female = yes
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = impatient
+	trait = temperate
+	trait = lazy
+	diplomacy = 4
+	martial = 5
+	stewardship = 4
+	intrigue = 4
+	learning = 4
+	prowess = 4
+	trait = education_martial_4
+	10390.3.23 = {
+		birth = yes
+	}
+	10472.4.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras10 = {
+	name = Arkhu
+	dynasty = dynasty_yulbaras
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofyulbaras8
+	mother = lineofyulbaras9
+	sexuality = heterosexual
+	trait = craven
+	trait = vengeful
+	trait = chaste
+	diplomacy = 2
+	martial = 3
+	stewardship = 4
+	intrigue = 3
+	learning = 5
+	prowess = 6
+	trait = education_learning_2
+	10426.11.20 = {
+		birth = yes
+	}
+	10451.5.9 = {
+		add_spouse = lineofyulbaras11
+	}
+	10511.6.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras11 = {
+	name = A_A_minata
+	female = yes
+	religion = faith_arysis
+	culture = darsalai
+	sexuality = heterosexual
+	trait = patient
+	trait = ambitious
+	trait = craven
+	diplomacy = 6
+	martial = 2
+	stewardship = 4
+	intrigue = 6
+	learning = 5
+	prowess = 7
+	trait = education_diplomacy_2
+	10429.4.12 = {
+		birth = yes
+	}
+	10492.8.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofyulbaras12 = {
+	name = Nata_a_na
+	female = yes
+	dynasty = dynasty_yulbaras
+	religion = faith_arysis
+	culture = darsalai
+	father = lineofyulbaras5
+	mother = lineofyulbaras6
+	sexuality = heterosexual
+	trait = generous
+	trait = gregarious
+	trait = forgiving
+	diplomacy = 3
+	martial = 7
+	stewardship = 4
+	intrigue = 5
+	learning = 5
+	prowess = 2
+	trait = education_martial_3
+	10390.8.21 = {
+		birth = yes
+	}
+	10450.10.4 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}

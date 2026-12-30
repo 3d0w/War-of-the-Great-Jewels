@@ -1,0 +1,919 @@
+# 116 P.A. — The Siege of Angband
+b_bel_0270 = {
+	5118.3.20 = {
+		holder = lineoffingolfin1
+		liege = c_bel_0057
+	}
+}
+b_bel_0472 = {
+	5118.3.20 = {
+		holder = lineoffingolfin1
+		liege = c_bel_0067
+	}
+}
+b_bel_0265 = {
+	5118.3.20 = {
+		holder = lineoffingolfin1
+		liege = c_bel_0035
+	}
+}
+b_bel_0070 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0017
+	}
+}
+b_bel_0255 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0040
+	}
+}
+b_bel_0075 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0012
+	}
+}
+b_bel_0063 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0016
+	}
+}
+b_bel_0261 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0031
+	}
+}
+b_bel_0085 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0011
+	}
+}
+b_bel_0081 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0026
+	}
+}
+b_bel_0055 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0024
+	}
+}
+b_bel_0051 = {
+	5118.3.20 = {
+		holder = lineoffingolfin3
+		liege = c_bel_0010
+	}
+}
+d_bel_ered_lomin = {
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+	}
+}
+b_barad_eithel = {
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = c_bel_barad_eithel
+	}
+}
+b_annon_eithel = {
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = c_bel_annon_eithel
+	}
+	5474.1.1 = { holder = 0 }
+}
+d_bel_mithrim = {
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = k_hithlum
+		government = elven_government
+	}
+}
+b_bel_0277 = {
+	5118.3.20 = {
+		holder = bel08_annael
+		liege = c_bel_0049
+	}
+}
+b_bel_0278 = {
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = c_bel_0029
+	}
+}
+b_bel_0094 = {
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = c_bel_0020
+	}
+}
+b_bel_0096 = {
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = c_bel_0343
+	}
+}
+b_bel_0285 = {
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = c_bel_0041
+	}
+}
+b_bel_0288 = {
+	5118.3.20 = {
+		holder = lineoffinwe5
+		liege = c_bel_0060
+	}
+}
+b_bel_0492 = {
+	5118.3.20 = {
+		holder = lineoffingolfin2
+		liege = c_bel_0541
+	}
+}
+d_bel_eithel_sirion = {
+	5118.3.20 = {
+		holder = lineoforodreth1
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+b_bel_0292 = {
+	5118.3.20 = {
+		holder = lineoforodreth1
+		liege = c_bel_0515
+	}
+}
+b_bel_0295 = {
+	5118.3.20 = {
+		holder = lineoforodreth1
+		liege = c_bel_0059
+	}
+}
+b_bel_0293 = {
+	5118.3.20 = {
+		holder = lineoforodreth1
+		liege = c_bel_0042
+	}
+}
+b_bel_0812 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0548
+	}
+}
+b_bel_0803 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0135
+	}
+}
+b_bel_0810 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0144
+	}
+}
+b_bel_0806 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0167
+	}
+}
+d_bel_talath_dirnen = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+b_bel_0644 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0122
+	}
+}
+b_bel_0635 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0124
+	}
+}
+b_bel_0650 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0547
+	}
+}
+d_bel_nivrost = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+b_bel_0616 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0116
+	}
+}
+b_bel_0623 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0130
+	}
+}
+b_bel_0614 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0098
+	}
+}
+b_bel_0622 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0099
+	}
+}
+d_bel_taur_en_faroth = {
+	5118.3.20 = {
+		holder = lineofguilin1
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+b_bel_0799 = {
+	5118.3.20 = {
+		holder = lineofguilin1
+		liege = c_bel_0165
+	
+		government = elven_government
+	}
+}
+b_bel_0794 = {
+	5118.3.20 = {
+		holder = lineofguilin1
+		liege = c_bel_0150
+	
+		government = elven_government
+	}
+}
+b_bel_0961 = {
+	5118.3.20 = {
+		holder = lineofguilin1
+		liege = c_bel_0181
+	
+		government = elven_government
+	}
+}
+d_bel_ivrin = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+b_bel_0477 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0091
+	}
+}
+b_bel_0473 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0095
+	}
+}
+b_bel_0627 = {
+	5118.3.20 = {
+		holder = lineoffinarfin1
+		liege = c_bel_0115
+	}
+}
+d_bel_teiglin = {
+	5118.3.20 = {
+		holder = lineofgildor
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+b_bel_0639 = {
+	5118.3.20 = {
+		holder = lineofgildor
+		liege = c_bel_0104
+	
+		government = elven_government
+	}
+}
+b_bel_0631 = {
+	5118.3.20 = {
+		holder = lineofgildor
+		liege = c_bel_0106
+	
+		government = elven_government
+	}
+}
+b_bel_0482 = {
+	5118.3.20 = {
+		holder = lineofgildor
+		liege = c_bel_0081
+	
+		government = elven_government
+	}
+}
+b_bel_0484 = {
+	5118.3.20 = {
+		holder = lineofgildor
+		liege = c_bel_0089
+	
+		government = elven_government
+	}
+}
+d_bel_aelin_uial = {
+	5118.3.20 = {
+		holder = lineofinglor1
+		liege = k_nargothrond
+		government = elven_government
+	}
+}
+b_bel_0822 = {
+	5118.3.20 = {
+		holder = lineofinglor1
+		liege = c_bel_0158
+	
+		government = elven_government
+	}
+}
+b_bel_0652 = {
+	5118.3.20 = {
+		holder = lineofinglor1
+		liege = c_bel_0120
+	
+		government = elven_government
+	}
+}
+b_bel_0818 = {
+	5118.3.20 = {
+		holder = lineofinglor1
+		liege = c_bel_0141
+	
+		government = elven_government
+	}
+}
+b_bel_0824 = {
+	5118.3.20 = {
+		holder = lineofinglor1
+		liege = c_bel_0139
+	
+		government = elven_government
+	}
+}
+b_bel_0314 = {
+	5118.3.20 = {
+		holder = lineoffinarfin2
+		liege = c_bel_0349
+	}
+}
+b_bel_0327 = {
+	5118.3.20 = {
+		holder = lineoffinarfin2
+		liege = c_bel_0344
+	}
+}
+b_bel_0324 = {
+	5118.3.20 = {
+		holder = lineoffinarfin2
+		liege = c_aeluin
+	}
+}
+b_bel_0306 = {
+	5118.3.20 = {
+		holder = lineoffinarfin2
+		liege = c_bel_0347
+	}
+}
+b_bel_0317 = {
+	5118.3.20 = {
+		holder = lineoffinarfin2
+		liege = c_bel_0345
+	}
+}
+b_bel_0509 = {
+	5118.3.20 = {
+		holder = lineoffinarfin2
+		liege = c_bel_0352
+	}
+}
+b_bel_0309 = {
+	5118.3.20 = {
+		holder = lineoffinarfin2
+		liege = c_bel_0351
+	}
+}
+b_bel_0333 = {
+	5118.3.20 = {
+		holder = lineoffinarfin4
+		liege = c_ladros
+	}
+}
+b_bel_0341 = {
+	5118.3.20 = {
+		holder = lineoffinarfin4
+		liege = c_bel_0048
+	}
+}
+b_bel_0349 = {
+	5118.3.20 = {
+		holder = lineoffinarfin4
+		liege = c_bel_0063
+	}
+}
+b_bel_0338 = {
+	5118.3.20 = {
+		holder = lineoffinarfin4
+		liege = c_bel_0350
+	}
+}
+b_bel_0339 = {
+	5118.3.20 = {
+		holder = lineoffinarfin4
+		liege = c_bel_0064
+	}
+}
+e_bel_east_beleriand = {
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+		government = elven_government
+	}
+}
+k_belalpha33_feanorians = {
+	5118.3.20 = {
+		holder = lineoffeanor1
+		liege = 0
+		government = elven_government
+	}
+}
+k_bel_himlad = {
+	5118.3.20 = {
+		holder = lineoffeanor1
+		liege = 0
+		government = elven_government
+	}
+}
+b_bel_0555 = {
+	5118.3.20 = {
+		holder = lineoffeanor1
+		liege = c_himring
+	}
+}
+b_bel_0546 = {
+	5118.3.20 = {
+		holder = lineoffeanor1
+		liege = c_bel_0070
+	}
+}
+b_bel_0557 = {
+	5118.3.20 = {
+		holder = lineoffeanor1
+		liege = c_bel_0071
+	}
+}
+b_bel_0551 = {
+	5118.3.20 = {
+		holder = lineoffeanor1
+		liege = c_bel_0076
+	}
+}
+b_bel_0561 = {
+	5118.3.20 = {
+		holder = lineoffeanor1
+		liege = c_bel_0086
+	}
+}
+b_bel_0569 = {
+	5118.3.20 = {
+		holder = lineoffeanor1
+		liege = c_bel_0073
+	}
+}
+d_bel_aglon = {
+	5118.3.20 = {
+		holder = lineoffeanor3
+		liege = 0
+		government = elven_government
+	}
+}
+b_bel_0357 = {
+	5118.3.20 = {
+		holder = lineoffeanor3
+		liege = c_bel_0051
+	
+		government = elven_government
+	}
+}
+b_bel_0541 = {
+	5118.3.20 = {
+		holder = 0
+		liege = c_bel_0065
+	}
+
+	4906.1.1 = {
+		holder = 0
+	}
+
+	4972.1.1 = {
+		holder = 0
+	}
+}
+b_bel_0534 = {
+	5118.3.20 = {
+		holder = lineoffeanor3
+		liege = c_bel_0079
+	
+		government = elven_government
+	}
+}
+b_bel_0544 = {
+	5118.3.20 = {
+		holder = lineoffeanor3
+		liege = c_bel_0075
+	
+		government = elven_government
+	}
+}
+b_bel_0726 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0112
+	}
+}
+b_bel_0728 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0129
+	}
+}
+b_bel_0734 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0092
+	}
+}
+b_bel_0558 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0096
+	}
+}
+d_bel_helevorn = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = k_bel_thargelion
+		government = elven_government
+	}
+}
+b_bel_0746 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0100
+	}
+}
+b_bel_0578 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0085
+	
+		government = elven_government
+	}
+}
+b_bel_0735 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0101
+	}
+}
+b_bel_0740 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0119
+	}
+}
+d_bel_sarn_athrad = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = k_bel_thargelion
+		government = elven_government
+	}
+}
+b_bel_0900 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0149
+	}
+}
+b_bel_0737 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0125
+	}
+}
+b_bel_0911 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0138
+	}
+}
+b_bel_0902 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0145
+	}
+}
+b_bel_0908 = {
+	5118.3.20 = {
+		holder = lineoffeanor4
+		liege = c_bel_0155
+	}
+}
+d_belalpha33_maglor_gap = {
+	5118.3.20 = {
+		holder = lineoffeanor2
+		liege = 0
+		government = elven_government
+	}
+}
+b_bel_0573 = {
+	5118.3.20 = {
+		holder = lineoffeanor2
+		liege = c_bel_0069
+	}
+}
+d_bel_dor_dinen = {
+	5118.3.20 = {
+		holder = lineoffeanor6
+		liege = 0
+		government = elven_government
+	}
+}
+b_bel_0532 = {
+	5118.3.20 = {
+		holder = lineoffeanor6
+		liege = c_bel_0078
+	
+		government = elven_government
+	}
+}
+b_bel_0523 = {
+	5118.3.20 = {
+		holder = lineoffeanor6
+		liege = c_bel_0084
+	
+		government = elven_government
+	}
+}
+d_bel_taurtirn = {
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+		government = elven_government
+	}
+
+	4906.1.1 = {
+		holder = 0
+		liege = 0
+	}
+
+	4972.1.1 = {
+		holder = 0
+		liege = 0
+	}
+}
+b_bel_0694 = {
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = c_bel_0102
+	
+		government = wastelands_government
+	}
+
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		liege = c_bel_0102
+		government = wastelands_government
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = c_bel_0102
+		government = wastelands_government
+	}
+}
+b_bel_0693 = {
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = c_bel_0133
+	
+		government = wastelands_government
+	}
+
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		liege = c_bel_0133
+		government = wastelands_government
+	}
+
+	4972.1.1 = {
+		holder = k_wastelands_holder
+		liege = c_bel_0133
+		government = wastelands_government
+	}
+}
+b_bel_0707 = {
+	5118.3.20 = {
+		holder = lineoffeanor8
+		liege = c_bel_0123
+	
+		government = elven_government
+	}
+}
+b_bel_0719 = {
+	5118.3.20 = {
+		holder = lineoffeanor8
+		liege = c_bel_0132
+	
+		government = elven_government
+	}
+}
+b_bel_0699 = {
+	5118.3.20 = {
+		holder = lineoffeanor8
+		liege = c_bel_0118
+	
+		government = elven_government
+	}
+}
+d_bel_himlad = {
+	5118.3.20 = {
+		holder = lineoffeanor9
+		liege = 0
+		government = elven_government
+	}
+}
+b_bel_0708 = {
+	5118.3.20 = {
+		holder = lineoffeanor9
+		liege = c_bel_0110
+	}
+}
+b_bel_0547 = {
+	5118.3.20 = {
+		holder = lineoffeanor9
+		liege = c_bel_0090
+	}
+}
+b_bel_0540 = {
+	5118.3.20 = {
+		holder = lineoffeanor9
+		liege = c_bel_0093
+	}
+}
+b_bel_0720 = {
+	5118.3.20 = {
+		holder = lineoffeanor9
+		liege = c_bel_0113
+	}
+}
+b_edhelas = {
+	5118.3.20 = {
+		holder = lineofbornmir1
+		liege = c_edhelas
+	}
+}
+b_carn_dum = {
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = c_carn_dum
+	
+		government = wastelands_government
+	}
+}
+b_barad_madrus = {
+	5118.3.20 = {
+		holder = bel123_gorbrag_foryagsh
+		liege = c_barad_madrus
+	}
+}
+b_zarak_dum = {
+	5118.3.20 = {
+		holder = bel123_gorbrag_foryagsh
+		liege = c_zarak_dum
+	}
+}
+b_khulmarkh = {
+	5118.3.20 = {
+		holder = bel123_gorbrag_foryagsh
+		liege = c_khulmarkh
+	}
+}
+b_gunduz_mekh = {
+	5118.3.20 = {
+		holder = bel123_narzag_haryagsh
+		liege = c_gunduz_mekh
+	}
+}
+b_gunduz_mahab = {
+	5118.3.20 = {
+		holder = bel123_narzag_haryagsh
+		liege = c_gunduz_mahab
+	}
+}
+b_naikhsesh = {
+	5118.3.20 = {
+		holder = bel123_narzag_haryagsh
+		liege = c_naikhsesh
+	}
+}
+d_bel_rasnimp = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = 0
+		government = orcish_government
+	}
+}
+b_bel_0434 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0531
+	}
+}
+b_bel_0427 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0527
+	}
+}
+b_bel_0426 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0526
+	}
+}
+b_bel_0429 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0528
+	}
+}
+b_bel_0431 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0529
+	}
+}
+b_bel_0432 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0530
+	}
+}
+b_bel_0436 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0533
+	}
+}
+b_bel_0438 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0535
+	}
+}
+b_bel_0435 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0532
+	}
+}
+b_bel_0437 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0534
+	}
+}
+b_bel_0439 = {
+	5118.3.20 = {
+		holder = bel123_urzgash_ostgaer
+		liege = c_bel_0536
+	}
+}

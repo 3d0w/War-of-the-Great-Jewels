@@ -1,0 +1,173 @@
+﻿bel38_camp = {
+ if = { limit = { bel_pre_exile_bookmark = yes is_alive = yes has_dlc_feature = roads_to_power NOT = { exists = domicile }
+   NOT = { has_title = title:d_laamp_bel1495_morgoth }
+   NOT = { any_held_title = { has_variable = bel40_camp_title } }
+   NOT = { any_held_title = { tier = tier_county } }
+   OR = { is_landless_adventurer = yes has_title = title:d_laamp_bel166_manwe has_title = title:d_laamp_bel163_ingwe has_title = title:d_laamp_bel42_olwe has_title = title:d_laamp_bel42_elewen has_title = title:d_laamp_bel_exile21_feanor
+    has_title = title:d_laamp_bel_exile21_fingolfin has_title = title:d_laamp_bel_exile21_finarfin
+    AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp } }
+  }
+  save_scope_as = bel40_camper
+  location ?= { save_scope_as = bel40_camp_location }
+  create_adventurer_title = { holder = scope:bel40_camper name = bel40.camp article = DEFAULT_TITLE_NAME_ARTICLE save_scope_as = bel40_new_camp }
+  scope:bel40_new_camp ?= {
+   set_variable = bel40_camp_title
+   set_coa = scope:bel40_camper.house
+   if = { limit = { exists = scope:bel40_camp_location.county } set_capital_county = scope:bel40_camp_location.county }
+   set_variable = { name = adventurer_creation_reason value = flag:historical }
+   add_title_law = landless_adventurer_succession_law
+   scope:bel40_camper = { set_variable = { name = bel40_native_camp value = scope:bel40_new_camp } }
+  }
+  if = { limit = { NOT = { has_government = landless_adventurer_government } } change_government = landless_adventurer_government }
+  if = { limit = { exists = domicile exists = scope:bel40_camp_location } domicile = { move_domicile = scope:bel40_camp_location } }
+ }
+ if = { limit = { bel_pre_exile_bookmark = yes is_landless_adventurer = yes exists = domicile }
+  domicile = { if = { limit = { NOT = { has_domicile_building_or_higher = camp_main_01 } } add_domicile_building = camp_main_01 } }
+  if = { limit = { NOR = { has_realm_law = camp_purpose_wanderers has_realm_law = camp_purpose_mercenaries has_realm_law = camp_purpose_scholars has_realm_law = camp_purpose_explorers has_realm_law = camp_purpose_brigands has_realm_law = camp_purpose_legitimists has_realm_law = camp_purpose_rangers } } add_realm_law_skip_effects = camp_purpose_wanderers }
+ }
+}
+bel38_track = {
+ if = { limit = { regiment_owner ?= character:lineofolwe1 is_event_maa_regiment = yes
+   OR = { is_maa_type = teleri_archers is_maa_type = teleri_light_infantry } }
+  save_scope_as = bel38_reg
+  character:lineofolwe1 = {
+   if = { limit = { NOT = { is_target_in_variable_list = { name = bel38_regiments target = scope:bel38_reg } } }
+    add_to_variable_list = { name = bel38_regiments target = scope:bel38_reg }
+   }
+   if = { limit = { scope:bel38_reg = { is_maa_type = teleri_archers } } add_character_flag = bel38_seen_archers }
+   else = { add_character_flag = bel38_seen_infantry }
+  }
+ }
+}
+bel38_muster = {
+ if = { limit = { NOT = { has_character_flag = bel38_mobilized } }
+  add_character_flag = bel38_mobilized
+  every_maa_regiment = { bel38_track = yes }
+  every_army = { every_army_maa_regiment = { bel38_track = yes } }
+  set_variable = { name = bel38_archers value = 0 }
+  set_variable = { name = bel38_infantry value = 0 }
+  if = { limit = { has_variable_list = bel38_regiments }
+   every_in_list = { variable = bel38_regiments limit = { regiment_owner ?= character:lineofolwe1 }
+    save_scope_value_as = { name = bel38_count value = maa_current_troops_count }
+    if = { limit = { is_maa_type = teleri_archers } character:lineofolwe1 = { change_variable = { name = bel38_archers add = scope:bel38_count } } }
+    else = { character:lineofolwe1 = { change_variable = { name = bel38_infantry add = scope:bel38_count } } }
+    add_to_list = bel38_retire
+   }
+  }
+  every_in_list = { list = bel38_retire destroy_maa_regiment = yes }
+  # Legacy 1490 saves can contain a dormant starting host with no accessible regiment handles.
+  if = { limit = { OR = { NOT = { has_character_flag = bel38_seen_archers } NOT = { has_character_flag = bel38_seen_infantry } } }
+   if = { limit = { NOR = {
+    any_maa_regiment = { is_event_maa_regiment = yes NOR = { is_maa_type = teleri_archers is_maa_type = teleri_light_infantry } }
+    any_army = { any_army_maa_regiment = { is_event_maa_regiment = yes NOR = { is_maa_type = teleri_archers is_maa_type = teleri_light_infantry } } }
+   } } destroy_all_event_troops = yes }
+   if = { limit = { NOT = { has_character_flag = bel38_seen_archers } } set_variable = { name = bel38_archers value = { value = 30000 multiply = bel33_good_host_factor } } }
+   if = { limit = { NOT = { has_character_flag = bel38_seen_infantry } } set_variable = { name = bel38_infantry value = { value = 20000 multiply = bel33_good_host_factor } } }
+  }
+  clear_variable_list = bel38_regiments
+  if = { limit = { var:bel38_archers > 0 } spawn_army = { save_scope_as = bel41_bows
+   name = bel1203_host_teleri location = title:c_valinor_3.title_province origin = capital_province uses_supply = no inheritable = yes
+   men_at_arms = { type = teleri_archers men = var:bel38_archers }
+  } }
+  scope:bel41_bows ?= { every_army_maa_regiment = { bel38_track = yes } }
+  if = { limit = { var:bel38_infantry > 0 } spawn_army = { save_scope_as = bel41_foot
+   name = bel1203_host_teleri location = title:c_valinor_3.title_province origin = capital_province uses_supply = no inheritable = yes
+   men_at_arms = { type = teleri_light_infantry men = var:bel38_infantry }
+  } }
+  scope:bel41_foot ?= { every_army_maa_regiment = { bel38_track = yes } }
+ }
+}
+bel38_doom_person = {
+ if = { limit = { is_alive = yes bel_pre_exile_bookmark = yes
+   OR = { wotgj_va_tirion_resident = yes has_character_flag = bel23_stays_in_aman }
+  }
+  wotgj_va_end_exile = yes
+ }
+ else_if = { limit = { is_alive = yes NOT = { has_character_modifier = bel38_doom } }
+  if = { limit = { NOT = { this = character:elewen_himring } }
+   add_character_modifier = { modifier = bel38_doom }
+   if = { limit = { NOT = { has_character_modifier = valar_ban_modifier } } add_character_modifier = { modifier = valar_ban_modifier } }
+  }
+  if = { limit = { NOR = { has_global_variable = bel115_alqualonde_exposed any_secret = { type = secret_bel115_alqualonde } } }
+   add_secret = { type = secret_bel115_alqualonde }
+  }
+ }
+}
+bel38_doom_camp = {
+ bel38_doom_person = yes
+ every_courtier = { bel38_doom_person = yes }
+}
+bel38_return_finarfin = {
+ add_character_flag = bel121_returning_home
+ bel137_divide_household = yes
+ if = { limit = { exists = domicile } bel34_sail = { DEST = title:c_valinor_1.title_province } trigger_event = { id = bel121_exodus.13 days = 2 } }
+ else = { bel121_return_finarfin_finish = yes remove_character_flag = bel121_returning_home }
+}
+bel121_return_finarfin_finish = {
+ current_travel_plan ?= { abort_travel_plan = yes }
+ # Snapshot before resolving titles and disbanding the camp. Children
+ # continuing with Fingolfin are never included in the pardon.
+ every_courtier = {
+  limit = {
+   is_alive = yes is_imprisoned = no
+   NOT = { wotgj_va_left_with_fingolfin = yes }
+  }
+  add_to_list = wotgj_va_returnees
+ }
+ every_character_war = { limit = { using_cb = bel34_harbour is_attacker = character:lineoffinwe8 } remove_participant = character:lineoffinwe8 }
+ if = { limit = { is_allied_to = character:lineoffinwe3 } break_alliance = character:lineoffinwe3 }
+ if = { limit = { is_allied_to = character:lineoffinwe5 } break_alliance = character:lineoffinwe5 }
+ create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
+ bel31_transfer_tirion = { FROM = lineoffinwe4 TO = lineoffinwe8 }
+ resolve_title_and_vassal_change = scope:bel_exile21_titles
+ if = { limit = { has_title = title:k_tirion has_title = title:c_valinor_1 }
+  if = { limit = { exists = domicile } destroy_laamp_effect = { ADVENTURER = character:lineoffinwe8 } }
+   bel40_close_camp = yes
+  if = { limit = { has_title = title:d_laamp_bel_exile21_finarfin } destroy_title = title:d_laamp_bel_exile21_finarfin }
+  bel31_seat_tirion = yes
+  set_location = title:c_valinor_1.title_province
+  every_army = { limit = { is_army_in_combat = no } set_army_location = title:c_valinor_1.title_province }
+  set_global_variable = bel38_finarfin_returned
+  wotgj_va_end_exile = yes
+  every_in_list = {
+   list = wotgj_va_returnees
+   limit = {
+    is_alive = yes is_ruler = no
+    NOT = { wotgj_va_left_with_fingolfin = yes }
+    OR = { is_courtier_of = character:lineoffinwe8 wotgj_va_aman_court = yes NOT = { exists = employer } }
+   }
+   wotgj_va_end_exile = yes
+  }
+ }
+ if = { limit = { OR = { has_global_variable = bel137_house_divided has_global_variable = bel38_finarfin_returned } }
+  bel138_watch_tirion = yes
+ }
+ character:lineoffinwe5 ?= {
+  if = { limit = { has_global_variable = bel137_house_divided bel137_fingolfin_company = yes }
+   bel137_check_children = yes
+   trigger_event = { on_action = bel137_after_parting days = 1 }
+  }
+ }
+}
+bel38_port_open = {
+ character:lineofolwe1 = { bel38_muster = yes }
+}
+bel39_ice_doom = {
+ if = { limit = { NOT = { has_global_variable = bel38_doom_pronounced } }
+  wotgj_va_restore_tirion = yes
+  set_global_variable = bel38_doom_pronounced
+  bel34_company = { DO = "bel38_doom_camp = yes" }
+  trigger_event = bel38.2
+  if = { limit = { has_global_variable = bel40_canon character:lineoffinwe5 ?= { is_ai = no } }
+   character:lineoffinwe5 = { trigger_event = bel38.2 }
+  }
+  if = { limit = { has_global_variable = bel34_united character:lineoffinwe8 ?= { has_title = title:d_laamp_bel_exile21_finarfin } }
+   if = { limit = { character:lineoffinwe8 = { is_ai = no } }
+    set_global_variable = bel41_mandos_pending
+    character:lineoffinwe8 = { trigger_event = bel41.4 }
+   }
+   else = { character:lineoffinwe8 = { bel38_return_finarfin = yes } }
+   if = { limit = { has_global_variable = bel38_finarfin_returned } trigger_event = { id = bel38.3 days = 1 } bel41_witness = { EVENT = bel41.5 } }
+  }
+ }
+}

@@ -1,0 +1,2831 @@
+﻿h_dark_lord = {
+	7192.1.1 = {
+		holder = lineofsauron
+	}
+	8853.1.1 = {
+		holder = 0
+	}
+}
+e_mordor = {
+	6592.1.1 = {
+		holder = lineofsauron
+	}
+	8853.1.1 = {
+		holder = 0
+	}
+	8911.1.1 = {
+		holder = lineofsauron
+	}
+	9033.1.1 = {
+		holder = 0
+	}
+	11035.1.1 = {
+		holder = nazgul1
+		effect = {
+			lotr_move_dejure_capital_effect = {
+				COUNTY = c_minas_ithil
+			}
+			if = {
+				limit = {
+					exists = holder
+				}
+				holder = {
+					add_realm_law = crown_authority_1
+				}
+			}
+		}
+	}
+	11974.9.1 = {
+		holder = lineofsauron
+		effect = {
+			lotr_move_dejure_capital_effect = {
+				COUNTY = c_barad_dur
+			}
+			if = {
+				limit = {
+					exists = holder
+				}
+				holder = {
+					add_realm_law = crown_authority_3
+				}
+			}
+		}
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+k_dark_lord = {
+	6592.1.1 = {
+		holder = lineofsauron
+	}
+	8853.1.1 = {
+		holder = 0
+	}
+	8911.1.1 = {
+		holder = lineofsauron
+	}
+	9033.1.1 = {
+		holder = 0
+	}
+	11974.9.1 = {
+		holder = lineofsauron
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+k_morgul = {
+	11035.1.1 = {
+		holder = nazgul1
+		effect = {
+			set_de_jure_liege_title = title:e_mordor
+		}
+	}
+	11974.9.1 = {
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+k_gorgoroth = {
+	6592.1.1 = {
+		holder = lineofsauron
+	}
+	8853.1.1 = {
+		holder = 0
+	}
+	8911.1.1 = {
+		holder = lineofsauron
+	}
+	9033.1.1 = {
+		holder = 0
+	}
+	11035.1.1 = {
+		holder = nazgul1
+	}
+	11974.9.1 = {
+		holder = lineofsauron
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+d_udun = {
+	11035.1.1 = {
+		holder = nazgul2
+		liege = k_morgul
+	}
+	11777.7.7 = {
+		holder = hammerofsauron
+		liege = k_gorgoroth
+		government = feudal_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11986.1.1 = {
+		liege = e_mordor
+		holder = mouthofsauron
+		government = feudal_government
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+c_morannon = {
+	9032.4.17 = {
+		holder = lineisildur0
+		liege = d_watch_on_mordor
+		government = feudal_government
+	}
+	9035.10.5 = {
+		holder = lineofanarion5
+		liege = d_watch_on_mordor
+	}
+	9036.3.7 = {
+		holder = predolamroth5brother
+		liege = d_watch_on_mordor
+		change_development_level = 3
+	}
+	9212.2.12 = {
+		holder = lineostomir811
+	}
+	9428.12.12 = {
+		holder = lineofatanatar771
+	}
+	9599.9.9 = {
+		holder = lineofmanwedur11brother
+	}
+	9725.5.18 = {
+		holder = lineofbregor17brother
+	}
+	9844.4.1 = {
+		holder = lineofneithan17brother
+	}
+	10003.3.3 = {
+		holder = lineofulmondur21brother
+	}
+	10144.4.4 = {
+		holder = lineofegalmoth27brother
+	}
+	10288.8.18 = {
+		holder = linepinnathgelin404
+	}
+	10391.1.1 = {
+		holder = lineofsaeros27brother
+	}
+	10499.9.9 = {
+		holder = lineimloth21brother
+	}
+	10677.7.7 = {
+		holder = predolamroth24brother
+	}
+	10769.6.9 = {
+		holder = linelamedon3brother
+	}
+	10888.8.8 = {
+		holder = lineofhardang33brother
+	}
+	10944.4.27 = {
+		holder = dynasty_dor_giril47brother
+	}
+	10977.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+		liege = 0
+	}
+	11035.1.1 = {
+		holder = nazgul2
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 10
+	}
+	11777.7.7 = {
+		holder = hammerofsauron
+		liege = d_udun
+		government = feudal_government
+	}
+	11986.1.1 = {
+		liege = e_mordor
+		holder = mouthofsauron
+		government = feudal_government
+		change_development_level = 15
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+	}
+	12066.5.16 = {
+		holder = lineofmethur1
+		change_development_level = 3
+		liege = k_south_rhovanion
+	}
+	12099.3.11 = {
+		holder = lineofmethur3
+	}
+	12114.6.17 = {
+		holder = lineofmethur5
+	}
+	12160.8.8 = {
+		holder = lineofmethur7
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_udun = {
+	9032.4.17 = {
+		holder = lineisildur0
+		liege = d_watch_on_mordor
+		government = feudal_government
+	}
+	9035.10.5 = {
+		holder = lineofanarion5
+		liege = d_watch_on_mordor
+	}
+	9036.3.7 = {
+		holder = predolamroth5brother
+		liege = d_watch_on_mordor
+		change_development_level = 3
+	}
+	9212.2.12 = {
+		holder = lineostomir811
+	}
+	9428.12.12 = {
+		holder = lineofatanatar771
+	}
+	9599.9.9 = {
+		holder = lineofmanwedur11brother
+	}
+	9725.5.18 = {
+		holder = lineofbregor17brother
+	}
+	9844.4.1 = {
+		holder = lineofneithan17brother
+	}
+	10003.3.3 = {
+		holder = lineofulmondur21brother
+	}
+	10144.4.4 = {
+		holder = lineofegalmoth27brother
+	}
+	10288.8.18 = {
+		holder = linepinnathgelin404
+	}
+	10391.1.1 = {
+		holder = lineofsaeros27brother
+	}
+	10499.9.9 = {
+		holder = lineimloth21brother
+	}
+	10677.7.7 = {
+		holder = predolamroth24brother
+	}
+	10769.6.9 = {
+		holder = linelamedon3brother
+	}
+	10888.8.8 = {
+		holder = lineofhardang33brother
+	}
+	10944.4.27 = {
+		holder = dynasty_dor_giril47brother
+	}
+	10977.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+		liege = 0
+	}
+	11035.1.1 = {
+		holder = nazgul2
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 6
+	}
+	11777.7.7 = {
+		holder = ghashhaiorc1
+		liege = d_udun
+		government = orcish_government
+	}
+	11986.1.1 = {
+		liege = e_mordor
+		holder = mouthofsauron
+		government = feudal_government
+		change_development_level = 13
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_durthang = {
+	9032.4.17 = {
+		holder = lineisildur0
+		liege = d_watch_on_mordor
+		government = feudal_government
+	}
+	9035.10.5 = {
+		holder = lineofanarion5
+		liege = d_watch_on_mordor
+	}
+	9036.3.7 = {
+		holder = predolamroth5brother
+		liege = d_watch_on_mordor
+		change_development_level = 3
+	}
+	9212.2.12 = {
+		holder = lineostomir811
+	}
+	9428.12.12 = {
+		holder = lineofatanatar771
+	}
+	9599.9.9 = {
+		holder = lineofmanwedur11brother
+	}
+	9725.5.18 = {
+		holder = lineofbregor17brother
+	}
+	9844.4.1 = {
+		holder = lineofneithan17brother
+	}
+	10003.3.3 = {
+		holder = lineofulmondur21brother
+	}
+	10144.4.4 = {
+		holder = lineofegalmoth27brother
+	}
+	10288.8.18 = {
+		holder = linepinnathgelin404
+	}
+	10391.1.1 = {
+		holder = lineofsaeros27brother
+	}
+	10499.9.9 = {
+		holder = lineimloth21brother
+	}
+	10677.7.7 = {
+		holder = predolamroth24brother
+	}
+	10769.6.9 = {
+		holder = linelamedon3brother
+	}
+	10888.8.8 = {
+		holder = lineofhardang33brother
+	}
+	10944.4.27 = {
+		holder = dynasty_dor_giril47brother
+	}
+	10977.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+		liege = 0
+	}
+	11035.1.1 = {
+		holder = nazgul2
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 8
+	}
+	11777.7.7 = {
+		holder = ghashhaiorc2
+		liege = d_udun
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11871.1.1 = {
+		holder = strongorc3
+		change_development_level = 10
+		liege = e_mordor
+		government = orcish_government
+	}
+	12033.1.1 = {
+		liege = d_udun
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_barad_dur = {
+	6592.1.1 = {
+		holder = lineofsauron
+	}
+	8853.1.1 = {
+		holder = 0
+	}
+	8911.1.1 = {
+		holder = lineofsauron
+	}
+	9033.1.1 = {
+		holder = 0
+	}
+	11035.1.1 = {
+		holder = nazgul5
+		liege = k_morgul
+	}
+	11777.7.7 = {
+		holder = towerofsauron
+		liege = k_gorgoroth
+		government = feudal_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11974.9.1 = {
+		holder = lineofsauron
+		liege = 0
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+c_barad_dur = {
+	6592.1.1 = {
+		holder = lineofsauron
+	}
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul5
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 4
+	}
+	11777.7.7 = {
+		holder = towerofsauron
+		liege = d_barad_dur
+		government = feudal_government
+	}
+	11974.9.1 = {
+		holder = lineofsauron
+		liege = 0
+		change_development_level = 27
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_orodruin = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul5
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 4
+	}
+	11777.7.7 = {
+		holder = towerofsauron
+		liege = d_barad_dur
+		government = feudal_government
+	}
+	12032.1.1 = {
+		holder = lineofsauron
+		liege = 0
+		change_development_level = 12
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_mordath = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul5
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 4
+	}
+	11777.7.7 = {
+		holder = morlughaiorc1
+		liege = d_barad_dur
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	12032.1.1 = {
+		holder = lineofsauron
+		liege = 0
+		change_development_level = 5
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_mabri_ghash = {
+	12032.1.1 = {
+		holder = lineofsauron
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+c_baugatsor_i_sauron = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul5
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 3
+	}
+	11777.7.7 = {
+		holder = morlughaiorc2
+		liege = d_barad_dur
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	12032.1.1 = {
+		holder = lineofsauron
+		liege = 0
+		change_development_level = 5
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_daelanc = {
+	12032.1.1 = {
+		holder = lineofsauron
+		change_development_level = 5
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+b_zayarzot = {
+	12032.1.1 = {
+		holder = lineofsauron
+		change_development_level = 5
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+d_ephel_duath = {
+	11035.1.1 = {
+		holder = nazgul1
+	}
+	11800.1.1 = {
+		holder = nazgul1
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+c_cirith_ungol = {
+	9032.4.17 = {
+		holder = lineisildur0
+		liege = d_watch_on_mordor
+		government = feudal_government
+	}
+	9035.10.5 = {
+		holder = lineofanarion5
+		liege = d_watch_on_mordor
+	}
+	9036.3.7 = {
+		holder = predolamroth5brother
+		liege = d_watch_on_mordor
+		change_development_level = 3
+	}
+	9212.2.12 = {
+		holder = lineostomir811
+	}
+	9428.12.12 = {
+		holder = lineofatanatar771
+	}
+	9599.9.9 = {
+		holder = lineofmanwedur11brother
+	}
+	9725.5.18 = {
+		holder = lineofbregor17brother
+	}
+	9844.4.1 = {
+		holder = lineofneithan17brother
+	}
+	10003.3.3 = {
+		holder = lineofulmondur21brother
+	}
+	10144.4.4 = {
+		holder = lineofegalmoth27brother
+	}
+	10288.8.18 = {
+		holder = linepinnathgelin404
+	}
+	10391.1.1 = {
+		holder = lineofsaeros27brother
+	}
+	10499.9.9 = {
+		holder = lineimloth21brother
+	}
+	10677.7.7 = {
+		holder = predolamroth24brother
+	}
+	10769.6.9 = {
+		holder = linelamedon3brother
+	}
+	10888.8.8 = {
+		holder = lineofhardang33brother
+	}
+	10944.4.27 = {
+		holder = dynasty_dor_giril47brother
+	}
+	10977.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+		liege = 0
+	}
+	11035.1.1 = {
+		holder = nazgul1
+		liege = k_morgul
+		change_development_level = 9
+		government = feudal_government
+	}
+	11871.1.1 = {
+		holder = weakorc13
+		change_development_level = 12
+		liege = d_ephel_duath
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	12052.3.25 = {
+		holder = lineofyrceithar1
+		change_development_level = 3
+		liege = k_ithilien
+		government = feudal_government
+	}
+	12082.4.3 = {
+		holder = lineofyrceithar3
+	}
+	12120.7.6 = {
+		holder = lineofyrceithar5
+	}
+	12151.7.1 = {
+		holder = lineofyrceithar7
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_lhingris = {
+	9032.4.17 = {
+		holder = lineisildur0
+		liege = d_watch_on_mordor
+		government = feudal_government
+	}
+	9035.10.5 = {
+		holder = lineofanarion5
+		liege = d_watch_on_mordor
+	}
+	9036.3.7 = {
+		holder = predolamroth5brother
+		liege = d_watch_on_mordor
+		change_development_level = 3
+	}
+	9212.2.12 = {
+		holder = lineostomir811
+	}
+	9428.12.12 = {
+		holder = lineofatanatar771
+	}
+	9599.9.9 = {
+		holder = lineofmanwedur11brother
+	}
+	9725.5.18 = {
+		holder = lineofbregor17brother
+	}
+	9844.4.1 = {
+		holder = lineofneithan17brother
+	}
+	10003.3.3 = {
+		holder = lineofulmondur21brother
+	}
+	10144.4.4 = {
+		holder = lineofegalmoth27brother
+	}
+	10288.8.18 = {
+		holder = linepinnathgelin404
+	}
+	10391.1.1 = {
+		holder = lineofsaeros27brother
+	}
+	10499.9.9 = {
+		holder = lineimloth21brother
+	}
+	10677.7.7 = {
+		holder = predolamroth24brother
+	}
+	10769.6.9 = {
+		holder = linelamedon3brother
+	}
+	10888.8.8 = {
+		holder = lineofhardang33brother
+	}
+	10944.4.27 = {
+		holder = dynasty_dor_giril47brother
+	}
+	10977.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+		liege = 0
+	}
+	11035.1.1 = {
+		holder = nazgul3
+		liege = k_morgul
+		change_development_level = 3
+		government = feudal_government
+	}
+	11777.7.7 = {
+		holder = ungurhaiorc1
+		liege = d_ephel_duath
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11871.1.1 = {
+		holder = strongorc3
+		change_development_level = 6
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_kam_lagurz = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul3
+		liege = k_morgul
+		change_development_level = 4
+		government = feudal_government
+	}
+	11777.7.7 = {
+		holder = ungurhaiorc2
+		liege = d_ephel_duath
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11996.1.1 = {
+		holder = strongorc13
+		change_development_level = 6
+		government = orcish_government
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_perth_ulmyn = {
+	11035.1.1 = {
+		holder = nazgul6
+		liege = k_morgul
+	}
+	11777.7.7 = {
+		holder = murdurhaiorc1
+		liege = k_morgul
+		government = orcish_government
+	}
+	11838.1.1 = {
+		holder = 0
+	}
+}
+c_barad_wath = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul6
+		liege = k_morgul
+		change_development_level = 7
+		government = feudal_government
+	}
+	11777.7.7 = {
+		holder = murdurhaiorc1
+		liege = d_perth_ulmyn
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11838.1.1 = {
+		holder = strongorc2
+		change_development_level = 10
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_lugashbur = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul6
+		liege = k_morgul
+		change_development_level = 4
+		government = feudal_government
+	}
+	11777.7.7 = {
+		holder = luftutaumhaiorc1
+		liege = d_perth_ulmyn
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11989.1.1 = {
+		change_development_level = 6
+		holder = strongorc2
+		government = orcish_government
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_dath_nethryn = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul6
+		liege = k_morgul
+		change_development_level = 2
+		government = feudal_government
+	}
+	11777.7.7 = {
+		holder = luftutaumhaiorc2
+		liege = d_perth_ulmyn
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11838.1.1 = {
+		holder = weakorc9
+		change_development_level = 3
+		government = orcish_government
+	}
+	11974.1.1 = {
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_mulburz = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul6
+		liege = k_morgul
+		change_development_level = 2
+		government = feudal_government
+	}
+	11777.7.7 = {
+		holder = murdurhaiorc1
+		liege = d_perth_ulmyn
+		government = orcish_government
+	}
+	11977.1.1 = {
+		holder = weakorc5
+		change_development_level = 3
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	12033.1.1 = {
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_gaer_durlith = {
+	11035.1.1 = {
+		holder = nazgul8
+		liege = k_morgul
+	}
+	11838.1.1 = {
+		holder = 0
+	}
+	11762.2.11 = {
+		holder = lineofabarzagar37brother
+		liege = k_gorgoroth
+		government = feudal_government
+	}
+	11849.9.8 = {
+		holder = 0
+	}
+	12052.3.25 = {
+		holder = 0
+	}
+}
+c_minas_durlith = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul8
+		liege = k_morgul
+		change_development_level = 4
+		government = feudal_government
+	}
+	11762.2.11 = {
+		holder = lineofabarzagar37brother
+		liege = d_gaer_durlith
+		change_development_level = 9
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	12000.1.1 = {
+		holder = weakorc2
+		change_development_level = 5
+		liege = e_mordor
+		government = orcish_government
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_seregost = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10264.5.2 = {
+		holder = lineninkai1
+		government = orcish_government
+		change_development_level = 4
+	}
+	10349.9.7 = {
+		holder = lineninkai3
+	}
+	10354.4.1 = {
+		holder = lineninkai5
+	}
+	10370.10.2 = {
+		holder = lineninkai7
+	}
+	10402.2.24 = {
+		holder = lineninkai9
+	}
+	11035.1.1 = {
+		holder = nazgul8
+		liege = k_morgul
+		change_development_level = 7
+		government = feudal_government
+	}
+	11762.2.11 = {
+		holder = lineofabarzagar37brother
+		liege = d_gaer_durlith
+		change_development_level = 9
+	}
+	12014.1.1 = {
+		holder = weakorc3
+		change_development_level = 10
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	12033.1.1 = {
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_kirithgal = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul8
+		liege = k_morgul
+		change_development_level = 3
+		government = feudal_government
+	}
+	11777.7.7 = {
+		holder = murdurhaiorc2
+		liege = d_gaer_durlith
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11959.1.1 = {
+		holder = weakorc4
+		change_development_level = 4
+		government = orcish_government
+	}
+	11974.1.1 = {
+		liege = e_mordor
+	}
+	12033.1.1 = {
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_rhunen_ered_lithui = {
+	11035.1.1 = {
+		holder = nazgul9
+		liege = k_morgul
+	}
+	11777.7.7 = {
+		holder = handofsauron
+		liege = k_gorgoroth
+		government = feudal_government
+	}
+	11838.1.1 = {
+		holder = 0
+	}
+}
+c_agarnaith = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10221.1.10 = {
+		holder = linekorag1
+		change_development_level = 2
+		government = orcish_government
+	}
+	10267.5.18 = {
+		holder = linekorag3
+	}
+	10306.7.8 = {
+		holder = linekorag5
+	}
+	10337.5.22 = {
+		holder = linekorag7
+	}
+	10380.2.4 = {
+		holder = linekorag10
+	}
+	11035.1.1 = {
+		holder = nazgul9
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 3
+	}
+	11777.7.7 = {
+		holder = handofsauron
+		liege = d_rhunen_ered_lithui
+		government = feudal_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11916.1.1 = {
+		holder = strongorc1
+		change_development_level = 5
+		government = orcish_government
+	}
+	11974.1.1 = {
+		liege = e_mordor
+	}
+	12033.1.1 = {
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_lugulbanda = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10221.1.10 = {
+		holder = linekorag1
+		change_development_level = 2
+		government = orcish_government
+	}
+	10267.5.18 = {
+		holder = linekorag3
+	}
+	10306.7.8 = {
+		holder = linekorag5
+	}
+	10337.5.22 = {
+		holder = linekorag7
+	}
+	10380.2.4 = {
+		holder = linekorag9
+	}
+	11035.1.1 = {
+		holder = nazgul9
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 3
+	}
+	11777.7.7 = {
+		holder = ruhaiorc1
+		liege = d_rhunen_ered_lithui
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11916.1.1 = {
+		holder = strongorc1
+		change_development_level = 4
+	}
+	12033.1.1 = {
+		liege = e_mordor
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bash = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul9
+		liege = k_morgul
+		government = feudal_government
+		change_development_level = 3
+	}
+	11777.7.7 = {
+		holder = ruhaiorc2
+		liege = d_rhunen_ered_lithui
+		government = orcish_government
+		effect = {
+			set_mordor_orc_vassals_contracts = yes
+		}
+	}
+	11979.1.1 = {
+		holder = weakorc1
+		change_development_level = 4
+		liege = e_mordor
+		government = orcish_government
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+k_nurn = {
+	10240.1.1 = {
+		holder = lineurdrath1
+		government = clan_government
+	}
+	10311.4.7 = {
+		holder = lineurdrath3
+		government = clan_government
+	}
+	10338.1.1 = {
+		holder = lineurdrath7
+	}
+	10351.1.1 = {
+		holder = linemashak3
+	}
+	10361.11.1 = {
+		holder = linecaran3
+	}
+	10381.3.15 = {
+		holder = linemashak5
+	}
+	10381.3.16 = {
+		holder = linethaurband3
+	}
+	10800.3.20 = {
+		holder = lineadro1
+		change_development_level = 16
+		government = clan_government
+		effect = {
+			holder = {
+				add_realm_law = crown_authority_3
+			}
+		}
+	}
+	10876.11.12 = {
+		holder = lineadro3
+	}
+	10902.4.2 = {
+		holder = lineadro5
+	}
+	10904.7.12 = {
+		holder = lineadro7
+	}
+	10987.7.5 = {
+		holder = lineadro11
+	}
+	11010.1.1 = {
+		holder = lineofskakali1
+	}
+	11020.1.1 = {
+		holder = lineofskakali3
+	}
+	11035.1.1 = {
+		liege = e_mordor
+	}
+	11087.7.17 = {
+		holder = linenikalad1
+	}
+	11111.5.13 = {
+		holder = linenikalad3
+	}
+	11145.11.3 = {
+		holder = linenikalad5
+	}
+	11193.11.3 = {
+		holder = linenikalad7
+	}
+	11218.12.18 = {
+		holder = linenikalad9
+	}
+	11242.1.16 = {
+		holder = linenikalad11
+	}
+	11292.4.23 = {
+		holder = linenikalad13
+	}
+	11295.1.1 = {
+		holder = lineibo21
+	}
+	11333.4.26 = {
+		holder = lineibo25
+	}
+	11384.12.19 = {
+		holder = lineibo27
+	}
+	11410.5.21 = {
+		holder = lineibo29
+	}
+	11456.6.14 = {
+		holder = lineibo31
+	}
+	11478.12.10 = {
+		holder = lineibo33
+	}
+	11537.11.22 = {
+		holder = lineibo35
+	}
+	11550.11.27 = {
+		holder = lineibo37
+	}
+	11598.5.5 = {
+		holder = lineibo39
+	}
+	11604.4.24 = {
+		holder = lineibo41
+	}
+	11650.4.17 = {
+		holder = lineibo43
+	}
+	11681.4.10 = {
+		holder = lineofarki11
+		liege = e_mordor
+	}
+	11709.11.10 = {
+		holder = lineofarki13
+	}
+	11736.3.10 = {
+		holder = lineofarki15
+	}
+	11770.12.19 = {
+		holder = lineofarki17
+	}
+	11784.10.16 = {
+		holder = lineofarki19
+	}
+	11815.4.13 = {
+		holder = lineofarki21
+		liege = e_mordor
+	}
+	11841.12.25 = {
+		holder = lineofarki25
+	}
+	11903.9.21 = {
+		holder = lineofarki27
+	}
+	11930.6.25 = {
+		holder = lineofarki29
+	}
+	11961.7.16 = {
+		holder = lineofarki31
+	}
+	11990.6.6 = {
+		holder = lineofarki33
+	}
+	12025.2.12 = {
+		holder = lineofarki35
+	}
+	12041.3.4 = {
+		holder = lineofarki37
+	}
+	12052.3.25 = {
+		holder = lineofkidjun1
+		government = oligarchy_government
+		succession_laws = {
+			oligarchic_elective_succession_law
+		}
+	}
+	12076.6.20 = {
+		holder = lineofkidjun3
+	}
+	12110.5.22 = {
+		holder = lineofkidjun5
+	}
+	12141.7.2 = {
+		holder = lineofkidjun7
+	}
+}
+d_nurn = {
+	10300.1.1 = {
+		holder = lineurdrath3
+		liege = k_nurn
+		government = clan_government
+	}
+	10338.1.1 = {
+		holder = lineurdrath7
+	}
+	10351.1.1 = {
+		holder = linemashak3
+	}
+	10352.1.1 = {
+		liege = 0
+	}
+	10361.11.1 = {
+		holder = linemashak5
+	}
+	10381.3.16 = {
+		holder = linethaurband3
+		liege = k_nurn
+		government = oligarchy_government
+		succession_laws = {
+			oligarchic_elective_succession_law
+		}
+	}
+	10800.3.20 = {
+		holder = lineadro1
+	}
+	10876.11.12 = {
+		holder = lineadro3
+	}
+	10902.4.2 = {
+		holder = lineadro5
+	}
+	10904.7.12 = {
+		holder = lineadro7
+	}
+	10987.7.5 = {
+		holder = lineadro11
+	}
+	11034.1.24 = {
+		holder = lineadro13
+	}
+	11035.1.1 = {
+		liege = k_morgul
+	}
+	11081.8.11 = {
+		holder = lineovon1
+	}
+	11126.7.16 = {
+		holder = lineovon3
+	}
+	11185.11.27 = {
+		holder = lineovon5
+	}
+	11227.12.20 = {
+		holder = lineovon7
+	}
+	11242.1.9 = {
+		holder = lineovon9
+	}
+	11272.1.22 = {
+		holder = lineovon11
+	}
+	11313.4.19 = {
+		holder = lineovon13
+	}
+	11355.3.28 = {
+		holder = lineovon15
+	}
+	11360.11.19 = {
+		holder = lineovon17
+	}
+	11426.6.10 = {
+		holder = lineovon19
+	}
+	11442.8.4 = {
+		holder = lineovon21
+	}
+	11456.6.14 = {
+		holder = lineibo31
+	}
+	11478.12.10 = {
+		holder = lineibo33
+	}
+	11537.11.22 = {
+		holder = lineibo35
+	}
+	11550.11.27 = {
+		holder = lineofarki1
+	}
+	11576.4.18 = {
+		holder = lineofarki5
+	}
+	11606.2.3 = {
+		holder = lineofarki7
+	}
+	11625.5.7 = {
+		holder = lineofarki9
+	}
+	11666.5.9 = {
+		holder = lineofarki11
+	}
+	11709.11.10 = {
+		holder = lineofarki13
+	}
+	11736.3.10 = {
+		holder = lineofarki15
+	}
+	11770.12.19 = {
+		holder = lineofarki17
+	}
+	11784.10.16 = {
+		holder = lineofarki19
+	}
+	11815.4.13 = {
+		holder = lineofarki21
+		liege = e_mordor
+	}
+	11841.12.25 = {
+		holder = lineofarki25
+	}
+	11903.9.21 = {
+		holder = lineofarki27
+	}
+	11930.6.25 = {
+		holder = lineofarki29
+	}
+	11961.7.16 = {
+		holder = lineofarki31
+	}
+	11990.6.6 = {
+		holder = lineofarki33
+	}
+	12025.2.12 = {
+		holder = lineofarki35
+	}
+	12041.3.4 = {
+		holder = lineofarki37
+	}
+	12052.3.25 = {
+		holder = lineofkidjun1
+		government = oligarchy_government
+		succession_laws = {
+			oligarchic_elective_succession_law
+		}
+	}
+	12076.6.20 = {
+		holder = lineofkidjun3
+	}
+	12110.5.22 = {
+		holder = lineofkidjun5
+	}
+	12141.7.2 = {
+		holder = lineofkidjun7
+	}
+}
+
+
+
+
+c_gurthrant = {
+	10000.1.1 = {
+		change_development_level = 11
+	}
+	10300.1.1 = {
+		holder = lineurdrath3
+	}
+	10338.1.1 = {
+		holder = lineurdrath7
+	}
+	10351.1.1 = {
+		holder = linemashak3
+	}
+	10361.11.1 = {
+		holder = linemashak5
+	}
+	10381.3.16 = {
+		holder = linethaurband3
+	}
+	11492.8.25 = {
+		holder = lineofarki1
+		change_development_level = 11
+		liege = d_nurn
+	}
+	11576.4.18 = {
+		holder = lineofarki5
+	}
+	11606.2.3 = {
+		holder = lineofarki7
+	}
+	11625.5.7 = {
+		holder = lineofarki9
+	}
+	11666.5.9 = {
+		holder = lineofarki11
+	}
+	11709.11.10 = {
+		holder = lineofarki13
+	}
+	11736.3.10 = {
+		holder = lineofarki15
+	}
+	11770.12.19 = {
+		holder = lineofarki17
+	}
+	11784.10.16 = {
+		holder = lineofarki19
+	}
+	11815.4.13 = {
+		holder = lineofarki21
+	}
+	11841.12.25 = {
+		holder = lineofarki25
+	}
+	11903.9.21 = {
+		holder = lineofarki27
+	}
+	11930.6.25 = {
+		holder = lineofarki29
+	}
+	11961.7.16 = {
+		holder = lineofarki31
+	}
+	11990.6.6 = {
+		holder = lineofarki33
+	}
+	12025.2.12 = {
+		holder = lineofarki35
+	}
+	12041.3.4 = {
+		holder = lineofarki37
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_rul = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10277.3.17 = {
+		holder = linemorakur1
+		change_development_level = 4
+		government = orcish_government
+	}
+	10348.12.10 = {
+		holder = linemorakur3
+	}
+	10380.5.17 = {
+		holder = linemorakur5
+	}
+	10390.2.17 = {
+		holder = linemorakur7
+	}
+	11035.1.1 = {
+		holder = nazgul4
+		liege = d_maegond
+		government = feudal_government
+		change_development_level = 3
+	}
+	11777.7.7 = {
+		holder = murdurhaiorc3
+		liege = d_ghurzun
+		government = orcish_government
+	}
+	11869.1.1 = {
+		holder = strongorc4
+		change_development_level = 8
+		government = orcish_government
+	}
+	11974.1.1 = {
+		liege = e_mordor
+	}
+	12033.1.1 = {
+		liege = k_nurn
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12088.5.9 = {
+		holder = lineofkidjun7
+		change_development_level = 7
+		government = oligarchy_government
+		succession_laws = {
+			oligarchic_elective_succession_law
+		}
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_maegond = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul4
+		liege = d_maegond
+		government = feudal_government
+		change_development_level = 3
+	}
+	11777.7.7 = {
+		holder = murdurhaiorc4
+		liege = d_maegond
+		government = orcish_government
+	}
+	11891.1.1 = {
+		holder = strongorc5
+		change_development_level = 6
+		government = orcish_government
+	}
+	12033.1.1 = {
+		liege = k_nurn
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12057.9.13 = {
+		holder = lineofkidjun7
+		change_development_level = 4
+		government = oligarchy_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_caran = {
+	10300.1.1 = {
+		holder = linecaran1
+		liege = k_nurn
+		government = clan_government
+	}
+	10339.1.1 = {
+		holder = linecaran3
+	}
+	10381.3.15 = {
+		holder = linecaran5
+		liege = 0
+	}
+	11035.1.1 = {
+		liege = k_nurn
+	}
+	11056.2.15 = {
+		holder = lineovon1
+		government = clan_government
+	}
+	11126.7.16 = {
+		holder = lineovon3
+	}
+	11185.11.27 = {
+		holder = lineovon5
+	}
+	11227.12.20 = {
+		holder = lineovon7
+	}
+	11242.1.9 = {
+		holder = lineovon9
+	}
+	11272.1.22 = {
+		holder = lineovon11
+	}
+	11313.4.19 = {
+		holder = lineovon13
+	}
+	11355.3.28 = {
+		holder = lineovon15
+	}
+	11360.11.19 = {
+		holder = lineovon17
+	}
+	11426.6.10 = {
+		holder = lineovon19
+	}
+	11442.8.4 = {
+		holder = lineovon21
+	}
+	11470.8.9 = {
+		holder = lineovon23
+	}
+	11519.1.15 = {
+		holder = lineovon25
+	}
+	11550.4.12 = {
+		holder = lineovon27
+	}
+	11590.1.4 = {
+		holder = lineovon29
+	}
+	11626.6.24 = {
+		holder = lineovon31
+	}
+	11658.6.7 = {
+		holder = lineovon33
+	}
+	11688.7.3 = {
+		holder = lineovon35
+	}
+	11712.5.21 = {
+		holder = lineovon37
+	}
+	11719.3.14 = {
+		holder = lineovon39
+	}
+	11763.5.11 = {
+		holder = lineovon41
+	}
+	11799.5.1 = {
+		holder = lineovon43
+	}
+	11815.12.12 = {
+		liege = k_nurn
+	}
+	11827.1.7 = {
+		holder = lineovon45
+	}
+	11865.11.20 = {
+		holder = lineovon47
+	}
+	11907.12.21 = {
+		holder = lineovon49
+	}
+	11950.7.2 = {
+		holder = lineovon51
+	}
+	11985.3.9 = {
+		holder = lineovon53
+	}
+	11998.8.14 = {
+		holder = lineovon55
+		liege = k_nurn
+	}
+	12044.8.25 = {
+		holder = lineovon58
+	}
+	12056.10.13 = {
+		holder = lineovon62
+	}
+}
+c_nurgost = {
+	10300.1.1 = {
+		holder = linecaran1
+		liege = k_nurn
+		government = clan_government
+	}
+	10339.1.1 = {
+		holder = linecaran3
+	}
+	10381.3.15 = {
+		holder = linecaran5
+		change_development_level = 11
+		liege = 0
+	}
+	11056.2.15 = {
+		holder = lineovon1
+		government = clan_government
+		liege = k_nurn
+		change_development_level = 11
+	}
+	11126.7.16 = {
+		holder = lineovon3
+	}
+	11185.11.27 = {
+		holder = lineovon5
+	}
+	11227.12.20 = {
+		holder = lineovon7
+	}
+	11242.1.9 = {
+		holder = lineovon9
+	}
+	11272.1.22 = {
+		holder = lineovon11
+	}
+	11313.4.19 = {
+		holder = lineovon13
+	}
+	11355.3.28 = {
+		holder = lineovon15
+	}
+	11360.11.19 = {
+		holder = lineovon17
+	}
+	11426.6.10 = {
+		holder = lineovon19
+	}
+	11442.8.4 = {
+		holder = lineovon21
+	}
+	11470.8.9 = {
+		holder = lineovon23
+	}
+	11519.1.15 = {
+		holder = lineovon25
+	}
+	11550.4.12 = {
+		holder = lineovon27
+	}
+	11590.1.4 = {
+		holder = lineovon29
+	}
+	11626.6.24 = {
+		holder = lineovon31
+	}
+	11658.6.7 = {
+		holder = lineovon33
+	}
+	11688.7.3 = {
+		holder = lineovon35
+	}
+	11712.5.21 = {
+		holder = lineovon37
+	}
+	11719.3.14 = {
+		holder = lineovon39
+	}
+	11763.5.11 = {
+		holder = lineovon41
+	}
+	11799.5.1 = {
+		holder = lineovon43
+	}
+	11827.1.7 = {
+		holder = lineovon45
+	}
+	11865.11.20 = {
+		holder = lineovon47
+	}
+	11907.12.21 = {
+		holder = lineovon49
+	}
+	11950.7.2 = {
+		holder = lineovon51
+	}
+	11985.3.9 = {
+		holder = lineovon53
+	}
+	11998.8.14 = {
+		holder = lineovon55
+	}
+	12044.8.25 = {
+		holder = lineovon58
+	}
+	12056.10.13 = {
+		holder = lineovon62
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_snagaband = {
+	10300.1.1 = {
+		holder = linecaran1
+		liege = k_nurn
+		government = clan_government
+	}
+	10339.1.1 = {
+		holder = linecaran3
+	}
+	10381.3.15 = {
+		holder = linecaran5
+		change_development_level = 7
+		liege = 0
+	}
+	11777.7.7 = {
+		holder = burgulhaiorc1
+		liege = d_ghurzun
+		government = orcish_government
+		change_development_level = 6
+	}
+	11985.1.1 = {
+		holder = strongorc4
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12127.6.20 = {
+		holder = lineofkidjun7
+		change_development_level = 5
+		government = oligarchy_government
+		succession_laws = {
+			oligarchic_elective_succession_law
+		}
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_caran = {
+	10300.1.1 = {
+		holder = linecaran1
+		liege = d_caran
+		government = clan_government
+		change_development_level = 10
+	}
+	10339.1.1 = {
+		holder = linecaran3
+	}
+	10381.3.15 = {
+		holder = linecaran5
+	}
+	11056.2.15 = {
+		holder = lineovon1
+		government = clan_government
+		liege = k_nurn
+		change_development_level = 10
+	}
+	11126.7.16 = {
+		holder = lineovon3
+	}
+	11185.11.27 = {
+		holder = lineovon5
+	}
+	11227.12.20 = {
+		holder = lineovon7
+	}
+	11242.1.9 = {
+		holder = lineovon9
+	}
+	11272.1.22 = {
+		holder = lineovon11
+	}
+	11313.4.19 = {
+		holder = lineovon13
+	}
+	11355.3.28 = {
+		holder = lineovon15
+	}
+	11360.11.19 = {
+		holder = lineovon17
+	}
+	11426.6.10 = {
+		holder = lineovon19
+	}
+	11442.8.4 = {
+		holder = lineovon21
+	}
+	11470.8.9 = {
+		holder = lineovon23
+	}
+	11519.1.15 = {
+		holder = lineovon25
+	}
+	11550.4.12 = {
+		holder = lineovon27
+	}
+	11590.1.4 = {
+		holder = lineovon29
+	}
+	11626.6.24 = {
+		holder = lineovon31
+	}
+	11658.6.7 = {
+		holder = lineovon33
+	}
+	11688.7.3 = {
+		holder = lineovon35
+	}
+	11712.5.21 = {
+		holder = lineovon37
+	}
+	11719.3.14 = {
+		holder = lineovon39
+	}
+	11763.5.11 = {
+		holder = lineovon41
+	}
+	11799.5.1 = {
+		holder = lineovon43
+	}
+	11827.1.7 = {
+		holder = lineovon45
+	}
+	11865.11.20 = {
+		holder = lineovon47
+	}
+	11907.12.21 = {
+		holder = lineovon49
+	}
+	11950.7.2 = {
+		holder = lineovon51
+	}
+	11985.3.9 = {
+		holder = lineovon53
+	}
+	11998.8.14 = {
+		holder = lineovon55
+	}
+	12044.8.25 = {
+		holder = lineovon58
+	}
+	12056.10.13 = {
+		holder = lineovon62
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+b_thrakan = {
+	10300.1.1 = {
+		holder = linecaran1
+	}
+	10339.1.1 = {
+		holder = linecaran3
+	}
+	10381.3.15 = {
+		holder = linecaran5
+	}
+	11998.8.14 = {
+		holder = lineovon55
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+d_maegond = {
+	10269.12.2 = {
+		holder = linefilukh1
+		government = orcish_government
+	}
+	10298.4.18 = {
+		holder = linefilukh3
+	}
+	10377.11.8 = {
+		holder = linefilukh5
+	}
+	10380.9.18 = {
+		holder = linefilukh7
+	}
+	10450.7.22 = {
+		holder = 0
+	}
+	11035.1.1 = {
+		holder = nazgul4
+		liege = k_morgul
+	}
+	11777.7.7 = {
+		holder = maraudhaiorc2
+		liege = k_morgul
+		government = orcish_government
+	}
+	11815.4.13 = {
+		holder = lineofarki21
+		liege = k_nurn
+	}
+	11841.12.25 = {
+		holder = lineofarki25
+	}
+	11903.9.21 = {
+		holder = lineofarki27
+	}
+	11930.6.25 = {
+		holder = lineofarki29
+	}
+	11961.7.16 = {
+		holder = lineofarki31
+	}
+	11990.6.6 = {
+		holder = lineofarki33
+	}
+	12025.2.12 = {
+		holder = lineofarki35
+	}
+	12041.3.4 = {
+		holder = lineofarki37
+	}
+}
+
+
+c_wrasfotak = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10211.1.1 = {
+		government = feudal_government
+	}
+	10382.1.1 = {
+		holder = lineofskardi1
+		change_development_level = 10
+	}
+	11035.1.1 = {
+		holder = nazgul4
+		liege = d_maegond
+		government = feudal_government
+		change_development_level = 3
+	}
+	11777.7.7 = {
+		holder = maraudhaiorc2
+		liege = d_maegond
+		government = orcish_government
+	}
+	11891.1.1 = {
+		holder = strongorc5
+		liege = d_maegond
+		change_development_level = 5
+	}
+	12060.8.12 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12170.4.3 = {
+		holder = lineofkidjun7
+		change_development_level = 4
+		government = oligarchy_government
+		succession_laws = {
+			oligarchic_elective_succession_law
+		}
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+d_lithlad = {
+	10351.1.1 = {
+		holder = linemashak3
+		liege = k_nurn
+		government = clan_government
+	}
+	10352.1.1 = {
+		liege = 0
+	}
+	10361.11.1 = {
+		holder = linemashak5
+	}
+	10381.3.16 = {
+		holder = linemashak6
+		liege = 0
+	}
+	11010.1.1 = {
+		holder = lineofskakali1
+	}
+	11020.1.1 = {
+		holder = lineofskakali3
+	}
+	11035.1.1 = {
+		liege = k_nurn
+		government = clan_government
+	}
+	11087.7.17 = {
+		holder = linenikalad1
+	}
+	11111.5.13 = {
+		holder = linenikalad3
+	}
+	11145.11.3 = {
+		holder = linenikalad5
+	}
+	11193.11.3 = {
+		holder = linenikalad7
+	}
+	11218.12.18 = {
+		holder = linenikalad9
+	}
+	11242.1.16 = {
+		holder = linenikalad11
+	}
+	11292.4.23 = {
+		holder = linenikalad13
+	}
+	11295.1.1 = {
+		holder = lineibo21
+	}
+	11333.4.26 = {
+		holder = lineibo25
+	}
+	11384.12.19 = {
+		holder = lineibo27
+	}
+	11410.5.21 = {
+		holder = lineibo29
+	}
+	11456.6.14 = {
+		holder = lineibo31
+	}
+	11478.12.10 = {
+		holder = lineibo33
+	}
+	11537.11.22 = {
+		holder = lineibo35
+	}
+	11550.11.27 = {
+		holder = lineaketh1
+	}
+	11572.2.7 = {
+		holder = lineaketh3
+	}
+	11646.2.18 = {
+		holder = lineaketh5
+	}
+	11690.3.23 = {
+		holder = lineaketh9
+	}
+	11725.11.27 = {
+		holder = lineaketh11
+	}
+	11763.12.3 = {
+		holder = lineaketh13
+	}
+	11805.11.1 = {
+		holder = lineaketh15
+	}
+	11815.12.12 = {
+		liege = k_nurn
+	}
+	11841.8.5 = {
+		holder = lineaketh17
+	}
+	11894.3.27 = {
+		holder = lineikhon1
+	}
+	11925.2.3 = {
+		holder = lineikhon3
+	}
+	11939.9.10 = {
+		holder = lineikhon5
+	}
+	11987.3.21 = {
+		holder = lineikhon7
+	}
+	12033.11.22 = {
+		holder = lineikhon11
+	}
+	12061.1.7 = {
+		holder = lineikhon13
+	}
+}
+
+c_amnash = {
+	10351.1.1 = {
+		holder = linemashak3
+		liege = 0
+		government = clan_government
+		change_development_level = 9
+	}
+	10361.11.1 = {
+		holder = linemashak5
+	}
+	10381.3.16 = {
+		holder = lineamnashplaceholder
+	}
+	11295.1.1 = {
+		holder = lineibo21
+		change_development_level = 8
+	}
+	11333.4.26 = {
+		holder = lineibo25
+	}
+	11384.12.19 = {
+		holder = lineibo27
+	}
+	11410.5.21 = {
+		holder = lineibo29
+	}
+	11456.6.14 = {
+		holder = lineibo31
+	}
+	11478.12.10 = {
+		holder = lineibo33
+	}
+	11537.11.22 = {
+		holder = lineibo35
+	}
+	11550.11.27 = {
+		holder = lineaketh1
+		liege = d_lithlad
+	}
+	11572.2.7 = {
+		holder = lineaketh3
+	}
+	11646.2.18 = {
+		holder = lineaketh5
+	}
+	11690.3.23 = {
+		holder = lineaketh9
+	}
+	11725.11.27 = {
+		holder = lineaketh11
+	}
+	11763.12.3 = {
+		holder = lineaketh13
+	}
+	11805.11.1 = {
+		holder = lineaketh15
+	}
+	11841.8.5 = {
+		holder = lineaketh17
+	}
+	11894.3.27 = {
+		holder = lineaketh19
+	}
+	11895.4.12 = {
+		holder = lineaketh21
+	}
+	11952.12.21 = {
+		holder = lineaketh23
+	}
+	11973.4.21 = {
+		holder = lineaketh25
+	}
+	12010.4.16 = {
+		holder = lineaketh27
+	}
+	12049.5.20 = {
+		holder = lineaketh29
+	}
+	12057.8.3 = {
+		holder = lineaketh34
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+
+
+
+d_ghurzun = {
+	11774.7.9 = {
+		holder = lineofspider1
+		liege = k_morgul
+		government = feudal_government
+	}
+	11868.6.8 = {
+		holder = 0
+		liege = 0
+	}
+}
+c_morlith = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11035.1.1 = {
+		holder = nazgul9
+		liege = k_morgul
+		government = feudal_government
+	}
+	11774.7.9 = {
+		holder = lineofspider1
+		change_development_level = 6
+		liege = d_ghurzun
+	}
+	11951.1.1 = {
+		holder = strongorc12
+		government = orcish_government
+	}
+	11974.1.1 = {
+		liege = e_mordor
+	}
+	12033.1.1 = {
+		liege = k_nurn
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_nilorur = {
+	9033.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10277.3.17 = {
+		holder = linemorakur1
+		change_development_level = 4
+		government = tribal_government
+	}
+	10348.12.10 = {
+		holder = linemorakur3
+	}
+	10380.5.17 = {
+		holder = linemorakur5
+	}
+	10390.2.17 = {
+		holder = linemorakur7
+	}
+	11035.1.1 = {
+		holder = nazgul9
+		liege = k_morgul
+		change_development_level = 5
+		government = feudal_government
+	}
+	11777.7.7 = {
+		holder = burgulhaiorc2
+		liege = d_ghurzun
+		government = orcish_government
+	}
+	11951.1.1 = {
+		holder = strongorc12
+		liege = k_nurn
+		change_development_level = 6
+	}
+	12052.3.25 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_friyar = {
+	10381.1.14 = {
+		holder = linefriyarplaceholder
+		change_development_level = 7
+	}
+	11035.1.1 = {
+		liege = k_morgul
+	}
+	11725.11.27 = {
+		holder = lineaketh11
+		change_development_level = 6
+		liege = d_lithlad
+	}
+	11763.12.3 = {
+		holder = lineaketh13
+	}
+	11805.11.1 = {
+		holder = lineaketh15
+	}
+	11841.8.5 = {
+		holder = lineaketh17
+	}
+	11894.3.27 = {
+		holder = lineaketh19
+	}
+	11895.4.12 = {
+		holder = lineaketh21
+	}
+	11952.12.21 = {
+		holder = lineaketh23
+	}
+	12001.1.1 = {
+		holder = weakorc11
+		government = orcish_government
+	}
+	12033.1.1 = {
+		liege = k_nurn
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_uzha = {
+	10381.1.14 = {
+		holder = lineuzhaplaceholder
+		change_development_level = 8
+	}
+	11295.1.1 = {
+		holder = lineibo21
+		change_development_level = 9
+	}
+	11333.4.26 = {
+		holder = lineibo25
+	}
+	11384.12.19 = {
+		holder = lineibo27
+	}
+	11410.5.21 = {
+		holder = lineibo29
+	}
+	11456.6.14 = {
+		holder = lineibo31
+	}
+	11478.12.10 = {
+		holder = lineibo33
+	}
+	11537.11.22 = {
+		holder = lineibo35
+	}
+	11550.11.27 = {
+		holder = lineaketh1
+	}
+	11572.2.7 = {
+		holder = lineaketh3
+	}
+	11646.2.18 = {
+		holder = lineaketh5
+	}
+	11690.3.23 = {
+		holder = lineaketh9
+	}
+	11725.11.27 = {
+		holder = lineaketh11
+	}
+	11763.12.3 = {
+		holder = lineaketh13
+	}
+	11805.11.1 = {
+		holder = lineaketh15
+	}
+	11841.8.5 = {
+		holder = lineaketh17
+	}
+	11894.3.27 = {
+		holder = lineaketh19
+	}
+	11895.4.12 = {
+		holder = lineaketh21
+	}
+	11952.12.21 = {
+		holder = lineaketh23
+	}
+	11973.4.21 = {
+		holder = lineaketh25
+		liege = d_lithlad
+	}
+	12010.4.16 = {
+		holder = lineaketh27
+	}
+	12049.5.20 = {
+		holder = lineaketh29
+	}
+	12057.8.3 = {
+		holder = lineaketh34
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}

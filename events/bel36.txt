@@ -1,0 +1,31 @@
+﻿namespace = bel36
+bel36.1 = {
+ type = character_event hidden = yes
+ trigger = { has_variable = bel36_landing }
+ immediate = {
+  if = { limit = { is_landless_adventurer = yes exists = domicile is_travelling = no NOT = { exists = current_travel_plan } NOT = { domicile.domicile_location = var:bel36_landing } }
+   var:bel36_landing = { save_scope_as = bel36_shore }
+   bel34_land = { DEST = scope:bel36_shore }
+  }
+  remove_variable = bel36_landing
+ }
+}
+bel36.2 = {
+ type = character_event theme = elven title = bel36.2.t desc = { first_valid = { triggered_desc = { trigger = { has_global_variable = bel34_united } desc = bel39.settle.desc } desc = bel36.2.desc } }
+ left_portrait = root right_portrait = character:lineoffeanor1
+ trigger = { has_character_flag = bel36_choice_pending is_landless_adventurer = yes NOT = { has_character_flag = bel37_captured } }
+ option = {
+  name = bel36.2.settle
+  set_global_variable = bel_aman_arc_ended
+  belalpha36_announce_return = yes
+  hidden_effect = { remove_character_flag = bel36_choice_pending add_character_flag = bel36_decided }
+  bel36_settle = yes
+  if = { limit = { has_global_variable = bel34_united } bel39_settle_allies = yes }
+ }
+ option = {
+  name = bel36.2.camp
+  set_global_variable = bel_aman_arc_ended
+  belalpha36_announce_return = yes
+  hidden_effect = { remove_character_flag = bel36_choice_pending add_character_flag = bel36_decided bel121_mark_united = yes bel121_choose_adventure = yes }
+ }
+}

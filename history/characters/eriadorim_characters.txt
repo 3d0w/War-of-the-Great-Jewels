@@ -1,0 +1,1023 @@
+﻿lineofarnethor1 = {
+	name = Arnethor
+	dynasty = dynasty_reise_arnethor
+	religion = faith_numenorean
+	culture = eriadorim
+	trait = education_diplomacy_4
+	trait = just
+	trait = brave
+	trait = diligent
+	trait = blood_of_numenor_2
+	8528.12.22 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+			learn_language = language_quenya
+		}
+		give_nickname = nick_the_adjudicator
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	8553.8.2 = {
+		add_spouse = lineofarnethor1wife
+	}
+	8652.3.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor1wife = {
+	name = Aine
+	female = yes
+	religion = faith_numenorean
+	culture = eriadorim
+	trait = diligent
+	trait = compassionate
+	trait = honest
+	trait = education_stewardship_2
+	8531.5.21 = {
+		birth = yes
+	}
+	8624.12.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor2 = {
+	name = Sion
+	dynasty = dynasty_reise_arnethor
+	religion = faith_numenorean
+	culture = eriadorim
+	father = lineofarnethor1
+	mother = lineofarnethor1wife
+	trait = education_learning_3
+	trait = just
+	trait = zealous
+	trait = calm
+	trait = blood_of_numenor_2
+	8550.12.18 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+			learn_language = language_quenya
+		}
+	}
+	8578.7.1 = {
+		add_spouse = lineofarnethor2wife
+		give_nickname = nick_the_scholar
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	8661.8.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor2wife = {
+	name = Lindis
+	female = yes
+	culture = dunedain
+	religion = faith_numenorean
+	trait = humble
+	trait = calm
+	trait = patient
+	trait = education_learning_4
+	trait = blood_of_numenor_8
+	8542.3.5 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+			learn_language = language_quenya
+		}
+	}
+	8784.6.17 = {
+		death = {
+			death_reason = death_laid_down_life
+		}
+	}
+}
+lineofarnethor3sister = {
+	name = Ide
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor2
+	mother = lineofarnethor2wife
+	trait = zealous
+	trait = impatient
+	trait = fickle
+	trait = education_diplomacy_1
+	trait = blood_of_numenor_3
+	8579.4.16 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8718.1.27 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor3 = {
+	name = Astoron
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor2
+	mother = lineofarnethor2wife
+	trait = brave
+	trait = zealous
+	trait = gregarious
+	trait = education_martial_2
+	trait = lifestyle_hunter
+	trait = strong
+	trait = blood_of_numenor_3
+	8582.10.5 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8610.12.30 = {
+		add_spouse = lineofarnethor3wife
+		give_nickname = nick_the_valiant
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+	8714.4.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor3wife = {
+	name = Bainath
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	trait = gregarious
+	trait = ambitious
+	trait = arrogant
+	trait = education_stewardship_2
+	8592.4.8 = {
+		birth = yes
+	}
+	8641.9.11 = {
+		death = {
+			death_reason = death_smallpox
+		}
+	}
+}
+lineofarnethor3brother = {
+	name = Dawor
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor2
+	mother = lineofarnethor2wife
+	trait = patient
+	trait = humble
+	trait = calm
+	trait = education_learning_2
+	trait = blood_of_numenor_3
+	8587.3.29 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8721.8.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor4sister = {
+	name = Rione
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor3
+	mother = lineofarnethor3wife
+	trait = ambitious
+	trait = gregarious
+	trait = deceitful
+	trait = education_intrigue_3
+	trait = blood_of_numenor_2
+	8612.3.13 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8732.9.21 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor4 = {
+	name = Helyane
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor3
+	mother = lineofarnethor3wife
+	trait = diligent
+	trait = ambitious
+	trait = generous
+	trait = education_stewardship_4
+	trait = architect
+	trait = blood_of_numenor_2
+	8618.12.5 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8653.6.15 = {
+		add_spouse = lineofarnethor4wife
+	}
+	8739.2.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor4wife = {
+	name = Belis
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	trait = diligent
+	trait = compassionate
+	trait = forgiving
+	trait = education_learning_2
+	8630.9.11 = {
+		birth = yes
+	}
+	8715.4.28 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor5sister1 = {
+	name = Mo_r
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor4
+	mother = lineofarnethor4wife
+	trait = compassionate
+	trait = honest
+	trait = generous
+	trait = education_stewardship_1
+	trait = blood_of_numenor_2
+	8654.2.17 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8692.4.28 = {
+		death = {
+			death_reason = death_childbirth
+		}
+	}
+}
+lineofarnethor5sister2 = {
+	name = Roth
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor4
+	mother = lineofarnethor4wife
+	trait = callous
+	trait = honest
+	trait = impatient
+	trait = education_diplomacy_2
+	trait = blood_of_numenor_2
+	8658.9.12 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8772.1.24 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor5 = {
+	name = Vadalon
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor4
+	mother = lineofarnethor4wife
+	trait = temperate
+	trait = honest
+	trait = eccentric
+	trait = education_diplomacy_2
+	trait = blood_of_numenor_2
+	8676.9.17 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8697.7.6 = {
+		add_spouse = lineofarnethor5wife
+	}
+	8793.11.3 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor5wife = {
+	name = Irrai
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	trait = honest
+	trait = generous
+	trait = lazy
+	trait = education_stewardship_1
+	8678.4.22 = {
+		birth = yes
+	}
+	8767.2.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor6 = {
+	name = Astoron
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor5
+	mother = lineofarnethor5wife
+	trait = lazy
+	trait = paranoid
+	trait = stubborn
+	trait = education_intrigue_2
+	trait = blood_of_numenor_1
+	8698.7.12 = {
+		birth = yes
+	}
+	8801.11.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor6brother = {
+	name = Elrede
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor5
+	mother = lineofarnethor5wife
+	trait = temperate
+	trait = just
+	trait = humble
+	trait = education_stewardship_2
+	trait = blood_of_numenor_1
+	8699.11.20 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8806.4.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor7sister = {
+	name = Irrai
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor6
+	trait = deceitful
+	trait = lustful
+	trait = stubborn
+	trait = education_intrigue_2
+	trait = blood_of_numenor_1
+	8721.2.27 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8824.10.25 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor7 = {
+	name = Meliador
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor6
+	trait = deceitful
+	trait = paranoid
+	trait = stubborn
+	trait = education_martial_2
+	trait = blood_of_numenor_1
+	8722.6.12 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8821.5.9 = {
+		death = {
+			death_reason = death_ill
+		}
+	}
+}
+lineofarnethor8 = {
+	name = Vadalon
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor7
+	trait = stubborn
+	trait = callous
+	trait = wrathful
+	trait = education_martial_2
+	trait = blood_of_numenor_1
+	8741.8.1 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8849.7.16 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor9brother = {
+	name = Loman
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor8
+	trait = gregarious
+	trait = brave
+	trait = stubborn
+	trait = education_martial_2
+	trait = blood_of_numenor_1
+	8766.1.4 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8809.9.20 = {
+		death = {
+			death_reason = death_hunting_accident
+		}
+	}
+}
+lineofarnethor9 = {
+	name = Alcalec
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor8
+	trait = gregarious
+	trait = trusting
+	trait = arrogant
+	trait = education_diplomacy_3
+	trait = blood_of_numenor_1
+	8767.11.14 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8787.6.1 = {
+		add_spouse = lineofarnethor9wife
+	}
+	8873.5.6 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor9wife = {
+	name = Hirwen
+	female = yes
+	culture = dunedain
+	religion = faith_numenorean
+	dynasty = dynasty_galathir
+	father = lineofgalathir5
+	mother = lineofdenelaith4sister
+	trait = humble
+	trait = lustful
+	trait = trusting
+	trait = education_diplomacy_2
+	trait = blood_of_numenor_7
+	8758.9.10 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+			learn_language = language_quenya
+		}
+	}
+	8990.6.6 = {
+		death = {
+			death_reason = death_laid_down_life
+		}
+	}
+}
+lineofarnethor10 = {
+	name = Vadalon
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor9
+	mother = lineofarnethor9wife
+	trait = lustful
+	trait = arrogant
+	trait = gluttonous
+	trait = education_intrigue_1
+	trait = seducer
+	trait = blood_of_numenor_2
+	8788.2.21 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8807.4.1 = {
+		add_spouse = lineofarnethor10wife1
+	}
+	8826.9.1 = {
+		add_spouse = lineofarnethor10wife2
+	}
+	8906.9.19 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor10sister = {
+	name = Rione
+	female = yes
+	culture = eriadorim
+	religion = faith_edain
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor9
+	mother = lineofarnethor9wife
+	trait = gregarious
+	trait = trusting
+	trait = craven
+	trait = education_martial_2
+	trait = blood_of_numenor_2
+	8791.9.25 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8912.7.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor10wife1 = {
+	name = Ithe
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	trait = lustful
+	trait = patient
+	trait = temperate
+	trait = education_diplomacy_2
+	8787.2.27 = {
+		birth = yes
+	}
+	8812.9.14 = {
+		death = {
+			death_reason = death_childbirth
+		}
+	}
+}
+lineofarnethor11 = {
+	name = Wair
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor10
+	mother = lineofarnethor10wife1
+	trait = diligent
+	trait = temperate
+	trait = arrogant
+	trait = education_stewardship_4
+	trait = blood_of_numenor_2
+	8807.9.12 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8828.6.1 = {
+		add_spouse = lineofarnethor11wife
+	}
+	8901.6.7 = {
+		death = {
+			death_reason = death_ill
+		}
+	}
+}
+lineofarnethor11wife = {
+	name = Siani
+	female = yes
+	culture = eriadorim
+	religion = faith_edain
+	trait = just
+	trait = temperate
+	trait = callous
+	trait = education_diplomacy_3
+	trait = infertile
+	8811.6.9 = {
+		birth = yes
+	}
+	8912.6.7 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor12 = {
+	name = Innis
+	female = yes
+	culture = eriadorim
+	religion = faith_edain
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor10
+	mother = lineofarnethor10wife1
+	trait = craven
+	trait = temperate
+	trait = humble
+	trait = education_learning_2
+	trait = blood_of_numenor_2
+	8809.2.1 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8923.7.17 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor13 = {
+	name = Thar
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor10
+	mother = lineofarnethor10wife1
+	trait = temperate
+	trait = ambitious
+	trait = impatient
+	trait = education_martial_2
+	trait = blood_of_numenor_2
+	8812.4.26 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8907.6.15 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineofarnethor10wife2 = {
+	name = Eneli
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	trait = ambitious
+	trait = deceitful
+	trait = greedy
+	trait = education_intrigue_3
+	8803.4.1 = {
+		birth = yes
+	}
+	8897.9.12 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor14 = {
+	name = Sieron
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor10
+	mother = lineofarnethor10wife2
+	trait = vengeful
+	trait = ambitious
+	trait = arrogant
+	trait = education_intrigue_4
+	trait = blood_of_numenor_1
+	8827.6.2 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8909.12.5 = {
+		death = {
+			death_reason = death_murder_known
+			killer = lineofarnethor18
+		}
+	}
+}
+lineofarnethor15 = {
+	name = Gwerin
+	female = yes
+	culture = eriadorim
+	religion = faith_edain
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor10
+	mother = lineofarnethor10wife2
+	trait = vengeful
+	trait = humble
+	trait = greedy
+	trait = education_diplomacy_2
+	trait = blood_of_numenor_1
+	8831.9.26 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8943.2.9 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor10lover1 = {
+	name = Nothle
+	female = yes
+	culture = eriadorim
+	religion = faith_numenorean
+	trait = ambitious
+	trait = compassionate
+	trait = shy
+	trait = education_stewardship_2
+	8798.1.13 = {
+		birth = yes
+	}
+	8821.12.6 = {
+		death = {
+			death_reason = death_childbirth
+		}
+	}
+}
+lineofarnethor16 = {
+	name = Menthor
+	culture = eriadorim
+	religion = faith_edain
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor10
+	mother = lineofarnethor10lover1
+	trait = compassionate
+	trait = humble
+	trait = forgiving
+	trait = education_learning_2
+	trait = blood_of_numenor_1
+	trait = bastard
+	8820.7.12 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8929.6.13 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor10lover2 = {
+	name = Saelind
+	female = yes
+	culture = dunedain
+	religion = faith_numenorean
+	trait = lustful
+	trait = ambitious
+	trait = impatient
+	trait = education_intrigue_4
+	trait = seducer
+	trait = shrewd
+	trait = beauty_good_2
+	trait = blood_of_numenor_7
+	8834.3.15 = {
+		birth = yes
+	}
+	9065.9.20 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor17sister = {
+	name = Aine
+	female = yes
+	culture = eriadorim
+	religion = faith_edain
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor10
+	mother = lineofarnethor10lover2
+	trait = vengeful
+	trait = shy
+	trait = chaste
+	trait = education_stewardship_2
+	trait = legitimized_bastard
+	trait = blood_of_numenor_5
+	8867.6.2 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	9044.12.5 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor17 = {
+	name = Dion
+	culture = eriadorim
+	religion = faith_edain
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor10
+	mother = lineofarnethor10lover2
+	trait = vengeful
+	trait = ambitious
+	trait = brave
+	trait = education_martial_3
+	trait = shrewd
+	trait = legitimized_bastard
+	trait = blood_of_numenor_5
+	8881.8.27 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8907.3.1 = {
+		give_nickname = nick_the_lionheart
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+		add_spouse = lineofarnethor20
+	}
+	9027.12.5 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+lineofarnethor18brother = {
+	name = Alcalec
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor11
+	mother = lineofarnethor11wife
+	trait = sickly
+	trait = blood_of_numenor_1
+	8829.12.2 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8829.12.16 = {
+		death = {
+			death_reason = death_pneumonic
+		}
+	}
+}
+lineofarnethor18 = {
+	name = Olwen
+	female = yes
+	culture = eriadorim
+	religion = faith_edain
+	dynasty = dynasty_reise_arnethor
+	father = lineofarnethor11
+	mother = lineofarnethor11wife
+	trait = diligent
+	trait = vengeful
+	trait = just
+	trait = education_diplomacy_3
+	trait = blood_of_numenor_1
+	8841.4.11 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8948.1.22 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+lineofarnethor19 = {
+	name = Cadan
+	culture = eriadorim
+	religion = faith_numenorean
+	dynasty = dynasty_reise_arnethor
+	mother = lineofarnethor18
+	trait = content
+	trait = brave
+	trait = just
+	trait = education_learning_2
+	trait = blood_of_numenor_1
+	8875.10.19 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8906.11.18 = {
+		death = {
+			death_reason = death_murder_known
+			killer = lineofarnethor13
+		}
+	}
+}
+lineofarnethor20 = {
+	name = Anes
+	female = yes
+	culture = eriadorim
+	religion = faith_edain
+	dynasty = dynasty_reise_arnethor
+	mother = lineofarnethor18
+	trait = vengeful
+	trait = brave
+	trait = humble
+	trait = education_stewardship_2
+	trait = blood_of_numenor_1
+	trait = infertile
+	8879.3.5 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+	8984.11.11 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}

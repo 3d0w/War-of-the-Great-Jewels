@@ -1,0 +1,16 @@
+﻿namespace = bel128_sailing
+# A First Age route for the sailing activity. No fixed later settlements.
+bel128_sailing.0001 = {
+ type = activity_event
+ title = bel128_sailing.0001.t
+ desc = bel128_sailing.0001.desc
+ theme = sailing_activity
+ override_background = { reference = on_river }
+ left_portrait = { character = root animation = survey }
+ right_portrait = { character = scope:first_mate animation = interested }
+ option = {
+  name = bel128_sailing.0001.a
+  add_prestige = minor_prestige_gain
+  trigger_event = { id = sailing.9001 days = 10 }
+ }
+}

@@ -1,0 +1,72 @@
+# Heirs of the three Orc lords of Eriador.
+bel123_gorbrag_foryagsh = {
+	name = Gorbrag
+	father = belalpha33_uglukh
+	dynasty = belalpha33_uglukh
+	culture = worauthai_madur
+	religion = way_of_strength
+	dna = lineoferfaukar32_dna
+	disallow_random_traits = yes
+	diplomacy = 6
+	martial = 17
+	stewardship = 11
+	intrigue = 12
+	learning = 5
+	prowess = 20
+	trait = education_martial_3
+	trait = brave
+	trait = wrathful
+	trait = stubborn
+	5043.6.13 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+}
+
+bel123_narzag_haryagsh = {
+	name = Narzag
+	father = belalpha33_burzag
+	dynasty = belalpha33_burzag
+	culture = worauthai_madur
+	religion = way_of_strength
+	dna = lineyagrash3_dna
+	disallow_random_traits = yes
+	diplomacy = 6
+	martial = 16
+	stewardship = 11
+	intrigue = 12
+	learning = 5
+	prowess = 20
+	trait = education_martial_3
+	trait = ambitious
+	trait = callous
+	trait = diligent
+	5045.2.20 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+}
+
+bel123_urzgash_ostgaer = {
+	name = Urzgash
+	father = belalpha33_gorgash
+	dynasty = belalpha33_gorgash
+	culture = utumno_orcs
+	religion = dark_worship
+	dna = lineofbalcog3_dna
+	disallow_random_traits = yes
+	diplomacy = 6
+	martial = 18
+	stewardship = 11
+	intrigue = 12
+	learning = 5
+	prowess = 20
+	trait = education_martial_3
+	trait = brave
+	trait = sadistic
+	trait = ambitious
+	5046.11.5 = {
+		birth = yes
+		effect = { add_character_flag = has_scripted_appearance }
+	}
+}

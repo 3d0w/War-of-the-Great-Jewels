@@ -1,0 +1,76 @@
+﻿bel08_bavor_hall = {
+	type_icon = "icon_wonder_thranduil_hall.dds"
+	show_disabled = yes
+	province_modifier = {
+		tax_mult = 0.1
+		development_growth_factor = 0.25
+		supply_limit_mult = 0.25
+		monthly_income = 4
+		fort_level = normal_building_fort_level_tier_1
+	}
+	county_modifier = {
+		development_growth = 0.3
+	}
+	character_modifier = {
+		legitimacy_gain_mult = 0.3
+		monthly_dynasty_prestige_mult = 0.3
+		monthly_prestige = 1
+		same_culture_opinion = 10
+		vassal_levy_contribution_add = 0.15
+		vassal_tax_contribution_add = 0.15
+		monthly_crafting_lifestyle_xp_gain_mult = 0.3
+	}
+	fallback = {
+		province_modifier = {
+			monthly_income = 0.1
+		}
+	}
+	type = special
+	construction_time = very_slow_construction_time
+	cost_gold = 1500
+	can_construct_potential = {
+		scope:holder = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_blacklock
+					has_cultural_pillar = heritage_broadbeam
+					has_cultural_pillar = heritage_firebeard
+					has_cultural_pillar = heritage_ironfist
+					has_cultural_pillar = heritage_longbeard
+					has_cultural_pillar = heritage_stiffbeard
+					has_cultural_pillar = heritage_stonefoot
+				}
+			}
+		}
+	}
+	can_construct = {
+		scope:holder = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_blacklock
+					has_cultural_pillar = heritage_broadbeam
+					has_cultural_pillar = heritage_firebeard
+					has_cultural_pillar = heritage_ironfist
+					has_cultural_pillar = heritage_longbeard
+					has_cultural_pillar = heritage_stiffbeard
+					has_cultural_pillar = heritage_stonefoot
+				}
+			}
+		}
+	}
+	is_enabled = {
+		scope:holder = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_blacklock
+					has_cultural_pillar = heritage_broadbeam
+					has_cultural_pillar = heritage_firebeard
+					has_cultural_pillar = heritage_ironfist
+					has_cultural_pillar = heritage_longbeard
+					has_cultural_pillar = heritage_stiffbeard
+					has_cultural_pillar = heritage_stonefoot
+				}
+			}
+		}
+	}
+}

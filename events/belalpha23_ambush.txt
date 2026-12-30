@@ -1,0 +1,29 @@
+namespace = belalpha23
+belalpha23.1 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes this = character:lineoffinwe3 }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha23.1 days = 1 } }
+  else = { trigger_event = { id = belalpha30.10 days = 1 } }
+ }
+}
+belalpha23.3 = {
+ type = character_event theme = elven title = belalpha23.3.t desc = belalpha23.3.desc
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:bel26_melkor }
+ trigger = { this = character:lineoffinwe3 is_alive = yes has_character_flag = belalpha23_ambush_won NOT = { has_character_flag = belalpha23_choice_made } }
+ immediate = { add_character_flag = belalpha23_choice_made }
+ option = {
+  name = belalpha22.2.a
+  trigger = { character:bel26_melkor = { is_alive = yes belalpha22_realm_has_silmaril = yes } }
+  ai_chance = { base = 100 }
+
+ belalpha22_start_pursuit = yes
+ hidden_effect = { character:bel26_melkor = { trigger_event = { id = belalpha31.10 days = 1 } } }
+
+ }
+ option = {
+ name = belalpha34.withdraw.a ai_chance = { base = 0 }
+ hidden_effect = { add_character_flag = belalpha34_home_choice_pending trigger_event = { id = belalpha34.20 days = 1 } }
+ }
+}

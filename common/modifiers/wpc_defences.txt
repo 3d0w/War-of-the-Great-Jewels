@@ -1,0 +1,7 @@
+﻿wpc_ford_project = { icon = martial_positive }
+wpc_talan_project = { icon = martial_positive }
+# Occupy an auxiliary platform only if the existing household has no spare slot.
+wpc_talan_frame = {
+ icon = martial_positive
+ building_slot_add = 1
+}

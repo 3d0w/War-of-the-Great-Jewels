@@ -1,0 +1,117 @@
+﻿# A landed ruler is represented by their seat, an adventurer by their camp.
+# A travelling foreign lord does not become a party just by crossing the border.
+wpc_in_palisor = {
+ is_alive = yes
+ OR = { is_ruler = yes is_landless_adventurer = yes }
+ is_wastelands = no
+ OR = {
+  has_character_flag = wpc_light_member
+  has_character_flag = wpc_dark_member
+  AND = {
+   is_landless_adventurer = yes
+   domicile.domicile_location ?= { geographical_region = bel_first_age_palisor }
+  }
+  AND = {
+   is_landed = yes
+   is_landless_adventurer = no
+   capital_province ?= { geographical_region = bel_first_age_palisor }
+  }
+ }
+}
+
+# The end of the diplomatic phase does not let a claimant attack the king
+# independently in the middle of the coalition war.
+wpc_regional_peace = {
+ OR = {
+  has_global_variable = wpc_active
+  has_global_variable = wpc_opening
+  exists = global_var:wpc_war
+ }
+}
+
+# Character. Called only for the two forest vassals, never to spawn new troops.
+wpc_forest_contingent = {
+ has_global_variable = wpc_forest_ready
+ OR = { has_title = title:d_pal_02 has_title = title:d_pal_04 }
+ is_vassal_or_below_of = title:k_pal_avari.holder
+ NOT = { has_character_flag = wpc_dark_member }
+}
+
+# War. LEADER is the participant a new secondary ruler would fight beside.
+# The historical war is limited to the agreed rosters. A normal foreign war
+# stays open unless joining would bring two local rulers into conflict.
+wpc_side_open = {
+ trigger_if = {
+  limit = { using_cb = wpc_temple_cb }
+  trigger_if = {
+   limit = { is_attacker = $LEADER$ }
+   $JOINER$ = {
+    NOT = { has_character_flag = wpc_dark_member }
+    OR = { has_character_flag = wpc_light_member wpc_forest_contingent = yes }
+   }
+  }
+  trigger_else = {
+   $JOINER$ = {
+    has_character_flag = wpc_dark_member
+    NOT = { has_character_flag = wpc_light_member }
+   }
+  }
+ }
+ trigger_else_if = {
+  limit = {
+   is_civil_war = no
+   using_civil_war_cb_trigger = no
+   $JOINER$ = { wpc_in_palisor = yes }
+  }
+  trigger_if = {
+   limit = { is_attacker = $LEADER$ }
+   NOT = { any_war_defender = { wpc_in_palisor = yes } }
+  }
+  trigger_else = { NOT = { any_war_attacker = { wpc_in_palisor = yes } } }
+ }
+}
+
+# Interaction. scope:target is the selected war, NOT the offered character.
+wpc_support_allowed = {
+ trigger_if = {
+  limit = { wpc_regional_peace = yes exists = scope:target }
+  custom_tooltip = {
+   text = wpc_no_indirect_war_tt
+   scope:target = { wpc_side_open = { LEADER = $LEADER$ JOINER = $JOINER$ } }
+  }
+ }
+}
+
+wpc_temple_in_realm = {
+ title:c_bel_romenfalas.holder ?= {
+  OR = { this = $DUKE$ is_vassal_or_below_of = $DUKE$ }
+ }
+}
+
+# The score is the only scenario requirement. Use the actual rulers,
+# including minors and successors. Guard against duplicate or invalid wars.
+wpc_ready_to_fight = {
+ has_global_variable = wpc_active
+ global_var:wpc_tension >= 500
+ has_title = title:d_bel_hildorien
+ is_alive = yes
+ is_landed = yes
+ is_wastelands = no
+ NOR = {
+  has_global_variable = wpc_opening
+  exists = global_var:wpc_war
+  has_global_variable = wpc_battle_concluded
+  any_character_war = { using_cb = wpc_temple_cb }
+ }
+ title:k_pal_avari.holder ?= {
+  is_alive = yes
+  is_landed = yes
+  is_wastelands = no
+  NOR = {
+   has_title = title:d_bel_hildorien
+   is_at_war_with = title:d_bel_hildorien.holder
+   is_allied_in_war = title:d_bel_hildorien.holder
+   any_character_war = { using_cb = wpc_temple_cb }
+  }
+ }
+}

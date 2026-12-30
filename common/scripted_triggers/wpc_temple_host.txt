@@ -1,0 +1,34 @@
+﻿# Character scope. These are two separate promises, each made once
+# per struggle, including when either of the original rulers dies.
+wpc_temple_host_open = {
+ wotgj_pa_bookmarks = yes
+ has_global_variable = wpc_active
+ global_var:wpc_tension < 500
+ wpc_participant = yes
+ has_global_variable = wpc_returned
+ has_character_flag = wpc_dark_member
+}
+
+# The standing Temple and control of the coast are checked at execution.
+# A gift always follows the duchy. Do not send it to the original founder
+# if a later signatory now holds Hildorien.
+wpc_temple_host_recipient = {
+ wpc_temple_intact = yes
+ wpc_holds_shore = yes
+ title:d_bel_hildorien.holder ?= {
+  is_alive = yes
+  wpc_is_duke = yes
+  faith = faith:dark_worship
+ }
+}
+
+wpc_temple_host_guard_open = {
+ wpc_temple_host_open = yes
+ wpc_is_duke = yes
+ NOT = { has_global_variable = wpc_temple_host_guard_raised }
+}
+wpc_temple_host_servants_open = {
+ wpc_temple_host_open = yes
+ wpc_fankil_in_halls = yes
+ NOT = { has_global_variable = wpc_temple_host_servants_sent }
+}

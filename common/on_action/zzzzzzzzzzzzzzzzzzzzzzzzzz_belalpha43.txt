@@ -1,0 +1,15 @@
+# Morgoth is landed and gets this pulse even if the adventurer does not.
+# Catch legacy AI wars whose deployment event stopped or was lost.
+quarterly_playable_pulse = { on_actions = { belalpha43_ambush_catchup } }
+belalpha43_ambush_catchup = {
+ trigger = {
+  this = character:bel26_melkor
+  belalpha43_feanor_ambush_active = yes
+  character:lineoffinwe3 = {
+   is_alive = yes
+   is_ai = yes
+   NOT = { has_character_flag = belalpha43_deployment_started }
+  }
+ }
+ effect = { character:lineoffinwe3 = { trigger_event = belalpha27.1 } }
+}

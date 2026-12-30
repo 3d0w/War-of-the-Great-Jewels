@@ -1,0 +1,30 @@
+﻿bel160_finish_healing = {
+ if = {
+  limit = { has_character_flag = bel160_convalescing bel160_has_wounds = no }
+  remove_character_flag = bel160_convalescing
+  remove_character_flag = bel160_withdrawn
+  add_character_flag = bel160_healed
+  trigger_event = bel160.2
+ }
+}
+bel160_next_recovery_stage = {
+ if = {
+  limit = { has_trait = wounded_3 }
+  remove_trait = wounded_3
+  add_trait = wounded_2
+ }
+ else_if = {
+  limit = { has_trait = wounded_2 }
+  remove_trait = wounded_2
+  add_trait = wounded_1
+ }
+ else_if = {
+  limit = { has_trait = wounded_1 }
+  remove_trait = wounded_1
+ }
+ if = {
+  limit = { bel160_has_wounds = yes }
+  trigger_event = { id = bel160.10 months = 6 }
+ }
+ else = { bel160_finish_healing = yes }
+}

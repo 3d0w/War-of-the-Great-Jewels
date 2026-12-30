@@ -1,0 +1,60 @@
+﻿# Character. Aman includes Eldamar, Formenos, Tol Eressea and the three elven courts.
+# Use the actual county duchy, not a ruler's top liege or the sailed_west trait.
+kn130_character_in_aman = {
+ is_alive = yes
+ NOT = { has_character_flag = bel166_went_east }
+ exists = location.county
+ location.county.duchy ?= title:d_valinor
+ trigger_if = {
+  limit = { exists = capital_county }
+  capital_county.duchy ?= title:d_valinor
+ }
+ trigger_if = {
+  limit = { exists = domicile }
+  domicile.domicile_location.county.duchy ?= title:d_valinor
+ }
+}
+
+# Character. Manwe's own departure can end in a native camp or in Amon Ereb.
+# Declining the first departure (bel115_manwe_stayed) keeps him eligible.
+kn130_manwe_in_aman = {
+ this = character:lineofmanwe
+ kn130_character_in_aman = yes
+ NOR = {
+  has_global_variable = bel166_summoned
+  has_global_variable = bel166_departed
+  has_global_variable = bel166_finished
+  has_title = title:d_laamp_bel166_manwe
+  AND = { has_title = title:h_eonwe_host has_title = title:c_bel_0549 }
+ }
+}
+
+# County. Include real colonies (settlement_holding), underground refuges and
+# Aman. Reject the off-map county, vacant titles, Tom's wilderness and bare rock.
+kn130_settled_county = {
+ NOT = { this = title:c_wastelands }
+ exists = holder
+ exists = title_province
+ title_province = {
+  has_holding = yes
+  NOT = { has_holding_type = wastelands_holding }
+ }
+ NOT = { culture = culture:wastelands }
+ holder = {
+  is_wastelands = no
+  NOR = {
+   this = character:k_wastelands_holder
+   has_government = wastelands_government
+  }
+ }
+}
+
+# Character. Count a ruler's own counties and the whole vassal hierarchy.
+# Unlike top_overlord this does not annex tributaries to either total.
+kn130_in_dark_realm = {
+ exists = $LORD$
+ OR = {
+  this = $LORD$
+  is_vassal_or_below_of = $LORD$
+ }
+}

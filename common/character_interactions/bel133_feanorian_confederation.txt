@@ -1,0 +1,50 @@
+bel133_invite_feanorian_brother_interaction = {
+ category = interaction_category_diplomacy
+ icon = offer_confederation_interaction
+ desc = bel133_invite_feanorian_brother_interaction_desc
+ greeting = positive
+ popup_on_receive = yes
+ cooldown_against_recipient = { years = 3 }
+ notification_text = bel133_invite_feanorian_brother_interaction_notification
+
+ is_shown = {
+  bel160_contact_allowed = { ACTOR = scope:actor TARGET = scope:recipient }
+
+  scope:actor = { bel133_feanorian_confederation_leader = yes }
+  scope:recipient = {
+   bel133_feanorian_brother_eligible = yes
+   OR = { is_tributary = no is_tributary_of = scope:actor }
+  }
+ }
+ is_valid_showing_failures_only = {
+  scope:actor = {
+   is_imprisoned = no
+   NOT = { is_at_war_with = scope:recipient }
+  }
+  scope:recipient = { is_imprisoned = no }
+ }
+ on_accept = {
+  if = {
+   limit = {
+    scope:actor = {
+     bel133_feanorian_confederation_leader = yes
+     NOT = { is_at_war_with = scope:recipient }
+    }
+    scope:recipient = {
+     bel133_feanorian_brother_eligible = yes
+     OR = { is_tributary = no is_tributary_of = scope:actor }
+    }
+   }
+   scope:recipient = { bel134_bind_himring_tribute = { SUZERAIN = scope:actor } }
+   scope:actor.confederation ?= { add_confederation_member = scope:recipient }
+  }
+ }
+ ai_accept = {
+  base = 50
+  modifier = {
+   scope:recipient = { has_relation_rival = scope:actor }
+   add = -75
+   desc = bel133_feanorian_invitation_rival
+  }
+ }
+}

@@ -1,0 +1,49 @@
+on_game_start_after_lobby = { on_actions = { bel115_alqualonde_existing_exiles bel116_thingol_alqualonde_start } }
+yearly_global_pulse = { on_actions = { bel115_alqualonde_existing_exiles bel115_alqualonde_refresh_opinion bel116_thingol_alqualonde_start } }
+on_character_culture_change = { on_actions = { bel115_alqualonde_character_opinion } }
+on_birth_child = { on_actions = { bel115_alqualonde_character_opinion } }
+on_join_court = { on_actions = { bel115_alqualonde_character_opinion } }
+
+# Backfill existing campaigns and exiles flagged by older story events.
+bel115_alqualonde_existing_exiles = {
+ trigger = {
+  game_start_date = 4972.1.1
+  NOR = { has_global_variable = bel115_alqualonde_exposed has_global_variable = bel115_alqualonde_backfilled }
+ }
+ effect = {
+  set_global_variable = { name = bel115_alqualonde_backfilled value = yes }
+  every_living_character = {
+   limit = { has_character_flag = belalpha18_noldor_exile }
+   bel115_grant_alqualonde_secret = yes
+  }
+ }
+}
+
+bel115_alqualonde_character_opinion = {
+ trigger = { has_global_variable = bel115_alqualonde_exposed }
+ effect = { bel115_sync_thingol_alqualonde_opinion = yes }
+}
+
+# Also catches generated Noldor that are not born into an existing court.
+bel115_alqualonde_refresh_opinion = {
+ trigger = {
+  has_global_variable = bel115_alqualonde_exposed
+  character:lineofelwe1 = { is_alive = yes has_character_modifier = bel115_thingol_learned_alqualonde }
+ }
+ effect = {
+  every_living_character = {
+   limit = {
+    OR = {
+     culture = culture:noldor
+     has_trait = oath_of_feanor
+     reverse_has_opinion_modifier = { target = character:lineofelwe1 modifier = bel116_alqualonde_oath_opinion }
+    }
+   }
+   bel115_sync_thingol_alqualonde_opinion = yes
+  }
+ }
+}
+
+bel116_thingol_alqualonde_start = {
+ effect = { bel116_start_thingol_alqualonde_watch = yes }
+}

@@ -1,0 +1,11 @@
+﻿l_russian:
+ DISPLAY_CURRENT_BELERIAND_HOPE_VALUE: "$elven_hope_situation_sub_region_beleriand$ (#high [Situation.GetSubRegionByKey( 'beleriand' ).MakeScope.Var('beleriand_hope_value').GetValue]#! [hope|E])"
+ elven_subregion_beleriand: "#V #L Beleriand#!#!"
+ angband_orcs: "Орки Ангбанда"
+ angband_orcs_collective_noun: "Орки Ангбанда"
+ angband_orcs_prefix: "Angband"
+ angband_orcs_desc: "#size:15 После падения [utumno|E] орки Ангбанда благоденствовали в глубинах [angband|E] под началом [sauroncharacter|E], ожидая возвращения своего повелителя, [morgothcharacter|E].#!"
+ angband_orcs_history_loc: "Потомки отродий [CULTURE.GetName], появившиеся после падения [utumno|E] в период [yearofthetreesage|E]."
+ bel_first_age_beleriand: "Beleriand"
+ elven_hope_situation_sub_region_beleriand: "Beleriand"
+ elven_hope_situation_sub_region_beleriand_desc: "Державы Белерианда под звёздами, полные надежды на возвращение света."

@@ -1,0 +1,17 @@
+on_game_start_after_lobby = { on_actions = { bel112_innovation_audit } }
+yearly_global_pulse = { on_actions = { bel112_innovation_audit } }
+quarterly_playable_pulse = { on_actions = { bel112_existing_save_audit } }
+on_culture_created = { on_actions = { bel112_new_culture_audit } }
+
+bel112_innovation_audit = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = { bel112_clean_world_innovations = yes }
+}
+bel112_existing_save_audit = {
+ trigger = { bel1497_early_start_trigger = yes NOT = { has_global_variable = bel112_culture_cleanup_done } }
+ effect = { bel112_clean_world_innovations = yes }
+}
+bel112_new_culture_audit = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = { bel112_clean_culture_innovations = yes }
+}

@@ -1,0 +1,116 @@
+﻿# Regional peace is geographic. Only signatories see the campaign and score.
+# Keep the roster accessible during immediate notifications after the raid.
+wpc_coalition_member = {
+ is_alive = yes
+ OR = { is_ruler = yes is_landless_adventurer = yes }
+ is_wastelands = no
+ OR = { has_character_flag = wpc_light_member has_character_flag = wpc_dark_member }
+}
+wpc_participant = {
+ has_global_variable = wpc_active
+ wpc_coalition_member = yes
+}
+# All public actions are further gated by wpc_active. The pact belongs to
+# the territorial office. The original fathers stay in the genealogy.
+wpc_is_light_leader = {
+ has_character_flag = wpc_light_member
+ has_title = title:k_pal_avari
+}
+wpc_is_dark_leader = {
+ has_character_flag = wpc_dark_member
+ has_title = title:c_bel166_echo_01
+}
+wpc_is_duke = {
+ has_character_flag = wpc_dark_member
+ has_title = title:d_bel_hildorien
+}
+wpc_is_faithful = {
+ has_character_flag = wpc_light_member
+ exists = global_var:wpc_ermon_seat
+ has_title = global_var:wpc_ermon_seat
+}
+wpc_holds_shore = {
+ wpc_temple_in_realm = { DUKE = title:d_bel_hildorien.holder }
+ province:10846 = { has_holding = yes is_occupied = no }
+}
+wpc_temple_intact = {
+ has_global_variable = wpc_temple
+ province:10846 = { has_building = wpc_temple_02 }
+}
+wpc_can_visit = {
+ wotgj_pa_bookmarks = yes
+ this = character:bel_awake_fankil
+ has_character_flag = wotgj_pa_echo_settled
+ has_title = title:c_bel166_echo_01
+ has_global_variable = wotgj_pa_announced
+ NOT = { has_global_variable = wpc_oath }
+ wotgj_pa_pair_ready = yes
+ title:k_pal_avari.holder ?= { is_alive = yes is_landed = yes is_wastelands = no }
+}
+wpc_child_uncommitted = {
+ exists = father
+ is_alive = yes is_adult = yes is_imprisoned = no
+ NOR = { has_character_flag = wpc_child_pledged has_character_flag = wpc_light_member has_character_flag = wpc_dark_member }
+ OR = {
+  father ?= global_var:wotgj_pa_father_ermon
+  father ?= global_var:wotgj_pa_father_elmir
+ }
+}
+
+# Inheritance ends with the pre-war struggle, including a wait at 500.
+wpc_succession_open = {
+ has_global_variable = wpc_active
+ wotgj_pa_bookmarks = yes
+ NOR = {
+  has_global_variable = wpc_war
+  has_global_variable = wpc_opening
+  has_global_variable = wpc_battle_concluded
+ }
+}
+
+# Title scope. A territorial pledge takes priority over a titular crown.
+wpc_oath_seat = {
+ OR = {
+  this = title:k_pal_avari
+  this = title:c_bel166_echo_01
+  this = title:d_bel_hildorien
+  this = global_var:wpc_ermon_seat
+  this = title:d_laamp_belalpha28_tareg
+  has_variable = wpc_sworn_light
+  has_variable = wpc_sworn_dark
+  has_variable = wpc_claimed_kingdom
+ }
+}
+
+# Match the deceased, not just a title temporarily carrying an old mark.
+# The historical seats can also be resolved directly if succession was
+# already in progress when the campaign was loaded.
+wpc_inherited_oath = {
+ OR = {
+  var:wpc_bequest_$SIDE$ ?= scope:previous_holder
+  AND = {
+   wpc_oath_seat = yes
+   NOR = { has_variable = wpc_bequest_light has_variable = wpc_bequest_dark }
+   scope:previous_holder = {
+    OR = {
+     has_character_flag = wpc_$SIDE$_member
+     is_target_in_global_variable_list = { name = wpc_$SIDE$ target = this }
+    }
+   }
+  }
+ }
+}
+wpc_can_inherit_oath = {
+ wpc_succession_open = yes
+ is_alive = yes
+ is_wastelands = no
+ exists = scope:previous_holder
+ NOT = { this = scope:previous_holder }
+ scope:title ?= {
+  NOT = { var:wpc_last_predecessor ?= scope:previous_holder }
+  OR = {
+   wpc_inherited_oath = { SIDE = light }
+   wpc_inherited_oath = { SIDE = dark }
+  }
+ }
+}

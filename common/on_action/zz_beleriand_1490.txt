@@ -1,0 +1,139 @@
+on_game_start = { on_actions = { bel16_starting_wilderness bel18_starting_camps bel19_starting_house_heads bel23_blue_mountains_before_lobby bel27_bornmir_before_lobby bel30_initial_renown_and_sirgala } }
+bel16_starting_wilderness = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = {
+  title:b_bel_0324 = { set_capital_barony = yes }
+  province:8253 = {
+   if = {
+    limit = { NOT = { has_holding_type = wastelands_holding } }
+    set_holding_type = wastelands_holding
+   }
+  }
+  title:c_aeluin = { make_settlement_county_wilderness = { COUNTY = this } }
+  title:b_bel_0333 = { set_capital_barony = yes }
+  province:8262 = {
+   if = {
+    limit = { NOT = { has_holding_type = wastelands_holding } }
+    set_holding_type = wastelands_holding
+   }
+  }
+  title:c_ladros = { make_settlement_county_wilderness = { COUNTY = this } }
+  title:b_bel_0555 = { set_capital_barony = yes }
+  province:8457 = {
+   if = {
+    limit = { NOT = { has_holding_type = wastelands_holding } }
+    set_holding_type = wastelands_holding
+   }
+  }
+  title:c_himring = { make_settlement_county_wilderness = { COUNTY = this } }
+ }
+}
+
+on_game_start_after_lobby = { on_actions = { bel1490_setup } }
+bel1490_setup = {
+ effect = {
+  if = { limit = { bel_pre_exile_bookmark = yes }
+   set_global_variable = { name = bel1490_start value = yes }
+   title:b_bel_0770 = { set_capital_barony = yes }
+   bel06_apply = yes
+   bel07_apply = yes
+   bel147_equip_house_feanor = yes
+   bel09_apply = yes
+   bel10_apply = yes
+   bel14_setup_mithrim = yes
+   bel15_apply_thangorodrim = yes
+   bel18_setup_camps = yes
+   bel19_set_house_heads = yes
+   set_global_variable = { name = bel_two_trees_alive value = yes }
+   bel1490_clean_initial_courts = yes
+   character:lineoffinwe1 = { trigger_event = { id = bel1490_setup.1 days = 1 } }
+   character:lineofsauron = { set_capital_county = title:c_bel_0470 }
+   character:lineoffinwe1 = { remove_trait = sailed_west }
+   bel31_bornmir_denethor = yes
+   bel31_rebuild_elf_homelands = yes
+  }
+ }
+}
+
+bel18_starting_camps = {
+ trigger = { bel1497_early_start_trigger = yes has_dlc_feature = roads_to_power }
+ effect = { bel18_setup_camps = yes }
+}
+
+bel19_starting_house_heads = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = { bel19_set_house_heads = yes }
+}
+
+# These same counties were already wilderness after bel06_apply.
+bel23_blue_mountains_before_lobby = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = {
+ title:c_tagakhgershad = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_farakudnu = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_kairshadig = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_fahamgathol = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_akhtathol = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_buzgathol = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_umganut = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_kallkizdin = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_intukagla = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_iznigumuni = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_kheledul = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_haudh_lin = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_hadnul_dum = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_farakgira = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_asruj_azhar = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_lugnaurdsir = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_askubenad = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_uribenad = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_dwalinad = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_dolzelem = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_zegunud = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_khagmekh = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_ursmekh = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0420 = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0419 = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0418 = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0422 = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0417 = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0416 = { make_settlement_county_wilderness = { COUNTY = this } }
+ title:c_bel_0421 = { make_settlement_county_wilderness = { COUNTY = this } }
+ }
+}
+
+bel27_bornmir_before_lobby = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = { bel27_install_bornmir = yes }
+}
+
+
+bel30_initial_renown_and_sirgala = {
+ trigger = { bel1497_early_start_trigger = yes }
+ effect = {
+  dynasty:dynasty_bel26_bauglir ?= {
+   if = {
+    limit = { dynasty_prestige_level < 10 }
+    add_dynasty_prestige_level = 10
+   }
+  }
+  culture:sirrandrai = {
+   remove_culture_tradition = tradition_sirgalan_exiles
+   add_culture_tradition = tradition_sirgala_renewed
+   if = {
+    limit = { NOT = { has_innovation = innovation_sirrandrai_warfare } }
+    add_innovation = innovation_sirrandrai_warfare
+   }
+  }
+  # Expand the de jure kingdom as in the native decisions, but keep its
+  # existing imperial alignment (Arnor). Only Dúnglân changes actual hands.
+  title:d_siragale = { set_de_jure_liege_title = title:k_sirgala }
+  title:d_hyarromenya = { set_de_jure_liege_title = title:k_sirgala }
+  title:d_sarn_athrad = { set_de_jure_liege_title = title:k_sirgala }
+  title:d_shire = { set_de_jure_liege_title = title:k_sirgala }
+  title:c_dunglan = { set_de_jure_liege_title = title:d_shire }
+
+  character:lineofbornmir1 ?= { add_prestige = 1500 }
+  bel31_rebuild_elf_homelands = yes
+ }
+}

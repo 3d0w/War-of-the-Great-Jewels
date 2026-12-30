@@ -1,0 +1,27 @@
+# Rhanzî holds Nargubraz on all four First Age dates.
+d_laamp_belalpha28_tareg = {
+ 4906.1.1 = {
+  liege = 0 holder = lineoftareg government = landless_adventurer_government
+  succession_laws = { landless_adventurer_succession_law }
+  effect = {
+   if = { limit = { NOT = { has_dlc_feature = roads_to_power } } holder = { destroy_title = prev } }
+   create_landless_adventurer_title_history_effect = yes
+   set_variable = { name = adventurer_creation_reason value = flag:historical }
+  }
+ }
+ 5003.1.1 = { holder = 0 }
+
+	5118.3.20 = {
+		holder = lineoftareg
+		liege = 0
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+            if = { limit = { has_dlc_feature = roads_to_power }
+                create_landless_adventurer_title_history_effect = yes
+                set_variable = { name = adventurer_creation_reason value = flag:historical }
+            }
+            else = { holder ?= { destroy_title = prev } }
+        }
+	}
+}

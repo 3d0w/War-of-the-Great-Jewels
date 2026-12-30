@@ -1,0 +1,171 @@
+﻿bel132_gondolin_cb = {
+ icon = county_conquest_cb
+ group = event
+ ai = no
+ allow_hostages = no
+ target_titles = all
+ target_title_tier = county
+ should_show_war_goal_subview = yes
+ use_de_jure_wargoal_only = yes
+ attacker_wargoal_percentage = 1.0
+ attacker_score_from_occupation_scale = 150
+ max_attacker_score_from_battles = 100
+ max_defender_score_from_battles = 100
+ on_primary_attacker_death = invalidate
+ on_primary_defender_death = inherit
+ defender_allies_inherit = yes
+ attacker_allies_inherit = yes
+ war_name = bel132_gondolin_war
+ cb_name = bel132_gondolin_war
+ cb_name_no_target = bel132_gondolin_war
+
+ allowed_for_character = {
+  bel132_gondolin_seeker = yes
+  has_character_flag = bel132_gondolin_knows_gate
+  OR = {
+   has_character_flag = bel132_gondolin_war_from_decision
+   has_character_flag = bel132_gondolin_war_active
+  }
+ }
+ allowed_against_character = { this = title:k_gondolin.holder }
+ valid_to_start = {
+  scope:target = title:c_bel_0544
+  scope:attacker = { bel132_gondolin_can_attack = yes }
+ }
+ should_invalidate = {
+  OR = {
+   scope:attacker ?= { bel132_gondolin_seeker = no }
+   NOT = { scope:defender ?= { has_title = title:k_gondolin } }
+   NOT = {
+    title:c_bel_0544.holder ?= {
+     OR = { this = scope:defender is_vassal_or_below_of = scope:defender }
+    }
+   }
+  }
+ }
+ on_invalidated_desc = msg_county_conquest_war_invalidated_message
+ on_invalidated = { hidden_effect = { scope:attacker ?= { remove_character_flag = bel132_gondolin_war_active } } }
+ cost = { prestige = { value = 0 } }
+ on_declaration = {
+  hidden_effect = {
+   set_global_variable = { name = bel128_gondolin_revealed value = yes }
+   on_declared_war = yes
+   scope:attacker = { add_character_flag = bel132_gondolin_war_active }
+   bel132_gondolin_rally_defenders = yes
+  }
+ }
+
+ on_victory_desc = { desc = bel132_gondolin_victory_desc }
+ on_victory = {
+  add_truce_attacker_victory_effect = yes
+  scope:attacker = {
+   add_prestige = medium_prestige_value
+   custom_tooltip = bel132_gondolin_razed_tt
+  }
+  scope:defender = { custom_tooltip = bel132_gondolin_deaths_tt }
+  hidden_effect = { bel132_gondolin_fall = yes }
+ }
+ on_defeat_desc = { desc = bel132_gondolin_defeat_desc }
+ on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		
+		# Legitimacy
+		add_legitimacy_attacker_defeat_effect = yes
+
+		# Influence
+		add_influence_attacker_defeat_effect = yes
+		
+		# Hope gain for the defender
+		scope:defender = {
+			if = { # Gains hope by winning a minor war
+				limit = { is_elf = yes }
+				add_elven_hope_effect = { VALUE = medium_elven_hope_gain HOPE_EFFECT = effect_elven_hope_county_war_won }
+			}
+		}
+		
+		# Hope loss for the attacker
+		scope:attacker = {
+			if = { # Loses hope by losing a minor war
+				limit = { is_elf = yes }
+				add_elven_hope_effect = { VALUE = medium_elven_hope_loss HOPE_EFFECT = effect_elven_hope_county_war_lost }
+			}
+		}
+
+		scope:defender = {
+			mandala_peacemaker_perk_serenity_effect = yes
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_low_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 2
+			}
+			add_prestige = medium_prestige_loss
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_attacker_defeat_effect = yes
+
+		scope:attacker = {
+			save_temporary_scope_as = loser
+		}
+		on_lost_aggression_war_discontent_loss = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		#Mandalas gain or lose piety/devotion depending on Decree
+		mandala_war_defeat_effects = yes
+		hidden_effect = { scope:attacker ?= { remove_character_flag = bel132_gondolin_war_active } }
+	}
+ on_white_peace_desc = { desc = bel132_gondolin_white_peace_desc }
+ on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		# Prestige loss for the attacker
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+			stress_impact = {
+ 				ambitious = medium_stress_impact_gain
+ 				arrogant = medium_stress_impact_gain
+ 			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # Not important as the scales are identical
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		scope:defender = {
+			stress_impact = {
+ 				arrogant = medium_stress_impact_gain
+ 			}
+		}
+
+		add_truce_white_peace_effect = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+		hidden_effect = { scope:attacker ?= { remove_character_flag = bel132_gondolin_war_active } }
+	}
+}

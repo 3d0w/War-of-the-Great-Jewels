@@ -1,0 +1,366 @@
+﻿# Scope: Fingolfin. Feanor receives the outcome chosen in this same campaign.
+bel_dark_finish_reunion = {
+ set_global_variable = bel_dark_reunion_settled
+ character:lineoffinwe3 = {
+  if = {
+   limit = { is_alive = yes is_ai = no }
+   add_character_flag = bel_dark_feanor_hearing
+   trigger_event = { id = bel_dark.2 days = 1 }
+  }
+ }
+}
+bel_dark_make_peace = {
+ if = { limit = { has_relation_rival = character:lineoffinwe3 } remove_relation_rival = character:lineoffinwe3 }
+ hidden_effect = { bel_dark_finish_reunion = yes }
+}
+bel_dark_keep_grudge = {
+ if = { limit = { has_relation_friend = character:lineoffinwe3 } remove_relation_friend = character:lineoffinwe3 }
+ if = {
+  limit = { NOT = { has_relation_rival = character:lineoffinwe3 } }
+  set_relation_rival = character:lineoffinwe3
+ }
+ set_global_variable = bel_dark_grudge
+ hidden_effect = { bel_dark_finish_reunion = yes }
+}
+
+# Scope: Manwe. The original, living historical character returns.
+bel_dark_fall_of_trees = {
+ if = {
+  limit = {
+   bel_pre_exile_bookmark = yes
+   has_global_variable = bel_dark_meal_begun
+   NOT = { has_global_variable = bel_dark_trees_fallen }
+   character:bel26_melkor = { is_alive = yes }
+  }
+  set_global_variable = bel_dark_trees_fallen
+  if = { limit = { has_dlc_feature = roads_to_power character:lineofmanwe ?= { is_ai = no has_title = title:e_valinor } character:lineofgandalf ?= { is_alive = yes } }
+   set_global_variable = bel166_manwe_path
+   character:lineofmanwe = { trigger_event = { id = bel166.1 days = 1 } }
+  }
+  else = { character:lineofingwe2 ?= { if = { limit = { is_ai = no is_alive = yes has_title = title:k_valimar } trigger_event = bel163.1 } } }
+  character:bel26_melkor = {
+   bel109_apply_morgoth_travel = yes
+   bel19_morgoth_difficulty = yes
+   remove_character_flag = bel1490_morgoth_disappeared
+   change_first_name = Morgoth
+   set_character_faith = faith:dark_worship
+   belalpha35_clear_activity = yes
+   if = {
+    limit = { has_title = title:d_laamp_bel1495_morgoth }
+    if = { limit = { is_ai = yes bel110_feanor_refused = no } bel_return_land_at = { DEST = province:1086 } }
+   }
+   else = {
+   if = { limit = { bel110_feanor_refused = yes } move_to_pool_at = province:10398 set_location = { location = province:10398 stick_to_location = no } }
+   else = { move_to_pool_at = province:1086 set_location = { location = province:1086 stick_to_location = no } }
+   if = {
+    limit = { has_dlc_feature = roads_to_power }
+    create_adventurer_title = {
+     name = bel_dark_camp
+     article = DEFAULT_TITLE_NAME_ARTICLE
+     holder = character:bel26_melkor
+     save_scope_as = bel_dark_camp_title
+    }
+    change_government = landless_adventurer_government
+    scope:bel_dark_camp_title = {
+     set_variable = bel133_story_title
+     create_landless_adventurer_title_history_effect = yes
+     set_variable = { name = adventurer_creation_reason value = flag:historical }
+    }
+    domicile ?= {
+     if = { limit = { bel110_feanor_refused = yes } move_domicile = province:10398 }
+     else = { move_domicile = province:1086 }
+     change_provisions = starting_provisions_value
+    }
+    trigger_event = { on_action = bel_dark_place_camp days = 1 }
+    # No entourage or regular host is brought across from another court.
+    every_courtier_or_guest = { move_to_pool_at = province:1086 }
+    # CK3 has finished founding the camp and has just generated its default personal MaA.
+    # This runs once before the player receives the camp or can recruit a regiment.
+    every_maa_regiment = {
+     limit = { is_personal_maa_regiment = yes }
+     destroy_maa_regiment = yes
+    }
+  bel38_camp = yes
+    add_character_flag = bel20_camp_initialized
+    create_maa_regiment = { type = bel_dark_ungoliant size = 1 check_can_recruit = no }
+    every_maa_regiment = {
+     limit = { is_maa_type = bel_dark_ungoliant }
+     change_maa_troops_count = { value = maa_max_troops_count subtract = maa_current_troops_count }
+    }
+    add_character_flag = bel_return_personal_spider
+   }
+   }
+  }
+  province:10398 = {
+   if = { limit = { has_building = bel_two_trees } remove_building = bel_two_trees }
+  }
+  # Preserve the player's actual feast venue before invalidation can send him home.
+  character:lineoffinwe3 ?= {
+   if = {
+    limit = { is_alive = yes is_ai = no has_character_flag = bel_harvest_feanor_accepted }
+    if = {
+     limit = { involved_activity ?= { activity_host = character:lineofmanwe OR = { has_variable = bel_harvest_of_eldamar bel_harvest_eldamar_feast = yes } } }
+     set_variable = { name = bel122_feanor_return_origin value = involved_activity.activity_location }
+    }
+    else_if = {
+     limit = { global_var:bel_harvest_current_feast ?= { has_variable = bel_harvest_of_eldamar } }
+     set_variable = { name = bel122_feanor_return_origin value = global_var:bel_harvest_current_feast.activity_location }
+    }
+    else = { set_variable = { name = bel122_feanor_return_origin value = title:c_eldamar.title_province } }
+    add_character_flag = bel122_feanor_return_pending
+    trigger_event = { id = bel122_feanor_return.1 days = 1 }
+   }
+  }
+  character:lineofmanwe = {
+   bel_return_interrupt_feast = yes
+   trigger_event = { on_action = bel_return_check_feast days = 1 }
+  }
+  # Record the actual gems before a death can distribute the inventory.
+  character:lineoffinwe3 = { bel_formenos_remember_gems = yes }
+  character:lineoffinwe1 = { bel_formenos_remember_gems = yes }
+  if = {
+   limit = { character:lineoffinwe3 ?= { is_alive = yes has_character_flag = bel_harvest_feanor_silent } }
+   set_global_variable = bel24_wait_for_duel
+  }
+  else_if = { limit = { character:bel26_melkor = { is_ai = yes } } bel_exile21_departure = yes }
+  every_player = {
+   limit = { NOT = { AND = { game_start_date = 4954.1.1 this = character:bel26_melkor } } }
+   add_character_flag = bel_dark_return_choice
+   trigger_event = bel_dark.3
+  }
+  if = { limit = { OR = { character:bel26_melkor = { is_ai = no } bel110_feanor_refused = yes } }
+   character:bel26_melkor = { bel171_begin_route = yes }
+  }
+  else_if = { limit = { NOT = { any_player = { has_character_flag = bel_dark_return_choice } } }
+   bel171_resolve_formenos = yes
+  }
+ }
+}
+
+# A confirmed invitation survives travel-state transitions and the end of the activity.
+bel_dark_progress = {
+ if = {
+  limit = {
+   bel_pre_exile_bookmark = yes
+   has_global_variable = bel_harvest_fired
+   NOT = { has_global_variable = bel_dark_trees_fallen }
+   bel_dark_choices_settled = yes
+  }
+  if = {
+   limit = {
+    bel_dark_reunion_possible = yes
+    NOT = { has_global_variable = bel_dark_reunion_offered }
+    character:lineoffinwe5 = { NOT = { has_character_flag = bel_dark_intro_open } }
+   }
+   set_global_variable = bel_dark_reunion_offered
+   character:lineoffinwe5 = {
+    if = { limit = { is_ai = yes } bel_dark_make_peace = yes }
+    else = { trigger_event = { id = bel_dark.1 days = 1 } }
+   }
+  }
+  if = {
+   limit = {
+    has_global_variable = bel_dark_meal_begun
+    OR = { bel_dark_reunion_possible = no has_global_variable = bel_dark_reunion_settled }
+    NOT = { any_player = { has_character_flag = bel_dark_feanor_hearing } }
+   }
+   if = {
+    limit = { game_start_date = 4954.1.1 character:bel26_melkor = { is_ai = no is_alive = yes } }
+    if = {
+     limit = { NOT = { has_global_variable = bel140_morgoth_at_trees } }
+     set_global_variable = bel140_morgoth_at_trees
+     character:bel26_melkor = { trigger_event = bel_dark.8 }
+    }
+   }
+   else = { bel_dark_fall_of_trees = yes }
+  }
+ }
+}
+
+# Only the unique regiment follows the moving camp.
+bel_dark_move_spider = {
+ every_army = {
+  limit = { any_army_maa_regiment = { is_maa_type = bel_dark_ungoliant } is_army_in_combat = no }
+  set_army_location = $DEST$
+ }
+}
+bel_dark_reach_formenos = {
+ if = {
+  limit = { NOT = { has_variable = bel_return_stage } }
+  trigger_event = { on_action = bel_return_leave_formenos days = 1 }
+ }
+}
+
+# Preserve the identity of the jewels across the native duel and succession.
+bel_formenos_remember_gems = {
+ every_character_artifact = {
+  limit = { has_variable = silmaril }
+  add_to_global_variable_list = { name = bel_formenos_gems target = this }
+ }
+}
+
+bel_formenos_take_gems = {
+ every_in_global_list = {
+  variable = bel_formenos_gems
+  limit = { NOT = { artifact_owner ?= character:bel26_melkor } }
+  artifact_owner ?= { save_scope_as = bel_formenos_previous_owner }
+  set_owner = {
+   target = character:bel26_melkor
+   history = { type = stolen actor = scope:bel_formenos_previous_owner recipient = character:bel26_melkor location = title:b_formenos.title_province }
+  }
+ }
+}
+
+# Each human may stay or switch to Morgoth before the duel is handed to CK3.
+bel_formenos_answer_world_news = {
+ remove_character_flag = bel_dark_return_choice
+ character:lineofmanwe = { trigger_event = { on_action = bel_formenos_after_world days = 1 } }
+}
+
+bel_formenos_begin_duel = {
+ if = {
+  limit = {
+   has_global_variable = bel_dark_trees_fallen
+   character:lineoffinwe3 = { has_character_flag = bel_harvest_feanor_silent is_alive = yes }
+   character:bel26_melkor = { bel110_formenos_arrived = yes }
+   NOR = {
+    has_global_variable = bel_formenos_done
+    has_global_variable = bel_formenos_duel_running
+    any_player = { has_character_flag = bel_dark_return_choice }
+   }
+  }
+  if = {
+   limit = { character:lineoffinwe3 = { is_ai = no NOT = { has_character_flag = bel111_formenos_warned } } }
+   character:lineoffinwe3 = {
+    if = {
+     limit = { NOT = { has_character_flag = bel111_formenos_warning_pending } }
+     add_character_flag = bel111_formenos_warning_pending
+     trigger_event = bel171.4
+    }
+   }
+  }
+  else = {
+   set_global_variable = bel_formenos_duel_running
+   configure_start_single_combat_effect = {
+    SC_INITIATOR = character:lineofmanwe
+    SC_ATTACKER = character:bel26_melkor
+    SC_DEFENDER = character:lineoffinwe3
+    FATALITY = no # The outcome script transfers the player before executing the loser.
+    FIXED = no
+    LOCALE = courtyard
+    OUTPUT_EVENT = bel_dark.5
+    INVALIDATION_EVENT = bel_dark.6
+   }
+  }
+ }
+}
+
+bel_formenos_finish = {
+ if = {
+  limit = { has_global_variable = bel_formenos_feanor_fell }
+  character:lineofmanwe = { trigger_event = { on_action = bel26_after_succession days = 4 } }
+ }
+ else = { bel23_begin = yes }
+ if = {
+  limit = { has_global_variable = bel_formenos_duel_running }
+  remove_global_variable = bel_formenos_duel_running
+ }
+ clear_global_variable_list = bel_formenos_gems
+ character:lineofmanwe = { trigger_event = { on_action = bel_formenos_after_world days = 1 } }
+}
+
+bel_formenos_morgoth_wins = {
+ if = {
+  limit = { NOT = { has_global_variable = bel_formenos_done } character:bel26_melkor = { is_alive = yes } }
+  set_global_variable = bel_formenos_done
+  bel_formenos_take_gems = yes
+  if = { limit = { NOT = { has_global_variable = bel_formenos_duel_running }
+    character:bel26_melkor = { any_character_artifact = { has_variable = silmaril } } }
+   character:lineoffinwe3 ?= { if = { limit = { is_alive = yes NOT = { has_relation_nemesis = character:bel26_melkor } } set_relation_nemesis = character:bel26_melkor } }
+  }
+  if = {
+   limit = { has_global_variable = bel_formenos_duel_running }
+   set_global_variable = bel_formenos_feanor_fell
+   character:lineoffinwe3 = { bel116_record_feanor_host = yes }
+   # Let Formenos and its inheritable host pass through the same native succession.
+   character:lineoffinwe3 = {
+    if = { limit = { has_title = title:c_formenos has_dlc_feature = roads_to_power
+     character:lineoffeanor1 ?= { is_alive = yes }
+    }
+     character:lineoffeanor1 = { add_character_flag = bel_harvest_playable }
+     if = { limit = { character:lineoffeanor1 = { is_ruler = no is_imprisoned = no NOT = { is_courtier_of = character:lineoffinwe3 } } }
+      add_courtier = character:lineoffeanor1
+     }
+     set_designated_heir_unsafe = character:lineoffeanor1
+    }
+    else_if = { limit = { is_ai = no } bel25_switch_other = yes }
+   }
+   character:lineoffinwe3 = {
+    if = { limit = { is_alive = yes } death = { death_reason = death_duel killer = character:bel26_melkor } }
+   }
+  }
+  character:lineoffinwe1 = {
+   if = {
+    limit = { is_alive = yes }
+    set_global_variable = bel_formenos_finwe_slain
+    if = { limit = { bel_pre_exile_bookmark = yes character:lineoffinwe5 ?= { is_ai = no }
+      character:lineoffinwe8 ?= { is_alive = yes is_ai = yes } has_dlc_feature = roads_to_power }
+     set_global_variable = bel41_brothers_pending
+    }
+    death = { death_reason = death_murder killer = character:bel26_melkor }
+   }
+  }
+  character:bel26_melkor = {
+   if = { limit = { is_ai = yes has_global_variable = bel_formenos_feanor_fell }
+    bel115_ai_morgoth_leave = yes
+   }
+   else_if = { limit = { has_character_flag = bel171_march }
+    if = { limit = { NOT = { has_global_variable = bel_formenos_feanor_fell } } character:lineofmanwe = { bel_exile21_departure = yes } }
+    set_variable = { name = bel_return_stage value = flag:spoils }
+    trigger_event = bel171.2
+   }
+   else = { trigger_event = { on_action = bel_return_leave_formenos days = 1 } }
+  }
+  bel_formenos_finish = yes
+ }
+}
+
+bel_formenos_feanor_wins = {
+ if = {
+  limit = { NOT = { has_global_variable = bel_formenos_done } }
+  set_global_variable = bel_formenos_done
+  set_global_variable = bel_formenos_feanor_victory
+  character:bel26_melkor = {
+   if = { limit = { is_alive = yes }
+    if = { limit = { is_ai = no } bel25_switch_other = yes }
+    death = { death_reason = death_duel killer = character:lineoffinwe3 }
+   }
+  }
+  bel_formenos_finish = yes
+ }
+}
+
+# In an older camp only remove the complete, untouched founder package observed
+# before the Angband transfer. A later purchase or a different roster is left alone.
+bel20_check_legacy_camp = {
+ if = {
+  limit = {
+   this = character:bel26_melkor is_landless_adventurer = yes
+   NOT = { has_character_flag = bel20_camp_initialized }
+  }
+  add_character_flag = bel20_camp_initialized
+  if = {
+   limit = {
+    any_maa_regiment = { count = 5 is_personal_maa_regiment = yes NOT = { is_maa_type = bel_dark_ungoliant } }
+    any_maa_regiment = { count = 2 is_personal_maa_regiment = yes is_maa_type = belalpha16_orc_pikemen maa_max_troops_count = 3200 }
+    any_maa_regiment = { is_personal_maa_regiment = yes is_maa_type = belalpha16_orc_warriors maa_max_troops_count = 3200 }
+    any_maa_regiment = { is_personal_maa_regiment = yes is_maa_type = belalpha16_orc_archers maa_max_troops_count = 3200 }
+    any_maa_regiment = { is_personal_maa_regiment = yes is_maa_type = bel1113_angband_siege_tower maa_max_troops_count = 160 }
+   }
+   every_maa_regiment = {
+    limit = { is_personal_maa_regiment = yes NOT = { is_maa_type = bel_dark_ungoliant } }
+    destroy_maa_regiment = yes
+   }
+  }
+ }
+}

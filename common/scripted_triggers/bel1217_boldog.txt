@@ -1,0 +1,32 @@
+﻿bel1217_is_boldog = {
+ OR = {
+  this = character:belalpha16_morthur
+  this = character:belalpha16_gorthul
+  this = character:belalpha16_hurath
+  this = character:belalpha16_durzag
+  this = character:belalpha16_narthur
+ }
+}
+
+bel1217_boldog_pair = {
+ OR = { bel_pre_exile_bookmark = yes game_start_date = 4972.1.1 game_start_date = 5118.3.20 }
+ bel1217_is_boldog = yes
+ $OTHER$ = { bel1217_is_boldog = yes }
+}
+
+# Character scope only. This is eligibility for specific institutions, not ancestry.
+bel1217_orc_or_boldog = {
+ OR = { is_orc = yes bel1217_is_boldog = yes }
+}
+
+bel1217_needs_orc_government = {
+ bel1217_is_boldog = yes
+ is_alive = yes
+ is_landed = yes
+ NOR = {
+  government_has_flag = government_is_orcish
+  government_has_flag = government_is_landless_adventurer
+  government_has_flag = government_is_mercenary
+  government_has_flag = government_is_holy_order
+ }
+}

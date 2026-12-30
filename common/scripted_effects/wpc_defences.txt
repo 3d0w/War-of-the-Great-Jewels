@@ -1,0 +1,229 @@
+﻿# All payment, eligibility and UI scopes refer to the current title holders.
+# The payer of a funded project follows inheritance only, never conquest.
+wpc_defence_notice = {
+ if = {
+  limit = { is_ai = no is_alive = yes }
+  send_interface_toast = {
+   type = event_toast_effect_$TYPE$
+   title = wpc_notice_$KEY$
+   custom_tooltip = wpc_notice_$KEY$_body
+  }
+ }
+}
+wpc_defence_score = {
+ if = {
+  limit = { wpc_participant = yes }
+  wpc_record_move = { KIND = works POINTS = 3 }
+ }
+}
+
+# The king can pay 100 OR 200 once. After commencement Ermon has already
+# paid in full, so the exact contribution goes back to him immediately.
+wpc_ford_fund = {
+ if = {
+  limit = { wpc_funding_ready = yes gold >= $GOLD$ }
+  remove_short_term_gold = $GOLD$
+  set_global_variable = { name = wpc_ford_aid value = $GOLD$ }
+  set_global_variable = { name = wpc_ford_sponsor value = this }
+  if = {
+   limit = { has_global_variable = wpc_ford_site }
+   global_var:wpc_ford_builder = {
+    add_gold = $GOLD$
+    wpc_defence_notice = { TYPE = good KEY = aid_paid }
+   }
+  }
+  else = {
+   global_var:wpc_ermon_seat.holder = {
+    wpc_defence_notice = { TYPE = good KEY = aid_pledged }
+   }
+  }
+ }
+}
+wpc_ford_clear_aid = {
+ if = { limit = { has_global_variable = wpc_ford_sponsor } remove_global_variable = wpc_ford_sponsor }
+ if = { limit = { has_global_variable = wpc_ford_aid } remove_global_variable = wpc_ford_aid }
+}
+wpc_ford_return_aid = {
+ if = {
+  limit = { has_global_variable = wpc_ford_aid }
+  global_var:wpc_ford_sponsor ?= {
+   if = {
+    limit = { is_alive = yes }
+    add_gold = global_var:wpc_ford_aid
+    wpc_defence_notice = { TYPE = neutral KEY = aid_returned }
+   }
+  }
+  wpc_ford_clear_aid = yes
+ }
+}
+# Called only on a real mobilisation, a peaceful end or a lost patronage.
+# A site already commissioned can still finish without adding tension.
+wpc_cancel_unused_aid = {
+ if = {
+  limit = { has_global_variable = wpc_ford_aid NOT = { has_global_variable = wpc_ford_site } }
+  wpc_ford_return_aid = yes
+ }
+}
+
+# The decision's native cost has charged the net price. Keep the specific province.
+wpc_ford_commission = {
+ set_global_variable = { name = wpc_ford_site value = global_var:wpc_ermon_seat.title_province }
+ set_global_variable = { name = wpc_ford_builder value = this }
+ set_global_variable = { name = wpc_ford_delay value = yes days = 180 }
+ global_var:wpc_ford_site = { add_province_modifier = { modifier = wpc_ford_project days = 180 } }
+ trigger_event = { on_action = wpc_deliver_ford days = 180 }
+ # A second recipient covers a builder dying before delivery.
+ title:k_pal_avari.holder ?= { trigger_event = { on_action = wpc_retry_ford days = 181 } }
+}
+wpc_ford_resolve = {
+ if = {
+  limit = { exists = global_var:wpc_ford_site NOT = { has_global_variable = wpc_ford_delay } }
+  global_var:wpc_ford_site = {
+   if = { limit = { has_province_modifier = wpc_ford_project } remove_province_modifier = wpc_ford_project }
+   if = {
+    limit = {
+     this = global_var:wpc_ermon_seat.title_province
+     barony.holder ?= global_var:wpc_ford_builder
+     wpc_ford_clear = yes
+    }
+    if = {
+     limit = { has_special_building_slot = no }
+     add_special_building_slot = wpc_ford_post_01
+     if = { limit = { has_special_building_slot = yes } set_variable = wpc_ford_slot }
+    }
+    if = {
+     limit = { has_special_building_slot = yes has_variable = wpc_ford_slot }
+     add_special_building = wpc_ford_post_01
+     if = { limit = { has_building = wpc_ford_post_01 } set_global_variable = wpc_ford_done }
+    }
+   }
+  }
+  if = {
+   limit = { has_global_variable = wpc_ford_done }
+   global_var:wpc_ford_builder ?= {
+    wpc_defence_score = yes
+    wpc_defence_notice = { TYPE = good KEY = ford_ready }
+   }
+   global_var:wpc_ford_sponsor ?= { wpc_defence_notice = { TYPE = good KEY = ford_ready } }
+   wpc_ford_clear_aid = yes
+  }
+  else = {
+   # This must precede clearing the king's share, even for late support.
+   global_var:wpc_ford_builder ?= {
+    if = {
+     limit = { is_alive = yes }
+     add_gold = wpc_ford_price
+     wpc_defence_notice = { TYPE = neutral KEY = ford_lost }
+    }
+   }
+   wpc_ford_return_aid = yes
+  }
+  remove_global_variable = wpc_ford_site
+  if = { limit = { has_global_variable = wpc_ford_builder } remove_global_variable = wpc_ford_builder }
+ }
+}
+
+# At most one royal construction at a time. The survey is invalid if the
+# level changes during the work, including a vanilla upgrade paid for locally.
+wpc_talan_commission = {
+ if = {
+  limit = { wpc_talan_offer = { SITE = $SITE$ } }
+  set_global_variable = { name = wpc_talan_site value = province:$SITE$ }
+  set_global_variable = { name = wpc_talan_builder value = this }
+  if = {
+   limit = { province:$SITE$ = { has_building = tree_flet_01 } }
+   set_global_variable = wpc_talan_upgrade
+   wpc_talan_book = { PRICE = 75 DAYS = 90 BACKUP = 91 }
+  }
+  else = { wpc_talan_book = { PRICE = 150 DAYS = 180 BACKUP = 181 } }
+ }
+}
+wpc_talan_book = {
+ remove_short_term_gold = $PRICE$
+ set_global_variable = { name = wpc_talan_delay value = yes days = $DAYS$ }
+ global_var:wpc_talan_site = { add_province_modifier = { modifier = wpc_talan_project days = $DAYS$ } }
+ trigger_event = { on_action = wpc_deliver_talan days = $DAYS$ }
+ global_var:wpc_ermon_seat.holder ?= { trigger_event = { on_action = wpc_retry_talan days = $BACKUP$ } }
+}
+# Province. Do not remove anything on failure. A full holding can receive
+# exactly one dedicated platform, never a stack of slot modifiers.
+wpc_talan_install = {
+ if = {
+  limit = {
+   NOT = { has_global_variable = wpc_talan_upgrade }
+   has_free_building_slot = no
+   NOT = { has_province_modifier = wpc_talan_frame }
+  }
+  add_province_modifier = { modifier = wpc_talan_frame }
+  set_variable = wpc_frame_new
+ }
+ if = {
+  limit = { OR = { has_building = tree_flet_01 has_free_building_slot = yes } }
+  add_building = tree_flet_02
+  if = {
+   limit = { has_building = tree_flet_02 }
+   set_variable = wpc_talan_paid
+   set_global_variable = wpc_talan_success
+  }
+ }
+ if = {
+  limit = { has_variable = wpc_frame_new }
+  remove_variable = wpc_frame_new
+  if = {
+   limit = { NOT = { has_global_variable = wpc_talan_success } has_province_modifier = wpc_talan_frame }
+   remove_province_modifier = wpc_talan_frame
+  }
+ }
+}
+wpc_talan_resolve = {
+ if = {
+  limit = { exists = global_var:wpc_talan_site NOT = { has_global_variable = wpc_talan_delay } }
+  global_var:wpc_talan_site = {
+   if = { limit = { has_province_modifier = wpc_talan_project } remove_province_modifier = wpc_talan_project }
+   save_scope_as = wpc_talan_plot
+   if = {
+    limit = {
+     title:k_pal_avari.holder ?= global_var:wpc_talan_builder
+     global_var:wpc_talan_builder ?= {
+      is_alive = yes
+      NOT = { has_character_flag = wpc_dark_member }
+      OR = { wpc_is_light_leader = yes NOT = { has_global_variable = wpc_active } }
+     }
+     wpc_talan_site_valid = yes
+     OR = {
+      AND = { has_global_variable = wpc_talan_upgrade has_building = tree_flet_01 }
+      NOR = { has_global_variable = wpc_talan_upgrade has_building = tree_flet_01 }
+     }
+    }
+    wpc_talan_install = yes
+   }
+  }
+  if = {
+   limit = { has_global_variable = wpc_talan_success }
+   remove_global_variable = wpc_talan_success
+   global_var:wpc_talan_builder ?= {
+    wpc_defence_score = yes
+    wpc_defence_notice = { TYPE = good KEY = talan_ready }
+   }
+   scope:wpc_talan_plot.barony.holder ?= {
+    if = {
+     limit = { NOT = { this = global_var:wpc_talan_builder } }
+     wpc_defence_notice = { TYPE = good KEY = talan_ready }
+    }
+   }
+  }
+  else = {
+   global_var:wpc_talan_builder ?= {
+    if = {
+     limit = { is_alive = yes }
+     if = { limit = { has_global_variable = wpc_talan_upgrade } add_gold = 75 }
+     else = { add_gold = 150 }
+     wpc_defence_notice = { TYPE = neutral KEY = talan_lost }
+    }
+   }
+  }
+  if = { limit = { has_global_variable = wpc_talan_upgrade } remove_global_variable = wpc_talan_upgrade }
+  if = { limit = { has_global_variable = wpc_talan_builder } remove_global_variable = wpc_talan_builder }
+  remove_global_variable = wpc_talan_site
+ }
+}

@@ -1,0 +1,132 @@
+﻿# Called on the landed leader after the camp transfer and before any ducal oaths.
+# Only Maedhros' travel workaround can have deferred the imperial title.
+wotgj_va_secure_feanorian_rank = {
+ if = {
+  limit = {
+   is_alive = yes is_landed = yes
+   OR = { this = character:lineoffinwe3 this = character:lineoffeanor1 }
+   OR = { has_title = title:c_bel_barad_eithel has_title = title:c_himring }
+  }
+  save_scope_as = wotgj_va_feanorian
+  if = {
+   limit = { this = character:lineoffeanor1 has_character_flag = bel112_crown_deferred }
+   if = {
+    limit = { NOT = { exists = title:e_noldor.holder } }
+    bel23_grant = { TITLE = e_noldor WHO = character:lineoffeanor1 }
+   }
+   if = {
+    limit = { has_title = title:e_noldor }
+    set_primary_title_to = title:e_noldor
+    title:e_noldor = { set_capital_county = scope:wotgj_va_feanorian.capital_county }
+   }
+   remove_character_flag = bel112_crown_deferred
+  }
+  # The High Kingship may belong to Fingolfin. Never take it away from him.
+  if = {
+   limit = {
+    highest_held_title_tier < tier_kingdom
+    NOT = { exists = title:k_belalpha33_feanorians.holder }
+    OR = { is_independent_ruler = yes liege ?= { highest_held_title_tier > tier_kingdom } }
+   }
+   bel23_grant = { TITLE = k_belalpha33_feanorians WHO = scope:wotgj_va_feanorian }
+   if = {
+    limit = { has_title = title:k_belalpha33_feanorians }
+    set_primary_title_to = title:k_belalpha33_feanorians
+    title:k_belalpha33_feanorians = { set_capital_county = scope:wotgj_va_feanorian.capital_county }
+   }
+  }
+ }
+}
+
+# The older Losgar branches normally supply the titular crown on departure.
+wotgj_va_secure_fingolfin_rank = {
+ if = {
+  limit = {
+   this = character:lineoffinwe5 is_alive = yes is_landed = yes
+   OR = { has_title = title:c_bel_0017 has_title = title:c_bel_barad_eithel }
+   highest_held_title_tier < tier_kingdom
+   NOT = { exists = title:k_belalpha33_fingolfin.holder }
+   OR = { is_independent_ruler = yes liege ?= { highest_held_title_tier > tier_kingdom } }
+  }
+  bel23_grant = { TITLE = k_belalpha33_fingolfin WHO = character:lineoffinwe5 }
+  if = {
+   limit = { has_title = title:k_belalpha33_fingolfin }
+   set_primary_title_to = title:k_belalpha33_fingolfin
+   title:k_belalpha33_fingolfin = { set_capital_county = character:lineoffinwe5.capital_county }
+  }
+ }
+}
+
+# A single check after the handover. Never reassert a later, deliberate independence.
+wotgj_va_recheck_duke = {
+ character:$SON$ ?= {
+  if = {
+   limit = {
+    is_alive = yes is_landed = yes
+    has_character_flag = wotgj_va_recent_grant
+    has_character_flag = belalpha33_settled
+    has_title = title:$DUCHY$
+    highest_held_title_tier = tier_duchy
+    is_independent_ruler = yes is_tributary = no
+    NOT = { this = scope:wotgj_va_lord }
+    NOT = { is_at_war_with = scope:wotgj_va_lord }
+   }
+   bel118_sworn_to = { LIEGE = scope:wotgj_va_lord }
+  }
+ }
+}
+
+wotgj_va_schedule_feanorians = {
+ if = {
+  limit = {
+   is_alive = yes is_landed = yes highest_held_title_tier >= tier_kingdom
+   NOT = { has_character_flag = wotgj_va_pending_feanorians }
+  }
+  add_character_flag = { flag = wotgj_va_pending_feanorians days = 2 }
+  trigger_event = { on_action = wotgj_va_check_feanorians days = 1 }
+ }
+}
+
+wotgj_va_schedule_finarfin = {
+ if = {
+  limit = {
+   is_alive = yes is_landed = yes highest_held_title_tier >= tier_kingdom
+   NOT = { has_character_flag = wotgj_va_pending_finarfin }
+  }
+  add_character_flag = { flag = wotgj_va_pending_finarfin days = 2 }
+  trigger_event = { on_action = wotgj_va_check_finarfin days = 1 }
+ }
+}
+
+# Only the sons who accompanied Fingolfin when Finarfin stayed in Aman or turned back.
+wotgj_va_nephews_at_mithrim = {
+ if = {
+  limit = {
+   this = character:lineoffinwe5 is_alive = yes is_landed = yes
+   has_title = title:k_hithlum OR = { has_title = title:c_bel_0017 AND = { wotgj_va_brothers_pov = yes has_title = title:c_bel_barad_eithel } }
+   OR = { has_global_variable = bel137_house_divided has_global_variable = bel38_finarfin_returned }
+  }
+  character:lineoffinarfin1 ?= {
+   if = {
+    limit = { wotgj_va_followed_fingolfin = { DUCHY = d_bel_eithel_sirion COUNTY = c_bel_0515 } }
+    wotgj_va_grant_finrod = yes
+    if = { limit = { has_title = title:d_bel_eithel_sirion } belalpha33_vassalize = { LORD = lineoffinwe5 } }
+   }
+  }
+  character:lineoffinarfin2 ?= {
+   if = {
+    limit = { wotgj_va_followed_fingolfin = { DUCHY = d_dorthonion COUNTY = c_bel_0349 } }
+    wotgj_va_grant_angrod = yes
+    if = { limit = { has_title = title:d_dorthonion } belalpha33_vassalize = { LORD = lineoffinwe5 } }
+   }
+  }
+  character:lineoffinarfin4 ?= {
+   if = {
+    limit = { wotgj_va_followed_fingolfin = { DUCHY = d_ladros COUNTY = c_ladros } }
+    wotgj_va_grant_aegnor = yes
+    if = { limit = { has_title = title:d_ladros } belalpha33_vassalize = { LORD = lineoffinwe5 } }
+   }
+  }
+  wotgj_va_schedule_finarfin = yes
+ }
+}

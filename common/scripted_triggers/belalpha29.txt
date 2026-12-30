@@ -1,0 +1,3 @@
+belalpha29_barad_available = {
+ title:c_bel_barad_eithel = { OR = { NOT = { exists = holder } holder = root holder = { is_wastelands = yes } } }
+}

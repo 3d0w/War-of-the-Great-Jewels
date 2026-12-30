@@ -1,0 +1,5 @@
+on_game_start_after_lobby = { on_actions = { belalpha33_start } }
+belalpha33_start = { trigger = { bel1497_early_start_trigger = yes } effect = {
+ belalpha33_orc_realms = yes
+ if = { limit = { game_start_date = 4972.1.1 } character:lineoffinwe5 = { belalpha33_fingolfin_crown = yes } }
+} }

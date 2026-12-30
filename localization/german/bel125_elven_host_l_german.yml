@@ -1,0 +1,6 @@
+﻿l_german:
+ bel125_inherited_elven_host: "Geerbtes Elbenheer"
+ bel125_host_succession_desc: "\n\nDie [SCOPE.GetValue('bel125_ost_survivors')|0] Überlebenden des Elbenheeres bleiben [SCOPE.sC('bel125_ost_heir').GetFirstName] treu und folgen fortan dessen Befehl."
+ bel126_court_follows: "\n\nDie freien Höflinge folgen [SCOPE.sC('bel126_successor').GetFirstName]. Hat der Erbe noch keinen Hof oder kein Lager, ziehen sie bis dahin umher."
+ bel126_court_leaves: "\n\nEs gibt keinen lebenden Erben. Die freien Höflinge verlassen ihren Herrn und ziehen umher."
+ bel126_court_dispersed: "\n\nOhne Erben zerstreuen sich alle [SCOPE.GetValue('bel125_ost_survivors')|0] Krieger des Heeres."

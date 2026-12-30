@@ -1,0 +1,199 @@
+﻿namespace = bel34
+bel34.1 = {
+ type = character_event hidden = yes
+ trigger = { is_alive = yes has_global_variable = bel34_oath_due NOT = { has_global_variable = bel34_sworn } }
+ immediate = {
+  if = { limit = { OR = { AND = { has_global_variable = bel41_brothers_pending character:lineoffinwe5 ?= { is_ai = no } character:lineoffinwe8 ?= { is_alive = yes is_ai = yes } } exists = current_travel_plan exists = involved_activity has_character_flag = bel122_feanor_return_pending NOT = { has_global_variable = bel_formenos_done } } }
+   trigger_event = { id = bel34.1 days = 1 }
+  }
+  else = {
+   if = { limit = { NOT = { has_character_flag = bel122_feanor_return_complete } } set_location = title:b_formenos.title_province }
+   set_global_variable = bel34_sworn
+   trigger_event = bel34.2
+  }
+ }
+}
+bel34.2 = {
+ type = character_event theme = elven title = bel34.2.t desc = bel34.2.desc
+ left_portrait = root right_portrait = character:lineoffeanor1
+ option = { name = bel34.2.a
+  add_trait = oath_of_feanor
+  every_child = { limit = { is_alive = yes is_male = yes } add_trait = oath_of_feanor }
+  hidden_effect = { bel34_open_exile = yes
+   if = { limit = { character:lineoffinwe8 ?= { is_ai = no } } set_global_variable = bel41_finarfin }
+   if = { limit = { character:lineoffinwe5 ?= { is_ai = no } } set_global_variable = wotgj_va_fingolfin_pov }
+   if = { limit = { OR = { is_ai = no character:lineoffeanor1 ?= { is_ai = no } } } set_global_variable = wotgj_va_feanorian_pov }
+   bel41_witness = { EVENT = bel41.1 }
+  }
+  if = { limit = { NOT = { has_global_variable = bel_dark_grudge } }
+   hidden_effect = { set_global_variable = bel34_united trigger_event = bel38.1 bel41_witness = { EVENT = bel41.2 } }
+   character:lineoffinwe5 ?= { if = { limit = { is_alive = yes } create_alliance = root } }
+   character:lineoffinwe8 ?= { if = { limit = { is_alive = yes } create_alliance = root } }
+  }
+  if = { limit = { NOT = { has_global_variable = bel163_march } has_global_variable = bel_dark_grudge OR = { character:lineoffinwe5 ?= { is_ai = no is_alive = yes } has_global_variable = bel41_finarfin } }
+   set_global_variable = bel40_independent
+   character:lineoffinwe5 = { trigger_event = bel40.1 }
+  }
+  if = { limit = { has_global_variable = bel40_independent is_ai = yes }
+   add_character_flag = bel36_decided
+   bel121_sea = { DEST = province:1086 }
+   trigger_event = { id = bel40.20 days = 2 }
+  }
+  else = {
+   if = { limit = { is_ai = yes has_global_variable = bel34_united
+     OR = { has_global_variable = bel41_finarfin character:lineoffinwe5 ?= { is_ai = no } NOT = { any_player = { OR = { location ?= { geographical_region = middleearth_valinor } capital_province ?= { geographical_region = middleearth_valinor } } } } } }
+    set_global_variable = bel40_canon
+   }
+   bel34_company = { DO = "bel34_sail = { DEST = title:c_valinor_3.title_province }" }
+   hidden_effect = { trigger_event = { id = bel34.3 days = 2 } }
+  }
+ }
+}
+bel34.3 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { OR = { bel34_en_route = yes AND = { has_global_variable = bel34_united OR = {
+     character:lineoffinwe5 ?= { bel34_en_route = yes } character:lineoffinwe8 ?= { bel34_en_route = yes } } } } }
+   trigger_event = { id = bel34.3 days = 3 }
+  }
+  else = {
+   bel34_company = { DO = "bel34_land = { DEST = title:c_valinor_3.title_province } remove_variable = bel34_destination" }
+   if = { limit = { has_global_variable = bel163_march }
+    character:lineofingwe2 = { trigger_event = bel163.2 }
+   }
+   else_if = { limit = { bel_harvest_olwe_story_enabled = yes character:lineofolwe1 ?= { is_alive = yes is_ai = no } }
+    character:lineofolwe1 = { trigger_event = bel42.1 }
+   }
+   else_if = { limit = { has_global_variable = bel40_canon }
+    bel41_witness = { EVENT = bel41.3 }
+    bel41_begin_massacre = yes
+   }
+   else_if = { limit = { character:lineofolwe1 ?= { is_alive = yes } } trigger_event = bel34.4 }
+   else = { trigger_event = bel34.9 }
+  }
+ }
+}
+bel34.4 = {
+ type = character_event theme = elven title = bel34.4.t desc = bel34.4.desc
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel34.4.a
+  duel = { skill = diplomacy target = character:lineofolwe1
+   25 = { min = 1 compare_modifier = { value = scope:duel_value multiplier = 1 } desc = bel23.port.yes trigger_event = bel34.5 }
+   75 = { desc = bel23.port.no trigger_event = bel34.6 }
+  }
+ }
+}
+bel34.5 = {
+ type = character_event theme = elven title = bel34.5.t desc = bel34.5.desc
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel34.5.a if = { limit = { has_global_variable = bel34_united } bel41_witness = { EVENT = bel41.7 } } bel34_company = { DO = "bel121_sea = { DEST = province:8173 }" }
+  hidden_effect = { trigger_event = { id = bel121_exodus.3 days = 2 } } }
+}
+bel34.6 = {
+ type = character_event theme = elven title = bel34.6.t desc = bel34.6.desc
+ left_portrait = root right_portrait = character:lineofolwe1
+ option = { name = bel34.6.ice
+  if = { limit = { has_global_variable = bel34_united } bel41_witness = { EVENT = bel41.8 } }
+  bel34_company = { DO = "bel121_sea = { DEST = province:1086 }" }
+  hidden_effect = { trigger_event = { id = bel121_exodus.5 days = 2 } }
+ }
+ option = { name = bel34.6.fight
+  trigger = { character:lineofolwe1 ?= { is_alive = yes is_ruler = yes } }
+  hidden_effect = { if = { limit = { has_global_variable = bel34_united } bel41_witness = { EVENT = bel41.3 } } }
+  bel41_begin_massacre = yes
+ }
+}
+bel34.11 = {
+ type = character_event hidden = yes
+ trigger = { has_global_variable = bel34_port_war }
+ immediate = {
+  if = { limit = { any_character_war = { using_cb = bel34_harbour } }
+   random_character_war = { limit = { using_cb = bel34_harbour } save_scope_as = bel34_war }
+   if = { limit = { has_global_variable = bel34_united }
+    scope:bel34_war = {
+     if = { limit = { character:lineoffinwe5 ?= { is_alive = yes } NOT = { is_attacker = character:lineoffinwe5 } } add_attacker = character:lineoffinwe5 }
+     if = { limit = { character:lineoffinwe8 ?= { is_alive = yes has_title = title:d_laamp_bel_exile21_finarfin } NOT = { is_attacker = character:lineoffinwe8 } } add_attacker = character:lineoffinwe8 }
+    }
+   }
+   bel38_port_open = yes
+   bel34_company = { DO = "bel41_muster_noldor = yes" }
+   character:lineofolwe1 = { every_army = { limit = { is_army_in_combat = no } set_army_location = title:c_valinor_3.title_province } }
+   trigger_event = { id = bel34.12 days = 2 }
+  }
+  else = { bel34_resolve_port = { EVENT = bel34.9 } }
+ }
+}
+bel34.7 = {
+ type = character_event theme = battle title = bel34.7.t desc = bel34.7.desc
+ override_background = { reference = kinslaying }
+ option = { name = bel34.7.a if = { limit = { has_global_variable = bel34_united } bel41_witness = { EVENT = bel40.30 } } bel34_company = { DO = "bel121_sea = { DEST = province:1086 }" } hidden_effect = { set_global_variable = bel39_haven_won
+ if = { limit = { has_global_variable = bel42_refused character:lineofolwe1 ?= { is_ai = no is_alive = yes } }
+  set_global_variable = bel42_family_pending character:lineofolwe1 = { trigger_event = bel42.3 }
+ }
+ bel39_ice_doom = yes if = { limit = { NOT = { has_global_variable = bel41_mandos_pending } } trigger_event = { id = bel39.1 days = 2 } } } }
+}
+bel34.8 = {
+ type = character_event theme = battle title = bel34.8.t desc = bel34.8.desc
+ left_portrait = root right_portrait = character:lineofmanwe
+ trigger = { NOT = { has_character_flag = bel37_captured } }
+ option = { name = bel34.8.a
+  add_character_flag = bel37_captured
+  hidden_effect = {
+   remove_character_flag = bel36_choice_pending
+   remove_variable = bel34_destination
+   remove_variable = bel36_landing
+   current_travel_plan ?= { abort_travel_plan = yes }
+
+  }
+  character:lineoffinwe3 = {
+   destroy_all_event_troops = yes
+   every_maa_regiment = { limit = { is_personal_maa_regiment = yes } destroy_maa_regiment = yes }
+   bel37_deliver_to_manwe = yes
+   every_child = { limit = { is_alive = yes is_male = yes } bel37_deliver_to_manwe = yes }
+   if = { limit = { has_title = title:e_noldor } destroy_title = title:e_noldor }
+   if = { limit = { exists = domicile } destroy_laamp_effect = { ADVENTURER = character:lineoffinwe3 } }
+   bel40_close_camp = yes
+   if = { limit = { has_title = title:d_laamp_bel_exile21_feanor } destroy_title = title:d_laamp_bel_exile21_feanor }
+  }
+ }
+}
+bel34.9 = {
+ type = character_event theme = elven title = bel34.9.t desc = bel34.9.desc
+ option = { name = bel34.6.fight
+  trigger = { is_alive = yes this = character:lineoffinwe3 NOT = { any_character_war = { using_cb = bel34_harbour } } character:lineofolwe1 ?= { is_alive = yes is_ruler = yes } }
+  ai_chance = { base = 0 }
+  hidden_effect = { if = { limit = { has_global_variable = bel34_united } bel41_witness = { EVENT = bel41.3 } } }
+  bel41_begin_massacre = yes
+ }
+ option = { name = bel34.6.ice
+  if = { limit = { has_global_variable = bel34_united } bel41_witness = { EVENT = bel41.8 } }
+  bel34_company = { DO = "bel121_sea = { DEST = province:1086 }" }
+  hidden_effect = { trigger_event = { id = bel121_exodus.5 days = 2 } }
+ }
+}
+bel34.10 = {
+ type = character_event hidden = yes
+ trigger = { has_variable = bel34_destination }
+ immediate = {
+  var:bel34_destination = { save_scope_as = bel36_old_destination }
+  bel34_company = { DO = "bel36_disembark = { DEST = scope:bel36_old_destination }" }
+  bel36_feanor_arrival = yes
+ }
+}
+
+bel34.12 = {
+ type = character_event hidden = yes
+ trigger = { has_global_variable = bel34_port_war any_character_war = { using_cb = bel34_harbour } }
+ immediate = {
+  if = { limit = { NOT = { has_character_flag = bel41_mustered }
+    NOT = { any_army = { is_army_in_combat = yes } }
+    character:lineofolwe1 = { NOT = { any_army = { is_army_in_combat = yes } } } }
+   trigger_event = bel34.11
+  }
+  else = {
+   bel34_company = { DO = "bel34_stage_armies = yes" }
+   character:lineofolwe1 = { bel34_stage_armies = yes }
+   trigger_event = { id = bel34.12 days = 2 }
+  }
+ }
+}

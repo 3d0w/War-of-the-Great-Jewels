@@ -1,0 +1,133 @@
+namespace = belalpha37
+belalpha37.10 = { type = character_event theme = dwarven title = belalpha37.10.t desc = belalpha37.10.desc
+ override_background = { reference = army_camp } left_portrait = { character = root animation = personality_honorable }
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_bel18_thulin NOT = { has_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.stay ai_chance = { base = 0 } hidden_effect = { add_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.10.settle ai_chance = { base = 100 } trigger = { belalpha37_thulin_available = yes } belalpha37_thulin_journey = yes }
+}
+belalpha37.30 = { type = character_event hidden = yes
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_bel18_thulin NOT = { has_character_flag = belalpha37_established } }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha37.30 days = 1 } }
+  else_if = { limit = { belalpha37_thulin_available = yes } title:d_laamp_bel18_thulin = { remove_variable = bel115_route } belalpha37_thulin_settle = yes trigger_event = belalpha37.40 }
+  else = { title:d_laamp_bel18_thulin = { remove_variable = bel115_route } trigger_event = belalpha37.41 }
+ }
+}
+belalpha37.11 = { type = character_event theme = dwarven title = belalpha37.11.t desc = belalpha37.11.desc
+ override_background = { reference = army_camp } left_portrait = { character = root animation = personality_honorable }
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_belalpha28_thrar NOT = { has_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.stay ai_chance = { base = 0 } hidden_effect = { add_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.11.settle ai_chance = { base = 100 } trigger = { belalpha37_thrar_available = yes } belalpha37_thrar_journey = yes }
+}
+belalpha37.31 = { type = character_event hidden = yes
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_belalpha28_thrar NOT = { has_character_flag = belalpha37_established } }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha37.31 days = 1 } }
+  else_if = { limit = { belalpha37_thrar_available = yes } title:d_laamp_belalpha28_thrar = { remove_variable = bel115_route } belalpha37_thrar_settle = yes trigger_event = belalpha37.40 }
+  else = { title:d_laamp_belalpha28_thrar = { remove_variable = bel115_route } trigger_event = belalpha37.41 }
+ }
+}
+belalpha37.12 = { type = character_event theme = dwarven title = belalpha37.12.t desc = belalpha37.12.desc
+ override_background = { reference = army_camp } left_portrait = { character = root animation = personality_honorable }
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_bel18_sindri NOT = { has_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.stay ai_chance = { base = 0 } hidden_effect = { add_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.12.settle ai_chance = { base = 100 } trigger = { belalpha37_sindri_available = yes } belalpha37_sindri_journey = yes }
+}
+belalpha37.32 = { type = character_event hidden = yes
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_bel18_sindri NOT = { has_character_flag = belalpha37_established } }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha37.32 days = 1 } }
+  else_if = { limit = { belalpha37_sindri_available = yes } title:d_laamp_bel18_sindri = { remove_variable = bel115_route } belalpha37_sindri_settle = yes trigger_event = belalpha37.40 }
+  else = { title:d_laamp_bel18_sindri = { remove_variable = bel115_route } trigger_event = belalpha37.41 }
+ }
+}
+belalpha37.13 = { type = character_event theme = dwarven title = belalpha37.13.t desc = belalpha37.13.desc
+ override_background = { reference = army_camp } left_portrait = { character = root animation = personality_honorable }
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_bel18_bavor NOT = { has_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.stay ai_chance = { base = 0 } hidden_effect = { add_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.13.settle ai_chance = { base = 100 } trigger = { belalpha37_bavor_available = yes } belalpha37_bavor_journey = yes }
+}
+belalpha37.33 = { type = character_event hidden = yes
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_bel18_bavor NOT = { has_character_flag = belalpha37_established } }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha37.33 days = 1 } }
+  else_if = { limit = { belalpha37_bavor_available = yes } title:d_laamp_bel18_bavor = { remove_variable = bel115_route } belalpha37_bavor_settle = yes trigger_event = belalpha37.40 }
+  else = { title:d_laamp_bel18_bavor = { remove_variable = bel115_route } trigger_event = belalpha37.41 }
+ }
+}
+belalpha37.14 = { type = character_event theme = elven title = belalpha37.14.t desc = belalpha37.14.desc
+ override_background = { reference = army_camp } left_portrait = { character = root animation = personality_honorable }
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_belalpha29_cuind NOT = { has_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.stay ai_chance = { base = 100 } hidden_effect = { add_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.14.settle ai_chance = { base = 0 } trigger = { belalpha37_cuind_available = yes } belalpha37_cuind_journey = yes }
+}
+belalpha37.34 = { type = character_event hidden = yes
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_belalpha29_cuind NOT = { has_character_flag = belalpha37_established } }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha37.34 days = 1 } }
+  else_if = { limit = { belalpha37_cuind_available = yes } title:d_laamp_belalpha29_cuind = { remove_variable = bel115_route } belalpha37_cuind_settle = yes trigger_event = belalpha37.40 }
+  else = { title:d_laamp_belalpha29_cuind = { remove_variable = bel115_route } trigger_event = belalpha37.41 }
+ }
+}
+belalpha37.15 = { type = character_event theme = elven title = belalpha37.15.t desc = belalpha37.15.desc
+ override_background = { reference = army_camp } left_portrait = { character = root animation = personality_honorable }
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = belalpha37_home_chosen } }
+ option = { name = belalpha37.stay ai_chance = { base = 100 } hidden_effect = { add_character_flag = belalpha37_home_chosen } }
+}
+belalpha37.35 = { type = character_event hidden = yes
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = belalpha37_established } }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha37.35 days = 1 } }
+  else_if = { limit = { belalpha37_tareg_available = yes } title:d_laamp_belalpha28_tareg = { remove_variable = bel115_route } belalpha37_tareg_settle = yes trigger_event = belalpha37.40 }
+  else = { title:d_laamp_belalpha28_tareg = { remove_variable = bel115_route } trigger_event = belalpha37.41 }
+ }
+}
+belalpha37.40 = { type = character_event theme = realm title = belalpha37.40.t desc = belalpha37.40.desc
+ left_portrait = { character = root animation = personality_honorable }
+ option = { name = belalpha37.40.a }
+}
+belalpha37.41 = { type = character_event theme = realm title = belalpha37.41.t desc = belalpha37.41.desc left_portrait = { character = root }
+ option = { name = belalpha37.41.a }
+}
+belalpha37.50 = { type = character_event theme = elven title = belalpha37.50.t desc = belalpha37.50.desc override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = belalpha37_tareg_intro_seen } }
+ immediate = { add_character_flag = belalpha37_tareg_intro_seen }
+ option = { name = belalpha37.50.a hidden_effect = { add_character_flag = belalpha37_home_chosen } }
+}
+belalpha37.51 = { type = character_event hidden = yes
+ trigger = { is_ruler = yes is_alive = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = belalpha37_thingol_met } }
+ immediate = {
+  if = { limit = { is_travelling = yes } trigger_event = { id = belalpha37.51 days = 1 } }
+  else = {
+   title:d_laamp_belalpha28_tareg = { remove_variable = bel115_route }
+   if = { limit = { character:lineofelwe1 = { is_alive = yes is_landed = yes } } trigger_event = belalpha37.52 }
+   else = { trigger_event = belalpha37.41 }
+  }
+ }
+}
+belalpha37.52 = { type = character_event theme = elven title = belalpha37.52.t desc = belalpha37.52.desc
+ override_background = { reference = wilderness_forest_deep }
+ left_portrait = { character = root animation = personality_honorable } right_portrait = { character = character:lineofelwe1 animation = personality_honorable }
+ trigger = { has_title = title:d_laamp_belalpha28_tareg is_alive = yes character:lineofelwe1 = { is_alive = yes is_landed = yes } NOT = { has_character_flag = belalpha37_thingol_met } }
+ option = { name = belalpha37.52.a
+  set_relation_friend = character:lineofelwe1
+  
+ add_opinion = { target = character:lineofelwe1 modifier = event_negotiated_alliance_opinion years = 10000 }
+ character:lineofelwe1 = { add_opinion = { target = root modifier = event_negotiated_alliance_opinion years = 10000 } }
+ create_alliance = { target = character:lineofelwe1 allied_through_owner = root allied_through_target = character:lineofelwe1 }
+
+  offer_fealty_ranger_interaction_effect = { TRIBUTARY = root SUZERAIN = character:lineofelwe1 }
+  hidden_effect = { add_character_flag = belalpha37_thingol_met character:lineofelwe1 = { trigger_event = { id = belalpha37.53 days = 1 } } }
+ }
+}
+belalpha37.53 = { type = character_event theme = elven title = belalpha37.53.t desc = belalpha37.53.desc
+ override_background = { reference = wilderness_forest_deep }
+ left_portrait = { character = root animation = personality_honorable } right_portrait = { character = character:lineoftareg animation = personality_honorable }
+ option = { name = belalpha37.53.a }
+}
+
+belalpha37.60 = { type = character_event theme = dwarven title = belalpha37.60.t desc = belalpha37.60.desc
+ override_background = { reference = throne_room_dwarf } left_portrait = { character = root animation = personality_honorable }
+ option = { name = belalpha37.60.a }
+}

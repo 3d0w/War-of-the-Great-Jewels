@@ -1,0 +1,60 @@
+belalpha12_belegost_elf_decision = {
+ title = belalpha12_belegost_elf_decision
+ desc = belalpha12_belegost_elf_decision_desc
+ confirm_text = belalpha12_belegost_elf_decision_confirm
+ selection_tooltip = belalpha12_belegost_elf_decision_tooltip
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_03.dds" }
+ decision_group_type = realms_in_exile_major
+ ai_check_interval = 12
+ ai_potential = { always = yes }
+ ai_will_do = { base = 50 }
+ is_shown = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } has_title = title:e_bel_doriath NOT = { belalpha12_belegost_active = yes } }
+ is_valid = { belalpha12_belegost_available = yes }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { belalpha12_belegost_restore = yes }
+}
+belalpha12_belegost_dwarf_decision = {
+ title = belalpha12_belegost_dwarf_decision
+ desc = belalpha12_belegost_dwarf_decision_desc
+ confirm_text = belalpha12_belegost_dwarf_decision_confirm
+ selection_tooltip = belalpha12_belegost_dwarf_decision_tooltip
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_03.dds" }
+ decision_group_type = realms_in_exile_major
+ ai_check_interval = 12
+ ai_potential = { always = yes }
+ ai_will_do = { base = 50 }
+ is_shown = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } has_title = title:k_belegost NOT = { belalpha12_belegost_active = yes } }
+ is_valid = { belalpha12_belegost_available = yes }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { belalpha12_belegost_restore = yes }
+}
+belalpha12_nogrod_elf_decision = {
+ title = belalpha12_nogrod_elf_decision
+ desc = belalpha12_nogrod_elf_decision_desc
+ confirm_text = belalpha12_nogrod_elf_decision_confirm
+ selection_tooltip = belalpha12_nogrod_elf_decision_tooltip
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_03.dds" }
+ decision_group_type = realms_in_exile_major
+ ai_check_interval = 12
+ ai_potential = { always = yes }
+ ai_will_do = { base = 50 }
+ is_shown = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } has_title = title:e_bel_doriath NOT = { belalpha12_nogrod_active = yes } }
+ is_valid = { belalpha12_nogrod_available = yes }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { belalpha12_nogrod_restore = yes }
+}
+belalpha12_nogrod_dwarf_decision = {
+ title = belalpha12_nogrod_dwarf_decision
+ desc = belalpha12_nogrod_dwarf_decision_desc
+ confirm_text = belalpha12_nogrod_dwarf_decision_confirm
+ selection_tooltip = belalpha12_nogrod_dwarf_decision_tooltip
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_council_03.dds" }
+ decision_group_type = realms_in_exile_major
+ ai_check_interval = 12
+ ai_potential = { always = yes }
+ ai_will_do = { base = 50 }
+ is_shown = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } has_title = title:k_nogrod NOT = { belalpha12_nogrod_active = yes } }
+ is_valid = { belalpha12_nogrod_available = yes }
+ cost = { gold = 500 prestige = 1000 }
+ effect = { belalpha12_nogrod_restore = yes }
+}

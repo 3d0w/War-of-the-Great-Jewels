@@ -1,0 +1,65 @@
+belalpha12_belegost_break = {
+ if = { limit = { has_global_variable = belalpha12_belegost_elf }
+  global_var:belalpha12_belegost_elf = { remove_character_modifier = belalpha12_trade_belegost }
+ }
+ if = { limit = { has_global_variable = belalpha12_belegost_dwarf }
+  global_var:belalpha12_belegost_dwarf = { remove_character_modifier = belalpha12_trade_doriath }
+ }
+ remove_global_variable = belalpha12_belegost_elf
+ remove_global_variable = belalpha12_belegost_dwarf
+ # One king can hold both Dwarf kingdoms; retain his other valid agreement.
+ if = { limit = { has_global_variable = belalpha12_nogrod_dwarf }
+  global_var:belalpha12_nogrod_dwarf = { add_character_modifier = { modifier = belalpha12_trade_doriath } }
+ }
+}
+belalpha12_belegost_restore = {
+ if = { limit = { belalpha12_belegost_available = yes }
+  belalpha12_belegost_break = yes
+  title:e_bel_doriath.holder = {
+   set_global_variable = { name = belalpha12_belegost_elf value = this }
+   add_character_modifier = { modifier = belalpha12_trade_belegost }
+  }
+  title:k_belegost.holder = {
+   set_global_variable = { name = belalpha12_belegost_dwarf value = this }
+   add_character_modifier = { modifier = belalpha12_trade_doriath }
+  }
+ }
+}
+belalpha12_nogrod_break = {
+ if = { limit = { has_global_variable = belalpha12_nogrod_elf }
+  global_var:belalpha12_nogrod_elf = { remove_character_modifier = belalpha12_trade_nogrod }
+ }
+ if = { limit = { has_global_variable = belalpha12_nogrod_dwarf }
+  global_var:belalpha12_nogrod_dwarf = { remove_character_modifier = belalpha12_trade_doriath }
+ }
+ remove_global_variable = belalpha12_nogrod_elf
+ remove_global_variable = belalpha12_nogrod_dwarf
+ # One king can hold both Dwarf kingdoms; retain his other valid agreement.
+ if = { limit = { has_global_variable = belalpha12_belegost_dwarf }
+  global_var:belalpha12_belegost_dwarf = { add_character_modifier = { modifier = belalpha12_trade_doriath } }
+ }
+}
+belalpha12_nogrod_restore = {
+ if = { limit = { belalpha12_nogrod_available = yes }
+  belalpha12_nogrod_break = yes
+  title:e_bel_doriath.holder = {
+   set_global_variable = { name = belalpha12_nogrod_elf value = this }
+   add_character_modifier = { modifier = belalpha12_trade_nogrod }
+  }
+  title:k_nogrod.holder = {
+   set_global_variable = { name = belalpha12_nogrod_dwarf value = this }
+   add_character_modifier = { modifier = belalpha12_trade_doriath }
+  }
+ }
+}
+belalpha12_trade_validate = {
+ if = { limit = { has_global_variable = belalpha12_belegost_elf NOT = { belalpha12_belegost_active = yes } } belalpha12_belegost_break = yes }
+ if = { limit = { has_global_variable = belalpha12_nogrod_elf NOT = { belalpha12_nogrod_active = yes } } belalpha12_nogrod_break = yes }
+}
+belalpha12_trade_initial = {
+ if = { limit = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } NOT = { has_global_variable = belalpha12_trade_initialized } }
+  set_global_variable = { name = belalpha12_trade_initialized value = yes }
+  belalpha12_belegost_restore = yes
+  belalpha12_nogrod_restore = yes
+ }
+}

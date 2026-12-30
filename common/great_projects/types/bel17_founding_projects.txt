@@ -1,0 +1,53 @@
+bel17_found_landmark = {
+ icon = { reference = "gfx/interface/icons/great_projects/_default.dds" }
+ illustration = { reference = "gfx/interface/illustrations/event_scenes/lotr_city_north.dds" }
+ name = { desc = bel17_found_landmark_name }
+ owner = province_owner
+ province_filter = realm
+ is_important = yes
+ is_shown = {
+  bel1497_early_start_trigger = yes
+  is_landed = yes
+  NOT = { is_planning_great_project = bel17_found_landmark }
+  any_held_county = { any_county_province = { bel17_landmark_can_be_founded_here = yes } }
+ }
+ can_start_planning = {
+  NOT = { any_great_project = { great_project_type = bel17_found_landmark } }
+  any_held_county = { any_county_province = { bel17_landmark_can_be_founded_here = yes } }
+ }
+ is_valid = {
+  scope:province = {
+   bel17_landmark_can_be_founded_here = yes
+   barony.holder = scope:owner
+  }
+ }
+ is_location_valid = {
+  scope:province = {
+   bel17_landmark_can_be_founded_here = yes
+   scope:founder ?= { has_title = scope:province.county }
+  }
+ }
+ cost = { treasury_or_gold = 500 }
+ construction_time = great_project_mandala_construction_time
+ contributor_cooldown = standard_contributor_cooldown_value
+ allowed_contributor_filter = { owner = yes vassals = yes }
+ on_complete = {
+  scope:province ?= { bel17_finish_landmark = yes }
+ }
+ project_contributions = {
+  materials = {
+   cost = { treasury_or_gold = 250 }
+   is_required = yes
+   contributor_cooldown = individual_contribution_cooldown_value
+   ai_will_do = { value = 100 }
+  }
+  workforce = {
+   cost = { treasury_or_gold = 250 }
+   is_required = yes
+   contributor_cooldown = individual_contribution_cooldown_value
+   ai_will_do = { value = 100 }
+  }
+ }
+ ai_check_interval_by_tier = { county = 12 duchy = 9 kingdom = 6 empire = 6 hegemony = 6 }
+ ai_will_do = { value = 100 }
+}

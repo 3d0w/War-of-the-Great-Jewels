@@ -1,0 +1,157 @@
+﻿namespace = belalpha36
+belalpha36.1 = { type = character_event hidden = yes immediate = {
+ if = { limit = { OR = { is_travelling = yes exists = current_travel_plan } } trigger_event = { id = belalpha36.1 days = 1 } }
+ else = {
+  bel133_camp_arrival = yes
+  if = { limit = { has_character_flag = bel1111_crossing_draft NOT = { has_character_flag = bel1111_crossing_resolved } } trigger_event = bel1111.1 }
+  else_if = { limit = { NOT = { has_character_flag = belalpha36_lammoth_warned } } trigger_event = belalpha36.2 }
+ }
+} }
+belalpha36.2 = { type = character_event theme = elven title = belalpha36.2.t desc = belalpha36.2.desc
+ left_portrait = { character = root animation = personality_bold }
+ right_portrait = { character = character:lineoffingolfin4 animation = personality_bold }
+ immediate = { add_character_flag = belalpha36_lammoth_warned  character:bel26_melkor = { if = { limit = { is_alive = yes is_ai = no } trigger_event = { id = belalpha39.21 days = 1 } } } }
+ option = { name = belalpha36.2.a hidden_effect = { trigger_event = { id = belalpha36.3 days = 1 } } }
+}
+belalpha36.3 = { type = character_event hidden = yes immediate = {
+ if = { limit = { bel_pre_exile_bookmark = yes } trigger_event = belalpha36.463 }
+ else = {
+
+ if = { limit = { NOT = { has_character_flag = belalpha36_lammoth_pending } NOT = { has_character_flag = belalpha36_lammoth_done } }
+  bel34_land = { DEST = province:8173 }
+  every_army = { limit = { army_owner = character:lineoffinwe5 location = province:8173 is_army_in_combat = no } assign_commander = character:lineoffinwe5 }
+  if = { limit = { title:k_bel_angband = { exists = holder holder = { is_alive = yes } } }
+   add_character_flag = belalpha36_lammoth_pending
+   title:k_bel_angband.holder = { start_war = { cb = belalpha36_lammoth_ambush target = character:lineoffinwe5 }
+    if = { limit = { this = character:bel26_melkor is_ai = no } trigger_event = { id = belalpha39.22 days = 1 } } }
+   trigger_event = { id = belalpha36.4 days = 1 }
+  }
+  else = { trigger_event = belalpha36.14 }
+ }
+
+ }
+} }
+# The 1497 crossing needs the same reserve deployment as earlier starts.
+# Keep the intermediate event ID for pending travel and older callbacks.
+belalpha36.4 = { type = character_event hidden = yes immediate = {
+ trigger_event = belalpha36.464
+} }
+belalpha36.11 = { type = character_event hidden = yes immediate = {
+ if = { limit = { is_alive = yes NOT = { has_character_flag = belalpha36_lammoth_done } }
+  add_character_flag = belalpha36_lammoth_done remove_character_flag = belalpha36_lammoth_pending
+  character:lineoffingolfin4 = { if = { limit = { is_alive = yes } death = { death_reason = death_battle } } }
+  trigger_event = belalpha36.12
+ }
+} }
+belalpha36.12 = { type = character_event theme = elven title = belalpha36.12.t desc = belalpha36.12.desc
+ left_portrait = { character = root animation = sadness }
+ right_portrait = { character = character:lineoffingolfin4 }
+ lower_left_portrait = { character = character:lineoffingolfin2 animation = sadness }
+ option = { name = belalpha36.12.a hidden_effect = { trigger_event = { id = belalpha36.13 days = 1 } } }
+}
+belalpha36.13 = { type = character_event theme = elven title = belalpha36.13.t desc = belalpha36.13.desc
+ left_portrait = { character = root animation = sadness }
+ right_portrait = { character = character:lineoffingolfin1 animation = sadness }
+ option = { name = belalpha36.13.a belalpha36_to_mithrim = yes }
+}
+
+belalpha36.14 = { type = character_event theme = elven title = belalpha36.14.t desc = belalpha36.14.desc
+ left_portrait = { character = root } right_portrait = { character = character:lineoffingolfin4 }
+ immediate = { add_character_flag = belalpha36_lammoth_done remove_character_flag = belalpha36_lammoth_pending }
+ option = { name = belalpha36.13.a belalpha36_to_mithrim = yes }
+}
+
+belalpha36.463 = { type = character_event hidden = yes trigger = { bel_pre_exile_bookmark = yes } immediate = {
+ if = { limit = { NOT = { has_character_flag = belalpha36_lammoth_pending } NOT = { has_character_flag = belalpha36_lammoth_done } }
+  bel34_land = { DEST = province:8173 }
+  every_army = { limit = { army_owner = character:lineoffinwe5 location = province:8173 is_army_in_combat = no } assign_commander = character:lineoffinwe5 }
+  if = { limit = { title:k_bel_angband = { exists = holder holder = { is_alive = yes } } }
+   add_character_flag = belalpha36_lammoth_pending
+   title:k_bel_angband.holder = { start_war = { cb = belalpha36_lammoth_ambush target = character:lineoffinwe5 }
+    if = { limit = { this = character:bel26_melkor is_ai = no } trigger_event = { id = belalpha39.22 days = 1 } } }
+   if = { limit = { has_global_variable = bel42_with_fingolfin }
+    random_character_war = { limit = { using_cb = belalpha36_lammoth_ambush }
+     if = { limit = { NOT = { is_defender = character:elewen_himring } } add_defender = character:elewen_himring }
+    }
+    character:elewen_himring = { bel36_disembark = { DEST = province:8173 } trigger_event = bel42.7 }
+   }
+   if = { limit = { has_global_variable = bel41_ice }
+    random_character_war = { limit = { using_cb = belalpha36_lammoth_ambush }
+     if = { limit = { NOT = { is_defender = character:lineoffinwe8 } } add_defender = character:lineoffinwe8 }
+    }
+    character:lineoffinwe8 = { bel36_disembark = { DEST = province:8173 } trigger_event = bel41.10 }
+   }
+   trigger_event = { id = belalpha36.4 days = 3 }
+  }
+  else = { trigger_event = belalpha36.14 }
+ }
+} }
+
+belalpha36.464 = { type = character_event hidden = yes trigger = { this = character:lineoffinwe5 } immediate = {
+ if = { limit = { is_alive = yes has_character_flag = belalpha36_lammoth_pending any_character_war = { using_cb = belalpha36_lammoth_ambush } }
+  random_character_war = {
+   limit = { using_cb = belalpha36_lammoth_ambush primary_defender = character:lineoffinwe5 }
+   save_scope_as = bel45_war
+  }
+  if = { limit = { exists = scope:bel45_war NOT = { scope:bel45_war = { has_variable = bel43_deployed } } }
+   if = { limit = { NOT = { scope:bel45_war = { has_variable = bel133_camp_mustered } } }
+    scope:bel45_war = { set_variable = bel133_camp_mustered }
+    bel133_camp_arrival = yes
+    bel45_muster = { NAME = bel1497_fingolfin_host }
+    if = {
+     limit = { is_imprisoned = no is_travelling = no is_in_army = no }
+     random_army = {
+      limit = { army_owner = character:lineoffinwe5 location = province:8173 is_army_in_combat = no army_size > 0 }
+      assign_commander = character:lineoffinwe5
+     }
+    }
+    if = { limit = { has_global_variable = bel42_with_fingolfin scope:bel45_war = { is_defender = character:elewen_himring } character:elewen_himring ?= { is_alive = yes } }
+     character:elewen_himring = { bel45_muster = { NAME = bel42.sailors } }
+    }
+    if = { limit = { has_global_variable = bel41_ice scope:bel45_war = { is_defender = character:lineoffinwe8 } character:lineoffinwe8 ?= { is_alive = yes } }
+     character:lineoffinwe8 = { bel45_muster = { NAME = bel_exile21_finarfin_host } }
+    }
+    belalpha38_register_host = yes
+   }
+   scope:bel45_war = {
+   save_scope_as = bel43_raid
+   if = { limit = { NOT = { has_variable = bel45_checks } } set_variable = { name = bel45_checks value = 0 } }
+   change_variable = { name = bel45_checks add = 1 }
+   # A small or exhausted host must not deadlock the ambush. No default
+   # defenders are created. The invaders still have to fight the real army.
+   if = { limit = {
+    OR = {
+     var:bel45_checks >= 10
+     AND = {
+      primary_defender = { any_army = { location = province:8173 army_size > 0 any_army_maa_regiment = { maa_current_troops_count > 0 OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry } } } }
+      OR = {
+       NOT = { is_defender = character:elewen_himring }
+       NOT = { character:elewen_himring ?= { is_alive = yes } }
+       character:elewen_himring ?= { any_army = { location = province:8173 army_size > 0 any_army_maa_regiment = { is_maa_type = teleri_light_infantry maa_current_troops_count > 0 } } }
+      }
+     }
+    }
+   }
+    if = { limit = { NOT = { has_variable = bel45_formed } } set_variable = bel45_formed }
+    else = {
+    primary_attacker = {
+     if = { limit = { NOT = { any_army = { any_army_maa_regiment = { is_maa_type = belalpha36_lammoth_rabble } } } }
+      spawn_army = {
+       name = belalpha36_raiders location = province:8173 origin = province:8077 war = scope:bel43_raid
+       inheritable = no uses_supply = no save_scope_as = bel43_raiders
+       men_at_arms = { type = belalpha36_lammoth_rabble men = { value = 50000 multiply = bel33_evil_host_factor round = yes } }
+      }
+     }
+     if = { limit = { OR = { exists = scope:bel43_raiders any_army = { any_army_maa_regiment = { is_maa_type = belalpha36_lammoth_rabble } } } }
+      scope:bel43_raid = { set_variable = bel43_deployed }
+     }
+    }
+   }
+   }
+   if = { limit = { NOT = { has_variable = bel43_deployed } }
+    primary_defender = { trigger_event = { id = belalpha36.4 days = 3 } }
+   }
+  }
+  }
+ }
+} }

@@ -1,0 +1,33 @@
+﻿valar_fallen = {
+	color = { 0 0 0 }
+	created = 2.1.1
+
+	history_loc_override = bel26_valar_fallen_history_loc
+	
+	ethos = ethos_bellicose
+	heritage = heritage_fallen_ainur
+	language = language_black_speech
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_quarrelsome
+		tradition_only_the_strong
+		tradition_by_the_sword
+		tradition_legendary_artisans
+		tradition_rule_of_the_shadows
+		tradition_beast_masters
+	}
+	
+	name_list = name_list_orc
+	
+	coa_gfx = { orc_coa_gfx }
+	building_gfx = { orc_building_gfx western_building_gfx }
+	clothing_gfx = { mordor_uruk_clothing_gfx }
+	unit_gfx = { acg_maiar_fallen_unit_gfx orc_unit_gfx }
+	house_coa_frame = house_frame_05
+	dynasty_coa_frame = house_frame_05
+	
+	ethnicities = {
+		1 = utumno_orc_ethnicity
+	}
+}

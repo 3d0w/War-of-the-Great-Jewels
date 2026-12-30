@@ -1,0 +1,106 @@
+﻿# The personal service record belongs to a single war. It disappears
+# with the war even if the CB is invalidated before a victor is declared.
+# Character scope. The caller supplies the temporary scope wpc_service_war.
+wpc_battle_record_service = {
+ if = {
+  limit = { is_alive = yes NOT = { has_trait = veteran_of_palisor } }
+  save_temporary_scope_as = wpc_serving_character
+  scope:wpc_service_war = {
+   if = {
+    limit = {
+     NOT = {
+      is_target_in_variable_list = { name = wpc_battle_service target = scope:wpc_serving_character }
+     }
+    }
+    add_to_variable_list = { name = wpc_battle_service target = scope:wpc_serving_character }
+   }
+  }
+ }
+}
+
+# Combat side. Register commanders and knights separately, including the
+# defeated side. An army can be gone already after a stack wipe.
+wpc_battle_record_side = {
+ every_side_commander = {
+  limit = {
+   trigger_if = {
+    limit = { exists = commanding_army.army_owner }
+    commanding_army.army_owner = { is_participant_in_war = scope:wpc_service_war }
+   }
+  }
+  wpc_battle_record_service = yes
+ }
+ every_side_knight = {
+  limit = {
+   trigger_if = {
+    limit = { exists = knight_army.army_owner }
+    knight_army.army_owner = { is_participant_in_war = scope:wpc_service_war }
+   }
+  }
+  wpc_battle_record_service = yes
+ }
+}
+
+# Army at a completed siege. Only the occupying side counts, never
+# unrelated armies in transit or knights serving in a different army.
+wpc_battle_record_siege_army = {
+ save_temporary_scope_as = wpc_besieging_army
+ army_owner ?= {
+  save_temporary_scope_as = wpc_besieging_ruler
+  if = {
+   limit = {
+    scope:wpc_service_war = {
+     OR = {
+      AND = { is_attacker = root is_attacker = scope:wpc_besieging_ruler }
+      AND = { is_defender = root is_defender = scope:wpc_besieging_ruler }
+     }
+    }
+   }
+   scope:wpc_besieging_army.army_commander ?= { wpc_battle_record_service = yes }
+   every_knight = {
+    limit = { knight_army ?= scope:wpc_besieging_army }
+    wpc_battle_record_service = yes
+   }
+  }
+ }
+}
+
+wpc_award_palisor_veteran = {
+ if = {
+  limit = { is_alive = yes NOT = { has_trait = veteran_of_palisor } }
+  add_trait = veteran_of_palisor
+ }
+}
+
+# War scope. Include the current rulers even on a save started before
+# the service record existed. Do not iterate their entire courts.
+wpc_award_war_service = {
+ primary_attacker ?= { wpc_award_palisor_veteran = yes }
+ primary_defender ?= { wpc_award_palisor_veteran = yes }
+ every_war_attacker = { wpc_award_palisor_veteran = yes }
+ every_war_defender = { wpc_award_palisor_veteran = yes }
+ if = {
+  limit = { has_variable_list = wpc_battle_service }
+  every_in_list = {
+   variable = wpc_battle_service
+   wpc_award_palisor_veteran = yes
+  }
+  clear_variable_list = wpc_battle_service
+ }
+}
+
+# CB resolution only. Award both sides before transferring titles or
+# applying scripted deaths. There is no award on invalidation.
+wpc_award_veterans = {
+ if = {
+  limit = { scope:war ?= { using_cb = wpc_temple_cb } }
+  scope:war = { wpc_award_war_service = yes }
+ }
+ else_if = {
+  limit = {
+   NOT = { exists = scope:war }
+   global_var:wpc_war ?= { using_cb = wpc_temple_cb }
+  }
+  global_var:wpc_war = { wpc_award_war_service = yes }
+ }
+}

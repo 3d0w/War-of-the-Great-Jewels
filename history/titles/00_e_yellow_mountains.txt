@@ -1,0 +1,5940 @@
+e_yellow_mountains = {
+	11791.11.5 = {
+		holder = lineoflughasya1
+		government = orcish_government
+	}
+	11958.11.21 = {
+		holder = lineoflughasya8
+	}
+	11990.6.26 = {
+		holder = lineoflughasya12
+	}
+	12032.2.3 = {
+		holder = lineoflughasya23
+	}
+	12033.7.3 = {
+		holder = lineoflughasya27
+	}
+}
+k_mablad_dum = {
+	6344.8.14 = {
+		holder = thirdlineofthrar1
+	}
+	6520.1.14 = {
+		holder = thirdlineofthrar3
+	}
+	6633.2.21 = {
+		holder = thirdlineofthrar5
+	}
+	6741.12.15 = {
+		holder = thirdlineofthrar6
+	}
+	6833.9.26 = {
+		holder = thirdlineofthrar7
+	}
+	6937.6.8 = {
+		holder = thirdlineofthrar9
+	}
+	7053.5.3 = {
+		holder = thirdlineofthrar11
+	}
+	7195.5.20 = {
+		holder = thirdlineofthrar13
+	}
+	7325.11.28 = {
+		holder = thirdlineofthrar15
+	}
+	7431.8.5 = {
+		holder = thirdlineofthrar17
+	}
+	7537.4.21 = {
+		holder = thirdlineofthrar18
+	}
+	7633.2.25 = {
+		holder = thirdlineofthrar19
+	}
+	7758.12.5 = {
+		holder = thirdlineofthrar21
+	}
+	7902.8.24 = {
+		holder = thirdlineofthrar23
+	}
+	8032.6.17 = {
+		holder = thirdlineofthrar25
+	}
+	8138.9.23 = {
+		holder = thirdlineofthrar26
+	}
+	8248.12.23 = {
+		holder = thirdlineofthrar27
+	}
+	8347.9.7 = {
+		holder = thirdlineofthrar29
+	}
+	8449.10.9 = {
+		holder = thirdlineofthrar31
+	}
+	8611.11.12 = {
+		holder = thirdlineofthrar33
+	}
+	8702.11.9 = {
+		holder = thirdlineofthrar35
+	}
+	8792.3.14 = {
+		holder = thirdlineofthrar37
+	}
+	8908.9.6 = {
+		holder = thirdlineofthrar39
+	}
+	9026.9.4 = {
+		holder = thirdlineofthrar41
+	}
+	9148.3.24 = {
+		holder = thirdlineofthrar43
+	}
+	9267.4.17 = {
+		holder = thirdlineofthrar45
+	}
+	9393.8.8 = {
+		holder = thirdlineofthrar47
+	}
+	9507.4.28 = {
+		holder = thirdlineofthrar49
+	}
+	9621.8.10 = {
+		holder = thirdlineofthrar51
+	}
+	9738.11.19 = {
+		holder = thirdlineofthrar53
+	}
+	9837.12.1 = {
+		holder = thirdlineofthrar55
+	}
+	9938.1.14 = {
+		holder = thirdlineofthrar56
+	}
+	10037.6.21 = {
+		holder = 0
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10351.11.18 = {
+		holder = 0
+	}
+	10401.12.8 = {
+		holder = nazgul5
+		government = orcish_government
+	}
+	10732.1.1 = {
+		holder = 0
+	}
+	11721.10.21 = {
+		holder = lineofgravayna1
+		government = orcish_government
+	}
+	11731.7.24 = {
+		holder = lineofguriz1
+	}
+	11756.1.14 = {
+		holder = lineofcleaver1
+		effect = {
+			holder ?= {
+				add_realm_law_skip_effects = orc_authority_2
+			}
+		}
+	}
+	11791.6.7 = {
+		holder = lineoflughasya1
+	}
+	11796.4.28 = {
+		holder = lineofcleaver1
+	}
+	11866.10.5 = {
+		holder = lineofcleaver11
+	}
+	11883.7.12 = {
+		holder = lineofcleaver4
+	}
+	11896.3.29 = {
+		holder = lineofcleaver14
+	}
+	11900.11.3 = {
+		holder = lineofcleaver8
+	}
+	11912.6.5 = {
+		holder = lineofcleaver26
+	}
+	11914.1.2 = {
+		holder = lineofcleaver23
+	}
+	11929.8.17 = {
+		holder = lineofcleaver27
+	}
+	11942.10.11 = {
+		holder = lineofcleaver34
+	}
+	11957.11.5 = {
+		holder = lineoflughasya1
+	}
+	11958.11.21 = {
+		holder = lineoflughasya8
+	}
+	11990.6.26 = {
+		holder = lineoflughasya12
+	}
+	12032.2.3 = {
+		holder = lineoflughasya23
+	}
+	12033.7.3 = {
+		holder = lineoflughasya27
+	}
+}
+d_kurud_ursel = {
+	6344.8.14 = {
+		holder = thirdlineofthrar1
+		liege = k_mablad_dum
+	}
+	6520.1.14 = {
+		holder = thirdlineofthrar3
+	}
+	6633.2.21 = {
+		holder = thirdlineofthrar5
+	}
+	6741.12.15 = {
+		holder = thirdlineofthrar6
+	}
+	6833.9.26 = {
+		holder = thirdlineofthrar7
+	}
+	6937.6.8 = {
+		holder = thirdlineofthrar9
+	}
+	7053.5.3 = {
+		holder = thirdlineofthrar11
+	}
+	7195.5.20 = {
+		holder = thirdlineofthrar13
+	}
+	7325.11.28 = {
+		holder = thirdlineofthrar15
+	}
+	7431.8.5 = {
+		holder = thirdlineofthrar17
+	}
+	7537.4.21 = {
+		holder = thirdlineofthrar18
+	}
+	7633.2.25 = {
+		holder = thirdlineofthrar19
+	}
+	7758.12.5 = {
+		holder = thirdlineofthrar21
+	}
+	7902.8.24 = {
+		holder = thirdlineofthrar23
+	}
+	8032.6.17 = {
+		holder = thirdlineofthrar25
+	}
+	8138.9.23 = {
+		holder = thirdlineofthrar26
+	}
+	8248.12.23 = {
+		holder = thirdlineofthrar27
+	}
+	8347.9.7 = {
+		holder = thirdlineofthrar29
+	}
+	8449.10.9 = {
+		holder = thirdlineofthrar31
+	}
+	8611.11.12 = {
+		holder = thirdlineofthrar33
+	}
+	8702.11.9 = {
+		holder = thirdlineofthrar35
+	}
+	8792.3.14 = {
+		holder = thirdlineofthrar37
+	}
+	8908.9.6 = {
+		holder = thirdlineofthrar39
+	}
+	9026.9.4 = {
+		holder = thirdlineofthrar41
+	}
+	9148.3.24 = {
+		holder = thirdlineofthrar43
+	}
+	9267.4.17 = {
+		holder = thirdlineofthrar45
+	}
+	9393.8.8 = {
+		holder = thirdlineofthrar47
+	}
+	9507.4.28 = {
+		holder = thirdlineofthrar49
+	}
+	9621.8.10 = {
+		holder = thirdlineofthrar51
+	}
+	9738.11.19 = {
+		holder = thirdlineofthrar53
+	}
+	9837.12.1 = {
+		holder = thirdlineofthrar55
+	}
+	9938.1.14 = {
+		holder = thirdlineofthrar56
+	}
+	10037.6.21 = {
+		holder = 0
+	}
+	11920.2.10 = {
+		holder = lineofzukarok8
+		liege = k_mablad_dum
+		government = orcish_government
+	}
+	11973.3.8 = {
+		holder = lineofzukarok10
+	}
+}
+c_ursulbazari = {
+	6344.8.14 = {
+		holder = thirdlineofthrar1
+		government = feudal_government
+		change_development_level = 5
+	}
+	6520.1.14 = {
+		holder = thirdlineofthrar3
+	}
+	6633.2.21 = {
+		holder = thirdlineofthrar5
+	}
+	6741.12.15 = {
+		holder = thirdlineofthrar6
+	}
+	6833.9.26 = {
+		holder = thirdlineofthrar7
+	}
+	6937.6.8 = {
+		holder = thirdlineofthrar9
+	}
+	7053.5.3 = {
+		holder = thirdlineofthrar11
+	}
+	7195.5.20 = {
+		holder = thirdlineofthrar13
+	}
+	7325.11.28 = {
+		holder = thirdlineofthrar15
+	}
+	7431.8.5 = {
+		holder = thirdlineofthrar17
+	}
+	7537.4.21 = {
+		holder = thirdlineofthrar18
+	}
+	7633.2.25 = {
+		holder = thirdlineofthrar19
+	}
+	7758.12.5 = {
+		holder = thirdlineofthrar21
+	}
+	7902.8.24 = {
+		holder = thirdlineofthrar23
+	}
+	8032.6.17 = {
+		holder = thirdlineofthrar25
+	}
+	8138.9.23 = {
+		holder = thirdlineofthrar26
+	}
+	8248.12.23 = {
+		holder = thirdlineofthrar27
+	}
+	8347.9.7 = {
+		holder = thirdlineofthrar29
+	}
+	8449.10.9 = {
+		holder = thirdlineofthrar31
+	}
+	8611.11.12 = {
+		holder = thirdlineofthrar33
+	}
+	8702.11.9 = {
+		holder = thirdlineofthrar35
+	}
+	8792.3.14 = {
+		holder = thirdlineofthrar37
+	}
+	8908.9.6 = {
+		holder = thirdlineofthrar39
+	}
+	9026.9.4 = {
+		holder = thirdlineofthrar41
+	}
+	9148.3.24 = {
+		holder = thirdlineofthrar43
+	}
+	9267.4.17 = {
+		holder = thirdlineofthrar45
+	}
+	9393.8.8 = {
+		holder = thirdlineofthrar47
+	}
+	9507.4.28 = {
+		holder = thirdlineofthrar49
+	}
+	9621.8.10 = {
+		holder = thirdlineofthrar51
+	}
+	9738.11.19 = {
+		holder = thirdlineofthrar53
+	}
+	9837.12.1 = {
+		holder = thirdlineofthrar55
+	}
+	9938.1.14 = {
+		holder = thirdlineofthrar56
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11723.4.12 = {
+		holder = lineofzukarok1
+		government = orcish_government
+		change_development_level = 11
+		liege = k_mablad_dum
+	}
+	11791.11.5 = {
+		holder = lineoflughasya1
+		liege = d_kurud_ursel
+	}
+	11958.11.21 = {
+		holder = lineoflughasya8
+	}
+	11990.6.26 = {
+		holder = lineoflughasya12
+	}
+	12032.2.3 = {
+		holder = lineoflughasya23
+	}
+	12033.7.3 = {
+		holder = lineoflughasya27
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_makhmuzashar = {
+	6344.8.14 = {
+		holder = lineofozren1
+		change_development_level = 5
+		government = feudal_government
+		liege = k_mablad_dum
+	}
+	6448.8.4 = {
+		holder = lineofozren3
+	}
+	6591.12.1 = {
+		holder = lineofozren5
+	}
+	6836.4.16 = {
+		holder = lineofozren7
+	}
+	7049.11.2 = {
+		holder = lineofozren9
+	}
+	7152.1.18 = {
+		holder = lineofozren11
+	}
+	7341.10.19 = {
+		holder = lineofozren13
+	}
+	7447.10.1 = {
+		holder = lineofozren15
+	}
+	7620.8.26 = {
+		holder = lineofozren17
+	}
+	7839.10.16 = {
+		holder = lineofozren19
+	}
+	7851.7.7 = {
+		holder = lineofozren21
+	}
+	8068.6.18 = {
+		holder = lineofozren23
+	}
+	8252.5.8 = {
+		holder = lineofozren25
+	}
+	8303.6.28 = {
+		holder = lineofozren27
+	}
+	8511.12.25 = {
+		holder = lineofozren29
+	}
+	8666.1.13 = {
+		holder = lineofozren31
+	}
+	8719.3.5 = {
+		holder = lineofozren33
+	}
+	8929.9.12 = {
+		holder = lineofozren35
+	}
+	8991.3.1 = {
+		holder = lineofozren37
+	}
+	9141.1.28 = {
+		holder = lineofozren39
+	}
+	9211.10.4 = {
+		holder = lineofozren41
+	}
+	9448.7.23 = {
+		holder = lineofozren43
+	}
+	9519.12.10 = {
+		holder = lineofozren45
+	}
+	9795.8.7 = {
+		holder = lineofozren48
+	}
+	9923.11.8 = {
+		holder = lineofozren50
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11723.4.12 = {
+		holder = lineofzukarok1
+		liege = k_mablad_dum
+		change_development_level = 8
+		government = orcish_government
+	}
+	11791.11.5 = {
+		holder = lineoflughasya1
+		liege = d_kurud_ursel
+	}
+	11958.11.21 = {
+		holder = lineoflughasya8
+	}
+	11990.6.26 = {
+		holder = lineoflughasya12
+	}
+	12032.2.3 = {
+		holder = lineoflughasya23
+	}
+	12033.7.3 = {
+		holder = lineoflughasya27
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_mazalibdakhtharkh = {
+	6344.8.14 = {
+		holder = thirdlineofthrar1
+		change_development_level = 5
+		government = feudal_government
+	}
+	6520.1.14 = {
+		holder = thirdlineofthrar3
+	}
+	6633.2.21 = {
+		holder = thirdlineofthrar5
+	}
+	6741.12.15 = {
+		holder = thirdlineofthrar6
+	}
+	6833.9.26 = {
+		holder = thirdlineofthrar7
+	}
+	6937.6.8 = {
+		holder = thirdlineofthrar9
+	}
+	7053.5.3 = {
+		holder = thirdlineofthrar11
+	}
+	7195.5.20 = {
+		holder = thirdlineofthrar13
+	}
+	7325.11.28 = {
+		holder = thirdlineofthrar15
+	}
+	7431.8.5 = {
+		holder = thirdlineofthrar17
+	}
+	7537.4.21 = {
+		holder = thirdlineofthrar18
+	}
+	7633.2.25 = {
+		holder = thirdlineofthrar19
+	}
+	7758.12.5 = {
+		holder = thirdlineofthrar21
+	}
+	7902.8.24 = {
+		holder = thirdlineofthrar23
+	}
+	8032.6.17 = {
+		holder = thirdlineofthrar25
+	}
+	8138.9.23 = {
+		holder = thirdlineofthrar26
+	}
+	8248.12.23 = {
+		holder = thirdlineofthrar27
+	}
+	8347.9.7 = {
+		holder = thirdlineofthrar29
+	}
+	8449.10.9 = {
+		holder = thirdlineofthrar31
+	}
+	8611.11.12 = {
+		holder = thirdlineofthrar33
+	}
+	8702.11.9 = {
+		holder = thirdlineofthrar35
+	}
+	8792.3.14 = {
+		holder = thirdlineofthrar37
+	}
+	8908.9.6 = {
+		holder = thirdlineofthrar39
+	}
+	9026.9.4 = {
+		holder = thirdlineofthrar41
+	}
+	9148.3.24 = {
+		holder = thirdlineofthrar43
+	}
+	9267.4.17 = {
+		holder = thirdlineofthrar45
+	}
+	9393.8.8 = {
+		holder = thirdlineofthrar47
+	}
+	9507.4.28 = {
+		holder = thirdlineofthrar49
+	}
+	9621.8.10 = {
+		holder = thirdlineofthrar51
+	}
+	9738.11.19 = {
+		holder = thirdlineofthrar53
+	}
+	9837.12.1 = {
+		holder = thirdlineofthrar55
+	}
+	9938.1.14 = {
+		holder = thirdlineofthrar56
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = feudal_government
+	}
+	11723.4.12 = {
+		holder = lineofzukarok1
+		change_development_level = 9
+		government = orcish_government
+	}
+	11920.2.10 = {
+		holder = lineofzukarok8
+	}
+	11973.3.8 = {
+		holder = lineofzukarok10
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_narakgund = {
+	6344.8.14 = {
+		holder = thirdlineofthrar1
+		change_development_level = 5
+		government = feudal_government
+	}
+	6520.1.14 = {
+		holder = thirdlineofthrar3
+	}
+	6633.2.21 = {
+		holder = thirdlineofthrar5
+	}
+	6741.12.15 = {
+		holder = thirdlineofthrar6
+	}
+	6833.9.26 = {
+		holder = thirdlineofthrar7
+	}
+	6937.6.8 = {
+		holder = thirdlineofthrar9
+	}
+	7053.5.3 = {
+		holder = thirdlineofthrar11
+	}
+	7195.5.20 = {
+		holder = thirdlineofthrar13
+	}
+	7325.11.28 = {
+		holder = thirdlineofthrar15
+	}
+	7431.8.5 = {
+		holder = thirdlineofthrar17
+	}
+	7537.4.21 = {
+		holder = thirdlineofthrar18
+	}
+	7633.2.25 = {
+		holder = thirdlineofthrar19
+	}
+	7758.12.5 = {
+		holder = thirdlineofthrar21
+	}
+	7902.8.24 = {
+		holder = thirdlineofthrar23
+	}
+	8032.6.17 = {
+		holder = thirdlineofthrar25
+	}
+	8138.9.23 = {
+		holder = thirdlineofthrar26
+	}
+	8248.12.23 = {
+		holder = thirdlineofthrar27
+	}
+	8347.9.7 = {
+		holder = thirdlineofthrar29
+	}
+	8449.10.9 = {
+		holder = thirdlineofthrar31
+	}
+	8611.11.12 = {
+		holder = thirdlineofthrar33
+	}
+	8702.11.9 = {
+		holder = thirdlineofthrar35
+	}
+	8792.3.14 = {
+		holder = thirdlineofthrar37
+	}
+	8908.9.6 = {
+		holder = thirdlineofthrar39
+	}
+	9026.9.4 = {
+		holder = thirdlineofthrar41
+	}
+	9148.3.24 = {
+		holder = thirdlineofthrar43
+	}
+	9267.4.17 = {
+		holder = thirdlineofthrar45
+	}
+	9393.8.8 = {
+		holder = thirdlineofthrar47
+	}
+	9507.4.28 = {
+		holder = thirdlineofthrar49
+	}
+	9621.8.10 = {
+		holder = thirdlineofthrar51
+	}
+	9738.11.19 = {
+		holder = thirdlineofthrar53
+	}
+	9837.12.1 = {
+		holder = thirdlineofthrar55
+	}
+	9938.1.14 = {
+		holder = thirdlineofthrar56
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = feudal_government
+	}
+	11723.4.12 = {
+		holder = lineofzukarok1
+		change_development_level = 7
+		government = orcish_government
+	}
+	11920.2.10 = {
+		holder = lineofzukarok8
+	}
+	11973.3.8 = {
+		holder = lineofzukarok10
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_shalakmazar = {
+	6344.8.14 = {
+		holder = lineofbohur1
+		change_development_level = 7
+		government = feudal_government
+		liege = k_mablad_dum
+	}
+	6490.4.26 = {
+		holder = lineofbohur3
+	}
+	6724.9.7 = {
+		holder = lineofbohur5
+	}
+	6913.10.26 = {
+		holder = lineofbohur7
+	}
+	6977.7.1 = {
+		holder = lineofbohur9
+	}
+	7133.11.23 = {
+		holder = lineofbohur11
+	}
+	7338.1.18 = {
+		holder = lineofbohur13
+	}
+	7381.5.8 = {
+		holder = lineofbohur15
+	}
+	7575.8.9 = {
+		holder = lineofbohur17
+	}
+	7663.7.5 = {
+		holder = lineofbohur19
+	}
+	7778.12.11 = {
+		holder = lineofbohur21
+	}
+	7997.12.8 = {
+		holder = lineofbohur23
+	}
+	8069.2.16 = {
+		holder = lineofbohur25
+	}
+	8266.1.17 = {
+		holder = lineofbohur27
+	}
+	8410.4.27 = {
+		holder = lineofbohur29
+	}
+	8481.1.7 = {
+		holder = lineofbohur31
+	}
+	8754.4.22 = {
+		holder = lineofbohur33
+	}
+	8868.12.6 = {
+		holder = lineofbohur35
+	}
+	9064.7.22 = {
+		holder = lineofbohur37
+	}
+	9217.9.5 = {
+		holder = lineofbohur39
+	}
+	9425.12.18 = {
+		holder = lineofbohur41
+	}
+	9502.9.1 = {
+		holder = lineofbohur43
+	}
+	9614.12.13 = {
+		holder = lineofbohur45
+	}
+	9855.8.26 = {
+		holder = lineofbohur47
+	}
+	9962.5.8 = {
+		holder = lineofbohur51
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11723.4.12 = {
+		holder = lineofnarosh1
+		liege = k_mablad_dum
+		change_development_level = 7
+		government = orcish_government
+	}
+	11796.2.10 = {
+		holder = lineofzukarok1
+	}
+	11920.2.10 = {
+		holder = lineofzukarok8
+	}
+	11973.3.8 = {
+		holder = lineofzukarok10
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_ruzsharun = {
+	6344.8.14 = {
+		holder = lineofmisrak1
+		change_development_level = 7
+		government = feudal_government
+		liege = k_mablad_dum
+	}
+	6560.12.25 = {
+		holder = lineofmisrak3
+	}
+	6698.12.4 = {
+		holder = lineofmisrak5
+	}
+	6856.4.2 = {
+		holder = lineofmisrak7
+	}
+	6963.8.12 = {
+		holder = lineofmisrak9
+	}
+	7099.5.13 = {
+		holder = lineofmisrak11
+	}
+	7332.12.15 = {
+		holder = lineofmisrak13
+	}
+	7474.2.16 = {
+		holder = lineofmisrak15
+	}
+	7566.3.11 = {
+		holder = lineofmisrak17
+	}
+	7743.5.23 = {
+		holder = lineofmisrak19
+	}
+	7889.11.19 = {
+		holder = lineofmisrak21
+	}
+	8057.7.6 = {
+		holder = lineofmisrak23
+	}
+	8161.1.20 = {
+		holder = lineofmisrak25
+	}
+	8225.12.21 = {
+		holder = lineofmisrak27
+	}
+	8529.1.10 = {
+		holder = lineofmisrak29
+	}
+	8592.6.11 = {
+		holder = lineofmisrak31
+	}
+	8676.6.17 = {
+		holder = lineofmisrak33
+	}
+	8867.1.4 = {
+		holder = lineofmisrak35
+	}
+	8969.9.20 = {
+		holder = lineofmisrak37
+	}
+	9121.10.8 = {
+		holder = lineofmisrak39
+	}
+	9260.3.9 = {
+		holder = lineofmisrak41
+	}
+	9478.1.5 = {
+		holder = lineofmisrak43
+	}
+	9702.6.21 = {
+		holder = lineofmisrak45
+	}
+	9879.5.5 = {
+		holder = lineofmisrak48
+	}
+	10005.4.14 = {
+		holder = lineofmisrak50
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11752.7.6 = {
+		holder = lineofcleaver1
+		liege = d_kurud_ursel
+		change_development_level = 8
+		government = orcish_government
+	}
+	11866.10.5 = {
+		holder = lineofcleaver11
+	}
+	11883.7.12 = {
+		holder = lineofcleaver4
+	}
+	11896.3.29 = {
+		holder = lineofcleaver14
+	}
+	11900.11.3 = {
+		holder = lineofcleaver8
+	}
+	11912.6.5 = {
+		holder = lineofcleaver26
+	}
+	11914.1.2 = {
+		holder = lineofcleaver23
+	}
+	11929.8.17 = {
+		holder = lineofcleaver27
+	}
+	11942.10.11 = {
+		holder = lineofcleaver34
+	}
+	11963.7.13 = {
+		holder = lineofcleaver37
+		liege = d_kurud_ursel
+	}
+	12015.2.25 = {
+		holder = lineofcleaver44
+	}
+	12033.4.22 = {
+		holder = lineofcleaver52
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_malmuzul = {
+	6344.8.14 = {
+		holder = lineofbhalrim1
+		change_development_level = 5
+		government = feudal_government
+		liege = k_mablad_dum
+	}
+	6432.9.14 = {
+		holder = lineofbhalrim3
+	}
+	6615.3.14 = {
+		holder = lineofbhalrim5
+	}
+	6699.11.7 = {
+		holder = lineofbhalrim7
+	}
+	6834.5.8 = {
+		holder = lineofbhalrim9
+	}
+	7100.9.3 = {
+		holder = lineofbhalrim11
+	}
+	7255.7.10 = {
+		holder = lineofbhalrim13
+	}
+	7367.12.16 = {
+		holder = lineofbhalrim15
+	}
+	7507.4.14 = {
+		holder = lineofbhalrim17
+	}
+	7626.3.24 = {
+		holder = lineofbhalrim19
+	}
+	7728.4.24 = {
+		holder = lineofbhalrim21
+	}
+	7985.12.23 = {
+		holder = lineofbhalrim23
+	}
+	8006.9.7 = {
+		holder = lineofbhalrim25
+	}
+	8194.9.18 = {
+		holder = lineofbhalrim27
+	}
+	8343.4.18 = {
+		holder = lineofbhalrim29
+	}
+	8497.11.25 = {
+		holder = lineofbhalrim31
+	}
+	8634.7.2 = {
+		holder = lineofbhalrim33
+	}
+	8833.9.21 = {
+		holder = lineofbhalrim35
+	}
+	8932.10.18 = {
+		holder = lineofbhalrim37
+	}
+	9174.7.16 = {
+		holder = lineofbhalrim39
+	}
+	9310.5.24 = {
+		holder = lineofbhalrim41
+	}
+	9424.8.15 = {
+		holder = lineofbhalrim43
+	}
+	9560.8.22 = {
+		holder = lineofbhalrim45
+	}
+	9790.1.18 = {
+		holder = lineofbhalrim47
+	}
+	9891.2.5 = {
+		holder = lineofbhalrim49
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11752.7.6 = {
+		holder = lineofcleaver1
+		liege = d_kurud_ursel
+		change_development_level = 6
+		government = orcish_government
+	}
+	11866.10.5 = {
+		holder = lineofcleaver11
+	}
+	11883.7.12 = {
+		holder = lineofcleaver4
+	}
+	11896.3.29 = {
+		holder = lineofcleaver14
+	}
+	11900.11.3 = {
+		holder = lineofcleaver8
+	}
+	11912.6.5 = {
+		holder = lineofcleaver26
+	}
+	11914.1.2 = {
+		holder = lineofcleaver23
+	}
+	11929.8.17 = {
+		holder = lineofcleaver27
+	}
+	11942.10.11 = {
+		holder = lineofcleaver34
+	}
+	11963.7.13 = {
+		holder = lineofcleaver37
+		liege = d_kurud_ursel
+	}
+	12015.2.25 = {
+		holder = lineofcleaver44
+	}
+	12033.4.22 = {
+		holder = lineofcleaver52
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_haraz_gundu = {
+	6344.8.14 = {
+		holder = lineofoldur1
+		change_development_level = 4
+		government = feudal_government
+		liege = k_mablad_dum
+	}
+	6450.7.10 = {
+		holder = lineofoldur3
+	}
+	6533.5.5 = {
+		holder = lineofoldur5
+	}
+	6719.8.2 = {
+		holder = lineofoldur7
+	}
+	6872.4.1 = {
+		holder = lineofoldur9
+	}
+	7101.7.14 = {
+		holder = lineofoldur11
+	}
+	7223.9.22 = {
+		holder = lineofoldur13
+	}
+	7405.3.26 = {
+		holder = lineofoldur15
+	}
+	7498.3.5 = {
+		holder = lineofoldur17
+	}
+	7636.5.16 = {
+		holder = lineofoldur19
+	}
+	7838.8.26 = {
+		holder = lineofoldur21
+	}
+	7915.12.1 = {
+		holder = lineofoldur23
+	}
+	8105.2.16 = {
+		holder = lineofoldur25
+	}
+	8235.12.28 = {
+		holder = lineofoldur27
+	}
+	8373.11.6 = {
+		holder = lineofoldur29
+	}
+	8419.2.5 = {
+		holder = lineofoldur31
+	}
+	8704.8.17 = {
+		holder = lineofoldur33
+	}
+	8711.5.11 = {
+		holder = lineofoldur35
+	}
+	8872.7.25 = {
+		holder = lineofoldur37
+	}
+	9052.3.17 = {
+		holder = lineofoldur39
+	}
+	9120.9.4 = {
+		holder = lineofoldur41
+	}
+	9337.1.6 = {
+		holder = lineofoldur43
+	}
+	9424.12.5 = {
+		holder = lineofoldur45
+	}
+	9589.9.7 = {
+		holder = lineofoldur47
+	}
+	9726.5.9 = {
+		holder = lineofoldur50
+	}
+	9923.6.22 = {
+		holder = lineofoldur52
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+		government = orcish_government
+	}
+	10321.1.16 = {
+		holder = lineofthukhhai1
+		liege = d_agarizlumul
+	}
+	10450.1.1 = {
+		change_development_level = 8
+	}
+	10732.1.1 = {
+		liege = 0
+	}
+	11731.7.24 = {
+		holder = lineofguriz1
+	}
+	11756.1.14 = {
+		liege = k_mablad_dum
+	}
+	11916.3.6 = {
+		holder = lineofguriz9
+	}
+	11943.3.12 = {
+		holder = lineofguriz13
+	}
+	11965.6.26 = {
+		holder = lineofguriz22
+	}
+	12000.1.20 = {
+		holder = lineofguriz28
+	}
+	12024.11.11 = {
+		holder = lineofguriz36
+	}
+	12031.9.27 = {
+		holder = lineofguriz45
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_medandushathur = {
+	6344.8.14 = {
+		holder = lineofdelir1
+		change_development_level = 4
+		government = feudal_government
+		liege = k_mablad_dum
+	}
+	6533.3.16 = {
+		holder = lineofdelir3
+	}
+	6652.8.25 = {
+		holder = lineofdelir5
+	}
+	6848.10.16 = {
+		holder = lineofdelir7
+	}
+	6988.4.17 = {
+		holder = lineofdelir9
+	}
+	7210.12.17 = {
+		holder = lineofdelir11
+	}
+	7371.11.9 = {
+		holder = lineofdelir13
+	}
+	7502.12.7 = {
+		holder = lineofdelir15
+	}
+	7702.2.5 = {
+		holder = lineofdelir17
+	}
+	7914.9.4 = {
+		holder = lineofdelir19
+	}
+	8023.11.11 = {
+		holder = lineofdelir21
+	}
+	8205.8.24 = {
+		holder = lineofdelir23
+	}
+	8383.10.23 = {
+		holder = lineofdelir25
+	}
+	8486.10.16 = {
+		holder = lineofdelir27
+	}
+	8578.10.9 = {
+		holder = lineofdelir29
+	}
+	8715.9.15 = {
+		holder = lineofdelir31
+	}
+	8957.5.4 = {
+		holder = lineofdelir33
+	}
+	9116.2.26 = {
+		holder = lineofdelir35
+	}
+	9239.12.19 = {
+		holder = lineofdelir37
+	}
+	9407.12.17 = {
+		holder = lineofdelir39
+	}
+	9540.10.20 = {
+		holder = lineofdelir41
+	}
+	9751.10.20 = {
+		holder = lineofdelir43
+	}
+	9849.4.19 = {
+		holder = lineofdelir45
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+		change_development_level = 4
+		government = orcish_government
+	}
+	10321.1.16 = {
+		holder = lineofthukhhai1
+		liege = d_agarizlumul
+	}
+	10450.1.1 = {
+		change_development_level = 7
+	}
+	10732.1.1 = {
+		liege = 0
+	}
+	11731.7.24 = {
+		holder = lineofguriz1
+	}
+	11756.1.14 = {
+		liege = k_mablad_dum
+	}
+	11916.3.6 = {
+		holder = lineofguriz9
+	}
+	11943.3.12 = {
+		holder = lineofguriz13
+	}
+	11965.6.26 = {
+		holder = lineofguriz22
+	}
+	12000.1.20 = {
+		holder = lineofguriz28
+	}
+	12024.11.11 = {
+		holder = lineofguriz36
+	}
+	12031.9.27 = {
+		holder = lineofguriz45
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_mazalabhar = {
+	6344.8.14 = {
+		holder = lineofbohur1
+		change_development_level = 8
+		government = feudal_government
+		liege = k_mablad_dum
+	}
+	6490.4.26 = {
+		holder = lineofbohur3
+	}
+	6724.9.7 = {
+		holder = lineofbohur5
+	}
+	6913.10.26 = {
+		holder = lineofbohur7
+	}
+	6977.7.1 = {
+		holder = lineofbohur9
+	}
+	7133.11.23 = {
+		holder = lineofbohur11
+	}
+	7338.1.18 = {
+		holder = lineofbohur13
+	}
+	7381.5.8 = {
+		holder = lineofbohur15
+	}
+	7575.8.9 = {
+		holder = lineofbohur17
+	}
+	7663.7.5 = {
+		holder = lineofbohur19
+	}
+	7778.12.11 = {
+		holder = lineofbohur21
+	}
+	7997.12.8 = {
+		holder = lineofbohur23
+	}
+	8069.2.16 = {
+		holder = lineofbohur25
+	}
+	8266.1.17 = {
+		holder = lineofbohur27
+	}
+	8410.4.27 = {
+		holder = lineofbohur29
+	}
+	8481.1.7 = {
+		holder = lineofbohur31
+	}
+	8754.4.22 = {
+		holder = lineofbohur33
+	}
+	8868.12.6 = {
+		holder = lineofbohur35
+	}
+	9064.7.22 = {
+		holder = lineofbohur37
+	}
+	9217.9.5 = {
+		holder = lineofbohur39
+	}
+	9425.12.18 = {
+		holder = lineofbohur41
+	}
+	9502.9.1 = {
+		holder = lineofbohur43
+	}
+	9614.12.13 = {
+		holder = lineofbohur45
+	}
+	9855.8.26 = {
+		holder = lineofbohur47
+	}
+	9962.5.8 = {
+		holder = lineofbohur51
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11723.4.12 = {
+		holder = lineofnarosh1
+		liege = k_mablad_dum
+		change_development_level = 6
+		government = orcish_government
+	}
+	11796.2.10 = {
+		holder = lineofzukarok1
+	}
+	11841.11.4 = {
+		holder = lineofsnagarya1
+		liege = d_kurud_ursel
+	}
+	12008.10.3 = {
+		holder = lineofsnagarya27
+	}
+	12033.5.25 = {
+		holder = lineofsnagarya30
+	}
+	12033.6.19 = {
+		holder = lineofsnagarya31
+	}
+	12033.12.27 = {
+		holder = lineofsnagarya48
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_agarizlumul = {
+	6344.8.14 = {
+		holder = lineofvarakh27
+		change_development_level = 6
+		government = feudal_government
+		liege = k_mablad_dum
+	}
+	6793.4.14 = {
+		holder = lineofvarakh29
+	}
+	6839.2.21 = {
+		holder = lineofvarakh31
+	}
+	6996.12.3 = {
+		holder = lineofvarakh33
+	}
+	7152.2.15 = {
+		holder = lineofvarakh35
+	}
+	7321.9.3 = {
+		holder = lineofvarakh37
+	}
+	7456.4.8 = {
+		holder = lineofvarakh39
+	}
+	7518.2.4 = {
+		holder = lineofvarakh41
+	}
+	7750.2.19 = {
+		holder = lineofvarakh43
+	}
+	7817.6.10 = {
+		holder = lineofvarakh45
+	}
+	8067.2.28 = {
+		holder = lineofvarakh47
+	}
+	8244.9.24 = {
+		holder = lineofvarakh49
+	}
+	8342.7.11 = {
+		holder = lineofvarakh51
+	}
+	8526.6.24 = {
+		holder = lineofvarakh53
+	}
+	8611.12.14 = {
+		holder = lineofvarakh55
+	}
+	8706.1.3 = {
+		holder = lineofvarakh57
+	}
+	8857.5.14 = {
+		holder = lineofvarakh59
+	}
+	9061.5.9 = {
+		holder = lineofvarakh61
+	}
+	9261.3.18 = {
+		holder = lineofvarakh63
+	}
+	9475.10.27 = {
+		holder = lineofvarakh65
+	}
+	9550.7.2 = {
+		holder = lineofvarakh67
+	}
+	9720.1.10 = {
+		holder = lineofvarakh69
+	}
+	9872.3.10 = {
+		holder = lineofvarakh71
+	}
+	9950.7.24 = {
+		holder = lineofvarakh73
+	}
+	10037.6.21 = {
+		holder = 0
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10351.11.18 = {
+		holder = lineofulkhash6
+	}
+	10401.12.8 = {
+		holder = nazgul5
+	}
+	10732.1.1 = {
+		holder = 0
+	}
+	11721.10.21 = {
+		holder = lineofgravayna1
+		liege = 0
+	}
+	11895.8.19 = {
+		holder = 0
+	}
+}
+c_mazalufahn = {
+	6344.8.14 = {
+		holder = lineofvarakh27
+		change_development_level = 6
+		government = feudal_government
+	}
+	6793.4.14 = {
+		holder = lineofvarakh29
+	}
+	6839.2.21 = {
+		holder = lineofvarakh31
+	}
+	6996.12.3 = {
+		holder = lineofvarakh33
+	}
+	7152.2.15 = {
+		holder = lineofvarakh35
+	}
+	7321.9.3 = {
+		holder = lineofvarakh37
+	}
+	7456.4.8 = {
+		holder = lineofvarakh39
+	}
+	7518.2.4 = {
+		holder = lineofvarakh41
+	}
+	7750.2.19 = {
+		holder = lineofvarakh43
+	}
+	7817.6.10 = {
+		holder = lineofvarakh45
+	}
+	8067.2.28 = {
+		holder = lineofvarakh47
+	}
+	8244.9.24 = {
+		holder = lineofvarakh49
+	}
+	8342.7.11 = {
+		holder = lineofvarakh51
+	}
+	8526.6.24 = {
+		holder = lineofvarakh53
+	}
+	8611.12.14 = {
+		holder = lineofvarakh55
+	}
+	8706.1.3 = {
+		holder = lineofvarakh57
+	}
+	8857.5.14 = {
+		holder = lineofvarakh59
+	}
+	9061.5.9 = {
+		holder = lineofvarakh61
+	}
+	9261.3.18 = {
+		holder = lineofvarakh63
+	}
+	9475.10.27 = {
+		holder = lineofvarakh65
+	}
+	9550.7.2 = {
+		holder = lineofvarakh67
+	}
+	9720.1.10 = {
+		holder = lineofvarakh69
+	}
+	9872.3.10 = {
+		holder = lineofvarakh71
+	}
+	9950.7.24 = {
+		holder = lineofvarakh73
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		change_development_level = 9
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10351.11.18 = {
+		holder = lineofulkhash6
+	}
+	11721.10.21 = {
+		holder = lineofgravayna1
+	}
+	11895.8.19 = {
+		holder = lineofgravayna10
+		liege = k_mablad_dum
+	}
+	11911.2.23 = {
+		holder = lineofralukai1
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_fant_thurukh = {
+	6344.8.14 = {
+		holder = lineofthanul1
+		liege = d_agarizlumul
+	}
+	6518.3.25 = {
+		holder = lineofthanul3
+	}
+	6717.6.14 = {
+		holder = lineofthanul5
+	}
+	6717.11.7 = {
+		holder = lineofthanul7
+	}
+	6942.2.11 = {
+		holder = lineofthanul9
+	}
+	7128.7.9 = {
+		holder = lineofthanul11
+	}
+	7322.10.23 = {
+		holder = lineofthanul13
+	}
+	7334.5.18 = {
+		holder = lineofthanul15
+	}
+	7424.5.8 = {
+		holder = lineofthanul17
+	}
+	7715.2.12 = {
+		holder = lineofthanul19
+	}
+	7763.6.8 = {
+		holder = lineofthanul21
+	}
+	7843.5.1 = {
+		holder = lineofthanul23
+	}
+	8024.9.9 = {
+		holder = lineofthanul25
+	}
+	8281.4.8 = {
+		holder = lineofthanul27
+	}
+	8281.5.4 = {
+		holder = lineofthanul29
+	}
+	8462.7.25 = {
+		holder = lineofthanul31
+	}
+	8667.2.17 = {
+		holder = lineofthanul33
+	}
+	8807.12.6 = {
+		holder = lineofthanul35
+	}
+	9020.11.15 = {
+		holder = lineofthanul37
+	}
+	9095.3.24 = {
+		holder = lineofthanul39
+	}
+	9207.5.7 = {
+		holder = lineofthanul41
+	}
+	9239.3.16 = {
+		holder = lineofthanul43
+	}
+	9535.9.22 = {
+		holder = lineofthanul45
+	}
+	9637.11.2 = {
+		holder = lineofthanul47
+	}
+	9807.9.24 = {
+		holder = lineofthanul49
+	}
+	9948.6.15 = {
+		holder = lineofthanul51
+	}
+	9989.8.13 = {
+		holder = lineofthanul53
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		change_development_level = 7
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10331.10.2 = {
+		holder = lineofsoranog1
+		liege = d_agarizlumul
+	}
+	10732.1.1 = {
+		liege = 0
+	}
+	11731.7.24 = {
+		holder = lineofguriz1
+	}
+	11895.8.19 = {
+		holder = lineofgravayna10
+		liege = k_mablad_dum
+	}
+	11911.2.23 = {
+		holder = lineofralukai1
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_i_nshalak_dum = {
+	6344.8.14 = {
+		holder = lineofthanul1
+		liege = d_agarizlumul
+	}
+	6518.3.25 = {
+		holder = lineofthanul3
+	}
+	6717.6.14 = {
+		holder = lineofthanul5
+	}
+	6717.11.7 = {
+		holder = lineofthanul7
+	}
+	6942.2.11 = {
+		holder = lineofthanul9
+	}
+	7128.7.9 = {
+		holder = lineofthanul11
+	}
+	7322.10.23 = {
+		holder = lineofthanul13
+	}
+	7334.5.18 = {
+		holder = lineofthanul15
+	}
+	7424.5.8 = {
+		holder = lineofthanul17
+	}
+	7715.2.12 = {
+		holder = lineofthanul19
+	}
+	7763.6.8 = {
+		holder = lineofthanul21
+	}
+	7843.5.1 = {
+		holder = lineofthanul23
+	}
+	8024.9.9 = {
+		holder = lineofthanul25
+	}
+	8281.4.8 = {
+		holder = lineofthanul27
+	}
+	8281.5.4 = {
+		holder = lineofthanul29
+	}
+	8462.7.25 = {
+		holder = lineofthanul31
+	}
+	8667.2.17 = {
+		holder = lineofthanul33
+	}
+	8807.12.6 = {
+		holder = lineofthanul35
+	}
+	9020.11.15 = {
+		holder = lineofthanul37
+	}
+	8995.3.24 = {
+		holder = lineofthanul39
+	}
+	9207.5.7 = {
+		holder = lineofthanul41
+	}
+	9239.3.16 = {
+		holder = lineofthanul43
+	}
+	9535.9.22 = {
+		holder = lineofthanul45
+	}
+	9637.11.2 = {
+		holder = lineofthanul47
+	}
+	9807.9.24 = {
+		holder = lineofthanul49
+	}
+	9948.6.15 = {
+		holder = lineofthanul51
+	}
+	9989.8.13 = {
+		holder = lineofthanul53
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		change_development_level = 7
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10331.10.2 = {
+		holder = lineofsoranog1
+		liege = d_agarizlumul
+	}
+	10732.1.1 = {
+		liege = 0
+	}
+	11721.10.21 = {
+		holder = lineofgravayna1
+	}
+	11895.8.19 = {
+		holder = lineofgravayna10
+		liege = k_mablad_dum
+	}
+	11911.2.23 = {
+		holder = lineofralukai1
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_ithherdum = {
+	6344.8.14 = {
+		holder = lineofvarakh27
+		change_development_level = 6
+		government = feudal_government
+	}
+	6793.4.14 = {
+		holder = lineofvarakh29
+	}
+	6839.2.21 = {
+		holder = lineofvarakh31
+	}
+	6996.12.3 = {
+		holder = lineofvarakh33
+	}
+	7152.2.15 = {
+		holder = lineofvarakh35
+	}
+	7321.9.3 = {
+		holder = lineofvarakh37
+	}
+	7456.4.8 = {
+		holder = lineofvarakh39
+	}
+	7518.2.4 = {
+		holder = lineofvarakh41
+	}
+	7750.2.19 = {
+		holder = lineofvarakh43
+	}
+	7817.6.10 = {
+		holder = lineofvarakh45
+	}
+	8067.2.28 = {
+		holder = lineofvarakh47
+	}
+	8244.9.24 = {
+		holder = lineofvarakh49
+	}
+	8342.7.11 = {
+		holder = lineofvarakh51
+	}
+	8526.6.24 = {
+		holder = lineofvarakh53
+	}
+	8611.12.14 = {
+		holder = lineofvarakh55
+	}
+	8706.1.3 = {
+		holder = lineofvarakh57
+	}
+	8857.5.14 = {
+		holder = lineofvarakh59
+	}
+	9061.5.9 = {
+		holder = lineofvarakh61
+	}
+	9261.3.18 = {
+		holder = lineofvarakh63
+	}
+	9475.10.27 = {
+		holder = lineofvarakh65
+	}
+	9550.7.2 = {
+		holder = lineofvarakh67
+	}
+	9720.1.10 = {
+		holder = lineofvarakh69
+	}
+	9872.3.10 = {
+		holder = lineofvarakh71
+	}
+	9950.7.24 = {
+		holder = lineofvarakh73
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		change_development_level = 7
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10351.11.18 = {
+		holder = lineofulkhash6
+	}
+	11721.10.21 = {
+		holder = lineofgravayna1
+	}
+	11895.8.19 = {
+		holder = lineofgravayna10
+		liege = k_mablad_dum
+	}
+	11908.1.21 = {
+		holder = lineofgravayna13
+	}
+	11947.9.13 = {
+		holder = lineofgravayna19
+	}
+	11979.5.13 = {
+		holder = lineofgravayna33
+	}
+	11998.6.28 = {
+		holder = lineofgravayna35
+	}
+	12005.6.12 = {
+		holder = lineofgravayna57
+	}
+	12032.1.9 = {
+		holder = lineofgravayna79
+	}
+	12033.6.7 = {
+		holder = lineofgravayna68
+	}
+	12033.12.22 = {
+		holder = lineofgravayna76
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_mumkhazsalul = {
+	6344.8.14 = {
+		holder = lineofzirak1
+		change_development_level = 6
+		government = feudal_government
+		liege = d_agarizlumul
+	}
+	6461.8.7 = {
+		holder = lineofzirak3
+	}
+	6705.5.13 = {
+		holder = lineofzirak5
+	}
+	6890.7.8 = {
+		holder = lineofzirak7
+	}
+	7075.9.16 = {
+		holder = lineofzirak9
+	}
+	7164.5.25 = {
+		holder = lineofzirak11
+	}
+	7355.2.26 = {
+		holder = lineofzirak13
+	}
+	7415.4.7 = {
+		holder = lineofzirak15
+	}
+	7674.1.12 = {
+		holder = lineofzirak17
+	}
+	7700.5.18 = {
+		holder = lineofzirak19
+	}
+	7825.10.13 = {
+		holder = lineofzirak21
+	}
+	7870.10.22 = {
+		holder = lineofzirak23
+	}
+	8128.5.5 = {
+		holder = lineofzirak25
+	}
+	8318.7.16 = {
+		holder = lineofzirak27
+	}
+	8464.6.19 = {
+		holder = lineofzirak29
+	}
+	8571.6.4 = {
+		holder = lineofzirak31
+	}
+	8684.5.7 = {
+		holder = lineofzirak33
+	}
+	8974.4.3 = {
+		holder = lineofzirak35
+	}
+	9003.11.9 = {
+		holder = lineofzirak37
+	}
+	9136.8.23 = {
+		holder = lineofzirak39
+	}
+	9277.11.4 = {
+		holder = lineofzirak41
+	}
+	9444.12.4 = {
+		holder = lineofzirak43
+	}
+	9539.1.22 = {
+		holder = lineofzirak45
+	}
+	9670.9.27 = {
+		holder = lineofzirak47
+	}
+	9856.8.10 = {
+		holder = lineofzirak49
+	}
+	9955.9.14 = {
+		holder = lineofzirak51
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		change_development_level = 6
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10351.11.18 = {
+		holder = lineofulkhash6
+	}
+	10353.12.1 = {
+		holder = lineofhizhdogriz1
+		liege = d_agarizlumul
+	}
+	10732.1.1 = {
+		liege = 0
+	}
+	11721.10.21 = {
+		holder = lineofgravayna1
+	}
+	11785.1.1 = {
+		holder = lineofgravayna3
+		liege = d_agarizlumul
+	}
+	11895.8.19 = {
+		holder = lineofgravayna10
+		liege = k_mablad_dum
+	}
+	11908.1.21 = {
+		holder = lineofgravayna13
+	}
+	11947.9.13 = {
+		holder = lineofgravayna19
+	}
+	11979.5.13 = {
+		holder = lineofgravayna33
+	}
+	11998.6.28 = {
+		holder = lineofgravayna35
+	}
+	12005.6.12 = {
+		holder = lineofgravayna57
+	}
+	12032.1.9 = {
+		holder = lineofgravayna79
+	}
+	12033.6.7 = {
+		holder = lineofgravayna68
+	}
+	12033.12.22 = {
+		holder = lineofgravayna76
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_anazarmekhem = {
+	6344.8.14 = {
+		holder = lineofvarakh27
+		change_development_level = 6
+		government = feudal_government
+	}
+	6793.4.14 = {
+		holder = lineofvarakh29
+	}
+	6839.2.21 = {
+		holder = lineofvarakh31
+	}
+	6996.12.3 = {
+		holder = lineofvarakh33
+	}
+	7152.2.15 = {
+		holder = lineofvarakh35
+	}
+	7321.9.3 = {
+		holder = lineofvarakh37
+	}
+	7456.4.8 = {
+		holder = lineofvarakh39
+	}
+	7518.2.4 = {
+		holder = lineofvarakh41
+	}
+	7750.2.19 = {
+		holder = lineofvarakh43
+	}
+	7817.6.10 = {
+		holder = lineofvarakh45
+	}
+	8067.2.28 = {
+		holder = lineofvarakh47
+	}
+	8244.9.24 = {
+		holder = lineofvarakh49
+	}
+	8342.7.11 = {
+		holder = lineofvarakh51
+	}
+	8526.6.24 = {
+		holder = lineofvarakh53
+	}
+	8611.12.14 = {
+		holder = lineofvarakh55
+	}
+	8706.1.3 = {
+		holder = lineofvarakh57
+	}
+	8857.5.14 = {
+		holder = lineofvarakh59
+	}
+	9061.5.9 = {
+		holder = lineofvarakh61
+	}
+	9261.3.18 = {
+		holder = lineofvarakh63
+	}
+	9475.10.27 = {
+		holder = lineofvarakh65
+	}
+	9550.7.2 = {
+		holder = lineofvarakh67
+	}
+	9720.1.10 = {
+		holder = lineofvarakh69
+	}
+	9872.3.10 = {
+		holder = lineofvarakh71
+	}
+	9950.7.24 = {
+		holder = lineofvarakh73
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		change_development_level = 6
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10351.11.18 = {
+		holder = lineofulkhash6
+	}
+	10351.11.18 = {
+		holder = lineofulkhash6
+	}
+	11721.10.21 = {
+		holder = lineofgravayna1
+	}
+	11895.8.19 = {
+		holder = lineofgravayna10
+		liege = k_mablad_dum
+	}
+	11908.1.21 = {
+		holder = lineofgravayna13
+		change_development_level = 6
+	}
+	11947.9.13 = {
+		holder = lineofgravayna19
+	}
+	11979.5.13 = {
+		holder = lineofgravayna33
+	}
+	11998.6.28 = {
+		holder = lineofgravayna35
+	}
+	12005.6.12 = {
+		holder = lineofgravayna57
+	}
+	12032.1.9 = {
+		holder = lineofgravayna79
+	}
+	12033.6.7 = {
+		holder = lineofgravayna68
+	}
+	12033.12.22 = {
+		holder = lineofgravayna76
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_sigintumun = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	9234.4.17 = {
+		holder = lineoforan1
+		change_development_level = 4
+		government = feudal_government
+		liege = d_agarizlumul
+	}
+	9461.7.5 = {
+		holder = lineoforan3
+	}
+	9639.9.26 = {
+		holder = lineoforan5
+	}
+	9903.4.16 = {
+		holder = lineoforan7
+	}
+	9921.7.19 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10040.4.18 = {
+		holder = lineofulkhash1
+		change_development_level = 5
+		government = orcish_government
+	}
+	10053.2.12 = {
+		holder = lineofulkhash3
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+	}
+	10351.11.18 = {
+		holder = lineofulkhash6
+	}
+	10353.12.1 = {
+		holder = lineofhizhdogriz1
+		liege = d_agarizlumul
+	}
+	10732.1.1 = {
+		liege = 0
+	}
+	11721.10.21 = {
+		holder = lineofgravayna1
+	}
+	11785.1.1 = {
+		holder = lineofgravayna3
+	}
+	11895.8.19 = {
+		holder = lineofgravayna10
+		liege = k_mablad_dum
+	}
+	11908.1.21 = {
+		holder = lineofgravayna13
+	}
+	11947.9.13 = {
+		holder = lineofgravayna19
+	}
+	11979.5.13 = {
+		holder = lineofgravayna33
+	}
+	11998.6.28 = {
+		holder = lineofgravayna35
+	}
+	12005.6.12 = {
+		holder = lineofgravayna57
+	}
+	12032.1.9 = {
+		holder = lineofgravayna79
+	}
+	12033.6.7 = {
+		holder = lineofgravayna68
+	}
+	12033.12.22 = {
+		holder = lineofgravayna76
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_felakheled = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+		change_development_level = 5
+		government = orcish_government
+	}
+	10290.4.4 = {
+		holder = lineofgomurz1
+		liege = d_agarizlumul
+	}
+	10401.3.8 = {
+		liege = 0
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12031.1.2 = {
+		holder = lineofkreyir11
+		change_development_level = 3
+		government = feudal_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_barazigil = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+		change_development_level = 5
+		government = orcish_government
+	}
+	10290.4.4 = {
+		holder = lineofgomurz1
+		liege = d_agarizlumul
+	}
+	10401.3.8 = {
+		liege = 0
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_khurfuknak = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10227.1.1 = {
+		holder = lineofulkhash5
+		change_development_level = 5
+		government = orcish_government
+	}
+	10290.4.4 = {
+		holder = lineofgomurz1
+		liege = d_agarizlumul
+	}
+	10401.3.8 = {
+		liege = 0
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_nudamith = {
+	6344.8.14 = {
+		holder = lineofuthour1
+		liege = k_mablad_dum
+	}
+	6481.9.10 = {
+		holder = lineofuthour3
+	}
+	6692.6.12 = {
+		holder = lineofuthour5
+	}
+	6721.4.7 = {
+		holder = lineofuthour7
+	}
+	6905.11.20 = {
+		holder = lineofuthour9
+	}
+	7041.1.14 = {
+		holder = lineofuthour11
+	}
+	7314.6.17 = {
+		holder = lineofuthour13
+	}
+	7358.5.11 = {
+		holder = lineofuthour15
+	}
+	7517.2.25 = {
+		holder = lineofuthour17
+	}
+	7696.9.24 = {
+		holder = lineofuthour19
+	}
+	7966.5.17 = {
+		holder = lineofuthour21
+	}
+	8025.2.28 = {
+		holder = lineofuthour23
+	}
+	8256.5.13 = {
+		holder = lineofuthour25
+	}
+	8373.4.13 = {
+		holder = lineofuthour27
+	}
+	8578.2.13 = {
+		holder = lineofuthour29
+	}
+	8695.5.20 = {
+		holder = lineofuthour31
+	}
+	8779.2.11 = {
+		holder = lineofuthour33
+	}
+	8952.8.25 = {
+		holder = lineofuthour35
+	}
+	9150.9.2 = {
+		holder = lineofuthour37
+	}
+	9203.4.8 = {
+		holder = lineofuthour39
+	}
+	9388.11.10 = {
+		holder = lineofuthour41
+	}
+	9477.11.20 = {
+		holder = lineofuthour43
+	}
+	9658.9.12 = {
+		holder = lineofuthour45
+	}
+	9772.9.8 = {
+		holder = lineofuthour47
+	}
+	9976.7.12 = {
+		holder = lineofuthour49
+	}
+	10037.6.21 = {
+		holder = 0
+	}
+	11660.4.11 = {
+		holder = lineofnagrak1
+		government = orcish_government
+		liege = 0
+		effect = {
+			holder ?= {
+				add_realm_law_skip_effects = orc_authority_2
+			}
+		}
+	}
+	11794.1.10 = {
+		holder = lineofrishikki1
+	}
+	11915.8.13 = {
+		holder = 0
+	}
+}
+c_sharunbund = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	6344.8.14 = {
+		holder = lineofuthour1
+		change_development_level = 5
+		government = feudal_government
+	}
+	6481.9.10 = {
+		holder = lineofuthour3
+	}
+	6692.6.12 = {
+		holder = lineofuthour5
+	}
+	6721.4.7 = {
+		holder = lineofuthour7
+	}
+	6905.11.20 = {
+		holder = lineofuthour9
+	}
+	7041.1.14 = {
+		holder = lineofuthour11
+	}
+	7314.6.17 = {
+		holder = lineofuthour13
+	}
+	7358.5.11 = {
+		holder = lineofuthour15
+	}
+	7517.2.25 = {
+		holder = lineofuthour17
+	}
+	7696.9.24 = {
+		holder = lineofuthour19
+	}
+	7966.5.17 = {
+		holder = lineofuthour21
+	}
+	8025.2.28 = {
+		holder = lineofuthour23
+	}
+	8256.5.13 = {
+		holder = lineofuthour25
+	}
+	8373.4.13 = {
+		holder = lineofuthour27
+	}
+	8578.2.13 = {
+		holder = lineofuthour29
+	}
+	8695.5.20 = {
+		holder = lineofuthour31
+	}
+	8779.2.11 = {
+		holder = lineofuthour33
+	}
+	8952.8.25 = {
+		holder = lineofuthour35
+	}
+	9150.9.2 = {
+		holder = lineofuthour37
+	}
+	9203.4.8 = {
+		holder = lineofuthour39
+	}
+	9388.11.10 = {
+		holder = lineofuthour41
+	}
+	9477.11.20 = {
+		holder = lineofuthour43
+	}
+	9658.9.12 = {
+		holder = lineofuthour45
+	}
+	9772.9.8 = {
+		holder = lineofuthour47
+	}
+	9976.7.12 = {
+		holder = lineofuthour49
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11660.4.11 = {
+		holder = lineofnagrak1
+		change_development_level = 8
+		government = orcish_government
+	}
+	11794.1.10 = {
+		holder = lineofrishikki1
+	}
+	11887.10.21 = {
+		holder = lineofgrakak1
+		liege = k_mablad_dum
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_azanalgund = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	6344.8.14 = {
+		holder = lineofuthour1
+		change_development_level = 5
+		government = feudal_government
+	}
+	6481.9.10 = {
+		holder = lineofuthour3
+	}
+	6692.6.12 = {
+		holder = lineofuthour5
+	}
+	6721.4.7 = {
+		holder = lineofuthour7
+	}
+	6905.11.20 = {
+		holder = lineofuthour9
+	}
+	7041.1.14 = {
+		holder = lineofuthour11
+	}
+	7314.6.17 = {
+		holder = lineofuthour13
+	}
+	7358.5.11 = {
+		holder = lineofuthour15
+	}
+	7517.2.25 = {
+		holder = lineofuthour17
+	}
+	7696.9.24 = {
+		holder = lineofuthour19
+	}
+	7966.5.17 = {
+		holder = lineofuthour21
+	}
+	8025.2.28 = {
+		holder = lineofuthour23
+	}
+	8256.5.13 = {
+		holder = lineofuthour25
+	}
+	8373.4.13 = {
+		holder = lineofuthour27
+	}
+	8578.2.13 = {
+		holder = lineofuthour29
+	}
+	8695.5.20 = {
+		holder = lineofuthour31
+	}
+	8779.2.11 = {
+		holder = lineofuthour33
+	}
+	8952.8.25 = {
+		holder = lineofuthour35
+	}
+	9150.9.2 = {
+		holder = lineofuthour37
+	}
+	9103.4.8 = {
+		holder = lineofuthour39
+	}
+	9388.11.10 = {
+		holder = lineofuthour41
+	}
+	9477.11.20 = {
+		holder = lineofuthour43
+	}
+	9658.9.12 = {
+		holder = lineofuthour45
+	}
+	9772.9.8 = {
+		holder = lineofuthour47
+	}
+	9976.7.12 = {
+		holder = lineofuthour49
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_febel_minam = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	6344.8.14 = {
+		holder = lineofuthour1
+		change_development_level = 5
+		government = feudal_government
+	}
+	6481.9.10 = {
+		holder = lineofuthour3
+	}
+	6692.6.12 = {
+		holder = lineofuthour5
+	}
+	6721.4.7 = {
+		holder = lineofuthour7
+	}
+	6905.11.20 = {
+		holder = lineofuthour9
+	}
+	7041.1.14 = {
+		holder = lineofuthour11
+	}
+	7314.6.17 = {
+		holder = lineofuthour13
+	}
+	7358.5.11 = {
+		holder = lineofuthour15
+	}
+	7517.2.25 = {
+		holder = lineofuthour17
+	}
+	7696.9.24 = {
+		holder = lineofuthour19
+	}
+	7966.5.17 = {
+		holder = lineofuthour21
+	}
+	8025.2.28 = {
+		holder = lineofuthour23
+	}
+	8256.5.13 = {
+		holder = lineofuthour25
+	}
+	8373.4.13 = {
+		holder = lineofuthour27
+	}
+	8578.2.13 = {
+		holder = lineofuthour29
+	}
+	8695.5.20 = {
+		holder = lineofuthour31
+	}
+	8779.2.11 = {
+		holder = lineofuthour33
+	}
+	8952.8.25 = {
+		holder = lineofuthour35
+	}
+	9150.9.2 = {
+		holder = lineofuthour37
+	}
+	9103.4.8 = {
+		holder = lineofuthour39
+	}
+	9388.11.10 = {
+		holder = lineofuthour41
+	}
+	9477.11.20 = {
+		holder = lineofuthour43
+	}
+	9658.9.12 = {
+		holder = lineofuthour45
+	}
+	9772.9.8 = {
+		holder = lineofuthour47
+	}
+	9976.7.12 = {
+		holder = lineofuthour49
+	}
+	10037.6.21 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_gairukhafush = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11660.4.11 = {
+		holder = lineofnagrak1
+		change_development_level = 6
+		government = orcish_government
+	}
+	11727.12.7 = {
+		holder = lineofnagrak3
+		liege = d_nudamith
+	}
+	11794.1.10 = {
+		holder = lineofrishikki1
+	}
+	11887.10.21 = {
+		holder = lineofgrakak1
+		liege = k_mablad_dum
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_minam_baraj = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11660.4.11 = {
+		holder = lineofnagrak1
+		change_development_level = 6
+		government = orcish_government
+	}
+	11794.1.10 = {
+		holder = lineofrishikki1
+	}
+	11887.10.21 = {
+		holder = lineofgrakak1
+		liege = k_mablad_dum
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_rukhs_shumr = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10309.6.4 = {
+		holder = lineofklakk1
+		change_development_level = 4
+		government = orcish_government
+	}
+	11660.4.11 = {
+		holder = lineofnagrak1
+	}
+	11742.6.6 = {
+		holder = lineofnagrak4
+		liege = d_nudamith
+	}
+	11794.1.10 = {
+		holder = lineofrishikki1
+	}
+	11823.7.3 = {
+		holder = lineofkiribash1
+		liege = k_mablad_dum
+	}
+	12007.8.19 = {
+		holder = lineofkiribash17
+	}
+	12033.8.6 = {
+		holder = lineofkiribash23
+	}
+	12033.9.13 = {
+		holder = lineofkiribash25
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_guzmanudul = {
+	11723.3.15 = {
+		holder = lineofnagrak1
+		government = orcish_government
+	}
+	11794.1.10 = {
+		holder = lineofrishikki1
+	}
+	11915.8.13 = {
+		holder = 0
+	}
+}
+c_makhmukhuzd_zabad = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11723.3.15 = {
+		holder = lineofrishikki1
+		change_development_level = 5
+		government = orcish_government
+		liege = d_nudamith
+	}
+	11915.8.13 = {
+		holder = lineofrishikki13
+		liege = k_mablad_dum
+	}
+	11961.3.1 = {
+		holder = lineofrishikki20
+	}
+	11990.8.18 = {
+		holder = lineofrishikki36
+	}
+	12024.10.25 = {
+		holder = lineofrishikki33
+	}
+	12027.8.18 = {
+		holder = lineofrishikki46
+	}
+	12033.7.13 = {
+		holder = lineofrishikki49
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_khurjezer = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10340.10.7 = {
+		holder = lineofrakhas1
+		change_development_level = 6
+		government = orcish_government
+	}
+	11723.3.15 = {
+		holder = lineofrishikki1
+	}
+	11823.7.3 = {
+		holder = lineofkiribash1
+		liege = k_mablad_dum
+	}
+	12007.8.19 = {
+		holder = lineofkiribash17
+	}
+	12033.8.6 = {
+		holder = lineofkiribash23
+	}
+	12033.9.13 = {
+		holder = lineofkiribash25
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_sadhakhdminam = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11723.3.15 = {
+		holder = lineofrishikki1
+		change_development_level = 6
+		government = orcish_government
+	}
+	11915.8.13 = {
+		holder = lineofrishikki13
+		liege = k_mablad_dum
+	}
+	11961.3.1 = {
+		holder = lineofrishikki20
+	}
+	11990.8.18 = {
+		holder = lineofrishikki36
+	}
+	12024.10.25 = {
+		holder = lineofrishikki33
+	}
+	12027.8.18 = {
+		holder = lineofrishikki46
+	}
+	12033.7.13 = {
+		holder = lineofrishikki49
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_ijtrathkh_gairu = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10340.10.7 = {
+		holder = lineofrakhas1
+		change_development_level = 5
+		government = orcish_government
+	}
+	11723.3.15 = {
+		holder = lineofrishikki1
+		change_development_level = 4
+		government = orcish_government
+	}
+	11887.9.11 = {
+		holder = lineoflikrikki1
+		liege = k_mablad_dum
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_shakulzaram = {
+	6344.8.14 = {
+		holder = lineofozren1
+		liege = k_mablad_dum
+	}
+	6448.8.4 = {
+		holder = lineofozren3
+	}
+	6591.12.1 = {
+		holder = lineofozren5
+	}
+	6836.4.16 = {
+		holder = lineofozren7
+	}
+	7049.11.2 = {
+		holder = lineofozren9
+	}
+	7152.1.18 = {
+		holder = lineofozren11
+	}
+	7341.10.19 = {
+		holder = lineofozren13
+	}
+	7447.10.1 = {
+		holder = lineofozren15
+	}
+	7620.8.26 = {
+		holder = lineofozren17
+	}
+	7839.10.16 = {
+		holder = lineofozren19
+	}
+	7851.7.7 = {
+		holder = lineofozren21
+	}
+	8068.6.18 = {
+		holder = lineofozren23
+	}
+	8252.5.8 = {
+		holder = lineofozren25
+	}
+	8303.6.28 = {
+		holder = lineofozren27
+	}
+	8511.12.25 = {
+		holder = lineofozren29
+	}
+	8666.1.13 = {
+		holder = lineofozren31
+	}
+	8719.3.5 = {
+		holder = lineofozren33
+	}
+	8929.9.12 = {
+		holder = lineofozren35
+	}
+	8991.3.1 = {
+		holder = lineofozren37
+	}
+	9141.1.28 = {
+		holder = lineofozren39
+	}
+	9211.10.4 = {
+		holder = lineofozren41
+	}
+	9448.7.23 = {
+		holder = lineofozren43
+	}
+	9519.12.10 = {
+		holder = lineofozren45
+	}
+	9795.8.7 = {
+		holder = lineofozren48
+	}
+	9923.11.8 = {
+		holder = lineofozren50
+	}
+	10037.6.21 = {
+		holder = 0
+	}
+}
+c_danaduban = {
+	6344.8.14 = {
+		holder = lineofozren1
+		change_development_level = 5
+		government = feudal_government
+		liege = d_shakulzaram
+	}
+	6448.8.4 = {
+		holder = lineofozren3
+	}
+	6591.12.1 = {
+		holder = lineofozren5
+	}
+	6836.4.16 = {
+		holder = lineofozren7
+	}
+	7049.11.2 = {
+		holder = lineofozren9
+	}
+	7152.1.18 = {
+		holder = lineofozren11
+	}
+	7341.10.19 = {
+		holder = lineofozren13
+	}
+	7447.10.1 = {
+		holder = lineofozren15
+	}
+	7620.8.26 = {
+		holder = lineofozren17
+	}
+	7839.10.16 = {
+		holder = lineofozren19
+	}
+	7851.7.7 = {
+		holder = lineofozren21
+	}
+	8068.6.18 = {
+		holder = lineofozren23
+	}
+	8252.5.8 = {
+		holder = lineofozren25
+	}
+	8303.6.28 = {
+		holder = lineofozren27
+	}
+	8511.12.25 = {
+		holder = lineofozren29
+	}
+	8666.1.13 = {
+		holder = lineofozren31
+	}
+	8719.3.5 = {
+		holder = lineofozren33
+	}
+	8929.9.12 = {
+		holder = lineofozren35
+	}
+	8991.3.1 = {
+		holder = lineofozren37
+	}
+	9141.1.28 = {
+		holder = lineofozren39
+	}
+	9211.10.4 = {
+		holder = lineofozren41
+	}
+	9448.7.23 = {
+		holder = lineofozren43
+	}
+	9519.12.10 = {
+		holder = lineofozren45
+	}
+	9795.8.7 = {
+		holder = lineofozren48
+	}
+	9923.11.8 = {
+		holder = lineofozren50
+	}
+	10037.6.21 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11782.11.5 = {
+		holder = lineoflughasya1
+		liege = k_mablad_dum
+		change_development_level = 6
+		government = orcish_government
+	}
+	11958.11.21 = {
+		holder = lineoflughasya8
+	}
+	11990.6.26 = {
+		holder = lineoflughasya12
+	}
+	12011.2.3 = {
+		holder = lineoflughasya27
+		liege = k_mablad_dum
+	}
+	12033.8.9 = {
+		holder = lineoflughasya33
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_nuduban = {
+	6344.8.14 = {
+		holder = lineofdhuram1
+		liege = d_shakulzaram
+	}
+	6572.6.9 = {
+		holder = lineofdhuram3
+	}
+	6766.5.15 = {
+		holder = lineofdhuram5
+	}
+	6914.6.12 = {
+		holder = lineofdhuram7
+	}
+	7143.7.28 = {
+		holder = lineofdhuram9
+	}
+	7252.12.26 = {
+		holder = lineofdhuram11
+	}
+	7418.6.13 = {
+		holder = lineofdhuram13
+	}
+	7646.7.25 = {
+		holder = lineofdhuram15
+	}
+	7764.7.6 = {
+		holder = lineofdhuram17
+	}
+	7935.10.4 = {
+		holder = lineofdhuram19
+	}
+	8014.3.27 = {
+		holder = lineofdhuram21
+	}
+	8093.11.1 = {
+		holder = lineofdhuram23
+	}
+	8332.12.1 = {
+		holder = lineofdhuram25
+	}
+	8460.5.18 = {
+		holder = lineofdhuram27
+	}
+	8577.9.10 = {
+		holder = lineofdhuram29
+	}
+	8822.3.9 = {
+		holder = lineofdhuram31
+	}
+	8867.2.22 = {
+		holder = lineofdhuram33
+	}
+	9038.3.7 = {
+		holder = lineofdhuram35
+	}
+	9144.11.13 = {
+		holder = lineofdhuram37
+	}
+	9385.4.21 = {
+		holder = lineofdhuram39
+	}
+	9482.8.19 = {
+		holder = lineofdhuram41
+	}
+	9569.3.25 = {
+		holder = lineofdhuram43
+	}
+	9783.12.22 = {
+		holder = lineofdhuram45
+	}
+	9854.4.26 = {
+		holder = lineofdhuram47
+	}
+	10037.6.21 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_zelemduban = {
+	6344.8.14 = {
+		holder = lineofdhral1
+		liege = d_shakulzaram
+		change_development_level = 5
+		government = feudal_government
+	}
+	6487.10.7 = {
+		holder = lineofdhral3
+	}
+	6733.2.25 = {
+		holder = lineofdhral5
+	}
+	6779.3.3 = {
+		holder = lineofdhral7
+	}
+	6972.7.18 = {
+		holder = lineofdhral9
+	}
+	7105.9.5 = {
+		holder = lineofdhral11
+	}
+	7282.1.1 = {
+		holder = lineofdhral13
+	}
+	7402.10.9 = {
+		holder = lineofdhral15
+	}
+	7511.1.8 = {
+		holder = lineofdhral17
+	}
+	7667.9.13 = {
+		holder = lineofdhral19
+	}
+	7909.9.24 = {
+		holder = lineofdhral21
+	}
+	8010.8.10 = {
+		holder = lineofdhral23
+	}
+	8187.12.7 = {
+		holder = lineofdhral25
+	}
+	8427.1.21 = {
+		holder = lineofdhral27
+	}
+	8512.5.10 = {
+		holder = lineofdhral29
+	}
+	8625.2.21 = {
+		holder = lineofdhral31
+	}
+	8834.10.24 = {
+		holder = lineofdhral33
+	}
+	9084.4.22 = {
+		holder = lineofdhral35
+	}
+	9202.3.28 = {
+		holder = lineofdhral37
+	}
+	9343.10.25 = {
+		holder = lineofdhral39
+	}
+	9350.7.27 = {
+		holder = lineofdhral41
+	}
+	9546.10.27 = {
+		holder = lineofdhral43
+	}
+	9720.5.7 = {
+		holder = lineofdhral45
+	}
+	9785.7.27 = {
+		holder = lineofdhral47
+	}
+	9991.5.28 = {
+		holder = lineofdhral51
+	}
+	10037.6.21 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11782.11.5 = {
+		holder = lineoflughasya1
+		liege = k_mablad_dum
+		change_development_level = 5
+		government = orcish_government
+	}
+	11958.11.21 = {
+		holder = lineoflughasya8
+	}
+	11990.6.26 = {
+		holder = lineoflughasya12
+	}
+	11991.12.11 = {
+		holder = lineofmorkhan1
+		liege = k_mablad_dum
+	}
+	12022.8.19 = {
+		holder = lineofmorkhan2
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_nulanud = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11850.2.15 = {
+		holder = lineofenakynim1
+		change_development_level = 4
+		government = tribal_government
+	}
+	11926.5.7 = {
+		holder = lineofenakynim3
+	}
+	11943.6.9 = {
+		holder = lineofenakynim4
+	}
+	11949.10.3 = {
+		holder = lineofenakynim9
+	}
+	11981.5.11 = {
+		holder = lineofenakynim17
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_tul_askar = {
+	10083.1.1 = {
+		holder = nazgul5
+		effect = {
+			lotr_move_dejure_capital_effect = {
+				COUNTY = c_tul_askar
+			}
+		}
+	}
+	10732.1.1 = {
+		holder = 0
+		effect = {
+			lotr_move_dejure_capital_effect = {
+				COUNTY = c_degoa
+			}
+		}
+	}
+}
+c_tul_askar = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10083.1.1 = {
+		holder = nazgul5
+		change_development_level = 12
+		government = feudal_government
+	}
+	11750.1.1 = {
+		holder = linekadash1father
+		government = orcish_government
+		change_development_level = 9
+	}
+	11893.7.30 = {
+		holder = linekadash1
+		liege = k_mablad_dum
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_degoa = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10083.1.1 = {
+		holder = nazgul5
+		change_development_level = 8
+		government = feudal_government
+	}
+	10258.1.1 = {
+		holder = lineofaganohin1
+		liege = e_thon_an_kharlokh
+	}
+	10376.1.1 = {
+		holder = lineofaganohin3
+	}
+	10440.1.1 = {
+		holder = lineofaganohin5
+		liege = 0
+	}
+	10455.1.1 = {
+		holder = nazgul5
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+	}
+	12020.1.20 = {
+		holder = linekadash1
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+k_barazimab_ul = {
+	10042.1.18 = {
+		holder = lineofthrarV
+	}
+	10321.10.24 = {
+		holder = thirdlineofthrar61
+	}
+	10362.9.9 = {
+		holder = thirdlineofthrar61c
+	}
+	10379.8.23 = {
+		holder = thirdlineofthrar63
+	}
+	10499.3.5 = {
+		holder = thirdlineofthrar65
+	}
+	10633.3.26 = {
+		holder = thirdlineofthrar67
+	}
+	10741.5.10 = {
+		holder = thirdlineofthrar69
+	}
+	10876.7.20 = {
+		holder = thirdlineofthrar71
+	}
+	10980.11.15 = {
+		holder = thirdlineofthrar72
+	}
+	11091.8.3 = {
+		holder = thirdlineofthrar73
+	}
+	11215.1.17 = {
+		holder = thirdlineofthrar75
+	}
+	11338.4.2 = {
+		holder = lineofthrarVI
+	}
+	11523.10.8 = {
+		holder = thirdlineofthrar79
+	}
+	11593.10.1 = {
+		holder = thirdlineofthrar81
+	}
+	11721.7.9 = {
+		holder = thirdlineofthrar83
+	}
+	11833.4.25 = {
+		holder = thirdlineofthrar85
+	}
+	11954.7.6 = {
+		holder = thirdlineofthrar87
+	}
+	12078.4.10 = {
+		holder = thirdlineofthrar92
+	}
+	12118.10.5 = {
+		holder = thirdlineofthrar92
+	}
+	12209.6.19 = {
+		holder = lineofthrarVII
+	}
+	4906.1.1 = {
+ holder = 0 liege = 0
+}
+
+ 4972.1.1 = {
+ holder = 0 liege = 0
+ }
+
+ 5003.1.1 = {
+		holder = lineofthrar0e
+		government = feudal_government
+	}
+
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+	}
+}
+d_markhu_khazad = {
+	10042.1.18 = {
+		holder = lineofthrarV
+	}
+	10321.10.24 = {
+		holder = thirdlineofthrar61
+	}
+	10362.9.9 = {
+		holder = thirdlineofthrar61c
+	}
+	10379.8.23 = {
+		holder = thirdlineofthrar63
+	}
+	10499.3.5 = {
+		holder = thirdlineofthrar65
+	}
+	10633.3.26 = {
+		holder = thirdlineofthrar67
+	}
+	10741.5.10 = {
+		holder = thirdlineofthrar69
+	}
+	10876.7.20 = {
+		holder = thirdlineofthrar71
+	}
+	10980.11.15 = {
+		holder = thirdlineofthrar72
+	}
+	11091.8.3 = {
+		holder = thirdlineofthrar73
+	}
+	11215.1.17 = {
+		holder = thirdlineofthrar75
+	}
+	11338.4.2 = {
+		holder = lineofthrarVI
+	}
+	11523.10.8 = {
+		holder = thirdlineofthrar79
+	}
+	11593.10.1 = {
+		holder = thirdlineofthrar81
+	}
+	11721.7.9 = {
+		holder = thirdlineofthrar83
+	}
+	11833.4.25 = {
+		holder = thirdlineofthrar85
+	}
+	11954.7.6 = {
+		holder = thirdlineofthrar87
+	}
+	12078.4.10 = {
+		holder = thirdlineofthrar92
+	}
+	12209.6.19 = {
+		holder = lineofthrarVII
+	}
+	4906.1.1 = {
+ holder = 0 liege = 0
+}
+
+ 4972.1.1 = {
+ holder = 0 liege = 0
+ }
+
+ 5003.1.1 = {
+		holder = lineofthrar0e
+		government = feudal_government
+		liege = k_barazimab_ul
+	}
+
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+	}
+}
+c_nar_agathol = {
+	10042.1.18 = {
+		holder = lineofthrarV
+		change_development_level = 11
+		government = feudal_government
+	}
+	10321.10.24 = {
+		holder = thirdlineofthrar61
+	}
+	10362.9.9 = {
+		holder = thirdlineofthrar61c
+	}
+	10379.8.23 = {
+		holder = thirdlineofthrar63
+	}
+	10499.3.5 = {
+		holder = thirdlineofthrar65
+	}
+	10633.3.26 = {
+		holder = thirdlineofthrar67
+	}
+	10741.5.10 = {
+		holder = thirdlineofthrar69
+	}
+	10876.7.20 = {
+		holder = thirdlineofthrar71
+	}
+	10980.11.15 = {
+		holder = thirdlineofthrar72
+	}
+	11091.8.3 = {
+		holder = thirdlineofthrar73
+	}
+	11215.1.17 = {
+		holder = thirdlineofthrar75
+	}
+	11338.4.2 = {
+		holder = lineofthrarVI
+	}
+	11523.10.8 = {
+		holder = thirdlineofthrar79
+	}
+	11593.10.1 = {
+		holder = thirdlineofthrar81
+	}
+	11721.7.9 = {
+		holder = thirdlineofthrar83
+	}
+	11833.4.25 = {
+		holder = thirdlineofthrar85
+	}
+	11954.7.6 = {
+		holder = thirdlineofthrar87
+	}
+	12078.4.10 = {
+		holder = thirdlineofthrar92
+	}
+	12209.6.19 = {
+		holder = thirdlineofthrar97
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+
+ 5003.1.1 = {
+		holder = lineofthrar0e
+		government = feudal_government
+		liege = d_markhu_khazad
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_tuktazn_an = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_markhu_khazad
+}
+	6836.9.16 = {
+		holder = lineoftharan1
+		change_development_level = 5
+		government = feudal_government
+	}
+	6998.3.23 = {
+		holder = lineoftharan3
+	}
+	7151.3.1 = {
+		holder = lineoftharan5
+	}
+	7274.7.7 = {
+		holder = lineoftharan7
+	}
+	7553.6.23 = {
+		holder = lineoftharan9
+	}
+	7744.4.9 = {
+		holder = lineoftharan11
+	}
+	7810.1.19 = {
+		holder = lineoftharan13
+	}
+	7962.7.7 = {
+		holder = lineoftharan15
+	}
+	8048.2.15 = {
+		holder = lineoftharan17
+	}
+	8263.10.19 = {
+		holder = lineoftharan19
+	}
+	8414.9.25 = {
+		holder = lineoftharan21
+	}
+	8600.3.15 = {
+		holder = lineoftharan23
+	}
+	8727.5.1 = {
+		holder = lineoftharan25
+	}
+	8875.7.28 = {
+		holder = lineoftharan27
+	}
+	8916.9.25 = {
+		holder = lineoftharan29
+	}
+	9094.1.6 = {
+		holder = lineoftharan31
+	}
+	9334.3.8 = {
+		holder = lineoftharan33
+	}
+	9381.4.28 = {
+		holder = lineoftharan35
+	}
+	9595.5.11 = {
+		holder = lineoftharan37
+	}
+	9710.12.21 = {
+		holder = lineoftharan39
+	}
+	9725.7.18 = {
+		holder = lineoftharan41
+	}
+	9948.11.20 = {
+		holder = lineoftharan43
+	}
+	10042.1.18 = {
+		liege = k_barazimab_ul
+	}
+	10119.10.28 = {
+		holder = lineoframdin1
+	}
+	10298.12.10 = {
+		holder = lineoframdin3
+	}
+	10442.11.26 = {
+		holder = lineoframdin5
+	}
+	10649.5.26 = {
+		holder = lineoframdin7
+	}
+	10861.9.7 = {
+		holder = lineoframdin9
+	}
+	10901.1.14 = {
+		holder = lineoframdin11
+	}
+	11101.3.27 = {
+		holder = lineoframdin13
+	}
+	11237.4.6 = {
+		holder = lineoframdin15
+	}
+	11301.10.7 = {
+		holder = lineoframdin17
+	}
+	11488.3.23 = {
+		holder = lineoframdin19
+	}
+	11705.9.9 = {
+		holder = lineoframdin21
+	}
+	11842.1.1 = {
+		holder = lineoframdin23
+	}
+	11864.7.1 = {
+		holder = lineoframdin25
+	}
+	12077.3.24 = {
+		holder = lineoframdin27
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_gabilzirak = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_markhu_khazad
+}
+	12059.11.9 = {
+		holder = lineoframdin25
+		change_development_level = 5
+		government = feudal_government
+		liege = d_markhu_khazad
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_baraz_arum = {
+	10042.1.18 = {
+		holder = lineofthrarV
+		change_development_level = 11
+		government = feudal_government
+	}
+	10321.10.24 = {
+		holder = thirdlineofthrar61
+	}
+	10362.9.9 = {
+		holder = thirdlineofthrar61c
+	}
+	10379.8.23 = {
+		holder = thirdlineofthrar63
+	}
+	10499.3.5 = {
+		holder = thirdlineofthrar65
+	}
+	10633.3.26 = {
+		holder = thirdlineofthrar67
+	}
+	10741.5.10 = {
+		holder = thirdlineofthrar69
+	}
+	10876.7.20 = {
+		holder = thirdlineofthrar71
+	}
+	10980.11.15 = {
+		holder = thirdlineofthrar72
+	}
+	11091.8.3 = {
+		holder = thirdlineofthrar73
+	}
+	11215.1.17 = {
+		holder = thirdlineofthrar75
+	}
+	11338.4.2 = {
+		holder = lineofthrarVI
+	}
+	11523.10.8 = {
+		holder = thirdlineofthrar79
+	}
+	11593.10.1 = {
+		holder = thirdlineofthrar81
+	}
+	11721.7.9 = {
+		holder = thirdlineofthrar83
+	}
+	11833.4.25 = {
+		holder = thirdlineofthrar85
+	}
+	11954.7.6 = {
+		holder = thirdlineofthrar87
+	}
+	12078.4.10 = {
+		holder = thirdlineofthrar92
+	}
+	12209.6.19 = {
+		holder = thirdlineofthrar97
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+
+ 5003.1.1 = {
+		change_development_level = -100
+		holder = lineofthrar0e
+		government = feudal_government
+		liege = d_markhu_khazad
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_kurdaban = {
+	10042.1.18 = {
+		holder = lineofthrarV
+		change_development_level = 11
+		government = feudal_government
+	}
+	10321.10.24 = {
+		holder = thirdlineofthrar61
+	}
+	10362.9.9 = {
+		holder = thirdlineofthrar61c
+	}
+	10379.8.23 = {
+		holder = thirdlineofthrar63
+	}
+	10499.3.5 = {
+		holder = thirdlineofthrar65
+	}
+	10633.3.26 = {
+		holder = thirdlineofthrar67
+	}
+	10741.5.10 = {
+		holder = thirdlineofthrar69
+	}
+	10876.7.20 = {
+		holder = thirdlineofthrar71
+	}
+	10980.11.15 = {
+		holder = thirdlineofthrar72
+	}
+	11091.8.3 = {
+		holder = thirdlineofthrar73
+	}
+	11215.1.17 = {
+		holder = thirdlineofthrar75
+	}
+	11338.4.2 = {
+		holder = lineofthrarVI
+	}
+	11523.10.8 = {
+		holder = thirdlineofthrar79
+	}
+	11593.10.1 = {
+		holder = thirdlineofthrar81
+	}
+	11721.7.9 = {
+		holder = thirdlineofthrar83
+	}
+	11833.4.25 = {
+		holder = thirdlineofthrar85
+	}
+	11954.7.6 = {
+		holder = thirdlineofthrar87
+	}
+	12078.4.10 = {
+		holder = thirdlineofthrar92
+	}
+	12209.6.19 = {
+		holder = lineofthrarVII
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+
+ 5003.1.1 = {
+		change_development_level = -100
+		holder = lineofthrar0e
+		government = feudal_government
+		liege = d_markhu_khazad
+	}
+
+	5118.3.20 = {
+		holder = k_wastelands_holder
+		liege = k_wastelands
+		government = wastelands_government
+	}
+}
+c_gundadarf = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_markhu_khazad
+}
+	12077.6.22 = {
+		holder = lineofzirak66
+		liege = d_markhu_khazad
+		change_development_level = 5
+		government = feudal_government
+	}
+	12115.2.20 = {
+		holder = lineofzirak66b
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_ukrati_d_um = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_markhu_khazad
+}
+	10037.8.15 = {
+		holder = lineofzirak51
+		change_development_level = 10
+		government = feudal_government
+		liege = k_barazimab_ul
+	}
+	10167.3.20 = {
+		holder = lineofzirak53
+	}
+	10351.5.17 = {
+		holder = lineofzirak55
+	}
+	10444.11.28 = {
+		holder = lineofzirak57
+	}
+	10533.7.3 = {
+		holder = lineofzirak59
+	}
+	10796.4.25 = {
+		holder = lineofzirak61
+	}
+	10931.6.13 = {
+		holder = lineofzirak63
+	}
+	11048.7.10 = {
+		holder = lineofzirak65
+	}
+	11175.11.13 = {
+		holder = lineofzirak67
+	}
+	11238.5.3 = {
+		holder = lineofzirak69
+	}
+	11477.3.26 = {
+		holder = lineofzirak71
+	}
+	11563.10.1 = {
+		holder = lineofzirak73
+	}
+	11703.2.17 = {
+		holder = lineofzirak75
+	}
+	11922.9.21 = {
+		holder = lineofzirak77
+	}
+	12081.5.18 = {
+		holder = lineofzirak79
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+d_duban_urd = {
+	11385.7.27 = {
+		holder = lineofkreyir1
+		liege = k_barazimab_ul
+	}
+	11572.11.4 = {
+		holder = lineofkreyir3
+	}
+	11688.8.7 = {
+		holder = lineofkreyir5
+	}
+	11808.3.7 = {
+		holder = lineofkreyir7
+	}
+	11963.11.20 = {
+		holder = lineofkreyir9
+	}
+	12143.12.23 = {
+		holder = lineofkreyir13
+	}
+	4906.1.1 = {
+ holder = 0 liege = 0
+}
+
+ 4972.1.1 = {
+ holder = 0 liege = 0
+ }
+
+ 5003.1.1 = {
+		holder = lineofthrar0e
+		government = feudal_government
+		liege = k_barazimab_ul
+	}
+
+	5118.3.20 = {
+		holder = 0
+		liege = 0
+	}
+}
+c_ky_asatal = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_duban_urd
+}
+	11385.7.27 = {
+		holder = lineofkreyir1
+		change_development_level = 7
+		government = feudal_government
+	}
+	11572.11.4 = {
+		holder = lineofkreyir3
+	}
+	11688.8.7 = {
+		holder = lineofkreyir5
+	}
+	11808.3.7 = {
+		holder = lineofkreyir7
+	}
+	11963.11.20 = {
+		holder = lineofkreyir9
+	}
+	12143.12.23 = {
+		holder = lineofkreyir13
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+b_ky_asatal = {
+	12143.12.23 = {
+		holder = lineofkreyir11
+		change_development_level = 7
+		government = feudal_government
+	}
+	4906.1.1 = {
+		holder = 0
+	}
+}
+c_dubanar_ag = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_duban_urd
+}
+	11385.7.27 = {
+		holder = lineofkreyir1
+		change_development_level = 6
+		government = feudal_government
+	}
+	11572.11.4 = {
+		holder = lineofkreyir3
+	}
+	11688.8.7 = {
+		holder = lineofkreyir14
+		liege = d_duban_urd
+	}
+	11802.11.12 = {
+		holder = lineofkreyir16
+	}
+	12021.6.28 = {
+		holder = lineofkreyir18
+	}
+	12144.4.1 = {
+		holder = lineofkreyir20
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_azand_um = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_furuk_urd
+}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_zahargathol = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_furuk_urd
+}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_kalilzeleg = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_furuk_urd
+}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_shath_urgathol = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_maibrik_zudnu
+}
+	12021.1.1 = {
+		holder = lineorrkog1
+		government = orcish_government
+		change_development_level = 5
+	}
+	12087.6.27 = {
+		holder = lineorrkog3
+	}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_buzrurus = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_maibrik_zudnu
+}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_asruzesh = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_maibrik_zudnu
+}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+c_balgasmakul = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	
+ liege = d_maibrik_zudnu
+}
+	4906.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+}
+
+ 4972.1.1 = {
+ holder = k_wastelands_holder liege = k_wastelands government = wastelands_government change_development_level = -100
+ }
+}
+k_raimumahal = {
+	10006.11.12 = {
+		holder = lineilkrum1grandfather
+	}
+	10184.3.20 = {
+		holder = lineilkrum1father
+	}
+	10303.7.30 = {
+		holder = lineilkrum1
+	}
+	10373.7.30 = {
+		holder = lineilkrum3
+		government = orcish_government
+	}
+	10443.3.22 = {
+		holder = lineilkrum5
+		liege = 0
+	}
+	10732.1.1 = {
+		holder = 0
+	}
+}
+c_ubrazirkat = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10083.1.1 = {
+		holder = nazgul5
+		change_development_level = 5
+		government = feudal_government
+	}
+	10304.3.18 = {
+		holder = lineofkirishak1
+		liege = d_amazun
+		government = orcish_government
+	}
+	10360.7.16 = {
+		holder = lineofkirishak4
+	}
+	10376.4.13 = {
+		holder = lineofkirishak6
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_sullun_ad = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10083.1.1 = {
+		holder = nazgul5
+		change_development_level = 4
+		government = feudal_government
+	}
+	10350.4.17 = {
+		holder = lineoflokkakai1
+		liege = d_amazun
+		government = orcish_government
+	}
+	10388.6.17 = {
+		holder = lineoflokkakai3
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12026.1.1 = {
+		holder = lineikkrak1
+		government = orcish_government
+		change_development_level = 5
+	}
+	12159.7.13 = {
+		holder = linegribnakh1
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_sakhurkhas = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10083.1.1 = {
+		holder = nazgul5
+		change_development_level = 4
+	}
+	10304.3.18 = {
+		holder = lineofkirishak1
+		liege = d_amazun
+		government = orcish_government
+	}
+	10360.7.16 = {
+		holder = lineofkirishak4
+	}
+	10376.4.13 = {
+		holder = lineofkirishak6
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	12026.1.1 = {
+		holder = lineikkrak1
+		government = orcish_government
+		change_development_level = 5
+	}
+	12159.7.13 = {
+		holder = linegribnakh1
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_gamilkazl_in = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10083.1.1 = {
+		holder = nazgul5
+		change_development_level = 5
+		government = feudal_government
+	}
+	10304.3.18 = {
+		holder = lineofkirishak1
+		liege = d_amazun
+		government = orcish_government
+	}
+	10360.7.16 = {
+		holder = lineofkirishak4
+	}
+	10376.4.13 = {
+		holder = lineofkirishak6
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_taklutatk_at = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10083.1.1 = {
+		holder = nazgul5
+		change_development_level = 6
+		government = feudal_government
+	}
+	10342.10.13 = {
+		holder = lineofkarikkag1
+		liege = d_amazun
+		government = orcish_government
+	}
+	10397.1.27 = {
+		holder = lineofkarikkag4
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_urku_n_ala = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10083.1.1 = {
+		holder = nazgul5
+		change_development_level = 5
+		government = feudal_government
+	}
+	10342.10.13 = {
+		holder = lineofkarikkag1
+		liege = d_amazun
+		government = orcish_government
+	}
+	10397.1.27 = {
+		holder = lineofkarikkag4
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_amazun = {
+	10006.11.12 = {
+		holder = lineilkrum1grandfather
+	}
+	10184.3.20 = {
+		holder = lineilkrum1father
+	}
+	10303.7.30 = {
+		holder = lineilkrum1
+	}
+	10373.7.30 = {
+		holder = lineilkrum3
+		government = orcish_government
+	}
+	10443.3.22 = {
+		holder = lineilkrum5
+		liege = 0
+	}
+	10732.1.1 = {
+		holder = 0
+	}
+}
+c_lembar_dum = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10006.11.12 = {
+		holder = lineilkrum1grandfather
+	}
+	10083.1.1 = {
+		change_development_level = 7
+	}
+	10184.3.20 = {
+		holder = lineilkrum1father
+	}
+	10303.7.30 = {
+		holder = lineilkrum1
+	}
+	10373.7.30 = {
+		holder = lineilkrum3
+	}
+	10443.3.22 = {
+		holder = lineilkrum5
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_dulumurdel = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10006.11.12 = {
+		holder = lineilkrum1grandfather
+	}
+	10083.1.1 = {
+		change_development_level = 5
+	}
+	10184.3.20 = {
+		holder = lineilkrum1father
+	}
+	10303.7.30 = {
+		holder = lineilkrum1
+	}
+	10373.7.30 = {
+		holder = lineilkrum3
+	}
+	10443.3.22 = {
+		holder = lineilkrum5
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11743.8.24 = {
+		holder = linekagrikk1
+		change_development_level = 4
+		government = orcish_government
+	}
+	11887.7.15 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_murb_adad = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10006.11.12 = {
+		holder = lineilkrum1grandfather
+	}
+	10083.1.1 = {
+		change_development_level = 5
+	}
+	10184.3.20 = {
+		holder = lineilkrum1father
+	}
+	10303.7.30 = {
+		holder = lineilkrum1
+	}
+	10373.7.30 = {
+		holder = lineilkrum3
+		liege = d_amazun
+	}
+	10443.3.22 = {
+		holder = lineilkrum5
+		liege = 0
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_shalamagar = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10006.11.12 = {
+		holder = lineilkrum1grandfather
+	}
+	10083.1.1 = {
+		change_development_level = 6
+	}
+	10184.3.20 = {
+		holder = lineilkrum1father
+	}
+	10303.7.30 = {
+		holder = lineilkrum1
+	}
+	10373.7.30 = {
+		holder = lineilkrum3
+	}
+	10443.3.22 = {
+		holder = lineilkrum5
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11743.8.24 = {
+		holder = linekagrikk1
+		change_development_level = 6
+		government = orcish_government
+	}
+	11887.7.15 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_amsalin = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10012.1.1 = {
+		change_development_level = 4
+	}
+	10373.7.30 = {
+		holder = lineilkrum6
+		government = orcish_government
+		liege = k_raimumahal
+	}
+	10456.3.22 = {
+		holder = lineilkrum5
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11790.1.1 = {
+		holder = lineraghash5
+		change_development_level = 3
+		government = orcish_government
+	}
+	11892.5.18 = {
+		holder = lineraghash6
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_kheledursin = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10012.1.1 = {
+		change_development_level = 3
+	}
+	10373.7.30 = {
+		holder = lineilkrum6
+	}
+	10456.3.22 = {
+		holder = lineilkrum5
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_azsalun = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	10012.1.1 = {
+		change_development_level = 3
+	}
+	10373.7.30 = {
+		holder = lineilkrum6
+	}
+	10456.3.22 = {
+		holder = lineilkrum5
+	}
+	10732.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11751.1.1 = {
+		holder = lineofhargash1
+		change_development_level = 5
+		government = orcish_government
+	}
+	11790.1.1 = {
+		holder = lineraghash5
+	}
+	11892.5.18 = {
+		holder = lineraghash6
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+k_luzna_dum = {
+	11778.8.6 = {
+		holder = lineofgrishok1
+		government = orcish_government
+		effect = {
+			holder ?= {
+				add_realm_law_skip_effects = orc_authority_4
+			}
+		}
+	}
+	11958.6.3 = {
+		holder = lineofgrishok52
+		liege = e_yellow_mountains
+	}
+	12003.9.7 = {
+		holder = lineofgrishok64
+	}
+	12019.2.19 = {
+		holder = lineofgrishok79
+		effect = {
+			holder ?= {
+				add_realm_law_skip_effects = orc_authority_2
+			}
+		}
+	}
+	12033.3.4 = {
+		holder = lineofgrishok91
+	}
+}
+d_zudra_garith = {
+	11778.8.6 = {
+		holder = lineofgrishok1
+		government = orcish_government
+	}
+	11958.6.3 = {
+		holder = lineofgrishok52
+	}
+	12003.9.7 = {
+		holder = lineofgrishok64
+	}
+	12019.2.19 = {
+		holder = lineofgrishok79
+	}
+	12033.3.4 = {
+		holder = lineofgrishok91
+	}
+}
+c_gablamanar = {
+	10000.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11778.8.6 = {
+		holder = lineofgrishok1
+		government = orcish_government
+		change_development_level = 10
+	}
+	11958.6.3 = {
+		holder = lineofgrishok52
+	}
+	12003.9.7 = {
+		holder = lineofgrishok64
+	}
+	12019.2.19 = {
+		holder = lineofgrishok79
+	}
+	12033.3.4 = {
+		holder = lineofgrishok91
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_munutzahari = {
+	10000.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11778.8.6 = {
+		holder = lineofgrishok1
+		government = orcish_government
+		change_development_level = 7
+	}
+	11958.6.3 = {
+		holder = lineofgrishok52
+	}
+	12003.9.7 = {
+		holder = lineofgrishok64
+	}
+	12019.2.19 = {
+		holder = lineofgrishok79
+	}
+	12033.3.4 = {
+		holder = lineofgrishok91
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_fikakin = {
+	10370.1.6 = {
+		holder = lineoftirag1
+		government = orcish_government
+		change_development_level = 6
+	}
+	11748.1.5 = {
+		holder = lineofkarkagg1
+		government = orcish_government
+		change_development_level = 8
+	}
+	11785.1.1 = {
+		liege = d_zudra_garith
+	}
+	11905.10.20 = {
+		holder = lineofkarkagg10
+	}
+	11952.1.5 = {
+		holder = lineofkarkagg39
+	}
+	12018.12.17 = {
+		holder = lineofkarkagg58
+	}
+	12033.11.2 = {
+		holder = lineofkarkagg67
+	}
+	12033.12.19 = {
+		holder = lineofkarkagg75
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_bikhazin = {
+	6014.7.27 = {
+		holder = lineofkhodul1
+	}
+	6116.8.20 = {
+		holder = lineofkhodul3
+	}
+	6310.1.21 = {
+		holder = lineofkhodul5
+	}
+	6473.10.24 = {
+		holder = lineofkhodul7
+	}
+	6647.3.11 = {
+		holder = lineofkhodul9
+	}
+	6756.11.25 = {
+		holder = lineofkhodul11
+	}
+	6765.9.16 = {
+		holder = lineofkhodul13
+	}
+	7012.12.6 = {
+		holder = lineofkhodul15
+	}
+	7186.5.20 = {
+		holder = lineofkhodul17
+	}
+	7261.10.17 = {
+		holder = lineofkhodul19
+	}
+	7435.7.3 = {
+		holder = lineofkhodul21
+	}
+	7589.8.27 = {
+		holder = lineofkhodul23
+	}
+	7712.8.17 = {
+		holder = lineofkhodul25
+	}
+	7896.3.26 = {
+		holder = lineofkhodul27
+	}
+	7991.5.28 = {
+		holder = lineofkhodul29
+	}
+	8079.7.12 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11742.5.27 = {
+		holder = lineofshakrakk1
+		change_development_level = 9
+		government = orcish_government
+	}
+	11785.1.1 = {
+		liege = d_zudra_garith
+	}
+	11914.10.15 = {
+		holder = lineofshakrakk9
+	}
+	11916.8.12 = {
+		holder = lineofshakrakk19
+	}
+	11946.9.8 = {
+		holder = lineofshakrakk50
+	}
+	11993.5.26 = {
+		holder = lineofshakrakk68
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_nafakhamrad = {
+	6014.7.27 = {
+		holder = lineofkhodul1
+		change_development_level = 5
+		government = feudal_government
+	}
+	6116.8.20 = {
+		holder = lineofkhodul3
+	}
+	6310.1.21 = {
+		holder = lineofkhodul5
+	}
+	6473.10.24 = {
+		holder = lineofkhodul7
+	}
+	6647.3.11 = {
+		holder = lineofkhodul9
+	}
+	6756.11.25 = {
+		holder = lineofkhodul11
+	}
+	6765.9.16 = {
+		holder = lineofkhodul13
+	}
+	7012.12.6 = {
+		holder = lineofkhodul15
+	}
+	7186.5.20 = {
+		holder = lineofkhodul17
+	}
+	7261.10.17 = {
+		holder = lineofkhodul19
+	}
+	7435.7.3 = {
+		holder = lineofkhodul21
+	}
+	7589.8.27 = {
+		holder = lineofkhodul23
+	}
+	7712.8.17 = {
+		holder = lineofkhodul25
+	}
+	7896.3.26 = {
+		holder = lineofkhodul27
+	}
+	7991.5.28 = {
+		holder = lineofkhodul29
+	}
+	8079.7.12 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	11742.5.27 = {
+		holder = lineofshakrakk1
+		change_development_level = 6
+		government = orcish_government
+	}
+	11785.1.1 = {
+		liege = d_zudra_garith
+	}
+	11914.10.15 = {
+		holder = lineofshakrakk9
+	}
+	11916.8.12 = {
+		holder = lineofshakrakk19
+	}
+	11946.9.8 = {
+		holder = lineofshakrakk50
+	}
+	11993.5.26 = {
+		holder = lineofshakrakk68
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_tharkamthur = {
+	10000.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		change_development_level = -100
+	}
+	11778.8.6 = {
+		holder = lineofgrishok1
+		government = orcish_government
+		change_development_level = 6
+	}
+	11958.6.3 = {
+		holder = lineofgrishok52
+	}
+	12003.9.7 = {
+		holder = lineofgrishok64
+	}
+	12019.2.19 = {
+		holder = lineofgrishok79
+	}
+	12033.3.4 = {
+		holder = lineofgrishok91
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_nu_mekhem = {
+	6014.7.27 = {
+		holder = lineofkhodul1
+	}
+	6116.8.20 = {
+		holder = lineofkhodul3
+	}
+	6310.1.21 = {
+		holder = lineofkhodul5
+	}
+	6473.10.24 = {
+		holder = lineofkhodul7
+	}
+	6647.3.11 = {
+		holder = lineofkhodul9
+	}
+	6756.11.25 = {
+		holder = lineofkhodul11
+	}
+	6765.9.16 = {
+		holder = lineofkhodul13
+	}
+	7012.12.6 = {
+		holder = lineofkhodul15
+	}
+	7186.5.20 = {
+		holder = lineofkhodul17
+	}
+	7261.10.17 = {
+		holder = lineofkhodul19
+	}
+	7435.7.3 = {
+		holder = lineofkhodul21
+	}
+	7589.8.27 = {
+		holder = lineofkhodul23
+	}
+	7712.8.17 = {
+		holder = lineofkhodul25
+	}
+	7896.3.26 = {
+		holder = lineofkhodul27
+	}
+	7991.5.28 = {
+		holder = lineofkhodul29
+	}
+	8103.11.28 = {
+		holder = lineofkhodul31
+	}
+	8243.7.15 = {
+		holder = lineofkhodul33
+	}
+	8422.4.3 = {
+		holder = lineofkhodul35
+	}
+	8584.4.6 = {
+		holder = lineofkhodul37
+	}
+	8730.8.27 = {
+		holder = lineofkhodul39
+	}
+	8873.9.25 = {
+		holder = lineofkhodul41
+	}
+	9017.3.12 = {
+		holder = lineofkhodul43
+	}
+	9192.1.24 = {
+		holder = lineofkhodul45
+	}
+	9293.12.10 = {
+		holder = lineofkhodul47
+	}
+	9409.4.26 = {
+		holder = lineofkhodul49
+	}
+	9556.2.27 = {
+		holder = lineofkhodul51
+	}
+	9665.5.23 = {
+		holder = lineofkhodul53
+	}
+	9768.5.15 = {
+		holder = lineofkhodul55
+	}
+	9955.12.27 = {
+		holder = lineofkhodul57
+	}
+	10070.11.19 = {
+		holder = lineofkhodul59
+	}
+	10181.4.22 = {
+		holder = lineofkhodul61
+	}
+	10252.11.13 = {
+		holder = lineofkhodul63
+	}
+	10332.3.4 = {
+		holder = lineofkhodul65
+	}
+	10421.3.4 = {
+		holder = 0
+	}
+}
+c_aflukin = {
+	6014.7.27 = {
+		holder = lineofkhodul1
+		change_development_level = 5
+		government = feudal_government
+	}
+	6116.8.20 = {
+		holder = lineofkhodul3
+	}
+	6310.1.21 = {
+		holder = lineofkhodul5
+	}
+	6473.10.24 = {
+		holder = lineofkhodul7
+	}
+	6647.3.11 = {
+		holder = lineofkhodul9
+	}
+	6756.11.25 = {
+		holder = lineofkhodul11
+	}
+	6765.9.16 = {
+		holder = lineofkhodul13
+	}
+	7012.12.6 = {
+		holder = lineofkhodul15
+	}
+	7186.5.20 = {
+		holder = lineofkhodul17
+	}
+	7261.10.17 = {
+		holder = lineofkhodul19
+	}
+	7435.7.3 = {
+		holder = lineofkhodul21
+	}
+	7589.8.27 = {
+		holder = lineofkhodul23
+	}
+	7712.8.17 = {
+		holder = lineofkhodul25
+	}
+	7896.3.26 = {
+		holder = lineofkhodul27
+	}
+	7991.5.28 = {
+		holder = lineofkhodul29
+	}
+	8103.11.28 = {
+		holder = lineofkhodul31
+	}
+	8243.7.15 = {
+		holder = lineofkhodul33
+	}
+	8422.4.3 = {
+		holder = lineofkhodul35
+	}
+	8584.4.6 = {
+		holder = lineofkhodul37
+	}
+	8730.8.27 = {
+		holder = lineofkhodul39
+	}
+	8873.9.25 = {
+		holder = lineofkhodul41
+	}
+	9017.3.12 = {
+		holder = lineofkhodul43
+	}
+	9192.1.24 = {
+		holder = lineofkhodul45
+		change_development_level = 8
+	}
+	9293.12.10 = {
+		holder = lineofkhodul47
+	}
+	9409.4.26 = {
+		holder = lineofkhodul49
+	}
+	9556.2.27 = {
+		holder = lineofkhodul51
+	}
+	9665.5.23 = {
+		holder = lineofkhodul53
+	}
+	9768.5.15 = {
+		holder = lineofkhodul55
+	}
+	9955.12.27 = {
+		holder = lineofkhodul57
+	}
+	10070.11.19 = {
+		holder = lineofkhodul59
+	}
+	10181.4.22 = {
+		holder = lineofkhodul61
+	}
+	10252.11.13 = {
+		holder = lineofkhodul63
+	}
+	10332.3.4 = {
+		holder = lineofkhodul65
+	}
+	10421.3.4 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_faslul_aban = {
+	6014.7.27 = {
+		holder = lineofkhodul1
+		change_development_level = 4
+	}
+	6116.8.20 = {
+		holder = lineofkhodul3
+	}
+	6310.1.21 = {
+		holder = lineofkhodul5
+	}
+	6473.10.24 = {
+		holder = lineofkhodul7
+	}
+	6647.3.11 = {
+		holder = lineofkhodul9
+	}
+	6756.11.25 = {
+		holder = lineofkhodul11
+	}
+	6765.9.16 = {
+		holder = lineofkhodul13
+	}
+	7012.12.6 = {
+		holder = lineofkhodul15
+	}
+	7186.5.20 = {
+		holder = lineofkhodul17
+	}
+	7261.10.17 = {
+		holder = lineofkhodul19
+	}
+	7435.7.3 = {
+		holder = lineofkhodul21
+	}
+	7589.8.27 = {
+		holder = lineofkhodul23
+	}
+	7712.8.17 = {
+		holder = lineofkhodul25
+	}
+	7896.3.26 = {
+		holder = lineofkhodul27
+	}
+	7991.5.28 = {
+		holder = lineofkhodul29
+	}
+	8103.11.28 = {
+		holder = lineofkhodul31
+	}
+	8243.7.15 = {
+		holder = lineofkhodul33
+	}
+	8422.4.3 = {
+		holder = lineofkhodul35
+	}
+	8584.4.6 = {
+		holder = lineofkhodul37
+	}
+	8730.8.27 = {
+		holder = lineofkhodul39
+	}
+	8873.9.25 = {
+		holder = lineofkhodul41
+	}
+	9017.3.12 = {
+		holder = lineofkhodul43
+	}
+	9192.1.24 = {
+		holder = lineofkhodul45
+		change_development_level = 7
+	}
+	9293.12.10 = {
+		holder = lineofkhodul47
+	}
+	9409.4.26 = {
+		holder = lineofkhodul49
+	}
+	9556.2.27 = {
+		holder = lineofkhodul51
+	}
+	9665.5.23 = {
+		holder = lineofkhodul53
+	}
+	9768.5.15 = {
+		holder = lineofkhodul55
+	}
+	9955.12.27 = {
+		holder = lineofkhodul57
+	}
+	10070.11.19 = {
+		holder = lineofkhodul59
+	}
+	10181.4.22 = {
+		holder = lineofkhodul61
+	}
+	10252.11.13 = {
+		holder = lineofkhodul63
+	}
+	10332.3.4 = {
+		holder = lineofkhodul65
+	}
+	10421.3.4 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_abarukhs = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_gamla_khurfu = {
+	5003.1.1 = {
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_zudnurur = {
+	10296.3.3 = {
+		holder = lineofgortak1
+		government = orcish_government
+	}
+	10732.1.1 = {
+		holder = 0
+	}
+}
+c_anranin = {
+	10296.3.3 = {
+		holder = lineofgortak1
+		government = orcish_government
+		change_development_level = 6
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_nirnin = {
+	10296.3.3 = {
+		holder = lineofgortak1
+		government = orcish_government
+		change_development_level = 4
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_daragetharul = {
+	10296.3.3 = {
+		holder = lineofgortak1
+		government = orcish_government
+		change_development_level = 3
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+c_ugrurarkhush = {
+	10296.3.3 = {
+		holder = lineofgortak1
+		government = orcish_government
+		change_development_level = 4
+	}
+	10732.1.1 = {
+		liege = 0
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+	}
+	4906.1.1 = {
+		holder = k_wastelands_holder
+		government = wastelands_government
+		liege = k_wastelands
+		change_development_level = -100
+	}
+}
+d_zorzirs_expedition = {
+	12031.1.2 = {
+		holder = lineofkreyir11
+		de_jure_liege = k_mablad_dum
+	}
+}

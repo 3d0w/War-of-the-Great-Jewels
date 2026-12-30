@@ -1,0 +1,292 @@
+﻿namespace = bel138
+
+bel138.1 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  set_variable = { name = bel138_page_size value = 0 }
+  ordered_in_list = {
+   variable = bel138_candidates
+   limit = { bel138_can_be_corrupted_trigger = yes }
+   order_by = bel138_corruption_chance
+   max = 1
+   check_range_bounds = no
+   save_scope_as = bel138_candidate_1
+   root = { change_variable = { name = bel138_page_size add = 1 } }
+  }
+  if = {
+   limit = { var:bel138_page_size = 1 }
+   remove_list_variable = { name = bel138_candidates target = scope:bel138_candidate_1 }
+  }
+  ordered_in_list = {
+   variable = bel138_candidates
+   limit = { bel138_can_be_corrupted_trigger = yes }
+   order_by = bel138_corruption_chance
+   max = 1
+   check_range_bounds = no
+   save_scope_as = bel138_candidate_2
+   root = { change_variable = { name = bel138_page_size add = 1 } }
+  }
+  if = {
+   limit = { var:bel138_page_size = 2 }
+   remove_list_variable = { name = bel138_candidates target = scope:bel138_candidate_2 }
+  }
+  ordered_in_list = {
+   variable = bel138_candidates
+   limit = { bel138_can_be_corrupted_trigger = yes }
+   order_by = bel138_corruption_chance
+   max = 1
+   check_range_bounds = no
+   save_scope_as = bel138_candidate_3
+   root = { change_variable = { name = bel138_page_size add = 1 } }
+  }
+  if = {
+   limit = { var:bel138_page_size = 3 }
+   remove_list_variable = { name = bel138_candidates target = scope:bel138_candidate_3 }
+  }
+  ordered_in_list = {
+   variable = bel138_candidates
+   limit = { bel138_can_be_corrupted_trigger = yes }
+   order_by = bel138_corruption_chance
+   max = 1
+   check_range_bounds = no
+   save_scope_as = bel138_candidate_4
+   root = { change_variable = { name = bel138_page_size add = 1 } }
+  }
+  if = {
+   limit = { var:bel138_page_size = 4 }
+   remove_list_variable = { name = bel138_candidates target = scope:bel138_candidate_4 }
+  }
+  if = { limit = { var:bel138_page_size = 4 } trigger_event = bel138.14 }
+  else_if = { limit = { var:bel138_page_size = 3 } trigger_event = bel138.13 }
+  else_if = { limit = { var:bel138_page_size = 2 } trigger_event = bel138.12 }
+  else_if = { limit = { var:bel138_page_size = 1 } trigger_event = bel138.11 }
+  else = { clear_variable_list = bel138_candidates }
+  remove_variable = bel138_page_size
+ }
+}
+
+bel138.11 = {
+ type = character_event
+ title = bel138.1.t
+ desc = bel138.1.desc
+ theme = intrigue
+ left_portrait = { character = root animation = scheme }
+ option = {
+  name = bel138.1.pick_1
+  trigger = { exists = scope:bel138_candidate_1 scope:bel138_candidate_1 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_1 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.restart
+  trigger = { has_variable = bel138_later_page }
+  bel138_build_prisoner_list_effect = yes
+  trigger_event = bel138.1
+  ai_chance = { base = 0 }
+ }
+ option = { name = bel138.cancel clear_variable_list = bel138_candidates ai_chance = { base = 1 } }
+}
+
+bel138.12 = {
+ type = character_event
+ title = bel138.1.t
+ desc = bel138.1.desc
+ theme = intrigue
+ left_portrait = { character = root animation = scheme }
+ option = {
+  name = bel138.1.pick_1
+  trigger = { exists = scope:bel138_candidate_1 scope:bel138_candidate_1 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_1 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.pick_2
+  trigger = { exists = scope:bel138_candidate_2 scope:bel138_candidate_2 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_2 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.restart
+  trigger = { has_variable = bel138_later_page }
+  bel138_build_prisoner_list_effect = yes
+  trigger_event = bel138.1
+  ai_chance = { base = 0 }
+ }
+ option = { name = bel138.cancel clear_variable_list = bel138_candidates ai_chance = { base = 1 } }
+}
+
+bel138.13 = {
+ type = character_event
+ title = bel138.1.t
+ desc = bel138.1.desc
+ theme = intrigue
+ left_portrait = { character = root animation = scheme }
+ option = {
+  name = bel138.1.pick_1
+  trigger = { exists = scope:bel138_candidate_1 scope:bel138_candidate_1 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_1 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.pick_2
+  trigger = { exists = scope:bel138_candidate_2 scope:bel138_candidate_2 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_2 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.pick_3
+  trigger = { exists = scope:bel138_candidate_3 scope:bel138_candidate_3 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_3 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.restart
+  trigger = { has_variable = bel138_later_page }
+  bel138_build_prisoner_list_effect = yes
+  trigger_event = bel138.1
+  ai_chance = { base = 0 }
+ }
+ option = { name = bel138.cancel clear_variable_list = bel138_candidates ai_chance = { base = 1 } }
+}
+
+bel138.14 = {
+ type = character_event
+ title = bel138.1.t
+ desc = bel138.1.desc
+ theme = intrigue
+ left_portrait = { character = root animation = scheme }
+ option = {
+  name = bel138.1.pick_1
+  trigger = { exists = scope:bel138_candidate_1 scope:bel138_candidate_1 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_1 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.pick_2
+  trigger = { exists = scope:bel138_candidate_2 scope:bel138_candidate_2 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_2 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.pick_3
+  trigger = { exists = scope:bel138_candidate_3 scope:bel138_candidate_3 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_3 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.pick_4
+  trigger = { exists = scope:bel138_candidate_4 scope:bel138_candidate_4 = { bel138_can_be_corrupted_trigger = yes } }
+  scope:bel138_candidate_4 = { save_scope_as = bel138_target }
+  clear_variable_list = bel138_candidates
+  trigger_event = bel138.2
+  ai_chance = { base = 100 }
+ }
+ option = {
+  name = bel138.1.next
+  trigger = { any_in_list = { variable = bel138_candidates bel138_can_be_corrupted_trigger = yes } }
+  set_variable = bel138_later_page
+  trigger_event = bel138.1
+  ai_chance = { base = 0 }
+ }
+ option = {
+  name = bel138.1.restart
+  trigger = { has_variable = bel138_later_page }
+  bel138_build_prisoner_list_effect = yes
+  trigger_event = bel138.1
+  ai_chance = { base = 0 }
+ }
+ option = { name = bel138.cancel clear_variable_list = bel138_candidates ai_chance = { base = 1 } }
+}
+bel138.2 = {
+ type = character_event
+ title = bel138.2.t
+ desc = bel138.2.desc
+ theme = intrigue
+ left_portrait = { character = root animation = scheme }
+ right_portrait = { character = scope:bel138_target animation = fear }
+ immediate = {
+  save_scope_value_as = { name = bel138_chance value = scope:bel138_target.bel138_corruption_chance }
+ }
+ option = {
+  name = bel138.2.attempt
+  trigger = {
+   NOT = { has_character_flag = bel138_corruption_cooldown }
+   scope:bel138_target = { bel138_can_be_corrupted_trigger = yes }
+  }
+  custom_tooltip = bel138.attempt_tt
+  hidden_effect = {
+   add_character_flag = { flag = bel138_corruption_cooldown years = 1 }
+   # Use precisely the chance displayed in the confirmation, not a second calculation.
+   random_list = {
+    0 = {
+     modifier = { add = scope:bel138_chance }
+     scope:bel138_target = { bel138_corruption_success_effect = yes }
+     trigger_event = bel138.3
+    }
+    0 = {
+     modifier = { add = { value = 100 subtract = scope:bel138_chance } }
+     trigger_event = bel138.4
+    }
+   }
+  }
+  ai_chance = { base = 100 }
+ }
+ option = { name = bel138.cancel ai_chance = { base = 1 } }
+}
+
+bel138.3 = {
+ type = character_event
+ title = bel138.3.t
+ desc = {
+  desc = bel138.3.desc
+  triggered_desc = {
+   trigger = { exists = scope:bel125_ost_heir exists = scope:bel125_ost_survivors }
+   desc = bel125_host_succession_desc
+  }
+  triggered_desc = {
+   trigger = { exists = scope:bel125_ost_survivors NOT = { exists = scope:bel125_ost_heir } }
+   desc = bel126_court_dispersed
+  }
+  triggered_desc = {
+   trigger = { exists = scope:bel126_successor exists = scope:bel126_original_follower }
+   desc = bel126_court_follows
+  }
+  triggered_desc = {
+   trigger = { exists = scope:bel126_old_lord exists = scope:bel126_original_follower NOT = { exists = scope:bel126_successor } }
+   desc = bel126_court_leaves
+  }
+ }
+ theme = intrigue
+ left_portrait = { character = root animation = personality_callous }
+ right_portrait = { character = scope:bel138_target animation = sadness }
+ option = { name = bel138.3.a }
+}
+
+bel138.4 = {
+ type = character_event
+ title = bel138.4.t
+ desc = bel138.4.desc
+ theme = intrigue
+ left_portrait = { character = root animation = anger }
+ right_portrait = { character = scope:bel138_target animation = anger }
+ option = { name = bel138.4.a }
+}

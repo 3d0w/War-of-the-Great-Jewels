@@ -1,0 +1,27 @@
+﻿wpc_kn_settle_decision = {
+ title = wpc_kn_settle_decision
+ desc = wpc_kn_settle_decision_desc
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_gundabad_angmar_mountains.dds" }
+ selection_tooltip = wpc_kn_settle_decision_tt
+ confirm_text = wpc_kn_settle_decision_confirm
+ decision_group_type = realms_in_exile_major
+ sort_order = 93
+ is_shown = { wpc_kn_can_propose = yes }
+ is_valid = {
+  wpc_fankil_available = yes
+  custom_tooltip = {
+   text = wpc_kn_empty_tt
+   wpc_kn_empty = yes
+  }
+ }
+ cost = { gold = 500 prestige = 500 }
+ effect = {
+  custom_tooltip = wpc_meter_label
+  custom_tooltip = wpc_kn_settle_decision_tt
+  custom_tooltip = wpc_kn_host_settle_tt
+  hidden_effect = { wpc_kn_found = yes }
+ }
+ ai_check_interval = 3
+ ai_potential = { this = character:bel_awake_fankil }
+ ai_will_do = { base = 100 }
+}

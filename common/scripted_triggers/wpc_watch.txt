@@ -1,0 +1,55 @@
+﻿# Decisions are personal to the signatories. wpc_defence_open checks
+# the early bookmarks, an active oath, membership and tension below 500.
+wpc_watch_teaching_open = {
+ wpc_defence_open = yes
+ wpc_is_light_leader = yes
+ NOT = { has_global_variable = wpc_watch_taught }
+}
+wpc_watch_students_ready = {
+ global_var:wpc_ermon_seat.holder ?= {
+  wpc_ermon_actions_open = yes
+  NOT = { this = title:k_pal_avari.holder }
+ }
+}
+wpc_watch_shelters_open = {
+ wpc_defence_open = yes
+ wpc_is_light_leader = yes
+ NOT = { has_global_variable = wpc_watch_built }
+}
+# County scope. The four forest marches with talan sites are Lossorë,
+# Sarnorë, Nesselë and Noralda. They can belong to Avari vassals.
+wpc_watch_border_county = {
+ holder ?= {
+  is_alive = yes
+  is_wastelands = no
+  NOT = { has_character_flag = wpc_dark_member }
+  OR = {
+   this = title:k_pal_avari.holder
+   is_vassal_or_below_of = title:k_pal_avari.holder
+  }
+ }
+ title_province ?= { has_holding = yes is_occupied = no }
+}
+wpc_watch_shelter_site = {
+ OR = {
+  title:c_pal_012 = { wpc_watch_border_county = yes }
+  title:c_pal_014 = { wpc_watch_border_county = yes }
+  title:c_pal_018 = { wpc_watch_border_county = yes }
+  title:c_pal_019 = { wpc_watch_border_county = yes }
+ }
+}
+# The same captain can settle. Follow the historical camp or the saved
+# successor without making all adventurers eligible for this decision.
+wpc_watch_patrol_open = {
+ wpc_defence_open = yes
+ has_character_flag = wpc_light_member
+ NOT = { has_character_flag = wpc_dark_member }
+ OR = {
+  this = character:lineoftareg
+  has_title = title:d_laamp_belalpha28_tareg
+  global_var:wpc_tareg_successor ?= this
+ }
+}
+wpc_watch_patrol_ready = {
+ NOT = { has_global_variable = wpc_watch_patrol_delay }
+}

@@ -1,0 +1,82 @@
+﻿# Called once by bel125_116_setup after the lobby. Earlier starts play out Palisor normally.
+bel167_resolve_palisor = {
+    if = {
+        limit = { game_start_date = 5118.3.20 }
+        character:bel_awake_fankil ?= {
+            if = {
+                limit = { is_alive = yes }
+                if = {
+                    limit = { has_game_rule = bel167_fankil_alive }
+                    bel167_install_fankil = yes
+                }
+                else = {
+                    death = { death_reason = death_battle killer = character:lineofnurwe2 }
+                }
+            }
+        }
+    }
+}
+
+# Character scope. Leave the local Goblin population, holding, mines and Pits intact.
+bel167_install_fankil = {
+    if = {
+        limit = { NOT = { has_trait = maiar } }
+        add_trait = maiar
+    }
+    if = {
+        limit = { NOT = { culture = culture:maiar_fallen } }
+        set_culture = culture:maiar_fallen
+    }
+    if = {
+        limit = { NOT = { faith = faith:dark_worship } }
+        set_character_faith = faith:dark_worship
+    }
+    if = {
+        limit = { NOT = { has_trait = veteran_of_palisor } }
+        add_trait = veteran_of_palisor
+    }
+    # Move the duke within his own lands before handing over the old capital.
+    title:d_bel166_echo.holder ?= {
+        if = {
+            limit = { has_title = title:c_bel166_echo_02 }
+            set_capital_county = title:c_bel166_echo_02
+        }
+    }
+    create_title_and_vassal_change = {
+        type = granted
+        save_scope_as = bel167_crown
+        add_claim_on_loss = no
+    }
+    title:c_bel166_echo_01 = {
+        change_title_holder = {
+            holder = character:bel_awake_fankil
+            change = scope:bel167_crown
+            take_baronies = yes
+        }
+    }
+    title:k_bel166_palisor_depths = {
+        change_title_holder = { holder = character:bel_awake_fankil change = scope:bel167_crown }
+    }
+    resolve_title_and_vassal_change = scope:bel167_crown
+    if = {
+        limit = { has_title = title:k_bel166_palisor_depths has_title = title:c_bel166_echo_01 }
+        set_primary_title_to = title:k_bel166_palisor_depths
+        set_capital_county = title:c_bel166_echo_01
+        change_government = feudal_government
+        # The three historical dukes keep their own lower titles and courts.
+        title:d_bel166_ash.holder ?= { bel_awake_join_fankil = yes }
+        title:d_bel166_echo.holder ?= { bel_awake_join_fankil = yes }
+        title:d_bel_hildorien.holder ?= { bel_awake_join_fankil = yes }
+        character:bel26_melkor ?= {
+            if = {
+                limit = { has_title = title:h_bel_lord_of_darkness }
+                set_primary_title_to = title:h_bel_lord_of_darkness
+            }
+        }
+        bel118_sworn_to = { LIEGE = character:bel26_melkor }
+        bel122_grant_morgoth_oath = yes
+        if = { limit = { has_dlc_feature = royal_court }
+            trigger_event = { on_action = wpc_fankil_banners days = 3 }
+        }
+    }
+}

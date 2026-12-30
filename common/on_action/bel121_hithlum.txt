@@ -1,0 +1,42 @@
+﻿# Only scheduled by the settlements after Mithrim. Never reapplied later.
+bel121_check_hithlum_oaths = {
+ trigger = {
+  this = character:lineoffinwe5
+  is_alive = yes
+  is_landed = yes
+  has_title = title:k_hithlum
+  OR = { has_title = title:c_bel_0017 AND = { wotgj_va_brothers_pov = yes has_title = title:c_bel_barad_eithel } }
+ }
+ effect = {
+  character:lineoffingolfin1 ?= {
+   if = {
+    limit = {
+     has_character_flag = belalpha33_settled
+     is_alive = yes
+     is_landed = yes
+     has_title = title:d_dor_lomin
+     highest_held_title_tier = tier_duchy
+     is_independent_ruler = yes
+     is_tributary = no
+     NOT = { is_at_war_with = character:lineoffinwe5 }
+    }
+    belalpha33_vassalize = { LORD = lineoffinwe5 }
+   }
+  }
+  character:lineoffingolfin2 ?= {
+   if = {
+    limit = {
+     has_character_flag = belalpha33_settled
+     is_alive = yes
+     is_landed = yes
+     has_title = title:d_vinyamar
+     highest_held_title_tier = tier_duchy
+     is_independent_ruler = yes
+     is_tributary = no
+     NOT = { is_at_war_with = character:lineoffinwe5 }
+    }
+    belalpha33_vassalize = { LORD = lineoffinwe5 }
+   }
+  }
+ }
+}

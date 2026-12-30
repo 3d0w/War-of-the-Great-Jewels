@@ -1,0 +1,60 @@
+﻿# Repair existing v123 saves on the next player pulse, only for this exact battle outcome.
+monthly_playable_pulse = { on_actions = { bel124_ossiriand_fix_pulse } }
+bel124_ossiriand_fix_pulse = {
+ trigger = { is_ai = no bel124_ossiriand_victory_no_child = yes }
+ effect = { bel124_restore_ossiriand = yes }
+}
+
+on_game_start_after_lobby = { on_actions = { bel124_ossiriand_fix_load wotgj_denethor_setup } }
+bel124_ossiriand_fix_load = {
+ trigger = { bel124_ossiriand_victory_no_child = yes }
+ effect = { bel124_restore_ossiriand = yes }
+}
+
+# At the start only, bring Nimiriel into Denethor's household. She has
+# no seat to protect until the Green Elves break up into duchies.
+on_game_start = { on_actions = { wotgj_denethor_setup } }
+wotgj_denethor_setup = {
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  character:lineoflenwe3 ?= { is_alive = yes has_title = title:k_ossiriand }
+ }
+ effect = {
+  character:lineoflenwe3 = {
+   if = {
+    limit = {
+     character:belalpha7_nimriel ?= {
+      is_alive = yes is_ruler = no is_imprisoned = no
+      NOT = { is_courtier_of = character:lineoflenwe3 }
+     }
+    }
+    add_courtier = character:belalpha7_nimriel
+   }
+   wotgj_denethor_review_heir = yes
+  }
+ }
+}
+on_birth_father = { on_actions = { wotgj_denethor_child } }
+wotgj_denethor_child = {
+ trigger = {
+  scope:father ?= character:lineoflenwe3
+  scope:father = { has_character_flag = wotgj_nimiriel_fallback }
+  scope:child ?= { is_alive = yes }
+ }
+ effect = { scope:father = { wotgj_denethor_release_heir = yes } }
+}
+yearly_global_pulse = { on_actions = { wotgj_denethor_yearly } }
+wotgj_denethor_yearly = {
+ trigger = {
+  bel_pre_exile_bookmark = yes
+  character:lineoflenwe3 ?= { is_alive = yes }
+ }
+ effect = { character:lineoflenwe3 = { wotgj_denethor_review_heir = yes } }
+}
+# The last child can die, or an adoption can occur, between yearly checks.
+# Recheck before native succession, including an actual battlefield duel.
+on_death = { on_actions = { wotgj_denethor_last_will } }
+wotgj_denethor_last_will = {
+ trigger = { this = character:lineoflenwe3 bel_pre_exile_bookmark = yes has_title = title:k_ossiriand }
+ effect = { wotgj_denethor_review_heir = yes }
+}

@@ -1,0 +1,152 @@
+﻿namespace = belalpha33
+belalpha33.1 = { type = character_event theme = elven title = belalpha33.1.t desc = belalpha33.1.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+right_portrait = { character = character:bel08_annael }
+trigger = { this = character:lineoffinwe5 is_alive = yes NOT = { has_character_flag = belalpha33_welcome_seen } }
+immediate = { add_character_flag = belalpha33_welcome_seen if = { limit = { has_global_variable = bel42_with_fingolfin } character:elewen_himring = { bel135_mithrim_landing = yes trigger_event = bel42.15 } } }
+option = { name = belalpha33.1.a ai_chance = { base = 100 } set_relation_friend = character:bel08_annael hidden_effect = { trigger_event = { id = belalpha33.2 days = 1 } } }
+
+}
+belalpha33.2 = { type = character_event hidden = yes immediate = { character:lineoffinwe5 = { trigger_event = belalpha34.1 } }
+}
+belalpha33.3 = { type = character_event theme = elven title = belalpha33.3.t desc = { first_valid = {
+ triggered_desc = { trigger = { character:lineoffinwe3 ?= { is_alive = yes has_title = title:c_himring } } desc = wotgj_himring_situation_feanor }
+ triggered_desc = { trigger = { character:lineoffinwe3 = { is_alive = yes has_character_flag = belalpha29_barad_settled } } desc = belalpha33.situation.feanor_barad }
+ triggered_desc = { trigger = { character:lineoffinwe3 = { is_alive = yes } } desc = belalpha33.situation.feanor_camp }
+ triggered_desc = { trigger = { character:lineoffeanor1 = { is_alive = yes is_imprisoned = yes } } desc = belalpha33.situation.captive }
+ triggered_desc = { trigger = { character:lineoffeanor1 ?= { is_alive = yes has_title = title:c_himring } } desc = wotgj_himring_situation_maedhros }
+ triggered_desc = { trigger = { character:lineoffeanor1 = { is_alive = yes has_character_flag = belalpha29_barad_settled } } desc = belalpha33.situation.maedhros_barad }
+ triggered_desc = { trigger = { character:lineoffeanor1 = { is_alive = yes } } desc = belalpha33.situation.maedhros_camp }
+ desc = belalpha33.situation.fallen
+} }
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+immediate = { add_character_flag = belalpha33_situation_seen }
+option = { name = belalpha33.3.a hidden_effect = { trigger_event = belalpha34.2 } }
+
+
+ trigger = { this = character:lineoffinwe5 belalpha34_both_ready = yes NOT = { has_character_flag = belalpha33_situation_seen } }
+}
+belalpha33.10 = { type = character_event hidden = yes immediate = { trigger_event = belalpha35.10 }
+}
+belalpha33.20 = { type = character_event theme = elven title = belalpha33.20.t desc = { first_valid = {
+ triggered_desc = { trigger = { OR = { character:lineoffinwe3 = { has_character_flag = belalpha33_apologized } character:lineoffeanor1 = { has_character_flag = belalpha33_apologized } } } desc = belalpha33.20.apology }
+ desc = belalpha33.20.silence
+} }
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+option = { name = belalpha33.20.a ai_chance = { base = 100 } hidden_effect = { add_character_flag = belalpha33_reconciled belalpha35_notify_accept = yes } 
+ show_as_tooltip = {
+  if = { limit = { character:lineoffeanor1 = { is_alive = yes has_title = title:d_laamp_bel1497_feanor is_ai = no } character:lineoffinwe3 = { is_alive = no } }
+   character:lineoffeanor1 = { add_courtier = character:lineoffinwe5 }
+  }
+  else_if = { limit = { character:lineoffinwe3 = { is_alive = yes has_title = title:d_laamp_bel1497_feanor is_ai = no } }
+   character:lineoffinwe3 = { add_courtier = character:lineoffinwe5 }
+  }
+  else = {
+   if = { limit = { wotgj_va_brothers_pov = yes } wotgj_va_fingolfin_preview = yes }
+   else_if = { limit = { OR = { character:lineoffinwe3 = { is_alive = yes has_character_flag = belalpha29_barad_settled } character:lineoffeanor1 = { has_character_flag = belalpha29_barad_settled } } } get_title = title:c_bel_0017 }
+   else = { get_title = title:c_bel_barad_eithel }
+   change_government = elven_government
+  }
+ }
+}
+option = { name = belalpha33.20.b ai_chance = { base = 0 } hidden_effect = { add_character_flag = belalpha33_refused_reconciliation belalpha35_notify_decline = yes } }
+
+
+ trigger = { this = character:lineoffinwe5 belalpha34_available = yes OR = { character:lineoffinwe3 = { is_alive = yes has_character_flag = belalpha33_apologized } AND = { character:lineoffinwe3 = { is_alive = no } character:lineoffeanor1 = { has_character_flag = belalpha33_apologized } } } }
+
+ immediate = { add_character_flag = belalpha34_response_shown }
+}
+belalpha33.21 = { type = character_event hidden = yes immediate = { character:lineoffinwe5 = { trigger_event = belalpha35.30 } }
+}
+belalpha33.22 = { type = character_event theme = elven title = belalpha33.22.t desc = { first_valid = { triggered_desc = { trigger = { wotgj_va_choose_barad = yes } desc = wotgj_va_barad_choice_desc } desc = belalpha33.22.desc } }
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+trigger = { this = character:lineoffinwe5 is_alive = yes NOT = { has_character_flag = belalpha33_independent_choice } }
+option = { name = belalpha33.22.a ai_chance = { base = 0 } hidden_effect = { set_global_variable = { name = belalpha34_meeting_resolved value = yes } add_character_flag = belalpha33_independent_choice } }
+option = { name = wotgj_va_barad_march trigger = { wotgj_va_choose_barad = yes } ai_chance = { base = 100 } hidden_effect = { set_global_variable = { name = belalpha34_meeting_resolved value = yes } add_character_flag = belalpha33_independent_choice belalpha33_fingolfin_crown = yes } hidden_effect = { belalpha38_prepare_story_travel = yes }
+ bel136_journey = { DEST = province:9682 ROUTE = wotgj_va_barad }
+ show_as_tooltip = { get_title = title:d_bel_barad_eithel get_title = title:c_bel_barad_eithel province:9682 = { set_holding_type = elven_holding } change_government = elven_government }
+}
+option = { name = belalpha33.22.b trigger = { wotgj_va_choose_barad = no } ai_chance = { base = 100 } hidden_effect = { set_global_variable = { name = belalpha34_meeting_resolved value = yes } add_character_flag = belalpha33_independent_choice belalpha33_fingolfin_crown = yes } hidden_effect = { belalpha38_prepare_story_travel = yes }
+ bel136_journey = { DEST = province:8243 ROUTE = dorthonion } show_as_tooltip = { get_title = title:d_dorthonion get_title = title:c_bel_0349 province:8243 = { set_holding_type = elven_holding } change_government = elven_government } }
+
+}
+belalpha33.23 = { type = character_event hidden = yes immediate = { if = { limit = { is_travelling = yes } trigger_event = { id = belalpha33.23 days = 1 } } else = { trigger_event = belalpha33.24 } } }
+belalpha33.24 = { type = character_event theme = elven title = belalpha33.24.t desc = belalpha33.24.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+trigger = { is_alive = yes NOT = { has_character_flag = belalpha33_settled } }
+option = { name = belalpha33.24.a ai_chance = { base = 100 } belalpha33_fingolfin_dorthonion = yes }
+
+}
+belalpha33.40 = { type = character_event theme = elven title = belalpha33.40.t desc = belalpha33.40.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+right_portrait = { character = character:lineoffingolfin1 }
+trigger = { this = character:lineoffeanor1 is_alive = yes is_imprisoned = yes NOT = { has_character_flag = belalpha33_rescue_queued } }
+immediate = { add_character_flag = belalpha33_rescue_queued }
+option = { name = belalpha33.40.a ai_chance = { base = 100 } hidden_effect = {  } }
+
+}
+belalpha33.41 = { type = character_event hidden = yes immediate = { belalpha35_queue_rescue = yes }
+}
+belalpha33.42 = { type = character_event theme = elven title = belalpha33.42.t desc = belalpha33.42.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+right_portrait = { character = character:lineoffingolfin1 }
+immediate = { add_character_flag = belalpha33_rescue_announced }
+option = { name = belalpha33.42.a ai_chance = { base = 100 }  }
+
+}
+belalpha33.43 = { type = character_event theme = elven title = belalpha33.43.t desc = belalpha33.43.desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+right_portrait = { character = character:lineoffinwe5 }
+trigger = { this = character:lineoffeanor1 is_alive = yes has_character_flag = belalpha33_rescued }
+option = {
+ name = belalpha33.43.a ai_chance = { base = 100 }
+ if = {
+  limit = { has_character_flag = wotgj_fin_taken_at_serech }
+  wotgj_fin_after_rescue = yes
+ }
+ else = { belalpha33_rescue_crowns = yes hidden_effect = { character:lineoffinwe5 = { trigger_event = { id = belalpha35.51 days = 1 } } } }
+}
+
+}
+belalpha33.44 = { type = character_event hidden = yes immediate = { if = { limit = { character:lineoffinwe5 = { has_character_flag = belalpha35_authorize_settlement } } trigger_event = belalpha35.60 } else = { character:lineoffinwe5 = { trigger_event = belalpha35.51 } } }
+}
+belalpha33.80 = { type = character_event hidden = yes trigger = { is_alive = yes has_variable = belalpha33_saved_swords } immediate = {
+ if = {
+  limit = { has_variable = belalpha33_station exists = var:belalpha33_station.county }
+  bel134_commit_realm_seat = { COUNTY = var:belalpha33_station.county }
+ }
+ remove_variable = belalpha33_station
+ if = { limit = { NOT = { any_army = { is_army_in_combat = yes } } }
+ belalpha33_count_host = { LIST = belalpha33_after_settlement }
+ if = { limit = { var:belalpha33_saved_swords > var:belalpha33_swords } spawn_army = { name = belalpha33_noldor_host location = root.capital_county.title_province origin = root.capital_county.title_province inheritable = yes uses_supply = no men_at_arms = { type = noldor_swordsmen men = { value = var:belalpha33_saved_swords subtract = var:belalpha33_swords } } } }
+ if = { limit = { var:belalpha33_saved_cavalry > var:belalpha33_cavalry } spawn_army = { name = belalpha33_noldor_host location = root.capital_county.title_province origin = root.capital_county.title_province inheritable = yes uses_supply = no men_at_arms = { type = noldor_cavalry men = { value = var:belalpha33_saved_cavalry subtract = var:belalpha33_cavalry } } } }
+ remove_variable = belalpha33_saved_swords remove_variable = belalpha33_saved_cavalry 
+ }
+ remove_variable = belalpha33_saved_swords remove_variable = belalpha33_saved_cavalry
+
+ remove_character_flag = belalpha35_verify_settlement
+} }
+
+# Only the independent choice after a failed council has this final journey.
+belalpha33.25 = {
+ type = character_event theme = elven title = wotgj_va_barad_arrival_t desc = wotgj_va_barad_arrival_desc
+ override_background = { reference = army_camp }
+ left_portrait = { character = root animation = personality_honorable }
+ trigger = { this = character:lineoffinwe5 is_alive = yes NOT = { has_character_flag = belalpha33_settled } }
+ option = { name = belalpha33.24.a
+  if = { limit = { wotgj_va_barad_free = yes }
+   wotgj_va_settle_fingolfin_free = yes
+   wotgj_va_secure_fingolfin_rank = yes
+   belalpha35_annael = yes
+  }
+  else = { bel136_journey = { DEST = province:8243 ROUTE = dorthonion } }
+ }
+}

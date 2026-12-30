@@ -1,0 +1,126 @@
+﻿nb153_thanul = {
+ name = Farga_a_d
+ dynasty = dynasty_thanul
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = diligent
+ trait = just
+ trait = patient
+ trait = education_stewardship_3
+ diplomacy = 11
+ martial = 9
+ stewardship = 16
+ intrigue = 6
+ learning = 13
+ prowess = 12
+ 4808.10.17 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5151.3.8 = { death = { death_reason = death_natural_causes } }
+}
+
+nb153_naragturg = {
+ name = Gahu_u_m
+ dynasty = dynasty_nb153_naragturg
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = temperate
+ trait = humble
+ trait = stubborn
+ trait = education_learning_2
+ diplomacy = 9
+ martial = 8
+ stewardship = 14
+ intrigue = 10
+ learning = 14
+ prowess = 9
+ 4824.7.3 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5165.4.11 = { death = { death_reason = death_natural_causes } }
+}
+
+nb153_oran = {
+ name = Ghraldin
+ dynasty = dynasty_oran
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = gregarious
+ trait = brave
+ trait = generous
+ trait = education_diplomacy_3
+ diplomacy = 16
+ martial = 11
+ stewardship = 11
+ intrigue = 8
+ learning = 10
+ prowess = 13
+ 4837.5.26 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5178.12.2 = { death = { death_reason = death_natural_causes } }
+}
+
+nb153_goat = {
+ name = Thormu_u_l
+ dynasty = dynasty_goat
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = brave
+ trait = calm
+ trait = ambitious
+ trait = education_martial_3
+ diplomacy = 10
+ martial = 16
+ stewardship = 12
+ intrigue = 10
+ learning = 8
+ prowess = 17
+ 4819.1.23 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5160.2.21 = { death = { death_reason = death_natural_causes } }
+}
+
+nb153_barkkhuzd = {
+ name = Mazra_a_l
+ dynasty = dynasty_nb153_barkkhuzd
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = diligent
+ trait = honest
+ trait = zealous
+ trait = education_stewardship_2
+ diplomacy = 8
+ martial = 10
+ stewardship = 14
+ intrigue = 8
+ learning = 12
+ prowess = 12
+ 4830.6.13 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5171.7.9 = { death = { death_reason = death_natural_causes } }
+}
+
+nb153_kibilnarag = {
+ name = Khazra_a_d
+ dynasty = dynasty_nb153_kibilnarag
+ culture = blacklocks
+ religion = faith_eastern_khazad
+ disallow_random_traits = yes
+ trait = just
+ trait = stubborn
+ trait = brave
+ trait = education_martial_2
+ diplomacy = 11
+ martial = 14
+ stewardship = 10
+ intrigue = 9
+ learning = 7
+ prowess = 16
+ 4844.4.15 = { birth = yes }
+ 4906.1.1 = { effect = { add_character_flag = bel1490_historical_character } }
+ 5180.11.6 = { death = { death_reason = death_natural_causes } }
+}
+

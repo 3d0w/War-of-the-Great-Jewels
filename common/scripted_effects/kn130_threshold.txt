@@ -1,0 +1,60 @@
+﻿# Character. Call in Manwe's scope. The only output is scope:kn130_enemy
+# in this event chain, absent below the threshold. No persistent counters.
+kn130_find_dark_lord = {
+ if = { limit = { exists = scope:kn130_enemy } clear_saved_scope = kn130_enemy }
+ character:bel26_melkor ?= {
+  if = { limit = { is_alive = yes is_landed = yes } save_scope_as = kn130_morgoth }
+ }
+ character:lineofsauron ?= {
+  if = { limit = { is_alive = yes is_landed = yes } save_scope_as = kn130_sauron }
+ }
+ if = {
+  limit = { OR = { exists = scope:kn130_morgoth exists = scope:kn130_sauron } }
+  # If one serves the other, count the whole hierarchy for their actual superior.
+  if = {
+   limit = { exists = scope:kn130_morgoth exists = scope:kn130_sauron }
+   if = {
+    limit = { scope:kn130_sauron = { is_vassal_or_below_of = scope:kn130_morgoth } }
+    clear_saved_scope = kn130_sauron
+   }
+   else_if = {
+    limit = { scope:kn130_morgoth = { is_vassal_or_below_of = scope:kn130_sauron } }
+    clear_saved_scope = kn130_morgoth
+   }
+  }
+  # A single world pass. 10 * held >= 7 * settled, including exact equality.
+  save_scope_value_as = { name = kn130_world_x7 value = 0 }
+  save_scope_value_as = { name = kn130_morgoth_x10 value = 0 }
+  save_scope_value_as = { name = kn130_sauron_x10 value = 0 }
+  every_county = {
+   limit = { kn130_settled_county = yes }
+   save_scope_value_as = { name = kn130_world_x7 value = { value = scope:kn130_world_x7 add = 7 } }
+   holder = {
+    if = {
+     limit = { kn130_in_dark_realm = { LORD = scope:kn130_morgoth } }
+     save_scope_value_as = { name = kn130_morgoth_x10 value = { value = scope:kn130_morgoth_x10 add = 10 } }
+    }
+    else_if = {
+     limit = { kn130_in_dark_realm = { LORD = scope:kn130_sauron } }
+     save_scope_value_as = { name = kn130_sauron_x10 value = { value = scope:kn130_sauron_x10 add = 10 } }
+    }
+   }
+  }
+  if = {
+   limit = { scope:kn130_world_x7 > 0 }
+   if = {
+    limit = { scope:kn130_morgoth_x10 >= scope:kn130_world_x7 }
+    scope:kn130_morgoth = { save_scope_as = kn130_enemy }
+   }
+   else_if = {
+    limit = { scope:kn130_sauron_x10 >= scope:kn130_world_x7 }
+    scope:kn130_sauron = { save_scope_as = kn130_enemy }
+   }
+  }
+  clear_saved_scope = kn130_world_x7
+  clear_saved_scope = kn130_morgoth_x10
+  clear_saved_scope = kn130_sauron_x10
+  if = { limit = { exists = scope:kn130_morgoth } clear_saved_scope = kn130_morgoth }
+  if = { limit = { exists = scope:kn130_sauron } clear_saved_scope = kn130_sauron }
+ }
+}

@@ -1,0 +1,49 @@
+﻿# Character scope. Only the original wound can seal the Halls.
+bel160_has_wounds = {
+ OR = { has_trait = wounded_3 has_trait = wounded_2 has_trait = wounded_1 }
+}
+bel160_secluded = {
+ this = character:lineofnurwe2
+ game_start_date = 5118.3.20
+ has_character_flag = bel160_withdrawn
+ OR = {
+  NOT = { has_character_flag = bel160_convalescing }
+  bel160_has_wounds = yes
+ }
+}
+bel160_at_hidden_court = {
+ OR = {
+  this = character:lineofnurwe2
+  AND = { exists = top_liege top_liege = character:lineofnurwe2 }
+  AND = { exists = employer employer = character:lineofnurwe2 }
+ }
+}
+bel160_contact_allowed = {
+ trigger_if = {
+  limit = {
+   game_start_date = 5118.3.20
+   exists = $ACTOR$
+   exists = $TARGET$
+   exists = character:lineofnurwe2
+   character:lineofnurwe2 = { has_character_flag = bel160_withdrawn is_alive = yes bel160_secluded = yes }
+  }
+  custom_tooltip = {
+   text = bel160_isolation_tt
+   OR = {
+    AND = { $ACTOR$ = { bel160_at_hidden_court = yes } $TARGET$ = { bel160_at_hidden_court = yes } }
+    AND = { $ACTOR$ = { bel160_at_hidden_court = no } $TARGET$ = { bel160_at_hidden_court = no } }
+   }
+  }
+ }
+}
+bel160_queen_reigns = {
+ exists = title:k_pal_avari.holder
+ title:k_pal_avari.holder = { this = character:lineofnurwe3 is_alive = yes }
+}
+bel160_ward_keeper = {
+ game_start_date = 5118.3.20
+ OR = {
+  AND = { this = character:lineofnurwe3 NOT = { has_global_variable = bel160_king_returned } }
+  AND = { this = character:lineofnurwe2 has_global_variable = bel160_king_returned }
+ }
+}

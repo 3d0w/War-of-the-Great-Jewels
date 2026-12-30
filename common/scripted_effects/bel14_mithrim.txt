@@ -1,0 +1,10 @@
+﻿bel14_setup_mithrim = {
+ title:c_bel_0049 = {
+  if = {
+   limit = { holder = character:bel08_annael }
+   title:b_bel_0277 = { set_capital_barony = yes }
+   set_county_culture = culture:sindar
+   set_county_faith = faith:faith_moriquendi
+  }
+ }
+}

@@ -1,0 +1,21 @@
+﻿namespace = abdark
+
+### Abandon Darkness Events ###
+# Events for after Sauron has been destroyed
+# Primarily reconversion options for sauron influenced faiths to return to their old ones
+# Triggered by destroy sauron decision
+# In the future triggered by war of the ring events and possibly sarumans humble sauron decision
+# by Juke
+
+
+abdark.0001 = {
+ type = character_event
+ hidden = yes
+ trigger = { always = no }
+}
+
+abdark.0002 = {
+ type = character_event
+ hidden = yes
+ trigger = { always = no }
+}

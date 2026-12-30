@@ -1,0 +1,391 @@
+﻿# Save the highest existing military tier per line in this province.
+# The special Temple, Pits of Fankil, scripted landmarks, colony upgrades
+# and economic chains with incidental levy bonuses are deliberately excluded.
+wpc_construction_snapshot = {
+	# Fortifications and military buildings
+	wpc_construction_record_4 = { LINE = castle }
+	wpc_construction_record_8 = { LINE = barracks }
+	wpc_construction_record_8 = { LINE = camel_farms }
+	wpc_construction_record_8 = { LINE = curtain_walls }
+	wpc_construction_record_8 = { LINE = hill_forts }
+	wpc_construction_record_8 = { LINE = hillside_grazing }
+	wpc_construction_record_8 = { LINE = horse_pastures }
+	wpc_construction_record_8 = { LINE = military_camps }
+	wpc_construction_record_8 = { LINE = outposts }
+	wpc_construction_record_8 = { LINE = powder_magazine }
+	wpc_construction_record_8 = { LINE = ramparts }
+	wpc_construction_record_8 = { LINE = regimental_grounds }
+	wpc_construction_record_8 = { LINE = smiths }
+	wpc_construction_record_8 = { LINE = stables }
+	wpc_construction_record_8 = { LINE = warrior_lodges }
+	wpc_construction_record_8 = { LINE = watchtowers }
+	wpc_construction_record_8 = { LINE = wind_furnace }
+	wpc_construction_record_8 = { LINE = workshops }
+	# Duchy buildings, tribal warriors and forts
+	wpc_construction_record_3 = { LINE = military_academy }
+	wpc_construction_record_3 = { LINE = march }
+	wpc_construction_record_3 = { LINE = siege_works }
+	wpc_construction_record_3 = { LINE = royal_armory }
+	wpc_construction_record_3 = { LINE = jousting_lists }
+	wpc_construction_record_3 = { LINE = blacksmiths }
+	wpc_construction_record_3 = { LINE = archery_ranges }
+	wpc_construction_record_2 = { LINE = longhouses }
+	wpc_construction_record_2 = { LINE = war_camps }
+	wpc_construction_record_2 = { LINE = palisades }
+	wpc_construction_record_4 = { LINE = idjang_forts }
+	wpc_construction_record_4 = { LINE = wantilan }
+	wpc_construction_record_4 = { LINE = kora_kora_yards }
+	# RiE garrisons, militia and arms
+	wpc_construction_record_1 = { LINE = stockades }
+	wpc_construction_record_1 = { LINE = local_militia }
+	wpc_construction_record_1 = { LINE = tribal_stockades }
+	wpc_construction_record_1 = { LINE = tribal_local_militia }
+	wpc_construction_record_3 = { LINE = republic_arsenal }
+	wpc_construction_record_3 = { LINE = mumakil_pen }
+	wpc_construction_record_4 = { LINE = garrison_tower }
+	wpc_construction_record_4 = { LINE = trebuchet_tower }
+	wpc_construction_record_8 = { LINE = citadel }
+	# Dwarves
+	wpc_construction_record_10 = { LINE = dwarven_vaults }
+	wpc_construction_record_10 = { LINE = dwarven_armory }
+	wpc_construction_record_10 = { LINE = dwarven_hi_barracks }
+	wpc_construction_record_10 = { LINE = dwarven_pike_barracks }
+	wpc_construction_record_10 = { LINE = dwarven_archer_barracks }
+	wpc_construction_record_10 = { LINE = dwarven_skirmisher_barracks }
+	wpc_construction_record_5 = { LINE = dwarven_siege_workshop }
+	wpc_construction_record_3 = { LINE = military_specialization }
+	wpc_construction_record_3 = { LINE = dwarven_kings_armory_military }
+	wpc_construction_record_6 = { LINE = dwarven_outpost }
+	wpc_construction_record_6 = { LINE = dwarven_surface_forge }
+	wpc_construction_record_4 = { LINE = dwarven_surface_workshop }
+	wpc_construction_record_6 = { LINE = dwarven_mustering_grounds }
+	# Elves, including the underground refuges
+	wpc_construction_record_5 = { LINE = kn_hidden_gates }
+	wpc_construction_record_7 = { LINE = elven_forges }
+	wpc_construction_record_5 = { LINE = elven_mustering_grounds }
+	wpc_construction_record_5 = { LINE = elven_citadel }
+	wpc_construction_record_2 = { LINE = elven_armament }
+	wpc_construction_record_7 = { LINE = elven_barracks }
+	wpc_construction_record_7 = { LINE = elven_fletchers }
+	wpc_construction_record_7 = { LINE = elven_stables }
+	wpc_construction_record_7 = { LINE = tree_flet }
+	wpc_construction_record_3 = { LINE = sentinel_keeps }
+	wpc_construction_record_3 = { LINE = warriors_enclave }
+	# Orcs
+	wpc_construction_record_8 = { LINE = uruk_pits }
+	wpc_construction_record_8 = { LINE = warg_pits }
+	wpc_construction_record_8 = { LINE = scouting_posts }
+	wpc_construction_record_8 = { LINE = orc_siege_works }
+	wpc_construction_record_3 = { LINE = orc_barracks }
+	wpc_construction_record_3 = { LINE = proving_ground }
+	wpc_construction_record_3 = { LINE = tunnel_network }
+	wpc_construction_record_3 = { LINE = experimental_workshop }
+	wpc_construction_record_3 = { LINE = heavy_armoury }
+	wpc_construction_record_3 = { LINE = snaga_warrens }
+	wpc_construction_record_3 = { LINE = monster_warrens }
+	wpc_construction_record_3 = { LINE = warg_warrens }
+}
+
+wpc_construction_clear = {
+	remove_variable = wpc_construction_payer
+	# Fortifications and military buildings
+	wpc_construction_forget = { LINE = castle }
+	wpc_construction_forget = { LINE = barracks }
+	wpc_construction_forget = { LINE = camel_farms }
+	wpc_construction_forget = { LINE = curtain_walls }
+	wpc_construction_forget = { LINE = hill_forts }
+	wpc_construction_forget = { LINE = hillside_grazing }
+	wpc_construction_forget = { LINE = horse_pastures }
+	wpc_construction_forget = { LINE = military_camps }
+	wpc_construction_forget = { LINE = outposts }
+	wpc_construction_forget = { LINE = powder_magazine }
+	wpc_construction_forget = { LINE = ramparts }
+	wpc_construction_forget = { LINE = regimental_grounds }
+	wpc_construction_forget = { LINE = smiths }
+	wpc_construction_forget = { LINE = stables }
+	wpc_construction_forget = { LINE = warrior_lodges }
+	wpc_construction_forget = { LINE = watchtowers }
+	wpc_construction_forget = { LINE = wind_furnace }
+	wpc_construction_forget = { LINE = workshops }
+	# Duchy buildings, tribal warriors and forts
+	wpc_construction_forget = { LINE = military_academy }
+	wpc_construction_forget = { LINE = march }
+	wpc_construction_forget = { LINE = siege_works }
+	wpc_construction_forget = { LINE = royal_armory }
+	wpc_construction_forget = { LINE = jousting_lists }
+	wpc_construction_forget = { LINE = blacksmiths }
+	wpc_construction_forget = { LINE = archery_ranges }
+	wpc_construction_forget = { LINE = longhouses }
+	wpc_construction_forget = { LINE = war_camps }
+	wpc_construction_forget = { LINE = palisades }
+	wpc_construction_forget = { LINE = idjang_forts }
+	wpc_construction_forget = { LINE = wantilan }
+	wpc_construction_forget = { LINE = kora_kora_yards }
+	# RiE garrisons, militia and arms
+	wpc_construction_forget = { LINE = stockades }
+	wpc_construction_forget = { LINE = local_militia }
+	wpc_construction_forget = { LINE = tribal_stockades }
+	wpc_construction_forget = { LINE = tribal_local_militia }
+	wpc_construction_forget = { LINE = republic_arsenal }
+	wpc_construction_forget = { LINE = mumakil_pen }
+	wpc_construction_forget = { LINE = garrison_tower }
+	wpc_construction_forget = { LINE = trebuchet_tower }
+	wpc_construction_forget = { LINE = citadel }
+	# Dwarves
+	wpc_construction_forget = { LINE = dwarven_vaults }
+	wpc_construction_forget = { LINE = dwarven_armory }
+	wpc_construction_forget = { LINE = dwarven_hi_barracks }
+	wpc_construction_forget = { LINE = dwarven_pike_barracks }
+	wpc_construction_forget = { LINE = dwarven_archer_barracks }
+	wpc_construction_forget = { LINE = dwarven_skirmisher_barracks }
+	wpc_construction_forget = { LINE = dwarven_siege_workshop }
+	wpc_construction_forget = { LINE = military_specialization }
+	wpc_construction_forget = { LINE = dwarven_kings_armory_military }
+	wpc_construction_forget = { LINE = dwarven_outpost }
+	wpc_construction_forget = { LINE = dwarven_surface_forge }
+	wpc_construction_forget = { LINE = dwarven_surface_workshop }
+	wpc_construction_forget = { LINE = dwarven_mustering_grounds }
+	# Elves, including the underground refuges
+	wpc_construction_forget = { LINE = kn_hidden_gates }
+	wpc_construction_forget = { LINE = elven_forges }
+	wpc_construction_forget = { LINE = elven_mustering_grounds }
+	wpc_construction_forget = { LINE = elven_citadel }
+	wpc_construction_forget = { LINE = elven_armament }
+	wpc_construction_forget = { LINE = elven_barracks }
+	wpc_construction_forget = { LINE = elven_fletchers }
+	wpc_construction_forget = { LINE = elven_stables }
+	wpc_construction_forget = { LINE = tree_flet }
+	wpc_construction_forget = { LINE = sentinel_keeps }
+	wpc_construction_forget = { LINE = warriors_enclave }
+	# Orcs
+	wpc_construction_forget = { LINE = uruk_pits }
+	wpc_construction_forget = { LINE = warg_pits }
+	wpc_construction_forget = { LINE = scouting_posts }
+	wpc_construction_forget = { LINE = orc_siege_works }
+	wpc_construction_forget = { LINE = orc_barracks }
+	wpc_construction_forget = { LINE = proving_ground }
+	wpc_construction_forget = { LINE = tunnel_network }
+	wpc_construction_forget = { LINE = experimental_workshop }
+	wpc_construction_forget = { LINE = heavy_armoury }
+	wpc_construction_forget = { LINE = snaga_warrens }
+	wpc_construction_forget = { LINE = monster_warrens }
+	wpc_construction_forget = { LINE = warg_warrens }
+}
+
+wpc_construction_forget = {
+	if = {
+		limit = { has_variable = wpc_construction_$LINE$ }
+		remove_variable = wpc_construction_$LINE$
+	}
+}
+
+wpc_construction_record_1 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		set_variable = { name = wpc_construction_$LINE$ value = 1 }
+	}
+}
+
+wpc_construction_record_2 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		if = {
+			limit = { has_building = $LINE$_02 }
+			set_variable = { name = wpc_construction_$LINE$ value = 2 }
+		}
+		else = { set_variable = { name = wpc_construction_$LINE$ value = 1 } }
+	}
+}
+
+wpc_construction_record_3 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		if = {
+			limit = { has_building = $LINE$_03 }
+			set_variable = { name = wpc_construction_$LINE$ value = 3 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_02 }
+			set_variable = { name = wpc_construction_$LINE$ value = 2 }
+		}
+		else = { set_variable = { name = wpc_construction_$LINE$ value = 1 } }
+	}
+}
+
+wpc_construction_record_4 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		if = {
+			limit = { has_building = $LINE$_04 }
+			set_variable = { name = wpc_construction_$LINE$ value = 4 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_03 }
+			set_variable = { name = wpc_construction_$LINE$ value = 3 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_02 }
+			set_variable = { name = wpc_construction_$LINE$ value = 2 }
+		}
+		else = { set_variable = { name = wpc_construction_$LINE$ value = 1 } }
+	}
+}
+
+wpc_construction_record_5 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		if = {
+			limit = { has_building = $LINE$_05 }
+			set_variable = { name = wpc_construction_$LINE$ value = 5 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_04 }
+			set_variable = { name = wpc_construction_$LINE$ value = 4 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_03 }
+			set_variable = { name = wpc_construction_$LINE$ value = 3 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_02 }
+			set_variable = { name = wpc_construction_$LINE$ value = 2 }
+		}
+		else = { set_variable = { name = wpc_construction_$LINE$ value = 1 } }
+	}
+}
+
+wpc_construction_record_6 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		if = {
+			limit = { has_building = $LINE$_06 }
+			set_variable = { name = wpc_construction_$LINE$ value = 6 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_05 }
+			set_variable = { name = wpc_construction_$LINE$ value = 5 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_04 }
+			set_variable = { name = wpc_construction_$LINE$ value = 4 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_03 }
+			set_variable = { name = wpc_construction_$LINE$ value = 3 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_02 }
+			set_variable = { name = wpc_construction_$LINE$ value = 2 }
+		}
+		else = { set_variable = { name = wpc_construction_$LINE$ value = 1 } }
+	}
+}
+
+wpc_construction_record_7 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		if = {
+			limit = { has_building = $LINE$_07 }
+			set_variable = { name = wpc_construction_$LINE$ value = 7 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_06 }
+			set_variable = { name = wpc_construction_$LINE$ value = 6 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_05 }
+			set_variable = { name = wpc_construction_$LINE$ value = 5 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_04 }
+			set_variable = { name = wpc_construction_$LINE$ value = 4 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_03 }
+			set_variable = { name = wpc_construction_$LINE$ value = 3 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_02 }
+			set_variable = { name = wpc_construction_$LINE$ value = 2 }
+		}
+		else = { set_variable = { name = wpc_construction_$LINE$ value = 1 } }
+	}
+}
+
+wpc_construction_record_8 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		if = {
+			limit = { has_building = $LINE$_08 }
+			set_variable = { name = wpc_construction_$LINE$ value = 8 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_07 }
+			set_variable = { name = wpc_construction_$LINE$ value = 7 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_06 }
+			set_variable = { name = wpc_construction_$LINE$ value = 6 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_05 }
+			set_variable = { name = wpc_construction_$LINE$ value = 5 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_04 }
+			set_variable = { name = wpc_construction_$LINE$ value = 4 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_03 }
+			set_variable = { name = wpc_construction_$LINE$ value = 3 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_02 }
+			set_variable = { name = wpc_construction_$LINE$ value = 2 }
+		}
+		else = { set_variable = { name = wpc_construction_$LINE$ value = 1 } }
+	}
+}
+
+wpc_construction_record_10 = {
+	if = {
+		limit = { has_building_or_higher = $LINE$_01 }
+		if = {
+			limit = { has_building = $LINE$_10 }
+			set_variable = { name = wpc_construction_$LINE$ value = 10 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_09 }
+			set_variable = { name = wpc_construction_$LINE$ value = 9 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_08 }
+			set_variable = { name = wpc_construction_$LINE$ value = 8 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_07 }
+			set_variable = { name = wpc_construction_$LINE$ value = 7 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_06 }
+			set_variable = { name = wpc_construction_$LINE$ value = 6 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_05 }
+			set_variable = { name = wpc_construction_$LINE$ value = 5 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_04 }
+			set_variable = { name = wpc_construction_$LINE$ value = 4 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_03 }
+			set_variable = { name = wpc_construction_$LINE$ value = 3 }
+		}
+		else_if = {
+			limit = { has_building = $LINE$_02 }
+			set_variable = { name = wpc_construction_$LINE$ value = 2 }
+		}
+		else = { set_variable = { name = wpc_construction_$LINE$ value = 1 } }
+	}
+}

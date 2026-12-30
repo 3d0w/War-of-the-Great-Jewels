@@ -1,0 +1,83 @@
+bel130_early_bookmark = {
+ OR = { bel_pre_exile_bookmark = yes game_start_date = 4972.1.1 game_start_date = 5118.3.20 }
+}
+bel130_bombadil_realm = {
+ OR = {
+  this = character:k_wastelands_holder
+  top_liege ?= character:k_wastelands_holder
+ }
+}
+
+bel130_meet_after_8297_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 8297.1.1 }
+}
+bel130_meet_after_12031_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 12031.1.1 }
+}
+bel130_meet_after_9753_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 9753.1.1 }
+}
+bel130_meet_after_5442_4_4 = {
+ OR = { bel130_early_bookmark = no current_date >= 5442.4.4 }
+}
+bel130_meet_after_11633_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 11633.1.1 }
+}
+bel130_meet_after_9033_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 9033.1.1 }
+}
+bel130_meet_after_5592_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 5592.1.1 }
+}
+bel130_meet_after_6000_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 6000.1.1 }
+}
+bel130_meet_after_10603_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 10603.1.1 }
+}
+bel130_meet_after_11553_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 11553.1.1 }
+}
+bel130_meet_after_11493_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 11493.1.1 }
+}
+bel130_meet_after_9035_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 9035.1.1 }
+}
+bel130_meet_after_11092_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 11092.1.1 }
+}
+bel130_meet_after_5922_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 5922.1.1 }
+}
+bel130_meet_after_8692_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 8692.1.1 }
+}
+bel130_meet_after_5571_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 5571.1.1 }
+}
+bel130_meet_after_6004_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 6004.1.1 }
+}
+bel130_meet_after_8722_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 8722.1.1 }
+}
+bel130_meet_after_10033_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 10033.1.1 }
+}
+bel130_meet_after_7470_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 7470.1.1 }
+}
+bel130_meet_after_6024_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 6024.1.1 }
+}
+bel130_meet_after_11008_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 11008.1.1 }
+}
+bel130_meet_after_5502_1_1 = {
+ OR = { bel130_early_bookmark = no current_date >= 5502.1.1 }
+}
+
+bel_pre_exile_bookmark = {
+ OR = { game_start_date = 4906.1.1 game_start_date = 4954.1.1 }
+}

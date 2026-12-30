@@ -1,0 +1,108 @@
+﻿# Saved regiment handles can appear on several rolls. Do not copy paid
+# regiments, a predecessor's troops, or units already visible on the map.
+bel45_find_reserve = {
+ if = {
+  limit = {
+   bel133_live_reserve = { OWNER = scope:bel45_captain }
+   is_maa_type = $UNIT$
+   NOT = { is_in_list = bel45_on_map }
+   NOT = { is_in_list = bel45_reserve_$UNIT$ }
+  }
+  add_to_list = bel45_reserve_$UNIT$
+ }
+}
+
+bel133_read_roll = {
+ if = {
+  limit = { has_variable_list = $ROLL$ }
+  every_in_list = { variable = $ROLL$ bel45_find_reserve = { UNIT = $UNIT$ } }
+ }
+}
+
+bel45_muster_unit = {
+ bel133_read_roll = { UNIT = $UNIT$ ROLL = bel34_host }
+ bel133_read_roll = { UNIT = $UNIT$ ROLL = belalpha38_host_regiments }
+ bel133_read_roll = { UNIT = $UNIT$ ROLL = bel126_permanent_regiments }
+ bel133_read_roll = { UNIT = $UNIT$ ROLL = bel_exile21_swords_regiments }
+ bel133_read_roll = { UNIT = $UNIT$ ROLL = bel_exile21_cavalry_regiments }
+ # Only a mandatory story battle may use directly enumerated event regiments.
+ if = {
+  limit = { NOT = { has_character_flag = bel133_manual_call } }
+  every_maa_regiment = { bel45_find_reserve = { UNIT = $UNIT$ } }
+  every_held_title = { every_owned_title_maa_regiment = { bel45_find_reserve = { UNIT = $UNIT$ } } }
+ }
+ every_in_list = {
+  list = bel45_reserve_$UNIT$
+  limit = {
+   bel133_live_reserve = { OWNER = scope:bel45_captain }
+   NOT = { is_in_list = bel45_on_map }
+  }
+  save_scope_as = bel45_old_regiment
+  save_scope_value_as = { name = bel45_strength value = maa_current_troops_count }
+  scope:bel45_captain = {
+   clear_saved_scope = bel34_new_host
+   spawn_army = {
+    name = $NAME$
+    location = scope:bel133_assembly
+    origin = scope:bel133_assembly
+    uses_supply = no
+    inheritable = yes
+    men_at_arms = { type = $UNIT$ men = scope:bel45_strength }
+    save_scope_as = bel34_new_host
+   }
+   if = {
+    limit = { exists = scope:bel34_new_host }
+    scope:bel45_old_regiment = { destroy_maa_regiment = yes }
+    bel34_remember_host = yes
+    save_scope_as = belalpha38_host_owner
+    save_scope_as = bel126_tracker
+    scope:bel34_new_host = {
+     every_army_maa_regiment = {
+      add_to_list = bel45_on_map
+      belalpha38_register_regiment = yes
+      bel126_watch_regiment = yes
+     }
+    }
+   }
+   clear_saved_scope = bel34_new_host
+  }
+ }
+}
+
+# Character. War only, as peacetime spawns can lack an army object.
+bel133_muster_here = {
+ if = {
+  limit = { is_alive = yes is_at_war = yes exists = scope:bel133_assembly }
+  save_scope_as = bel45_captain
+  every_army = {
+   limit = { army_owner = scope:bel45_captain }
+   every_army_maa_regiment = { add_to_list = bel45_on_map }
+  }
+  if = { limit = { this = character:elewen_himring }
+   bel45_muster_unit = { UNIT = teleri_light_infantry NAME = bel42.sailors }
+  }
+  else = {
+   bel45_muster_unit = { UNIT = noldor_swordsmen NAME = $NAME$ }
+   bel45_muster_unit = { UNIT = noldor_cavalry NAME = $NAME$ }
+  }
+ }
+}
+
+bel133_manual_muster = {
+ if = {
+  limit = { bel133_can_muster = yes }
+  bel133_sync_home = yes
+  domicile.domicile_location = { save_scope_as = bel133_assembly }
+  remove_character_flag = bel133_camp_arrived
+  add_character_flag = { flag = bel133_called_reserves days = 30 }
+  add_character_flag = bel133_manual_call
+  if = { limit = { this = character:lineoffinwe5 }
+   bel133_muster_here = { NAME = bel1497_fingolfin_host }
+  }
+  else_if = { limit = { this = character:lineoffinwe8 }
+   bel133_muster_here = { NAME = bel_exile21_finarfin_host }
+  }
+  else = { bel133_muster_here = { NAME = bel1497_feanor_host } }
+  remove_character_flag = bel133_manual_call
+ }
+}
