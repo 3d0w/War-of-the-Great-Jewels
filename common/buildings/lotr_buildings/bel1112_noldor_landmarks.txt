@@ -1,5 +1,6 @@
 ﻿bel1112_gondolin_colonie = {
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_thranduil_hall.dds"
  asset = {
   type = pdxmesh
@@ -30,6 +31,7 @@
 
 bel1112_gondolin_palace = {
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_thranduil_hall.dds"
  asset = {
   type = pdxmesh
@@ -63,6 +65,7 @@ bel1112_gondolin_palace = {
 
 bel1112_turgon_tower = {
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_numenorean_tower.dds"
  asset = {
   type = pdxmesh
@@ -98,6 +101,7 @@ bel1112_turgon_tower = {
 
 bel1112_orfalch_gates = {
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_building_mountain_pass.dds"
 
  construction_time = very_slow_construction_time
@@ -119,6 +123,7 @@ bel1112_orfalch_gates = {
 
 ng133_nargothrond_gate = {
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_building_mountain_pass.dds"
  construction_time = slow_construction_time
  cost_gold = 850
@@ -142,6 +147,7 @@ ng133_nargothrond_gate = {
 
 bel1112_nargothrond_halls = {
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_thranduil_hall.dds"
 
  construction_time = very_slow_construction_time
@@ -174,6 +180,7 @@ bel1113_fountain = {
   name = "gondolin_fontaine_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_thranduil_hall.dds"
 
  construction_time = slow_construction_time
@@ -192,6 +199,7 @@ bel1113_hammer_forges = {
   name = "gondolin_forge_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_building_blacksmiths.dds"
 
  construction_time = slow_construction_time
@@ -211,6 +219,7 @@ bel1113_snow_tower = {
   name = "gondolin_neige_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_numenorean_tower.dds"
 
  construction_time = slow_construction_time
@@ -229,6 +238,7 @@ bel1113_swallow_range = {
   name = "gondolin_hirondelle_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_building_barracks.dds"
  construction_time = slow_construction_time
  cost_gold = 700
@@ -245,6 +255,7 @@ bel1113_great_market = {
   name = "gondolin_marche_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_thranduil_hall.dds"
  construction_time = slow_construction_time
  cost_gold = 800
@@ -262,6 +273,7 @@ bel1113_folkwell_square = {
   name = "gondolin_folkwell_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_thranduil_hall.dds"
  construction_time = slow_construction_time
  cost_gold = 650
@@ -279,6 +291,7 @@ bel1113_north_gate = {
   name = "gondolin_nord_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_building_mountain_pass.dds"
  construction_time = slow_construction_time
  cost_gold = 800
@@ -296,6 +309,7 @@ bel1113_main_gate = {
   name = "gondolin_portail_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_building_mountain_pass.dds"
  construction_time = slow_construction_time
  cost_gold = 850
@@ -313,6 +327,7 @@ bel1113_mole_quarter = {
   name = "gondolin_mole_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_building_blacksmiths.dds"
  construction_time = standard_construction_time
  cost_gold = 150
@@ -329,6 +344,7 @@ bel1113_gar_anion = {
   name = "gondolin_garanion_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_thranduil_hall.dds"
  construction_time = slow_construction_time
  cost_gold = 600
@@ -346,6 +362,7 @@ bel1113_wing_quarter = {
   name = "gondolin_aile_mesh"
  }
  type = special
+ ai_value = { base = 100 modifier = { factor = 0 free_building_slots > 0 } }
  type_icon = "icon_wonder_thranduil_hall.dds"
  construction_time = slow_construction_time
  cost_gold = 400
