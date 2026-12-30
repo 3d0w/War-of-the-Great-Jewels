@@ -115,8 +115,8 @@ belalpha33_follow = { FOLLOWER = lineoffinwe7 LORD = lineoffinwe5 }
 belalpha33_follow = { FOLLOWER = lineofnacilionvector LORD = lineoffingolfin1 }
 belalpha33_follow = { FOLLOWER = lineofmithrimion1 LORD = lineoffinwe5 }
 belalpha33_follow = { FOLLOWER = lineofinglor1 LORD = lineoffinarfin1 }
-every_living_character = { limit = { has_character_flag = belalpha18_noldor_exile is_ruler = no is_imprisoned = no exists = spouse spouse = { is_ruler = yes culture = culture:noldor } }
- spouse = { save_scope_as = belalpha33_family_lord }
+every_living_character = { limit = { has_character_flag = belalpha18_noldor_exile is_ruler = no is_imprisoned = no exists = primary_spouse primary_spouse = { is_ruler = yes culture = culture:noldor } }
+ primary_spouse = { save_scope_as = belalpha33_family_lord }
  set_variable = { name = belalpha18_exile_host value = scope:belalpha33_family_lord }
  scope:belalpha33_family_lord = { add_courtier = prev }
 }
