@@ -1,0 +1,18 @@
+﻿# These twelve on_actions were attached to monthly_playable_pulse, which the game does not have, so they never ran.
+# quarterly_playable_pulse is the closest real one. Drop this file (or change the pulse) if another cadence is wanted.
+quarterly_playable_pulse = {
+	on_actions = {
+		bel123_fallen_migration
+		bel123_fallen_monthly
+		bel124_ossiriand_fix_pulse
+		bel167_check
+		bel168_upgrade
+		bel168_manwe_resume
+		bel169_faith_backfill
+		bel169_old_crown
+		bel169_settled_backfill
+		bel170_resume_maedhros
+		bel172_resume_formenos
+		bel173_resume_angband
+	}
+}
