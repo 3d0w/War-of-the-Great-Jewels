@@ -1,0 +1,16 @@
+﻿namespace = nav_arms
+
+# The Smithying of Arms: shown to every Noldorin ruler the day after game start.
+nav_arms.0001 = {
+	type = character_event
+	title = nav_arms_0001_title
+	desc = nav_arms_0001_desc
+	theme = elven
+	override_background = { reference = throne_room_noldor }
+
+	option = {
+		name = nav_arms_0001_option
+		custom_tooltip = nav_arms_0001_option_tt
+		hidden_effect = { nav_arm_household = yes }
+	}
+}

@@ -1,0 +1,6 @@
+﻿# Scope: character. A prince who is alive, adult and not yet given their own arms.
+nav_can_be_armed = {
+	is_alive = yes
+	is_adult = yes
+	NOT = { has_character_flag = nav_valinor_arms_done }
+}

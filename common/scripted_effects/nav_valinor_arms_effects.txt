@@ -1,0 +1,370 @@
+﻿# Noldor: Arms of Valinor (generated; see README.md)
+# Every Noldo who crossed out of Valinor carries arms made there: at least a weapon and
+# armour. The princes get a set suited to them; everyone else a plainer one by aptitude.
+# Heirlooms other mods already give (Ringil, the swords of Maedhros and Maglor, the
+# hammer of the house of Fëanor, Finrod's ring, Maglor's harp) are left alone:
+# nav_ensure_weapon only adds a blade to someone who has no weapon at all.
+
+# Makes one artifact for the character in scope unless they already own it, and equips
+# it if the slot has room. Each artifact is tagged with the variable nav_<TAG>.
+# BASE is this mod's own modifier; E1-E3 are enchantments from the crafting system's
+# modifier families.
+nav_forge = {
+	if = {
+		limit = { NOT = { any_character_artifact = { has_variable = nav_$TAG$ } } }
+		save_scope_as = nav_owner
+		set_artifact_rarity_$RARITY$ = yes
+		create_artifact = {
+			name = $NAME$_name
+			description = $NAME$_desc
+			creator = $CREATOR$
+			type = $TYPE$
+			visuals = $VISUALS$
+			wealth = scope:wealth
+			quality = scope:quality
+			modifier = $BASE$
+			modifier = $E1$
+			modifier = $E2$
+			modifier = $E3$
+			decaying = no
+			save_scope_as = nav_made
+		}
+		scope:nav_made ?= {
+			set_variable = nav_$TAG$
+			set_variable = nav_valinor_arms
+			set_variable = elven
+			if = {
+				limit = {
+					scope:nav_owner = {
+						NOT = { any_character_artifact = { count >= $MAX$ artifact_slot_type = $SLOT$ is_equipped = yes } }
+					}
+				}
+				equip_artifact_to_owner_replace = yes
+			}
+		}
+	}
+}
+
+# A plain sword for a prince whose own named blade has not (yet) been given by another mod.
+nav_ensure_weapon = {
+	if = {
+		limit = { NOT = { any_character_artifact = { artifact_slot_type = primary_armament } } }
+		nav_forge = { TAG = spare_sword NAME = nav_sword TYPE = sword VISUALS = noldor_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_knight_effectiveness_3_modifier E2 = artifact_martial_1_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+	}
+}
+
+# The light of the Trees, and the fire of Fëanor. Additive modifiers on top of the
+# twotreeslight trait, so the trait itself (owned by another mod) is not overridden.
+nav_bless = {
+	every_living_character = {
+		limit = {
+			has_trait = twotreeslight
+			NOT = { has_character_modifier = nav_light_of_the_trees_modifier }
+		}
+		add_character_modifier = { modifier = nav_light_of_the_trees_modifier }
+	}
+	character:lineoffinwe3 ?= {
+		if = {
+			limit = { is_alive = yes NOT = { has_character_modifier = nav_spirit_of_fire_modifier } }
+			add_character_modifier = { modifier = nav_spirit_of_fire_modifier }
+		}
+	}
+	# Sauron is written as a schemer (martial 12 all told); as a captain he is the peer of the Noldorin kings.
+	character:lineofsauron ?= {
+		if = {
+			limit = { is_alive = yes NOT = { has_character_modifier = nav_lieutenant_of_melkor_modifier } }
+			add_character_modifier = { modifier = nav_lieutenant_of_melkor_modifier }
+		}
+	}
+}
+
+# The princes. Each block runs once, as soon as that character is alive and adult.
+nav_arm_princes = {
+	character:lineoffinwe3 ?= { # Fëanor
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = feanor_sword NAME = nav_narmacil TYPE = sword VISUALS = nav_feanorian_sword BASE = nav_arms_weapon_high_modifier E1 = artifact_dread_baseline_add_4_modifier E2 = artifact_knight_effectiveness_4_modifier E3 = artifact_martial_1_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = feanor_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_feanorian BASE = nav_arms_armor_high_modifier E1 = artifact_health_gain_4_modifier E2 = artifact_martial_1_modifier E3 = artifact_dread_baseline_add_4_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = feanor_helm NAME = nav_feanor_helm TYPE = helmet VISUALS = noldor_helmet BASE = nav_arms_helm_high_modifier E1 = artifact_dread_baseline_add_4_modifier E2 = artifact_monthly_prestige_4_modifier E3 = artifact_controlled_province_advantage_4_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = character:lineoffinwe3 }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffeanor1 ?= { # Maedhros
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_ensure_weapon = yes
+			nav_forge = { TAG = maedhros_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = maedhros_circlet NAME = nav_copper_circlet TYPE = helmet VISUALS = elven_circlet BASE = nav_arms_helm_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_prestige_3_modifier E3 = artifact_controlled_province_advantage_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = character:lineoffinwe3 }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffeanor2 ?= { # Maglor
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_ensure_weapon = yes
+			nav_forge = { TAG = maglor_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffeanor3 ?= { # Celegorm
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = celegorm_spear NAME = nav_spear TYPE = spear VISUALS = noldor_spear BASE = nav_arms_weapon_prince_modifier E1 = artifact_trait_track_hunter_xp_gain_mult_3_modifier E2 = artifact_pursue_efficiency_3_modifier E3 = artifact_knight_effectiveness_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = celegorm_mail NAME = nav_mail TYPE = armor_lamellar VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_forest_advantage_3_modifier E3 = artifact_pursue_efficiency_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = celegorm_horn NAME = nav_tauroma TYPE = miscellaneous VISUALS = horn_mark BASE = nav_arms_trinket_prince_modifier E1 = artifact_trait_track_hunter_xp_gain_mult_3_modifier E2 = artifact_forest_advantage_3_modifier E3 = artifact_pursue_efficiency_2_modifier RARITY = illustrious SLOT = miscellaneous MAX = 4 CREATOR = character:lineoffinwe3 }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffeanor4 ?= { # Caranthir
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = caranthir_sword NAME = nav_morilango TYPE = sword VISUALS = noldor_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_dread_baseline_add_3_modifier E2 = artifact_stewardship_3_modifier E3 = artifact_knight_effectiveness_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = caranthir_mail NAME = nav_mail TYPE = armor_scale VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_stewardship_3_modifier E3 = artifact_mountains_advantage_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffeanor6 ?= { # Curufin
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = curufin_sword NAME = nav_sword TYPE = sword VISUALS = nav_feanorian_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_intrigue_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_dread_baseline_add_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = curufin_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_intrigue_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = curufin_tools NAME = nav_tools TYPE = crafting_tools VISUALS = noldorin_tools BASE = nav_arms_trinket_prince_modifier E1 = artifact_stewardship_3_modifier E2 = artifact_learning_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = smithing_tools MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffeanor8 ?= { # Amrod
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = amrod_bow NAME = nav_bow TYPE = bow VISUALS = nav_bow BASE = nav_arms_bow_prince_modifier E1 = artifact_trait_track_hunter_xp_gain_mult_3_modifier E2 = artifact_forest_advantage_3_modifier E3 = artifact_pursue_efficiency_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = amrod_mail NAME = nav_mail TYPE = armor_lamellar VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_forest_advantage_3_modifier E3 = artifact_retreat_losses_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffeanor9 ?= { # Amras
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = amras_bow NAME = nav_bow TYPE = bow VISUALS = nav_bow BASE = nav_arms_bow_prince_modifier E1 = artifact_forest_advantage_3_modifier E2 = artifact_trait_track_hunter_xp_gain_mult_3_modifier E3 = artifact_archers_toughness_mult_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = amras_mail NAME = nav_mail TYPE = armor_lamellar VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_pursue_efficiency_3_modifier E3 = artifact_forest_advantage_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffeanor10 ?= { # Celebrimbor
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = celebrimbor_sword NAME = nav_sword TYPE = sword VISUALS = nav_feanorian_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_learning_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = celebrimbor_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_celebrimbor BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_stewardship_3_modifier E3 = artifact_learning_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = celebrimbor_tools NAME = nav_tools TYPE = crafting_tools VISUALS = noldorin_tools BASE = nav_arms_trinket_prince_modifier E1 = artifact_stewardship_3_modifier E2 = artifact_learning_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = smithing_tools MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffinwe5 ?= { # Fingolfin
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_ensure_weapon = yes
+			nav_forge = { TAG = fingolfin_mail NAME = nav_fingolfin_mail TYPE = armor_mail VISUALS = nav_armor_high_king BASE = nav_arms_armor_high_modifier E1 = artifact_health_gain_4_modifier E2 = artifact_knight_effectiveness_4_modifier E3 = artifact_martial_1_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = fingolfin_helm NAME = nav_helm TYPE = helmet VISUALS = nav_helm_high_king BASE = nav_arms_helm_high_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_prestige_4_modifier E3 = artifact_controlled_province_advantage_4_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffingolfin1 ?= { # Fingon
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = fingon_sword NAME = nav_sword TYPE = sword VISUALS = nav_silver_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_knight_effectiveness_3_modifier E2 = artifact_martial_1_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = fingon_bow NAME = nav_fingon_bow TYPE = bow VISUALS = nav_bow BASE = nav_arms_bow_prince_modifier E1 = artifact_archers_toughness_mult_3_modifier E2 = artifact_monthly_prestige_3_modifier E3 = artifact_mountains_advantage_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = fingon_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_silver BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = fingon_helm NAME = nav_helm TYPE = helmet VISUALS = nav_helm_silver BASE = nav_arms_helm_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_prestige_3_modifier E3 = artifact_controlled_province_advantage_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffingolfin2 ?= { # Turgon
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = turgon_sword NAME = nav_sword TYPE = sword VISUALS = elven_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_stewardship_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = turgon_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_fountain BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_stewardship_3_modifier E3 = artifact_mountains_advantage_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = turgon_helm NAME = nav_helm TYPE = helmet VISUALS = nav_helm_fountain BASE = nav_arms_helm_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_prestige_3_modifier E3 = artifact_controlled_province_advantage_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffingolfin3 ?= { # Aredhel
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = aredhel_bow NAME = nav_ninquecu TYPE = bow VISUALS = nav_bow BASE = nav_arms_bow_prince_modifier E1 = artifact_trait_track_hunter_xp_gain_mult_3_modifier E2 = artifact_forest_advantage_3_modifier E3 = artifact_pursue_efficiency_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = aredhel_mail NAME = nav_mail TYPE = armor_lamellar VISUALS = nav_armor_silver BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_attraction_opinion_3_modifier E3 = artifact_forest_advantage_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffingolfin4 ?= { # Argon
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = argon_spear NAME = nav_spear TYPE = spear VISUALS = noldor_spear BASE = nav_arms_weapon_prince_modifier E1 = artifact_knight_effectiveness_3_modifier E2 = artifact_martial_1_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = argon_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_silver BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = argon_helm NAME = nav_helm TYPE = helmet VISUALS = noldor_helmet BASE = nav_arms_helm_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_minor_prestige_3_modifier E3 = artifact_knight_effectiveness_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffingolfin5 ?= { # Idril
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = idril_dagger NAME = nav_dagger TYPE = dagger VISUALS = noldor_dagger BASE = nav_arms_knife_prince_modifier E1 = artifact_diplomacy_3_modifier E2 = artifact_attraction_opinion_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = idril_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_silver BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_attraction_opinion_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineofmalantur11 ?= { # Elenwë
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = elenwe_dagger NAME = nav_dagger TYPE = dagger VISUALS = noldor_dagger BASE = nav_arms_knife_prince_modifier E1 = artifact_learning_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = elenwe_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_silver BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_learning_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffinarfin1 ?= { # Finrod
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = finrod_sword NAME = nav_sword TYPE = sword VISUALS = elven_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_diplomacy_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = finrod_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_golden BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = finrod_harp NAME = nav_laurenande TYPE = miscellaneous VISUALS = belalpha8_silver_harp_trinket BASE = nav_arms_trinket_prince_modifier E1 = artifact_diplomacy_3_modifier E2 = artifact_learning_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = miscellaneous MAX = 4 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffinarfin2 ?= { # Angrod
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = angrod_sword NAME = nav_sword TYPE = sword VISUALS = noldor_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_heavy_infantry_toughness_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_martial_1_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = angrod_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_golden BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_heavy_infantry_toughness_3_modifier E3 = artifact_hills_advantage_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = angrod_helm NAME = nav_helm TYPE = helmet VISUALS = noldor_helmet BASE = nav_arms_helm_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_minor_prestige_3_modifier E3 = artifact_hills_advantage_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffinarfin3 ?= { # Eldalótë
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = eldalote_dagger NAME = nav_dagger TYPE = dagger VISUALS = noldor_dagger BASE = nav_arms_knife_prince_modifier E1 = artifact_stewardship_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = eldalote_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_golden BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_stewardship_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffinarfin4 ?= { # Aegnor
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = aegnor_spear NAME = nav_spear TYPE = spear VISUALS = noldor_spear BASE = nav_arms_weapon_prince_modifier E1 = artifact_dread_baseline_add_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_hills_advantage_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = aegnor_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_golden BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = aegnor_helm NAME = nav_helm TYPE = helmet VISUALS = noldor_helmet BASE = nav_arms_helm_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_dread_baseline_add_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoffinarfin5 ?= { # Galadriel
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = galadriel_sword NAME = nav_sword TYPE = sword VISUALS = nav_silver_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_learning_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = galadriel_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_golden BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_learning_3_modifier E3 = artifact_diplomacy_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = galadriel_circlet NAME = nav_circlet TYPE = helmet VISUALS = swan_circlet BASE = nav_arms_helm_prince_modifier E1 = artifact_diplomacy_3_modifier E2 = artifact_learning_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+	character:lineoforodreth1 ?= { # Orodreth
+		if = {
+			limit = { nav_can_be_armed = yes }
+			nav_forge = { TAG = orodreth_sword NAME = nav_sword TYPE = sword VISUALS = elven_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_stewardship_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_knight_effectiveness_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = orodreth_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_golden BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_stewardship_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+			add_character_flag = nav_valinor_arms_done
+		}
+	}
+}
+
+# The plain kit of the host: a weapon by aptitude, mail, and a helm for the bold.
+# Scope: character. Someone whose slot is already filled (a prince with his own arms)
+# still receives the piece, unequipped, as a spare.
+nav_issue_host_kit = {
+	if = {
+		limit = { NOT = { has_character_flag = nav_host_kit_done } }
+		add_character_flag = nav_host_kit_done
+		if = {
+			limit = { has_trait = lifestyle_hunter }
+			nav_forge = { TAG = host_bow NAME = nav_bow TYPE = bow VISUALS = nav_bow BASE = nav_arms_bow_host_modifier E1 = artifact_trait_track_hunter_xp_gain_mult_2_modifier E2 = artifact_forest_advantage_1_modifier E3 = artifact_pursue_efficiency_1_modifier RARITY = famed SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+		}
+		else_if = {
+			limit = { NOR = { has_trait = lifestyle_blademaster has_trait = brave martial >= 10 } }
+			nav_forge = { TAG = host_dagger NAME = nav_dagger TYPE = dagger VISUALS = noldor_dagger BASE = nav_arms_knife_host_modifier E1 = artifact_learning_2_modifier E2 = artifact_monthly_minor_prestige_1_modifier E3 = artifact_diplomacy_1_modifier RARITY = famed SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
+		}
+		else = {
+			random_list = {
+				60 = { nav_forge = { TAG = host_sword NAME = nav_sword TYPE = sword VISUALS = noldor_sword BASE = nav_arms_weapon_host_modifier E1 = artifact_knight_effectiveness_2_modifier E2 = artifact_monthly_minor_prestige_1_modifier E3 = artifact_martial_1_modifier RARITY = famed SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner } }
+				40 = { nav_forge = { TAG = host_spear NAME = nav_spear TYPE = spear VISUALS = noldor_spear BASE = nav_arms_weapon_host_modifier E1 = artifact_knight_effectiveness_2_modifier E2 = artifact_monthly_minor_prestige_1_modifier E3 = artifact_martial_1_modifier RARITY = famed SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner } }
+			}
+		}
+		nav_forge = { TAG = host_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_valinor BASE = nav_arms_armor_host_modifier E1 = artifact_health_gain_2_modifier E2 = artifact_knight_effectiveness_1_modifier E3 = artifact_monthly_minor_prestige_1_modifier RARITY = famed SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
+		if = {
+			limit = { OR = { has_trait = brave has_trait = lifestyle_blademaster } }
+			nav_forge = { TAG = host_helm NAME = nav_helm TYPE = helmet VISUALS = noldor_helmet BASE = nav_arms_helm_host_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_minor_prestige_1_modifier E3 = artifact_knight_effectiveness_1_modifier RARITY = famed SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+		}
+	}
+}
+
+# A ruler arms themselves and every adult Elf of their court.
+nav_arm_household = {
+	nav_issue_host_kit = yes
+	every_courtier = {
+		limit = { is_adult = yes is_elf = yes }
+		nav_issue_host_kit = yes
+	}
+}
+
+# Game start: the princes have their own arms already; each Noldorin ruler then gets
+# the event that opens the armouries to their household.
+nav_game_start = {
+	nav_bless = yes
+	nav_arm_princes = yes
+	every_ruler = {
+		limit = { culture = culture:noldor }
+		trigger_event = { id = nav_arms.0001 days = 1 }
+	}
+}
+
+# Yearly: catches princes who have since come of age and new bearers of the Light.
+nav_yearly = {
+	nav_bless = yes
+	nav_arm_princes = yes
+	every_living_character = {
+		limit = {
+			OR = {
+				has_variable = more_children_willingness
+				has_character_flag = nav_fea_marked
+			}
+		}
+		nav_fea_refresh = yes
+	}
+}
+
+# The fëa an Elf still holds, as Realms in Exile tracks it for parents (the variable
+# more_children_willingness: about 10-150 when a first child is conceived, spent on
+# each child, gone when the parents rest). Scope: character.
+nav_fea_refresh = {
+	remove_character_modifier = nav_fea_bright_modifier
+	remove_character_modifier = nav_fea_steady_modifier
+	remove_character_modifier = nav_fea_waning_modifier
+	remove_character_modifier = nav_fea_spent_modifier
+	remove_character_flag = nav_fea_marked
+	if = {
+		limit = { has_variable = more_children_willingness }
+		add_character_flag = nav_fea_marked
+		if = {
+			limit = { var:more_children_willingness >= 110 }
+			add_character_modifier = { modifier = nav_fea_bright_modifier }
+		}
+		else_if = {
+			limit = { var:more_children_willingness >= 70 }
+			add_character_modifier = { modifier = nav_fea_steady_modifier }
+		}
+		else_if = {
+			limit = { var:more_children_willingness >= 35 }
+		}
+		else_if = {
+			limit = { var:more_children_willingness > 0 }
+			add_character_modifier = { modifier = nav_fea_waning_modifier }
+		}
+		else = {
+			add_character_modifier = { modifier = nav_fea_spent_modifier }
+		}
+	}
+}

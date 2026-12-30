@@ -1,0 +1,124 @@
+﻿# Base modifiers for the arms of Valinor (generated).
+
+nav_arms_weapon_host_modifier = {
+	prowess_no_portrait = 7
+	monthly_prestige = 0.2
+}
+
+nav_arms_weapon_prince_modifier = {
+	prowess_no_portrait = 13
+	monthly_prestige = 0.2
+}
+
+nav_arms_weapon_high_modifier = {
+	prowess_no_portrait = 19
+	monthly_prestige = 0.2
+}
+
+nav_arms_bow_host_modifier = {
+	prowess_no_portrait = 6
+	monthly_prestige = 0.2
+}
+
+nav_arms_bow_prince_modifier = {
+	prowess_no_portrait = 10
+	monthly_prestige = 0.2
+}
+
+nav_arms_bow_high_modifier = {
+	prowess_no_portrait = 15
+	monthly_prestige = 0.2
+}
+
+nav_arms_knife_host_modifier = {
+	prowess_no_portrait = 4
+}
+
+nav_arms_knife_prince_modifier = {
+	prowess_no_portrait = 6
+}
+
+nav_arms_knife_high_modifier = {
+	prowess_no_portrait = 9
+}
+
+nav_arms_armor_host_modifier = {
+	prowess_no_portrait = 3
+}
+
+nav_arms_armor_prince_modifier = {
+	prowess_no_portrait = 5
+}
+
+nav_arms_armor_high_modifier = {
+	prowess_no_portrait = 8
+}
+
+nav_arms_helm_host_modifier = {
+	prowess_no_portrait = 1
+}
+
+nav_arms_helm_prince_modifier = {
+	prowess_no_portrait = 2
+}
+
+nav_arms_helm_high_modifier = {
+	prowess_no_portrait = 4
+}
+
+nav_arms_trinket_host_modifier = {
+	monthly_prestige = 0.2
+}
+
+nav_arms_trinket_prince_modifier = {
+	monthly_prestige = 0.2
+}
+
+nav_arms_trinket_high_modifier = {
+	monthly_prestige = 0.2
+}
+
+nav_light_of_the_trees_modifier = {
+	icon = prowess_positive
+	prowess_no_portrait = 5
+}
+
+nav_fea_bright_modifier = {
+	icon = prowess_positive
+	prowess = 5
+	learning = 2
+	stress_loss_mult = 0.2
+}
+
+nav_fea_steady_modifier = {
+	icon = prowess_positive
+	prowess = 2
+	learning = 1
+}
+
+nav_fea_waning_modifier = {
+	icon = prowess_negative
+	prowess = -3
+	stress_gain_mult = 0.15
+}
+
+nav_fea_spent_modifier = {
+	icon = prowess_negative
+	prowess = -6
+	martial = -2
+	stewardship = -2
+	stress_gain_mult = 0.3
+}
+
+nav_lieutenant_of_melkor_modifier = {
+	icon = martial_positive
+	martial = 14
+}
+
+nav_spirit_of_fire_modifier = {
+	icon = prowess_positive
+	prowess_no_portrait = 6
+	learning = 4
+	monthly_prestige = 1
+	stress_gain_mult = 0.2
+}
