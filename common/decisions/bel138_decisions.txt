@@ -3,7 +3,6 @@
  desc = bel138_corrupt_eldar_decision_desc
  selection_tooltip = bel138_corrupt_eldar_decision_tooltip
  confirm_text = bel138_corrupt_eldar_decision_confirm
- major = no
  sort_order = 110
  ai_check_interval = 12
  is_shown = { this = character:bel26_melkor is_alive = yes is_adult = yes }

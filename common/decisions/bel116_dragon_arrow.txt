@@ -6,7 +6,7 @@ bel116_buy_dragon_arrow = {
  confirm_text = bel116_buy_dragon_arrow_confirm
  decision_group_type = realms_in_exile_minor
  is_shown = { OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 } bel116_dragons_exist = yes is_ruler = yes is_dwarf = no faith_is_good = yes }
- is_valid = { hidden_trigger = { exists = capital_province }
+ is_valid = { AND = { exists = capital_province }
   custom_tooltip = { text = bel117_arrow_contact_tt any_ruler = { bel116_dwarf_seller = yes } }
   custom_tooltip = { text = bel117_arrow_no_duplicate_tt NOT = { any_character_artifact = { has_variable = black_arrow } } } }
  cost = { gold = 5000 }

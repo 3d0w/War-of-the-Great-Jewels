@@ -48,6 +48,6 @@ bel17_found_landmark = {
    ai_will_do = { value = 100 }
   }
  }
- ai_check_interval_by_tier = { county = 12 duchy = 9 kingdom = 6 empire = 6 hegemony = 6 }
+ ai_check_interval_by_tier = { barony = 0 county = 12 duchy = 9 kingdom = 6 empire = 6 hegemony = 6 }
  ai_will_do = { value = 100 }
 }
