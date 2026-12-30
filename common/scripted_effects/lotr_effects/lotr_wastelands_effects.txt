@@ -862,6 +862,7 @@ ai_colonisation_effect = {
  if = {
   limit = {
    $ROOT_SCOPE$ = { bel128_may_colonise = yes }
+   $WASTELANDS$.county = { wpc_colon_guard = { RULER = $ROOT_SCOPE$ } }
    trigger_if = {
     limit = {
      $ROOT_SCOPE$ = { OR = { is_elf = yes bel138_is_fallen_eldar_trigger = yes } }
@@ -1153,7 +1154,15 @@ ai_colonisation_effect = {
 # Colonise as a laamp effect including government and development changes
 lotr_laamp_colonisation_effect = {
  if = {
-  limit = { scope:actor = { bel128_may_colonise = yes } }
+  limit = {
+   scope:actor = { bel128_may_colonise = yes }
+   root.location.county = { wpc_colon_guard = { RULER = root } }
+  }
+  # The camp leader commissions this settlement. The recipient has no realm yet.
+  if = {
+   limit = { wpc_regional_peace = yes root = { wpc_colon_local_ruler = yes } }
+   scope:actor = { save_temporary_scope_as = wpc_local_settler }
+  }
 
 	root.location.county = { save_scope_as = target_county }
 	if = {

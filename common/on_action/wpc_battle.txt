@@ -1,18 +1,19 @@
-﻿# Only intercept *new* local wars. Leave uprisings, previous wars, raids,
-# wilderness colonisation and the defence of Palisor against foreigners alone.
+﻿# Catch new declarations that bypass the interaction, including scripted
+# invasions. Existing wars, local offensives abroad and civil wars continue.
 on_war_started = { on_actions = { wpc_stop_local_war } }
 on_join_war_as_secondary = { on_actions = { wpc_check_secondary } }
 
 wpc_stop_local_war = {
  trigger = {
   wpc_regional_peace = yes
-  scope:war ?= {
+  exists = scope:war
+  exists = scope:defender
+  scope:war = {
    NOT = { using_cb = wpc_temple_cb }
    is_civil_war = no
    using_civil_war_cb_trigger = no
   }
-  scope:attacker ?= { wpc_in_palisor = yes }
-  scope:defender ?= { wpc_in_palisor = yes }
+  scope:defender = { wpc_in_palisor = yes }
  }
  effect = { scope:war = { end_war = invalidated } }
 }

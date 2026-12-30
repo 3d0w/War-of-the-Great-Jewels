@@ -1,0 +1,33 @@
+﻿# Character scope. A foreign realm cannot colonise through a local vassal.
+# A tributary keeps its own top liege. Do not follow its suzerain instead.
+wpc_colon_local_ruler = {
+ wpc_in_palisor = yes
+ OR = {
+  is_landless_adventurer = yes
+  is_independent_ruler = yes
+  wpc_coalition_member = yes
+  top_liege ?= { wpc_in_palisor = yes }
+ }
+}
+
+# County scope. The same eligibility rule covers rulers, camps and coalition
+# members as for the peace of Palisor. It expires as soon as the war ends.
+wpc_colon_guard = {
+ trigger_if = {
+  limit = {
+   wpc_regional_peace = yes
+   title_province ?= { geographical_region = bel_first_age_palisor }
+  }
+  custom_tooltip = {
+   text = wpc_colon_guard_tt
+   $RULER$ = {
+    OR = {
+     wpc_colon_local_ruler = yes
+     # A local camp may delegate a colony to a follower, or found several
+     # counties at once after the first grant has closed its domicile.
+     AND = { exists = scope:wpc_local_settler this = scope:wpc_local_settler }
+    }
+   }
+  }
+ }
+}

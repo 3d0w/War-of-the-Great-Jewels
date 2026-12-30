@@ -231,12 +231,10 @@ bel121_settle_group = {
  
  if = { limit = { always = $SELF$ bel121_group_member = yes }
   bel121_settle_member = yes
-  # All three camps have now closed. Their group flags still identify the
-  # participants, unlike the travel trigger which requires an active domicile.
+  # Check the participants after settlement, while the group flags still exist.
+  # The travel trigger itself would fail now that the camps have closed.
   if = {
    limit = {
-    this = character:lineoffinwe3
-    is_ai = no
     bel_pre_exile_bookmark = yes
     has_global_variable = bel34_united
     NOR = {
@@ -244,8 +242,6 @@ bel121_settle_group = {
      has_global_variable = bel166_manwe_path
      has_global_variable = bel163_march
     }
-    has_character_flag = wotgj_va_recent_grant
-    has_title = title:c_bel_barad_eithel
     character:lineoffinwe5 ?= {
      has_character_flag = bel121_group_member
      has_character_flag = wotgj_va_recent_grant
@@ -253,17 +249,44 @@ bel121_settle_group = {
      is_alive = yes is_independent_ruler = yes
      NOT = { is_at_war_with = character:lineoffinwe3 }
     }
-    character:lineoffinwe8 ?= {
-     has_character_flag = bel121_group_member
-     has_character_flag = wotgj_va_recent_grant
-     has_title = title:k_nargothrond
-     is_alive = yes is_independent_ruler = yes
-     NOT = { is_at_war_with = character:lineoffinwe3 }
-    }
    }
-   # The same two pacts as in the direct settlement. No change of liege.
-   character:lineoffinwe5 = { bel39_pact = yes }
-   character:lineoffinwe8 = { bel39_pact = yes }
+   # Preserve both pacts when all three brothers settle under the player's lead.
+   if = {
+    limit = {
+     this = character:lineoffinwe3
+     is_ai = no
+     has_character_flag = wotgj_va_recent_grant
+     has_title = title:c_bel_barad_eithel
+     character:lineoffinwe8 ?= {
+      has_character_flag = bel121_group_member
+      has_character_flag = wotgj_va_recent_grant
+      has_title = title:k_nargothrond
+      is_alive = yes is_independent_ruler = yes
+      NOT = { is_at_war_with = character:lineoffinwe3 }
+     }
+    }
+    character:lineoffinwe5 = { bel39_pact = yes }
+    character:lineoffinwe8 = { bel39_pact = yes }
+   }
+   # After Alqualonde, Finarfin can return to Aman. Fingolfin still owes
+   # tribute if Feanor shared the fleet and both have just taken their seats.
+   else_if = {
+    limit = {
+     has_global_variable = bel39_haven_won
+     has_global_variable = bel39_fleet_decided
+     character:lineoffinwe3 ?= {
+      has_character_flag = bel121_group_member
+      has_character_flag = wotgj_va_recent_grant
+      is_alive = yes is_independent_ruler = yes
+      OR = { has_title = title:c_bel_barad_eithel has_title = title:c_himring }
+      NOT = { is_tributary_of_suzerain_or_above = character:lineoffinwe5 }
+     }
+     character:lineoffinwe5 ?= {
+      OR = { is_tributary = no is_tributary_of = character:lineoffinwe3 }
+     }
+    }
+    character:lineoffinwe5 = { bel39_pact = yes }
+   }
   }
   # Match the rank and vassal structure used by the brothers' own founding event.
   if = {

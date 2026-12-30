@@ -77,6 +77,7 @@ lotr_request_easterling_invasion_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		scope:recipient = { wpc_war_target_allowed = yes }
  belalpha3_girdle_contact_allowed = { ACTOR = scope:actor TARGET = scope:recipient }
 
 	}

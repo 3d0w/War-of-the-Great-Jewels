@@ -11227,6 +11227,10 @@ frontier_influence_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		trigger_if = {
+			limit = { exists = scope:secondary_recipient }
+			scope:secondary_recipient = { wpc_war_target_allowed = yes }
+		}
  belalpha3_girdle_contact_allowed = { ACTOR = scope:actor TARGET = scope:recipient }
 
 		scope:actor != scope:recipient

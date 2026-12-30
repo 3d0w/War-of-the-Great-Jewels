@@ -1235,7 +1235,15 @@ reclaim_homeland_interaction = {
 				is_tributary_of = scope:actor
 			}
 			any_claim = {
-				exists = holder 
+				exists = holder
+				trigger_if = {
+					limit = { wpc_regional_peace = yes }
+					holder.top_liege = { wpc_in_palisor = no }
+					any_in_de_jure_hierarchy = {
+						tier = tier_county
+						has_county_modifier = elven_homeland_county_modifier
+					}
+				}
 				this.holder = { 
 					faith_is_good = no 
 					this != scope:actor
@@ -1256,6 +1264,7 @@ reclaim_homeland_interaction = {
 						has_county_modifier = elven_homeland_county_modifier
 					}
 					holder = { faith_is_good = no }
+					holder.top_liege = { wpc_war_target_allowed = yes }
 				}
 				save_scope_as = target
 			}

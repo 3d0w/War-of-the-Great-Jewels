@@ -6303,9 +6303,15 @@ elven_racial.1412 = { # Set up camp?
 	option = { # Let's set up a colony
 		name = elven_racial.1412.a
 		ai_chance = { base = 0 }
-		trigger = { has_government = elven_government }
-		ai_colonisation_effect = { WASTELANDS = scope:border_patrol_province ROOT_SCOPE = root }
-		remove_short_term_gold = major_gold_value
+		trigger = {
+			has_government = elven_government
+			scope:border_patrol_province.county = { wpc_colon_guard = { RULER = root } }
+		}
+		if = {
+			limit = { scope:border_patrol_province.county = { wpc_colon_guard = { RULER = root } } }
+			ai_colonisation_effect = { WASTELANDS = scope:border_patrol_province ROOT_SCOPE = root }
+			remove_short_term_gold = major_gold_value
+		}
 	}
 
     option = { # Let's just be off

@@ -117,6 +117,7 @@
 						random_de_jure_county = {
 							limit = {
 								is_wastelands = yes
+								wpc_colon_guard = { RULER = root.story_owner }
 								any_neighboring_county = { 
 									OR = {
 										holder = { any_liege_or_above = { this = root.story_owner } }
@@ -138,6 +139,7 @@
 				if = {
 					limit = { 
 						exists = scope:county_to_colonise
+						scope:county_to_colonise = { wpc_colon_guard = { RULER = root.story_owner } }
 						trigger_if = {
 							limit = {
 								scope:county_to_colonise.title_province = { terrain = halls }

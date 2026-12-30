@@ -29,16 +29,7 @@ declare_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		trigger_if = {
-			limit = { wpc_regional_peace = yes }
-			custom_tooltip = {
-				text = wpc_no_regional_war_tt
-				NAND = {
-					scope:actor = { wpc_in_palisor = yes }
-					scope:recipient = { wpc_in_palisor = yes }
-				}
-			}
-		}
+		scope:recipient = { wpc_war_target_allowed = yes }
 		trigger_if = {
 			limit = { game_start_date = 5118.3.20 }
 			custom_tooltip = {

@@ -19,6 +19,7 @@ settle_wilderness_county_or_duchy_decision = {
 
 	is_valid_showing_failures_only = {
 		bel128_may_colonise = yes
+		root.location.county = { wpc_colon_guard = { RULER = root } }
 		is_alive = yes
 		is_available = yes #LotR
 		is_adult = yes #LotR
@@ -375,6 +376,11 @@ settle_wilderness_county_or_duchy_decision = {
 		} else_if = {
 			limit = { scope:settle_duchy = yes }
 			root.location.duchy = { save_scope_as = target_duchy }
+			# Preserve the camp's eligibility across the grants of this duchy only.
+			if = {
+				limit = { wpc_regional_peace = yes wpc_colon_local_ruler = yes }
+				save_temporary_scope_as = wpc_local_settler
+			}
 			# Evaluate camp Hope once, before the first grant replaces the adventurer government.
 			if = {
 				limit = { kn_can_found_elven_halls = yes }
@@ -386,6 +392,7 @@ settle_wilderness_county_or_duchy_decision = {
 						limit = {
 							holder = title:k_wastelands.holder
 							root.var:settle_county_count > 0
+							wpc_colon_guard = { RULER = root }
 							NOT = { has_county_modifier = block_settlement_ability }
 							trigger_if = {
 								limit = { title:c_throne_of_erebor.title_province = { has_building = smaug } }

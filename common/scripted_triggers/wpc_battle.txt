@@ -29,6 +29,18 @@ wpc_regional_peace = {
  }
 }
 
+# Character. Only the proposed defender matters. A local ruler can still
+# attack a foreign realm. The scenario starts its own war via wpc_temple_cb.
+wpc_war_target_allowed = {
+ trigger_if = {
+  limit = { wpc_regional_peace = yes }
+  custom_tooltip = {
+   text = wpc_no_regional_war_tt
+   wpc_in_palisor = no
+  }
+ }
+}
+
 # Character. Called only for the two forest vassals, never to spawn new troops.
 wpc_forest_contingent = {
  has_global_variable = wpc_forest_ready
@@ -38,8 +50,9 @@ wpc_forest_contingent = {
 }
 
 # War. LEADER is the participant a new secondary ruler would fight beside.
-# The historical war is limited to the agreed rosters. A normal foreign war
-# stays open unless joining would bring two local rulers into conflict.
+# Keep the coalition rosters intact. Outside this battle, nobody may
+# reinforce an attack targeting a local ruler. Keep the existing restriction
+# on local rivals, but a local ally cannot shield a foreign war leader.
 wpc_side_open = {
  trigger_if = {
   limit = { using_cb = wpc_temple_cb }
@@ -61,13 +74,19 @@ wpc_side_open = {
   limit = {
    is_civil_war = no
    using_civil_war_cb_trigger = no
-   $JOINER$ = { wpc_in_palisor = yes }
   }
   trigger_if = {
    limit = { is_attacker = $LEADER$ }
-   NOT = { any_war_defender = { wpc_in_palisor = yes } }
+   NOT = { primary_defender = { wpc_in_palisor = yes } }
+   trigger_if = {
+    limit = { $JOINER$ = { wpc_in_palisor = yes } }
+    NOT = { any_war_defender = { wpc_in_palisor = yes } }
+   }
   }
-  trigger_else = { NOT = { any_war_attacker = { wpc_in_palisor = yes } } }
+  trigger_else_if = {
+   limit = { $JOINER$ = { wpc_in_palisor = yes } }
+   NOT = { any_war_attacker = { wpc_in_palisor = yes } }
+  }
  }
 }
 

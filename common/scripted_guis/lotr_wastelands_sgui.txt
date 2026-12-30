@@ -71,6 +71,7 @@ gui_can_colonise = {
 	is_valid = {
 		bel128_may_colonise = yes
 		exists = root
+		scope:wastelands.county = { wpc_colon_guard = { RULER = root } }
 
 		gold >= colonise_cost_val
 
@@ -272,7 +273,13 @@ lotr_WAC_effect_button = {
 			}
 		}
 		else_if = { # Start automation only while colonisation is permitted
-			limit = { bel128_may_colonise = yes }
+			limit = {
+				bel128_may_colonise = yes
+				trigger_if = {
+					limit = { scope:targeted_title = { tier = tier_county is_wastelands = yes } }
+					scope:targeted_title = { wpc_colon_guard = { RULER = root } }
+				}
+			}
 			set_variable = {
 				name = automated_colonisation_for_title
 				value = scope:targeted_title
@@ -306,7 +313,7 @@ lotr_WAC_no_valid_counties_tooltip = {
 					scope:targeted_title = {
 						any_de_jure_county = {
 							OR = {
-								is_wastelands = yes
+								AND = { is_wastelands = yes wpc_colon_guard = { RULER = root } }
 								title_province = { has_holding_type = settlement_holding }
 							}
 						}
@@ -323,7 +330,7 @@ lotr_WAC_no_valid_counties_tooltip = {
 			scope:targeted_title = {
 				any_de_jure_county = {
 					OR = {
-						is_wastelands = yes
+						AND = { is_wastelands = yes wpc_colon_guard = { RULER = root } }
 						title_province = { has_holding_type = settlement_holding }
 					}
 				}

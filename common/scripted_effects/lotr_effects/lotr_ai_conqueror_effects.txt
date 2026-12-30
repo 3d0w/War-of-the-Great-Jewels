@@ -623,6 +623,8 @@ bel147_conqueror_manage_settlements = {
 
 	ordered_in_list = {
 		list = adjacent_wastelands
+		limit = { wpc_colon_guard = { RULER = scope:root_scope } }
+		check_range_bounds = no
 		order_by = {
 			value = 0
 			every_neighboring_county = {

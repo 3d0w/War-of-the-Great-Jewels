@@ -225,6 +225,7 @@ wastelands.0006 = {
 			any_title_to_title_neighboring_and_across_water_county = {
 				# Check for wilderness even if the realm has no settled neighbours.
 				is_wastelands = yes
+				wpc_colon_guard = { RULER = root }
 				NOT = { has_county_modifier = block_settlement_ability }
 			}
 		}
@@ -557,6 +558,8 @@ wastelands.0006 = {
 
 		ordered_in_list = {
 			list = adjacent_wastelands
+			limit = { wpc_colon_guard = { RULER = root } }
+			check_range_bounds = no
 			order_by = {
 				value = 1
 				every_neighboring_county = {
@@ -1671,6 +1674,7 @@ wastelands.0100 = {
 
 ### Settling Wastelands as Laamp, leaving a courtier in charge
 wastelands.0200 = {
+	trigger = { root.location.county = { wpc_colon_guard = { RULER = root } } }
 	content_source = realms_dlc
 	type = character_event
 	title = wastelands.0200.t
@@ -1826,75 +1830,90 @@ wastelands.0200 = {
 
 	option = { # Candidate 1
 		name = wastelands.0200.a
-		lotr_delete_settlers_train_effect = yes
-		scope:first_candidate = { 
-			save_scope_as = actor
-			lotr_laamp_colonisation_effect = yes
-		}
-		send_interface_toast = {
-			type = event_toast_effect_neutral
-			title = wastelands.0200.a.tt
-			left_icon = scope:actor
+		if = {
+			limit = { root.location.county = { wpc_colon_guard = { RULER = root } } }
+			lotr_delete_settlers_train_effect = yes
+			scope:first_candidate = {
+				save_scope_as = actor
+				lotr_laamp_colonisation_effect = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = wastelands.0200.a.tt
+				left_icon = scope:actor
+			}
 		}
 	}
 
 	option = { # Candidate 2
 		name = wastelands.0200.b
 		trigger = { exists = scope:second_candidate }
-		lotr_delete_settlers_train_effect = yes
-		scope:second_candidate = { 
-			save_scope_as = actor
-			lotr_laamp_colonisation_effect = yes
-		}
-		send_interface_toast = {
-			type = event_toast_effect_neutral
-			title = wastelands.0200.b.tt
-			left_icon = scope:actor
+		if = {
+			limit = { root.location.county = { wpc_colon_guard = { RULER = root } } }
+			lotr_delete_settlers_train_effect = yes
+			scope:second_candidate = {
+				save_scope_as = actor
+				lotr_laamp_colonisation_effect = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = wastelands.0200.b.tt
+				left_icon = scope:actor
+			}
 		}
 	}
 
 	option = { # Candidate 3
 		name = wastelands.0200.c
 		trigger = { exists = scope:third_candidate }
-		lotr_delete_settlers_train_effect = yes
-		scope:third_candidate = { 
-			save_scope_as = actor
-			lotr_laamp_colonisation_effect = yes
-		}
-		send_interface_toast = {
-			type = event_toast_effect_neutral
-			title = wastelands.0200.c.tt
-			left_icon = scope:actor
+		if = {
+			limit = { root.location.county = { wpc_colon_guard = { RULER = root } } }
+			lotr_delete_settlers_train_effect = yes
+			scope:third_candidate = {
+				save_scope_as = actor
+				lotr_laamp_colonisation_effect = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = wastelands.0200.c.tt
+				left_icon = scope:actor
+			}
 		}
 	}
 
 	option = { # Candidate 4
 		name = wastelands.0200.d
 		trigger = { exists = scope:fourth_candidate }
-		lotr_delete_settlers_train_effect = yes
-		scope:fourth_candidate = { 
-			save_scope_as = actor
-			lotr_laamp_colonisation_effect = yes
-		}
-		send_interface_toast = {
-			type = event_toast_effect_neutral
-			title = wastelands.0200.d.tt
-			left_icon = scope:actor
+		if = {
+			limit = { root.location.county = { wpc_colon_guard = { RULER = root } } }
+			lotr_delete_settlers_train_effect = yes
+			scope:fourth_candidate = {
+				save_scope_as = actor
+				lotr_laamp_colonisation_effect = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = wastelands.0200.d.tt
+				left_icon = scope:actor
+			}
 		}
 	}
 
 	option = { # Candidate 5
 		name = wastelands.0200.e
 		trigger = { exists = scope:fifth_candidate }
-		lotr_delete_settlers_train_effect = yes
-		scope:fifth_candidate = { 
-			save_scope_as = actor
-			lotr_laamp_colonisation_effect = yes
-		}
-		send_interface_toast = {
-			type = event_toast_effect_neutral
-			title = wastelands.0200.e.tt
-			left_icon = scope:actor
+		if = {
+			limit = { root.location.county = { wpc_colon_guard = { RULER = root } } }
+			lotr_delete_settlers_train_effect = yes
+			scope:fifth_candidate = {
+				save_scope_as = actor
+				lotr_laamp_colonisation_effect = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = wastelands.0200.e.tt
+				left_icon = scope:actor
+			}
 		}
 	}
 	
