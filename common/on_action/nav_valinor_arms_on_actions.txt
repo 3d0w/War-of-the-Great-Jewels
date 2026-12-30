@@ -1,0 +1,15 @@
+﻿on_game_start_after_lobby = {
+	on_actions = { nav_valinor_arms_start }
+}
+
+nav_valinor_arms_start = {
+	effect = { nav_game_start = yes }
+}
+
+yearly_global_pulse = {
+	on_actions = { nav_valinor_arms_yearly }
+}
+
+nav_valinor_arms_yearly = {
+	effect = { nav_yearly = yes }
+}

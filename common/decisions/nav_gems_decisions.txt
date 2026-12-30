@@ -1,0 +1,94 @@
+﻿# Gems of the Noldor (generated).
+nav_break_up_gems_decision = {
+	picture = { reference = gfx/interface/illustrations/decisions/decision_misc.dds }
+	desc = nav_break_up_gems_decision_desc
+	selection_tooltip = nav_break_up_gems_decision_tooltip
+	confirm_text = nav_break_up_gems_decision_confirm
+	cooldown = { years = 2 }
+
+	is_shown = { any_character_artifact = { has_variable = nav_gem } }
+	is_valid = {
+		custom_tooltip = {
+			text = nav_break_up_gems_decision_wait
+			OR = {
+				NOT = { exists = var:nav_gems_year }      # an heir: the wait was the first bearer's
+				current_year >= { value = var:nav_gems_year add = 2 }
+			}
+		}
+	}
+	is_valid_showing_failures_only = { is_imprisoned = no }
+
+	effect = {
+		custom_tooltip = nav_break_up_gems_decision_effect
+		hidden_effect = {
+			# an unworn gem goes first
+			if = {
+				limit = { any_character_artifact = { has_variable = nav_gem is_equipped = no } }
+				random_character_artifact = { limit = { has_variable = nav_gem is_equipped = no } destroy_artifact = this }
+			}
+			else = {
+				random_character_artifact = { limit = { has_variable = nav_gem } destroy_artifact = this }
+			}
+		}
+		if = {
+			limit = { is_ai = yes }
+			add_long_term_gold = 500
+		}
+		else = { add_gold = 500 }
+	}
+
+	# The AI parts with gems only to raise a great work it cannot otherwise afford.
+	ai_check_interval = 12
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 100
+			gold < 500
+			any_held_title = {
+				tier = tier_barony
+				title_province = { has_special_building_slot = yes has_special_building = no }
+			}
+		}
+	}
+}
+
+# Spare arms of Valinor go to those who have none.
+nav_share_arms_decision = {
+	picture = { reference = gfx/interface/illustrations/decisions/decision_recruitment.dds }
+	desc = nav_share_arms_decision_desc
+	selection_tooltip = nav_share_arms_decision_tooltip
+	confirm_text = nav_share_arms_decision_confirm
+	cooldown = { years = 1 }
+
+	# A real surplus: three spare pieces of any kind, or two for the same slot.
+	is_shown = {
+		OR = {
+			any_character_artifact = { count >= 3 nav_is_spare_arms = yes }
+			any_character_artifact = { count >= 2 nav_is_spare_arms = yes artifact_slot_type = primary_armament }
+			any_character_artifact = { count >= 2 nav_is_spare_arms = yes artifact_slot_type = armor }
+			any_character_artifact = { count >= 2 nav_is_spare_arms = yes artifact_slot_type = helmet }
+		}
+	}
+	is_valid_showing_failures_only = { is_imprisoned = no }
+
+	effect = {
+		custom_tooltip = nav_share_arms_decision_effect
+		hidden_effect = {
+			save_scope_as = nav_giver
+			nav_share_slot = { SLOT = primary_armament }
+			nav_share_slot = { SLOT = armor }
+			nav_share_slot = { SLOT = helmet }
+		}
+	}
+
+	ai_check_interval = 60
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 100
+			any_knight = { NOT = { any_character_artifact = { artifact_slot_type = primary_armament } } }
+		}
+	}
+}

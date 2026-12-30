@@ -1,0 +1,74 @@
+﻿nav_feanorian_sword = {
+	icon = "artifact_celebrimbor_sword_sow.dds"
+	asset = noldor_sword_01_portrait_entity
+}
+
+nav_silver_sword = {
+	icon = "silver_sword.dds"
+	asset = elven_sword_01_portrait_entity
+}
+
+nav_bow = {
+	icon = "artifact_noldor_bow.dds"
+	asset = ep2_long_bow_01_a_portrait_entity
+}
+
+nav_armor_feanorian = {
+	icon = "artifact_lordly_noldor_armor.dds"
+	asset = { trigger = { is_male = yes } reference = m_clothes_noldor_war_feanorian_entity }
+	asset = { trigger = { is_female = yes } reference = f_clothes_noldor_war_feanorian_entity }
+}
+
+nav_armor_celebrimbor = {
+	icon = "artifact_celebrimbor_armor_sow.dds"
+	asset = { trigger = { is_male = yes } reference = m_clothes_noldor_war_feanorian_entity }
+	asset = { trigger = { is_female = yes } reference = f_clothes_noldor_war_feanorian_entity }
+}
+
+nav_armor_high_king = {
+	icon = "artifact_rivendell_armor.dds"
+	asset = { trigger = { is_male = yes } reference = m_clothes_noldor_war_high_king_entity }
+	asset = { trigger = { is_female = yes } reference = f_clothes_noldor_war_high_king_entity }
+}
+
+nav_armor_silver = {
+	icon = "artifact_rivendell_armor.dds"
+	asset = { trigger = { is_male = yes } reference = m_clothes_noldor_war_coa_silver_entity }
+	asset = { trigger = { is_female = yes } reference = f_clothes_noldor_war_coa_silver_entity }
+}
+
+nav_armor_fountain = {
+	icon = "artifact_fountain_guard_armor.dds"
+	asset = { trigger = { is_male = yes } reference = m_clothes_noldor_war_coa_silver_entity }
+	asset = { trigger = { is_female = yes } reference = f_clothes_noldor_war_coa_silver_entity }
+}
+
+nav_armor_golden = {
+	icon = "artifact_lordly_noldor_armor.dds"
+	asset = { trigger = { is_male = yes } reference = m_clothes_noldor_war_golden_entity }
+	asset = { trigger = { is_female = yes } reference = f_clothes_noldor_war_golden_entity }
+}
+
+nav_armor_valinor = {
+	icon = "artifact_noldor_armor.dds"
+	asset = { trigger = { is_male = yes } reference = m_clothes_noldor_war_valinor_entity }
+	asset = { trigger = { is_female = yes } reference = f_clothes_noldor_war_valinor_entity }
+}
+
+nav_helm_high_king = {
+	icon = "artifact_rivendell_helm.dds"
+	asset = { trigger = { is_male = yes } reference = male_headgear_elven_war_05_entity }
+	asset = { trigger = { is_female = yes } reference = female_headgear_elven_war_05_entity }
+}
+
+nav_helm_silver = {
+	icon = "artifact_rivendell_helm.dds"
+	asset = { trigger = { is_male = yes } reference = male_headgear_elven_war_04_entity }
+	asset = { trigger = { is_female = yes } reference = female_headgear_elven_war_04_entity }
+}
+
+nav_helm_fountain = {
+	icon = "artifact_fountain_guard_helm.dds"
+	asset = { trigger = { is_male = yes } reference = male_headgear_elven_war_06_entity }
+	asset = { trigger = { is_female = yes } reference = female_headgear_elven_war_06_entity }
+}

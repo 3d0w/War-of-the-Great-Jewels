@@ -1,0 +1,3 @@
+﻿on_game_start_after_lobby = { on_actions = { nav_gems_pulse } }
+yearly_global_pulse = { on_actions = { nav_gems_pulse } }
+nav_gems_pulse = { effect = { nav_give_gems = yes } }
