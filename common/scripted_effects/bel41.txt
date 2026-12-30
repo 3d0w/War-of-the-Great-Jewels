@@ -30,7 +30,7 @@ bel41_count_regiment = {
 }
 bel41_dormant = {
  if = { limit = { NOT = { has_character_flag = bel41_$KIND$_seen } }
-  set_variable = { name = bel41_native value = "number_maa_soldiers_of_type($UNIT$)" }
+  set_variable = { name = bel41_native value = bel_maa_count_$UNIT$ }
   every_maa_regiment = { limit = { is_personal_maa_regiment = yes is_maa_type = $UNIT$ }
    save_scope_value_as = { name = bel41_personal value = maa_current_troops_count }
    scope:bel41_lord = { change_variable = { name = bel41_native subtract = scope:bel41_personal } }

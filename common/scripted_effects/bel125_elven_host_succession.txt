@@ -187,7 +187,7 @@ bel126_measure = {
    var:bel126_issue_$UNIT$ > 0
    NOR = { has_character_flag = bel126_has_live_handle has_character_flag = bel126_mixed_host has_character_flag = bel126_war_copies }
   }
-  set_variable = { name = bel126_native value = "number_maa_soldiers_of_type($UNIT$)" }
+  set_variable = { name = bel126_native value = bel_maa_count_$UNIT$ }
   every_in_list = {
    list = bel126_non_event
    limit = { is_maa_type = $UNIT$ }
