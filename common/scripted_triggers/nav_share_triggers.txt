@@ -1,0 +1,5 @@
+﻿# The unnamed arms of Valinor, lying unused in someone's keeping.
+nav_is_spare_arms = {
+	is_equipped = no
+	OR = { has_variable = nav_host_bow has_variable = nav_host_sword has_variable = nav_host_spear has_variable = nav_host_dagger has_variable = nav_host_mail has_variable = nav_host_helm has_variable = nav_spare_sword }
+}

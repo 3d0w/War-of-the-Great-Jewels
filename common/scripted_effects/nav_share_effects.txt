@@ -1,0 +1,30 @@
+﻿# Hands each spare piece for one slot to someone who has nothing there: a knight first, then a friend or close kin at court.
+nav_share_slot = {
+	every_character_artifact = {
+		limit = { nav_is_spare_arms = yes artifact_slot_type = $SLOT$ }
+		scope:nav_giver = {
+			random_knight = {
+				limit = { is_adult = yes is_imprisoned = no NOT = { any_character_artifact = { artifact_slot_type = $SLOT$ } } }
+				save_scope_as = nav_taker
+			}
+			if = {
+				limit = { NOT = { exists = scope:nav_taker } }
+				random_courtier = {
+					limit = {
+						is_adult = yes is_imprisoned = no
+						OR = { has_relation_friend = scope:nav_giver is_close_family_of = scope:nav_giver }
+						NOT = { any_character_artifact = { artifact_slot_type = $SLOT$ } }
+					}
+					save_scope_as = nav_taker
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:nav_taker }
+			set_owner = scope:nav_taker
+			equip_artifact_to_owner_replace = yes
+			scope:nav_taker = { add_opinion = { target = scope:nav_giver modifier = nav_given_arms_opinion } }
+			clear_saved_scope = nav_taker
+		}
+	}
+}

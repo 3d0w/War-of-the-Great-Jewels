@@ -1,0 +1,49 @@
+﻿# Gems of the Noldor (generated).
+nav_make_gem = {
+	save_scope_as = nav_owner
+	set_artifact_rarity_illustrious = yes
+	create_artifact = {
+		name = nav_gem_$KIND$_name
+		description = nav_gem_desc
+		creator = scope:nav_owner
+		type = miscellaneous
+		visuals = $KIND$
+		wealth = scope:wealth
+		quality = scope:quality
+		modifier = nav_gem_modifier
+		decaying = no
+		save_scope_as = nav_made
+	}
+	scope:nav_made ?= {
+		set_variable = nav_gem
+		set_variable = elven
+	}
+}
+
+nav_give_gems = {
+	every_ruler = {
+		limit = {
+			culture = culture:noldor
+			NOT = { has_character_flag = nav_gems_given }
+			OR = { has_character_flag = belalpha18_noldor_exile is_in_valinor = no }
+		}
+		add_character_flag = nav_gems_given
+		set_variable = { name = nav_gems_year value = current_year }
+		if = {
+			# Feanor's hoard lay in Formenos, and Morgoth took it all. One casket was not in the vault.
+			limit = { this = character:lineoffinwe3 }
+			nav_make_gem = { KIND = elven_gems }
+		}
+		else_if = {
+			# His sons' treasure lay there too, but each had something about him when the vault was broken.
+			limit = { OR = { this = character:lineoffeanor1 this = character:lineoffeanor2 this = character:lineoffeanor3 this = character:lineoffeanor4 this = character:lineoffeanor6 this = character:lineoffeanor8 this = character:lineoffeanor9 } }
+			nav_make_gem = { KIND = sapphire } nav_make_gem = { KIND = ruby }
+		}
+		else = {
+			nav_make_gem = { KIND = diamond } nav_make_gem = { KIND = sapphire }
+			if = { limit = { highest_held_title_tier >= tier_duchy } nav_make_gem = { KIND = emerald } }
+			if = { limit = { highest_held_title_tier >= tier_kingdom } nav_make_gem = { KIND = ruby } nav_make_gem = { KIND = elven_gems } }
+			if = { limit = { highest_held_title_tier >= tier_empire } nav_make_gem = { KIND = diamond } }
+		}
+	}
+}
