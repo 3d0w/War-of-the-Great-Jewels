@@ -1,0 +1,52 @@
+namespace = mkp_morgoth_ransom
+
+# The ransom was paid and nobody came out.
+mkp_morgoth_ransom.1 = {
+	type = letter_event
+	opening = mkp_morgoth_ransom.1.opening
+	desc = mkp_morgoth_ransom.1.desc
+	sender = { character = scope:imprisoner animation = schadenfreude }
+	trigger = { exists = scope:imprisoner exists = scope:prisoner scope:prisoner = { is_alive = yes is_imprisoned = yes } }
+	option = {
+		name = mkp_morgoth_ransom.1.a
+		add_stress = medium_stress_gain
+		set_artifact_rarity_common = yes
+		if = {
+			limit = { NOT = { has_variable = mkp_morgoth_ransoms_paid } }
+			set_variable = { name = mkp_morgoth_ransoms_paid value = 0 }
+		}
+		change_variable = { name = mkp_morgoth_ransoms_paid add = 1 }
+		if = { # the third time, he sells them a bridge
+			limit = { var:mkp_morgoth_ransoms_paid = 3 }
+			create_artifact = {
+				name = mkp_morgoth_bridge_name
+				description = mkp_morgoth_bridge_desc
+				creator = scope:imprisoner
+				type = miscellaneous
+				visuals = trinket_icon
+				wealth = scope:wealth
+				quality = scope:quality
+				modifier = mkp_morgoth_bridge_modifier
+				decaying = no
+			}
+		}
+		else_if = { # after that he sends nothing: he has begun to wonder who is robbing whom
+			limit = { var:mkp_morgoth_ransoms_paid < 3 }
+			create_artifact = {
+				name = mkp_morgoth_quittance_name
+				description = mkp_morgoth_quittance_desc
+				creator = scope:imprisoner
+				type = miscellaneous
+				visuals = scroll
+				wealth = scope:wealth
+				quality = scope:quality
+				modifier = mkp_morgoth_quittance_modifier
+				decaying = no
+			}
+		}
+		if = {
+			limit = { scope:prisoner != root }
+			reverse_add_opinion = { target = scope:prisoner modifier = mkp_morgoth_ransom_tried_opinion }
+		}
+	}
+}

@@ -1,0 +1,25 @@
+# Morgoth offers ransom for the Elves he holds, and takes it when it is offered. He does not keep the bargain.
+# The interaction shows what any ransom shows: nothing here warns the payer.
+mkp_morgoth_ransom_effect = {
+	if = {
+		limit = {
+			scope:imprisoner ?= { mkp_morgoth_is_gaoler = yes }
+			scope:prisoner ?= { is_elf = yes }
+		}
+		show_as_tooltip = { ransom_interaction_effect = yes }
+		hidden_effect = {
+			scope:payer ?= {
+				if = {
+					limit = { exists = scope:ransom_saved_gold_value OR = { exists = scope:current_gold exists = scope:extortionate_current_gold } }
+					pay_short_term_gold = { gold = scope:ransom_saved_gold_value target = scope:imprisoner }
+				}
+				else_if = {
+					limit = { NOR = { scope:favor ?= yes scope:hook ?= yes scope:influence_send_option ?= yes scope:herd_send_option ?= yes } }
+					pay_short_term_gold = { gold = scope:prisoner.ransom_cost_value target = scope:imprisoner }
+				}
+				trigger_event = { id = mkp_morgoth_ransom.1 days = { 6 12 } }
+			}
+		}
+	}
+	else = { ransom_interaction_effect = yes }
+}

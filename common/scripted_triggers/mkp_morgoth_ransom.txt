@@ -1,0 +1,16 @@
+# Morgoth, or anyone who holds prisoners in his realm.
+mkp_morgoth_is_gaoler = {
+	OR = {
+		this = character:bel26_melkor
+		top_liege ?= character:bel26_melkor
+		liege ?= character:bel26_melkor
+	}
+}
+# True when the ransom being arranged is for an Elf held in the realm of Morgoth.
+mkp_morgoth_holds_this_elf = {
+	OR = {
+		scope:actor ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } }
+		scope:recipient ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } }
+		scope:secondary_recipient ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } }
+	}
+}
