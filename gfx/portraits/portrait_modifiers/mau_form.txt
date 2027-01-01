@@ -1,0 +1,60 @@
+﻿# Those who put on a body for love of the Children wear it as Melian does: tall, and unaging.
+
+mau_stature = {
+	usage = game
+	selection_behavior = max
+	priority = 3
+
+	mau_stature_made = {
+		dna_modifiers = {
+			morph = {
+				mode = replace
+				gene = gene_height
+				template = normal_height
+				value = 0.78
+			}
+			morph = {
+				mode = replace
+				gene = gene_age
+				template = no_aging
+				value = 0.12
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_made
+				exists = this
+			}
+		}
+	}
+}
+
+mau_tresses = {
+	usage = game
+	selection_behavior = max
+	priority = 3
+
+	mau_tresses_made = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp2_iberian_muslim_02
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_made
+				is_female = yes
+			}
+		}
+	}
+}

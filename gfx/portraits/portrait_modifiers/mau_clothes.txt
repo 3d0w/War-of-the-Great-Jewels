@@ -1,0 +1,71 @@
+﻿mau_raiment = {
+	usage = game
+	selection_behavior = max
+	priority = 3
+
+	mau_raiment_bright = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = noldor_high_clothes
+				accessory = female_clothes_secular_crownlands_dress_galadriel
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_made
+				is_female = yes
+				faith_is_evil = no
+			}
+		}
+	}
+
+	mau_raiment_dark = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = sindar_high_clothes
+				accessory = female_clothes_sindar_nobility_02_high
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_made
+				is_female = yes
+				faith_is_evil = yes
+			}
+		}
+	}
+
+	mau_raiment_lord = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = sindar_high_clothes
+				accessory = male_clothes_sindar_nobility_02_high
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_made
+				is_female = no
+				exists = this
+			}
+		}
+	}
+}

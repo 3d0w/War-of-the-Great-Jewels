@@ -1,0 +1,15 @@
+﻿mau_exalted_group = {
+	mau_exalted = {
+		traits = { mau_exalted }
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_height
+					template = normal_height
+					value = 0.12
+				}
+			}
+		}
+	}
+}

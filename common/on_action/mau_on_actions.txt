@@ -1,0 +1,111 @@
+﻿on_birthday = { on_actions = { mau_birthday mau_keepsake } }
+quarterly_playable_pulse = { on_actions = { mau_birthday } }
+random_yearly_playable_pulse = { on_actions = { mau_yearly } }
+on_death = { on_actions = { mau_bereft } }
+
+# When the one they wed dies, the Maia does not stay. The good depart into the West exactly as Melian
+# does in War of the Great Jewels (same trait, memory and court); the fallen go back to their master.
+mau_bereft = {
+	trigger = { exists = var:mau_spouse }
+	effect = {
+		save_scope_as = mau_dead
+		var:mau_spouse = {
+			if = {
+				limit = { is_alive = yes faith_is_evil = no }
+				save_scope_as = mau_maia
+				if = {
+					limit = { NOT = { has_trait = sailed_west } }
+					add_trait = sailed_west
+					set_variable = { name = sailed_west_date value = current_year }
+					create_character_memory = { type = sailed_west_memory }
+				}
+				if = { limit = { is_imprisoned = yes } release_from_prison = yes }
+				if = { limit = { is_ruler = yes } depose = yes }
+				if = {
+					limit = { character:lineofingwe2 ?= { is_alive = yes is_ruler = yes } NOT = { employer ?= character:lineofingwe2 } }
+					set_employer = character:lineofingwe2
+				}
+				scope:mau_dead.player_heir ?= { trigger_event = { id = mau.910 days = 3 } }
+			}
+			else_if = {
+				limit = { is_alive = yes has_character_flag = mau_made character:lineofsauron ?= { is_alive = yes is_ruler = yes } }
+				set_employer = character:lineofsauron
+			}
+		}
+	}
+}
+
+# A player who has made themselves ready for a story meets it on their next birthday. No dice.
+# (On the birthday so that landless camp leaders count too.) The AI never walks these paths.
+mau_birthday = {
+	trigger = { is_ai = no mau_free = yes NOT = { has_character_flag = mau_called } }
+	effect = {
+		if = {
+			limit = { mau_can_ilmare = yes  }
+			add_character_flag = { flag = mau_called days = 100 }
+			trigger_event = { id = mau.601 days = { 45 75 } }
+		}
+		else_if = {
+			limit = { mau_can_arien = yes location.county ?= title:c_valinor_2 }
+			add_character_flag = { flag = mau_called days = 100 }
+			trigger_event = { id = mau.101 days = { 45 75 } }
+		}
+		else_if = {
+			limit = { mau_can_eonwe = yes location.county ?= title:c_bel_naur_dur }
+			add_character_flag = { flag = mau_called days = 100 }
+			trigger_event = { id = mau.301 days = { 45 75 } }
+		}
+		else_if = {
+			limit = { mau_can_thuringwethil = yes location.county ?= title:c_bel_0059 }
+			add_character_flag = { flag = mau_called days = 100 }
+			trigger_event = { id = mau.401 days = { 45 75 } }
+		}
+		else_if = {
+			limit = { mau_can_mairon = yes  }
+			add_character_flag = { flag = mau_called days = 100 }
+			trigger_event = { id = mau.501 days = { 45 75 } }
+		}
+	}
+}
+
+# For one who turned away: the keepsake, once they have earned it.
+mau_keepsake = {
+	trigger = { is_ai = no OR = { has_character_flag = mau_craven_arien has_character_flag = mau_craven_tilion has_character_flag = mau_craven_eonwe has_character_flag = mau_craven_thuringwethil has_character_flag = mau_craven_mairon has_character_flag = mau_craven_ilmare } }
+	effect = {
+		if = {
+			limit = { has_character_flag = mau_craven_arien OR = { has_trait = blind learning >= 24 } }
+			trigger_event = { id = mau.105 days = { 100 140 } }
+		}
+		if = {
+			limit = { has_character_flag = mau_craven_tilion prowess >= 30 }
+			trigger_event = { id = mau.205 days = { 100 140 } }
+		}
+		if = {
+			limit = { has_character_flag = mau_craven_eonwe martial >= 26 }
+			trigger_event = { id = mau.305 days = { 100 140 } }
+		}
+		if = {
+			limit = { has_character_flag = mau_craven_thuringwethil intrigue >= 26 }
+			trigger_event = { id = mau.405 days = { 100 140 } }
+		}
+		if = {
+			limit = { has_character_flag = mau_craven_mairon stewardship >= 28 }
+			trigger_event = { id = mau.505 days = { 100 140 } }
+		}
+		if = {
+			limit = { has_character_flag = mau_craven_ilmare OR = { learning >= 22 diplomacy >= 22 } }
+			trigger_event = { id = mau.605 days = { 100 140 } }
+		}
+	}
+}
+
+# The one chance meeting, for any ruler, player or not: about 1 year in 500 for those who qualify.
+mau_yearly = {
+	trigger = { mau_free = yes mau_can_tilion = yes NOT = { has_character_flag = mau_called } }
+	effect = {
+		random_list = {
+			1 = { add_character_flag = { flag = mau_called days = 220 } trigger_event = { id = mau.201 days = { 1 200 } } }
+			499 = { }
+		}
+	}
+}

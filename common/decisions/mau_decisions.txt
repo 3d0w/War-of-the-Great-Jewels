@@ -1,0 +1,121 @@
+﻿# Asked once, as the Elves ask it. It is not always granted.
+mau_child_decision = {
+	title = mau_child_decision
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_elf_love.dds" }
+	desc = mau_child_decision_desc
+	selection_tooltip = mau_child_decision_tooltip
+	confirm_text = mau_child_decision_confirm
+	decision_group_type = realms_in_exile_minor
+	ai_check_interval = 60
+	ai_potential = { exists = var:mau_spouse }
+	ai_will_do = { base = 100 }
+	is_shown = {
+		exists = var:mau_spouse
+		exists = var:mau_child_chance
+		NOT = { has_character_flag = mau_child_asked }
+		var:mau_spouse = { is_alive = yes is_spouse_of = root }
+		sex_opposite_of = var:mau_spouse
+	}
+	is_valid = {
+		stress_level < 1
+		is_at_war = no
+		NOT = { has_trait = mau_entranced }
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+	}
+	effect = {
+		custom_tooltip = mau_child_decision_effect
+		add_character_flag = mau_child_asked
+		hidden_effect = {
+			random_list = {
+				0 = {
+					modifier = { add = var:mau_child_chance }
+					trigger_event = { id = mau.900 days = { 300 700 } }
+				}
+				100 = {
+					modifier = { add = { value = var:mau_child_chance multiply = -1 } }
+					trigger_event = { id = mau.903 days = { 500 900 } }
+				}
+			}
+		}
+	}
+}
+
+# The blood of the Ainur sings. As Luthien did from Hirilorn, and before the gate of the Isle of Werewolves.
+mau_song_of_sleep_decision = {
+	title = mau_song_of_sleep_decision
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_elf_love.dds" }
+	desc = mau_song_of_sleep_decision_desc
+	selection_tooltip = mau_song_of_sleep_decision_tooltip
+	confirm_text = mau_song_of_sleep_decision_confirm
+	decision_group_type = realms_in_exile_minor
+	cooldown = { years = 10 }
+	ai_check_interval = 12
+	ai_potential = { has_trait = mau_maia_born is_imprisoned = yes }
+	ai_will_do = { base = 100 }
+	is_shown = { has_trait = mau_maia_born is_imprisoned = yes }
+	is_valid = { is_adult = yes NOT = { has_trait = incapable } }
+	effect = {
+		custom_tooltip = mau_song_of_sleep_decision_effect
+		hidden_effect = {
+			random_list = {
+				30 = {
+					modifier = { add = { value = learning multiply = 2 } }
+					modifier = { add = diplomacy }
+					release_from_prison = yes
+					trigger_event = mau.921
+				}
+				40 = {
+					if = { limit = { NOT = { is_in_prison_type = dungeon } } change_prison_type = dungeon }
+					trigger_event = mau.922
+				}
+			}
+		}
+	}
+}
+
+mau_song_of_rescue_decision = {
+	title = mau_song_of_rescue_decision
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_elf_love.dds" }
+	desc = mau_song_of_rescue_decision_desc
+	selection_tooltip = mau_song_of_rescue_decision_tooltip
+	confirm_text = mau_song_of_rescue_decision_confirm
+	decision_group_type = realms_in_exile_minor
+	cooldown = { years = 10 }
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+	is_shown = {
+		has_trait = mau_maia_born
+		is_imprisoned = no
+		OR = {
+			any_spouse = { is_imprisoned = yes NOT = { imprisoner = root } }
+			any_relation = { type = soulmate is_imprisoned = yes NOT = { imprisoner = root } }
+			any_relation = { type = lover is_imprisoned = yes NOT = { imprisoner = root } }
+		}
+	}
+	is_valid = { is_adult = yes is_available_adult = yes }
+	effect = {
+		custom_tooltip = mau_song_of_rescue_decision_effect
+		hidden_effect = {
+			random_relation = { type = lover limit = { is_imprisoned = yes NOT = { imprisoner = root } } save_scope_as = mau_captive }
+			random_relation = { type = soulmate limit = { is_imprisoned = yes NOT = { imprisoner = root } } save_scope_as = mau_captive }
+			random_spouse = { limit = { is_imprisoned = yes NOT = { imprisoner = root } } save_scope_as = mau_captive }
+			scope:mau_captive.imprisoner = { save_scope_as = mau_jailer }
+			random_list = {
+				25 = {
+					modifier = { add = { value = learning multiply = 2 } }
+					modifier = { add = diplomacy }
+					scope:mau_captive = { release_from_prison = yes }
+					trigger_event = mau.923
+				}
+				45 = {
+					scope:mau_jailer = { imprison = { target = root type = dungeon } }
+					trigger_event = mau.924
+				}
+			}
+		}
+	}
+}

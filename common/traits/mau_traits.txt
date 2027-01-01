@@ -1,0 +1,40 @@
+﻿# The trance. Incapacitating: a ruler so held is given a regent until they wake.
+mau_entranced = {
+	icon = maia.dds
+	category = fame
+	shown_in_ruler_designer = no
+	incapacitating = yes
+	disables_combat_leadership = yes
+	stewardship = -4
+	martial = -4
+	diplomacy = -2
+	ai_energy = -100
+}
+
+# Borne by the child of a Maia and one of the Children of Iluvatar, and sometimes by their heirs.
+mau_maia_born = {
+	icon = maia.dds
+	category = health
+	good = yes
+	shown_in_ruler_designer = no
+	inherit_chance = 25
+	diplomacy = 2
+	learning = 2
+	prowess = 3
+	health = 0.5
+	attraction_opinion = 10
+}
+
+# One who has wed a Maia and come out of the trance changed, as Elwe did.
+mau_exalted = {
+	icon = maia.dds
+	category = fame
+	good = yes
+	shown_in_ruler_designer = no
+	diplomacy = 3
+	prowess = 4
+	health = 0.5
+	attraction_opinion = 10
+	vassal_opinion = 5
+	monthly_prestige = 0.5
+}
