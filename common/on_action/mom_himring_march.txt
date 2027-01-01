@@ -1,0 +1,5 @@
+on_game_start_after_lobby = { on_actions = { mom_himring_pulse } }
+yearly_global_pulse = { on_actions = { mom_himring_pulse } }
+on_vassal_gained = { on_actions = { mom_himring_pulse } }
+on_title_gain = { on_actions = { mom_himring_pulse } }
+mom_himring_pulse = { effect = { mom_himring_name = yes } }
