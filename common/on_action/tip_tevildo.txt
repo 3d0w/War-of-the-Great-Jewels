@@ -1,0 +1,30 @@
+# Tevildo keeps his master's kitchens. He goes to Morgoth's court at the start, or to Sauron's if Morgoth is not
+# there to keep one. In 5468 (F.A. 465) Huan has him by the throat and he gives up the collar of gold.
+on_game_start_after_lobby = { on_actions = { tip_tevildo_arrives } }
+yearly_global_pulse = { on_actions = { tip_tevildo_arrives tip_tevildo_humbled } }
+tip_tevildo_arrives = {
+	trigger = { character:tip_tevildo ?= { is_alive = yes is_ruler = no is_imprisoned = no OR = { NOT = { exists = liege } AND = { character:bel26_melkor ?= { is_alive = yes is_ruler = yes } NOT = { is_courtier_of = character:bel26_melkor } } } } }
+	effect = {
+		if = {
+			limit = { character:bel26_melkor ?= { is_alive = yes is_ruler = yes } }
+			character:bel26_melkor = { add_courtier = character:tip_tevildo }
+		}
+		else_if = {
+			limit = { character:lineofsauron ?= { is_alive = yes is_ruler = yes } }
+			character:lineofsauron = { add_courtier = character:tip_tevildo }
+		}
+		else_if = {
+			limit = { character:tip_tevildo = { NOT = { exists = liege } } }
+			random_ruler = { limit = { is_landed = yes faith = character:tip_tevildo.faith } add_courtier = character:tip_tevildo }
+		}
+	}
+}
+tip_tevildo_humbled = {
+	trigger = { current_year >= 5468 character:tip_tevildo ?= { is_alive = yes has_character_modifier = tip_tevildo_collar_modifier } }
+	effect = {
+		character:tip_tevildo = {
+			remove_character_modifier = tip_tevildo_collar_modifier
+			add_character_modifier = tip_tevildo_humbled_modifier
+		}
+	}
+}

@@ -1,0 +1,31 @@
+# Tevildo, Prince of Cats: a fay of Melko's following in the Tale of Tinuviel, here a person of the game and not
+# only a rumour in its events. He is moved to his master's court when the game starts (see the on_action).
+tip_tevildo = {
+	name = "Tevildo"
+	culture = maiar_fallen
+	religion = lidless_eye
+	sexuality = asexual
+	trait = arrogant
+	trait = lazy
+	trait = gluttonous
+	trait = callous
+	trait = maiar
+	trait = education_intrigue_3
+	disallow_random_traits = yes
+	diplomacy = 6
+	martial = 8
+	stewardship = 11
+	intrigue = 18
+	learning = 9
+	prowess = 24
+	1.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = ai_immune_to_mental_breaks
+			add_character_flag = immune_to_disease
+			add_character_flag = do_not_generate_starting_family
+			give_nickname = nick_tip_prince_of_cats
+			add_character_modifier = tip_tevildo_collar_modifier
+		}
+	}
+}
