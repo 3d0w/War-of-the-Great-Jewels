@@ -1,1 +1,7 @@
 *.tga filter=lfs diff=lfs merge=lfs -text
+
+# Script and localization are kept byte-for-byte as committed (some files are CRLF, some LF; the game reads both).
+*.txt -text
+*.yml -text
+*.gui -text
+*.mod -text
