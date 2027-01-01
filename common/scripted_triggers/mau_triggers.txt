@@ -1,0 +1,82 @@
+﻿# Who may be drawn into one of the stories at all. Cheap tests only: this runs once a year per ruler.
+mau_unoccupied = {
+	is_at_war = no
+	is_imprisoned = no
+	is_incapable = no
+	NOT = { exists = involved_activity }
+	NOT = { is_travelling = yes }
+	NOT = { any_owned_story = { always = yes } }
+	NOT = { is_commanding_army = yes }
+}
+
+mau_free = {
+	is_adult = yes
+	is_married = no
+	is_betrothed = no
+	is_imprisoned = no
+	NOT = { has_character_flag = mau_story }
+	NOT = { has_trait = maiar }
+	OR = { is_elf = yes is_human = yes }
+}
+
+mau_can_arien = {
+	NOT = { has_global_variable = mau_arien_wed }
+	NOT = { has_character_flag = mau_tried_arien }
+	is_elf = yes
+	is_in_valinor = yes
+	current_year < 5003
+	NOT = { has_global_variable = bel_dark_trees_fallen }
+	is_attracted_to_women = yes
+	OR = { has_trait = lifestyle_gardener has_trait = lifestyle_herbalist this = character:lineoffinarfin4 this = character:lineoffeanor1 }
+}
+
+mau_can_tilion = {
+	NOT = { has_global_variable = mau_tilion_wed }
+	NOT = { has_character_flag = mau_tried_tilion }
+	is_elf = yes
+	is_in_valinor = yes
+	current_year < 5003
+	NOT = { has_global_variable = bel_dark_trees_fallen }
+	is_attracted_to_men = yes
+	OR = { has_trait = lifestyle_hunter this = character:lineoffeanor3 }
+}
+
+mau_can_eonwe = {
+	NOT = { has_global_variable = mau_eonwe_wed }
+	NOT = { has_character_flag = mau_tried_eonwe }
+	faith_is_good = yes
+	is_in_valinor = no
+	is_attracted_to_men = yes
+	OR = { AND = { has_trait = lifestyle_blademaster prowess >= 25 } this = character:lineoffingolfin1 }
+	character:lineofeonwe = { is_alive = yes is_married = no is_imprisoned = no }
+}
+
+mau_can_thuringwethil = {
+	NOT = { has_global_variable = mau_thuringwethil_wed }
+	NOT = { has_character_flag = mau_tried_thuringwethil }
+	is_in_valinor = no
+	is_attracted_to_women = yes
+	OR = { AND = { intrigue >= 16 any_secret = { always = yes } } this = character:lineoffingolfin6 }
+}
+
+mau_can_mairon = {
+	NOT = { has_global_variable = mau_mairon_wed }
+	NOT = { has_character_flag = mau_tried_mairon }
+	is_in_valinor = no
+	is_attracted_to_men = yes
+	OR = {
+		AND = { faith_is_evil = yes has_trait = diligent NOT = { has_trait = lazy } NOT = { has_trait = arbitrary } OR = { stewardship >= 18 learning >= 18 } }
+		this = character:lineoffeanor10
+	}
+	NOT = { this = character:lineofsauron }
+	character:lineofsauron = { is_alive = yes is_married = no is_imprisoned = no }
+}
+
+mau_can_ilmare = {
+	NOT = { has_global_variable = mau_ilmare_wed }
+	NOT = { has_character_flag = mau_tried_ilmare }
+	culture = culture:noldor
+	has_trait = twotreeslight
+	is_in_valinor = no
+	NOT = { any_equipped_character_artifact = { artifact_slot_type = primary_armament } }
+}

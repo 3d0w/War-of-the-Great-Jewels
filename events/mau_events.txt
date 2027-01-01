@@ -1,0 +1,1530 @@
+﻿namespace = mau
+
+# ---- arien ----
+mau.101 = {
+	type = character_event
+	title = mau.101.t
+	desc = mau.101.desc
+	theme = faith
+	left_portrait = { character = root animation = interested }
+	right_portrait = { character = scope:mau_maia animation = personality_honorable }
+	override_background = { reference = laurelin }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { mau_free = yes mau_can_arien = yes NOT = { has_character_flag = mau_seen_101 } }
+	immediate = {
+		add_character_flag = mau_seen_101
+		create_character = {
+			name = "Arien"
+			age = 25
+			gender = female
+			dynasty = none
+			culture = culture:maiar
+			faith = character:lineofeonwe.faith
+			location = root.location
+			trait = maiar
+			trait = beauty_good_3
+			trait = brave
+			trait = diligent
+			trait = chaste
+			save_scope_as = mau_maia
+		}
+		scope:mau_maia = { change_age = 4000 add_character_flag = mau_made add_character_flag = mau_look_arien set_sexuality = bisexual give_nickname = nick_mau_arien }
+		set_variable = { name = mau_pending value = scope:mau_maia }
+	}
+	option = {
+		name = mau.101.a
+		custom_tooltip = mau.meet.tt
+		custom_tooltip = mau.101.tt
+		add_character_flag = { flag = mau_story years = 1 }
+		add_character_modifier = { modifier = mau_courtship_modifier days = 120 }
+		if = {
+			limit = { exists = var:mau_pending }
+			start_scheme = { type = courting target_character = var:mau_pending }
+		}
+		trigger_event = { id = mau.102 days = { 30 120 } }
+		trigger_event = { id = mau.905 days = 125 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.101.b
+		custom_tooltip = mau.leave.tt
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending }
+		add_character_flag = mau_tried_arien
+		add_character_flag = mau_craven_arien
+		ai_chance = { base = 0 }
+	}
+}
+
+mau.102 = {
+	type = character_event
+	title = mau.102.t
+	desc = mau.102.desc
+	theme = faith
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:mau_maia animation = personality_bold }
+	override_background = { reference = laurelin }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { is_married = no NOT = { has_character_flag = mau_seen_102 } }
+	immediate = {
+		add_character_flag = mau_seen_102
+		add_character_flag = { flag = mau_met_again years = 3 }
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		if = {
+			limit = { exists = scope:mau_maia }
+			random_scheme = {
+				limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+				end_scheme = yes
+			}
+		}
+		remove_character_modifier = mau_courtship_modifier
+	}
+	option = {
+		name = mau.102.a
+		trigger = { OR = { has_trait = blind learning >= 20 } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.107
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.102.b
+		trigger = { OR = { has_trait = blind prowess >= 26 } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.107
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.trial.d
+		custom_tooltip = mau.leave.tt
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending }
+		add_character_flag = mau_tried_arien
+		add_character_flag = mau_craven_arien
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = mau.trial.c
+		random_list = {
+			50 = {
+				desc = mau.trial.win
+				modifier = { add = -50 }
+				modifier = { add = { value = learning multiply = 2 } }
+				modifier = { add = 200 has_trait = blind }
+				modifier = { add = 30 NOT = { any_equipped_character_artifact = { artifact_slot_type = armor } } }
+				trigger_event = mau.107
+			}
+			50 = { desc = mau.trial.lose trigger_event = mau.104 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+}
+
+mau.103 = {
+	type = character_event
+	title = mau.103.t
+	desc = mau.103.desc
+	window = fullscreen_event
+	theme = love
+	override_background = { reference = elven_situation_fullscreen }
+	left_portrait = { character = root animation = love }
+	right_portrait = { character = scope:mau_maia animation = love }
+	trigger = { is_married = no is_imprisoned = no NOT = { has_global_variable = mau_arien_wed } }
+	immediate = {
+		if = {
+			limit = { exists = var:mau_pending var:mau_pending = { is_alive = yes is_married = no } }
+			var:mau_pending = { save_scope_as = mau_maia }
+		}
+		else = {
+		create_character = {
+			name = "Arien"
+			age = 25
+			gender = female
+			dynasty = none
+			culture = culture:maiar
+			faith = character:lineofeonwe.faith
+			location = root.location
+			trait = maiar
+			trait = beauty_good_3
+			trait = brave
+			trait = diligent
+			trait = chaste
+			save_scope_as = mau_maia
+		}
+		scope:mau_maia = { change_age = 4000 add_character_flag = mau_made add_character_flag = mau_look_arien set_sexuality = bisexual give_nickname = nick_mau_arien }
+		}
+		remove_variable = mau_pending
+		random_scheme = {
+			limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+			end_scheme = yes
+		}
+		remove_character_modifier = mau_courtship_modifier
+		marry = scope:mau_maia
+		set_relation_soulmate = scope:mau_maia
+		if = { limit = { has_trait = mau_entranced } remove_trait = mau_entranced }
+		if = { limit = { NOT = { has_trait = mau_exalted } } add_trait = mau_exalted }
+		trigger_event = { id = mau.901 days = 3 }
+		scope:mau_maia = { add_character_flag = mau_wed }
+		set_variable = { name = mau_spouse value = scope:mau_maia }
+		add_character_flag = mau_story
+		add_character_modifier = mau_wed_arien_modifier
+		set_global_variable = { name = mau_arien_wed value = yes }
+		character:bel26_melkor = { if = { limit = { is_alive = yes } add_opinion = { target = root modifier = mau_coveted_opinion } } }
+		character:lineofeonwe = { if = { limit = { is_alive = yes } add_opinion = { target = root modifier = mau_unspoken_opinion } } }
+		set_variable = { name = mau_child_chance value = 60 }
+	}
+	option = { name = mau.103.a }
+}
+
+# The trance: as Elwe stood in Nan Elmoth. A season or a year of being no use to anyone, then the union.
+mau.106 = {
+	type = character_event
+	title = mau.trance.t
+	desc = mau.trance.desc
+	theme = faith
+	left_portrait = { character = root animation = stress }
+	right_portrait = { character = scope:mau_maia animation = love }
+	override_background = { reference = laurelin }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { NOT = { has_character_flag = mau_seen_106 } }
+	immediate = {
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		add_character_flag = mau_seen_106
+		add_character_flag = mau_story
+		add_trait = mau_entranced
+		trigger_event = { id = mau.103 days = { 200 400 } }
+		trigger_event = { id = mau.902 days = 430 }
+	}
+	option = { name = mau.trance.a custom_tooltip = mau.trance.tt }
+}
+
+# The trance waits for a quiet season: not in the middle of a war, a journey, a gathering or another tale.
+mau.107 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		add_character_flag = mau_story
+		if = { limit = { mau_unoccupied = yes } trigger_event = mau.106 }
+		else = { trigger_event = { id = mau.107 days = 30 } }
+	}
+}
+
+mau.105 = {
+	type = character_event
+	title = mau.105.t
+	desc = mau.105.desc
+	theme = faith
+	left_portrait = { character = root animation = admiration }
+	override_background = { reference = laurelin }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		remove_character_flag = mau_craven_arien
+		add_character_modifier = mau_gift_arien_modifier
+	}
+	option = { name = mau.105.a }
+}
+
+mau.104 = {
+	type = character_event
+	title = mau.104.t
+	desc = mau.104.desc
+	theme = faith
+	left_portrait = { character = root animation = sadness }
+	right_portrait = { character = scope:mau_maia animation = dismissal }
+	override_background = { reference = laurelin }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		add_character_flag = mau_tried_arien
+		random_list = {
+			20 = { trigger = { NOT = { has_trait = blind } } add_trait = blind }
+			80 = { add_stress = 40 add_piety = -150 }
+		}
+	}
+	option = { name = mau.104.a custom_tooltip = mau.lost.tt }
+	after = { if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending } }
+}
+
+# ---- tilion ----
+mau.201 = {
+	type = character_event
+	title = mau.201.t
+	desc = mau.201.desc
+	theme = hunting
+	left_portrait = { character = root animation = interested }
+	right_portrait = { character = scope:mau_maia animation = personality_honorable }
+	override_background = { reference = lorien_night }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { mau_free = yes mau_can_tilion = yes NOT = { has_character_flag = mau_seen_201 } }
+	immediate = {
+		add_character_flag = mau_seen_201
+		create_character = {
+			name = "Tilion"
+			age = 25
+			gender = male
+			dynasty = none
+			culture = culture:maiar
+			faith = character:lineofeonwe.faith
+			location = root.location
+			trait = maiar
+			trait = beauty_good_2
+			trait = brave
+			trait = fickle
+			trait = gregarious
+			save_scope_as = mau_maia
+		}
+		scope:mau_maia = { change_age = 4000 add_character_flag = mau_made add_character_flag = mau_look_tilion set_sexuality = bisexual give_nickname = nick_mau_tilion }
+		set_variable = { name = mau_pending value = scope:mau_maia }
+	}
+	option = {
+		name = mau.201.a
+		custom_tooltip = mau.meet.tt
+		custom_tooltip = mau.201.tt
+		add_character_flag = { flag = mau_story years = 1 }
+		add_character_modifier = { modifier = mau_courtship_modifier days = 120 }
+		if = {
+			limit = { exists = var:mau_pending }
+			start_scheme = { type = courting target_character = var:mau_pending }
+		}
+		trigger_event = { id = mau.202 days = { 30 120 } }
+		trigger_event = { id = mau.905 days = 125 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.201.b
+		custom_tooltip = mau.leave.tt
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending }
+		add_character_flag = mau_tried_tilion
+		add_character_flag = mau_craven_tilion
+		ai_chance = { base = 0 }
+	}
+}
+
+mau.202 = {
+	type = character_event
+	title = mau.202.t
+	desc = mau.202.desc
+	theme = hunting
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:mau_maia animation = personality_bold }
+	override_background = { reference = lorien_night }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { is_married = no NOT = { has_character_flag = mau_seen_202 } }
+	immediate = {
+		add_character_flag = mau_seen_202
+		add_character_flag = { flag = mau_met_again years = 3 }
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		if = {
+			limit = { exists = scope:mau_maia }
+			random_scheme = {
+				limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+				end_scheme = yes
+			}
+		}
+		remove_character_modifier = mau_courtship_modifier
+	}
+	option = {
+		name = mau.202.a
+		trigger = { prowess >= 28 }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.207
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.202.b
+		trigger = { OR = { diplomacy >= 20 AND = { diplomacy >= 12 has_global_variable = mau_arien_wed } } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.207
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.trial.d
+		custom_tooltip = mau.leave.tt
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending }
+		add_character_flag = mau_tried_tilion
+		add_character_flag = mau_craven_tilion
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = mau.trial.c
+		random_list = {
+			50 = {
+				desc = mau.trial.win
+				modifier = { add = -80 }
+				modifier = { add = { value = prowess multiply = 2 } }
+				modifier = { add = 30 has_global_variable = mau_arien_wed }
+				modifier = { add = 30 NOT = { any_equipped_character_artifact = { artifact_slot_type = armor } } }
+				trigger_event = mau.207
+			}
+			50 = { desc = mau.trial.lose trigger_event = mau.204 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+}
+
+mau.203 = {
+	type = character_event
+	title = mau.203.t
+	desc = mau.203.desc
+	window = fullscreen_event
+	theme = love
+	override_background = { reference = elven_situation_fullscreen }
+	left_portrait = { character = root animation = love }
+	right_portrait = { character = scope:mau_maia animation = love }
+	trigger = { is_married = no is_imprisoned = no NOT = { has_global_variable = mau_tilion_wed } }
+	immediate = {
+		if = {
+			limit = { exists = var:mau_pending var:mau_pending = { is_alive = yes is_married = no } }
+			var:mau_pending = { save_scope_as = mau_maia }
+		}
+		else = {
+		create_character = {
+			name = "Tilion"
+			age = 25
+			gender = male
+			dynasty = none
+			culture = culture:maiar
+			faith = character:lineofeonwe.faith
+			location = root.location
+			trait = maiar
+			trait = beauty_good_2
+			trait = brave
+			trait = fickle
+			trait = gregarious
+			save_scope_as = mau_maia
+		}
+		scope:mau_maia = { change_age = 4000 add_character_flag = mau_made add_character_flag = mau_look_tilion set_sexuality = bisexual give_nickname = nick_mau_tilion }
+		}
+		remove_variable = mau_pending
+		random_scheme = {
+			limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+			end_scheme = yes
+		}
+		remove_character_modifier = mau_courtship_modifier
+		marry = scope:mau_maia
+		set_relation_soulmate = scope:mau_maia
+		if = { limit = { has_trait = mau_entranced } remove_trait = mau_entranced }
+		if = { limit = { NOT = { has_trait = mau_exalted } } add_trait = mau_exalted }
+		trigger_event = { id = mau.901 days = 3 }
+		scope:mau_maia = { add_character_flag = mau_wed }
+		set_variable = { name = mau_spouse value = scope:mau_maia }
+		add_character_flag = mau_story
+		add_character_modifier = mau_wed_tilion_modifier
+		set_global_variable = { name = mau_tilion_wed value = yes }
+		
+		set_variable = { name = mau_child_chance value = 60 }
+	}
+	option = { name = mau.203.a }
+}
+
+# The trance: as Elwe stood in Nan Elmoth. A season or a year of being no use to anyone, then the union.
+mau.206 = {
+	type = character_event
+	title = mau.trance.t
+	desc = mau.trance.desc
+	theme = hunting
+	left_portrait = { character = root animation = stress }
+	right_portrait = { character = scope:mau_maia animation = love }
+	override_background = { reference = lorien_night }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { NOT = { has_character_flag = mau_seen_206 } }
+	immediate = {
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		add_character_flag = mau_seen_206
+		add_character_flag = mau_story
+		add_trait = mau_entranced
+		trigger_event = { id = mau.203 days = { 200 400 } }
+		trigger_event = { id = mau.902 days = 430 }
+	}
+	option = { name = mau.trance.a custom_tooltip = mau.trance.tt }
+}
+
+# The trance waits for a quiet season: not in the middle of a war, a journey, a gathering or another tale.
+mau.207 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		add_character_flag = mau_story
+		if = { limit = { mau_unoccupied = yes } trigger_event = mau.206 }
+		else = { trigger_event = { id = mau.207 days = 30 } }
+	}
+}
+
+mau.205 = {
+	type = character_event
+	title = mau.205.t
+	desc = mau.205.desc
+	theme = hunting
+	left_portrait = { character = root animation = admiration }
+	override_background = { reference = lorien_night }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		remove_character_flag = mau_craven_tilion
+		add_character_modifier = mau_gift_tilion_modifier
+	}
+	option = { name = mau.205.a }
+}
+
+mau.204 = {
+	type = character_event
+	title = mau.204.t
+	desc = mau.204.desc
+	theme = hunting
+	left_portrait = { character = root animation = sadness }
+	right_portrait = { character = scope:mau_maia animation = dismissal }
+	override_background = { reference = lorien_night }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		add_character_flag = mau_tried_tilion
+		add_prestige = -200
+		if = { limit = { NOT = { has_trait = wounded } } random = { chance = 30 add_trait = wounded_1 } }
+	}
+	option = { name = mau.204.a custom_tooltip = mau.lost.tt }
+	after = { if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending } }
+}
+
+# ---- eonwe ----
+mau.301 = {
+	type = character_event
+	title = mau.301.t
+	desc = mau.301.desc
+	theme = martial
+	left_portrait = { character = root animation = interested }
+	right_portrait = { character = character:lineofeonwe animation = personality_honorable }
+	override_background = { reference = flying_eagles }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { mau_free = yes mau_can_eonwe = yes NOT = { has_character_flag = mau_seen_301 } }
+	immediate = {
+		add_character_flag = mau_seen_301
+		character:lineofeonwe = { save_scope_as = mau_maia }
+	}
+	option = {
+		name = mau.301.a
+		custom_tooltip = mau.meet.tt
+		custom_tooltip = mau.301.tt
+		add_character_flag = { flag = mau_story years = 1 }
+		add_character_modifier = { modifier = mau_courtship_modifier days = 120 }
+		if = {
+			limit = { exists = var:mau_pending }
+			start_scheme = { type = courting target_character = var:mau_pending }
+		}
+		trigger_event = { id = mau.302 days = { 30 120 } }
+		trigger_event = { id = mau.905 days = 125 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.301.b
+		custom_tooltip = mau.leave.tt
+		
+		add_character_flag = mau_tried_eonwe
+		add_character_flag = mau_craven_eonwe
+		ai_chance = { base = 0 }
+	}
+}
+
+mau.302 = {
+	type = character_event
+	title = mau.302.t
+	desc = mau.302.desc
+	theme = martial
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = character:lineofeonwe animation = personality_bold }
+	override_background = { reference = flying_eagles }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { is_married = no NOT = { has_character_flag = mau_seen_302 } }
+	immediate = {
+		add_character_flag = mau_seen_302
+		add_character_flag = { flag = mau_met_again years = 3 }
+		character:lineofeonwe = { save_scope_as = mau_maia }
+		if = {
+			limit = { exists = scope:mau_maia }
+			random_scheme = {
+				limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+				end_scheme = yes
+			}
+		}
+		remove_character_modifier = mau_courtship_modifier
+	}
+	option = {
+		name = mau.302.a
+		trigger = { prowess >= 40 }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.307
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.302.b
+		trigger = { martial >= 22 }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.307
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.trial.d
+		custom_tooltip = mau.leave.tt
+		
+		add_character_flag = mau_tried_eonwe
+		add_character_flag = mau_craven_eonwe
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = mau.trial.c
+		random_list = {
+			50 = {
+				desc = mau.trial.win
+				modifier = { add = -60 }
+				modifier = { add = { value = prowess multiply = 2 } }
+				modifier = { add = 40 NOT = { any_equipped_character_artifact = { artifact_slot_type = primary_armament } } }
+				trigger_event = mau.307
+			}
+			50 = { desc = mau.trial.lose trigger_event = mau.304 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+}
+
+mau.303 = {
+	type = character_event
+	title = mau.303.t
+	desc = mau.303.desc
+	window = fullscreen_event
+	theme = love
+	override_background = { reference = elven_situation_fullscreen }
+	left_portrait = { character = root animation = love }
+	right_portrait = { character = scope:mau_maia animation = love }
+	trigger = { is_married = no is_imprisoned = no NOT = { has_global_variable = mau_eonwe_wed } }
+	immediate = {
+		character:lineofeonwe = { save_scope_as = mau_maia }
+		random_scheme = {
+			limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+			end_scheme = yes
+		}
+		remove_character_modifier = mau_courtship_modifier
+		marry = scope:mau_maia
+		set_relation_soulmate = scope:mau_maia
+		if = { limit = { has_trait = mau_entranced } remove_trait = mau_entranced }
+		if = { limit = { NOT = { has_trait = mau_exalted } } add_trait = mau_exalted }
+		trigger_event = { id = mau.901 days = 3 }
+		scope:mau_maia = { add_character_flag = mau_wed }
+		set_variable = { name = mau_spouse value = scope:mau_maia }
+		add_character_flag = mau_story
+		add_character_modifier = mau_wed_eonwe_modifier
+		set_global_variable = { name = mau_eonwe_wed value = yes }
+		
+		set_variable = { name = mau_child_chance value = 60 }
+	}
+	option = { name = mau.303.a }
+}
+
+# The trance: as Elwe stood in Nan Elmoth. A season or a year of being no use to anyone, then the union.
+mau.306 = {
+	type = character_event
+	title = mau.trance.t
+	desc = mau.trance.desc
+	theme = martial
+	left_portrait = { character = root animation = stress }
+	right_portrait = { character = character:lineofeonwe animation = love }
+	override_background = { reference = flying_eagles }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { NOT = { has_character_flag = mau_seen_306 } }
+	immediate = {
+		character:lineofeonwe = { save_scope_as = mau_maia }
+		add_character_flag = mau_seen_306
+		add_character_flag = mau_story
+		add_trait = mau_entranced
+		trigger_event = { id = mau.303 days = { 200 400 } }
+		trigger_event = { id = mau.902 days = 430 }
+	}
+	option = { name = mau.trance.a custom_tooltip = mau.trance.tt }
+}
+
+# The trance waits for a quiet season: not in the middle of a war, a journey, a gathering or another tale.
+mau.307 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		add_character_flag = mau_story
+		if = { limit = { mau_unoccupied = yes } trigger_event = mau.306 }
+		else = { trigger_event = { id = mau.307 days = 30 } }
+	}
+}
+
+mau.305 = {
+	type = character_event
+	title = mau.305.t
+	desc = mau.305.desc
+	theme = martial
+	left_portrait = { character = root animation = admiration }
+	override_background = { reference = flying_eagles }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		remove_character_flag = mau_craven_eonwe
+		add_character_modifier = mau_gift_eonwe_modifier
+	}
+	option = { name = mau.305.a }
+}
+
+mau.304 = {
+	type = character_event
+	title = mau.304.t
+	desc = mau.304.desc
+	theme = martial
+	left_portrait = { character = root animation = sadness }
+	right_portrait = { character = character:lineofeonwe animation = dismissal }
+	override_background = { reference = flying_eagles }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		character:lineofeonwe = { save_scope_as = mau_maia }
+		add_character_flag = mau_tried_eonwe
+		add_prestige = 150
+		if = { limit = { NOT = { has_trait = wounded } } add_trait = wounded_1 }
+	}
+	option = { name = mau.304.a custom_tooltip = mau.lost.tt }
+	after = {  }
+}
+
+# ---- thuringwethil ----
+mau.401 = {
+	type = character_event
+	title = mau.401.t
+	desc = mau.401.desc
+	theme = intrigue
+	left_portrait = { character = root animation = interested }
+	right_portrait = { character = scope:mau_maia animation = personality_honorable }
+	override_effect_2d = { reference = fog }
+	trigger = { mau_free = yes mau_can_thuringwethil = yes NOT = { has_character_flag = mau_seen_401 } }
+	immediate = {
+		add_character_flag = mau_seen_401
+		create_character = {
+			name = "Thuringwethil"
+			age = 25
+			gender = female
+			dynasty = none
+			culture = culture:maiar_fallen
+			faith = character:lineofsauron.faith
+			location = root.location
+			trait = maiar
+			trait = beauty_good_2
+			trait = deceitful
+			trait = callous
+			trait = patient
+			save_scope_as = mau_maia
+		}
+		scope:mau_maia = { change_age = 4000 add_character_flag = mau_made add_character_flag = mau_look_thuringwethil set_sexuality = bisexual give_nickname = nick_mau_thuringwethil }
+		set_variable = { name = mau_pending value = scope:mau_maia }
+	}
+	option = {
+		name = mau.401.a
+		custom_tooltip = mau.meet.tt
+		custom_tooltip = mau.401.tt
+		add_character_flag = { flag = mau_story years = 1 }
+		add_character_modifier = { modifier = mau_courtship_modifier days = 120 }
+		if = {
+			limit = { exists = var:mau_pending }
+			start_scheme = { type = courting target_character = var:mau_pending }
+		}
+		trigger_event = { id = mau.402 days = { 30 120 } }
+		trigger_event = { id = mau.905 days = 125 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.401.b
+		custom_tooltip = mau.leave.tt
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending }
+		add_character_flag = mau_tried_thuringwethil
+		add_character_flag = mau_craven_thuringwethil
+		ai_chance = { base = 0 }
+	}
+}
+
+mau.402 = {
+	type = character_event
+	title = mau.402.t
+	desc = mau.402.desc
+	theme = intrigue
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:mau_maia animation = personality_bold }
+	override_effect_2d = { reference = fog }
+	trigger = { is_married = no NOT = { has_character_flag = mau_seen_402 } }
+	immediate = {
+		add_character_flag = mau_seen_402
+		add_character_flag = { flag = mau_met_again years = 3 }
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		if = {
+			limit = { exists = scope:mau_maia }
+			random_scheme = {
+				limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+				end_scheme = yes
+			}
+		}
+		remove_character_modifier = mau_courtship_modifier
+	}
+	option = {
+		name = mau.402.a
+		trigger = { intrigue >= 22 }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.407
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.402.b
+		trigger = { diplomacy >= 20 }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.407
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.trial.d
+		custom_tooltip = mau.leave.tt
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending }
+		add_character_flag = mau_tried_thuringwethil
+		add_character_flag = mau_craven_thuringwethil
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = mau.trial.c
+		random_list = {
+			50 = {
+				desc = mau.trial.win
+				modifier = { add = -50 }
+				modifier = { add = { value = intrigue multiply = 2 } }
+				modifier = { add = 30 NOT = { any_equipped_character_artifact = { artifact_slot_type = armor } } }
+				trigger_event = mau.407
+			}
+			50 = { desc = mau.trial.lose trigger_event = mau.404 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+}
+
+mau.403 = {
+	type = character_event
+	title = mau.403.t
+	desc = mau.403.desc
+	window = fullscreen_event
+	theme = love
+	override_background = { reference = mordor_fullscreen }
+	left_portrait = { character = root animation = love }
+	right_portrait = { character = scope:mau_maia animation = love }
+	trigger = { is_married = no is_imprisoned = no NOT = { has_global_variable = mau_thuringwethil_wed } }
+	immediate = {
+		if = {
+			limit = { exists = var:mau_pending var:mau_pending = { is_alive = yes is_married = no } }
+			var:mau_pending = { save_scope_as = mau_maia }
+		}
+		else = {
+		create_character = {
+			name = "Thuringwethil"
+			age = 25
+			gender = female
+			dynasty = none
+			culture = culture:maiar_fallen
+			faith = character:lineofsauron.faith
+			location = root.location
+			trait = maiar
+			trait = beauty_good_2
+			trait = deceitful
+			trait = callous
+			trait = patient
+			save_scope_as = mau_maia
+		}
+		scope:mau_maia = { change_age = 4000 add_character_flag = mau_made add_character_flag = mau_look_thuringwethil set_sexuality = bisexual give_nickname = nick_mau_thuringwethil }
+		}
+		remove_variable = mau_pending
+		random_scheme = {
+			limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+			end_scheme = yes
+		}
+		remove_character_modifier = mau_courtship_modifier
+		marry = scope:mau_maia
+		set_relation_soulmate = scope:mau_maia
+		if = { limit = { has_trait = mau_entranced } remove_trait = mau_entranced }
+		if = { limit = { NOT = { has_trait = mau_exalted } } add_trait = mau_exalted }
+		trigger_event = { id = mau.901 days = 3 }
+		scope:mau_maia = { add_character_flag = mau_wed }
+		set_variable = { name = mau_spouse value = scope:mau_maia }
+		add_character_flag = mau_story
+		add_character_modifier = mau_wed_thuringwethil_modifier
+		set_global_variable = { name = mau_thuringwethil_wed value = yes }
+		
+		set_variable = { name = mau_child_chance value = 60 }
+	}
+	option = { name = mau.403.a }
+}
+
+# The trance: as Elwe stood in Nan Elmoth. A season or a year of being no use to anyone, then the union.
+mau.406 = {
+	type = character_event
+	title = mau.trance.t
+	desc = mau.trance.desc
+	theme = intrigue
+	left_portrait = { character = root animation = stress }
+	right_portrait = { character = scope:mau_maia animation = love }
+	override_effect_2d = { reference = fog }
+	trigger = { NOT = { has_character_flag = mau_seen_406 } }
+	immediate = {
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		add_character_flag = mau_seen_406
+		add_character_flag = mau_story
+		add_trait = mau_entranced
+		trigger_event = { id = mau.403 days = { 200 400 } }
+		trigger_event = { id = mau.902 days = 430 }
+	}
+	option = { name = mau.trance.a custom_tooltip = mau.trance.tt }
+}
+
+# The trance waits for a quiet season: not in the middle of a war, a journey, a gathering or another tale.
+mau.407 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		add_character_flag = mau_story
+		if = { limit = { mau_unoccupied = yes } trigger_event = mau.406 }
+		else = { trigger_event = { id = mau.407 days = 30 } }
+	}
+}
+
+mau.405 = {
+	type = character_event
+	title = mau.405.t
+	desc = mau.405.desc
+	theme = intrigue
+	left_portrait = { character = root animation = admiration }
+	override_effect_2d = { reference = fog }
+	immediate = {
+		remove_character_flag = mau_craven_thuringwethil
+		add_character_modifier = mau_gift_thuringwethil_modifier
+	}
+	option = { name = mau.405.a }
+}
+
+mau.404 = {
+	type = character_event
+	title = mau.404.t
+	desc = mau.404.desc
+	theme = intrigue
+	left_portrait = { character = root animation = sadness }
+	right_portrait = { character = scope:mau_maia animation = dismissal }
+	override_effect_2d = { reference = fog }
+	immediate = {
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		add_character_flag = mau_tried_thuringwethil
+		add_stress = 40
+		if = { limit = { NOT = { has_trait = wounded } } add_trait = wounded_1 }
+		character:lineofsauron = { if = { limit = { is_alive = yes } add_opinion = { target = root modifier = mau_caught_messenger_opinion } } }
+	}
+	option = { name = mau.404.a custom_tooltip = mau.lost.tt }
+	after = { if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending } }
+}
+
+# ---- mairon ----
+mau.501 = {
+	type = character_event
+	title = mau.501.t
+	desc = mau.501.desc
+	theme = dread
+	left_portrait = { character = root animation = interested }
+	right_portrait = { character = character:lineofsauron animation = personality_honorable }
+	override_background = { reference = throne_room_sauron }
+	override_effect_2d = { reference = smoke }
+	trigger = { mau_free = yes mau_can_mairon = yes NOT = { has_character_flag = mau_seen_501 } }
+	immediate = {
+		add_character_flag = mau_seen_501
+		character:lineofsauron = { save_scope_as = mau_maia }
+	}
+	option = {
+		name = mau.501.a
+		custom_tooltip = mau.meet.tt
+		custom_tooltip = mau.501.tt
+		add_character_flag = { flag = mau_story years = 1 }
+		add_character_modifier = { modifier = mau_courtship_modifier days = 120 }
+		if = {
+			limit = { exists = var:mau_pending }
+			start_scheme = { type = courting target_character = var:mau_pending }
+		}
+		trigger_event = { id = mau.502 days = { 30 120 } }
+		trigger_event = { id = mau.905 days = 125 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.501.b
+		custom_tooltip = mau.leave.tt
+		
+		add_character_flag = mau_tried_mairon
+		add_character_flag = mau_craven_mairon
+		ai_chance = { base = 0 }
+	}
+}
+
+mau.502 = {
+	type = character_event
+	title = mau.502.t
+	desc = mau.502.desc
+	theme = dread
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = character:lineofsauron animation = personality_bold }
+	override_background = { reference = throne_room_sauron }
+	override_effect_2d = { reference = smoke }
+	trigger = { is_married = no NOT = { has_character_flag = mau_seen_502 } }
+	immediate = {
+		add_character_flag = mau_seen_502
+		add_character_flag = { flag = mau_met_again years = 3 }
+		character:lineofsauron = { save_scope_as = mau_maia }
+		if = {
+			limit = { exists = scope:mau_maia }
+			random_scheme = {
+				limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+				end_scheme = yes
+			}
+		}
+		remove_character_modifier = mau_courtship_modifier
+	}
+	option = {
+		name = mau.502.a
+		trigger = { stewardship >= 24 }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.507
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.502.b
+		trigger = { learning >= 24 }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.507
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.trial.d
+		custom_tooltip = mau.leave.tt
+		
+		add_character_flag = mau_tried_mairon
+		add_character_flag = mau_craven_mairon
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = mau.trial.c
+		random_list = {
+			50 = {
+				desc = mau.trial.win
+				modifier = { add = -25 }
+				modifier = { add = { value = stewardship multiply = 2 } }
+				modifier = { add = 30 any_equipped_character_artifact = { artifact_slot_type = regalia } }
+				trigger_event = mau.507
+			}
+			50 = { desc = mau.trial.lose trigger_event = mau.504 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+}
+
+mau.503 = {
+	type = character_event
+	title = mau.503.t
+	desc = mau.503.desc
+	window = fullscreen_event
+	theme = love
+	override_background = { reference = mordor_fullscreen }
+	left_portrait = { character = root animation = love }
+	right_portrait = { character = scope:mau_maia animation = love }
+	trigger = { is_married = no is_imprisoned = no NOT = { has_global_variable = mau_mairon_wed } }
+	immediate = {
+		character:lineofsauron = { save_scope_as = mau_maia }
+		random_scheme = {
+			limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+			end_scheme = yes
+		}
+		remove_character_modifier = mau_courtship_modifier
+		marry = scope:mau_maia
+		set_relation_soulmate = scope:mau_maia
+		if = { limit = { has_trait = mau_entranced } remove_trait = mau_entranced }
+		if = { limit = { NOT = { has_trait = mau_exalted } } add_trait = mau_exalted }
+		trigger_event = { id = mau.901 days = 3 }
+		scope:mau_maia = { add_character_flag = mau_wed }
+		set_variable = { name = mau_spouse value = scope:mau_maia }
+		add_character_flag = mau_story
+		add_character_modifier = mau_wed_mairon_modifier
+		set_global_variable = { name = mau_mairon_wed value = yes }
+		
+		set_variable = { name = mau_child_chance value = 60 }
+	}
+	option = { name = mau.503.a }
+}
+
+# The trance: as Elwe stood in Nan Elmoth. A season or a year of being no use to anyone, then the union.
+mau.506 = {
+	type = character_event
+	title = mau.trance.t
+	desc = mau.trance.desc
+	theme = dread
+	left_portrait = { character = root animation = stress }
+	right_portrait = { character = character:lineofsauron animation = love }
+	override_background = { reference = throne_room_sauron }
+	override_effect_2d = { reference = smoke }
+	trigger = { NOT = { has_character_flag = mau_seen_506 } }
+	immediate = {
+		character:lineofsauron = { save_scope_as = mau_maia }
+		add_character_flag = mau_seen_506
+		add_character_flag = mau_story
+		add_trait = mau_entranced
+		trigger_event = { id = mau.503 days = { 200 400 } }
+		trigger_event = { id = mau.902 days = 430 }
+	}
+	option = { name = mau.trance.a custom_tooltip = mau.trance.tt }
+}
+
+# The trance waits for a quiet season: not in the middle of a war, a journey, a gathering or another tale.
+mau.507 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		add_character_flag = mau_story
+		if = { limit = { mau_unoccupied = yes } trigger_event = mau.506 }
+		else = { trigger_event = { id = mau.507 days = 30 } }
+	}
+}
+
+mau.505 = {
+	type = character_event
+	title = mau.505.t
+	desc = mau.505.desc
+	theme = dread
+	left_portrait = { character = root animation = admiration }
+	override_background = { reference = throne_room_sauron }
+	override_effect_2d = { reference = smoke }
+	immediate = {
+		remove_character_flag = mau_craven_mairon
+		add_character_modifier = mau_gift_mairon_modifier
+	}
+	option = { name = mau.505.a }
+}
+
+mau.504 = {
+	type = character_event
+	title = mau.504.t
+	desc = mau.504.desc
+	theme = dread
+	left_portrait = { character = root animation = sadness }
+	right_portrait = { character = character:lineofsauron animation = dismissal }
+	override_background = { reference = throne_room_sauron }
+	override_effect_2d = { reference = smoke }
+	immediate = {
+		character:lineofsauron = { save_scope_as = mau_maia }
+		add_character_flag = mau_tried_mairon
+		add_prestige = -300
+		character:lineofsauron = { if = { limit = { can_add_hook = { target = root type = threat_hook } } add_hook = { type = threat_hook target = root } } }
+	}
+	option = { name = mau.504.a custom_tooltip = mau.lost.tt }
+	after = {  }
+}
+
+# ---- ilmare ----
+mau.601 = {
+	type = character_event
+	title = mau.601.t
+	desc = mau.601.desc
+	theme = faith
+	left_portrait = { character = root animation = interested }
+	right_portrait = { character = scope:mau_maia animation = personality_honorable }
+	override_background = { reference = meneltarma }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { mau_free = yes mau_can_ilmare = yes NOT = { has_character_flag = mau_seen_601 } }
+	immediate = {
+		add_character_flag = mau_seen_601
+		create_character = {
+			name = "Ilmarë"
+			age = 25
+			gender = female
+			dynasty = none
+			culture = culture:maiar
+			faith = character:lineofeonwe.faith
+			location = root.location
+			trait = maiar
+			trait = beauty_good_3
+			trait = calm
+			trait = compassionate
+			trait = honest
+			save_scope_as = mau_maia
+		}
+		scope:mau_maia = { change_age = 4000 add_character_flag = mau_made add_character_flag = mau_look_ilmare set_sexuality = bisexual give_nickname = nick_mau_ilmare }
+		set_variable = { name = mau_pending value = scope:mau_maia }
+	}
+	option = {
+		name = mau.601.a
+		custom_tooltip = mau.meet.tt
+		custom_tooltip = mau.601.tt
+		add_character_flag = { flag = mau_story years = 1 }
+		add_character_modifier = { modifier = mau_courtship_modifier days = 75 }
+		if = {
+			limit = { exists = var:mau_pending }
+			start_scheme = { type = courting target_character = var:mau_pending }
+		}
+		trigger_event = { id = mau.602 days = { 30 75 } }
+		trigger_event = { id = mau.905 days = 80 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.601.b
+		custom_tooltip = mau.leave.tt
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending }
+		add_character_flag = mau_tried_ilmare
+		add_character_flag = mau_craven_ilmare
+		ai_chance = { base = 0 }
+	}
+}
+
+mau.602 = {
+	type = character_event
+	title = mau.602.t
+	desc = mau.602.desc
+	theme = faith
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:mau_maia animation = personality_bold }
+	override_background = { reference = meneltarma }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { is_married = no NOT = { has_character_flag = mau_seen_602 } }
+	immediate = {
+		add_character_flag = mau_seen_602
+		add_character_flag = { flag = mau_met_again years = 3 }
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		if = {
+			limit = { exists = scope:mau_maia }
+			random_scheme = {
+				limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+				end_scheme = yes
+			}
+		}
+		remove_character_modifier = mau_courtship_modifier
+	}
+	option = {
+		name = mau.602.a
+		trigger = { OR = { learning >= 24 AND = { learning >= 16 NOT = { has_trait = oath_of_feanor } } } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.607
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.602.b
+		trigger = { OR = { diplomacy >= 24 AND = { diplomacy >= 16 NOT = { has_trait = oath_of_feanor } } } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = mau.trial.sure.tt
+		trigger_event = mau.607
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = mau.trial.d
+		custom_tooltip = mau.leave.tt
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending }
+		add_character_flag = mau_tried_ilmare
+		add_character_flag = mau_craven_ilmare
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = mau.trial.c
+		random_list = {
+			50 = {
+				desc = mau.trial.win
+				modifier = { add = -50 }
+				modifier = { add = { value = learning multiply = 2 } }
+				modifier = { add = -25 has_trait = oath_of_feanor }
+				modifier = { add = 30 NOT = { any_equipped_character_artifact = { artifact_slot_type = helmet } } }
+				modifier = { add = 30 NOT = { any_equipped_character_artifact = { artifact_slot_type = armor } } }
+				trigger_event = mau.607
+			}
+			50 = { desc = mau.trial.lose trigger_event = mau.604 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+}
+
+mau.603 = {
+	type = character_event
+	title = mau.603.t
+	desc = mau.603.desc
+	window = fullscreen_event
+	theme = love
+	override_background = { reference = elven_situation_fullscreen }
+	left_portrait = { character = root animation = love }
+	right_portrait = { character = scope:mau_maia animation = love }
+	trigger = { is_married = no is_imprisoned = no NOT = { has_global_variable = mau_ilmare_wed } }
+	immediate = {
+		if = {
+			limit = { exists = var:mau_pending var:mau_pending = { is_alive = yes is_married = no } }
+			var:mau_pending = { save_scope_as = mau_maia }
+		}
+		else = {
+		create_character = {
+			name = "Ilmarë"
+			age = 25
+			gender = female
+			dynasty = none
+			culture = culture:maiar
+			faith = character:lineofeonwe.faith
+			location = root.location
+			trait = maiar
+			trait = beauty_good_3
+			trait = calm
+			trait = compassionate
+			trait = honest
+			save_scope_as = mau_maia
+		}
+		scope:mau_maia = { change_age = 4000 add_character_flag = mau_made add_character_flag = mau_look_ilmare set_sexuality = bisexual give_nickname = nick_mau_ilmare }
+		}
+		remove_variable = mau_pending
+		random_scheme = {
+			limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+			end_scheme = yes
+		}
+		remove_character_modifier = mau_courtship_modifier
+		marry = scope:mau_maia
+		set_relation_soulmate = scope:mau_maia
+		if = { limit = { has_trait = mau_entranced } remove_trait = mau_entranced }
+		if = { limit = { NOT = { has_trait = mau_exalted } } add_trait = mau_exalted }
+		trigger_event = { id = mau.901 days = 3 }
+		scope:mau_maia = { add_character_flag = mau_wed }
+		set_variable = { name = mau_spouse value = scope:mau_maia }
+		add_character_flag = mau_story
+		add_character_modifier = mau_wed_ilmare_modifier
+		set_global_variable = { name = mau_ilmare_wed value = yes }
+		
+		set_variable = { name = mau_child_chance value = 100 }
+	}
+	option = { name = mau.603.a }
+}
+
+# The trance: as Elwe stood in Nan Elmoth. A season or a year of being no use to anyone, then the union.
+mau.606 = {
+	type = character_event
+	title = mau.trance.t
+	desc = mau.trance.desc
+	theme = faith
+	left_portrait = { character = root animation = stress }
+	right_portrait = { character = scope:mau_maia animation = love }
+	override_background = { reference = meneltarma }
+	override_effect_2d = { reference = legend_glow }
+	trigger = { NOT = { has_character_flag = mau_seen_606 } }
+	immediate = {
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		add_character_flag = mau_seen_606
+		add_character_flag = mau_story
+		add_trait = mau_entranced
+		trigger_event = { id = mau.603 days = { 60 120 } }
+		trigger_event = { id = mau.902 days = 150 }
+	}
+	option = { name = mau.trance.a custom_tooltip = mau.trance.tt }
+}
+
+# The trance waits for a quiet season: not in the middle of a war, a journey, a gathering or another tale.
+mau.607 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		add_character_flag = mau_story
+		if = { limit = { mau_unoccupied = yes } trigger_event = mau.606 }
+		else = { trigger_event = { id = mau.607 days = 30 } }
+	}
+}
+
+mau.605 = {
+	type = character_event
+	title = mau.605.t
+	desc = mau.605.desc
+	theme = faith
+	left_portrait = { character = root animation = admiration }
+	override_background = { reference = meneltarma }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		remove_character_flag = mau_craven_ilmare
+		add_character_modifier = mau_gift_ilmare_modifier
+	}
+	option = { name = mau.605.a }
+}
+
+mau.604 = {
+	type = character_event
+	title = mau.604.t
+	desc = mau.604.desc
+	theme = faith
+	left_portrait = { character = root animation = sadness }
+	right_portrait = { character = scope:mau_maia animation = dismissal }
+	override_background = { reference = meneltarma }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		if = { limit = { exists = var:mau_pending } var:mau_pending = { save_scope_as = mau_maia } }
+		add_character_flag = mau_tried_ilmare
+		add_stress = 40
+		add_piety = -200
+	}
+	option = { name = mau.604.a custom_tooltip = mau.lost.tt }
+	after = { if = { limit = { exists = var:mau_pending } var:mau_pending = { if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } } } remove_variable = mau_pending } }
+}
+
+# ---- the one child ----
+mau.900 = {
+	type = character_event
+	title = mau.900.t
+	desc = mau.900.desc
+	theme = pregnancy
+	left_portrait = { character = root animation = happiness }
+	right_portrait = { character = scope:mau_maia animation = love }
+	trigger = {
+		is_alive = yes
+		exists = var:mau_spouse
+		var:mau_spouse = { is_alive = yes is_spouse_of = root }
+		sex_opposite_of = var:mau_spouse
+	}
+	immediate = {
+		var:mau_spouse = { save_scope_as = mau_maia }
+		if = {
+			limit = { is_female = yes }
+			create_character = {
+				age = 0
+				gender_female_chance = 50
+				mother = root
+				father = scope:mau_maia
+				dynasty = inherit
+				culture = root.culture
+				faith = root.faith
+				employer = root
+				trait = mau_maia_born
+				save_scope_as = mau_child
+			}
+		}
+		else = {
+			create_character = {
+				age = 0
+				gender_female_chance = 50
+				father = root
+				mother = scope:mau_maia
+				dynasty = inherit
+				culture = root.culture
+				faith = root.faith
+				employer = root
+				trait = mau_maia_born
+				save_scope_as = mau_child
+			}
+		}
+	}
+	option = { name = mau.900.a add_prestige = 300 }
+}
+
+mau.921 = {
+	type = character_event
+	title = mau.921.t
+	desc = mau.921.desc
+	theme = prison
+	left_portrait = { character = root animation = happiness }
+	option = { name = mau.921.a }
+}
+
+mau.922 = {
+	type = character_event
+	title = mau.922.t
+	desc = mau.922.desc
+	theme = prison
+	left_portrait = { character = root animation = fear }
+	option = { name = mau.922.a }
+}
+
+mau.923 = {
+	type = character_event
+	title = mau.923.t
+	desc = mau.923.desc
+	theme = prison
+	left_portrait = { character = root animation = love }
+	right_portrait = { character = scope:mau_captive animation = happiness }
+	option = { name = mau.923.a }
+}
+
+mau.924 = {
+	type = character_event
+	title = mau.924.t
+	desc = mau.924.desc
+	theme = prison
+	left_portrait = { character = root animation = fear }
+	right_portrait = { character = scope:mau_jailer animation = schadenfreude }
+	option = { name = mau.924.a }
+}
+
+# The asking that was not answered.
+mau.903 = {
+	type = character_event
+	title = mau.903.t
+	desc = mau.903.desc
+	theme = love
+	left_portrait = { character = root animation = sadness }
+	trigger = { is_alive = yes }
+	option = { name = mau.903.a }
+}
+
+# If the second meeting never came (the suitor wed another, or was taken), the Maia does not wait for ever,
+# and the suitor is told so.
+mau.905 = {
+	type = character_event
+	hidden = yes
+	trigger = { exists = var:mau_pending NOT = { has_character_flag = mau_met_again } }
+	immediate = {
+		var:mau_pending = {
+			save_scope_as = mau_maia
+			if = { limit = { is_alive = yes is_married = no } death = { death_reason = death_vanished } }
+		}
+		random_scheme = {
+			limit = { scheme_type = courting scheme_target_character = scope:mau_maia }
+			end_scheme = yes
+		}
+		remove_variable = mau_pending
+		remove_character_flag = mau_story
+		remove_character_modifier = mau_courtship_modifier
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = mau.905.t
+			left_icon = root
+			custom_tooltip = mau.905.desc
+		}
+	}
+}
+
+# The bond is set again a few days after the wedding, in case anything unset it.
+# Whatever became of the meeting, nobody is left standing in the wood.
+mau.902 = {
+	type = character_event
+	hidden = yes
+	immediate = { if = { limit = { has_trait = mau_entranced } remove_trait = mau_entranced } }
+}
+
+mau.901 = {
+	type = character_event
+	hidden = yes
+	trigger = { exists = var:mau_spouse var:mau_spouse = { is_alive = yes } }
+	immediate = {
+		if = {
+			limit = { NOT = { has_relation_soulmate = var:mau_spouse } }
+			var:mau_spouse = { if = { limit = { has_character_flag = mau_made } set_sexuality = bisexual } }
+			set_relation_soulmate = var:mau_spouse
+		}
+	}
+}
+
+# As Melian after Thingol: told to the heir.
+mau.910 = {
+	type = character_event
+	title = mau.910.t
+	desc = mau.910.desc
+	theme = death
+	left_portrait = { character = scope:mau_maia animation = sadness }
+	option = { name = mau.910.a }
+}

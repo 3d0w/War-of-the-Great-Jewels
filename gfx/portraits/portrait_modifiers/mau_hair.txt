@@ -1,0 +1,26 @@
+﻿# The unfallen come in hair as pale as starlight. No star reads brunette.
+mau_hair = {
+	usage = game
+	selection_behavior = max
+	priority = 3
+
+	mau_hair_star = {
+		dna_modifiers = {
+			color = {
+				gene = hair_color
+				mode = replace
+				x = 0.05
+				y = 0.02
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_made
+				faith_is_evil = no
+			}
+		}
+	}
+}

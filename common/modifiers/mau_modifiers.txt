@@ -1,0 +1,78 @@
+﻿mau_courtship_modifier = {
+	icon = love_positive
+	stress_gain_mult = -0.05
+}
+
+mau_gift_arien_modifier = {
+	icon = learning_positive
+	learning = 2
+	health = 0.25
+}
+
+mau_gift_tilion_modifier = {
+	icon = learning_positive
+	prowess = 2
+	martial = 1
+}
+
+mau_gift_eonwe_modifier = {
+	icon = learning_positive
+	prowess = 2
+	martial = 1
+}
+
+mau_gift_thuringwethil_modifier = {
+	icon = learning_positive
+	intrigue = 3
+}
+
+mau_gift_mairon_modifier = {
+	icon = learning_positive
+	stewardship = 3
+}
+
+mau_gift_ilmare_modifier = {
+	icon = learning_positive
+	learning = 1
+	diplomacy = 1
+	monthly_piety = 0.2
+}
+
+mau_wed_arien_modifier = {
+	icon = love_positive
+	learning = 3
+	monthly_piety = 0.5
+	stress_gain_mult = -0.1
+}
+
+mau_wed_tilion_modifier = {
+	icon = love_positive
+	prowess = 3
+	martial = 2
+}
+
+mau_wed_eonwe_modifier = {
+	icon = love_positive
+	prowess = 4
+	martial = 3
+}
+
+mau_wed_thuringwethil_modifier = {
+	icon = love_positive
+	intrigue = 5
+	dread_baseline_add = 10
+}
+
+mau_wed_mairon_modifier = {
+	icon = love_positive
+	stewardship = 5
+	learning = 3
+}
+
+mau_wed_ilmare_modifier = {
+	icon = love_positive
+	learning = 2
+	diplomacy = 2
+	monthly_piety = 0.3
+}
+

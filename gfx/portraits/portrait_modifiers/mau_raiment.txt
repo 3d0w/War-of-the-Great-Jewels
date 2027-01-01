@@ -1,0 +1,71 @@
+﻿# What the made Maiar wear.
+mau_raiment = {
+	usage = game
+	selection_behavior = max
+	priority = 60000
+
+	mau_raiment_arien = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = no_clothes accessory = female_clothes_secular_western_nudity_01 }
+			accessory = { mode = add gene = barbershop_clothes template = barbershop_clothes_basegame accessory = female_clothes_secular_byzantine_nobility_02_high }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_look_arien
+				always = yes
+			}
+		}
+	}
+	mau_raiment_tilion = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = no_clothes accessory = male_clothes_secular_western_nudity_01 }
+			accessory = { mode = add gene = barbershop_clothes template = barbershop_clothes_basegame accessory = m_clothes_sec_mpo_mongol_roy_01 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_look_tilion
+				has_mpo_dlc_trigger = yes
+			}
+		}
+	}
+	mau_raiment_thuringwethil = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = no_clothes accessory = female_clothes_secular_western_nudity_01 }
+			accessory = { mode = add gene = barbershop_clothes template = barbershop_clothes_polish accessory = f_clothes_sec_tgp_japanese_roy_01 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_look_thuringwethil
+				has_tgp_dlc_trigger = yes
+			}
+		}
+	}
+	mau_raiment_ilmare = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = no_clothes accessory = female_clothes_secular_western_nudity_01 }
+			accessory = { mode = add gene = barbershop_clothes template = barbershop_clothes_polish accessory = f_clothes_sec_tgp_chinese_imp_01 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_character_flag = mau_look_ilmare
+				has_tgp_dlc_trigger = yes
+			}
+		}
+	}
+}
