@@ -7,7 +7,7 @@
 # BASE is this mod's own modifier. E1-E3 are enchantments from the crafting system.
 nav_forge = {
 	if = {
-		limit = { NOT = { any_character_artifact = { has_variable = nav_$TAG$ } } }
+		limit = { NOT = { any_character_artifact = { has_variable = nav_$TAG$ } } NOT = { any_character_artifact = { count >= $MAX$ artifact_slot_type = $SLOT$ is_equipped = yes } } }
 		save_scope_as = nav_owner
 		set_artifact_rarity_$RARITY$ = yes
 		create_artifact = {
@@ -79,7 +79,6 @@ nav_arm_princes = {
 	character:lineoffeanor1 ?= { # Maedhros
 		if = {
 			limit = { nav_can_be_armed = yes }
-			nav_ensure_weapon = yes
 			nav_forge = { TAG = maedhros_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
 			nav_forge = { TAG = maedhros_circlet NAME = nav_copper_circlet TYPE = helmet VISUALS = elven_circlet BASE = nav_arms_circlet_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_prestige_3_modifier E3 = artifact_controlled_province_advantage_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = character:lineoffinwe3 }
 			add_character_flag = nav_valinor_arms_done
@@ -88,7 +87,6 @@ nav_arm_princes = {
 	character:lineoffeanor2 ?= { # Maglor
 		if = {
 			limit = { nav_can_be_armed = yes }
-			nav_ensure_weapon = yes
 			nav_forge = { TAG = maglor_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_diplomacy_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
 			add_character_flag = nav_valinor_arms_done
 		}
@@ -147,7 +145,6 @@ nav_arm_princes = {
 	character:lineoffinwe5 ?= { # Fingolfin
 		if = {
 			limit = { nav_can_be_armed = yes }
-			nav_ensure_weapon = yes
 			nav_forge = { TAG = fingolfin_mail NAME = nav_fingolfin_mail TYPE = armor_mail VISUALS = nav_armor_high_king BASE = nav_arms_armor_high_modifier E1 = artifact_health_gain_4_modifier E2 = artifact_knight_effectiveness_4_modifier E3 = artifact_martial_1_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
 			nav_forge = { TAG = fingolfin_helm NAME = nav_helm TYPE = helmet VISUALS = nav_helm_high_king BASE = nav_arms_helm_high_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_prestige_4_modifier E3 = artifact_controlled_province_advantage_4_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
 			add_character_flag = nav_valinor_arms_done
@@ -292,7 +289,7 @@ nav_arm_household = {
 		limit = { is_ruler = yes culture = culture:noldor }
 		nav_issue_host_kit = yes
 		every_courtier = {
-			limit = { is_adult = yes is_elf = yes }
+			limit = { is_adult = yes is_elf = yes OR = { is_knight = yes is_lowborn = no } }
 			nav_issue_host_kit = yes
 		}
 	}
