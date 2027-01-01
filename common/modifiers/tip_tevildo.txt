@@ -1,0 +1,12 @@
+tip_tevildo_collar_modifier = {
+	icon = prowess_positive
+	prowess = 12
+	dread_baseline_add = 20
+	monthly_prestige = 0.5
+}
+tip_tevildo_humbled_modifier = {
+	icon = prowess_negative
+	prowess = -16
+	dread_baseline_add = -20
+	monthly_prestige = -0.5
+}
