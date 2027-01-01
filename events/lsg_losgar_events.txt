@@ -1,0 +1,102 @@
+namespace = lsg_losgar
+
+# Feanor has landed and the ships are beached. How they burn is his to say.
+lsg_losgar.1 = {
+	type = character_event
+	theme = elven
+	title = lsg_losgar.1.t
+	desc = lsg_losgar.1.desc
+	left_portrait = { character = root animation = personality_vengeful }
+	right_portrait = { character = character:lineoffeanor1 animation = disapproval }
+	trigger = { is_alive = yes }
+	option = { # as it was told: at once, with a few, while the camp sleeps
+		name = lsg_losgar.1.a
+		custom_tooltip = lsg_losgar.1.a.tt
+		add_prestige = medium_prestige_gain
+		add_dread = medium_dread_gain
+		hidden_effect = {
+			random = {
+				chance = 25
+				if = {
+					limit = { character:lineoffeanor8 ?= { is_alive = yes is_ai = yes is_imprisoned = no } }
+					trigger_event = { id = lsg_losgar.3 days = 1 }
+				}
+			}
+		}
+	}
+	option = { # go aboard first
+		name = lsg_losgar.1.b
+		add_stress = minor_stress_gain
+		character:lineoffeanor1 ?= { add_opinion = { target = root modifier = lsg_losgar_time_to_speak_opinion } }
+		hidden_effect = {
+			if = {
+				limit = { character:lineoffeanor8 ?= { is_alive = yes is_ai = yes is_imprisoned = no } }
+				trigger_event = lsg_losgar.2
+			}
+		}
+	}
+	option = { # rouse everyone and make them watch
+		name = lsg_losgar.1.c
+		add_dread = major_dread_gain
+		every_child = {
+			limit = { is_alive = yes }
+			custom = lsg_losgar.every_son
+			add_opinion = { target = root modifier = lsg_losgar_dismayed_opinion }
+		}
+	}
+	after = { hidden_effect = { trigger_event = { id = belalpha22.2 days = 2 } } }
+}
+
+# One lamp is still lit aboard.
+lsg_losgar.2 = {
+	type = character_event
+	theme = elven
+	title = lsg_losgar.2.t
+	desc = lsg_losgar.2.desc
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = character:lineoffeanor8 animation = shame }
+	option = {
+		name = lsg_losgar.2.a
+		character:lineoffeanor8 = { add_opinion = { target = root modifier = lsg_losgar_dragged_ashore_opinion } }
+		add_dread = minor_dread_gain
+	}
+	option = {
+		name = lsg_losgar.2.b
+		character:lineoffeanor8 = { add_opinion = { target = root modifier = lsg_losgar_kept_secret_opinion } }
+		add_stress = minor_stress_gain
+	}
+}
+
+# The morning muster. Six.
+lsg_losgar.3 = {
+	type = character_event
+	theme = elven
+	title = lsg_losgar.3.t
+	desc = lsg_losgar.3.desc
+	left_portrait = { character = root animation = shock }
+	right_portrait = { character = character:lineoffeanor9 animation = rage }
+	trigger = { character:lineoffeanor8 ?= { is_alive = yes } }
+	immediate = {
+		character:lineoffeanor8 = {
+			give_nickname = lsg_nick_the_fated
+			death = { death_reason = death_fire }
+		}
+	}
+	option = { # his own answer
+		name = lsg_losgar.3.a
+		add_stress = major_stress_gain
+		add_dread = major_dread_gain
+		character:lineoffeanor9 ?= { add_opinion = { target = root modifier = lsg_losgar_brother_burned_opinion } }
+		every_child = {
+			limit = { is_alive = yes NOT = { this = character:lineoffeanor9 } }
+			custom = lsg_losgar.every_other_son
+			add_opinion = { target = root modifier = lsg_losgar_dismayed_opinion }
+		}
+	}
+	option = { # let them see it
+		name = lsg_losgar.3.b
+		add_stress = massive_stress_gain
+		add_prestige = medium_prestige_loss
+		character:lineoffeanor9 ?= { add_opinion = { target = root modifier = lsg_losgar_dismayed_opinion } }
+	}
+}
