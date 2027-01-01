@@ -10,7 +10,7 @@ wpc_union_named_bride = {
 # existing portrait donor, never its parentage, house, faith or history.
 wpc_union_elder_bride = {
  create_character = {
-  name = "$NAME$"
+  name = $NAME$
   culture = scope:wpc_groom.culture
   faith = scope:wpc_groom.faith
   gender_female_chance = 100

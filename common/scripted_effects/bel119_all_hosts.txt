@@ -23,7 +23,7 @@ bel119_census_register_all = {
 }
 bel119_census_count_type = {
  set_variable = { name = bel119_seen value = 0 }
- set_variable = { name = bel119_count_$UNIT$ value = "number_maa_soldiers_of_type($UNIT$)" }
+ set_variable = { name = bel119_count_$UNIT$ value = bel_maa_count_$UNIT$ }
  every_in_list = {
   variable = bel119_census_refs
   limit = { regiment_owner ?= scope:bel119_census_owner is_maa_type = $UNIT$ }

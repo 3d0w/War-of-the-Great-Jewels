@@ -133,7 +133,7 @@ bel1497_setup_camps = {
 bel1497_setup_relations = {
  character:bel26_melkor = {
   set_character_faith = faith:dark_worship
-  every_secret = { limit = { type = secret_crypto_religionist } remove_secret = yes }
+  every_secret = { limit = { secret_type = secret_crypto_religionist } remove_secret = yes }
   set_capital_county = title:c_bel_0470
   if = { limit = { has_title = title:h_bel_lord_of_darkness } set_primary_title_to = title:h_bel_lord_of_darkness }
   else = { set_primary_title_to = title:k_bel_angband }

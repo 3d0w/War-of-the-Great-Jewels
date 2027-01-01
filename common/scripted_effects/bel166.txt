@@ -1,6 +1,6 @@
 ﻿
 bel166_count_division = {
- set_variable = { name = bel166_$KIND$ value = "number_maa_soldiers_of_type($UNIT$)" }
+ set_variable = { name = bel166_$KIND$ value = bel_maa_count_$UNIT$ }
  every_maa_regiment = {
   limit = { is_personal_maa_regiment = yes is_maa_type = $UNIT$ }
   save_scope_value_as = { name = bel166_private value = maa_current_troops_count }

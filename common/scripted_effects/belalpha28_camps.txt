@@ -8,7 +8,7 @@
    domicile ?= { move_domicile = title:c_gundabad.title_province }
    add_character_flag = belalpha28_camp_initialized
    dynasty = { every_dynasty_member = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } character:lineofthrar0e = { add_courtier = prev } } }
-   spouse ?= { if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } character:lineofthrar0e = { add_courtier = prev } } }
+   primary_spouse ?= { if = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } character:lineofthrar0e = { add_courtier = prev } } }
   }
  }
  character:lineoftareg = {

@@ -60,7 +60,7 @@
   religion = dark_worship
   employer = 0
   effect = {
-   every_secret = { limit = { type = secret_crypto_religionist } remove_secret = yes }
+   every_secret = { limit = { secret_type = secret_crypto_religionist } remove_secret = yes }
    set_relation_nemesis = character:lineoffinwe3
    set_designated_heir_unsafe = character:lineofsauron
   }

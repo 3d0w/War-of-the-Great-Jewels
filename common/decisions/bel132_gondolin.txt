@@ -13,7 +13,7 @@
   NOT = { has_character_flag = bel132_gondolin_knows_gate }
  }
  is_valid = {
-  hidden_trigger = {
+  AND = {
    bel132_gondolin_can_search = yes
    NOT = { has_character_flag = bel132_gondolin_choosing }
   }
@@ -61,7 +61,7 @@ bel132_gondolin_attack_decision = {
   has_character_flag = bel132_gondolin_knows_gate
  }
  is_valid = {
-  hidden_trigger = {
+  AND = {
    bel132_gondolin_can_attack = yes
    NOT = { has_character_flag = bel132_gondolin_war_active }
   }

@@ -78,7 +78,7 @@ bel117_merge_prince = {
    destroy_all_event_troops = yes
    every_maa_regiment = { destroy_maa_regiment = yes }
    every_army = { every_army_maa_regiment = { destroy_maa_regiment = yes } }
-   if = { limit = { is_ai = no } switch_player_character = scope:bel117_merge_receiver }
+   if = { limit = { is_ai = no } set_player_character = scope:bel117_merge_receiver }
    destroy_laamp_effect = { ADVENTURER = scope:bel117_merge_donor }
    bel40_close_camp = yes
    if = { limit = { has_title = title:$CAMP$ } destroy_title = title:$CAMP$ }

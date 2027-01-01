@@ -14,7 +14,7 @@ bel120_read_story_type = {
   else = { scope:bel119_census_owner = { change_variable = { name = bel120_paid_$KIND$ add = scope:bel120_live_men } } }
  }
  if = { limit = { var:bel120_seen_$KIND$ = 0 }
-  set_variable = { name = bel120_native_count value = { value = "number_maa_soldiers_of_type($UNIT$)" subtract = var:bel120_paid_$KIND$ } }
+  set_variable = { name = bel120_native_count value = { value = bel_maa_count_$UNIT$ subtract = var:bel120_paid_$KIND$ } }
   if = { limit = { var:bel120_native_count > 0 } set_variable = { name = bel120_story_$KIND$ value = var:bel120_native_count } }
   else_if = { limit = { has_character_flag = bel120_capture_lammoth has_character_flag = bel120_fielded_$KIND$ }
    # The division was on the battlefield but no survivors remain visible.
