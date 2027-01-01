@@ -1,0 +1,45 @@
+mom_himring_name = {
+	title:k_bel_himring = {
+		if = {
+			limit = { NOT = { has_variable = historical_margrave } }
+			set_variable = historical_margrave          # the base game's own marker: this title may always be held as a march
+		}
+		# the march contract is this title's default
+		if = {
+			limit = {
+				exists = holder
+				holder = {
+					dynasty ?= dynasty:dynasty_finwe
+					is_independent_ruler = no
+					primary_title = title:k_bel_himring
+					NOT = { vassal_contract_has_flag = has_march_contract }
+				}
+				NOT = { var:mom_march_offered ?= holder }
+			}
+			set_variable = { name = mom_march_offered value = holder }
+			holder = { vassal_contract_set_obligation_level = { type = special_contract level = special_contract_march } }
+		}
+		# the name follows the contract and the house
+		if = {
+			limit = {
+				exists = holder
+				holder = {
+					dynasty ?= dynasty:dynasty_finwe
+					is_independent_ruler = no
+					primary_title = title:k_bel_himring
+					vassal_contract_has_flag = has_march_contract
+				}
+			}
+			if = {
+				limit = { NOT = { has_variable = mom_march_named } }
+				set_variable = mom_march_named
+				set_title_name = mom_march_of_maedhros
+			}
+		}
+		else_if = {
+			limit = { has_variable = mom_march_named }
+			remove_variable = mom_march_named
+			reset_title_name = yes
+		}
+	}
+}
