@@ -4,6 +4,7 @@ A sub-mod for [Realms in Exile](https://steamcommunity.com/sharedfiles/filedetai
 
 - Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3834902904
 - Requires: LotR: Realms in Exile. Load this mod after it.
+- Optionnal: LotR: Realms in Exile - More Crafting Icons. Load this mode before it.
 
 ## Working on the mod
 
