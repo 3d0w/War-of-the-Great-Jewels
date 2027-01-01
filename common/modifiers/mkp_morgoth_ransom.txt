@@ -1,0 +1,10 @@
+# What the payer is left holding.
+mkp_morgoth_quittance_modifier = {
+	monthly_prestige = -0.1
+	diplomacy = -1
+}
+mkp_morgoth_bridge_modifier = {
+	monthly_prestige = -0.2
+	stewardship = -1
+	diplomacy = -1
+}

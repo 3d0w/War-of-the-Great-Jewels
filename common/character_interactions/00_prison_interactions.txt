@@ -220,6 +220,7 @@ imprison_interaction = {
 	#Use hook
 	send_option = {
 		is_valid = {
+			custom_tooltip = { text = mkp_morgoth_ransom.gold_only NOT = { mkp_morgoth_holds_this_elf = yes } }
 			exists = scope:recipient
 			scope:actor = {
 				has_usable_hook = scope:recipient
@@ -1804,6 +1805,7 @@ ransom_interaction = {
 	}
 
 	is_shown = {
+		NOT = { scope:recipient ?= { is_ai = yes } OR = { scope:actor ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } scope:recipient ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } scope:secondary_recipient ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } } }
 		scope:secondary_recipient = {
 			#exists = liege
 			is_imprisoned_by = scope:actor
@@ -1919,7 +1921,7 @@ ransom_interaction = {
 						title = msg_ransom_prisoner
 						right_icon = scope:portrait_first
 						left_icon = scope:portrait_second
-						ransom_interaction_effect = yes
+						mkp_morgoth_ransom_effect = yes
 					}
 				}
 				else = {
@@ -1928,7 +1930,7 @@ ransom_interaction = {
 						type = event_prison_good
 						title = msg_ransom_prisoner
 						right_icon = scope:portrait_first
-						ransom_interaction_effect = yes
+						mkp_morgoth_ransom_effect = yes
 					}
 				}
 
@@ -2063,6 +2065,7 @@ ransom_interaction = {
 			}
 		}
 		is_valid = {
+			custom_tooltip = { text = mkp_morgoth_ransom.gold_only NOT = { mkp_morgoth_holds_this_elf = yes } }
 			scope:actor = {
 				can_add_hook = { #To match the hook added through ransom_interaction_effect
 					target = scope:recipient
@@ -2447,6 +2450,7 @@ pay_ransom_interaction = {
 	notification_text = PAY_RANSOM_PROPOSAL
 
 	is_shown = {
+		NOT = { scope:actor ?= { is_ai = yes } OR = { scope:actor ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } scope:recipient ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } scope:secondary_recipient ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } } }
 		exists = scope:recipient
 		scope:secondary_recipient = {
 			this != scope:actor
@@ -2648,7 +2652,7 @@ pay_ransom_interaction = {
 						left_icon = scope:payer
 						show_as_tooltip = {
 							scope:imprisoner = {
-								ransom_interaction_effect = yes
+								mkp_morgoth_ransom_effect = yes
 							}
 						}
 					}
@@ -2689,7 +2693,7 @@ pay_ransom_interaction = {
 					title = recipient_released_from_prison
 					right_icon = scope:prisoner
 					left_icon = scope:imprisoner
-					ransom_interaction_effect = yes
+					mkp_morgoth_ransom_effect = yes
 				}
 
 				# Struggle Catalyst
@@ -2925,6 +2929,7 @@ pay_ransom_interaction = {
 
 	send_option = {
 		is_valid = {
+			custom_tooltip = { text = mkp_morgoth_ransom.gold_only NOT = { mkp_morgoth_holds_this_elf = yes } }
 			exists = scope:recipient
 			scope:recipient = {
 				can_add_hook = { #To match the hook added through ransom_interaction_effect
@@ -2982,6 +2987,7 @@ pay_ransom_interaction = {
 	#Use hook
 	send_option = {
 		is_valid = {
+			custom_tooltip = { text = mkp_morgoth_ransom.gold_only NOT = { mkp_morgoth_holds_this_elf = yes } }
 			exists = scope:recipient
 			scope:actor = {
 				has_usable_hook = scope:recipient
@@ -3548,6 +3554,7 @@ ransom_me_interaction = {
 	}
 
 	is_shown = {
+		NOT = { scope:actor ?= { is_ai = yes } OR = { scope:actor ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } scope:recipient ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } scope:secondary_recipient ?= { is_imprisoned = yes is_elf = yes imprisoner ?= { mkp_morgoth_is_gaoler = yes } } } }
 		scope:actor = { is_imprisoned_by = scope:recipient }
 	}
 
@@ -3637,7 +3644,7 @@ ransom_me_interaction = {
 					title = recipient_released_from_prison
 					right_icon = scope:prisoner
 					left_icon = scope:imprisoner
-					ransom_interaction_effect = yes
+					mkp_morgoth_ransom_effect = yes
 				}
 
 				# Struggle Catalyst
@@ -3772,6 +3779,7 @@ ransom_me_interaction = {
 
 	send_option = {
 		is_valid = {
+			custom_tooltip = { text = mkp_morgoth_ransom.gold_only NOT = { mkp_morgoth_holds_this_elf = yes } }
 			scope:recipient = {
 				can_add_hook = { #To match the hook added through ransom_interaction_effect
 					target = scope:actor
@@ -3827,6 +3835,7 @@ ransom_me_interaction = {
 	#Use hook
 	send_option = {
 		is_valid = {
+			custom_tooltip = { text = mkp_morgoth_ransom.gold_only NOT = { mkp_morgoth_holds_this_elf = yes } }
 			scope:actor = {
 				has_usable_hook = scope:recipient
 			}
