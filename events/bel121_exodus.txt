@@ -51,7 +51,7 @@ bel121_exodus.9 = {
  type = character_event hidden = yes
  immediate = {
   if = { limit = { bel34_en_route = yes } trigger_event = { id = bel121_exodus.9 days = 2 } }
-  else = { bel36_disembark = { DEST = province:8207 } trigger_event = belalpha22.2 }
+  else = { bel36_disembark = { DEST = province:8207 } if = { limit = { is_ai = no } trigger_event = lsg_losgar.1 } else = { trigger_event = belalpha22.2 } }
  }
 }
 bel121_exodus.10 = {
