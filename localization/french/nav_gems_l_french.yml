@@ -4,6 +4,7 @@
  nav_gem_emerald_name:0 "Émeraudes des Noldor"
  nav_gem_ruby_name:0 "Rubis des Noldor"
  nav_gem_elven_gems_name:0 "Gemmes des Noldor"
+<<<<<<< HEAD
  nav_gem_desc:0 "En Aman, les Noldor façonnèrent des gemmes dont l’éclat surpassait celui de toutes les pierres que recèle la terre. Ils en parsemaient les grèves d’Elendë pour la seule joie de les voir scintiller. Bien peu de ces merveilles ont franchi la Mer. Aucune autre ne suivra."
  nav_gem_modifier:0 "Ouvrage de Valinor"
  nav_break_up_gems_decision:0 "Vendre un coffret de gemmes des Noldor"
@@ -13,3 +14,14 @@
  nav_break_up_gems_decision_wait:0 "Votre exil dure depuis au moins deux ans. Les héritiers sont dispensés de ce délai."
  nav_break_up_gems_decision_effect:0 "Vous vendez définitivement un seul coffret de gemmes. Il est choisi au hasard, en priorité parmi les coffrets non équipés."
  nav_given_arms_opinion:0 "M’a offert une pièce de l’arsenal de Valinor"
+=======
+ nav_gem_desc:0 "Des gemmes façonnées par les Noldor en Aman, plus brillantes qu’aucune de celles que la terre donne d’elle-même. On en semait de pareilles sur les rivages d’Elendë pour le seul plaisir. Ces quelques-unes ont passé la Mer, et il n’y en aura plus d’autres."
+ nav_gem_modifier:0 "Fait à Valinor"
+ nav_break_up_gems_decision:0 "Disperser les gemmes des Noldor"
+ nav_break_up_gems_decision_tooltip:0 "Se séparer d’une partie des gemmes apportées de Valinor, pour payer des ouvrages en Terre du Milieu"
+ nav_break_up_gems_decision_desc:0 "Les Noldor firent les premières gemmes, et en Aman ils les donnaient sans compter. Celles qui ont passé la Mer sont les seules qu’il y aura jamais de ce côté-ci.\n\nMais on ne creuse pas des salles avec de la joie, et l’on n’élève pas des tours. Les Nains et les Elfes Gris donneront beaucoup de labeur et beaucoup de pierre pour un coffret de celles-ci, et s’estimeront gagnants."
+ nav_break_up_gems_decision_confirm:0 "Ouvrir le coffret."
+ nav_break_up_gems_decision_wait:0 "Au moins 2 ans se sont écoulés depuis votre venue en exil"
+ nav_break_up_gems_decision_effect:0 "L’un de vos coffrets de Gemmes des Noldor est dispersé et vendu, pour toujours. Un coffret que vous ne portez pas part en premier."
+ nav_given_arms_opinion:0 "M’a armé avec le trésor de Valinor"
+>>>>>>> 1a37dcc644ba31233e85a116b6689fee70ffbe52
