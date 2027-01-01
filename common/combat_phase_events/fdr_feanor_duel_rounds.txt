@@ -1,0 +1,88 @@
+# Feanor's last battle, in two rounds of the battle itself. A battle is asked for an event every five days:
+# the first asking, he has outrun his host; the second, Gothmog. The duel event and its odds are Jewels' own.
+fdr_feanor_outruns_host_commander = {
+	type = commander
+	is_valid = {
+		this = character:lineoffinwe3
+		has_character_flag = belalpha22_pursuing
+		NOT = { has_character_flag = belalpha22_duel_started }
+		NOT = { has_character_flag = fdr_duel_outran_host }
+		scope:combat_side.enemy_side.side_primary_participant = character:bel26_melkor
+	}
+	chance = { base = 1000000 }
+	effect = {
+		add_character_flag = { flag = fdr_duel_outran_host days = 40 }
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = fdr_duel_outran_title
+			left_icon = this
+			custom_tooltip = fdr_duel_outran_desc
+		}
+		character:bel26_melkor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = fdr_duel_outran_title
+				left_icon = character:lineoffinwe3
+				custom_tooltip = fdr_duel_outran_morgoth_desc
+			}
+		}
+	}
+}
+fdr_feanor_meets_gothmog_commander = {
+	type = commander
+	is_valid = {
+		this = character:lineoffinwe3
+		has_character_flag = belalpha22_pursuing
+		NOT = { has_character_flag = belalpha22_duel_started }
+		has_character_flag = fdr_duel_outran_host
+		scope:combat_side.enemy_side.side_primary_participant = character:bel26_melkor
+	}
+	chance = { base = 1000000 }
+	effect = {
+		add_character_flag = belalpha22_duel_started
+		trigger_event = belalpha22.3
+	}
+}
+fdr_feanor_outruns_host_knight = {
+	type = knight
+	is_valid = {
+		this = character:lineoffinwe3
+		has_character_flag = belalpha22_pursuing
+		NOT = { has_character_flag = belalpha22_duel_started }
+		NOT = { has_character_flag = fdr_duel_outran_host }
+		scope:combat_side.enemy_side.side_primary_participant = character:bel26_melkor
+	}
+	chance = { base = 1000000 }
+	effect = {
+		add_character_flag = { flag = fdr_duel_outran_host days = 40 }
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = fdr_duel_outran_title
+			left_icon = this
+			custom_tooltip = fdr_duel_outran_desc
+		}
+		character:bel26_melkor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = fdr_duel_outran_title
+				left_icon = character:lineoffinwe3
+				custom_tooltip = fdr_duel_outran_morgoth_desc
+			}
+		}
+	}
+}
+fdr_feanor_meets_gothmog_knight = {
+	type = knight
+	is_valid = {
+		this = character:lineoffinwe3
+		has_character_flag = belalpha22_pursuing
+		NOT = { has_character_flag = belalpha22_duel_started }
+		has_character_flag = fdr_duel_outran_host
+		scope:combat_side.enemy_side.side_primary_participant = character:bel26_melkor
+	}
+	chance = { base = 1000000 }
+	effect = {
+		add_character_flag = belalpha22_duel_started
+		trigger_event = belalpha22.3
+	}
+}

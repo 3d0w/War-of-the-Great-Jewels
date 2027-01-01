@@ -119,7 +119,7 @@ belalpha22.47 = {
  }
  immediate = {
   if = { limit = { any_army = { is_army_in_combat = yes involved_combat_side.enemy_side.side_primary_participant = character:bel26_melkor } }
-   add_character_flag = belalpha22_duel_started trigger_event = belalpha22.3
+   trigger_event = { id = belalpha22.47 days = 2 }
   }
   else = { every_army = { limit = { is_army_in_combat = no } assign_commander = root }
    trigger_event = { id = belalpha22.47 days = 2 } }

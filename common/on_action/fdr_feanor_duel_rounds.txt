@@ -1,0 +1,81 @@
+﻿# Most of these battles are over before a battle's first five-day asking, and as the game plays them Feanor's
+# host is usually the one that breaks. So if the duel has not been fought inside the battle, it is fought three
+# days after the battle ends, whoever won it; the notice says which way the field went.
+on_combat_end_winner = { on_actions = { fdr_feanor_duel_after_winning_side } }
+on_combat_end_loser = { on_actions = { fdr_feanor_duel_after_losing_side } }
+fdr_feanor_duel_after_winning_side = {
+	trigger = {
+		OR = {
+			side_primary_participant = character:bel26_melkor
+			enemy_side.side_primary_participant = character:bel26_melkor
+		}
+		OR = {	# he was in this battle
+			side_commander ?= character:lineoffinwe3
+			enemy_side.side_commander ?= character:lineoffinwe3
+			any_side_knight = { this = character:lineoffinwe3 }
+			enemy_side = { any_side_knight = { this = character:lineoffinwe3 } }
+		}
+		character:lineoffinwe3 = {
+			is_alive = yes
+			is_imprisoned = no
+			has_character_flag = belalpha22_pursuing
+			NOT = { has_character_flag = belalpha22_duel_started }
+		}
+	}
+	effect = {
+		if = {
+			limit = { character:lineoffinwe3 = { NOT = { has_character_flag = fdr_duel_outran_host } } }
+			if = {
+				limit = { OR = { side_commander ?= character:lineoffinwe3 any_side_knight = { this = character:lineoffinwe3 } } }
+					character:lineoffinwe3 = { send_interface_toast = { type = event_toast_effect_bad title = fdr_duel_outran_title left_icon = this custom_tooltip = fdr_duel_pursuit_desc } }
+					character:bel26_melkor = { send_interface_toast = { type = event_toast_effect_good title = fdr_duel_outran_title left_icon = character:lineoffinwe3 custom_tooltip = fdr_duel_outran_morgoth_desc } }
+			}
+			else = {
+					character:lineoffinwe3 = { send_interface_toast = { type = event_toast_effect_bad title = fdr_duel_outran_title left_icon = this custom_tooltip = fdr_duel_broken_desc } }
+					character:bel26_melkor = { send_interface_toast = { type = event_toast_effect_good title = fdr_duel_outran_title left_icon = character:lineoffinwe3 custom_tooltip = fdr_duel_broken_morgoth_desc } }
+			}
+		}
+		character:lineoffinwe3 = {
+			add_character_flag = belalpha22_duel_started
+			trigger_event = { id = belalpha22.3 days = 3 }
+		}
+	}
+}
+fdr_feanor_duel_after_losing_side = {
+	trigger = {
+		OR = {
+			side_primary_participant = character:bel26_melkor
+			enemy_side.side_primary_participant = character:bel26_melkor
+		}
+		OR = {	# he was in this battle
+			side_commander ?= character:lineoffinwe3
+			enemy_side.side_commander ?= character:lineoffinwe3
+			any_side_knight = { this = character:lineoffinwe3 }
+			enemy_side = { any_side_knight = { this = character:lineoffinwe3 } }
+		}
+		character:lineoffinwe3 = {
+			is_alive = yes
+			is_imprisoned = no
+			has_character_flag = belalpha22_pursuing
+			NOT = { has_character_flag = belalpha22_duel_started }
+		}
+	}
+	effect = {
+		if = {
+			limit = { character:lineoffinwe3 = { NOT = { has_character_flag = fdr_duel_outran_host } } }
+			if = {
+				limit = { OR = { side_commander ?= character:lineoffinwe3 any_side_knight = { this = character:lineoffinwe3 } } }
+					character:lineoffinwe3 = { send_interface_toast = { type = event_toast_effect_bad title = fdr_duel_outran_title left_icon = this custom_tooltip = fdr_duel_broken_desc } }
+					character:bel26_melkor = { send_interface_toast = { type = event_toast_effect_good title = fdr_duel_outran_title left_icon = character:lineoffinwe3 custom_tooltip = fdr_duel_broken_morgoth_desc } }
+			}
+			else = {
+					character:lineoffinwe3 = { send_interface_toast = { type = event_toast_effect_bad title = fdr_duel_outran_title left_icon = this custom_tooltip = fdr_duel_pursuit_desc } }
+					character:bel26_melkor = { send_interface_toast = { type = event_toast_effect_good title = fdr_duel_outran_title left_icon = character:lineoffinwe3 custom_tooltip = fdr_duel_outran_morgoth_desc } }
+			}
+		}
+		character:lineoffinwe3 = {
+			add_character_flag = belalpha22_duel_started
+			trigger_event = { id = belalpha22.3 days = 3 }
+		}
+	}
+}
