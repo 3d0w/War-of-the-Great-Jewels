@@ -43,28 +43,31 @@ nav_arms_knife_high_modifier = {
 }
 
 nav_arms_armor_host_modifier = {
-	prowess_no_portrait = 3
+	negate_prowess_penalty_add = 6
 }
 
 nav_arms_armor_prince_modifier = {
-	prowess_no_portrait = 5
+	negate_prowess_penalty_add = 10
 }
 
 nav_arms_armor_high_modifier = {
-	prowess_no_portrait = 8
+	negate_prowess_penalty_add = 14
 }
 
 nav_arms_helm_host_modifier = {
-	prowess_no_portrait = 1
+	negate_prowess_penalty_add = 3
 }
 
 nav_arms_helm_prince_modifier = {
-	prowess_no_portrait = 2
+	negate_prowess_penalty_add = 5
 }
 
 nav_arms_helm_high_modifier = {
-	prowess_no_portrait = 4
+	negate_prowess_penalty_add = 8
 }
+
+# Circlets have only their three individual enchantments, with no defensive base bonus.
+nav_arms_circlet_modifier = { }
 
 nav_arms_trinket_host_modifier = {
 	monthly_prestige = 0.2

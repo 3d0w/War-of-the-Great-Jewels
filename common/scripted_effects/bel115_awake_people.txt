@@ -1,7 +1,8 @@
-# Create the living characters only when the Awakening fires. Historical entries are DNA donors.
+﻿# Create the living characters only when the Awakening fires. Historical entries are DNA donors.
 
 bel115_create_ermon = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ermon" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -18,6 +19,7 @@ bel115_create_ermon = {
 
 bel115_create_ermon_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Míra" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -33,6 +35,7 @@ bel115_create_ermon_spouse = {
 
 bel115_create_ermon_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ermonan" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -50,6 +53,7 @@ bel115_create_ermon_child1 = {
 
 bel115_create_ermon_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ermonel" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -67,6 +71,7 @@ bel115_create_ermon_child2 = {
 
 bel115_create_elmir = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Elmir" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -83,6 +88,7 @@ bel115_create_elmir = {
 
 bel115_create_elmir_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Nára" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -98,6 +104,7 @@ bel115_create_elmir_spouse = {
 
 bel115_create_elmir_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Elmiran" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -115,6 +122,7 @@ bel115_create_elmir_child1 = {
 
 bel115_create_elmir_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Elmirel" culture = culture:bel_hildorien faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -132,6 +140,7 @@ bel115_create_elmir_child2 = {
 
 bel115_create_beor = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Baldan" culture = culture:beorian faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -147,6 +156,7 @@ bel115_create_beor = {
 
 bel115_create_beor_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Belwen" culture = culture:beorian faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -162,6 +172,7 @@ bel115_create_beor_spouse = {
 
 bel115_create_beor_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Baldanan" culture = culture:beorian faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -179,6 +190,7 @@ bel115_create_beor_child1 = {
 
 bel115_create_beor_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Baldanel" culture = culture:beorian faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -196,6 +208,7 @@ bel115_create_beor_child2 = {
 
 bel115_create_haleth = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Haladan" culture = culture:haladin faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -211,6 +224,7 @@ bel115_create_haleth = {
 
 bel115_create_haleth_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Harelda" culture = culture:haladin faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -226,6 +240,7 @@ bel115_create_haleth_spouse = {
 
 bel115_create_haleth_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Haladanan" culture = culture:haladin faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -243,6 +258,7 @@ bel115_create_haleth_child1 = {
 
 bel115_create_haleth_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Haladanel" culture = culture:haladin faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -260,6 +276,7 @@ bel115_create_haleth_child2 = {
 
 bel115_create_hador = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Malrach" culture = culture:hadorim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -275,6 +292,7 @@ bel115_create_hador = {
 
 bel115_create_hador_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Malwen" culture = culture:hadorim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -290,6 +308,7 @@ bel115_create_hador_spouse = {
 
 bel115_create_hador_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Malrachan" culture = culture:hadorim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -307,6 +326,7 @@ bel115_create_hador_child1 = {
 
 bel115_create_hador_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Malrachel" culture = culture:hadorim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -324,6 +344,7 @@ bel115_create_hador_child2 = {
 
 bel115_create_dru = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Agath" culture = culture:druedain faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -339,6 +360,7 @@ bel115_create_dru = {
 
 bel115_create_dru_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Agan" culture = culture:druedain faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -354,6 +376,7 @@ bel115_create_dru_spouse = {
 
 bel115_create_dru_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Agathan" culture = culture:druedain faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -371,6 +394,7 @@ bel115_create_dru_child1 = {
 
 bel115_create_dru_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Agathel" culture = culture:druedain faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -388,6 +412,7 @@ bel115_create_dru_child2 = {
 
 bel115_create_bor = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Bóran" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -403,6 +428,7 @@ bel115_create_bor = {
 
 bel115_create_bor_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Béla" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -418,6 +444,7 @@ bel115_create_bor_spouse = {
 
 bel115_create_bor_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Bóranan" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -435,6 +462,7 @@ bel115_create_bor_child1 = {
 
 bel115_create_bor_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Bóranel" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -452,6 +480,7 @@ bel115_create_bor_child2 = {
 
 bel115_create_daen = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Dagan" culture = culture:daen faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -467,6 +496,7 @@ bel115_create_daen = {
 
 bel115_create_daen_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Dagana" culture = culture:daen faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -482,6 +512,7 @@ bel115_create_daen_spouse = {
 
 bel115_create_daen_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Daganin" culture = culture:daen faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -499,6 +530,7 @@ bel115_create_daen_child1 = {
 
 bel115_create_daen_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Daganel" culture = culture:daen faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -516,6 +548,7 @@ bel115_create_daen_child2 = {
 
 bel115_create_northron = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ardan" culture = culture:northron faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -531,6 +564,7 @@ bel115_create_northron = {
 
 bel115_create_northron_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ardana" culture = culture:northron faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -546,6 +580,7 @@ bel115_create_northron_spouse = {
 
 bel115_create_northron_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ardanin" culture = culture:northron faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -563,6 +598,7 @@ bel115_create_northron_child1 = {
 
 bel115_create_northron_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ardanel" culture = culture:northron faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -580,6 +616,7 @@ bel115_create_northron_child2 = {
 
 bel115_create_dwergwine = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Widar" culture = culture:dwergwine faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -595,6 +632,7 @@ bel115_create_dwergwine = {
 
 bel115_create_dwergwine_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Widara" culture = culture:dwergwine faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -610,6 +648,7 @@ bel115_create_dwergwine_spouse = {
 
 bel115_create_dwergwine_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Widarin" culture = culture:dwergwine faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -627,6 +666,7 @@ bel115_create_dwergwine_child1 = {
 
 bel115_create_dwergwine_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Widarel" culture = culture:dwergwine faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -644,6 +684,7 @@ bel115_create_dwergwine_child2 = {
 
 bel115_create_hithaeglirim = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Hathar" culture = culture:hithaeglirim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -659,6 +700,7 @@ bel115_create_hithaeglirim = {
 
 bel115_create_hithaeglirim_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Hathara" culture = culture:hithaeglirim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -674,6 +716,7 @@ bel115_create_hithaeglirim_spouse = {
 
 bel115_create_hithaeglirim_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Hatharin" culture = culture:hithaeglirim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -691,6 +734,7 @@ bel115_create_hithaeglirim_child1 = {
 
 bel115_create_hithaeglirim_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Hatharel" culture = culture:hithaeglirim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -708,6 +752,7 @@ bel115_create_hithaeglirim_child2 = {
 
 bel115_create_eriadorim = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Beradan" culture = culture:eriadorim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -723,6 +768,7 @@ bel115_create_eriadorim = {
 
 bel115_create_eriadorim_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Beradana" culture = culture:eriadorim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -738,6 +784,7 @@ bel115_create_eriadorim_spouse = {
 
 bel115_create_eriadorim_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Beradanin" culture = culture:eriadorim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -755,6 +802,7 @@ bel115_create_eriadorim_child1 = {
 
 bel115_create_eriadorim_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Beradanel" culture = culture:eriadorim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -772,6 +820,7 @@ bel115_create_eriadorim_child2 = {
 
 bel115_create_khailuza = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Khayar" culture = culture:khailuza faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -787,6 +836,7 @@ bel115_create_khailuza = {
 
 bel115_create_khailuza_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Khayara" culture = culture:khailuza faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -802,6 +852,7 @@ bel115_create_khailuza_spouse = {
 
 bel115_create_khailuza_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Khayarin" culture = culture:khailuza faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -819,6 +870,7 @@ bel115_create_khailuza_child1 = {
 
 bel115_create_khailuza_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Khayarel" culture = culture:khailuza faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -836,6 +888,7 @@ bel115_create_khailuza_child2 = {
 
 bel115_create_sare = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Anári" culture = culture:sare faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -851,6 +904,7 @@ bel115_create_sare = {
 
 bel115_create_sare_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Anária" culture = culture:sare faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -866,6 +920,7 @@ bel115_create_sare_spouse = {
 
 bel115_create_sare_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Anáriin" culture = culture:sare faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -883,6 +938,7 @@ bel115_create_sare_child1 = {
 
 bel115_create_sare_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Anáriel" culture = culture:sare faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -900,6 +956,7 @@ bel115_create_sare_child2 = {
 
 bel115_create_akanali = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Akál" culture = culture:akanali faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -915,6 +972,7 @@ bel115_create_akanali = {
 
 bel115_create_akanali_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Akála" culture = culture:akanali faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -930,6 +988,7 @@ bel115_create_akanali_spouse = {
 
 bel115_create_akanali_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Akálin" culture = culture:akanali faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -947,6 +1006,7 @@ bel115_create_akanali_child1 = {
 
 bel115_create_akanali_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Akálel" culture = culture:akanali faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -964,6 +1024,7 @@ bel115_create_akanali_child2 = {
 
 bel115_create_ambason = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ambar" culture = culture:ambason faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -979,6 +1040,7 @@ bel115_create_ambason = {
 
 bel115_create_ambason_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ambara" culture = culture:ambason faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -994,6 +1056,7 @@ bel115_create_ambason_spouse = {
 
 bel115_create_ambason_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ambarin" culture = culture:ambason faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1011,6 +1074,7 @@ bel115_create_ambason_child1 = {
 
 bel115_create_ambason_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Ambarel" culture = culture:ambason faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1028,6 +1092,7 @@ bel115_create_ambason_child2 = {
 
 bel115_create_talathrim = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Tálan" culture = culture:talathrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1043,6 +1108,7 @@ bel115_create_talathrim = {
 
 bel115_create_talathrim_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Tálana" culture = culture:talathrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1058,6 +1124,7 @@ bel115_create_talathrim_spouse = {
 
 bel115_create_talathrim_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Tálanin" culture = culture:talathrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1075,6 +1142,7 @@ bel115_create_talathrim_child1 = {
 
 bel115_create_talathrim_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Tálanel" culture = culture:talathrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1092,6 +1160,7 @@ bel115_create_talathrim_child2 = {
 
 bel115_create_ulfang = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Uldar" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1107,6 +1176,7 @@ bel115_create_ulfang = {
 
 bel115_create_ulfang_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Uldwen" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1122,6 +1192,7 @@ bel115_create_ulfang_spouse = {
 
 bel115_create_ulfang_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Uldaran" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1139,6 +1210,7 @@ bel115_create_ulfang_child1 = {
 
 bel115_create_ulfang_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Uldarel" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1156,6 +1228,7 @@ bel115_create_ulfang_child2 = {
 
 bel115_create_lorgan = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Lorgar" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1171,6 +1244,7 @@ bel115_create_lorgan = {
 
 bel115_create_lorgan_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Lara" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1186,6 +1260,7 @@ bel115_create_lorgan_spouse = {
 
 bel115_create_lorgan_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Lorgaran" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1203,6 +1278,7 @@ bel115_create_lorgan_child1 = {
 
 bel115_create_lorgan_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Lorgarel" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1220,6 +1296,7 @@ bel115_create_lorgan_child2 = {
 
 bel115_create_brodda = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Brodar" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1235,6 +1312,7 @@ bel115_create_brodda = {
 
 bel115_create_brodda_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Khara" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1250,6 +1328,7 @@ bel115_create_brodda_spouse = {
 
 bel115_create_brodda_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Brodaran" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1267,6 +1346,7 @@ bel115_create_brodda_child1 = {
 
 bel115_create_brodda_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Brodarel" culture = culture:baradhrim faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1284,6 +1364,7 @@ bel115_create_brodda_child2 = {
 
 bel115_create_koronandi = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Koronar" culture = culture:koronandi faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1299,6 +1380,7 @@ bel115_create_koronandi = {
 
 bel115_create_koronandi_spouse = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Koronara" culture = culture:koronandi faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$
@@ -1314,6 +1396,7 @@ bel115_create_koronandi_spouse = {
 
 bel115_create_koronandi_child1 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Koronarin" culture = culture:koronandi faith = faith:bel_faith_first_light
   gender_female_chance = 0 age = $AGE$
@@ -1331,6 +1414,7 @@ bel115_create_koronandi_child1 = {
 
 bel115_create_koronandi_child2 = {
  create_character = {
+  location = province:10846
   random_traits = no
   name = "Koronarel" culture = culture:koronandi faith = faith:bel_faith_first_light
   gender_female_chance = 100 age = $AGE$

@@ -1,4 +1,4 @@
-start_situations_effect = {
+﻿start_situations_effect = {
 	if = {
 		limit = {
 			OR = { bel1497_early_start_trigger = yes game_start_date = 5118.3.20 }
@@ -101,7 +101,7 @@ update_lorien_phase_effect = {
 update_lindon_phase_effect = {
 	update_X_region_phase_effect = {
 		REGION_HOPE_VAR = var:lindon_hope_value
-		REGION_CAPITAL = title:c_mithrhulond
+		REGION_CAPITAL = title:c_bel_0420 # Ered Luin, a county in bel_native_lindon_remainder.
 		SUB_REGION = lindon
 	}
 }

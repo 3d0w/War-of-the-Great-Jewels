@@ -1,9 +1,14 @@
-belalpha38_claim_ossiriand_bornmir = {
+﻿belalpha38_claim_ossiriand_bornmir = {
  title = belalpha38_claim_ossiriand_bornmir
  picture = { reference = "gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds" }
  desc = belalpha38_claim_ossiriand_bornmir_desc selection_tooltip = belalpha38_claim_ossiriand_tooltip confirm_text = belalpha38_claim_ossiriand_confirm
  decision_group_type = realms_in_exile_major
- is_shown = { OR = { game_start_date = 4972.1.1 game_start_date = 5118.3.20 } this = character:lineofbornmir1 is_alive = yes title:k_ossiriand = { NOT = { exists = holder } } }
+ is_shown = {
+  this = character:lineofbornmir1
+  is_alive = yes
+  bel130_early_bookmark = yes
+  title:k_ossiriand = { NOT = { exists = holder } }
+ }
  is_valid = { custom_tooltip = { text = belalpha39_ossiriand_support_tt belalpha38_ossiriand_support = yes } }
  is_valid_showing_failures_only = { is_imprisoned = no is_available_adult = yes is_at_war = no }
  cost = { prestige = 1000 }
@@ -15,7 +20,12 @@ belalpha38_claim_ossiriand_thingol = {
  picture = { reference = "gfx/interface/illustrations/decisions/decision_council_of_elrond_02.dds" }
  desc = belalpha38_claim_ossiriand_thingol_desc selection_tooltip = belalpha38_claim_ossiriand_tooltip confirm_text = belalpha38_claim_ossiriand_confirm
  decision_group_type = realms_in_exile_major
- is_shown = { OR = { game_start_date = 4972.1.1 game_start_date = 5118.3.20 } this = character:lineofelwe1 is_alive = yes title:k_ossiriand = { NOT = { exists = holder } } }
+ is_shown = {
+  this = character:lineofelwe1
+  is_alive = yes
+  bel130_early_bookmark = yes
+  title:k_ossiriand = { NOT = { exists = holder } }
+ }
  is_valid = { custom_tooltip = { text = belalpha39_ossiriand_support_tt belalpha38_ossiriand_support = yes } }
  is_valid_showing_failures_only = { is_imprisoned = no is_available_adult = yes is_at_war = no }
  cost = { prestige = 1000 }
@@ -28,14 +38,22 @@ belalpha38_submit_dark_lord = {
  desc = belalpha38_submit_dark_lord_desc selection_tooltip = belalpha38_submit_dark_lord_tooltip confirm_text = belalpha38_submit_dark_lord_confirm
  decision_group_type = realms_in_exile_major
  is_shown = {
-  OR = {
-   AND = { game_start_date = 4972.1.1 this = character:belalpha33_gorgash }
-   AND = { game_start_date = 5118.3.20 this = character:bel123_urzgash_ostgaer }
+  has_title = title:d_bel_ostgaer
+  is_alive = yes
+  is_independent_ruler = yes
+  culture = { has_cultural_pillar = heritage_orc }
+  exists = character:bel26_melkor
+  character:bel26_melkor = {
+   is_alive = yes
+   has_title = title:k_bel_angband
   }
-  is_alive = yes is_independent_ruler = yes
-  character:bel26_melkor = { is_alive = yes is_ruler = yes }
  }
- is_valid = { is_at_war = no is_imprisoned = no character:bel26_melkor = { is_imprisoned = no } }
+ is_valid = {
+  is_at_war = no
+  is_imprisoned = no
+  character:bel26_melkor = { is_imprisoned = no }
+  highest_held_title_tier < character:bel26_melkor.highest_held_title_tier
+ }
  effect = {
   save_scope_as = bel123_ostgaer_submitter
   create_title_and_vassal_change = { type = swear_fealty save_scope_as = belalpha38_submission add_claim_on_loss = no }

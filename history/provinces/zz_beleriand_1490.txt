@@ -5839,6 +5839,7 @@
 	}
 }
 8353 = {
+	# The two pits are added after the lobby, once the depth bonuses grant building slots.
 	culture = wastelands
 	religion = faith_wastelands_pagan
 	holding = wastelands_holding
@@ -5850,8 +5851,6 @@
 			dwarven_depths_05
 			furnaces_03
 			slave_mines_03
-			uruk_pits_03
-			warg_pits_02
 		}
 		duchy_capital_building = orc_barracks_02
 	}
@@ -5861,7 +5860,7 @@
 		holding = dwarven_holding
 		culture = utumno_orcs
 		religion = dark_worship
-		buildings = { dwarven_depths_05 slave_mines_03 uruk_pits_03 furnaces_03 warg_pits_02 }
+		buildings = { dwarven_depths_05 slave_mines_03 furnaces_03 }
 	}
 }
 8354 = {

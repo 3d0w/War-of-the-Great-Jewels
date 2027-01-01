@@ -79,7 +79,7 @@ bel39_exchange_camp = {
  title:$NEW$ = {
   set_coa = scope:bel39_ruler.house
   set_variable = { name = adventurer_creation_reason value = flag:historical }
-  add_title_law = landless_adventurer_succession_law
+  create_landless_adventurer_title_history_effect = yes
  }
  if = { limit = { has_title = title:$OLD$ } destroy_title = title:$OLD$ }
 }
@@ -99,7 +99,7 @@ bel39_betray = {
   belalpha33_fingolfin_crown = yes
   bel137_check_children = yes
   add_character_flag = bel1111_crossing_draft
-  if = { limit = { NOT = { has_global_variable = bel42_with_fingolfin } } belalpha31_fingolfin_travel = yes }
+  if = { limit = { has_global_variable = bel39_betrayed NOT = { has_global_variable = bel42_with_fingolfin } } belalpha31_fingolfin_travel = yes }
   if = { limit = { NOT = { has_global_variable = bel41_ice } } trigger_event = { id = belalpha34.90 days = 3 } }
  }
  if = { limit = { has_global_variable = bel41_ice }

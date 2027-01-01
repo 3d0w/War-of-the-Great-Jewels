@@ -30,8 +30,11 @@ bel119_census_count_type = {
   save_scope_value_as = { name = bel119_reg_count value = maa_current_troops_count }
   scope:bel119_census_owner = { change_variable = { name = bel119_seen add = scope:bel119_reg_count } }
  }
- if = { limit = { var:bel119_seen > var:bel119_count_$UNIT$ } set_variable = { name = bel119_count_$UNIT$ value = var:bel119_seen } }
- change_variable = { name = bel119_census_total add = var:bel119_count_$UNIT$ }
+ # A preview cannot read the tally until both counters exist.
+ if = { limit = { has_variable = bel119_seen has_variable = bel119_count_$UNIT$ }
+  if = { limit = { var:bel119_seen > var:bel119_count_$UNIT$ } set_variable = { name = bel119_count_$UNIT$ value = var:bel119_seen } }
+  change_variable = { name = bel119_census_total add = var:bel119_count_$UNIT$ }
+ }
 }
 bel119_census_all = {
  bel119_census_register_all = yes
@@ -45,7 +48,7 @@ bel119_census_all = {
  bel119_census_count_type = { UNIT = angmar_ironclaws }
  bel119_census_count_type = { UNIT = annammon_kin }
  bel119_census_count_type = { UNIT = armored_footmen }
- bel119_census_count_type = { UNIT = armored_greenwood_archers }
+ bel119_census_count_type = { UNIT = greenwood_archers }
  bel119_census_count_type = { UNIT = armored_horsemen }
  bel119_census_count_type = { UNIT = avarin_archers }
  bel119_census_count_type = { UNIT = avarin_heavy_cavalry }
@@ -282,7 +285,7 @@ bel119_census_clear = {
  bel119_census_clear_type = { UNIT = angmar_ironclaws }
  bel119_census_clear_type = { UNIT = annammon_kin }
  bel119_census_clear_type = { UNIT = armored_footmen }
- bel119_census_clear_type = { UNIT = armored_greenwood_archers }
+ bel119_census_clear_type = { UNIT = greenwood_archers }
  bel119_census_clear_type = { UNIT = armored_horsemen }
  bel119_census_clear_type = { UNIT = avarin_archers }
  bel119_census_clear_type = { UNIT = avarin_heavy_cavalry }
@@ -566,7 +569,7 @@ bel119_merge_hosts = {
  bel119_merge_transfer_type = { UNIT = angmar_ironclaws }
  bel119_merge_transfer_type = { UNIT = annammon_kin }
  bel119_merge_transfer_type = { UNIT = armored_footmen }
- bel119_merge_transfer_type = { UNIT = armored_greenwood_archers }
+ bel119_merge_transfer_type = { UNIT = greenwood_archers }
  bel119_merge_transfer_type = { UNIT = armored_horsemen }
  bel119_merge_transfer_type = { UNIT = avarin_archers }
  bel119_merge_transfer_type = { UNIT = avarin_heavy_cavalry }
@@ -833,7 +836,7 @@ bel119_merge_verify = {
  bel119_merge_verify_type = { UNIT = angmar_ironclaws }
  bel119_merge_verify_type = { UNIT = annammon_kin }
  bel119_merge_verify_type = { UNIT = armored_footmen }
- bel119_merge_verify_type = { UNIT = armored_greenwood_archers }
+ bel119_merge_verify_type = { UNIT = greenwood_archers }
  bel119_merge_verify_type = { UNIT = armored_horsemen }
  bel119_merge_verify_type = { UNIT = avarin_archers }
  bel119_merge_verify_type = { UNIT = avarin_heavy_cavalry }
@@ -1101,7 +1104,7 @@ bel119_front_muster_all = {
    angmar_ironclaws = { bel119_front_raise_regiment = { UNIT = angmar_ironclaws PROV = $PROV$ FRONT = $FRONT$ } }
    annammon_kin = { bel119_front_raise_regiment = { UNIT = annammon_kin PROV = $PROV$ FRONT = $FRONT$ } }
    armored_footmen = { bel119_front_raise_regiment = { UNIT = armored_footmen PROV = $PROV$ FRONT = $FRONT$ } }
-   armored_greenwood_archers = { bel119_front_raise_regiment = { UNIT = armored_greenwood_archers PROV = $PROV$ FRONT = $FRONT$ } }
+   greenwood_archers = { bel119_front_raise_regiment = { UNIT = greenwood_archers PROV = $PROV$ FRONT = $FRONT$ } }
    armored_horsemen = { bel119_front_raise_regiment = { UNIT = armored_horsemen PROV = $PROV$ FRONT = $FRONT$ } }
    avarin_archers = { bel119_front_raise_regiment = { UNIT = avarin_archers PROV = $PROV$ FRONT = $FRONT$ } }
    avarin_heavy_cavalry = { bel119_front_raise_regiment = { UNIT = avarin_heavy_cavalry PROV = $PROV$ FRONT = $FRONT$ } }
@@ -1364,7 +1367,7 @@ bel119_front_complete_muster = {
  bel119_front_copy_missing_type = { UNIT = angmar_ironclaws }
  bel119_front_copy_missing_type = { UNIT = annammon_kin }
  bel119_front_copy_missing_type = { UNIT = armored_footmen }
- bel119_front_copy_missing_type = { UNIT = armored_greenwood_archers }
+ bel119_front_copy_missing_type = { UNIT = greenwood_archers }
  bel119_front_copy_missing_type = { UNIT = armored_horsemen }
  bel119_front_copy_missing_type = { UNIT = avarin_archers }
  bel119_front_copy_missing_type = { UNIT = avarin_heavy_cavalry }

@@ -81,7 +81,7 @@ nav_arm_princes = {
 			limit = { nav_can_be_armed = yes }
 			nav_ensure_weapon = yes
 			nav_forge = { TAG = maedhros_plate NAME = nav_plate TYPE = armor_plate VISUALS = nav_armor_feanorian BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_knight_effectiveness_3_modifier E3 = artifact_monthly_minor_prestige_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = character:lineoffinwe3 }
-			nav_forge = { TAG = maedhros_circlet NAME = nav_copper_circlet TYPE = helmet VISUALS = elven_circlet BASE = nav_arms_helm_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_prestige_3_modifier E3 = artifact_controlled_province_advantage_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = character:lineoffinwe3 }
+			nav_forge = { TAG = maedhros_circlet NAME = nav_copper_circlet TYPE = helmet VISUALS = elven_circlet BASE = nav_arms_circlet_modifier E1 = artifact_martial_1_modifier E2 = artifact_monthly_prestige_3_modifier E3 = artifact_controlled_province_advantage_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = character:lineoffinwe3 }
 			add_character_flag = nav_valinor_arms_done
 		}
 	}
@@ -245,7 +245,7 @@ nav_arm_princes = {
 			limit = { nav_can_be_armed = yes }
 			nav_forge = { TAG = galadriel_sword NAME = nav_sword TYPE = sword VISUALS = nav_silver_sword BASE = nav_arms_weapon_prince_modifier E1 = artifact_martial_1_modifier E2 = artifact_learning_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = primary_armament MAX = 1 CREATOR = scope:nav_owner }
 			nav_forge = { TAG = galadriel_mail NAME = nav_mail TYPE = armor_mail VISUALS = nav_armor_golden BASE = nav_arms_armor_prince_modifier E1 = artifact_health_gain_3_modifier E2 = artifact_learning_3_modifier E3 = artifact_diplomacy_2_modifier RARITY = illustrious SLOT = armor MAX = 1 CREATOR = scope:nav_owner }
-			nav_forge = { TAG = galadriel_circlet NAME = nav_circlet TYPE = helmet VISUALS = swan_circlet BASE = nav_arms_helm_prince_modifier E1 = artifact_diplomacy_3_modifier E2 = artifact_learning_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
+			nav_forge = { TAG = galadriel_circlet NAME = nav_circlet TYPE = helmet VISUALS = swan_circlet BASE = nav_arms_circlet_modifier E1 = artifact_diplomacy_3_modifier E2 = artifact_learning_3_modifier E3 = artifact_monthly_prestige_2_modifier RARITY = illustrious SLOT = helmet MAX = 1 CREATOR = scope:nav_owner }
 			add_character_flag = nav_valinor_arms_done
 		}
 	}

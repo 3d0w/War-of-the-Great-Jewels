@@ -48,8 +48,7 @@ belalpha29_settle_barad = {
  }
  create_title_and_vassal_change = { type = granted save_scope_as = belalpha29_settlement add_claim_on_loss = no }
  title:c_bel_barad_eithel = {
-  change_title_holder = { holder = scope:belalpha29_settler change = scope:belalpha29_settlement }
-  every_de_jure_vassal_title = { change_title_holder = { holder = scope:belalpha29_settler change = scope:belalpha29_settlement } }
+  change_title_holder = { holder = scope:belalpha29_settler change = scope:belalpha29_settlement take_baronies = yes }
  }
  resolve_title_and_vassal_change = scope:belalpha29_settlement
  bel134_close_at_home = { COUNTY = title:c_bel_barad_eithel }

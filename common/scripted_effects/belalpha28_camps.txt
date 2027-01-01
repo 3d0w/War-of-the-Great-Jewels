@@ -4,7 +4,7 @@
   if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_thrar NOT = { has_character_flag = belalpha28_camp_initialized } }
    change_government = landless_adventurer_government
    set_primary_title_to = title:d_laamp_belalpha28_thrar
-   add_realm_law = landless_adventurer_succession_law
+   if = { limit = { NOT = { has_realm_law = landless_adventurer_succession_law } } add_realm_law = landless_adventurer_succession_law }
    domicile ?= { move_domicile = title:c_gundabad.title_province }
    add_character_flag = belalpha28_camp_initialized
    dynasty = { every_dynasty_member = { limit = { is_alive = yes is_ruler = no is_imprisoned = no } character:lineofthrar0e = { add_courtier = prev } } }
@@ -16,7 +16,7 @@
   if = { limit = { is_alive = yes has_title = title:d_laamp_belalpha28_tareg NOT = { has_character_flag = belalpha28_camp_initialized } }
    change_government = landless_adventurer_government
    set_primary_title_to = title:d_laamp_belalpha28_tareg
-   add_realm_law = landless_adventurer_succession_law
+   if = { limit = { NOT = { has_realm_law = landless_adventurer_succession_law } } add_realm_law = landless_adventurer_succession_law }
    domicile ?= { move_domicile = title:c_pal_007.title_province }
    add_character_flag = belalpha28_camp_initialized
   }

@@ -290,17 +290,12 @@ wpc_found_claimant_household = {
   scope:wpc_dwarf_company = {
    set_variable = wpc_household_founded
    set_destroy_if_invalid_heir = no
-   if = {
-    limit = { NOT = { has_title_law = landless_adventurer_succession_law } }
-    add_title_law = landless_adventurer_succession_law
-   }
   }
   if = {
    limit = { NOT = { has_realm_law = landless_adventurer_succession_law } }
    add_realm_law = landless_adventurer_succession_law
   }
   create_character = {
-   location = scope:wpc_patron.capital_province
    employer = scope:wpc_pretender
    culture = scope:wpc_pretender.culture
    faith = scope:wpc_pretender.faith
@@ -334,7 +329,6 @@ wpc_found_claimant_household = {
 
 wpc_create_claimant_child = {
  create_character = {
-  location = scope:wpc_patron.capital_province
   employer = scope:wpc_pretender
   culture = scope:wpc_pretender.culture
   faith = scope:wpc_pretender.faith

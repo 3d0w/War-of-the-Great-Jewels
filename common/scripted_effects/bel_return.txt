@@ -519,7 +519,11 @@ bel_return_create_sauron_camp = {
 bel_return_grant_angband_titles = {
  create_title_and_vassal_change = { type = granted save_scope_as = bel_return_realm add_claim_on_loss = no }
  every_held_title = {
-  limit = { NOT = { has_variable = adventurer_creation_reason } }
+  limit = {
+   NOT = { has_variable = adventurer_creation_reason }
+   # County capitals already transfer with their counties.
+   OR = { tier >= tier_county AND = { tier = tier_barony is_capital_barony = no } }
+  }
   change_title_holder_include_vassals = { holder = character:bel26_melkor change = scope:bel_return_realm }
  }
  if = {
@@ -611,7 +615,7 @@ bel_return_choose_other = {
 # A saved handle gives its live number even after the army stands down. An observed
 # division whose last handle has expired stays at zero. A never-raised division is intact.
 bel20_resolve_strength = {
- save_temporary_scope_value_as = { name = bel20_aggregate value = "number_maa_soldiers_of_type(bel_ost_$ID$)" }
+ save_temporary_scope_value_as = { name = bel20_aggregate value = bel_maa_count_bel_ost_$ID$ }
  if = {
   limit = {
    character:bel26_melkor = { NOT = { has_variable = bel20_seen_$ID$ } }

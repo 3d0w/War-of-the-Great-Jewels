@@ -15,10 +15,10 @@
    set_coa = scope:bel40_camper.house
    if = { limit = { exists = scope:bel40_camp_location.county } set_capital_county = scope:bel40_camp_location.county }
    set_variable = { name = adventurer_creation_reason value = flag:historical }
-   add_title_law = landless_adventurer_succession_law
    scope:bel40_camper = { set_variable = { name = bel40_native_camp value = scope:bel40_new_camp } }
   }
   if = { limit = { NOT = { has_government = landless_adventurer_government } } change_government = landless_adventurer_government }
+  scope:bel40_new_camp ?= { create_landless_adventurer_title_history_effect = yes }
   if = { limit = { exists = domicile exists = scope:bel40_camp_location } domicile = { move_domicile = scope:bel40_camp_location } }
  }
  if = { limit = { bel_pre_exile_bookmark = yes is_landless_adventurer = yes exists = domicile }

@@ -1,4 +1,4 @@
-belalpha39_defy_angband = {
+﻿belalpha39_defy_angband = {
  icon = county_conquest_cb group = event ai = no allow_hostages = no
  allowed_for_character = { belalpha40_coalition_caller = yes }
  allowed_against_character = { belalpha47_coalition_target = yes }
@@ -7,8 +7,12 @@ belalpha39_defy_angband = {
   hidden_effect = {
    on_declared_war = yes
    belalpha44_angband_vassals = yes
-   bel115_call_morgoth_tributaries = yes
-   scope:attacker = { belalpha47_muster_coalition_host = yes }
+   # Both the tributaries and the temporary host need a live war.
+   if = {
+    limit = { exists = scope:war }
+    bel115_call_morgoth_tributaries = yes
+    scope:attacker = { belalpha47_muster_coalition_host = yes }
+   }
   }
  }
  on_victory_desc = { desc = belalpha26_empty_result }

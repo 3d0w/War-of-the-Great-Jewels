@@ -1,4 +1,4 @@
-bel114_generate_dwarf_followers = {
+﻿bel114_generate_dwarf_followers = {
  if = {
   limit = { is_alive = yes is_ruler = yes is_dwarf = yes exists = location NOT = { has_character_flag = bel114_dwarf_followers_seeded } }
   add_character_flag = bel114_dwarf_followers_seeded
@@ -13,7 +13,6 @@ bel114_generate_dwarf_group = {
   count = 10
   create_character = {
    employer = scope:bel114_dwarf_patron
-   location = scope:bel114_dwarf_patron.location
    culture = scope:bel114_dwarf_patron.culture
    faith = scope:bel114_dwarf_patron.faith
    age = { 42 100 }

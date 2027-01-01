@@ -1,6 +1,4 @@
-﻿# One script value per men-at-arms type that is passed as UNIT = ... to the counting effects.
-# They read bel_maa_count_$UNIT$, because a $MACRO$ inside quotes is not filled in.
-bel_maa_count_abrazanim_legion = { value = "number_maa_soldiers_of_type(abrazanim_legion)" }
+﻿bel_maa_count_abrazanim_legion = { value = "number_maa_soldiers_of_type(abrazanim_legion)" }
 bel_maa_count_abrazanim_warbows = { value = "number_maa_soldiers_of_type(abrazanim_warbows)" }
 bel_maa_count_accolade_maa_archers = { value = "number_maa_soldiers_of_type(accolade_maa_archers)" }
 bel_maa_count_accolade_maa_lancers = { value = "number_maa_soldiers_of_type(accolade_maa_lancers)" }

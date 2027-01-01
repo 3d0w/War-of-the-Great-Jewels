@@ -25,7 +25,7 @@
 				has_title = title:k_sirgala
 			}
 			set_primary_title_to = title:k_sirgala
-			set_capital_county = title:c_edhelas
+			title:k_sirgala = { set_capital_county = title:c_edhelas }
             bel1112_bornmir_vassals = yes
 		}
 	}
@@ -179,7 +179,7 @@ bel27_dispatch_introductions = {
 
 bel20_probe_initial_division = {
  if = {
-  limit = { is_at_war = no "number_maa_soldiers_of_type(bel_ost_$ID$)" = bel19_initial_$ID$ }
+  limit = { is_at_war = no bel_maa_count_bel_ost_$ID$ = bel19_initial_$ID$ }
   add_character_flag = bel20_counter_$ID$
  }
 }

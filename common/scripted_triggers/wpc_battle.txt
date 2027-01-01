@@ -87,7 +87,11 @@ wpc_side_open = {
    limit = { $JOINER$ = { wpc_in_palisor = yes } }
    NOT = { any_war_attacker = { wpc_in_palisor = yes } }
   }
+  # A non-local ally defending an ordinary war is not restricted here.
+  trigger_else = { always = yes }
  }
+ # Leave civil wars to the normal rules.
+ trigger_else = { always = yes }
 }
 
 # Interaction. scope:target is the selected war, NOT the offered character.

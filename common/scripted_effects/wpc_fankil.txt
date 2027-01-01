@@ -14,8 +14,8 @@ wpc_goblin_acceptance_floor = {
  culture:palisor_goblin = {
   if = {
    limit = { cultural_acceptance = { target = culture:maiar_fallen value < 80 } }
-   change_cultural_acceptance = { target = culture:maiar_fallen value = -100 }
-   change_cultural_acceptance = { target = culture:maiar_fallen value = 80 }
+   change_cultural_acceptance = { target = culture:maiar_fallen value = -100 desc = wpc_p9_pits_15 }
+   change_cultural_acceptance = { target = culture:maiar_fallen value = 80 desc = wpc_p9_pits_15 }
   }
  }
 }
@@ -45,7 +45,6 @@ wpc_fankil_foundation = {
 wpc_fankil_officer = {
  save_scope_as = wpc_fankil_employer
  create_character = {
-  location = province:10885
   employer = scope:wpc_fankil_employer
   culture = culture:palisor_goblin
   faith = faith:dark_worship

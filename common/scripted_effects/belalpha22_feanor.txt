@@ -55,7 +55,11 @@ belalpha22_remove_balrogs = {
     }
     else = {
      save_scope_value_as = { name = belalpha22_survivors value = { value = maa_current_troops_count subtract = character:bel26_melkor.var:belalpha22_balrogs_to_remove min = 0 } }
-     change_maa_regiment_size = { value = character:bel26_melkor.var:belalpha22_balrogs_to_remove multiply = -1 }
+     # Each Balrog occupies one stack. A previous regiment may have taken the first loss.
+     if = { limit = { character:bel26_melkor.var:belalpha22_balrogs_to_remove = 2 }
+      change_maa_regiment_size = -2
+     }
+     else = { change_maa_regiment_size = -1 }
      change_maa_troops_count = { value = scope:belalpha22_survivors subtract = maa_current_troops_count }
      character:bel26_melkor = { set_variable = { name = belalpha22_balrogs_to_remove value = 0 } }
     }

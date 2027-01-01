@@ -94,7 +94,6 @@ wpc_kn_seat_duke = {
 wpc_kn_create_retainer = {
  create_character = {
   employer = scope:wpc_kn_duke
-  location = province:10888
   culture = culture:angband_orcs
   faith = faith:dark_worship
   dynasty = none

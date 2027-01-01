@@ -1,4 +1,4 @@
-# 116 has its own oath logic. Never mark the ruler's unrelated primary
+﻿# 116 has its own oath logic. Never mark the ruler's unrelated primary
 # title or displace a tribute owed to a different overlord.
 bel123_116_bind_oath = {
  if = {
@@ -252,6 +252,22 @@ bel123_116_setup_realms = {
    limit = { is_alive = yes has_title = title:d_bel_ostgaer }
    set_primary_title_to = title:d_bel_ostgaer
    if = { limit = { has_title = title:c_bel_0539 } set_capital_county = title:c_bel_0539 }
+  }
+ }
+
+ # Unlike the earlier starts, 116 does not run belalpha33_orc_realms.
+ # Complete Ostgaer after dwarven_depths_05 has supplied the extra slots.
+ province:8353 = {
+  if = {
+   limit = { has_holding_type = dwarven_holding has_building_or_higher = dwarven_depths_05 }
+   if = {
+    limit = { free_building_slots > 0 NOT = { has_building_or_higher = uruk_pits_03 } }
+    add_building = uruk_pits_03
+   }
+   if = {
+    limit = { free_building_slots > 0 NOT = { has_building_or_higher = warg_pits_02 } }
+    add_building = warg_pits_02
+   }
   }
  }
 

@@ -1,4 +1,4 @@
-belalpha38_register_regiment = {
+﻿belalpha38_register_regiment = {
  if = { limit = { OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry is_maa_type = bel1111_helcaraxe_guard } }
   save_scope_as = belalpha38_regiment
   scope:belalpha38_host_owner = {

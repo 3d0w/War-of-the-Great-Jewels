@@ -100,7 +100,8 @@ bel117_adventurer_choice = {
  if = { limit = { this = character:lineoffeanor1 NOT = { has_character_flag = bel117_adventurer_choice_done } }
   add_character_flag = bel117_adventurer_choice_done
   if = { limit = { has_game_rule = bel117_settle_companions } bel117_settle_companions = yes }
-  else_if = { limit = { has_game_rule = bel117_merge_companions exists = domicile
+  # The choice flag is written on commitment. Do not simulate donor camps in option previews.
+  else_if = { limit = { has_character_flag = bel117_adventurer_choice_done has_game_rule = bel117_merge_companions exists = domicile
     OR = {
      AND = { has_global_variable = bel23_allies character:lineoffinwe5 ?= { is_alive = yes exists = domicile } }
      AND = { has_global_variable = bel27_finarfin_joined character:lineoffinwe8 ?= { is_alive = yes exists = domicile } }

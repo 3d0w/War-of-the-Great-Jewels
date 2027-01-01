@@ -13,7 +13,7 @@ bel120_read_story_type = {
   }
   else = { scope:bel119_census_owner = { change_variable = { name = bel120_paid_$KIND$ add = scope:bel120_live_men } } }
  }
- if = { limit = { var:bel120_seen_$KIND$ = 0 }
+ if = { limit = { has_variable = bel120_seen_$KIND$ has_variable = bel120_paid_$KIND$ var:bel120_seen_$KIND$ = 0 }
   set_variable = { name = bel120_native_count value = { value = bel_maa_count_$UNIT$ subtract = var:bel120_paid_$KIND$ } }
   if = { limit = { var:bel120_native_count > 0 } set_variable = { name = bel120_story_$KIND$ value = var:bel120_native_count } }
   else_if = { limit = { has_character_flag = bel120_capture_lammoth has_character_flag = bel120_fielded_$KIND$ }
@@ -94,7 +94,7 @@ bel120_begin_union = {
 # Record other incoming regiment types from the V119 census, but do not spawn any
 # of them until the donor no longer has a camp.
 bel120_record_other_type = {
- if = { limit = { var:bel119_count_$UNIT$ > 0 }
+ if = { limit = { has_variable = bel119_count_$UNIT$ var:bel119_count_$UNIT$ > 0 }
   save_scope_value_as = { name = bel120_other_men value = var:bel119_count_$UNIT$ }
   scope:bel117_merge_receiver = {
    if = { limit = { NOT = { has_variable = bel120_other_$UNIT$ } } set_variable = { name = bel120_other_$UNIT$ value = 0 } }
@@ -123,7 +123,7 @@ bel120_record_donor = {
  bel120_record_other_type = { UNIT = angmar_ironclaws }
  bel120_record_other_type = { UNIT = annammon_kin }
  bel120_record_other_type = { UNIT = armored_footmen }
- bel120_record_other_type = { UNIT = armored_greenwood_archers }
+ bel120_record_other_type = { UNIT = greenwood_archers }
  bel120_record_other_type = { UNIT = armored_horsemen }
  bel120_record_other_type = { UNIT = avarin_archers }
  bel120_record_other_type = { UNIT = avarin_heavy_cavalry }
@@ -374,32 +374,35 @@ bel120_clear_receiver_story = {
  clear_variable_list = bel119_census_refs
 }
 bel120_rebuild_union = {
- bel120_clear_receiver_story = yes
- clear_saved_scope = bel34_new_host
- if = { limit = { var:bel120_union_swords > 0 var:bel120_union_horses > 0 }
-  spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host
-   men_at_arms = { type = noldor_swordsmen men = var:bel120_union_swords }
-   men_at_arms = { type = noldor_cavalry men = var:bel120_union_horses }
+ # Rebuild only from a complete tally. Zero is a valid number of survivors.
+ if = { limit = { has_variable = bel120_union_swords has_variable = bel120_union_horses }
+  bel120_clear_receiver_story = yes
+  clear_saved_scope = bel34_new_host
+  if = { limit = { var:bel120_union_swords > 0 var:bel120_union_horses > 0 }
+   spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host
+    men_at_arms = { type = noldor_swordsmen men = var:bel120_union_swords }
+    men_at_arms = { type = noldor_cavalry men = var:bel120_union_horses }
+   }
   }
+  else_if = { limit = { var:bel120_union_swords > 0 }
+   spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = noldor_swordsmen men = var:bel120_union_swords } }
+  }
+  else_if = { limit = { var:bel120_union_horses > 0 }
+   spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = noldor_cavalry men = var:bel120_union_horses } }
+  }
+  bel34_remember_host = yes
+  clear_saved_scope = bel34_new_host
+  set_variable = { name = bel41_swords value = var:bel120_union_swords }
+  set_variable = { name = bel41_horses value = var:bel120_union_horses }
+  add_character_flag = bel126_issued_host
+  set_variable = { name = bel126_issue_noldor_swordsmen value = var:bel41_swords }
+  set_variable = { name = bel126_issue_noldor_cavalry value = var:bel41_horses }
+  set_variable = { name = belalpha38_host_swords value = var:bel120_union_swords }
+  set_variable = { name = belalpha38_host_cavalry value = var:bel120_union_horses }
+  set_variable = { name = bel120_lammoth_swords value = var:bel120_union_swords }
+  set_variable = { name = bel120_lammoth_horses value = var:bel120_union_horses }
+  add_character_flag = belalpha38_host_tracked
  }
- else_if = { limit = { var:bel120_union_swords > 0 }
-  spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = noldor_swordsmen men = var:bel120_union_swords } }
- }
- else_if = { limit = { var:bel120_union_horses > 0 }
-  spawn_army = { name = bel120_union_host location = domicile.domicile_location origin = domicile.domicile_location uses_supply = no inheritable = yes save_scope_as = bel34_new_host men_at_arms = { type = noldor_cavalry men = var:bel120_union_horses } }
- }
- bel34_remember_host = yes
- clear_saved_scope = bel34_new_host
- set_variable = { name = bel41_swords value = var:bel120_union_swords }
- set_variable = { name = bel41_horses value = var:bel120_union_horses }
- add_character_flag = bel126_issued_host
- set_variable = { name = bel126_issue_noldor_swordsmen value = var:bel41_swords }
- set_variable = { name = bel126_issue_noldor_cavalry value = var:bel41_horses }
- set_variable = { name = belalpha38_host_swords value = var:bel120_union_swords }
- set_variable = { name = belalpha38_host_cavalry value = var:bel120_union_horses }
- set_variable = { name = bel120_lammoth_swords value = var:bel120_union_swords }
- set_variable = { name = bel120_lammoth_horses value = var:bel120_union_horses }
- add_character_flag = belalpha38_host_tracked
 }
 bel120_finish_union = {
  # This is deliberately deferred until BOTH donor titles/domiciles have ceased to exist.
@@ -413,7 +416,7 @@ bel120_finish_union = {
  bel120_spawn_other_type = { UNIT = angmar_ironclaws }
  bel120_spawn_other_type = { UNIT = annammon_kin }
  bel120_spawn_other_type = { UNIT = armored_footmen }
- bel120_spawn_other_type = { UNIT = armored_greenwood_archers }
+ bel120_spawn_other_type = { UNIT = greenwood_archers }
  bel120_spawn_other_type = { UNIT = armored_horsemen }
  bel120_spawn_other_type = { UNIT = avarin_archers }
  bel120_spawn_other_type = { UNIT = avarin_heavy_cavalry }

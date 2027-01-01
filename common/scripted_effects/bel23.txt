@@ -92,7 +92,7 @@ bel112_prepare_maedhros_camp = {
     OR = { primary_title ?= title:e_noldor is_landless_adventurer = no }
     OR = {
      has_title = title:d_laamp_bel_exile21_feanor
-     has_title = var:bel26_exile_camp
+     AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp }
      any_held_title = { has_variable = bel40_camp_title }
     }
    }
@@ -242,7 +242,7 @@ bel23_losses = {
 }
 bel23_debit = {
  if = { limit = { is_event_maa_regiment = yes OR = { is_maa_type = noldor_swordsmen is_maa_type = noldor_cavalry }
-  regiment_owner ?= { var:bel23_owed > 0 } }
+  regiment_owner ?= { has_variable = bel23_owed var:bel23_owed > 0 } }
   save_scope_value_as = { name = bel23_n value = { value = maa_current_troops_count max = regiment_owner.var:bel23_owed } }
   change_maa_troops_count = { value = 0 subtract = scope:bel23_n }
   regiment_owner = { change_variable = { name = bel23_owed subtract = scope:bel23_n } }
@@ -251,15 +251,18 @@ bel23_debit = {
 
 bel25_camp_crown = {
  if = {
-  limit = { is_alive = yes OR = { has_title = title:d_laamp_bel_exile21_feanor has_title = var:bel26_exile_camp }
+  limit = { is_alive = yes OR = { has_title = title:d_laamp_bel_exile21_feanor AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp } }
    NOT = { has_title = title:e_noldor }
    NOT = { has_character_flag = bel112_crown_deferred }
    OR = { this = character:lineoffinwe3 this = character:lineoffeanor1 }
   }
   save_scope_as = bel25_new_king
   bel23_grant = { TITLE = e_noldor WHO = scope:bel25_new_king }
-  if = { limit = { has_title = var:bel26_exile_camp } set_primary_title_to = var:bel26_exile_camp }
-  else = { set_primary_title_to = title:d_laamp_bel_exile21_feanor }
+  # A camp cannot replace a higher-ranked primary title after the crown is granted.
+  if = { limit = { primary_title ?= { tier <= tier_duchy } }
+   if = { limit = { AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp } } set_primary_title_to = var:bel26_exile_camp }
+   else = { set_primary_title_to = title:d_laamp_bel_exile21_feanor }
+  }
   domicile.domicile_location.county ?= { save_scope_as = bel25_seat }
   if = { limit = { exists = scope:bel25_seat } title:e_noldor = { set_capital_county = scope:bel25_seat } }
  }
@@ -282,7 +285,7 @@ bel26_prepare_camp = {
  if = { limit = { has_title = title:d_laamp_bel_exile21_feanor }
   set_variable = { name = bel26_exile_camp value = title:d_laamp_bel_exile21_feanor }
  }
- if = { limit = { has_title = var:bel26_exile_camp }
+ if = { limit = { AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp } }
   if = { limit = { NOT = { has_government = landless_adventurer_government } }
    change_government = landless_adventurer_government
   }
@@ -300,7 +303,7 @@ bel26_prepare_camp = {
 # Only after the succession tick: exchange inherited land and the camp together.
 bel28_exchange_formenos = {
  # Adopt a previously generated camp even if the old reference was lost.
- if = { limit = { NOT = { has_title = var:bel26_exile_camp } NOT = { has_title = title:d_laamp_bel_exile21_feanor } }
+ if = { limit = { NOT = { AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp } } NOT = { has_title = title:d_laamp_bel_exile21_feanor } }
   random_held_title = {
    limit = { has_variable = adventurer_creation_reason tier = tier_duchy }
    save_scope_as = bel29_existing_camp
@@ -310,10 +313,10 @@ bel28_exchange_formenos = {
   }
  }
  if = { limit = { OR = { has_title = title:c_formenos
-    NOR = { has_title = title:d_laamp_bel_exile21_feanor has_title = var:bel26_exile_camp }
+    NOR = { has_title = title:d_laamp_bel_exile21_feanor AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp } }
   } }
   create_title_and_vassal_change = { type = granted save_scope_as = bel_exile21_titles add_claim_on_loss = no }
-  if = { limit = { NOR = { has_title = var:bel26_exile_camp has_title = title:d_laamp_bel_exile21_feanor } }
+  if = { limit = { NOR = { AND = { has_variable = bel26_exile_camp has_title = var:bel26_exile_camp } has_title = title:d_laamp_bel_exile21_feanor } }
    bel_exile21_camp_grant = { CAMP = d_laamp_bel_exile21_feanor }
   }
   if = { limit = { has_title = title:c_formenos character:lineoffinwe4 ?= { is_alive = yes } }
@@ -326,7 +329,6 @@ bel28_exchange_formenos = {
    if = { limit = { NOT = { has_variable = adventurer_creation_reason } }
     create_landless_adventurer_title_history_effect = yes
     set_variable = { name = adventurer_creation_reason value = flag:historical }
-    add_title_law = landless_adventurer_succession_law
     set_coa = character:lineoffeanor1.house
    }
   }

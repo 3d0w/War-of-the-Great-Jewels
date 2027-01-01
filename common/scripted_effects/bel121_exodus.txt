@@ -318,7 +318,8 @@ bel121_choose_adventure = {
   add_character_flag = bel121_choice_done
   save_scope_as = bel121_group_leader
   if = { limit = { has_game_rule = bel117_settle_companions } bel121_settle_group = { SELF = no } }
-  else_if = { limit = { has_game_rule = bel117_merge_companions exists = domicile
+  # The choice flag is written on commitment. Do not simulate donor camps in option previews.
+  else_if = { limit = { has_character_flag = bel121_choice_done has_game_rule = bel117_merge_companions exists = domicile
    OR = {
     character:lineoffinwe3 ?= { bel121_group_member = yes NOT = { this = scope:bel121_group_leader } }
     character:lineoffeanor1 ?= { bel121_group_member = yes NOT = { this = scope:bel121_group_leader } }

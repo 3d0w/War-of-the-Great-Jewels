@@ -1,4 +1,4 @@
-belalpha17_dwarven_families = {
+﻿belalpha17_dwarven_families = {
  if = { limit = { bel1497_early_start_trigger = yes }
  character:lineofdurinI = { if = { limit = { is_alive = yes }
   if = { limit = { is_married = no character:belalpha17_1_wife = { is_alive = yes is_married = no } } marry = character:belalpha17_1_wife }

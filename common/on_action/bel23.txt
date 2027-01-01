@@ -10,7 +10,7 @@ bel23_recover = {
 on_army_enter_province = { on_actions = { bel23_pay_losses } }
 on_combat_unit_join_side = { on_actions = { bel23_pay_losses } }
 bel23_pay_losses = {
- trigger = { scope:army.army_owner ?= { var:bel23_owed > 0 } }
+ trigger = { scope:army.army_owner ?= { has_variable = bel23_owed var:bel23_owed > 0 } }
  effect = { scope:army = { every_army_maa_regiment = { bel23_debit = yes } } }
 }
 
@@ -43,7 +43,7 @@ bel23_watch_crossing = {
 
 on_army_monthly = { on_actions = { bel23_pay_stationary } }
 bel23_pay_stationary = {
- trigger = { var:bel23_owed > 0 }
+ trigger = { has_variable = bel23_owed var:bel23_owed > 0 }
  effect = { every_army = { every_army_maa_regiment = { bel23_debit = yes } } }
 }
 

@@ -79,17 +79,21 @@ belalpha39_destroy_angband = {
 }
 
 belalpha44_angband_vassals = {
- scope:defender = {
-  every_vassal_or_below = {
-   limit = { is_alive = yes is_ruler = yes is_wastelands = no NOT = { this = scope:attacker } }
-   save_temporary_scope_as = belalpha44_angband_vassal
-   scope:war = {
-    if = {
-     limit = {
-      NOT = { any_war_attacker = { this = scope:belalpha44_angband_vassal } }
-      NOT = { any_war_defender = { this = scope:belalpha44_angband_vassal } }
+ # on_declaration is also evaluated when previewing a war that does not exist yet.
+ if = {
+  limit = { exists = scope:war }
+  scope:defender = {
+   every_vassal_or_below = {
+    limit = { is_alive = yes is_ruler = yes is_wastelands = no NOT = { this = scope:attacker } }
+    save_temporary_scope_as = belalpha44_angband_vassal
+    scope:war = {
+     if = {
+      limit = {
+       NOT = { any_war_attacker = { this = scope:belalpha44_angband_vassal } }
+       NOT = { any_war_defender = { this = scope:belalpha44_angband_vassal } }
+      }
+      add_defender = scope:belalpha44_angband_vassal
      }
-     add_defender = scope:belalpha44_angband_vassal
     }
    }
   }

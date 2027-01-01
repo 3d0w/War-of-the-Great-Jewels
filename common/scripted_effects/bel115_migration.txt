@@ -1,12 +1,11 @@
-bel116_register_camp = {
+﻿bel116_register_camp = {
  save_scope_as = bel116_camp_leader
  primary_title = {
   save_scope_as = bel115_journey_camp
   set_variable = bel116_inheritable_camp
   set_destroy_if_invalid_heir = no
-  add_title_law = landless_adventurer_succession_law
  }
- add_realm_law = landless_adventurer_succession_law
+ if = { limit = { NOT = { has_realm_law = landless_adventurer_succession_law } } add_realm_law = landless_adventurer_succession_law }
  bel115_prepare_migration_heir = yes
  bel118_refresh_named_camp_leader = yes
 }
@@ -33,6 +32,7 @@ bel115_prepare_migration_heir = {
  else = {
   create_character = {
    employer = scope:bel116_camp_leader
+   gender_female_chance = 50
    culture = scope:bel116_camp_leader.culture faith = scope:bel116_camp_leader.faith age = 36
    random_traits = no trait = brave trait = diligent trait = loyal
    save_scope_as = bel116_camp_heir
