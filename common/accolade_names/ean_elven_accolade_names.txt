@@ -1,0 +1,43 @@
+# Accolade names for the knights of Elven lords: a rank in Quenya (for the Noldor) or Sindarin, and a device.
+# The devices are the houses of Gondolin (The Fall of Gondolin), with the Star of Feanor and the Winged Sun of Finwe.
+ean_accolade_elf_device = {
+	key = "ean_accolade_elf_device"
+	num_options = 2
+	option = {
+		random_valid = {
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = equestrian type_has_accolade_category = cavalry type_has_accolade_category = champion } } scope:owner = { culture = culture:noldor } } desc = ean_accolade_rank_roquen }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = militant type_has_accolade_category = aggressive type_has_accolade_category = forceful type_has_accolade_category = heavy_fighter type_has_accolade_category = infantry } } scope:owner = { culture = culture:noldor } } desc = ean_accolade_rank_ohtar }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = leader type_has_accolade_category = men_at_arms } } scope:owner = { culture = culture:noldor } } desc = ean_accolade_rank_cano }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = militant type_has_accolade_category = aggressive type_has_accolade_category = forceful type_has_accolade_category = champion type_has_accolade_category = heavy_fighter type_has_accolade_category = infantry } } scope:owner = { NOT = { culture = culture:noldor } } } desc = ean_accolade_rank_maethor }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = equestrian type_has_accolade_category = cavalry } } scope:owner = { NOT = { culture = culture:noldor } } } desc = ean_accolade_rank_rochon }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = defensive type_has_accolade_category = subtle type_has_accolade_category = ranged_fighter type_has_accolade_category = light_fighter } } scope:owner = { NOT = { culture = culture:noldor } } } desc = ean_accolade_rank_marchwarden }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = defensive type_has_accolade_category = siege type_has_accolade_category = ethical } } } desc = ean_accolade_rank_warden }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = leader type_has_accolade_category = courtly type_has_accolade_category = men_at_arms } } } desc = ean_accolade_rank_captain }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = ranged_fighter type_has_accolade_category = light_fighter } } } desc = ean_accolade_rank_bowman }
+			desc = ean_accolade_rank_warden
+			desc = ean_accolade_rank_captain
+		}
+	}
+	option = {
+		random_valid = {
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = courtly type_has_accolade_category = ethical type_has_accolade_category = defensive } } } desc = ean_accolade_device_fountain }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = champion type_has_accolade_category = ethical type_has_accolade_category = equestrian } } } desc = ean_accolade_device_golden_flower }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = champion type_has_accolade_category = leader type_has_accolade_category = cavalry } } } desc = ean_accolade_device_wing }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = forceful type_has_accolade_category = aggressive type_has_accolade_category = heavy_fighter } } } desc = ean_accolade_device_hammer_of_wrath }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = defensive type_has_accolade_category = forceful type_has_accolade_category = infantry } } } desc = ean_accolade_device_tree }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = defensive type_has_accolade_category = siege } } } desc = ean_accolade_device_pillar }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = defensive type_has_accolade_category = siege type_has_accolade_category = leader } } } desc = ean_accolade_device_tower_of_snow }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = ranged_fighter type_has_accolade_category = light_fighter type_has_accolade_category = equestrian type_has_accolade_category = subtle } } } desc = ean_accolade_device_swallow }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = courtly type_has_accolade_category = leader type_has_accolade_category = stewardship } } } desc = ean_accolade_device_heavenly_arch }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = courtly type_has_accolade_category = social type_has_accolade_category = diplomacy type_has_accolade_category = learning } } } desc = ean_accolade_device_harp }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = subtle type_has_accolade_category = amoral type_has_accolade_category = intrigue } } } desc = ean_accolade_device_mole }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = leader type_has_accolade_category = champion type_has_accolade_category = militant } } } desc = ean_accolade_device_winged_sun }
+			triggered_desc = { trigger = { scope:accolade_type = { OR = { type_has_accolade_category = militant type_has_accolade_category = aggressive type_has_accolade_category = champion type_has_accolade_category = leader } } } desc = ean_accolade_device_star }
+			desc = ean_accolade_device_star
+			desc = ean_accolade_device_tree
+			desc = ean_accolade_device_fountain
+		}
+	}
+	potential = { scope:owner = { is_elf = yes } }
+	weight = { value = 500 }
+}
