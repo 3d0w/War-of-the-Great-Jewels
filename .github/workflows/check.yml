@@ -3,18 +3,28 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            common
-            events
-            history
-            gui
-            localization
-            tools
-      - run: python3 tools/check_script.py
+            /common/
+            /events/
+            /history/
+            /gui/
+            /localization/
+            /gfx/portraits/
+            /map_data/geographical_regions/
+            /tools/
+      - name: Run checker regression tests
+        run: python3 -B tools/test_check_script.py -v
+      - name: Check mod scripts and localization
+        run: python3 -B tools/check_script.py
